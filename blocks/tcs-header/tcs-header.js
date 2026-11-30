@@ -4,7 +4,7 @@ import { linkOf } from '../../utils/links.js';
 import { readProperties, textOf } from '../../utils/properties.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { toSitePath } from '../../utils/urls.js';
-import { getLocale } from '../../utils/site.js';
+import { getLocale, pagePath } from '../../utils/site.js';
 import { getPages } from '../../utils/query-index.js';
 import { uniqueId } from '../../utils/ids.js';
 import { LIGHT_CLASSES, headerTheme } from './header-theme.js';
@@ -119,7 +119,7 @@ function menuSettings(props) {
   const depth = Math.max(1, parseInt(textOf(props.menudepth), 10) || 3);
 
   if (!root) {
-    const current = window.location.pathname;
+    const current = pagePath();
     if (current.includes('/curated-design-pages')) {
       const idx = current.indexOf('/curated-design-pages') + '/curated-design-pages'.length;
       root = current.slice(0, idx);
@@ -211,7 +211,7 @@ async function buildMobileDrawer(root, depth, t) {
   content.className = 'tcs-header-drawer-content';
 
   const tree = await loadMenuTree(root, depth);
-  const currentPath = normalizePath(window.location.pathname);
+  const currentPath = normalizePath(pagePath());
 
   const main = document.createElement('div');
   main.className = 'tcs-header-drawer-main';
@@ -403,8 +403,19 @@ export default async function decorate(block) {
   // Build the complete drawer
   const { drawer, showMain } = await buildMobileDrawer(root, depth, t);
   toggleBtn.setAttribute('aria-controls', drawer.id);
+  // the full-screen menu is a modal dialog: named, the page behind it inert (below), focus kept
+  // between the menu button (its close button) and the menu
+  drawer.setAttribute('role', 'dialog');
+  drawer.setAttribute('aria-modal', 'true');
+  drawer.setAttribute('aria-label', t('mainNavigation', 'Main navigation'));
+
+  /** what can take focus while the menu is open: the menu button, then the menu's controls */
+  const focusables = () => [toggleBtn, ...drawer.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])',
+  )].filter((el) => el === toggleBtn || el.getClientRects().length);
 
   const setMenuOpen = (nextState) => {
+    const wasOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
     toggleBtn.setAttribute('aria-expanded', String(nextState));
     drawer.hidden = !nextState;
     // closing the menu returns it to the main (L1) view; open accordions stay open
@@ -420,7 +431,26 @@ export default async function decorate(block) {
     document.querySelectorAll('body > main, body > footer').forEach((el) => { el.inert = nextState; });
 
     document.dispatchEvent(new CustomEvent('header:menu', { detail: { open: nextState } }));
+    // opening moves focus into the menu (its first control); closing with focus inside it
+    // returns focus to the menu button
+    if (nextState && !wasOpen) requestAnimationFrame(() => focusables()[1]?.focus());
+    if (!nextState && wasOpen && drawer.contains(document.activeElement)) toggleBtn.focus();
   };
+
+  // Tab and Shift+Tab wrap between the menu button and the menu while it is open
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || toggleBtn.getAttribute('aria-expanded') !== 'true') return;
+    const items = focusables();
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   toggleBtn.addEventListener('click', (event) => {
     event.stopPropagation();

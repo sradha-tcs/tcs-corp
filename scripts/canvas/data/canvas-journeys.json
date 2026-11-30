@@ -1,0 +1,105 @@
+{
+  "description": "SAMPLE data of the Canvas preview answers (the answers shown while no endpoint answers POST /api/canvas): starter prompts, loading stages, topics (keyword pattern, answer, refinements, related content ids) and curated journeys. Answers are Markdown (## headings, paragraphs, - lists, **bold**, [links](url)). Replace the sample answers with approved copy before go-live.",
+  "emptyTitle": "What would you like to explore?",
+  "starters": [
+    "Tell me about your banking capabilities",
+    "How can we adopt agentic AI in retail banking?",
+    "How can TCS help modernise our cloud?",
+    "Show me digital twin use cases"
+  ],
+  "loadingStages": [
+    "Connecting to TCS knowledge sources",
+    "Consulting specialist agents",
+    "Finding the most relevant TCS information"
+  ],
+  "expertPrompt": "Speak to an expert",
+  "topics": {
+    "banking": {
+      "pattern": "bank|financial services|retail lending",
+      "railTitle": "Related to banking",
+      "answer": "## How TCS works with banks\nTCS helps retail, commercial and investment banks modernise their core, use data and AI responsibly and serve customers in every channel.\n\n- **Customer experience:** personalised journeys across branch, mobile and contact centre\n- **Operations:** intelligent automation of lending, payments and onboarding\n- **Risk and regulation:** controls designed in, from the first release\n\nTell me which part of the bank you would like to start with.",
+      "refinements": [
+        "Show me the lowest risk use cases",
+        "Focus on UK regulation",
+        "Create a phased roadmap",
+        "How can we adopt agentic AI in retail banking?"
+      ],
+      "supportingIds": ["banking-industry", "banking-commercial-blog", "ai-genai-leader", "cloud-security-leader"]
+    },
+    "cloud": {
+      "pattern": "cloud|migration|data residency",
+      "railTitle": "Related to cloud",
+      "answer": "## Modernising your cloud with TCS\nA modern cloud starts with what the business needs next: speed, resilience or lower cost.\n\n1. **Assess:** map applications, data and dependencies\n2. **Move:** rehost, replatform or rebuild, application by application\n3. **Run:** operate with security, residency and cost controls built in\n\nWhere would you like to go deeper?",
+      "refinements": [
+        "Which migration approach fits us?",
+        "How do you handle security and data residency?",
+        "How do we measure the value?",
+        "Create a phased roadmap"
+      ],
+      "supportingIds": ["cloud-services", "cloud-managed-leader", "cloud-google-leader", "ai-data-centers", "cloud-security-leader"]
+    },
+    "manufacturing": {
+      "pattern": "manufactur|factory|digital twin|logistics",
+      "railTitle": "Related to manufacturing",
+      "answer": "## Digital twins in manufacturing\nDigital twins connect products, plants and supply chains, so changes can be tested before they are made.\n\n- **Product:** simulate designs and their performance\n- **Plant:** predict maintenance and balance production lines\n- **Supply chain:** plan logistics against disruption\n\nWhich use case matters most to you?",
+      "refinements": [
+        "Show me digital twin use cases",
+        "How can we improve factory logistics?",
+        "How do we measure the value?",
+        "Create a phased roadmap"
+      ],
+      "supportingIds": ["manufacturing-industry", "digital-twin-leader", "digital-twindex", "manufacturing-operations-leader"]
+    },
+    "careers": {
+      "pattern": "career|job|skills|vacanc|work at tcs|life at tcs|roles",
+      "railTitle": "Careers at TCS",
+      "answer": "## Careers at TCS\nTCS offers roles in technology, consulting and business across more than 50 countries, with learning built into every career.\n\n- Find open roles by location and skill\n- Build skills with TCS learning programmes\n- Read stories of life at TCS\n\nWhat would you like to know?",
+      "refinements": [
+        "How do I find roles that fit me?",
+        "How can I build my skills?",
+        "Tell me about careers in AI and cloud",
+        "What is life at TCS like?"
+      ],
+      "supportingIds": ["careers-cloud", "careers-culture", "careers-inclusion"]
+    },
+    "investors": {
+      "pattern": "invest|shareholder|financial results|annual report",
+      "railTitle": "For investors",
+      "answer": "## Information for investors\nThe latest financial results, annual reports and shareholder services are in the investor section.\n\n- Quarterly and annual results\n- Reports, filings and presentations\n- Shareholder services and contacts",
+      "refinements": [
+        "Show me the latest financial results",
+        "Where are the shareholder resources?",
+        "Tell me about your capabilities",
+        "Speak to an expert"
+      ],
+      "supportingIds": ["investors-home", "investors-financials", "investors-resources"]
+    },
+    "general": {
+      "pattern": "",
+      "railTitle": "You may also like",
+      "answer": "## How TCS can help\nTCS partners with organisations to build what's next with AI, cloud and industry expertise.\n\n- **AI and data:** from foundations to agentic AI at scale\n- **Cloud modernisation:** faster, more resilient platforms\n- **Industry expertise:** solutions shaped by each industry\n\nAsk a follow-up, or choose a topic below.",
+      "refinements": [
+        "How can AI and data help us?",
+        "How can TCS help modernise our cloud?",
+        "Show me industry examples",
+        "Create a phased roadmap"
+      ],
+      "supportingIds": ["ai-data-services", "cloud-services", "ai-trend-study", "manufacturing-industry"]
+    }
+  },
+  "journeys": {
+    "banking-capabilities": {
+      "topic": "banking",
+      "pattern": "capabilit|tell me about|overview|what (?:can|do|does)",
+      "railTitle": "Further reading",
+      "answer": "## Overview\nTCS works with banks around the world to modernise their core, put data and AI to work responsibly and give customers seamless experiences.\n\n## Forces shaping banking\n- **Agentic AI** is changing how work gets done, from servicing to compliance\n- **Regulation** keeps raising the bar for resilience, data and conduct\n- **Customer expectations** are set by the best digital experiences anywhere\n\n## Segments we serve\n- Retail and consumer banking\n- Commercial and corporate banking\n- Payments and cards\n- Wealth and asset management\n\n## Where to start\nStart where value and risk are clearest: a focused use case with a measurable outcome, then scale what works.",
+      "refinements": [
+        "How can we adopt agentic AI in retail banking?",
+        "Show me the lowest risk use cases",
+        "Focus on UK regulation",
+        "Create a phased roadmap"
+      ],
+      "supportingIds": ["banking-industry", "banking-commercial-blog", "ai-genai-leader", "ai-europe-leader", "gemini-centre", "upm-it-transformation", "cloud-security-leader", "ai-trend-study"]
+    }
+  }
+}

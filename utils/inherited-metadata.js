@@ -10,7 +10,7 @@
  * the browser session (a changed parent property shows in a new session).
  */
 import { getMetadata } from '../scripts/aem.js';
-import { getParentPages } from './site.js';
+import { getParentPages, pagePath } from './site.js';
 
 /** the metadata names that are inherited: Navigation, Footer and 404 Page */
 export const INHERITED_METADATA = ['nav', 'footer', 'error-page'];
@@ -62,6 +62,11 @@ function loadPageMetadata(url) {
 export async function getInheritedMetadata(name) {
   const own = getMetadata(name);
   if (own) return own;
-  const parents = await Promise.all(getParentPages().map(loadPageMetadata));
+  // a helper page standing for another page (the Canvas answers page, utils/site.js pagePath)
+  // takes that page's own value first, then its parents'
+  const context = pagePath();
+  const sources = getParentPages();
+  if (context !== window.location.pathname) sources.unshift(context);
+  const parents = await Promise.all(sources.map(loadPageMetadata));
   return parents.find((values) => values[name])?.[name] || '';
 }
