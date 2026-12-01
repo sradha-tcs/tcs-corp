@@ -282,6 +282,7 @@ Nothing in the content, the models or the site configuration depends on this cha
 
 ## Related
 
+- [martech-implementation-guide.md](./martech-implementation-guide.md): the step-by-step implementation with the code of every module and change
 - [data-layer-and-analytics.md](./data-layer-and-analytics.md): the data layer, ids, privacy, XDM mapping and Web SDK bridge
 - [decision-log.md](./decision-log.md): KB-D-074 (data layer and Web SDK readiness), KB-D-079 (MarTech facade, Proposed), KB-D-064 (EDAM not adopted), KB-D-001 (code structure)
 - [security-privacy-consent.md](./security-privacy-consent.md), [personalization.md](./personalization.md), [performance.md](./performance.md)

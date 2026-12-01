@@ -55,6 +55,7 @@ Developers, technical leads, solution and enterprise architects, content authors
 | [accessibility.md](./accessibility.md) | Accessibility standard, behaviour by component, responsibilities, definition of done, evidence | Everyone |
 | [data-layer-and-analytics.md](./data-layer-and-analytics.md) | The Adobe Client Data Layer as implemented; the planned Tags / Web SDK path (not configured) | Analytics engineers, developers |
 | [martech-implementation.md](./martech-implementation.md) | The MarTech tracking layer `scripts/martech/`: architecture, event catalog, tracking matrix, block-wise tracking, Analytics and SDR mapping, tests, rollback | Analytics and MarTech engineers, architects |
+| [martech-implementation-guide.md](./martech-implementation-guide.md) | Step-by-step implementation of the MarTech layer: files modified, the code of every module, the changes to existing files, commands, browser checks, publishing, rollback | Developers, MarTech engineers, reviewers |
 | [personalization.md](./personalization.md) | The verified state (none implemented) and the requirements for a future implementation | Personalization engineers, architects |
 | [indexing-and-search.md](./indexing-and-search.md) | The query index, the blocks that use it, the sitemap, reindexing | Developers, admins |
 | [performance.md](./performance.md) | NFRs, measured evidence, loading, preloading, images, fonts, layout shift, validation | Developers, QA |

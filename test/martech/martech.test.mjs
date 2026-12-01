@@ -95,7 +95,7 @@ describe('assetTracking', () => {
     assert.equal(assetTypeOf('/en/about'), '');
   });
   it('recognises OpenAPI, Dynamic Media, DAM and media bus assets', () => {
-    assert.deepEqual(assetContext('https://delivery-p1-e2.adobeaemcloud.com/adobe/assets/urn:aaid:aem:1234/original/as/annual-report.pdf', ORIGIN), {
+    assert.deepEqual(assetContext('https://delivery.example.com/adobe/assets/urn:aaid:aem:1234/original/as/annual-report.pdf', ORIGIN), {
       assetType: 'pdf', assetName: 'annual-report.pdf', assetSource: 'openapi', assetId: 'urn:aaid:aem:1234',
     });
     assert.equal(assetContext('https://s7.example.net/is/image/tcs/hero', ORIGIN).assetSource, 'dynamic-media');

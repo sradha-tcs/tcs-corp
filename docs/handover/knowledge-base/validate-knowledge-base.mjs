@@ -24,7 +24,7 @@ const ROOT = resolve(KB, '../../..');
 export const TOPICS = ['project-overview', 'repository-structure', 'architecture',
   'content-architecture', 'authoring', 'blocks', 'universal-editor', 'decorators-and-utilities',
   'design-system', 'accessibility', 'data-layer-and-analytics', 'personalization',
-  'indexing-and-search', 'performance', 'security-privacy-consent', 'development-standards',
+  'martech-implementation', 'martech-implementation-guide', 'indexing-and-search', 'performance', 'security-privacy-consent', 'development-standards',
   'testing-and-quality', 'deployment-and-release', 'administration-and-operations',
   'troubleshooting', 'agent-guidelines', 'decision-log', 'glossary', 'references'];
 const AGENT_FILES = ['agent-instructions', 'copilot-instructions'];
