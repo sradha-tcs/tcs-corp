@@ -5,11 +5,13 @@
  */
 import { getPageLanguage, getPageMetadata, getPageTags } from './metadata.js';
 import { indexRoot, sectionsOf } from './site.js';
+import { referrerOf } from './urls.js';
 
 /**
  * The page context.
  * @returns {Object} pageName, pageURL, pagePath, pageTitle, pageType, template, language, country,
- *   region, siteSection, subSection, contentType, publishDate, authorId, tags
+ *   region, siteSection, subSection, contentType, publishDate, authorId, tags, referrer,
+ *   referrerType
  */
 // eslint-disable-next-line import/prefer-default-export
 export function getPageContext() {
@@ -18,6 +20,7 @@ export function getPageContext() {
   const root = indexRoot(pathname);
   return {
     ...sectionsOf(pathname, root),
+    ...referrerOf(document.referrer, origin),
     pageURL: `${origin}${pathname}`,
     pagePath: pathname,
     pageTitle: metadata.title || document.title,

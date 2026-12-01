@@ -442,6 +442,8 @@ export function renderCardList(block, {
     // the feature is the first card for the data layer, as in the list's state
     feature.dataset.cmpId = cards[0].id;
     feature.dataset.cmpPosition = '1';
+    // the card's content type (not its translated label) for the card clicks (scripts/martech)
+    if (cards[0].contentType) feature.dataset.cmpCategory = cards[0].contentType;
     parts.push(feature);
     listed = cards.slice(1);
     offset = 1;
@@ -460,6 +462,7 @@ export function renderCardList(block, {
     li.dataset.cardId = card.id;
     li.dataset.cmpId = card.id;
     li.dataset.cmpPosition = String(index + 1 + offset);
+    if (card.contentType) li.dataset.cmpCategory = card.contentType;
     li.append(config.displayAsTeaser
       ? renderCard(card, config, { t, level, kind: kindOf(card, config.cardStyle) })
       : renderRow(card, config, { t, level }));

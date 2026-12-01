@@ -35,7 +35,7 @@ Developers, technical leads, solution and enterprise architects, content authors
 | Solution Architect | [project-overview](./project-overview.md) → [architecture](./architecture.md) → [content-architecture](./content-architecture.md) → [data-layer-and-analytics](./data-layer-and-analytics.md) → [personalization](./personalization.md) → [security-privacy-consent](./security-privacy-consent.md) → [performance](./performance.md) → [decision-log](./decision-log.md) |
 | QA Engineer | [testing-and-quality](./testing-and-quality.md) → [accessibility](./accessibility.md) → [performance](./performance.md) → [blocks](./blocks.md) (and the QA section of each block README) → [troubleshooting](./troubleshooting.md) |
 | AMS / Support Engineer | [administration-and-operations](./administration-and-operations.md) → [troubleshooting](./troubleshooting.md) → [deployment-and-release](./deployment-and-release.md) → [indexing-and-search](./indexing-and-search.md) → [architecture](./architecture.md) |
-| Analytics Engineer | [data-layer-and-analytics](./data-layer-and-analytics.md) → [security-privacy-consent](./security-privacy-consent.md) → [personalization](./personalization.md) → the Data Layer section of each block README |
+| Analytics Engineer | [data-layer-and-analytics](./data-layer-and-analytics.md) → [martech-implementation](./martech-implementation.md) → [security-privacy-consent](./security-privacy-consent.md) → [personalization](./personalization.md) → the Data Layer section of each block README |
 | Personalization Engineer | [personalization](./personalization.md) → [data-layer-and-analytics](./data-layer-and-analytics.md) → [content-architecture](./content-architecture.md) (metadata) → [performance](./performance.md) → [decision-log](./decision-log.md) |
 | AI / Coding Agent | [agent-guidelines](./agent-guidelines.md) → this page → the topic pages of the task → the README of every affected block → [AGENTS.md](../../../AGENTS.md) → [decision-log](./decision-log.md) |
 
@@ -54,6 +54,7 @@ Developers, technical leads, solution and enterprise architects, content authors
 | [design-system.md](./design-system.md) | Figma relationship, tokens, typography, colours, spacing, breakpoints, motion, themes | Designers, developers |
 | [accessibility.md](./accessibility.md) | Accessibility standard, behaviour by component, responsibilities, definition of done, evidence | Everyone |
 | [data-layer-and-analytics.md](./data-layer-and-analytics.md) | The Adobe Client Data Layer as implemented; the planned Tags / Web SDK path (not configured) | Analytics engineers, developers |
+| [martech-implementation.md](./martech-implementation.md) | The MarTech tracking layer `scripts/martech/`: architecture, event catalog, tracking matrix, block-wise tracking, Analytics and SDR mapping, tests, rollback | Analytics and MarTech engineers, architects |
 | [personalization.md](./personalization.md) | The verified state (none implemented) and the requirements for a future implementation | Personalization engineers, architects |
 | [indexing-and-search.md](./indexing-and-search.md) | The query index, the blocks that use it, the sitemap, reindexing | Developers, admins |
 | [performance.md](./performance.md) | NFRs, measured evidence, loading, preloading, images, fonts, layout shift, validation | Developers, QA |

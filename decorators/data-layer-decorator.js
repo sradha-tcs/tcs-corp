@@ -37,6 +37,33 @@ const hash = (value) => {
 const text = (el) => (el?.getAttribute?.('aria-label') || el?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100);
 const tracked = (el) => !el.closest('[data-analytics="off"]');
 
+/**
+ * Context providers (scripts/martech): more flat eventInfo fields for the events these listeners
+ * push, so the MarTech modules describe an interaction without listening to it a second time.
+ * Kinds: click (el, link), media (media element, event type), formResult (form element, detail).
+ */
+const providers = { click: [], media: [], formResult: [] };
+
+/**
+ * Adds a context provider: a function returning more eventInfo fields (flat) for an event kind.
+ * The listener's own fields win over a provider's; a provider that throws is ignored.
+ * @param {'click'|'media'|'formResult'} kind
+ * @param {Function} provider
+ */
+export function addEventContext(kind, provider) {
+  if (providers[kind] && typeof provider === 'function' && !providers[kind].includes(provider)) {
+    providers[kind].push(provider);
+  }
+}
+
+const contextOf = (kind, ...args) => providers[kind].reduce((info, provider) => {
+  try {
+    return { ...info, ...(provider(...args) || {}) };
+  } catch {
+    return info;
+  }
+}, {});
+
 /** the block element of an element (its .block, or the header / footer) */
 const blockOf = (el) => el.closest('.block');
 const nameOf = (block) => block.dataset.blockName || block.classList[0] || 'block';
@@ -75,12 +102,22 @@ export function trackPage() {
         contentType: context.contentType || undefined,
         publishDate: context.publishDate || undefined,
         authorId: context.authorId || undefined,
+        referrer: context.referrer || undefined,
+        referrerType: context.referrerType,
         schemaVersion: SCHEMA_VERSION,
       },
     },
   });
-  // the page view, once, after its state (Tags / the Web SDK bridge send it)
-  pushDataLayerEvent('page:view', { pageName: context.pageName }, `page.${pageId}`);
+  // the page view, once, after its state (Tags / the Web SDK bridge send it); the page load
+  // fields again for rules that read the event only
+  pushDataLayerEvent('page:view', {
+    pageName: context.pageName,
+    pageURL: context.pageURL,
+    pageType: context.pageType || undefined,
+    language: context.language,
+    referrer: context.referrer || undefined,
+    referrerType: context.referrerType,
+  }, `page.${pageId}`);
   return pageId;
 }
 
@@ -143,6 +180,8 @@ function onClick(e) {
   // mail and phone links: their kind, not the address (personal data)
   const contact = a ? contactLinkKind(a.getAttribute('href')) : '';
   pushComponentEvent('cmp:click', componentOf(el), {
+    // contact links: no provider fields (they could carry the address)
+    ...(contact ? {} : contextOf('click', el, a)),
     interaction: el.dataset.cmpInteraction || contact || (a ? 'link' : 'button'),
     'dc:title': contact || text(el),
     'xdm:linkURL': contact ? `${a.protocol}` : a?.href || undefined,
@@ -178,6 +217,7 @@ function onMedia(e) {
     return;
   }
   pushComponentEvent('cmp:media', componentOf(media), {
+    ...contextOf('media', media, e.type),
     interaction: e.type,
     'xdm:mediaURL': media.currentSrc || undefined,
     position: Math.round(media.currentTime),
@@ -251,6 +291,7 @@ function onFormResult(e) {
   if (!(el instanceof Element) || !blockOf(el) || !tracked(el)) return;
   const { ok, reason } = e.detail || {};
   pushComponentEvent(ok ? 'cmp:formSuccess' : 'cmp:formError', componentOf(el), {
+    ...contextOf('formResult', el, e.detail || {}),
     value: ok ? undefined : String(reason || 'error').slice(0, 50),
   });
 }
@@ -269,7 +310,10 @@ function onTimeUpdate(e) {
   [25, 50, 75].filter((mark) => percent >= mark && !seen.done.has(mark)).forEach((mark) => {
     seen.done.add(mark);
     pushComponentEvent('cmp:mediaProgress', componentOf(media), {
-      interaction: 'progress', value: String(mark), 'xdm:mediaURL': media.currentSrc || undefined,
+      ...contextOf('media', media, 'progress'),
+      interaction: 'progress',
+      value: String(mark),
+      'xdm:mediaURL': media.currentSrc || undefined,
     });
   });
 }

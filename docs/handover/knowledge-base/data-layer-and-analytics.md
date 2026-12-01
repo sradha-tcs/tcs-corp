@@ -28,6 +28,7 @@ This file describes the analytics foundation that is implemented in the reposito
 | Consent management platform, visitor identity | Not implemented | — |
 | Personalized impressions | None (no personalization runtime) | [Personalization](./personalization.md) |
 | Real User Monitoring (RUM, including the 404 checkpoint) | Active (platform) | `scripts/aem.js` `sampleRUM`, `404.html` |
+| MarTech context fields (link category, CTA, navigation, footer, card, asset, media milestone), `cmp:formField`, `app:error` for API and asset failures, the page referrer (KB-D-079, Proposed) | Active (local, 1 December 2026) | `scripts/martech/` ([martech-implementation.md](./martech-implementation.md)) |
 
 Nothing is sent to an analytics server by project code today: the data layer lives only in the visitor's browser until a tag manager processes it. RUM (`sampleRUM`, part of the Edge Delivery library) is the only measurement that leaves the page.
 
@@ -68,12 +69,13 @@ flowchart LR
 | [`utils/privacy.js`](../../../utils/privacy.js) | `redactSearchTerm(value)` | Data minimisation of search terms |
 | [`utils/viewport.js`](../../../utils/viewport.js) | `currentBreakpoint()` | `breakpoint` of clicks: `mobile` (< 600px), `tablet` (600–1199px), `desktop` (>= 1200px) |
 | [`utils/metadata.js`](../../../utils/metadata.js) | `getPageMetadata()`, `getPageLanguage()`, `getPageTags()` | Page entry values |
+| [`scripts/martech/`](../../../scripts/martech/datalayer.js) | `initDataLayer()` and the tracking modules | Started by `scripts.js` instead of `trackInteractions()`: adds context fields to the decorator's events through `addEventContext`, form field and error tracking ([martech-implementation.md](./martech-implementation.md)) |
 
 ## When entries are pushed
 
 | Phase (`scripts/scripts.js`) | Call | What is pushed |
 | --- | --- | --- |
-| Lazy, start of `loadLazy` (right after the first section is shown) | `trackInteractions()` (the decorator imported on demand) | The page entry; the document listeners start (since 28 November 2026; before, at the start of `loadEager`). A Tabs or Carousel block of the first section may push its first `cmp:show` just before it |
+| Lazy, start of `loadLazy` (right after the first section is shown) | `initDataLayer()` (`scripts/martech/datalayer.js`, imported on demand; it calls the decorator's `trackInteractions()`) | The page entry; the document listeners start (since 28 November 2026; before, at the start of `loadEager`). A Tabs or Carousel block of the first section may push its first `cmp:show` just before it |
 | Eager and lazy, while blocks decorate | `trackCardList`, Separator, Tabs | List / Cards (and their cards), Separator (when its Analytics is on), tab panels |
 | Lazy, after `loadMainSections(main)` | `trackBlocks(main)` | One entry for every block in `main` not yet tracked |
 | Skeleton removed (List, Filter List) | `trackBlocks(block.parentElement)` | The block once it has rendered, not its skeleton |
@@ -250,7 +252,7 @@ Every event keeps the Core Components form (`{ event, eventInfo }`) and gets, fr
 
 Rules: names are `namespace:name` with the namespaces `page`, `cmp`, `consent`, `app` (`validateDataLayerEvent`; an invalid event isn't pushed); empty values are dropped and e-mail addresses and international phone numbers in free text are replaced (`sanitizeDataLayerPayload`, `utils/privacy.js` `redactPersonalData`; URL fields are kept); the same event with the same fields within 50 ms is a duplicate dispatch and isn't pushed (`isDuplicateEvent`). `pushDataLayerEvent(event, info, path)` is the one entry point; `pushComponentEvent(event, id, info)` and `pushPersonalizationEvent(kind, id, decision)` call it. `?dldebug` in the URL (or `localStorage['dl-debug'] = '1'`) logs every entry and every rejected one.
 
-The page entry has, besides the Core Components fields, the page context of `utils/page-context.js` `getPageContext()`: `pageName` (`{root}:{section}:…`), `pageURL` (no query string or fragment), `siteSection`, `subSection`, `country`, `region`, `contentType`, `publishDate`, `authorId` (an id, never a name) and `schemaVersion`. `getComponentContext(el)` (`decorators/data-layer-decorator.js`) gives `componentId` (data-cmp-id, the Anchor ID or `{block}-{n}`, never visible text), `componentName`, `componentType`, `componentPosition`.
+The page entry has, besides the Core Components fields, the page context of `utils/page-context.js` `getPageContext()`: `pageName` (`{root}:{section}:…`), `pageURL` (no query string or fragment), `siteSection`, `subSection`, `country`, `region`, `contentType`, `publishDate`, `authorId` (an id, never a name), `referrer` (no query string or fragment) and `referrerType` (`internal`, `external`, `direct`) and `schemaVersion`; `page:view` repeats pageName, pageURL, pageType, language, referrer and referrerType. The MarTech modules add flat context fields to `cmp:click`, `cmp:media`, `cmp:mediaProgress` and `cmp:formError` ([martech-implementation.md](./martech-implementation.md#data-layer-schema)). `getComponentContext(el)` (`decorators/data-layer-decorator.js`) gives `componentId` (data-cmp-id, the Anchor ID or `{block}-{n}`, never visible text), `componentName`, `componentType`, `componentPosition`.
 
 ### Events
 
@@ -267,7 +269,8 @@ The page entry has, besides the Core Components fields, the page context of `uti
 | `cmp:media` / `cmp:mediaProgress` | play, pause, ended / 25, 50, 75% | `interaction`, `value`, `xdm:mediaURL`, `position` | decorator | analytics | `tcs.media` / `tcs.mediaProgress` | Analytics, CJA |
 | `cmp:personalizationDisplay` / `cmp:personalizationClick` | an offer shown / clicked (interface, no caller yet) | `decisionScope`, `activityId`, `experienceId` | `pushPersonalizationEvent` | personalization | `decisioning.propositionDisplay` / `…Interact` | Target, AJO |
 | `consent:update` | the CMP reports a change (also a withdrawal) | `analytics`, `personalization`, `marketing` | `utils/consent.js` `updateConsent` | essential | none (Web SDK `setConsent`) | Web SDK |
-| `app:error` | script error or unhandled rejection (at most 5 a page) | `interaction` (script / promise), `value` (error name), `dc:title` (message without query), `source` | decorator | analytics | `tcs.applicationError` | CJA, operations |
+| `app:error` | script error or unhandled rejection (at most 5 a page); failed own request (`api`) or asset (`asset`), at most 5 each (scripts/martech) | `interaction` (script / promise / api / asset), `value` (error name, HTTP status, `network` or element), `dc:title` (message without query), `source` | decorator, `scripts/martech/errorTracking.js` | analytics | `tcs.applicationError` | CJA, operations |
+| `cmp:formField` | first completed change of each form field (scripts/martech) | `fieldName`, `fieldType` (never the value), `dc:title` | `scripts/martech/formTracking.js` | analytics | `tcs.formFieldInteraction` | CJA |
 
 Example (`cmp:click`):
 
@@ -345,6 +348,7 @@ Manual test cases (page entry, 3-second component entries, link / download / exi
 
 ## Related
 
+- [MarTech implementation](./martech-implementation.md): `scripts/martech/`, event catalog, tracking matrix, Analytics and SDR mapping
 - [Architecture](./architecture.md), [Blocks](./blocks.md), [Indexing and search](./indexing-and-search.md), [Decision log](./decision-log.md)
 - [Personalization](./personalization.md)
 - [Security, privacy and consent](./security-privacy-consent.md)

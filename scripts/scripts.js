@@ -539,7 +539,8 @@ function prefetchData(main) {
  */
 let dataLayer = null;
 const loadDataLayer = () => {
-  dataLayer ||= import('../decorators/data-layer-decorator.js');
+  // the MarTech foundation (scripts/martech): the data layer decorator with the tracking modules
+  dataLayer ||= import('./martech/datalayer.js');
   return dataLayer;
 };
 
@@ -648,7 +649,7 @@ async function loadLazy(doc) {
   // the SEO / social head tags and the data layer (page entry, interactions): right after the
   // first section is shown, not before it
   import('../decorators/seo-decorator.js').then(({ decorateHead }) => decorateHead());
-  loadDataLayer().then(({ trackInteractions }) => trackInteractions());
+  loadDataLayer().then(({ initDataLayer }) => initDataLayer());
   autolinkModals(doc);
   const main = doc.querySelector('main');
   // the modules of the other blocks, the header and footer and the blocks of their fragments

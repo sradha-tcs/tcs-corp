@@ -24,7 +24,7 @@ const EVENT_NAME = /^[a-z]+:[a-zA-Z]+$/;
 /** the namespaces of the data layer events */
 export const EVENT_NAMESPACES = ['page', 'cmp', 'consent', 'app'];
 /** fields whose value is an address, never redacted (their personal parts are left out upstream) */
-const URL_FIELDS = new Set(['path', 'xdm:linkURL', 'xdm:mediaURL', 'repo:path', 'pageURL']);
+const URL_FIELDS = new Set(['path', 'xdm:linkURL', 'xdm:mediaURL', 'repo:path', 'pageURL', 'referrer', 'source']);
 /** the same event (name and fields) within this time is a duplicate dispatch */
 const DUPLICATE_MS = 50;
 

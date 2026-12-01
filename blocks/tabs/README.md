@@ -824,7 +824,7 @@ blocks/tabs/
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `tabs.js`: { isOn, normalizeKey, textOf } |
 | [`blocks/fragment/fragment.js`](../../blocks/fragment/fragment.js) | — | `tabs.js`: { loadFragment } |
 | [`blocks/tab/tab.js`](../../blocks/tab/tab.js) | — | `tabs.js`: { readTab } |
-| [`utils/urls.js`](../../utils/urls.js) | `toSitePath` (AEM content paths to published paths, e.g. `/content/tcs-corp/de/de-de/x.html` → `/de-de/x`); `safeDecode` (decodeURIComponent that never throws) | `tabs.js`: { safeDecode } |
+| [`utils/urls.js`](../../utils/urls.js) | `toSitePath` (AEM content paths to published paths, e.g. `/content/tcs-corp/de/de-de/x.html` → `/de-de/x`); `safeDecode` (decodeURIComponent that never throws); `referrerOf` (a referrer without query string or fragment,  | `tabs.js`: { safeDecode } |
 
 <!-- END GENERATED: files -->
 

@@ -34,7 +34,7 @@ checks) live in [`../utils`](../utils/README.md).
 | `contact-list-decorator.js` | `buildContactList` (contacts, each with its heading and its mail / phone links one below the other, or its `people`: name and description above each person's links; the links carry `data-cmp-interaction` email / phone) | media-contacts, conf-med-cont |
 | `a11y-decorator.js` | `hideVisually`, `createHiddenText` (with `.visually-hidden` in `styles/styles.css`); `addSkipLink` (the "Skip to main content" link, WCAG 2.4.1) | teaser, image-collage, testimonial, conversation-canvas, link decorator |
 | `block-options-decorator.js` | `applyBlockOptions` (the Additional tab of every block dialog: an `anchor-…` class becomes the block's id, unique on the page; Hide block, padding and margin are classes styled in `styles/styles.css`) | `scripts.js` (`decorateMain`), `editor-support.js` |
-| `data-layer-decorator.js` | `trackPage`, `trackBlocks`, `trackInteractions`, `componentIdOf` (Adobe Client Data Layer for every block, Core Components schema, read by Adobe Tags / Web SDK; see "Data layer" below); `getComponentContext`; events page:view, cmp:formStart / formSuccess / formError (form:result), cmp:mediaProgress, app:error (KB-D-074) | `scripts.js`, list, modal |
+| `data-layer-decorator.js` | `trackPage`, `trackBlocks`, `trackInteractions`, `componentIdOf` (Adobe Client Data Layer for every block, Core Components schema, read by Adobe Tags / Web SDK; see "Data layer" below); `getComponentContext`; events page:view, cmp:formStart / formSuccess / formError (form:result), cmp:mediaProgress, app:error (KB-D-074); `addEventContext(kind, provider)` (more flat eventInfo fields for click, media and formResult events from the MarTech modules, KB-D-079) | `scripts/martech/` (started from `scripts.js`), list, modal |
 | `structured-data-decorator.js` | default `addArticleStructuredData` (the page's schema.org JSON-LD in the head, from its metadata) | article, blog and press-release templates |
 
 ## Data layer
@@ -58,6 +58,10 @@ code:
   - `cmp:show` / `cmp:hide`: accordion items, tabs, carousel slides, modals
   - `cmp:media`: play, pause and ended of videos (not muted background loops)
   - `cmp:search` (`xdm:searchTerm`) and `cmp:submit` (field names only, never values)
+- **Context providers** (`addEventContext`): `scripts/martech/` adds flat fields to the events
+  these listeners push (link category, CTA, navigation, footer, card, asset, media milestone,
+  invalid fields) without a listener of its own; the listener's fields win, a provider that
+  throws is ignored, contact links get none (docs/handover/knowledge-base/martech-implementation.md)
   - `cmp:change`: controls with `data-cmp-interaction` (e.g. filters)
 - `data-analytics="off"` on a block turns its tracking off (e.g. a Separator with Analytics
   off); `"custom"` means the block pushes its own component state (List, Separator); their
