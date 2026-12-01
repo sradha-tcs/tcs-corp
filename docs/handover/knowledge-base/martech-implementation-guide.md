@@ -1538,6 +1538,7 @@ loadDataLayer().then(({ trackInteractions }) => trackInteractions());
 ## Related
 
 - [martech-implementation.md](./martech-implementation.md): architecture, schema, event catalog, tracking matrix, block-wise tracking, Analytics and SDR mapping, risks, recommendations, onboarding
+- PDF versions: [martech-implementation-guide.pdf](./pdf/martech-implementation-guide.pdf), [martech-implementation.pdf](./pdf/martech-implementation.pdf) (generated from these pages on 1 December 2026; regenerate them when the pages change)
 - [data-layer-and-analytics.md](./data-layer-and-analytics.md): the data layer the MarTech layer builds on
 - [decision-log.md](./decision-log.md): KB-D-079 (Proposed), KB-D-074, KB-D-001
 - [testing-and-quality.md](./testing-and-quality.md), [deployment-and-release.md](./deployment-and-release.md)
