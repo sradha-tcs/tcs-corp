@@ -144,13 +144,13 @@ Annotations:
 A = Canvas Style
 B = Floating journey
 C = Quick actions
-D = BG Style
-E = BG Background Image
-F = Icon
-G = Icon Alt Text
-H = Eyebrow
-I = Title
-J = Title Type
+D = Glow
+E = BG Style
+F = BG Background Image
+G = Icon
+H = Icon Alt Text
+I = Eyebrow
+J = Title
 ```
 
 ```text
@@ -356,6 +356,7 @@ Model `conversation-canvas`; template name "Conversation Canvas" (the block clas
 | Canvas Style | `classes` | select | No | "" | Default (""), Primary (sticky) (`primary`), Secondary (`secondary`) | Default: the ask-us panel (title, text, search row, quick actions). Primary (sticky): only a search and site navigation dock, floating at the bottom of the window from the top of the page to the footer. Secondary: the topic exploration panel (Default with the glows reversed and suggestion filters a script can fill). | secondary |
 | Floating journey | `classes_journey` | select | No | "" | Floats and docks (""), Stays in place (`nofloat`) | Default and Secondary. Floats and docks: the search row stays in place, floats once scrolled past and lands on the next Canvas, until the footer Canvas. Stays in place: the row never floats; a floating row lands on it while it is on screen. The footer Canvas never floats; Primary always floats. Shown when `classes` is not `primary`. Delivered as a block class. | nofloat |
 | Quick actions | `classes_actions` | select | No | "" | Auto (""), Pills (`action-pills`), Buttons (`action-buttons`) | How the button items look. Auto: pills in page sections, buttons in the footer (Figma). Pills: filter-tag pills without arrows. Buttons: as each item is authored (view and type). Shown when `classes` is not `primary`. Delivered as a block class. | action-pills |
+| Glow | `classes_glow` | select | No | "" | Twin comets (""), Long and soft (`glow-long-and-soft`), Short and Sharp (`glow-short-and-sharp`), Four lobes (`glow-four-lobes`), Fat head comet (`glow-fat-head-comet`), Wide halo (`glow-wide-halo`), Slow breathing (`glow-slow-breathing`), Blue only (`glow-blue-only`) | The glow animation of the search bar and the pills (#0076DF and #F5A623 at 30%): on hover on desktop, on click on tablet and mobile. Twin comets: 4.5s, even taper, long blue-to-yellow glow, standard ease. Long and soft: 6s, very long glow, wide halo, gentle ease. Short and Sharp: 4s, shorter glow, tight blur, strong ease. Four lobes: 5s, four glows, four eased quarter-turns. Fat head comet: 6s, fat front and a long thin tail. Wide halo: 5s, very soft and wide, low opacity. Slow breathing: 8s, longest and gentlest. Blue only: 4.5s, single blue glow. Delivered as a block class. | — |
 | BG Style | `bgStyle` | select | No | `default` | Default (`default`), Dark (Primary) (`dark`) | Shown when `classes` is `primary`. | default |
 | BG Background Image | `backgroundImage` | reference | No | — | — | — | /content/dam/tcs-corp/home/home-hero-background.jpg |
 | Icon | `icon` | reference | No | — | — | — | /content/dam/tcs-corp/block-library/icons/chat-icon.svg |
@@ -419,12 +420,14 @@ Notes the tables can't show:
 | Canvas Style | Default / Primary (sticky) / Secondary | The variation (block class `primary` / `secondary`) |
 | Floating journey (`classes_journey`, Default and Secondary only) | Floats and docks (default) / Stays in place (`nofloat`) | Stays in place: a stop of the journey whose own row never floats; a floating row lands on it while it's on screen (the previous row floats on after it). `decorative` (no longer offered) is read as Stays in place. Primary always floats |
 | Quick actions (`classes_actions`) | Auto (default) / Pills (`action-pills`) / Buttons (`action-buttons`) | How the button items look. Auto: pills in page sections (`main`), buttons elsewhere (footer, header). Pills: filter-tag pills without arrows. Buttons: as each item is authored (view and type) |
+| Glow (`classes_glow`) | Twin comets (default) / Long and soft (`glow-long-and-soft`) / Short and Sharp (`glow-short-and-sharp`) / Four lobes (`glow-four-lobes`) / Fat head comet (`glow-fat-head-comet`) / Wide halo (`glow-wide-halo`) / Slow breathing (`glow-slow-breathing`) / Blue only (`glow-blue-only`) | The focused state of the search bar and the quick action pills: a glow of `#0076DF` and `#F5A623` at 30% turning around them. Desktop (from 1200px, with a pointer that hovers): on hover only. Tablet and mobile: the bar while it has the focus (tapped), a pill for one turn after a tap. Twin comets 4.5s, even taper, long blue to yellow glow, standard ease; Long and soft 6s, very long glow, wide halo, gentle ease; Short and Sharp 4s, shorter glow, tight blur, strong ease; Four lobes 5s, four glows, four eased quarter turns; Fat head comet 6s, fat front, long thin tail; Wide halo 5s, very soft and wide, low opacity; Slow breathing 8s, the longest and gentlest (it also breathes); Blue only 4.5s, a single blue glow. Reduced motion: the glow shows without turning |
 | BG Style | Default / Dark (Primary) | Adds `conversation-canvas-bg-{value}`; only the Primary dock has Dark styles |
 | Navigation style (`classes_navstyle`) | Pills / Text links | Primary dock navigation only |
 
 - **Title** always renders as an H2 (`h2.conversation-canvas-title`); Title Type only changes its size (Bigger: 2.75rem / 4rem / 6rem below 600px / from 600px / from 1200px; Medium: 1.75rem / 2rem / 2.5rem; Default: 2.5rem / 3.125rem / 4rem).
 - **Icon Alt Text** and **Search bar audio icon alt text** collapse into their images (field collapse); the block reads the image's alt (and a separate row when present). The audio alt text names the voice button (fallback placeholder `searchByVoice`); the audio icon itself is decorative.
 - **Search bar water mark** is the input's placeholder and its visually hidden label (fallback `searchPlaceholder`, "Ask us a question").
+- **Default state of the search bar:** the menu button, the field, the voice (mic) icon and the submit button, which shows the search icon (`icons/search.svg`; it was an arrow before).
 - **Search bar button icon type hover text** is the submit button's accessible name and tooltip (fallback `submit`, "Submit").
 - **Search page**: a search opens it with `?q=` and the query, unless a page integration handles the `conversation-canvas:search` event; without either, a status for screen readers says "Search isn’t available yet."
 - **Menu root path** is converted to the published path; empty gives the locale root (e.g. `/de-de`). **Menu depth** 1 to 3 levels below the root.
@@ -589,9 +592,9 @@ Verified from the repository, the published content and Figma *New Screens from 
 | --------- | ----- | ------- | ------------- | ----------------- |
 | Default | Hero (4082:120388), Intelligent Personalisation Block (251:41883), Footer (2496:91965) | Page body, header, footer | Canvas Style Default | Search row docks in place, floats once passed |
 | Secondary | — (repository) | Page body | Canvas Style Secondary | As Default; filter tags by script |
-| Section Canvas | Intelligent Personalisation Block (251:41883), tablet 2313:52736 | Page body (Default / Secondary) | — | From 600px at least 50rem (800px) high, content centred, 1.5rem gutters; from 1200px 10rem / 5rem (160px / 80px) padding; edge to edge in a Full Width section (no rounded corners); search row 37.9375rem (607px) |
+| Section Canvas | Intelligent Personalisation Block (251:41883), tablet 2313:52736 | Page body (Default / Secondary) | — | From 600px at least 50rem (800px) high, content centred, 1.5rem gutters; from 1200px 10rem / 5rem (160px / 80px) padding; edge to edge in a Full Width section (no rounded corners); search bar 37.5rem desktop, 42.1875rem tablet |
 | Quick actions | Filter tag (state-5-pills, 251:41883); Footer CTA buttons (2496:91965) | Page body / footer | Quick actions (`classes_actions`) | Auto: pills in page sections (0.75rem 2rem padding, 1px `--color-border-default`, 1.125rem medium, no arrow, 0.75rem apart, at most 56.25rem wide), buttons in the footer |
-| Floating search row | Floating menu (4308:42483): 59px menu button, 2px `#494c4d` outline, 60% white pill; 607×72 desktop, 463×72 tablet | Any Default / Secondary | — | The floating presentation of the owner row: 28.9375rem (463px) wide below 1200px, 37.9375rem (607px) from 1200px, never wider than the window minus 1.5rem gutters; it changes width as it floats and lands on tablet |
+| Floating search row | Floating menu (4308:42483): 59px menu button, 2px `#494c4d` outline, 60% white pill; 607×72 desktop, 463×72 tablet | Any Default / Secondary | — | The floating presentation of the owner row: the search bar 33.75rem wide from 1200px (37.5rem in place), 42.1875rem on tablet (as in place, no shrinking), never wider than the window minus 1.5rem gutters |
 | Primary — Pills | Full menu (1124:26210, 1124:26244) | Page body | Canvas Style Primary (sticky), Navigation style Pills | Whole dock floats; docks give way to Canvases in place. From 900px: the 33.125rem (530px) search pill alone (40% white, light outline, light placeholder); first level as pills (0.75rem 2rem, medium), the levels below as text items with the open one filled, their row starting with the menu button (back to the first level; a back arrow deeper down) |
 | Primary — Text links | Full menu – No Pill (1734:31279) | As Primary | Navigation style Text links | Text items; current / open item as filled pill |
 | Primary — Dark | L1 Media & Investors (1734:38272) | As Primary | BG Style Dark (Primary) + Text links | Black fade, `--black-400` pill with `--grey-300` outline, light items |
@@ -705,7 +708,7 @@ Steps: add the block, fill the fields, add two Conversation Canvas Buttons, publ
 - **Floating is visual only:** DOM and reading order never change, nothing is announced while scrolling; the hidden Primary dock is `inert`; the floating row is hidden while the header menu is open.
 - **Announcements:** a visually hidden `role="status"` says "Search isn’t available yet." when a search can't run.
 - **Touch targets:** the menu button is 3.6875rem (59px), navigation items and the back button 3rem (48px), the voice button 2rem (32px). The Primary input keeps 1rem text so iOS Safari doesn't zoom on focus. The floating offset includes `env(safe-area-inset-bottom)`.
-- **Reduced motion:** the float-in animation and dock transitions are off with `prefers-reduced-motion: reduce`; a lift-off from a row in place has no entry animation; the Additional tab animations don't play.
+- **Reduced motion:** the float-in animation, the dock transitions, the bar's width transition and the turning of the glow (it shows still) are off with `prefers-reduced-motion: reduce`; a lift-off from a row in place has no entry animation; the Additional tab animations don't play.
 - **Empty and loading states:** "No pages found" in the menu; skeleton rows / pills while the query index loads for longer than 150ms.
 
 **Author responsibilities:** a meaningful hover text and water mark, alt text only for meaningful icons, readable text over background images, one Canvas question per page.
@@ -743,11 +746,11 @@ This block does not currently expose verified personalization behavior. There is
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
 | Below 600px | Padding 4rem / 1.5rem; title 2.5rem (Bigger 2.75rem, Medium 1.75rem); Primary dock: the 17.5rem search pill only | Background `object-fit: cover`; icon 2.5rem | Floating row 1.25rem above the window bottom (plus safe area), at most the window width minus 1.5rem gutters |
-| 600px and above | Padding 5rem / 2.5rem; a section Canvas (`main`) at least 50rem high, content centred, 1.5rem gutters; title 3.125rem (Bigger 4rem, Medium 2rem) | As below 600px | Floating row 3.875rem above the bottom, 28.9375rem wide |
+| 600px and above | Padding 5rem / 2.5rem; a section Canvas (`main`) at least 50rem high, content centred, 1.5rem gutters; title 3.125rem (Bigger 4rem, Medium 2rem) | As below 600px | Floating row 3.875rem above the bottom; the search bar (Default, Secondary) is 42.1875rem wide (at most the window minus 1.5rem gutters), the same in place, floating and in the footer (no shrinking); the glow shows on the bar while it has the focus and on a pill for one turn after a tap |
 | 900px and above | Primary dock: menu button, 33.125rem search pill, navigation and sub-page panel over a fade (black for Dark); an open panel replaces the search row | As above | Primary navigation, panels and Escape |
-| 1200px and above | Padding 7.5rem / 5rem / 5rem; section Canvas 10rem / 5rem; title 4rem (Bigger 6rem, Medium 2.5rem) | As above | Floating row 3.25rem above the bottom, 37.9375rem wide; the header menu (which hides the journey) exists only below 1200px |
+| 1200px and above | Padding 7.5rem / 5rem / 5rem; section Canvas 10rem / 5rem; title 4rem (Bigger 6rem, Medium 2.5rem) | As above | Floating row 3.25rem above the bottom; the search bar (Default, Secondary) is 37.5rem wide in place (the page hero, page header, a section and the footer) and shrinks to 33.75rem while it floats, easing between the two (0.38s); the glow shows on hover only; the header menu (which hides the journey) exists only below 1200px |
 
-The Primary dock keeps a 1.5rem offset at every width. On tablet the row in place is 37.9375rem (607px) and the floating row 28.9375rem (463px), both from Figma, so it changes width as it floats and lands.
+The Primary dock keeps a 1.5rem offset at every width. The search bar widths (Default and Secondary) are in `conversation-canvas.css` ("search bar widths"); the header Canvas row is as wide as its bar (`blocks/header/header.css`). When the same row starts or stops floating, `canvas-controller.js` `handOver` animates only its position and the bar eases its own width; between two rows (the floating row landing on a section or footer Canvas) it animates the row's width too. Before, the tablet row in place was 37.9375rem and the floating row 28.9375rem, and the desktop row 37.9375rem in place and floating.
 
 ## For Developers
 
@@ -970,6 +973,10 @@ graph LR
 | CONVERSATION-CANVAS-QA-19 | Data layer | Click an action, search "call +44 20 7946 0000" | `cmp:click`; `cmp:search` with `[number]` in the term |
 | CONVERSATION-CANVAS-QA-20 | Layout shift | Scroll past a Canvas | No page movement when the row floats or lands |
 | CONVERSATION-CANVAS-QA-21 | Existing content | Button items of the former shared `button` model | Rendered with their view and type |
+| CONVERSATION-CANVAS-QA-22 | Default state | Any Default or Secondary Canvas | Menu button, field, mic icon and the search icon on the submit button |
+| CONVERSATION-CANVAS-QA-23 | Glow on desktop | Each Glow value, 1440px with a mouse | No glow while idle or focused without the pointer over it; on hover the bar and each pill glow in blue and yellow at 30% with the variant's speed and shape |
+| CONVERSATION-CANVAS-QA-24 | Glow on tablet and mobile | 768px and 390px, touch | Tapping the bar makes it glow while it has the focus; tapping a pill makes it glow for one turn |
+| CONVERSATION-CANVAS-QA-25 | Bar widths | Header Canvas over a page hero or page header, scroll to the footer and back | Desktop: 37.5rem in place (hero, header, sections, footer), 33.75rem while floating, easing both ways without a jump; tablet and mobile: the same width all the way |
 
 Unit tests: `npm test` runs `test/conversation-canvas/canvas-journey.test.mjs` (roles from placement, the journey down and up, every transition of continuous scrolls against `TRANSITIONS`, single owner, HIDDEN, Stays in place (nofloat), Primary, a focused row in place, missing intermediate / footer Canvas, two Canvases on screen, header Canvas with a hero, header Canvas over a hero shorter than the window (docked on the hero at the top, floating as soon as the page scrolls), short page).
 
@@ -1068,3 +1075,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | Header Canvas over a short hero floats as soon as the page scrolls (on tablet and mobile it stayed on the hero until the header bar, so nothing floated while the hero was on screen); the row glides between the hero and the bottom of the window (`glide` in `canvas-controller.js`, Web Animations, not for reduced motion or in the editor); `topInset` removed | KB-D-076 (Proposed), branch Praneeth | 24 November 2026 |
 | — | One row through the whole journey: a row the floating row comes up to is hidden at once (no fade showing two rows); every hand-over (hero, sections, footer, down and up) moves the row now shown from where the previous one was, at its width, instead of a flash (the floating row disappearing while the docked one faded in) or a row coming from the top (the header glide ran when scrolling up from the footer); `handOver` replaces the header-only `glide` | KB-D-076 (Proposed), branch Praneeth | 24 November 2026 |
 | — | The header Canvas rests on the page's opening section (the first section that shows something), not on the first section: pages opening with a hidden Page Header put the row at the top, behind the header (it vanished, or sat at the header, over a Hero or a Teaser); a too short opening section leaves the row at the bottom of the window; the header Canvas stays hidden until the opening section has loaded | KB-D-076 (Proposed), branch Praneeth | 27 November 2026 |
+| — | Search bar default state with the search icon on the submit button (it was an arrow); Glow field (`classes_glow`): the focused state of the search bar and the pills, eight variants (Twin comets, Long and soft, Short and Sharp, Four lobes, Fat head comet, Wide halo, Slow breathing, Blue only), on hover on desktop and on tap on tablet and mobile, the bar solid while it glows; bar widths: desktop 37.5rem in place, 33.75rem floating, tablet 42.1875rem everywhere (no shrinking); the header Canvas row as wide as its bar; `handOver` animates the width only between two rows (the same row docking back jumped to its width at the end); pills no longer clip their content (`overflow: visible`, for the glow) | Design request (screenshots), branch Praneeth, not committed | 1 December 2026 |

@@ -7689,6 +7689,48 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "classes_glow",
+        "label": "Glow",
+        "description": "The glow animation of the search bar and the pills (#0076DF and #F5A623 at 30%): on hover on desktop, on click on tablet and mobile. Twin comets: 4.5s, even taper, long blue-to-yellow glow, standard ease. Long and soft: 6s, very long glow, wide halo, gentle ease. Short and Sharp: 4s, shorter glow, tight blur, strong ease. Four lobes: 5s, four glows, four eased quarter-turns. Fat head comet: 6s, fat front and a long thin tail. Wide halo: 5s, very soft and wide, low opacity. Slow breathing: 8s, longest and gentlest. Blue only: 4.5s, single blue glow.",
+        "value": "",
+        "options": [
+          {
+            "name": "Twin comets",
+            "value": ""
+          },
+          {
+            "name": "Long and soft",
+            "value": "glow-long-and-soft"
+          },
+          {
+            "name": "Short and Sharp",
+            "value": "glow-short-and-sharp"
+          },
+          {
+            "name": "Four lobes",
+            "value": "glow-four-lobes"
+          },
+          {
+            "name": "Fat head comet",
+            "value": "glow-fat-head-comet"
+          },
+          {
+            "name": "Wide halo",
+            "value": "glow-wide-halo"
+          },
+          {
+            "name": "Slow breathing",
+            "value": "glow-slow-breathing"
+          },
+          {
+            "name": "Blue only",
+            "value": "glow-blue-only"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "bgStyle",
         "label": "BG Style",
         "value": "default",

@@ -500,7 +500,7 @@ B = Menu list
 ### Header Canvas
 
 - **Purpose:** the Conversation Canvas of the header (Figma home-desktop 229:15426, home-tablet 671:52732, mobile Ask TCS 1124:27368) at the bottom of the first screen.
-- **Rendering:** nav page sections with a `.conversation-canvas` are moved into `header .nav-canvas`, out of the flow (`position: absolute`) at every width, as high as the page's opening section (the first section that shows something: a hidden Page Header before it is skipped) and at most the window (`--conversation-canvas-first-section-bottom`, written by the Canvas controller; `100dvh` when the opening section is too short for the row below the header bar); on Home (`body.home`) as high as the hero. The row sits the floating offset above the host's bottom (3.25rem desktop, 3.875rem tablet, 1.25rem mobile, plus the safe area), where it floats once the page scrolls (`canvas-journey.js`); search row 28.9375rem (463px) from 600px, 37.9375rem (607px) from 1200px. Hidden until the journey state is set (`html[data-canvas-journey-state]`) and the opening section has loaded (`header[data-canvas-opener-pending]`); only the search row takes pointer events.
+- **Rendering:** nav page sections with a `.conversation-canvas` are moved into `header .nav-canvas`, out of the flow (`position: absolute`) at every width, as high as the page's opening section (the first section that shows something: a hidden Page Header before it is skipped) and at most the window (`--conversation-canvas-first-section-bottom`, written by the Canvas controller; `100dvh` when the opening section is too short for the row below the header bar); on Home (`body.home`) as high as the hero. The row sits the floating offset above the host's bottom (3.25rem desktop, 3.875rem tablet, 1.25rem mobile, plus the safe area), where it floats once the page scrolls (`canvas-journey.js`); the row is as wide as its search bar (Conversation Canvas README, Responsive Behavior: 42.1875rem from 600px; from 1200px 37.5rem in place and 33.75rem while floating). Hidden until the journey state is set (`html[data-canvas-journey-state]`) and the opening section has loaded (`header[data-canvas-opener-pending]`); only the search row takes pointer events.
 - **Data layer:** the Canvas is its own component with its own events.
 
 ```text
@@ -644,8 +644,8 @@ This block does not currently expose verified personalization behavior. There is
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
 | Mobile (< 600px) | Fixed bar 5.625rem (90px), 1rem gutters: TCS logo, TATA logo, menu button | TCS logo 1.2104rem, TATA logo 1.5rem high | Menu button opens the full-screen menu, one level at a time |
-| Tablet (600–1199px) | 5.625rem (90px) bar, as mobile, with 1rem (16px) gutters; header Canvas search row 28.9375rem | TCS 1.9165rem, TATA 2.375rem | As mobile |
-| Desktop (>= 1200px) | Logo bar 7.75rem (124px), 5rem (80px) gutters, not fixed (with a TCS Header: fixed at the top, `blocks/tcs-header`); no menu; over a light hero without a band; header Canvas search row 37.9375rem | TCS 2.175rem, TATA 2.75rem | No menu; crossing 1200px resets the menu state (`matchMedia` change) |
+| Tablet (600–1199px) | 5.625rem (90px) bar, as mobile, with 1rem (16px) gutters; header Canvas search bar 42.1875rem | TCS 1.9165rem, TATA 2.375rem | As mobile |
+| Desktop (>= 1200px) | Logo bar 7.75rem (124px), 5rem (80px) gutters, not fixed (with a TCS Header: fixed at the top, `blocks/tcs-header`); no menu; over a light hero without a band; header Canvas search bar 37.5rem (33.75rem while floating) | TCS 2.175rem, TATA 2.75rem | No menu; crossing 1200px resets the menu state (`matchMedia` change) |
 
 ## For Developers
 

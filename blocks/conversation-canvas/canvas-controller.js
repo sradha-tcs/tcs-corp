@@ -220,8 +220,11 @@ function inWindow(row) {
  * fades in. Reduced motion and the editor: the rows swap at once (no movement, no fade).
  * @param {Element} row the row now shown
  * @param {DOMRect} from where the previous row was (read before this frame's writes)
+ * @param {boolean} [sameRow] the same row starts or stops floating: its bar eases its own width
+ *   (conversation-canvas.css), so the row's width isn't animated (it would hold the bar at the
+ *   width it had)
  */
-function handOver(row, from) {
+function handOver(row, from, sameRow = false) {
   glides.get(row)?.cancel();
   if (typeof row.animate !== 'function') return;
   // the floating row's fade-in would start over it; kept while it floats (taking it off would
@@ -235,8 +238,8 @@ function handOver(row, from) {
   const keyframes = still
     ? [{ opacity: 1 }, { opacity: 1 }]
     : [
-      { transform: at(Math.round(from.top - to.top)), width: `${from.width}px`, opacity: 1 },
-      { transform: at(0), width: `${to.width}px`, opacity: 1 },
+      { transform: at(Math.round(from.top - to.top)), opacity: 1, ...(sameRow ? {} : { width: `${from.width}px` }) },
+      { transform: at(0), opacity: 1, ...(sameRow ? {} : { width: `${to.width}px` }) },
     ];
   const animation = row.animate(keyframes, still ? { duration: 200 } : GLIDE_OPTIONS);
   glides.set(row, animation);
@@ -293,7 +296,7 @@ function apply(result) {
   const now = index >= 0 ? { entry: live[index], floating: result.owner >= 0 } : null;
   if (from && now && !now.entry.primary
     && (now.entry !== was.entry || now.floating !== was.floating)) {
-    handOver(now.entry.row, from);
+    handOver(now.entry.row, from, now.entry === was.entry);
   }
   shown = now;
   // focused elements scroll clear of the floating row (scroll-padding-bottom in the CSS)

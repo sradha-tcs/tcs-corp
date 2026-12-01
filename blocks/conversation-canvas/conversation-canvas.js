@@ -23,6 +23,10 @@ import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-d
 
 let t = (key, fallback, values) => fillPlaceholder(fallback, values);
 
+// the glow (conversation-canvas.css): on hover from this width, on click / tap below it
+const DESKTOP = '(min-width: 1200px)';
+const GLOW_TAPPED = 'conversation-canvas-glow-tapped';
+
 const FIELDS = [
   'classes', 'bgstyle', 'backgroundimage', 'icon', 'iconalt', 'eyebrow', 'title', 'titlesize',
   'text', 'menurootpath', 'menudepth', 'searchplaceholder', 'searchaudioicon',
@@ -483,9 +487,10 @@ function buildSearchForm(config, id) {
   else audio.classList.add('conversation-canvas-audio-default');
 
   const submitLabel = textOf(config.searchbuttonlabel) || t('submit', 'Submit');
+  // Default state: the field, the mic and the search icon (the submit button)
   const submit = createIconButton({
     label: submitLabel,
-    icon: 'arrow-right',
+    icon: 'search',
     type: 'primary',
     buttonType: 'submit',
   });
@@ -584,6 +589,24 @@ function buildSearchForm(config, id) {
   };
 
   return form;
+}
+
+/**
+ * The glow of the pills on tablet and mobile (conversation-canvas.css): a tap shows it for one
+ * cycle of its animation (a tapped link isn't left focused on touch devices); on desktop the glow
+ * is on hover, in CSS only.
+ * @param {Element} container
+ * @param {string} selector the elements that glow
+ */
+function glowOnTap(container, selector) {
+  container.addEventListener('pointerdown', (event) => {
+    const item = event.target.closest(selector);
+    if (!item || event.pointerType === 'mouse' || window.matchMedia(DESKTOP).matches) return;
+    item.classList.add(GLOW_TAPPED);
+    const duration = parseFloat(getComputedStyle(item).getPropertyValue('--conversation-canvas-glow-duration')) || 4.5;
+    clearTimeout(item.glowTimer);
+    item.glowTimer = setTimeout(() => item.classList.remove(GLOW_TAPPED), duration * 1000);
+  });
 }
 
 function buildSearch(config, id) {
@@ -1020,6 +1043,7 @@ export default async function decorate(block) {
     list.className = 'conversation-canvas-buttons';
     list.append(...buttons);
     content.append(list);
+    glowOnTap(list, ':is(.button, .link-button)');
   }
 
   block.replaceChildren(...block.querySelectorAll(':scope > .conversation-canvas-background'), content);
