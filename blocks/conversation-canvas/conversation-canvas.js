@@ -14,7 +14,7 @@ import {
 import { normalizeKey as normalize, textOf } from '../../utils/properties.js';
 import { toSitePath } from '../../utils/urls.js';
 import { uniqueId } from '../../utils/ids.js';
-import { prefersReducedMotion } from '../../utils/environment.js';
+import { isInEditor, prefersReducedMotion } from '../../utils/environment.js';
 import { pageHides } from '../../utils/page-visibility.js';
 import { fillPlaceholder, getPlaceholders } from '../../utils/placeholders.js';
 import registerCanvas from './canvas-controller.js';
@@ -616,6 +616,34 @@ function glowOnTap(container, selector) {
   });
 }
 
+/**
+ * The title's blur-in (conversation-canvas.css): its words come out of a blur one after another,
+ * from a light slate to the title colour, once the title is in view (once). The words are spans
+ * of the title (the heading keeps its text, read as one); none for reduced motion, in Universal
+ * Editor (authors edit the title) or without IntersectionObserver: the title shows as it is.
+ * @param {Element} title the title heading, with its text
+ * @param {Element} block the Canvas block
+ */
+function blurInTitle(title, block) {
+  if (prefersReducedMotion() || isInEditor(block) || !('IntersectionObserver' in window)) return;
+  const words = title.textContent.trim().split(/\s+/);
+  title.replaceChildren(...words.flatMap((word, index) => {
+    const span = document.createElement('span');
+    span.className = 'conversation-canvas-title-word';
+    span.textContent = word;
+    span.style.setProperty('--conversation-canvas-word', index);
+    // the spaces stay text between the words, so the title wraps as before
+    return index ? [' ', span] : [span];
+  }));
+  title.classList.add('conversation-canvas-title-blur');
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    title.classList.add('conversation-canvas-title-revealed');
+  }, { threshold: 0.4 });
+  observer.observe(title);
+}
+
 function buildSearch(config, id) {
   const row = document.createElement('div');
   row.className = 'conversation-canvas-search';
@@ -1017,6 +1045,7 @@ export default async function decorate(block) {
     const title = document.createElement('h2');
     title.className = 'conversation-canvas-title';
     title.textContent = textOf(config.title);
+    blurInTitle(title, block);
     intro.append(title);
   }
   if (config.text && textOf(config.text)) {
