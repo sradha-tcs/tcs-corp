@@ -3,6 +3,10 @@
    ========================================================================== */
 
 .conversation-canvas {
+  /* the search bar's controls (floating prompt bar, light background) */
+  --conversation-canvas-secondary: #5a5a5a;
+  --conversation-canvas-control-surface: #e8e8e8;
+
   /* Glow, Twin comets (default): 4.5s, even taper, long blue-to-yellow glow, standard ease */
   --conversation-canvas-glow-blue: rgb(0 118 223 / 30%);
   --conversation-canvas-glow-yellow: rgb(245 166 35 / 30%);
@@ -338,22 +342,24 @@ header .nav-toggle {
   mask: url('../../icons/mic.svg') center / contain no-repeat;
 }
 
-/* Inactive / Default Submit Button */
+/* Default Submit Button (the search icon in --conversation-canvas-secondary on the control surface) */
 .conversation-canvas .conversation-canvas-search-form button[type='submit'],
 .conversation-canvas .conversation-canvas-search-submit {
-  flex: none;
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.25rem;
   width: 2.25rem;
   height: 2.25rem;
   min-width: 2.25rem;
   min-height: 2.25rem;
   border-radius: var(--radius-full, 624.9375rem);
   border: 0;
-  background-color: #F5F5F5;
-  color: #A0A0A0;
-  opacity: 0.5;
-  cursor: default;
+  background-color: var(--conversation-canvas-control-surface);
+  color: var(--conversation-canvas-secondary);
+  opacity: 1;
+  cursor: pointer;
   padding: 0.5rem;
-  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Active State (Triggered when user types text) */
@@ -473,13 +479,14 @@ header .nav-toggle {
   width: min(51.1875rem, calc(100vw - 2 * var(--space-600)));
 }
 
-.conversation-canvas .conversation-canvas-menu-panel > ul {
+/* the panel holds one flat list (conversation-canvas.js openPanel): a descendant selector, safe in the DA quick edit */
+.conversation-canvas .conversation-canvas-menu-panel ul {
   display: grid;
   align-items: start;
   gap: var(--space-400) var(--space-1000);
 }
 
-.conversation-canvas .conversation-canvas-menu-panel > .conversation-canvas-menu-columns {
+.conversation-canvas .conversation-canvas-menu-panel .conversation-canvas-menu-columns {
   grid-template-rows: repeat(var(--conversation-canvas-menu-rows, 4), auto);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-flow: column;
@@ -1351,22 +1358,22 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     display: none;
   }
 
-  /* Submit Action Button: Inactive / Default */
+  /* Submit Action Button: Default (as the base rule) */
   .conversation-canvas .conversation-canvas-search-form button[type='submit'],
   .conversation-canvas .conversation-canvas-search-submit {
-    flex: none;
+    flex: 0 0 2.25rem;
     width: 2.25rem;
     height: 2.25rem;
     min-width: 2.25rem;
     min-height: 2.25rem;
     border-radius: 624.9375rem;
     border: 0;
-    background-color: #F5F5F5;
-    color: #E6E6E6;
-    opacity: 0.5;
+    background-color: var(--conversation-canvas-control-surface);
+    color: var(--conversation-canvas-secondary);
+    opacity: 1;
     padding: 0.5rem;
-    cursor: default;
-    transition: background-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   /* Submit Action Button: Active on Text Input */
@@ -1595,22 +1602,22 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     color: #000 !important;
   }
 
-  /* Submit Action Button: Inactive / Default */
+  /* Submit Action Button: Default (as the base rule) */
   .conversation-canvas .conversation-canvas-search-form button[type='submit'],
   .conversation-canvas .conversation-canvas-search-submit {
-    flex: none;
+    flex: 0 0 2.25rem;
     width: 2.25rem;
     height: 2.25rem;
     min-width: 2.25rem;
     min-height: 2.25rem;
     border-radius: 624.9375rem;
     border: 0;
-    background-color: #F5F5F5;
-    color: #E6E6E6;
-    opacity: 0.5;
+    background-color: var(--conversation-canvas-control-surface);
+    color: var(--conversation-canvas-secondary);
+    opacity: 1;
     padding: 0.5rem;
-    cursor: default;
-    transition: background-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   /* Submit Action Button: Active on Text Input */
@@ -1843,22 +1850,22 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     background-color: #5A5A5A;
   }
 
-  /* Submit Action Button: Inactive / Default */
+  /* Submit Action Button: Default (as the base rule) */
   .conversation-canvas .conversation-canvas-search-form button[type='submit'],
   .conversation-canvas .conversation-canvas-search-submit {
-    flex: none;
-    width: auto;
+    flex: 0 0 2.25rem;
+    width: 2.25rem;
     min-width: 2.25rem;
-    height: auto;
+    height: 2.25rem;
     min-height: 2.25rem;
     border-radius: 624.9375rem;
     border: 0;
-    background-color: #F5F5F5;
-    color: #E6E6E6;
-    opacity: 0.5;
+    background-color: var(--conversation-canvas-control-surface);
+    color: var(--conversation-canvas-secondary);
+    opacity: 1;
     padding: 0.5rem;
-    cursor: default;
-    transition: background-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   /* Submit Action Button: Active on Text Input */
