@@ -166,7 +166,7 @@ header .nav-toggle {
   align-items: center;
   justify-content: center;
   max-width: 100%;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), translate 0.42s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
 }
 
 .conversation-canvas .conversation-canvas-search:has(> .conversation-canvas-menu:not([hidden])) {
@@ -226,7 +226,6 @@ header .nav-toggle {
 
 /* Search Form Wrapper */
 .conversation-canvas .conversation-canvas-search-form {
-  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -258,8 +257,8 @@ header .nav-toggle {
   overflow: hidden;
   text-overflow: ellipsis;
 
-  /* 2.8s: the prompt rotation (PROMPT_ROTATION in conversation-canvas.js) */
-  animation: placeholder-slide-up 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  /* 3s matches your JS setInterval(..., 3000) */
+  animation: placeholder-slide-up 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 /* Pause animation when the user focuses or types in the input */
@@ -428,7 +427,6 @@ header .nav-toggle {
   height: 100vh;
   background: linear-gradient(0deg, var(--color-bg-secondary) 55%, var(--color-bg-neutral-tertiary-hover) 100%);
   pointer-events: none;
-  animation: conversation-canvas-menu-fade 0.42s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Submenu panel container */
@@ -456,8 +454,7 @@ header .nav-toggle {
   width: min(51.1875rem, calc(100vw - 2 * var(--space-600)));
 }
 
-/* the panel's list (a direct child; the editor twin keeps it matching in the WYSIWYG canvas) */
-.conversation-canvas :is(.conversation-canvas-menu-panel, .conversation-canvas-menu-panel .prosemirror-editor) > ul {
+.conversation-canvas .conversation-canvas-menu-panel > ul {
   display: grid;
   align-items: start;
   gap: var(--space-400) var(--space-1000);
@@ -551,8 +548,6 @@ header .nav-toggle {
 }
 
 .conversation-canvas .conversation-canvas-search.conversation-canvas-floating {
-  --conversation-canvas-scrim: 255 255 255;
-
   position: fixed;
   bottom: var(--conversation-canvas-float-offset);
   left: 50%;
@@ -1932,166 +1927,5 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     border-color: #b3b3b3 !important;
     background-color: #b3b3b3 !important;
     color: #000 !important;
-  }
-}
-
-/* ==========================================================================
-   Conversation controls (the Canvas answers page, canvas.html / scripts/canvas)
-   ========================================================================== */
-
-/* hidden controls stay hidden whatever the breakpoint rules give buttons */
-.conversation-canvas .conversation-canvas-search-form button[hidden],
-.conversation-canvas .conversation-canvas-search-form [hidden] {
-  display: none !important;
-}
-
-
-/* Clear: a small round button before the voice button */
-.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-clear {
-  --icon-size: 1rem;
-
-  flex: none;
-  width: 2rem;
-  min-width: 2rem;
-  height: 2rem;
-  margin: 0 var(--space-100);
-  padding: 0;
-  color: var(--color-text-secondary);
-}
-
-/* Stop: replaces Submit while an answer is pending */
-.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop {
-  --icon-size: 0.875rem;
-
-  flex: none;
-  width: 2.25rem;
-  min-width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-}
-
-.conversation-canvas .conversation-canvas-search-form.is-busy {
-  cursor: progress;
-}
-
-/* the question is too long: an alert below the field */
-.conversation-canvas .conversation-canvas-search-error {
-  position: absolute;
-  inset: calc(100% + var(--space-200)) auto auto var(--space-600);
-  z-index: 1;
-  margin: 0;
-  padding: var(--space-100) var(--space-300);
-  border-radius: var(--radius-s);
-  background-color: var(--color-bg-warning);
-  color: var(--color-text-default);
-  font-size: var(--body-font-size-xs);
-  line-height: 1.5;
-}
-
-/*
- * The floating row adapts to what's behind it (canvas-controller.js applyTone): light (default)
- * or dark, with a scrim fading the page behind it in the same tone (the specification's curve:
- * 0, 4, 15, 30, 45, 58, 70, 82, 100% from its top to the bottom of the window)
- */
-
-.conversation-canvas .conversation-canvas-search.conversation-canvas-floating::after {
-  position: absolute;
-  inset: auto auto calc(-1 * var(--conversation-canvas-float-offset, 1.25rem)) 50%;
-  z-index: -1;
-  width: 100vw;
-  height: calc(100% + var(--conversation-canvas-float-offset, 1.25rem) + var(--space-1000));
-  background: linear-gradient(
-    to bottom,
-    rgb(var(--conversation-canvas-scrim) / 0%) 0%,
-    rgb(var(--conversation-canvas-scrim) / 4%) 12.5%,
-    rgb(var(--conversation-canvas-scrim) / 15%) 25%,
-    rgb(var(--conversation-canvas-scrim) / 30%) 37.5%,
-    rgb(var(--conversation-canvas-scrim) / 45%) 50%,
-    rgb(var(--conversation-canvas-scrim) / 58%) 62.5%,
-    rgb(var(--conversation-canvas-scrim) / 70%) 75%,
-    rgb(var(--conversation-canvas-scrim) / 82%) 87.5%,
-    rgb(var(--conversation-canvas-scrim) / 100%) 100%
-  );
-  transform: translateX(-50%);
-  pointer-events: none;
-  content: '';
-}
-
-.conversation-canvas .conversation-canvas-search.conversation-canvas-floating.conversation-canvas-on-dark {
-  --conversation-canvas-scrim: 0 0 0;
-}
-
-.conversation-canvas .conversation-canvas-search.conversation-canvas-floating.conversation-canvas-on-dark .conversation-canvas-search-form {
-  border-color: rgb(255 255 255 / 70%);
-  background-color: rgb(12 12 13 / 72%);
-}
-
-.conversation-canvas .conversation-canvas-search.conversation-canvas-floating.conversation-canvas-on-dark :is(input, .conversation-canvas-audio, .conversation-canvas-search-clear) {
-  color: var(--color-text-on-neutral);
-}
-
-.conversation-canvas .conversation-canvas-search.conversation-canvas-floating.conversation-canvas-on-dark .conversation-canvas-search-form input::placeholder {
-  color: var(--color-text-on-neutral);
-}
-
-/* the mic glyph in the text colour (it has a fixed grey on light) */
-.conversation-canvas .conversation-canvas-search.conversation-canvas-floating.conversation-canvas-on-dark .conversation-canvas-search-form .conversation-canvas-audio::before {
-  background-color: currentcolor;
-}
-
-/* desktop: the floating bar narrows from 530 to 450px over the first 400px of scroll */
-@media (width >= 1200px) {
-  .conversation-canvas .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form {
-    width: calc(33.125rem - 5rem * var(--conversation-canvas-scroll-progress, 0));
-    max-width: calc(100vw - 2 * var(--space-600));
-    transition: width 0.2s ease-out, border-color 0.2s;
-  }
-
-  /* the field takes the room the buttons leave (not its fixed in-place width) */
-  .conversation-canvas .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form input {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
-    max-width: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .conversation-canvas .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form {
-    transition: none;
-  }
-}
-
-/* the site menu and the page fade behind it come in (420ms, cubic-bezier(0.32, 0.72, 0, 1)) */
-.conversation-canvas .conversation-canvas-search > .conversation-canvas-menu:not([hidden]) {
-  animation: conversation-canvas-menu-in 0.42s cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-@keyframes conversation-canvas-menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes conversation-canvas-menu-fade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .conversation-canvas .conversation-canvas-search > .conversation-canvas-menu:not([hidden]),
-  .conversation-canvas .conversation-canvas-search:has(> .conversation-canvas-menu:not([hidden]))::before {
-    animation: none;
   }
 }

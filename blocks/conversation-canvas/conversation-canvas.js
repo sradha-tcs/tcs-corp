@@ -3,7 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import { buildImage } from '../../decorators/responsive-image-decorator.js';
 import { getPageTags } from '../../utils/metadata.js';
 import { getPages } from '../../utils/query-index.js';
-import { getLocale, pagePath } from '../../utils/site.js';
+import { getLocale } from '../../utils/site.js';
 import { resolveTags } from '../../utils/taxonomy.js';
 import { hideVisually } from '../../decorators/a11y-decorator.js';
 import { createButton } from '../../decorators/button-decorator.js';
@@ -13,10 +13,6 @@ import {
 } from '../../utils/buttons.js';
 import { normalizeKey as normalize, textOf } from '../../utils/properties.js';
 import { toSitePath } from '../../utils/urls.js';
-import { isSafeUrl, linkOf } from '../../utils/links.js';
-import {
-  CANVAS_PAGE, FROM_PARAM, MAX_PROMPT_LENGTH, PROMPT_PARAM,
-} from '../../scripts/canvas/canvas-config.js';
 import { uniqueId } from '../../utils/ids.js';
 import { prefersReducedMotion } from '../../utils/environment.js';
 import { pageHides } from '../../utils/page-visibility.js';
@@ -26,9 +22,6 @@ import { bone, skeletonElement, skeletonWhile } from '../../decorators/skeleton-
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
 
 let t = (key, fallback, values) => fillPlaceholder(fallback, values);
-
-// ms between the prompts rotating in the search field
-const PROMPT_ROTATION = 2800;
 
 const FIELDS = [
   'classes', 'bgstyle', 'backgroundimage', 'icon', 'iconalt', 'eyebrow', 'title', 'titlesize',
@@ -231,7 +224,7 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
     return container;
   }
 
-  const current = findNode(tree, normalizePath(pagePath()));
+  const current = findNode(tree, normalizePath(window.location.pathname));
   const panel = document.createElement('div');
   panel.className = 'conversation-canvas-menu-panel';
   panel.id = uniqueId('conversation-canvas-menu-panel');
@@ -467,17 +460,14 @@ function buildSearchForm(config, id) {
   label.textContent = firstPlaceholder;
 
   // the prompt rotates in the placeholder only (the label, the field's name, stays the same so
-  // screen readers don't announce a new name every 2.8s); none for reduced motion (WCAG 2.2.2),
-  // in a background tab, while the visitor uses the field or while the page scrolls
+  // screen readers don't announce a new name every 3s); none for reduced motion (WCAG 2.2.2),
+  // in a background tab or while the visitor uses the field
   if (!prefersReducedMotion()) {
-    let scrolled = 0;
-    window.addEventListener('scroll', () => { scrolled = Date.now(); }, { passive: true });
     setInterval(() => {
-      if (document.hidden || input.value.trim() || document.activeElement === input
-        || Date.now() - scrolled < PROMPT_ROTATION) return;
+      if (document.hidden || input.value.trim() || document.activeElement === input) return;
       placeholderIndex = (placeholderIndex + 1) % placeholders.length;
       input.placeholder = placeholders[placeholderIndex];
-    }, PROMPT_ROTATION);
+    }, 3000);
   }
 
   const audio = document.createElement('button');
@@ -502,71 +492,11 @@ function buildSearchForm(config, id) {
   submit.classList.add('conversation-canvas-search-submit');
   submit.disabled = true;
 
-  // Clear: empties the field (shown while it has text)
-  const clear = createIconButton({
-    label: t('canvasClear', 'Clear'),
-    icon: 'close',
-    type: 'tertiary',
-    className: 'conversation-canvas-search-clear',
-    onClick: () => {
-      input.value = '';
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.focus();
-    },
-  });
-  clear.hidden = true;
-
-  // Stop: while an answer is pending (the answers page, conversation-canvas:busy) it replaces
-  // Submit and stops the answer
-  const stopButton = createIconButton({
-    label: t('canvasStop', 'Stop response'),
-    icon: 'stop',
-    type: 'primary',
-    className: 'conversation-canvas-search-stop',
-    onClick: () => document.dispatchEvent(new CustomEvent('conversation-canvas:stop')),
-  });
-  stopButton.hidden = true;
-
-  // the question's length: an alert next to the field, linked to it (WCAG 3.3.1)
-  const error = document.createElement('p');
-  error.className = 'conversation-canvas-search-error';
-  error.id = `${id}-error`;
-  error.setAttribute('role', 'alert');
-  error.hidden = true;
-
   const updateSearchState = () => {
-    const value = input.value.trim();
-    const isActive = value.length > 0 || document.activeElement === input;
-    const tooLong = value.length > MAX_PROMPT_LENGTH;
+    const isActive = input.value.trim().length > 0 || document.activeElement === input;
     form.classList.toggle('has-value', isActive);
-    submit.disabled = !value || tooLong || form.classList.contains('is-busy');
-    clear.hidden = !input.value || input.disabled;
-    error.hidden = !tooLong;
-    error.textContent = tooLong
-      ? t('canvasTooLong', 'Please keep your question under {max} characters.', { max: MAX_PROMPT_LENGTH })
-      : '';
-    if (tooLong) {
-      input.setAttribute('aria-invalid', 'true');
-      input.setAttribute('aria-describedby', error.id);
-    } else {
-      input.removeAttribute('aria-invalid');
-      input.removeAttribute('aria-describedby');
-    }
+    submit.disabled = !isActive;
   };
-
-  // busy: an answer is pending on the answers page; the field waits, Stop replaces Submit (also
-  // for a bar built while one is pending: <html data-canvas-busy>)
-  const setBusy = (busy) => {
-    const focused = form.contains(document.activeElement);
-    form.classList.toggle('is-busy', busy);
-    input.disabled = busy;
-    submit.hidden = busy;
-    stopButton.hidden = !busy;
-    updateSearchState();
-    // the visitor keeps the place of their focus: Stop while busy, the field again after
-    if (focused) (busy ? stopButton : input).focus();
-  };
-  document.addEventListener('conversation-canvas:busy', (e) => setBusy(!!e.detail?.busy));
 
   input.addEventListener('input', updateSearchState);
   input.addEventListener('focus', updateSearchState);
@@ -637,30 +567,15 @@ function buildSearchForm(config, id) {
   status.className = 'conversation-canvas-search-status visually-hidden';
   status.setAttribute('role', 'status');
 
-  // a question: announced (conversation-canvas:search, cancelable); the answers page handles it
-  // in place, any other page opens the answers page (the authored Search page when set) with the
-  // question and the page it was asked on
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const query = input.value.trim();
-    if (!query || query.length > MAX_PROMPT_LENGTH || form.classList.contains('is-busy')) return;
-    const handled = !form.dispatchEvent(new CustomEvent('conversation-canvas:search', {
-      bubbles: true, cancelable: true, detail: { query },
-    }));
-    if (handled) {
-      input.value = '';
-      updateSearchState();
-      return;
-    }
-    const page = linkOf(config.searchpage)?.getAttribute('href') || textOf(config.searchpage) || CANVAS_PAGE;
-    const url = new URL(isSafeUrl(page) ? page : CANVAS_PAGE, window.location.href);
-    url.searchParams.set(PROMPT_PARAM, query);
-    url.searchParams.set(FROM_PARAM, pagePath());
-    window.location.href = url.href;
+    if (!query) return;
+
+    window.location.href = '#';
   });
 
-  form.append(label, input, clear, audio, submit, stopButton, status, error);
-  if (document.documentElement.hasAttribute('data-canvas-busy')) setBusy(true);
+  form.append(label, input, audio, submit, status);
 
   form.setSearchValue = (val) => {
     input.value = val;
@@ -971,7 +886,7 @@ function buildDock(config, id, block) {
   const loaded = Promise.all([loadMenuTree(root, depth), tagLabels]).then(([tree, labels]) => {
     if (!state.suggestions.length) state.suggestions = labels;
     state.tree = tree;
-    state.current = findNode(tree, normalizePath(pagePath()));
+    state.current = findNode(tree, normalizePath(window.location.pathname));
     setView(defaultView());
   });
 

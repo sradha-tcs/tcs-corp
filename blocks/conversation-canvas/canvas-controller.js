@@ -54,67 +54,6 @@ const RESIZE_SETTLE = 100;
 let settleTimer = 0;
 const rootValues = new Map();
 
-// px of scroll over which the floating row narrows (desktop: 530 to 450px)
-const WIDTH_SCROLL_ZONE = 400;
-// ms after the last scroll before the background behind the floating row is sampled
-const TONE_SETTLE = 120;
-const ON_DARK = 'conversation-canvas-on-dark';
-let toneTimer = 0;
-
-/** relative luminance (0 black .. 1 white) of a CSS colour, null when (nearly) transparent */
-function luminanceOf(color) {
-  const [r, g, b, a = 1] = (color.match(/[\d.]+/g) || []).map(Number);
-  if (r === undefined || a < 0.5) return null;
-  const channel = (v) => {
-    const c = v / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-}
-
-/**
- * Whether what's behind a point is dark: a forced theme (data-theme="dark" / "light" on an
- * ancestor), an image or video (taken as dark), else the first opaque background colour; the
- * Canvas rows themselves are looked through.
- */
-function darkAt(x, y, row) {
-  const items = document.elementsFromPoint(x, y)
-    .filter((item) => !item.closest('.conversation-canvas-search, header .nav-wrapper') && item !== row);
-  // eslint-disable-next-line no-restricted-syntax
-  for (const item of items) {
-    const forced = item.closest('[data-theme]')?.dataset.theme;
-    if (forced === 'dark' || forced === 'light') return forced === 'dark';
-    if (item.matches('img, picture, video, canvas')) return true;
-    const style = getComputedStyle(item);
-    if (style.backgroundImage !== 'none' && !style.backgroundImage.includes('gradient')) return true;
-    const luminance = luminanceOf(style.backgroundColor);
-    if (luminance !== null) return luminance < 0.4;
-  }
-  return false;
-}
-
-/**
- * Light or dark styling of the floating row from the background behind it: 5 points across it
- * (majority), or the theme forced on the row's own block (data-theme). Layout reads only after
- * the scroll has settled; the class changes only when the tone does.
- * @param {Element | null} row the floating row (null: none floats)
- */
-function applyTone(row) {
-  entries.forEach((entry) => {
-    if (entry.row !== row) entry.row.classList.remove(ON_DARK);
-  });
-  if (!row?.isConnected) return;
-  const forced = row.closest('[data-theme]')?.dataset.theme;
-  let dark = forced === 'dark';
-  if (forced !== 'dark' && forced !== 'light') {
-    const box = row.getBoundingClientRect();
-    const y = Math.min(window.innerHeight - 1, box.top + box.height / 2);
-    const votes = [0.1, 0.3, 0.5, 0.7, 0.9].map((f) => darkAt(box.left + box.width * f, y, row));
-    dark = votes.filter(Boolean).length >= 3;
-  }
-  row.classList.toggle(ON_DARK, dark);
-}
-
 /**
  * A custom property (or the journey state) on <html>, or on another element that holds every use
  * of it (a smaller restyle), written only when it changes.
@@ -376,20 +315,6 @@ function update() {
     const changed = Object.keys(result).some((key) => result[key] !== previous[key]);
     if (changed) apply(result);
     previous = result;
-    const owner = geometry.live[result.owner];
-    if (owner && !owner.primary) {
-      // the floating row narrows over the first scroll (desktop, conversation-canvas.css): on the
-      // row only, in steps, so the page isn't restyled on every frame
-      const progress = Math.round(Math.min(1, window.scrollY / WIDTH_SCROLL_ZONE) * 20) / 20;
-      if (owner.row.dataset.scrollProgress !== String(progress)) {
-        owner.row.dataset.scrollProgress = String(progress);
-        owner.row.style.setProperty('--conversation-canvas-scroll-progress', String(progress));
-      }
-    }
-    // its light or dark styling follows what's behind it, once the scroll has settled
-    clearTimeout(toneTimer);
-    const floatingRow = owner && !owner.primary ? owner.row : null;
-    toneTimer = setTimeout(() => applyTone(floatingRow), TONE_SETTLE);
   } catch {
     // isolate the failure: nothing floats, every row stays in its place
     entries.forEach(release);

@@ -491,7 +491,7 @@ Pre-publish checklist:
 
 - **Semantics.** Two links (or `span`s without a link) with the logo images; no heading.
 - **Accessible names.** The image alt text; an empty alt on a linked logo is replaced by the placeholder name, so no link is unnamed.
-- **Keyboard.** Standard link focus in the bar. The tablet / mobile menu is a modal dialog (`role="dialog"`, `aria-modal="true"`, named "Main navigation"): opening it moves focus to its first item, Tab and Shift+Tab wrap between the menu button and the menu, Escape closes it and returns focus to the menu button (also when it closes with focus inside it); the page behind is inert and doesn't scroll (`body.nav-menu-open`); it comes in over 420ms (none for reduced motion).
+- **Keyboard.** Standard link focus; nothing else to operate.
 - **Contrast.** Text fallback in `--color-text-default`, bold.
 - **Reflow.** The bar is a flex row; logos keep their aspect ratio.
 
@@ -552,7 +552,7 @@ blocks/tcs-header/
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `tcs-header.js`: { readProperties, textOf } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `tcs-header.js`: { getPlaceholders } |
 | [`utils/urls.js`](../../utils/urls.js) | `toSitePath` (AEM content paths to published paths, e.g. `/content/tcs-corp/de/de-de/x.html` → `/de-de/x`); `safeDecode` (decodeURIComponent that never throws) | `tcs-header.js`: { toSitePath } |
-| [`utils/site.js`](../../utils/site.js) | `pagePath` (the page the document stands for: a helper page such as `/canvas.html` declares the page it was opened from in `<meta name="context-path">`; the default of every path helper below), `LOCALES`, `DEFAULT_LOCALE | `tcs-header.js`: { getLocale, pagePath } |
+| [`utils/site.js`](../../utils/site.js) | `LOCALES`, `DEFAULT_LOCALE`, `getLocale`, `indexRoot`, `REVIEW_ROOTS` and `REVIEW_SHEETS` (the three review roots, KB-D-068: /language-master/en for testing, /language-masters/en the language master, /design-block-master | `tcs-header.js`: { getLocale } |
 | [`utils/query-index.js`](../../utils/query-index.js) | `getPages` (the current locale's pages from `/query-index.json`, or a review root's own pages from its own index, `{root}/query-index.json`, `indexUrlOf`; requests of 1,000 rows, in parallel after the first, `remainingOf | `tcs-header.js`: { getPages } |
 | [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `tcs-header.js`: { uniqueId } |
 
@@ -729,4 +729,3 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | PR #141 | Header over the first block (Auto / Always / Never; every width from the sticky bar fix) | KB-D-052 (Proposed) | 22 October 2026 |
 | KB-D-071 (Approved), PR #228 | Page property Hide Header: `scripts.js` doesn't load the header on that page and keeps no header space (`utils/page-visibility.js`, `styles/styles.css`) | branch feature/header-footer-canvas-toggle | 16 November 2026 |
 | — | The open tablet / mobile menu makes the page behind it inert and closes when focus leaves the header (WCAG 2.4.3, 2.4.11); the search field has a label and a focus outline, its texts come from placeholders (headerSearchPlaceholder, headerSearchLabel, searchByVoice, submitSearch), the voice button is aria-disabled until voice search exists | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
-| — | The tablet / mobile menu is a modal dialog: focus moves in on open, Tab / Shift+Tab wrap with the menu button, focus returns on close, a 420ms entrance; the current page of the menu comes from `pagePath` (the Canvas answers page shows the page it was opened from) | KB-D-077 (Proposed), branch Praneeth | 30 November 2026 |
