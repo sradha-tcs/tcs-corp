@@ -1,5 +1,6 @@
 import { prefersReducedMotion } from '../../utils/environment.js';
 import { assignRoles, resolveJourney, STATES } from './canvas-journey.js';
+import { LIGHT, toneAt, toneOf } from './canvas-tone.js';
 
 /*
  * Canvas controller: one per page, shared by every Conversation Canvas (header, page, footer).
@@ -19,6 +20,9 @@ import { assignRoles, resolveJourney, STATES } from './canvas-journey.js';
  *   Canvas docked) every Canvas row is in use
  * - only active Canvases take part: one with Hide block or not shown (a hidden tab or section)
  *   never floats and nothing docks on it, wherever it is (header, page, footer, Primary)
+ * - the bars over the page (the floating row, the header Canvas row on the opening section) take
+ *   the tone of what is behind them (<row data-background="light | dark">, canvas-tone.js): the
+ *   page's sections and blocks are measured with the rest, the scroll only looks the bar up
  * - a failure here only stops the floating (nothing floats): page, header and footer still work
  * - writes on <html> (custom properties, the journey state) restyle the whole page: they are
  *   made only when the value changes, and resizes while the page loads are measured once they
@@ -53,6 +57,12 @@ let firstSectionBottom = null;
 const RESIZE_SETTLE = 100;
 let settleTimer = 0;
 const rootValues = new Map();
+// the tone last written on each row (data-background), so it's written only when it changes
+const tones = new WeakMap();
+// the page parts a bar can be over, outside in (a section before its blocks, the innermost wins)
+const BANDS = 'main > .section, main .section .block, footer, footer .block';
+// an image or video covering at least this share of an element is its background
+const COVERS = 0.5;
 
 /**
  * A custom property (or the journey state) on <html>, or on another element that holds every use
@@ -129,6 +139,51 @@ function restOf(opener, row) {
   return bottom - room >= bar + REST_GAP ? `${bottom}px` : '';
 }
 
+/**
+ * Whether an image, a video or a CSS background image covers an element (its background).
+ * @param {Element} element
+ * @param {DOMRect} box its box
+ * @param {CSSStyleDeclaration} style its computed style
+ */
+function coveredByMedia(element, box, style) {
+  if (/url\(/.test(style.backgroundImage)) return true;
+  const area = box.width * box.height;
+  if (!area) return false;
+  return [...element.querySelectorAll('img, video')].some((media) => {
+    const r = media.getBoundingClientRect();
+    return r.width * r.height >= area * COVERS;
+  });
+}
+
+/**
+ * The page parts a bar can be over, with their tone (canvas-tone.js `toneOf`): sections and
+ * blocks of the page and the footer, outside in. Parts with no background of their own (null
+ * tone) are left out: the part behind them shows.
+ * @param {number} scrollY
+ * @returns {Array<{ top: number, bottom: number, left: number, right: number, tone: string }>}
+ */
+function measureBands(scrollY) {
+  const bands = [];
+  document.querySelectorAll(BANDS).forEach((element) => {
+    if (element.classList.contains('hideblock') || element.closest('.conversation-canvas-search')) return;
+    const box = element.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const style = getComputedStyle(element);
+    const media = coveredByMedia(element, box, style);
+    const text = media ? element.querySelector('h1, h2, h3, h4, h5, h6, p') : null;
+    const tone = toneOf({
+      backgroundColor: style.backgroundColor,
+      media,
+      textColor: text ? getComputedStyle(text).color : '',
+    });
+    if (!tone) return;
+    bands.push({
+      top: box.top + scrollY, bottom: box.bottom + scrollY, left: box.left, right: box.right, tone,
+    });
+  });
+  return bands;
+}
+
 /** reads the page geometry (layout reads only, the writes follow in apply) */
 function measure() {
   // drop Canvases taken off the page (re-decorated in Universal Editor); keep ones not attached
@@ -202,6 +257,10 @@ function measure() {
     footerTop: footerShown ? footer.getBoundingClientRect().top + scrollY : null,
     documentHeight: document.documentElement.scrollHeight,
     viewportHeight: window.innerHeight,
+    viewportWidth: document.documentElement.clientWidth,
+    bands: measureBands(scrollY),
+    // the page's own tone, where no section or block has a background of its own
+    base: toneOf({ backgroundColor: getComputedStyle(document.body).backgroundColor }) || LIGHT,
   };
   dirty = false;
 }
@@ -306,6 +365,32 @@ function apply(result) {
   setRoot('state', result.state);
 }
 
+/**
+ * Gives the bars over the page the tone of what is behind their middle (data-background): the
+ * floating row (fixed above the bottom of the window, lifted over the footer) and the header
+ * Canvas row in place (on the opening section). Rows sitting on their own Canvas (a section or
+ * footer Canvas in place) keep their look (no data-background). Reads only scrollY.
+ * @param {Object} result the journey result
+ */
+function applyTones(result) {
+  const {
+    live, canvases, bands, base, offset, viewportHeight, viewportWidth,
+  } = geometry;
+  live.forEach((entry, i) => {
+    if (entry.primary) return;
+    const { rowHeight, top, inHeader } = canvases[i];
+    let middle = null;
+    if (i === result.owner) {
+      middle = window.scrollY + viewportHeight - offset - (result.lift || 0) - rowHeight / 2;
+    } else if (inHeader) middle = top + rowHeight / 2;
+    const tone = middle === null ? '' : toneAt(bands, viewportWidth / 2, middle, base);
+    if (tones.get(entry.row) === tone) return;
+    tones.set(entry.row, tone);
+    if (tone) entry.row.dataset.background = tone;
+    else delete entry.row.dataset.background;
+  });
+}
+
 function update() {
   frame = 0;
   try {
@@ -317,6 +402,7 @@ function update() {
     });
     const changed = Object.keys(result).some((key) => result[key] !== previous[key]);
     if (changed) apply(result);
+    applyTones(result);
     previous = result;
   } catch {
     // isolate the failure: nothing floats, every row stays in its place

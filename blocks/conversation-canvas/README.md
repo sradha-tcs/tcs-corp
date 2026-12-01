@@ -762,6 +762,7 @@ blocks/conversation-canvas/
 ├── _conversation-canvas.json
 ├── canvas-controller.js
 ├── canvas-journey.js
+├── canvas-tone.js
 ├── conversation-canvas.css
 └── conversation-canvas.js
 ```
@@ -795,7 +796,8 @@ blocks/conversation-canvas/
 | ---- | -------------- |
 | `conversation-canvas.js` | Decoration: reads the key-value rows, builds the intro, search row, menu, filters, buttons or the Primary dock; registers the block with the controller |
 | `canvas-journey.js` | The journey as a pure function (`STATES`, `ROLES`, `TRANSITIONS`, `isAllowedTransition`, `assignRoles`, `resolveJourney`): no DOM, unit tested in `test/conversation-canvas/` |
-| `canvas-controller.js` | One controller per page (`registerCanvas`): measures the page, applies the journey (`data-canvas-journey-state`, classes, reserved space, footer lift, focus clearance), HIDDEN on `header:menu` |
+| `canvas-controller.js` | One controller per page (`registerCanvas`): measures the page, applies the journey (`data-canvas-journey-state`, classes, reserved space, footer lift, focus clearance), HIDDEN on `header:menu`; the bar tone (`data-background`) |
+| `canvas-tone.js` | The bar tone as pure functions (`LIGHT`, `DARK`, `parseColor`, `luminance`, `isDark`, `toneOf`, `toneAt`): no DOM, unit tested in `test/conversation-canvas/canvas-tone.test.mjs` |
 | `conversation-canvas.css` | Styles, variations, floating / docked presentation |
 | `_conversation-canvas.json` | Universal Editor definition, models and filter |
 
@@ -825,6 +827,7 @@ INITIAL → FLOATING → SECTION_DOCKED → FLOATING_AFTER_SECTION → … → F
 - **Owner** (the one floating row): the Primary (sticky) Canvas if there is one that floats, else the last target (DOM order) that has crossed the dock line and may float. After each section Canvas the floating row is that Canvas's, so it shows the section's variation; scrolling up hands it back.
 - **Approaching**: the next target coming up from below. Its own row is hidden at once (no fade, so two rows are never on screen) until it reaches the dock line, where it takes over from the floating row.
 - **Hand-over**: whenever the row the user sees changes (the floating row lands on a Canvas or lifts off it, the header row starts or stops floating on a short hero), the row now shown starts where the previous one was, at its width, and glides to its own place and width in 0.38s, fully visible (`handOver` in `canvas-controller.js`, Web Animations, one layout read per hand-over): one row that moves, never one disappearing while another fades in. Only from a row entirely in the window: a section row that has left the top hands over nothing (the floating row comes in with its fade-in). Reduced motion and Universal Editor edit mode: the rows swap at once.
+- **Bar tone** (light / dark): the floating row, and the header Canvas row in place on the opening section, take the look of what is behind their middle (`data-background` on the row). Light (as the floating prompt bar): surface `#fff`, text, placeholder and mic `#0c0c0d`, border `rgb(12 12 13 / 80%)`. Dark: a dark glass `rgb(12 12 13 / 55%)` with the blur, text, placeholder (full opacity) and mic white, border `rgb(255 255 255 / 80%)`. The submit button keeps `#e8e8e8` / `#5a5a5a` on both, and the menu button stays blue. While glowing the bar is solid in its tone (`#fff` / `#0c0c0d`). What counts as behind it: the sections and blocks of the page and the footer, the innermost with a background of its own. An opaque background colour gives its tone (dark below the luminance where white and black text contrast the same). An image or video covering half of it or more, or a CSS background image, gives the tone its text was designed for: light text means a dark picture, and a picture without text counts as dark. Transparent parts show the part behind them, then the page's own background. Measured with the rest of the page (`canvas-controller.js` `measureBands`, on registration, resize and load), never while scrolling; the scroll only looks the bar up (`canvas-tone.js` `toneAt`) and writes the attribute when it changes. Rows docked on their own Canvas (a section or footer Canvas) have no `data-background` and keep their look.
 - **Final stop**: once the footer Canvas reaches the dock line (or the page bottom on a short page) nothing floats any more.
 - **No footer Canvas**: the floating row is lifted to stay above the footer's top edge; it never covers footer navigation or legal links.
 
@@ -846,6 +849,7 @@ The state is computed from the scroll position, never from the previous state, s
 | `blocks/header` (TCS Header) | Logos, navigation, the header Canvas host (`.nav-canvas`: nav page sections with a Canvas, below the nav); announces its menu with the `document` event `header:menu` (`detail.open`) |
 | `blocks/conversation-canvas` | Canvas content, variations, interaction and authoring; registers itself with the controller when decorated (in the header, page or footer) |
 | `canvas-journey.js` | The state model (pure) |
+| `canvas-tone.js` | The bar tone (pure): light or dark from the page's colours |
 | `canvas-controller.js` | One controller per page: geometry, observers, the state attribute, the classes; listens to `header:menu` (HIDDEN) |
 
 The header and the Canvas don't import each other: the event is the only contract. Each Canvas block registers itself during its own decoration (EDS block lifecycle), so header decoration never waits for page Canvases.
@@ -885,6 +889,7 @@ document.addEventListener('conversation-canvas:search', (e) => {
 | `conversation-canvas.js` | `setConversationCanvasFilters(block, tags)` | Secondary: renders `{ label, href?, active? }` as links or `aria-pressed` buttons (no behaviour of their own) |
 | `canvas-controller.js` | `default registerCanvas({ block, row, slot, primary, floats })` | Adds a Canvas to the journey (once per block) |
 | `canvas-journey.js` | `STATES`, `ROLES`, `TRANSITIONS`, `isAllowedTransition`, `assignRoles`, `resolveJourney` | The pure state model |
+| `canvas-tone.js` | `LIGHT`, `DARK`, `parseColor`, `luminance`, `isDark`, `toneOf`, `toneAt` | The bar tone (pure) |
 
 ## Extending the Block
 
@@ -976,6 +981,7 @@ graph LR
 | CONVERSATION-CANVAS-QA-22 | Default state | Any Default or Secondary Canvas | Menu button, field, mic icon and the search icon on the submit button |
 | CONVERSATION-CANVAS-QA-23 | Glow on desktop | Each Glow value, 1440px with a mouse | No glow while idle or focused without the pointer over it; on hover the bar and each pill glow in blue and yellow at 30% with the variant's speed and shape |
 | CONVERSATION-CANVAS-QA-24 | Glow on tablet and mobile | 768px and 390px, touch | Tapping the bar makes it glow while it has the focus; tapping a pill makes it glow for one turn |
+| CONVERSATION-CANVAS-QA-26 | Bar tone | Scroll a page with light and dark sections (e.g. curated-design-pages/home) at 1440, 768 and 390px | Over light sections the floating bar is white with a dark border and text; over dark sections, dark photos or the footer it is dark glass with white text, placeholder and mic and a light border; the submit button stays light grey; the header row on a dark hero is dark |
 | CONVERSATION-CANVAS-QA-25 | Bar widths | Header Canvas over a page hero or page header, scroll to the footer and back | Desktop: 37.5rem in place (hero, header, sections, footer), 33.75rem while floating, easing both ways without a jump; tablet and mobile: the same width all the way |
 
 Unit tests: `npm test` runs `test/conversation-canvas/canvas-journey.test.mjs` (roles from placement, the journey down and up, every transition of continuous scrolls against `TRANSITIONS`, single owner, HIDDEN, Stays in place (nofloat), Primary, a focused row in place, missing intermediate / footer Canvas, two Canvases on screen, header Canvas with a hero, header Canvas over a hero shorter than the window (docked on the hero at the top, floating as soon as the page scrolls), short page).
@@ -1077,3 +1083,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | The header Canvas rests on the page's opening section (the first section that shows something), not on the first section: pages opening with a hidden Page Header put the row at the top, behind the header (it vanished, or sat at the header, over a Hero or a Teaser); a too short opening section leaves the row at the bottom of the window; the header Canvas stays hidden until the opening section has loaded | KB-D-076 (Proposed), branch Praneeth | 27 November 2026 |
 | — | Search bar default state with the search icon on the submit button (it was an arrow); Glow field (`classes_glow`): the focused state of the search bar and the pills, eight variants (Twin comets, Long and soft, Short and Sharp, Four lobes, Fat head comet, Wide halo, Slow breathing, Blue only), on hover on desktop and on tap on tablet and mobile, the bar solid while it glows; bar widths: desktop 37.5rem in place, 33.75rem floating, tablet 42.1875rem everywhere (no shrinking); the header Canvas row as wide as its bar; `handOver` animates the width only between two rows (the same row docking back jumped to its width at the end); pills no longer clip their content (`overflow: visible`, for the glow) | Design request (screenshots), branch Praneeth, not committed | 1 December 2026 |
 | — | Submit button default state as the floating prompt bar (light background): the search icon `#5a5a5a` on `#e8e8e8` (block variables `--conversation-canvas-secondary`, `--conversation-canvas-control-surface`), 2.25rem, full opacity, pointer; the typed (blue) state unchanged | Design request (screenshots), branch Praneeth, not committed | 1 December 2026 |
+| — | Bar tone: the floating row and the header Canvas row on the opening section turn light or dark with what is behind them (`data-background`, `canvas-tone.js`, bands measured in `canvas-controller.js`, never while scrolling); light as the floating prompt bar (`#fff`, `#0c0c0d`, border `rgb(12 12 13 / 80%)`), dark glass with white text and mic; the placeholder opacity is a variable (`--conversation-canvas-placeholder-opacity`) | Design request (screenshots), branch Praneeth, not committed | 1 December 2026 |

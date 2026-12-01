@@ -275,7 +275,7 @@ header .nav-toggle {
   color: #0C0C0D;
   font-size: 1rem;
   font-weight: 500;
-  opacity: 0.8;
+  opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -289,7 +289,7 @@ header .nav-toggle {
 .conversation-canvas .conversation-canvas-search-form input:not(:placeholder-shown)::placeholder {
   animation: none;
   transform: translateY(0);
-  opacity: 0.8;
+  opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
 }
 
 @keyframes placeholder-slide-up {
@@ -300,7 +300,7 @@ header .nav-toggle {
 
   15%, 85% {
     transform: translateY(0);
-    opacity: 0.8;
+    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   }
 
   100% {
@@ -1259,7 +1259,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   color: #0C0C0D;
   font-size: 1rem;
   font-weight: 500;
-  opacity: 0.8;
+  opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1521,7 +1521,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
   .conversation-canvas .conversation-canvas-search-form input::placeholder {
     color: #0C0C0D;
-    opacity: 0.8;
+    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   }
 
   /* Footer Canvas Mic Button: 2.5rem x 2.5rem */
@@ -1832,7 +1832,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
   .conversation-canvas .conversation-canvas-search-form input::placeholder {
     color: #0C0C0D;
-    opacity: 0.8;
+    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   }
 
   /* Desktop Audio / Mic Button: 2.5rem x 2.5rem */
@@ -2201,6 +2201,79 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 @media (prefers-reduced-motion: reduce) {
   .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Bar tone: the floating row and the header Canvas row on the opening section take the tone of
+   what is behind them (canvas-controller.js applyTones, canvas-tone.js): data-background light or
+   dark on the row. Rows on their own Canvas (a section or footer Canvas in place) have none and
+   keep their look. The submit button keeps its control surface on both (as the floating prompt bar)
+   ========================================================================== */
+
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='light'] {
+  --conversation-canvas-surface: #fff;
+  --conversation-canvas-text: #0c0c0d;
+  --conversation-canvas-border: rgb(12 12 13 / 80%);
+  --conversation-canvas-solid: #fff;
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'] {
+  --conversation-canvas-surface: rgb(12 12 13 / 55%);
+  --conversation-canvas-text: #fff;
+  --conversation-canvas-border: rgb(255 255 255 / 80%);
+  --conversation-canvas-solid: #0c0c0d;
+
+  /* the water mark in full white (the placeholder rules and their animation read it) */
+  --conversation-canvas-placeholder-opacity: 1;
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form {
+  border-color: var(--conversation-canvas-border);
+  background-color: var(--conversation-canvas-surface);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form:focus-within {
+  border-color: var(--color-border-brand);
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form input,
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form input::placeholder,
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-audio {
+  color: var(--conversation-canvas-text);
+  transition: color 0.2s ease;
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-audio-default::before {
+  background-color: var(--conversation-canvas-text);
+}
+
+/* an authored mic icon turns white on a dark background */
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'] .conversation-canvas-audio img {
+  filter: brightness(0) invert(1);
+}
+
+/* glowing: the bar is solid in its tone (the glow behind it doesn't tint it, see Glow) */
+@media (width >= 1200px) and (hover: hover) {
+  .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form:hover {
+    background-color: var(--conversation-canvas-solid);
+    backdrop-filter: none;
+  }
+}
+
+@media (width < 1200px) {
+  .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form:focus-within {
+    background-color: var(--conversation-canvas-solid);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form,
+  .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form input,
+  .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-audio {
     transition: none;
   }
 }
