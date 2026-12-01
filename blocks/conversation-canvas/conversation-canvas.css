@@ -751,13 +751,13 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
 
 .conversation-canvas .conversation-canvas-buttons :is(.button, .link-button):is(:hover, :focus-visible) {
   border-color: var(--color-border-default);
-  background-color: #B3B3B3;
+  background-color: #fff;
   color: #000;
 }
 
 :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button):is(:hover, :focus-visible) {
   border-color: var(--color-border-default);
-  background-color: #b3b3b3;
+  background-color: #fff;
   color: #000;
 }
 
@@ -1334,8 +1334,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills)
   .conversation-canvas-buttons
   :is(.button, .link-button):is(:hover, :focus-visible) {
-    border-color: #b3b3b3 !important;
-    background-color: #b3b3b3 !important;
+    background-color: #fff !important;
     color: #000 !important;
   }
 
@@ -1597,8 +1596,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills)
   .conversation-canvas-buttons
   :is(.button, .link-button):is(:hover, :focus-visible) {
-    border-color: #b3b3b3 !important;
-    background-color: #b3b3b3 !important;
+    background-color: #fff !important;
     color: #000 !important;
   }
 
@@ -1954,8 +1952,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills)
   .conversation-canvas-buttons
   :is(.button, .link-button):is(:hover, :focus-visible) {
-    border-color: #b3b3b3 !important;
-    background-color: #b3b3b3 !important;
+    background-color: #fff !important;
     color: #000 !important;
   }
 }
