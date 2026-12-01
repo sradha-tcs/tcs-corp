@@ -463,6 +463,12 @@ function buildSearchForm(config, id) {
   label.htmlFor = input.id;
   label.textContent = firstPlaceholder;
 
+  // in the field (a click or tap) a single prompt replaces the rotating ones; leaving it brings
+  // the rotating prompt back
+  const focusPrompt = t('canvasFocusPrompt', 'Type your question...');
+  input.addEventListener('focus', () => { input.placeholder = focusPrompt; });
+  input.addEventListener('blur', () => { input.placeholder = placeholders[placeholderIndex]; });
+
   // the prompt rotates in the placeholder only (the label, the field's name, stays the same so
   // screen readers don't announce a new name every 3s); none for reduced motion (WCAG 2.2.2),
   // in a background tab or while the visitor uses the field
@@ -498,7 +504,8 @@ function buildSearchForm(config, id) {
   submit.disabled = true;
 
   const updateSearchState = () => {
-    const isActive = input.value.trim().length > 0 || document.activeElement === input;
+    // active (blue, enabled) once something is typed; in the field but empty it stays light grey
+    const isActive = input.value.trim().length > 0;
     form.classList.toggle('has-value', isActive);
     submit.disabled = !isActive;
   };

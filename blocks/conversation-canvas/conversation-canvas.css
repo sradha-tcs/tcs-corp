@@ -2126,9 +2126,9 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* desktop: on hover only */
+/* desktop: on hover only (Search bar state Default; the Focused state glows on focus, below) */
 @media (width >= 1200px) and (hover: hover) {
-  .conversation-canvas .conversation-canvas-search-form:hover::before,
+  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search-form:hover::before,
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button):hover::before {
     opacity: var(--conversation-canvas-glow-opacity);
     transition: opacity 0.3s ease;
@@ -2137,7 +2137,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
   /* while it glows the bar is solid: its frosted layer (backdrop-filter) would paint the glow
      inside it */
-  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form:hover {
+  .conversation-canvas:not(.primary, .search-focus-glow) .conversation-canvas-search .conversation-canvas-search-form:hover {
     background-color: var(--color-bg-default);
     backdrop-filter: none;
   }
@@ -2156,6 +2156,18 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     background-color: var(--color-bg-default);
     backdrop-filter: none;
   }
+}
+
+/* Search bar state "Focused state with glow animation": only the field (no mic, no search icon;
+   Enter searches), glowing while it has the focus (a click or tap) on every screen */
+.conversation-canvas.search-focus-glow .conversation-canvas-search-form :is(.conversation-canvas-audio, .conversation-canvas-search-submit) {
+  display: none;
+}
+
+.conversation-canvas.search-focus-glow .conversation-canvas-search-form:focus-within::before {
+  opacity: var(--conversation-canvas-glow-opacity);
+  transition: opacity 0.3s ease;
+  animation: var(--conversation-canvas-glow-animation);
 }
 
 /* reduced motion: the glow shows, still */
@@ -2209,21 +2221,22 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
    Bar tone: the floating row and the header Canvas row on the opening section take the tone of
    what is behind them (canvas-controller.js applyTones, canvas-tone.js): data-background light or
    dark on the row. Rows on their own Canvas (a section or footer Canvas in place) have none and
-   keep their look. The submit button keeps its control surface on both (as the floating prompt bar)
+   keep their look. The submit button keeps its control surface on both (as the floating prompt bar).
+   The bar is frosted glass at all times, also while it glows and while the visitor types: the glass
+   is its own layer (::after) in front of the glow (::before), so the bar has no stacking context of
+   its own and the glow stays behind it
    ========================================================================== */
 
 .conversation-canvas:not(.primary) .conversation-canvas-search[data-background='light'] {
   --conversation-canvas-surface: #fff;
   --conversation-canvas-text: #0c0c0d;
   --conversation-canvas-border: rgb(12 12 13 / 80%);
-  --conversation-canvas-solid: #fff;
 }
 
 .conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'] {
   --conversation-canvas-surface: rgb(12 12 13 / 55%);
   --conversation-canvas-text: #fff;
   --conversation-canvas-border: rgb(255 255 255 / 80%);
-  --conversation-canvas-solid: #0c0c0d;
 
   /* the water mark in full white (the placeholder rules and their animation read it) */
   --conversation-canvas-placeholder-opacity: 1;
@@ -2231,12 +2244,32 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form {
   border-color: var(--conversation-canvas-border);
-  background-color: var(--conversation-canvas-surface);
-  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+  background-color: transparent;
+  backdrop-filter: none;
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
 }
 
+/* the glass: the tone's surface, blurring the page behind it (over the border too) */
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form::after {
+  position: absolute;
+  inset: -0.125rem;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--conversation-canvas-surface);
+  backdrop-filter: blur(var(--conversation-canvas-glass-blur, 1rem));
+  pointer-events: none;
+  content: '';
+  transition: background-color 0.2s ease;
+}
+
+/* the glow behind the glass */
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form::before {
+  z-index: -2;
+}
+
+/* the border keeps its tone while the visitor is in the field (the glow and the caret show it) */
 .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form:focus-within {
-  border-color: var(--color-border-brand);
+  border-color: var(--conversation-canvas-border);
 }
 
 .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form input,
@@ -2255,19 +2288,27 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   filter: brightness(0) invert(1);
 }
 
-/* glowing: the bar is solid in its tone (the glow behind it doesn't tint it, see Glow) */
+/* glowing or typing: still glass (the Glow rules make other bars solid) */
 @media (width >= 1200px) and (hover: hover) {
-  .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form:hover {
-    background-color: var(--conversation-canvas-solid);
-    backdrop-filter: none;
+  .conversation-canvas:not(.primary, .search-focus-glow) .conversation-canvas-search[data-background] .conversation-canvas-search-form:hover {
+    background-color: transparent;
   }
 }
 
 @media (width < 1200px) {
   .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form:focus-within {
-    background-color: var(--conversation-canvas-solid);
-    backdrop-filter: none;
+    background-color: transparent;
   }
+}
+
+/* Focused state with glow animation: solid while it glows, glass when it has a tone */
+.conversation-canvas.search-focus-glow:not(.primary) .conversation-canvas-search .conversation-canvas-search-form:focus-within {
+  background-color: var(--color-bg-default);
+  backdrop-filter: none;
+}
+
+.conversation-canvas.search-focus-glow:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form:focus-within {
+  background-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
