@@ -253,6 +253,9 @@ header .nav-toggle {
   display: flex;
   align-items: center;
   background-color: var(--conversation-canvas-surface);
+
+  /* the bar's soft shade below it, in place and floating, on every screen (not the Primary dock) */
+  box-shadow: var(--shadow-400);
   transition: border-color 0.2s;
 }
 
@@ -827,6 +830,7 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
   padding: var(--space-200) var(--space-300) var(--space-200) var(--space-500);
   background-color: var(--color-bg-opacity, rgb(255 255 255 / 90%));
   backdrop-filter: blur(var(--blur-100));
+  box-shadow: none;
 }
 
 .conversation-canvas.primary .conversation-canvas-dock .conversation-canvas-search-form input {
