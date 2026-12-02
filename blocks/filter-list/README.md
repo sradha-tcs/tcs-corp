@@ -960,7 +960,7 @@ C = Filter button
 | Purpose | Page through the cards instead of loading more |
 | Fields / dialog | Content tab: Disable load more (`disableLoadMore`) on; Cards per page is the size of each page; Load more count is hidden |
 | Rendering | `nav.filter-list-pagination` (name from `pagination`) in place of Load more: Previous, `ul.filter-list-pages` of page buttons (`aria-current="page"` on the current one, names from `pageNumber`), Next; every page shown when they fit (up to 7), else the first, the last and the current page with its neighbours, with … gaps (`filter-list-pages.js`, unit tested); Previous is disabled on the first page, Next on the last; hidden when there is one page; filtering goes back to page 1; the hero spotlight is on the first page; a featured spotlight follows each page's cards (the rest on the last page) |
-| Desktop / tablet / mobile | One row at the end of the block at every width; below 600px smaller (14px text, 2rem buttons) with at most five page numbers (1 2 3 … 6: `pageItems(page, total, 0)`), wrapping only on the narrowest phones |
+| Desktop / tablet / mobile | One row at the end of the block at every width; below 600px smaller (14px text, 2rem buttons), Previous and Next as arrows only (their labels visually hidden, still their accessible names), with at most five page numbers (1 2 3 … 6: `pageItems(page, total, 0)`), wrapping only on the narrowest phones |
 | Accessibility | Native buttons; after a page change focus moves to the new page's first card link |
 | Data layer | `cmp:click`, `interaction` `pagination`, `value` = the page number |
 | Personalization / fallback | Off by default: Load more as before |

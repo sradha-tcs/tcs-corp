@@ -670,8 +670,20 @@ main > .section > div:has(> .filter-list) {
 }
 
 .filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) {
+  position: relative;
   padding-inline: 0;
   color: var(--color-text-brand);
+}
+
+/* mobile: the arrows only, the labels kept for screen readers (shown from 600px) */
+.filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) span {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next):not(:disabled):hover span {
@@ -765,6 +777,15 @@ main > .section > div:has(> .filter-list) {
 
   .filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) {
     padding-inline: var(--space-200);
+  }
+
+  .filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) span {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
   }
 
   .filter-list:not(.layout-list) {
