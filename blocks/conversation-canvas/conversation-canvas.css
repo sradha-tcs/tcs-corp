@@ -567,7 +567,7 @@ header .nav-toggle {
   padding-bottom: 0;
 }
 
-.conversation-canvas .conversation-canvas-menu-panel a {
+.conversation-canvas .conversation-canvas-menu-panel :is(a, .conversation-canvas-menu-folder) {
   display: flex;
   flex: 1;
   align-items: center;
@@ -581,7 +581,7 @@ header .nav-toggle {
   text-decoration: none;
 }
 
-.conversation-canvas .conversation-canvas-menu-panel a:only-child::after {
+.conversation-canvas .conversation-canvas-menu-panel :is(a, .conversation-canvas-menu-folder):only-child::after {
   content: '';
   flex: none;
   width: var(--icon-size-s);
@@ -591,9 +591,9 @@ header .nav-toggle {
   mask: url('../../icons/arrow-right.svg') center / contain no-repeat;
 }
 
-.conversation-canvas .conversation-canvas-menu-panel a:hover,
-.conversation-canvas .conversation-canvas-menu-panel a:focus-visible,
-.conversation-canvas .conversation-canvas-menu-panel a[aria-current] {
+.conversation-canvas .conversation-canvas-menu-panel :is(a, .conversation-canvas-menu-folder):hover,
+.conversation-canvas .conversation-canvas-menu-panel :is(a, .conversation-canvas-menu-folder):focus-visible,
+.conversation-canvas .conversation-canvas-menu-panel :is(a, .conversation-canvas-menu-folder)[aria-current] {
   color: var(--conversation-canvas-active);
 }
 
@@ -2396,4 +2396,34 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   width: 1.25rem;
   height: 1.25rem;
   object-fit: contain;
+}
+
+/* ==========================================================================
+   Menu folders: a folder without a page of its own (e.g. News & Events) is a button that opens its
+   sub-pages (conversation-canvas.js loadMenuTree); it looks like the links next to it
+   ========================================================================== */
+
+/* only the browser's button defaults go: size, colours and spacing stay those of the links */
+.conversation-canvas button:is(.conversation-canvas-menu-folder, .conversation-canvas-nav-panel-link) {
+  width: 100%;
+  margin: 0;
+  border-block-start: 0;
+  border-inline: 0;
+  background: none;
+  font-family: inherit;
+  font-weight: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.conversation-canvas button.conversation-canvas-menu-folder {
+  border-block-end: 0;
+  padding: 0;
+}
+
+/* the floating bar on desktop takes its full width again while the visitor is in it */
+@media (width >= 1200px) {
+  .conversation-canvas:not(.primary) .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form:focus-within {
+    width: min(37.5rem, calc(100vw - 2 * var(--space-600)));
+  }
 }

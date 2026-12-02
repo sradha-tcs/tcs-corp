@@ -3,7 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import { buildImage } from '../../decorators/responsive-image-decorator.js';
 import { getPageTags } from '../../utils/metadata.js';
 import { getPages } from '../../utils/query-index.js';
-import { getLocale } from '../../utils/site.js';
+import { indexRoot } from '../../utils/site.js';
 import { resolveTags } from '../../utils/taxonomy.js';
 import { hideVisually } from '../../decorators/a11y-decorator.js';
 import { createButton } from '../../decorators/button-decorator.js';
@@ -56,8 +56,9 @@ const L2_ORDER = [
   'Research & Innovation',
 ].map((s) => s.toLowerCase());
 
+/** a page's menu label: its title without the site suffix (" | TCS"), else its path's name */
 function getNodeTitle(title, path) {
-  return (title || path.split('/').pop().replace(/-/g, ' ')).trim();
+  return (title || '').replace(/\s*\|.*$/, '').trim() || path.split('/').pop().replace(/-/g, ' ').trim();
 }
 
 function sortChildren(children, level) {
@@ -141,9 +142,15 @@ function buildListButton(row) {
   return li;
 }
 
+/**
+ * The menu's root (the authored Menu root path, any page or folder; empty: the page's own site,
+ * its review root or locale root, as the lists) and depth.
+ * @param {Object} config
+ * @returns {{ root: string, depth: number }}
+ */
 function menuSettings(config) {
   const root = toSitePath(config.menurootpath?.querySelector('a')?.getAttribute('href')
-    || textOf(config.menurootpath)) || getLocale().root;
+    || textOf(config.menurootpath)) || indexRoot();
   const depth = Math.max(1, parseInt(textOf(config.menudepth), 10) || 3);
   return { root, depth };
 }
@@ -158,25 +165,36 @@ async function loadMenuTree(root, depth) {
     const data = await getPages();
     const levelOf = (path) => path.slice(base.length).split('/').filter(Boolean).length;
     const nodes = new Map([[tree.path, tree]]);
+    const add = (path, title, missing = false) => {
+      // eslint-disable-next-line no-use-before-define
+      const parent = nodeOf(path.slice(0, path.lastIndexOf('/')) || '/');
+      const node = {
+        path, title, parent, children: [], level: levelOf(path), missing,
+      };
+      parent.children.push(node);
+      nodes.set(path, node);
+      return node;
+    };
+    // a folder without a page of its own (e.g. /news-and-events): a node that only opens its
+    // children, named after its path, so the pages below it stay in the menu
+    const nodeOf = (path) => {
+      if (nodes.has(path)) return nodes.get(path);
+      const name = getNodeTitle('', path);
+      return add(path, name.charAt(0).toUpperCase() + name.slice(1), true);
+    };
 
-    // Filter valid paths and process parent-first (by level ascending)
+    // process parent-first (by level ascending), so a page replaces nothing
     data
       .filter(({ path }) => path.startsWith(`${base}/`) && levelOf(path) >= 1 && levelOf(path) <= depth)
       .sort((x, y) => levelOf(x.path) - levelOf(y.path))
       .forEach(({ path, title }) => {
-        const parentPath = path.slice(0, path.lastIndexOf('/')) || '/';
-        const parent = nodes.get(parentPath);
-        if (!parent) return;
-
-        const node = {
-          path,
-          title: getNodeTitle(title, path),
-          parent,
-          children: [],
-          level: levelOf(path),
-        };
-        parent.children.push(node);
-        nodes.set(path, node);
+        const known = nodes.get(path);
+        if (!known) add(path, getNodeTitle(title, path));
+        else if (known.missing) {
+          // a page listed after its own children (a row order the sort can't avoid): no folder
+          known.title = getNodeTitle(title, path);
+          known.missing = false;
+        }
       });
 
     // Recursively sort children at each level
@@ -203,6 +221,29 @@ function findNode(tree, path) {
   return null;
 }
 
+/**
+ * The page's place in the menu: its own node, else the nearest parent the menu has (a page
+ * deeper than the menu depth or not in the query index), else the root.
+ * @param {Object} tree
+ * @returns {{ node: Object | null, exact: boolean }}
+ */
+function placeOf(tree) {
+  const page = normalizePath(window.location.pathname);
+  for (let path = page; path; path = path.slice(0, path.lastIndexOf('/'))) {
+    const node = findNode(tree, path);
+    if (node) return { node, exact: path === page };
+    if (path === tree.path) break;
+  }
+  return { node: null, exact: false };
+}
+
+/** the view the menu opens at: the page's own sub-pages, else the level that lists the page */
+const startOf = (tree, node) => {
+  if (!node || node === tree) return tree;
+  if (node.children.length) return node;
+  return node.parent || tree;
+};
+
 const isWithin = (node, ancestor) => {
   for (let n = node; n; n = n.parent) if (n === ancestor) return true;
   return false;
@@ -228,7 +269,7 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
     return container;
   }
 
-  const current = findNode(tree, normalizePath(window.location.pathname));
+  const { node: current, exact } = placeOf(tree);
   const panel = document.createElement('div');
   panel.className = 'conversation-canvas-menu-panel';
   panel.id = uniqueId('conversation-canvas-menu-panel');
@@ -260,13 +301,21 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
     rows.setAttribute('aria-label', node.title);
     rows.append(...node.children.map((child) => {
       const row = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = child.path;
+      // a folder without a page opens its sub-pages
+      const a = document.createElement(child.missing ? 'button' : 'a');
+      if (child.missing) {
+        a.type = 'button';
+        a.className = 'conversation-canvas-menu-folder';
+        a.addEventListener('click', (e) => {
+          e.stopPropagation();
+          render(child);
+        });
+      } else a.href = child.path;
       a.textContent = child.title;
-      if (current === child) a.setAttribute('aria-current', 'page');
+      if (current && isWithin(current, child)) a.setAttribute('aria-current', exact && current === child ? 'page' : 'true');
       row.append(a);
 
-      if (child.children.length) {
+      if (child.children.length && !child.missing) {
         const next = document.createElement('button');
         next.type = 'button';
         next.className = 'conversation-canvas-menu-next';
@@ -297,14 +346,21 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
     const li = document.createElement('li');
     li.dataset.path = child.path;
 
-    const a = document.createElement('a');
+    // a folder without a page opens its sub-pages (there is no page to link to)
+    const a = document.createElement(child.missing ? 'button' : 'a');
     a.className = 'conversation-canvas-nav-item';
-    a.href = child.path;
+    if (child.missing) {
+      a.type = 'button';
+      a.addEventListener('click', (e) => {
+        e.stopPropagation();
+        render(child);
+      });
+    } else a.href = child.path;
     a.textContent = child.title;
 
     if (current && isWithin(current, child)) {
       a.classList.add('conversation-canvas-nav-current');
-      a.setAttribute('aria-current', current === child ? 'page' : 'true');
+      a.setAttribute('aria-current', exact && current === child ? 'page' : 'true');
     }
     li.append(a);
 
@@ -416,7 +472,7 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
     opener?.focus();
   });
 
-  const targetInitialNode = (current && current !== tree) ? current : tree;
+  const targetInitialNode = startOf(tree, current);
   container.reset = () => render(targetInitialNode);
   render(targetInitialNode);
   return container;
@@ -802,11 +858,16 @@ function buildDock(config, id, block) {
       const li = document.createElement('li');
       li.className = 'conversation-canvas-nav-panel-item';
       if (i === columnEnd) li.classList.add('conversation-canvas-nav-panel-column-end');
-      const a = document.createElement('a');
-      a.href = child.path;
+      const a = document.createElement(child.missing ? 'button' : 'a');
       a.className = 'conversation-canvas-nav-panel-link';
+      if (child.missing) {
+        // a folder without a page: its sub-pages in the navigation
+        a.type = 'button';
+        // eslint-disable-next-line no-use-before-define
+        a.addEventListener('click', () => setView({ type: 'section', node: child }));
+      } else a.href = child.path;
       a.textContent = textOfNode(child);
-      if (state.current === child) a.setAttribute('aria-current', 'page');
+      if (state.exact && state.current === child) a.setAttribute('aria-current', 'page');
       li.append(a);
       list.append(li);
     });
@@ -898,6 +959,10 @@ function buildDock(config, id, block) {
             if (item.getAttribute('aria-expanded') === 'true') closePanel();
             else openPanel(item, child);
           });
+        } else if (child.missing) {
+          // a folder without a page: its sub-pages in the navigation
+          item = pill('button', textOfNode(child));
+          item.addEventListener('click', () => setView({ type: 'section', node: child }));
         } else {
           item = pill('a', textOfNode(child));
           item.href = child.path;
@@ -905,7 +970,7 @@ function buildDock(config, id, block) {
 
         if (state.current && isWithin(state.current, child)) {
           item.classList.add('conversation-canvas-nav-current');
-          item.setAttribute('aria-current', state.current === child ? 'page' : 'true');
+          item.setAttribute('aria-current', state.exact && state.current === child ? 'page' : 'true');
         }
         items.push(item);
       });
@@ -950,7 +1015,7 @@ function buildDock(config, id, block) {
   const loaded = Promise.all([loadMenuTree(root, depth), tagLabels]).then(([tree, labels]) => {
     if (!state.suggestions.length) state.suggestions = labels;
     state.tree = tree;
-    state.current = findNode(tree, normalizePath(window.location.pathname));
+    ({ node: state.current, exact: state.exact } = placeOf(tree));
     setView(defaultView());
   });
 
