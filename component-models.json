@@ -7733,7 +7733,7 @@
         "valueType": "string",
         "name": "classes_searchstate",
         "label": "Search bar state",
-        "description": "Default state: the field with the mic and the search icon; it glows on hover on desktop and on click on tablet and mobile (Glow). Focused state with glow animation: only the field, without icons; it glows while it has the focus (on click or tap) on every screen, Enter searches. Both show \"Type your question...\" while the visitor is in the field.",
+        "description": "Default state: the field with the mic and the search button (an arrow, or the Search bar button icon); it glows on hover on desktop and on click on tablet and mobile (Glow). Focused state with glow animation: only the field, without icons; it glows while it has the focus (on click or tap) on every screen, Enter searches. Both show \"Type your question...\" while the visitor is in the field.",
         "value": "",
         "options": [
           {
@@ -7949,6 +7949,14 @@
             "name": "searchPage",
             "label": "Search page",
             "description": "The page that shows search results (opened with ?q=the query). Without it, and without a search integration, visitors are told search isn’t available."
+          },
+          {
+            "component": "reference",
+            "valueType": "string",
+            "name": "searchButtonIcon",
+            "label": "Search bar button icon",
+            "description": "An image for the icon of the search button (SVG or PNG, shown at 1rem). Empty: the arrow pointing right. The button's name for screen readers is the hover text.",
+            "multi": false
           }
         ]
       },

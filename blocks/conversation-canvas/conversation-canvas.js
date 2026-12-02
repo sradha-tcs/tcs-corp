@@ -30,7 +30,7 @@ const GLOW_TAPPED = 'conversation-canvas-glow-tapped';
 const FIELDS = [
   'classes', 'bgstyle', 'backgroundimage', 'icon', 'iconalt', 'eyebrow', 'title', 'titlesize',
   'text', 'menurootpath', 'menudepth', 'searchplaceholder', 'searchaudioicon',
-  'searchaudioiconalt', 'searchbuttonstyle', 'searchbuttonlabel', 'searchpage',
+  'searchaudioiconalt', 'searchbuttonstyle', 'searchbuttonlabel', 'searchpage', 'searchbuttonicon',
 ];
 const COLLAPSED = ['classes', 'iconalt', 'searchaudioiconalt'];
 const STYLES = ['primary', 'secondary'];
@@ -493,14 +493,20 @@ function buildSearchForm(config, id) {
   else audio.classList.add('conversation-canvas-audio-default');
 
   const submitLabel = textOf(config.searchbuttonlabel) || t('submit', 'Submit');
-  // Default state: the field, the mic and the search icon (the submit button)
+  // Default state: the field, the mic and the submit button, an arrow pointing right unless an
+  // icon image is authored (Search bar button icon; decorative: the hover text names the button)
   const submit = createIconButton({
     label: submitLabel,
-    icon: 'search',
+    icon: 'arrow-right',
     type: 'primary',
     buttonType: 'submit',
   });
   submit.classList.add('conversation-canvas-search-submit');
+  const submitImage = imageOf(config.searchbuttonicon, '');
+  if (submitImage) {
+    submit.classList.add('conversation-canvas-search-submit-image');
+    submit.append(submitImage);
+  }
   submit.disabled = true;
 
   const updateSearchState = () => {

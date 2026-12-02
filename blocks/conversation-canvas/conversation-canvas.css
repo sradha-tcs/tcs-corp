@@ -458,6 +458,21 @@ header .nav-toggle {
   border-color: var(--color-border-brand-secondary);
 }
 
+/* an authored icon image (Search bar button icon) instead of the arrow */
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-submit.conversation-canvas-search-submit-image::after {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-search-submit-image :is(picture, img) {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.conversation-canvas .conversation-canvas-search-submit-image img {
+  object-fit: contain;
+}
+
 
 /* ==========================================================================
    3. Site Popover, Submenu Panel & Floating Behavior
