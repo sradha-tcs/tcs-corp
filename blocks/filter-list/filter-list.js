@@ -4,11 +4,13 @@ import { buildTime } from '../../decorators/date-decorator.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
 import { createIconButton } from '../../decorators/icon-button-decorator.js';
 import { layoutMasonry } from '../../decorators/masonry-decorator.js';
+import { pageCount, pageItems } from './filter-list-pages.js';
 import { bone, renderWhenLoaded, skeletonElement } from '../../decorators/skeleton-decorator.js';
 import { buildImage } from '../../decorators/responsive-image-decorator.js';
 import { toClassName } from '../../scripts/aem.js';
 import { KEY_VALUE_ITEM, itemRows, withoutTabCells } from '../../utils/cells.js';
 import { getAuthors } from '../../utils/data.js';
+import { indexDate } from '../../utils/dates.js';
 import { isAuthor, isEditing } from '../../utils/environment.js';
 import { uniqueId } from '../../utils/ids.js';
 import { readMultifieldItems } from '../../utils/multifield.js';
@@ -32,7 +34,10 @@ import { currentBreakpoint } from '../../utils/viewport.js';
  * - Cards: a hero spotlight first (Hero rule), standard cards in the Layout (masonry, grid,
  *   list) and Card style (default, compact, featured, mixed: report and image-less dark cards),
  *   a featured spotlight card after each page of cards (Featured rule, count)
- * - Load more adds the next cards; filtering re-renders from the index loaded once
+ * - Cards: the content type and the date above the title (Blog | 27 Oct 2026)
+ * - Load more adds the next cards, or with Disable load more, page numbers (Previous / Next)
+ *   show a page of Cards per page cards; filtering re-renders from the index loaded once
+ * - Clear filters (shown while a filter is selected) clears the pills and advanced options
  * Primary filter tags, Advanced filter categories and the manual and featured pages are items
  * added with Add (Filter Tag, Filter Category, Filter Page), after the ones of the multifields
  * authored before them. Every label comes from the placeholders.
@@ -142,6 +147,8 @@ function readConfig(block) {
     layout: pick(props.layout, LAYOUTS, 'masonry'),
     perPage: count(props.cardsperpage, 9),
     moreCount: count(props.loadmorecount, 6),
+    // Disable load more: page numbers (Previous / Next) of Cards per page cards each
+    paginate: flag(props.disableloadmore, false),
     manual: toClassName(textOf(props.source)) === 'manual',
     rootPath: pathsOf(props.rootpath)[0] || '',
     // a page per item (composite multifields); lists made before: the multi-value fields
@@ -423,9 +430,12 @@ export default async function decorate(block) {
             description(page), meta(page), action(page, t('readMore', 'Read more'), 'tertiary'),
           ]);
         }
+        // the content type and the date above the title (Blog | 27 Oct 2026)
         return card('standard', [
-          media(page, CARD_IMAGE), tagRow(page), titleLink(page),
-          style === 'default' ? description(page) : null, meta(page),
+          media(page, CARD_IMAGE),
+          labelRow('filter-list-card-meta', [eyebrowOf(page), buildTime(indexDate(page.publishDate), 'dd-mmm-yyyy')]),
+          titleLink(page),
+          style === 'default' ? description(page) : null,
         ]);
       }
 
@@ -512,7 +522,86 @@ export default async function decorate(block) {
       reset.type = 'button';
       decorateButton(reset, { view: 'button', type: 'secondary' });
 
+      // Clear filters: shown while a filter (pill or advanced option) is selected
+      const clearFilters = element('button', 'filter-list-clear', t('clearFilters', 'Clear filters'));
+      clearFilters.type = 'button';
+      clearFilters.dataset.cmpInteraction = 'clear-filters';
+      clearFilters.setAttribute('aria-controls', results.id);
+      clearFilters.hidden = true;
+
+      // Disable load more: pages of cards with Previous, the page numbers and Next; the hero
+      // spotlight on the first page, a featured spotlight after each page's cards (the rest of
+      // them on the last page, as with Load more)
+      const pagination = element('nav', 'filter-list-pagination');
+      pagination.setAttribute('aria-label', t('pagination', 'Pagination'));
+      pagination.hidden = true;
+      let currentPage = 1;
+      let heroCard = null;
+      const pageTotal = () => pageCount(arranged.cards.length, config.perPage);
+
+      function buildPagination() {
+        const total = pageTotal();
+        pagination.hidden = total < 2;
+        if (total < 2) {
+          pagination.replaceChildren();
+          return;
+        }
+        const pageButton = (className, label, target, disabled = false) => {
+          const button = element('button', className);
+          button.append(element('span', '', label));
+          button.type = 'button';
+          button.dataset.page = String(target);
+          button.dataset.cmpInteraction = 'pagination';
+          button.dataset.cmpValue = String(target);
+          button.setAttribute('aria-controls', results.id);
+          button.disabled = disabled;
+          return button;
+        };
+        const list = element('ul', 'filter-list-pages');
+        pageItems(currentPage, total).forEach((n) => {
+          const item = element('li');
+          if (n === null) {
+            const gap = element('span', 'filter-list-page-gap', '…');
+            gap.setAttribute('aria-hidden', 'true');
+            item.append(gap);
+          } else {
+            const button = pageButton('filter-list-page', String(n), n);
+            button.setAttribute('aria-label', t('pageNumber', 'Page {n}', { n }));
+            if (n === currentPage) button.setAttribute('aria-current', 'page');
+            item.append(button);
+          }
+          list.append(item);
+        });
+        pagination.replaceChildren(
+          pageButton('filter-list-page-previous', t('previous', 'Previous'), currentPage - 1, currentPage === 1),
+          list,
+          pageButton('filter-list-page-next', t('next', 'Next'), currentPage + 1, currentPage === total),
+        );
+      }
+
+      function showPage(n) {
+        currentPage = Math.min(Math.max(1, n), pageTotal());
+        const start = (currentPage - 1) * config.perPage;
+        const { featured } = arranged;
+        const added = arranged.cards.slice(start, start + config.perPage).map(standardCard);
+        const last = currentPage === pageTotal();
+        const spotlights = featured.slice(currentPage - 1, last ? featured.length : currentPage);
+        added.push(...spotlights.map((spotlight) => spotlightCard(spotlight, 'featured')));
+        grid.replaceChildren(...added);
+        results.replaceChildren(...(currentPage === 1 && heroCard ? [heroCard] : []), grid);
+        buildPagination();
+      }
+
+      pagination.addEventListener('click', (e) => {
+        const button = e.target.closest('button[data-page]');
+        if (!button || button.disabled) return;
+        showPage(Number(button.dataset.page));
+        // the new page's first card, as Load more does
+        grid.querySelector('a')?.focus();
+      });
+
       function render() {
+        clearFilters.hidden = !selected.size && !options.size;
         arranged = arrange(matches(), config);
         const total = (arranged.hero ? 1 : 0) + arranged.featured.length + arranged.cards.length;
         shown = 0;
@@ -537,9 +626,15 @@ export default async function decorate(block) {
           }
           results.append(empty);
           moreWrapper.hidden = true;
+          pagination.hidden = true;
           return;
         }
-        if (arranged.hero) results.append(spotlightCard(arranged.hero, 'hero'));
+        heroCard = arranged.hero ? spotlightCard(arranged.hero, 'hero') : null;
+        if (config.paginate) {
+          showPage(1);
+          return;
+        }
+        if (heroCard) results.append(heroCard);
         results.append(grid);
         appendCards(config.perPage);
       }
@@ -582,6 +677,7 @@ export default async function decorate(block) {
       // the advanced filter: a panel of the categories' options
       const toolbar = element('div', 'filter-list-toolbar');
       if (pillButtons.length) toolbar.append(element('p', 'filter-list-label', textOf(props.filterslabel) || t('filters', 'Filters')), pills);
+      if (pillButtons.length || categories.length) toolbar.append(clearFilters);
       let panel = null;
       if (categories.length) {
         panel = element('div', 'filter-list-panel');
@@ -661,10 +757,10 @@ export default async function decorate(block) {
           toggle.setAttribute('aria-expanded', 'false');
           toggle.focus();
         });
-        reset.addEventListener('click', () => {
+        [reset, clearFilters].forEach((button) => button.addEventListener('click', () => {
           options.clear();
           syncOptions();
-        });
+        }));
         syncOptions();
         toolbar.append(toggle);
       }
@@ -675,9 +771,20 @@ export default async function decorate(block) {
         // the reset button is gone with the empty message: focus back on the filters
         (pillButtons[0] || toolbar.querySelector('button'))?.focus();
       });
-      if (toolbar.children.length) header.append(toolbar);
+      // Clear filters: every pill and advanced option; it hides itself, so focus the filters
+      clearFilters.addEventListener('click', () => {
+        selected.clear();
+        syncPills();
+        render();
+        (pillButtons[0] || toolbar.querySelector('button:not([hidden])'))?.focus();
+      });
+      // the result count at the end of the filters' row, else below the title
+      if (toolbar.children.length) {
+        toolbar.append(status);
+        header.append(toolbar);
+      }
       if (panel) header.append(panel);
-      header.append(status);
+      if (!status.parentElement) header.append(status);
 
       // Load more: the next cards, focus on the first of them, how many are shown announced
       more.addEventListener('click', () => {
@@ -690,7 +797,7 @@ export default async function decorate(block) {
       });
 
       block.classList.add(`card-${config.style}`, `layout-${config.layout}`);
-      block.replaceChildren(header, results, moreWrapper);
+      block.replaceChildren(header, results, config.paginate ? pagination : moreWrapper);
       // in the editor, the items (selectable, in their order), or a hint for the ones not set yet
       const hint = await editorItemHint(config.items.rows);
       const editorItems = config.items.rows.flatMap((row) => buildEditorItems(

@@ -9565,10 +9565,18 @@
         "valueType": "number",
         "name": "cardsPerPage",
         "label": "Cards per page",
-        "description": "Cards shown first; Load more shows the next ones.",
+        "description": "Cards shown first; Load more shows the next ones. With Disable load more: the cards of each page.",
         "value": 9,
         "min": 1,
         "max": 48
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "disableLoadMore",
+        "label": "Disable load more",
+        "description": "On: page numbers (Previous, 1, 2, 3, Next) instead of the Load more button.",
+        "value": false
       },
       {
         "component": "number",
@@ -9578,7 +9586,15 @@
         "description": "Cards added by each Load more.",
         "value": 6,
         "min": 1,
-        "max": 48
+        "max": 48,
+        "condition": {
+          "!==": [
+            {
+              "var": "disableLoadMore"
+            },
+            true
+          ]
+        }
       },
       {
         "component": "select",
