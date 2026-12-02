@@ -558,7 +558,8 @@ export default async function decorate(block) {
           return button;
         };
         const list = element('ul', 'filter-list-pages');
-        pageItems(currentPage, total).forEach((n) => {
+        // on mobile, fewer page numbers so the row fits (1 2 3 … 6)
+        pageItems(currentPage, total, currentBreakpoint() === 'mobile' ? 0 : 1).forEach((n) => {
           const item = element('li');
           if (n === null) {
             const gap = element('span', 'filter-list-page-gap', '…');

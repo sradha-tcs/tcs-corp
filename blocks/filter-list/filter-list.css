@@ -19,6 +19,10 @@
   width: 100%;
   max-width: var(--filter-list-width);
   margin-inline: auto;
+
+  /* the left and right gap (Figma): 16px mobile, 24px tablet, 80px desktop; the Additional
+     tab's Padding Left / Right classes override it */
+  padding-inline: var(--space-400);
 }
 
 main > .section > div:has(> .filter-list) {
@@ -605,14 +609,15 @@ main > .section > div:has(> .filter-list) {
 }
 
 /*
- * pagination (Disable load more): on mobile the page numbers, then Previous and Next below;
- * from 600px Previous, the page numbers and Next in one row at its end
+ * pagination (Disable load more): Previous, the page numbers and Next in one row at the end of
+ * the block, at every width (wrapping when the page numbers don't fit)
  */
 .filter-list .filter-list-pagination {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-200) var(--space-400);
+  justify-content: flex-end;
+  gap: var(--space-100);
 }
 
 .filter-list .filter-list-pagination[hidden] {
@@ -622,10 +627,8 @@ main > .section > div:has(> .filter-list) {
 .filter-list .filter-list-pages {
   display: flex;
   flex-wrap: wrap;
-  grid-column: 1 / -1;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-200);
+  gap: var(--space-100);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -635,17 +638,17 @@ main > .section > div:has(> .filter-list) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-200);
-  min-width: var(--icon-button-size);
-  min-height: var(--icon-button-size);
+  gap: var(--space-100);
+  min-width: var(--space-800);
+  min-height: var(--space-800);
   margin: 0;
-  padding: 0 var(--space-200);
+  padding: 0 var(--space-100);
   border: var(--border-width-100) solid transparent;
   border-radius: var(--radius-s);
   background: none;
   color: var(--color-text-default);
   font: inherit;
-  font-size: var(--body-font-size-m);
+  font-size: var(--label-font-size);
   line-height: 1;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
@@ -663,7 +666,7 @@ main > .section > div:has(> .filter-list) {
 }
 
 .filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) {
-  grid-row: 2;
+  padding-inline: 0;
   color: var(--color-text-brand);
 }
 
@@ -680,13 +683,8 @@ main > .section > div:has(> .filter-list) {
   mask: url('../../icons/arrow-left.svg') center / contain no-repeat;
 }
 
-.filter-list .filter-list-pagination .filter-list-page-previous {
-  grid-column: 1;
-}
-
 .filter-list .filter-list-pagination .filter-list-page-next {
   flex-direction: row-reverse;
-  grid-column: 3;
 }
 
 .filter-list .filter-list-pagination .filter-list-page-next::before {
@@ -720,6 +718,28 @@ main > .section > div:has(> .filter-list) {
 @media (width >= 600px) {
   .filter-list {
     --filter-list-width: 64rem;
+
+    padding-inline: var(--space-600);
+  }
+
+  .filter-list .filter-list-pagination {
+    gap: var(--space-200) var(--space-400);
+  }
+
+  .filter-list .filter-list-pages {
+    gap: var(--space-200);
+  }
+
+  .filter-list .filter-list-pagination button {
+    gap: var(--space-200);
+    min-width: var(--icon-button-size);
+    min-height: var(--icon-button-size);
+    padding: 0 var(--space-200);
+    font-size: var(--body-font-size-m);
+  }
+
+  .filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) {
+    padding-inline: var(--space-200);
   }
 
   .filter-list:not(.layout-list) {
@@ -728,12 +748,6 @@ main > .section > div:has(> .filter-list) {
 
   .filter-list .filter-list-panel {
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  }
-
-  .filter-list .filter-list-pagination {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
   }
 
   .filter-list .filter-list-grid.layout-list .filter-list-card:not(.filter-list-card-spotlight):has(.filter-list-card-media) {
@@ -792,7 +806,6 @@ main > .section > div:has(> .filter-list) {
 }
 
 @media (width >= 1200px) {
-  /* Figma: 80px on the left and right (the Additional tab's Padding classes override it) */
   .filter-list {
     --filter-list-width: 90rem;
 

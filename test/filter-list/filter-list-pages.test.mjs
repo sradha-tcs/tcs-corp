@@ -77,3 +77,20 @@ describe('indexDate (query index dates)', () => {
     assert.equal(indexDate('Oct 2026'), 'Oct 2026');
   });
 });
+
+describe('pageItems on mobile (no neighbours)', () => {
+  it('shows every page up to five', () => {
+    assert.deepEqual(pageItems(2, 5, 0), [1, 2, 3, 4, 5]);
+  });
+
+  it('keeps the row to five items', () => {
+    assert.deepEqual(pageItems(1, 6, 0), [1, 2, 3, null, 6]);
+    assert.deepEqual(pageItems(4, 8, 0), [1, null, 4, null, 8]);
+    assert.deepEqual(pageItems(6, 6, 0), [1, null, 4, 5, 6]);
+    for (let page = 1; page <= 12; page += 1) {
+      const items = pageItems(page, 12, 0);
+      assert.equal(items.length, 5);
+      assert.ok(items.includes(page));
+    }
+  });
+});

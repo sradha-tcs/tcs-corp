@@ -960,7 +960,7 @@ C = Filter button
 | Purpose | Page through the cards instead of loading more |
 | Fields / dialog | Content tab: Disable load more (`disableLoadMore`) on; Cards per page is the size of each page; Load more count is hidden |
 | Rendering | `nav.filter-list-pagination` (name from `pagination`) in place of Load more: Previous, `ul.filter-list-pages` of page buttons (`aria-current="page"` on the current one, names from `pageNumber`), Next; every page shown when they fit (up to 7), else the first, the last and the current page with its neighbours, with … gaps (`filter-list-pages.js`, unit tested); Previous is disabled on the first page, Next on the last; hidden when there is one page; filtering goes back to page 1; the hero spotlight is on the first page; a featured spotlight follows each page's cards (the rest on the last page) |
-| Desktop / tablet / mobile | From 600px one row at the end of the block; below, the page numbers centred with Previous and Next below them |
+| Desktop / tablet / mobile | One row at the end of the block at every width; below 600px smaller (14px text, 2rem buttons) with at most five page numbers (1 2 3 … 6: `pageItems(page, total, 0)`), wrapping only on the narrowest phones |
 | Accessibility | Native buttons; after a page change focus moves to the new page's first card link |
 | Data layer | `cmp:click`, `interaction` `pagination`, `value` = the page number |
 | Personalization / fallback | Off by default: Load more as before |
@@ -1117,8 +1117,8 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 600px | 1 column; spotlights full width; list layout image above text | Card images 750px wide; spotlights 750px | Pills on their own row below the label and filter button, Clear filters below them; pagination: page numbers centred, Previous and Next below; skeleton with 2 cards |
-| 600px to 899px | 2 columns (not List); list layout image in the left third; panel fieldsets side by side (at least 12rem) | Card images 750px | Pagination in one row at the end; skeleton with 4 cards |
+| Below 600px | 1 column; spotlights full width; list layout image above text | Card images 750px wide; spotlights 750px | 16px (`--space-400`) left and right padding; pills on their own row below the label and filter button, Clear filters below them; pagination in one compact row at the end; skeleton with 2 cards |
+| 600px to 899px | 2 columns (not List); list layout image in the left third; panel fieldsets side by side (at least 12rem) | Card images 750px | 24px (`--space-600`) left and right padding (to 1199px); pagination in one row at the end; skeleton with 4 cards |
 | 900px to 1199px | 3 columns (Featured style 2); larger title (`--display-font-size-1`); spotlight title 3rem, content padding `--space-1200`; pills on the toolbar row | Card images 600px; spotlights 1600px | As above |
 | 1200px and wider | 4 columns for Default, Compact and Mixed; 3 for Featured; List always 1; 80px (`--space-2000`) left and right padding inside the 90rem block (Figma), overridden by the Additional tab's Padding Left / Right | As from 900px | Skeleton with 6 cards |
 
