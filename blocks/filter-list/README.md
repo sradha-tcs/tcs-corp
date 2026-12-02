@@ -921,7 +921,7 @@ A = First authored page
 | Purpose | Quick filtering by a few tags |
 | Fields / dialog | Filter Tag items or Primary filter category; Show All filter; Allow multi select |
 | Rendering | `div.filter-list-filters[role="group"]` (name from `filters`) with `button.filter-list-filter[aria-pressed]`, `aria-controls` on the results; a "Filters" label before them |
-| Desktop / tablet / mobile | From 900px the pills sit on the toolbar row, with the result count at its right end; below, on their own row below the label and the filter button, with Clear filters and the count below them. A selected pill is light blue (`--filter-list-pill-selected` #edf3fa) with brand text (`--color-text-brand`); on hover an unselected pill is grey (`--color-bg-secondary-hover`) with the default text colour (the selected pill keeps its colours) |
+| Desktop / tablet / mobile | From 600px one row: the Filters label, the pills (wrapping inside their group when they don't fit), Clear filters, the filter button and the result count at its right end; below 600px the label and the count on the first line, the pills below, then Clear filters and the filter button. A selected pill is light blue (`--filter-list-pill-selected` #edf3fa) with brand text (`--color-text-brand`); on hover an unselected pill is grey (`--color-bg-secondary-hover`) with the default text colour (the selected pill keeps its colours) |
 | Accessibility | Toggle buttons with `aria-pressed`; result count in a live region |
 | Data layer | `cmp:click`, `interaction` `filter`, `value` tag ID or `all` |
 | Personalization / fallback | No pills when there are no tags and Show All is off |
@@ -948,7 +948,7 @@ C = Filter button
 | Purpose | Clear every selected filter in one step |
 | Fields / dialog | None: shown when the block has pills or Advanced filter categories |
 | Rendering | `button.filter-list-clear` with the `icons/refresh.svg` icon after the pills, `hidden` while no pill and no advanced option is selected; a click clears the pills and the advanced options, re-renders the cards and focuses the first pill |
-| Desktop / tablet / mobile | From 900px after the pills on the toolbar row; below, below the pills |
+| Desktop / tablet / mobile | From 600px after the pills on the toolbar row; below, below the pills, before the filter button |
 | Accessibility | Native `button` with `aria-controls` on the results; focus moves to the first pill as it hides |
 | Data layer | `cmp:click`, `interaction` `clear-filters` |
 | Personalization / fallback | Not rendered when the block has neither pills nor categories |
@@ -1117,9 +1117,9 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 600px | 1 column; spotlights full width; list layout image above text | Card images 750px wide; spotlights 750px | 16px (`--space-400`) left and right padding; pills on their own row below the label and filter button, Clear filters below them; pagination in one compact row at the end; skeleton with 2 cards |
-| 600px to 899px | 2 columns (not List); list layout image in the left third; panel fieldsets side by side (at least 12rem) | Card images 750px | 24px (`--space-600`) left and right padding (to 1199px); pagination in one row at the end; skeleton with 4 cards |
-| 900px to 1199px | 3 columns (Featured style 2); larger title (`--display-font-size-1`); spotlight title 3rem, content padding `--space-1200`; pills on the toolbar row | Card images 600px; spotlights 1600px | As above |
+| Below 600px | 1 column; spotlights full width; list layout image above text | Card images 750px wide; spotlights 750px | 16px (`--space-400`) left and right padding; the Filters label and the result count on one line, the pills below, then Clear filters and the filter button; pagination in one compact row at the end; skeleton with 2 cards |
+| 600px to 899px | 2 columns (not List); list layout image in the left third; panel fieldsets side by side (at least 12rem) | Card images 750px | 24px (`--space-600`) left and right padding (to 1199px); 4 columns for Default, Compact and Mixed (Featured 2), with a `--heading-font-size-s` card title and `--space-600` / `--space-400` panel padding (to 1199px); hero spotlight at least 20rem (to 1199px); the filters' row on one line (label, pills, Clear filters, filter button, count); pagination in one row at the end; skeleton with 4 cards |
+| 900px to 1199px | 4 columns for Default, Compact and Mixed (Featured style 2); larger title (`--display-font-size-1`); spotlight title 3rem, content padding `--space-1200`; pills on the toolbar row | Card images 600px; spotlights 1600px | As above |
 | 1200px and wider | 4 columns for Default, Compact and Mixed; 3 for Featured; List always 1; 80px (`--space-2000`) left and right padding inside the 90rem block (Figma), overridden by the Additional tab's Padding Left / Right | As from 900px | Skeleton with 6 cards |
 
 ## For Developers

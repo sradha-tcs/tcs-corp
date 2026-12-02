@@ -156,7 +156,7 @@ main > .section > div:has(> .filter-list) {
 .filter-list .filter-list-toggle.button.icon-button {
   position: relative;
   overflow: visible;
-  margin-left: auto;
+  order: 2;
   border-color: var(--color-border-brand);
   color: var(--color-icon-brand);
 }
@@ -267,10 +267,14 @@ main > .section > div:has(> .filter-list) {
   font-size: var(--label-font-size);
 }
 
-/* in the filters' row: at its right end (on mobile after the pills, with Clear filters) */
+/*
+ * in the filters' row, at its right end: on mobile on the label's line (the pills below it),
+ * from 600px one row of the label, the pills (wrapping inside their group), Clear filters, the
+ * filter button and the count
+ */
 .filter-list .filter-list-toolbar .filter-list-count {
-  order: 3;
   margin-left: auto;
+  white-space: nowrap;
 }
 
 /* results: the hero spotlight, then the grid of cards */
@@ -722,6 +726,27 @@ main > .section > div:has(> .filter-list) {
     padding-inline: var(--space-600);
   }
 
+  .filter-list .filter-list-toolbar {
+    flex-wrap: nowrap;
+    column-gap: var(--space-400);
+  }
+
+  .filter-list .filter-list-filters {
+    flex: 0 1 auto;
+    order: 0;
+    min-width: 0;
+  }
+
+  .filter-list .filter-list-toolbar > :not(.filter-list-filters),
+  .filter-list .filter-list-toolbar > .filter-list-toggle.button.icon-button {
+    flex-shrink: 0;
+    order: 0;
+  }
+
+  .filter-list .filter-list-card-hero {
+    min-height: 20rem;
+  }
+
   .filter-list .filter-list-pagination {
     gap: var(--space-200) var(--space-400);
   }
@@ -744,6 +769,21 @@ main > .section > div:has(> .filter-list) {
 
   .filter-list:not(.layout-list) {
     --filter-list-columns: 2;
+  }
+
+  /* tablet (Figma): 4 cards a row for Default, Compact and Mixed, with a smaller title and
+     panel padding for the narrow cards (the desktop sizes from 1200px) */
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
+    --filter-list-columns: 4;
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-standard, .filter-list-card-compact, .filter-list-card-report, .filter-list-card-dark) .filter-list-card-title {
+    font-size: var(--heading-font-size-s);
+    letter-spacing: calc(-0.015 * var(--heading-font-size-s));
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-report, .filter-list-card-dark, .filter-list-card-compact) {
+    padding: var(--space-600) var(--space-400);
   }
 
   .filter-list .filter-list-panel {
@@ -782,19 +822,6 @@ main > .section > div:has(> .filter-list) {
     letter-spacing: calc(-0.02 * var(--display-font-size-1));
   }
 
-  .filter-list :is(.filter-list-filters, .filter-list-clear),
-  .filter-list .filter-list-toolbar .filter-list-count {
-    order: 0;
-  }
-
-  .filter-list .filter-list-filters {
-    flex: 0 1 auto;
-  }
-
-  .filter-list .filter-list-toggle.button.icon-button {
-    margin-left: 0;
-  }
-
   .filter-list .filter-list-card-content {
     padding: var(--space-1200);
   }
@@ -812,11 +839,33 @@ main > .section > div:has(> .filter-list) {
     padding-inline: var(--space-2000);
   }
 
-  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
-    --filter-list-columns: 4;
-  }
-
   .filter-list.card-featured:not(.layout-list) {
     --filter-list-columns: 3;
+  }
+
+  .filter-list .filter-list-toolbar {
+    column-gap: var(--space-600);
+  }
+
+  .filter-list .filter-list-card-hero {
+    min-height: 35rem;
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-standard, .filter-list-card-report, .filter-list-card-dark) .filter-list-card-title {
+    font-size: var(--heading-font-size-l);
+    letter-spacing: calc(-0.02 * var(--heading-font-size-l));
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) .filter-list-card-compact .filter-list-card-title {
+    font-size: var(--heading-font-size-m);
+    letter-spacing: calc(-0.015 * var(--heading-font-size-m));
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-report, .filter-list-card-dark) {
+    padding: var(--space-800) var(--space-600);
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) .filter-list-card-compact {
+    padding: var(--space-600);
   }
 }
