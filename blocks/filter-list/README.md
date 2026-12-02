@@ -1120,7 +1120,7 @@ This block does not currently expose verified personalization behavior. There is
 | Below 600px | 1 column; spotlights full width; list layout image above text | Card images 750px wide; spotlights 750px | Pills on their own row below the label and filter button, Clear filters below them; pagination: page numbers centred, Previous and Next below; skeleton with 2 cards |
 | 600px to 899px | 2 columns (not List); list layout image in the left third; panel fieldsets side by side (at least 12rem) | Card images 750px | Pagination in one row at the end; skeleton with 4 cards |
 | 900px to 1199px | 3 columns (Featured style 2); larger title (`--display-font-size-1`); spotlight title 3rem, content padding `--space-1200`; pills on the toolbar row | Card images 600px; spotlights 1600px | As above |
-| 1200px and wider | 4 columns for Default, Compact and Mixed; 3 for Featured; List always 1 | As from 900px | Skeleton with 6 cards |
+| 1200px and wider | 4 columns for Default, Compact and Mixed; 3 for Featured; List always 1; 80px (`--space-2000`) left and right padding inside the 90rem block (Figma), overridden by the Additional tab's Padding Left / Right | As from 900px | Skeleton with 6 cards |
 
 ## For Developers
 

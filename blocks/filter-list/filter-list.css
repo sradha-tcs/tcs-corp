@@ -792,8 +792,11 @@ main > .section > div:has(> .filter-list) {
 }
 
 @media (width >= 1200px) {
+  /* Figma: 80px on the left and right (the Additional tab's Padding classes override it) */
   .filter-list {
     --filter-list-width: 90rem;
+
+    padding-inline: var(--space-2000);
   }
 
   .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
