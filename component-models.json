@@ -7955,7 +7955,7 @@
             "valueType": "string",
             "name": "searchButtonIcon",
             "label": "Search bar button icon",
-            "description": "An image for the icon of the search button (SVG or PNG, shown at 1rem). Empty: the arrow pointing right. The button's name for screen readers is the hover text.",
+            "description": "An image for the icon of the search button (a square SVG or PNG, shown on its own at 1.25rem, in its own colours). Empty: the arrow pointing right on its round grey button. The button's name for screen readers is the hover text.",
             "multi": false
           }
         ]

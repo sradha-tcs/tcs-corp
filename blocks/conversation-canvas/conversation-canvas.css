@@ -458,21 +458,6 @@ header .nav-toggle {
   border-color: var(--color-border-brand-secondary);
 }
 
-/* an authored icon image (Search bar button icon) instead of the arrow */
-.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-submit.conversation-canvas-search-submit-image::after {
-  display: none;
-}
-
-.conversation-canvas .conversation-canvas-search-submit-image :is(picture, img) {
-  display: block;
-  width: 1rem;
-  height: 1rem;
-}
-
-.conversation-canvas .conversation-canvas-search-submit-image img {
-  object-fit: contain;
-}
-
 
 /* ==========================================================================
    3. Site Popover, Submenu Panel & Floating Behavior
@@ -2386,4 +2371,29 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-audio {
     transition: none;
   }
+}
+
+/* ==========================================================================
+   An authored icon image (Search bar button icon) instead of the arrow: the icon on its own, in
+   its own colours, as large as the mic (no round control surface, also not the blue one while
+   typing); a wide image keeps its shape. Keyboard focus keeps its outline
+   ========================================================================== */
+
+.conversation-canvas .conversation-canvas-search-form button.conversation-canvas-search-submit.conversation-canvas-search-submit-image,
+.conversation-canvas .conversation-canvas-search-form.has-value button.conversation-canvas-search-submit.conversation-canvas-search-submit-image {
+  border-color: transparent;
+  padding: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-submit.conversation-canvas-search-submit-image::after {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-search-submit-image :is(picture, img) {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
 }
