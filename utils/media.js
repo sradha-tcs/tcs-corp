@@ -73,6 +73,21 @@ export function animationLabel(link) {
   return text && !isAnimation(text) && !/^(\/|https?:)/i.test(text) ? text : '';
 }
 
+/**
+ * Pauses the media of content that is no longer shown (WCAG 1.4.2): video elements, and YouTube
+ * and Vimeo players through their postMessage API (youtubeEmbedUrl enables YouTube's). Used for
+ * hidden tab panels (blocks/tabs) and inactive carousel slides (blocks/gen-carousel).
+ * @param {Element} container
+ */
+export function pauseMedia(container) {
+  container.querySelectorAll('video').forEach((video) => video.pause());
+  container.querySelectorAll('iframe').forEach((frame) => {
+    const message = isVimeo(frame.src) ? '{"method":"pause"}'
+      : '{"event":"command","func":"pauseVideo","args":""}';
+    frame.contentWindow?.postMessage(message, '*');
+  });
+}
+
 /** the MIME type of a video file URL, e.g. video/mp4 */
 export const videoType = (source) => `video/${source.split('?')[0].split('.').pop()}`;
 

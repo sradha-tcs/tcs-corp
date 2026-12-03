@@ -462,7 +462,8 @@ export default async function decorate(block) {
     }
   });
 
-  window.matchMedia('(min-width: 1200px)').addEventListener('change', (event) => {
+  // desktop (the page gutter's devices, KB-D-077) has no menu: crossing into it closes the menu
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
     if (event.matches) setMenuOpen(false);
   });
 

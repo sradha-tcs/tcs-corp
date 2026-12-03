@@ -3,7 +3,44 @@
    ========================================================================== */
 
 .conversation-canvas {
+  /* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from
+     641px, 100px from 1024px; the Canvas's side padding and the search bars' screen margin */
+  --conversation-canvas-gutter: 0.875rem;
+
+  /* the search bar's controls (floating prompt bar, light background) */
+  --conversation-canvas-secondary: #5a5a5a;
+  --conversation-canvas-control-surface: #e8e8e8;
+
+  /* the title's word reveal: each word's duration, the delay between words, how far it slides in
+     and how blurred it starts */
+  --conversation-canvas-title-reveal-duration: 1.8s;
+  --conversation-canvas-title-reveal-stagger: 0.12s;
+  --conversation-canvas-title-reveal-distance: 1rem;
+  --conversation-canvas-title-reveal-blur: 0.25rem;
+
+  /* Glow, Twin comets (default): 4.5s, even taper, long blue-to-yellow glow, standard ease */
+  --conversation-canvas-glow-blue: rgb(0 118 223 / 30%);
+  --conversation-canvas-glow-yellow: rgb(245 166 35 / 30%);
+  --conversation-canvas-glow-duration: 4.5s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --conversation-canvas-glow-blur: 0.875rem;
+  --conversation-canvas-glow-spread: 0.625rem;
+  --conversation-canvas-glow-opacity: 1;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 60deg,
+    var(--conversation-canvas-glow-blue) 115deg,
+    transparent 125deg,
+    transparent 180deg,
+    var(--conversation-canvas-glow-yellow) 240deg,
+    var(--conversation-canvas-glow-blue) 295deg,
+    transparent 305deg;
+  --conversation-canvas-glow-animation: conversation-canvas-glow-turn var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite;
+
+  /* the search bar's light glass (the dark one: [data-background='dark'], Bar glass and tone) */
   --conversation-canvas-surface: rgb(255 255 255 / 60%);
+  --conversation-canvas-text: #0c0c0d;
+  --conversation-canvas-border: rgb(12 12 13 / 80%);
   --conversation-canvas-outline: #494c4d;
   --conversation-canvas-active: #4e84ff;
   --conversation-canvas-float-offset: calc(var(--space-600) + env(safe-area-inset-bottom, 0rem));
@@ -13,7 +50,7 @@
   isolation: isolate;
   box-sizing: border-box;
   border-radius: 1.25rem;
-  padding: var(--space-1600) var(--space-600);
+  padding: var(--space-1600) var(--conversation-canvas-gutter);
   background-color: var(--color-bg-default);
   color: var(--color-text-default);
   text-align: center;
@@ -148,6 +185,66 @@ header .nav-toggle {
   margin-top: var(--space-600);
 }
 
+/* the title's word reveal (conversation-canvas.js revealTitleWords): the words slide in from the
+   right out of a blur, one after another */
+.conversation-canvas .conversation-canvas-title-word,
+.conversation-canvas .conversation-canvas-title-word-text {
+  display: inline-block;
+}
+
+/* played when the title comes into view (each time it comes back); no fill after the end */
+.conversation-canvas .conversation-canvas-title-revealed .conversation-canvas-title-word-text {
+  animation: conversation-canvas-title-reveal var(--conversation-canvas-title-reveal-duration) cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: calc(var(--conversation-canvas-word, 0) * var(--conversation-canvas-title-reveal-stagger));
+}
+
+/* waiting to come into view */
+.conversation-canvas .conversation-canvas-title-scroll-reveal:not(.conversation-canvas-title-revealed) .conversation-canvas-title-word-text {
+  opacity: 0;
+}
+
+@keyframes conversation-canvas-title-reveal {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--conversation-canvas-title-reveal-distance));
+    filter: blur(var(--conversation-canvas-title-reveal-blur));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* where the browser has scroll-driven animations the words follow the scroll as the title comes
+   into view, one after another */
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 30%) {
+  .conversation-canvas .conversation-canvas-title-scroll-tracked {
+    view-timeline-name: --conversation-canvas-title;
+    view-timeline-axis: block;
+    view-timeline-inset: 0;
+  }
+
+  .conversation-canvas .conversation-canvas-title-scroll-tracked .conversation-canvas-title-word {
+    animation: conversation-canvas-title-reveal 1s linear both;
+    animation-timeline: --conversation-canvas-title;
+    animation-range:
+      cover calc(var(--conversation-canvas-word-progress) * 18%)
+      cover calc(12% + var(--conversation-canvas-word-progress) * 18%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-canvas .conversation-canvas-title-scroll-tracked .conversation-canvas-title-word,
+  .conversation-canvas .conversation-canvas-title-scroll-tracked .conversation-canvas-title-word-text {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
+}
+
 
 /* ==========================================================================
    2. Search Cluster & Form Controls (Shared Functional Mechanics)
@@ -226,10 +323,14 @@ header .nav-toggle {
 
 /* Search Form Wrapper */
 .conversation-canvas .conversation-canvas-search-form {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   background-color: var(--conversation-canvas-surface);
+
+  /* the bar's soft shade below it, in place and floating, on every screen (not the Primary dock) */
+  box-shadow: var(--shadow-400);
   transition: border-color 0.2s;
 }
 
@@ -252,7 +353,7 @@ header .nav-toggle {
   color: #0C0C0D;
   font-size: 1rem;
   font-weight: 500;
-  opacity: 0.8;
+  opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -266,7 +367,7 @@ header .nav-toggle {
 .conversation-canvas .conversation-canvas-search-form input:not(:placeholder-shown)::placeholder {
   animation: none;
   transform: translateY(0);
-  opacity: 0.8;
+  opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
 }
 
 @keyframes placeholder-slide-up {
@@ -277,7 +378,7 @@ header .nav-toggle {
 
   15%, 85% {
     transform: translateY(0);
-    opacity: 0.8;
+    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   }
 
   100% {
@@ -319,22 +420,24 @@ header .nav-toggle {
   mask: url('../../icons/mic.svg') center / contain no-repeat;
 }
 
-/* Inactive / Default Submit Button */
+/* Default Submit Button (the search icon in --conversation-canvas-secondary on the control surface) */
 .conversation-canvas .conversation-canvas-search-form button[type='submit'],
 .conversation-canvas .conversation-canvas-search-submit {
-  flex: none;
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.25rem;
   width: 2.25rem;
   height: 2.25rem;
   min-width: 2.25rem;
   min-height: 2.25rem;
   border-radius: var(--radius-full, 624.9375rem);
   border: 0;
-  background-color: #F5F5F5;
-  color: #A0A0A0;
-  opacity: 0.5;
-  cursor: default;
+  background-color: var(--conversation-canvas-control-surface);
+  color: var(--conversation-canvas-secondary);
+  opacity: 1;
+  cursor: pointer;
   padding: 0.5rem;
-  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Active State (Triggered when user types text) */
@@ -454,13 +557,14 @@ header .nav-toggle {
   width: min(51.1875rem, calc(100vw - 2 * var(--space-600)));
 }
 
-.conversation-canvas .conversation-canvas-menu-panel > ul {
+/* the panel holds one flat list (conversation-canvas.js openPanel): a descendant selector, safe in the DA quick edit */
+.conversation-canvas .conversation-canvas-menu-panel ul {
   display: grid;
   align-items: start;
   gap: var(--space-400) var(--space-1000);
 }
 
-.conversation-canvas .conversation-canvas-menu-panel > .conversation-canvas-menu-columns {
+.conversation-canvas .conversation-canvas-menu-panel .conversation-canvas-menu-columns {
   grid-template-rows: repeat(var(--conversation-canvas-menu-rows, 4), auto);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-flow: column;
@@ -553,7 +657,7 @@ header .nav-toggle {
   left: 50%;
   z-index: var(--conversation-canvas-z-floating);
   width: auto;
-  max-width: calc(100vw - 2 * var(--space-600));
+  max-width: calc(100vw - 2 * var(--conversation-canvas-gutter));
   transform: translateX(-50%);
   translate: 0 calc(-1 * var(--conversation-canvas-lift, 0rem));
   animation: conversation-canvas-float-in 0.3s ease-out;
@@ -701,7 +805,11 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
 }
 
 :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button) {
+  position: relative;
   width: auto;
+
+  /* the glow paints around the pill (Glow) */
+  overflow: visible;
   height: auto;
   min-height: 0;
   border: var(--border-width-100) solid var(--color-border-default);
@@ -721,13 +829,13 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
 
 .conversation-canvas .conversation-canvas-buttons :is(.button, .link-button):is(:hover, :focus-visible) {
   border-color: var(--color-border-default);
-  background-color: #B3B3B3;
+  background-color: #fff;
   color: #000;
 }
 
 :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button):is(:hover, :focus-visible) {
   border-color: var(--color-border-default);
-  background-color: #b3b3b3;
+  background-color: #fff;
   color: #000;
 }
 
@@ -797,6 +905,7 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
   padding: var(--space-200) var(--space-300) var(--space-200) var(--space-500);
   background-color: var(--color-bg-opacity, rgb(255 255 255 / 90%));
   backdrop-filter: blur(var(--blur-100));
+  box-shadow: none;
 }
 
 .conversation-canvas.primary .conversation-canvas-dock .conversation-canvas-search-form input {
@@ -1101,10 +1210,11 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 
 /* ==========================================================================
-   9. Mobile Viewport Layout (< 37.5rem)
+   9. Mobile Viewport Layout (<= 640px)
    ========================================================================== */
 
-@media (width < 600px) {
+/* mobile: up to 640px (the page gutter's devices, KB-D-077) */
+@media (width <= 640px) {
   .conversation-canvas .conversation-canvas-content {
     max-width: 100%;
     width: 22.125rem;
@@ -1112,8 +1222,9 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     gap: 2.5rem;
   }
 
+  /* at most the 22.125rem of the Figma frame (399px), narrower on smaller phones */
   .conversation-canvas .conversation-canvas-intro {
-    min-width: 22.125rem;
+    min-width: min(22.125rem, 100%);
     max-width: 100%;
     height: auto;
     min-height: 6.625rem;
@@ -1146,8 +1257,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    width: min(22.125rem, calc(100vw - 2rem));
-    min-width: 22.125rem;
+    width: min(22.125rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+    min-width: 0;
     max-width: 22.125rem;
     height: 4.5rem;
     margin: 0 auto;
@@ -1157,7 +1268,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     display: flex;
     opacity: 1;
     visibility: visible;
-    width: min(22.125rem, calc(100vw - 2rem));
+    width: min(22.125rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
     z-index: 9999;
   }
 
@@ -1229,7 +1340,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   color: #0C0C0D;
   font-size: 1rem;
   font-weight: 500;
-  opacity: 0.8;
+  opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1304,8 +1415,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills)
   .conversation-canvas-buttons
   :is(.button, .link-button):is(:hover, :focus-visible) {
-    border-color: #b3b3b3 !important;
-    background-color: #b3b3b3 !important;
+    background-color: #fff !important;
     color: #000 !important;
   }
 
@@ -1328,22 +1438,22 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     display: none;
   }
 
-  /* Submit Action Button: Inactive / Default */
+  /* Submit Action Button: Default (as the base rule) */
   .conversation-canvas .conversation-canvas-search-form button[type='submit'],
   .conversation-canvas .conversation-canvas-search-submit {
-    flex: none;
+    flex: 0 0 2.25rem;
     width: 2.25rem;
     height: 2.25rem;
     min-width: 2.25rem;
     min-height: 2.25rem;
     border-radius: 624.9375rem;
     border: 0;
-    background-color: #F5F5F5;
-    color: #E6E6E6;
-    opacity: 0.5;
+    background-color: var(--conversation-canvas-control-surface);
+    color: var(--conversation-canvas-secondary);
+    opacity: 1;
     padding: 0.5rem;
-    cursor: default;
-    transition: background-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   /* Submit Action Button: Active on Text Input */
@@ -1370,18 +1480,19 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 
 /* ==========================================================================
-   10. Tablet & Intermediate Screen Viewports (37.5rem - 74.9375rem)
+   10. Tablet & Intermediate Screen Viewports (641px - 1023px)
    ========================================================================== */
 
 /* ==========================================================================
-   10. Tablet & Intermediate Screen Viewports (37.5rem - 74.9375rem)
+   10. Tablet & Intermediate Screen Viewports (641px - 1023px)
    ========================================================================== */
 
 /* ==========================================================================
-   10. Tablet & Intermediate Screen Viewports (37.5rem - 74.9375rem)
+   10. Tablet & Intermediate Screen Viewports (641px - 1023px)
    ========================================================================== */
 
-@media (width >= 600px) and (width < 1200px) {
+/* tablet: 641px to 1023px (KB-D-077) */
+@media (width >= 641px) and (width < 1024px) {
    .conversation-canvas .conversation-canvas-menu-toggle {
     display: none !important;
   }
@@ -1491,7 +1602,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
   .conversation-canvas .conversation-canvas-search-form input::placeholder {
     color: #0C0C0D;
-    opacity: 0.8;
+    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   }
 
   /* Footer Canvas Mic Button: 2.5rem x 2.5rem */
@@ -1567,27 +1678,26 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills)
   .conversation-canvas-buttons
   :is(.button, .link-button):is(:hover, :focus-visible) {
-    border-color: #b3b3b3 !important;
-    background-color: #b3b3b3 !important;
+    background-color: #fff !important;
     color: #000 !important;
   }
 
-  /* Submit Action Button: Inactive / Default */
+  /* Submit Action Button: Default (as the base rule) */
   .conversation-canvas .conversation-canvas-search-form button[type='submit'],
   .conversation-canvas .conversation-canvas-search-submit {
-    flex: none;
+    flex: 0 0 2.25rem;
     width: 2.25rem;
     height: 2.25rem;
     min-width: 2.25rem;
     min-height: 2.25rem;
     border-radius: 624.9375rem;
     border: 0;
-    background-color: #F5F5F5;
-    color: #E6E6E6;
-    opacity: 0.5;
+    background-color: var(--conversation-canvas-control-surface);
+    color: var(--conversation-canvas-secondary);
+    opacity: 1;
     padding: 0.5rem;
-    cursor: default;
-    transition: background-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   /* Submit Action Button: Active on Text Input */
@@ -1606,8 +1716,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* Intermediate Dock rules for 37.5rem - 56.1875rem */
-@media (width >= 600px) and (width < 900px) {
+/* Intermediate Dock rules for 641px - 899px */
+@media (width >= 641px) and (width < 900px) {
   .conversation-canvas .conversation-canvas-dock {
     gap: 1rem;
     padding: var(--space-300) var(--space-300) var(--conversation-canvas-float-offset);
@@ -1658,12 +1768,13 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 
 /* ==========================================================================
-   11. Desktop Viewport Layout (>= 75rem)
+   11. Desktop Viewport Layout (>= 1024px)
    ========================================================================== */
 
-@media (width >= 1200px) {
+/* desktop: from 1024px (KB-D-077) */
+@media (width >= 1024px) {
   .conversation-canvas {
-    padding: var(--space-3000) var(--space-2000) var(--space-2000);
+    padding: var(--space-3000) var(--conversation-canvas-gutter) var(--space-2000);
   }
 
   .conversation-canvas:not(.primary) {
@@ -1671,11 +1782,11 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 
   main .conversation-canvas:not(.primary) {
-    padding: var(--space-4000) var(--space-2000);
+    padding: var(--space-4000) var(--conversation-canvas-gutter);
   }
 
   .conversation-canvas.secondary {
-    padding: var(--space-4000) var(--space-2000);
+    padding: var(--space-4000) var(--conversation-canvas-gutter);
   }
 
   .conversation-canvas .conversation-canvas-content {
@@ -1802,7 +1913,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
   .conversation-canvas .conversation-canvas-search-form input::placeholder {
     color: #0C0C0D;
-    opacity: 0.8;
+    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   }
 
   /* Desktop Audio / Mic Button: 2.5rem x 2.5rem */
@@ -1820,22 +1931,22 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     background-color: #5A5A5A;
   }
 
-  /* Submit Action Button: Inactive / Default */
+  /* Submit Action Button: Default (as the base rule) */
   .conversation-canvas .conversation-canvas-search-form button[type='submit'],
   .conversation-canvas .conversation-canvas-search-submit {
-    flex: none;
-    width: auto;
+    flex: 0 0 2.25rem;
+    width: 2.25rem;
     min-width: 2.25rem;
-    height: auto;
+    height: 2.25rem;
     min-height: 2.25rem;
     border-radius: 624.9375rem;
     border: 0;
-    background-color: #F5F5F5;
-    color: #E6E6E6;
-    opacity: 0.5;
+    background-color: var(--conversation-canvas-control-surface);
+    color: var(--conversation-canvas-secondary);
+    opacity: 1;
     padding: 0.5rem;
-    cursor: default;
-    transition: background-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   /* Submit Action Button: Active on Text Input */
@@ -1924,8 +2035,390 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills)
   .conversation-canvas-buttons
   :is(.button, .link-button):is(:hover, :focus-visible) {
-    border-color: #b3b3b3 !important;
-    background-color: #b3b3b3 !important;
+    background-color: #fff !important;
     color: #000 !important;
   }
+}
+
+/* ==========================================================================
+   Glow (Glow field, classes_glow): comets travelling round the search bar and the pills,
+   #0076DF and #F5A623 at 30%. Desktop: on hover only; tablet and mobile: on click / tap
+   (the bar while it has focus, a pill for one cycle: conversation-canvas.js glowOnTap).
+   Each variant sets the duration, easing, comets (a conic gradient: transparent, the tail,
+   the head), blur, spread and opacity; Twin comets is the default.
+   ========================================================================== */
+
+@property --conversation-canvas-glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+
+/* Long and soft: 6s, very long glow, wide halo, gentle ease */
+.conversation-canvas.glow-long-and-soft {
+  --conversation-canvas-glow-duration: 6s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.45, 0, 0.55, 1);
+  --conversation-canvas-glow-blur: 1.5rem;
+  --conversation-canvas-glow-spread: 1rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 110deg,
+    var(--conversation-canvas-glow-blue) 200deg,
+    transparent 215deg;
+}
+
+/* Short and Sharp: 4s, shorter glow, tight blur, strong ease */
+.conversation-canvas.glow-short-and-sharp {
+  --conversation-canvas-glow-duration: 4s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.83, 0, 0.17, 1);
+  --conversation-canvas-glow-blur: 0.375rem;
+  --conversation-canvas-glow-spread: 0.25rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 30deg,
+    var(--conversation-canvas-glow-blue) 60deg,
+    transparent 64deg;
+}
+
+/* Four lobes: 5s, four glows, four eased quarter-turns (conversation-canvas-glow-quarters) */
+.conversation-canvas.glow-four-lobes {
+  --conversation-canvas-glow-duration: 5s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --conversation-canvas-glow-animation: conversation-canvas-glow-quarters var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite;
+  --conversation-canvas-glow-comets:
+    var(--conversation-canvas-glow-blue) 0deg,
+    transparent 40deg,
+    transparent 50deg,
+    var(--conversation-canvas-glow-yellow) 90deg,
+    transparent 130deg,
+    transparent 140deg,
+    var(--conversation-canvas-glow-blue) 180deg,
+    transparent 220deg,
+    transparent 230deg,
+    var(--conversation-canvas-glow-yellow) 270deg,
+    transparent 310deg,
+    transparent 320deg,
+    var(--conversation-canvas-glow-blue) 360deg;
+}
+
+/* Fat head comet: 6s, fat front and a long thin tail */
+.conversation-canvas.glow-fat-head-comet {
+  --conversation-canvas-glow-duration: 6s;
+  --conversation-canvas-glow-blur: 1rem;
+  --conversation-canvas-glow-spread: 0.75rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    rgb(245 166 35 / 10%) 140deg,
+    var(--conversation-canvas-glow-yellow) 215deg,
+    var(--conversation-canvas-glow-blue) 235deg,
+    var(--conversation-canvas-glow-blue) 255deg,
+    transparent 268deg;
+}
+
+/* Wide halo: 5s, very soft and wide, low opacity */
+.conversation-canvas.glow-wide-halo {
+  --conversation-canvas-glow-duration: 5s;
+  --conversation-canvas-glow-blur: 2.25rem;
+  --conversation-canvas-glow-spread: 1.5rem;
+  --conversation-canvas-glow-opacity: 0.6;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 90deg,
+    var(--conversation-canvas-glow-blue) 170deg,
+    transparent 200deg,
+    transparent 360deg;
+}
+
+/* Slow breathing: 8s, longest and gentlest (the glow breathes as it turns) */
+.conversation-canvas.glow-slow-breathing {
+  --conversation-canvas-glow-duration: 8s;
+  --conversation-canvas-glow-ease: cubic-bezier(0.37, 0, 0.63, 1);
+  --conversation-canvas-glow-animation:
+    conversation-canvas-glow-turn var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite,
+    conversation-canvas-glow-breathe calc(var(--conversation-canvas-glow-duration) / 2) ease-in-out infinite;
+  --conversation-canvas-glow-blur: 1.25rem;
+  --conversation-canvas-glow-spread: 0.875rem;
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-yellow) 160deg,
+    var(--conversation-canvas-glow-blue) 290deg,
+    transparent 310deg;
+}
+
+/* Blue only: 4.5s, single blue glow */
+.conversation-canvas.glow-blue-only {
+  --conversation-canvas-glow-comets:
+    transparent 0deg,
+    var(--conversation-canvas-glow-blue) 120deg,
+    transparent 128deg;
+}
+
+/* the glow layer, behind the bar's and the pills' own background */
+
+.conversation-canvas .conversation-canvas-search-form::before,
+:is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button)::before {
+  position: absolute;
+  inset: calc(-1 * var(--conversation-canvas-glow-spread));
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from var(--conversation-canvas-glow-angle), var(--conversation-canvas-glow-comets));
+  filter: blur(var(--conversation-canvas-glow-blur));
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
+@keyframes conversation-canvas-glow-turn {
+  to {
+    --conversation-canvas-glow-angle: 360deg;
+  }
+}
+
+/* Four lobes: four quarter-turns, each eased */
+@keyframes conversation-canvas-glow-quarters {
+  25% {
+    --conversation-canvas-glow-angle: 90deg;
+  }
+
+  50% {
+    --conversation-canvas-glow-angle: 180deg;
+  }
+
+  75% {
+    --conversation-canvas-glow-angle: 270deg;
+  }
+
+  100% {
+    --conversation-canvas-glow-angle: 360deg;
+  }
+}
+
+/* Slow breathing: the glow fades in and out as it turns */
+@keyframes conversation-canvas-glow-breathe {
+  0%,
+  100% {
+    opacity: calc(0.45 * var(--conversation-canvas-glow-opacity));
+  }
+
+  50% {
+    opacity: var(--conversation-canvas-glow-opacity);
+  }
+}
+
+/* desktop: on hover only (Search bar state Default; the Focused state glows on focus, below) */
+@media (width >= 1024px) and (hover: hover) {
+  .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search-form:hover::before,
+  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button):hover::before {
+    opacity: var(--conversation-canvas-glow-opacity);
+    transition: opacity 0.3s ease;
+    animation: var(--conversation-canvas-glow-animation);
+  }
+}
+
+/* tablet and mobile: on click (the bar while it has focus) or tap (a pill, one cycle) */
+@media (width < 1024px) {
+  .conversation-canvas .conversation-canvas-search-form:focus-within::before,
+  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons .conversation-canvas-glow-tapped::before {
+    opacity: var(--conversation-canvas-glow-opacity);
+    transition: opacity 0.3s ease;
+    animation: var(--conversation-canvas-glow-animation);
+  }
+}
+
+/* Search bar state "Focused state with glow animation": only the field (no mic, no search icon;
+   Enter searches), glowing while it has the focus (a click or tap) on every screen */
+.conversation-canvas.search-focus-glow .conversation-canvas-search-form :is(.conversation-canvas-audio, .conversation-canvas-search-submit) {
+  display: none;
+}
+
+.conversation-canvas.search-focus-glow .conversation-canvas-search-form:focus-within::before {
+  opacity: var(--conversation-canvas-glow-opacity);
+  transition: opacity 0.3s ease;
+  animation: var(--conversation-canvas-glow-animation);
+}
+
+/* reduced motion: the glow shows, still */
+@media (prefers-reduced-motion: reduce) {
+  .conversation-canvas .conversation-canvas-search-form::before,
+  .conversation-canvas .conversation-canvas-buttons :is(.button, .link-button)::before {
+    animation: none !important;
+  }
+}
+
+/*
+ * The bar's width through the journey (not the Primary dock), by the page gutter's devices
+ * (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px. Desktop: wide
+ * where it is docked (at the hero or page header and the footer), a bit narrower while it floats;
+ * the width eases with the hand-over. Tablet: the same width docked and floating (no shrinking);
+ * mobile: the mobile row (22.125rem at most, set with the other mobile rules).
+ */
+@media (641px <= width < 1024px) {
+  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
+    width: min(42.1875rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+    max-width: none;
+  }
+
+  /* the field takes the room the icons leave (the bar is narrower than the field's own width
+     inside the 64px page gutter) */
+  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+@media (width >= 1024px) {
+  /* its own width, also in a row wider than the bar (the footer's, which the bar filled) */
+  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
+    flex: 0 1 auto;
+    width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+    max-width: none;
+    transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s;
+  }
+
+  .conversation-canvas:not(.primary) .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form {
+    width: min(33.75rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+  }
+
+  /* the field takes the room the icons leave */
+  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Bar glass and tone: every search bar (not the Primary dock) is frosted glass, a translucent
+   surface blurring what is behind it, everywhere (header, floating, section, footer) and at all
+   times (also while it glows, on hover and while the visitor types). The glass is its own layer
+   (::after) in front of the glow (::before), so the bar has no stacking context of its own and the
+   glow stays behind it. Light glass by default; the floating row and the header Canvas row on the
+   opening section take the tone of what is behind them (canvas-controller.js applyTones,
+   canvas-tone.js: data-background light or dark on the row), dark glass on a dark background. The
+   submit button keeps its control surface on both (as the floating prompt bar)
+   ========================================================================== */
+
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'] {
+  --conversation-canvas-surface: rgb(12 12 13 / 55%);
+  --conversation-canvas-text: #fff;
+  --conversation-canvas-border: rgb(255 255 255 / 80%);
+
+  /* the water mark in full white (the placeholder rules and their animation read it) */
+  --conversation-canvas-placeholder-opacity: 1;
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-search-form {
+  border-color: var(--conversation-canvas-border);
+  background-color: transparent;
+  backdrop-filter: none;
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+/* the glass: the tone's surface, blurring the page behind it (over the border too) */
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-search-form::after {
+  position: absolute;
+  inset: -0.125rem;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--conversation-canvas-surface);
+  backdrop-filter: blur(var(--conversation-canvas-glass-blur, 1rem));
+  pointer-events: none;
+  content: '';
+  transition: background-color 0.2s ease;
+}
+
+/* the glow behind the glass */
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-search-form::before {
+  z-index: -2;
+}
+
+/* the border keeps its tone while the visitor is in the field (the glow and the caret show it) */
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-search-form:focus-within {
+  border-color: var(--conversation-canvas-border);
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-search-form input,
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-search-form input::placeholder,
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-audio {
+  color: var(--conversation-canvas-text);
+  transition: color 0.2s ease;
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-audio-default::before {
+  background-color: var(--conversation-canvas-text);
+}
+
+/* an authored mic icon turns white on a dark background */
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'] .conversation-canvas-audio img {
+  filter: brightness(0) invert(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-search-form,
+  .conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-search-form input,
+  .conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-audio {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   An authored icon image (Search bar button icon) instead of the arrow: the icon on its own, in
+   its own colours, as large as the mic (no round control surface, also not the blue one while
+   typing); a wide image keeps its shape. Keyboard focus keeps its outline
+   ========================================================================== */
+
+.conversation-canvas .conversation-canvas-search-form button.conversation-canvas-search-submit.conversation-canvas-search-submit-image,
+.conversation-canvas .conversation-canvas-search-form.has-value button.conversation-canvas-search-submit.conversation-canvas-search-submit-image {
+  border-color: transparent;
+  padding: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-submit.conversation-canvas-search-submit-image::after {
+  display: none;
+}
+
+.conversation-canvas .conversation-canvas-search-submit-image :is(picture, img) {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+
+/* the floating bar on desktop takes its full width again while the visitor is in it */
+@media (width >= 1024px) {
+  .conversation-canvas:not(.primary) .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form:focus-within {
+    width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+  }
+}
+
+/* the page gutter's breakpoints (KB-D-077: the Canvas's devices, mobile up to 640px, tablet 641px to 1023px, desktop from 1024px) */
+@media (width >= 641px) {
+  .conversation-canvas {
+    --conversation-canvas-gutter: 4rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .conversation-canvas {
+    --conversation-canvas-gutter: 6.25rem;
+  }
+}
+
+/* the site menu opens below the bar, where a docked Canvas (the footer's, a section's) has its
+   quick actions: they give way while the menu is open (their place is kept, nothing moves), so the
+   menu's pills don't lie over them; the floating bar has nothing below it */
+.conversation-canvas:has(.conversation-canvas-search > .conversation-canvas-menu:not([hidden])) .conversation-canvas-buttons {
+  visibility: hidden;
 }
