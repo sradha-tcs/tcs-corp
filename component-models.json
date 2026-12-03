@@ -23485,6 +23485,13 @@
         "value": ""
       },
       {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "quoteStyle",
+        "label": "Display Quotes",
+        "value": true
+      },
+      {
         "component": "richtext",
         "valueType": "string",
         "name": "author",
