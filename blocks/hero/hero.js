@@ -11,6 +11,7 @@ import { NEW_WINDOW, readLinkItems, readLinkRows } from '../../utils/links.js';
 import { addLegacyMotion } from '../../utils/motion.js';
 import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
+import { onVisible } from '../../utils/viewport.js';
 
 // the new-tab hint of the links (placeholder opensInNewTab), set per decoration
 let newTabHint = '';
@@ -44,8 +45,9 @@ let newTabHint = '';
  * variation-image-strip (Hero Variation Image strip): a shorter hero (heights in hero.css) with the
  * image and the title only; the icon, eyebrow, description and CTAs are left out, even when
  * authored before the variation was chosen.
- * The title of every hero clears from a blur, left to right, once, when the hero is in the opening
- * viewport (the first section; blurTitle, classes in hero.css).
+ * The title of every hero, in every variation, clears from a blur, left to right, once, when it
+ * first comes into view: on page load in the opening viewport, else when scrolled to (blurTitle,
+ * classes in hero.css).
  * variation-article-case-study (Hero Variation Article and case study): the Page Header's layouts
  * and styles (blocks/page-header: renderPageHeader, page-header.css, loaded only for this
  * variation) with the Hero's authored title, description and CTAs instead of the page's title
@@ -239,15 +241,16 @@ function tintIcon(block, content) {
 }
 
 /**
- * Reveals the opening Hero title word by word.
- * The animation does not run in edit mode, with reduced motion,
- * or when the Hero is outside the first section.
+ * Reveals a Hero title word by word, in every variation (the title of Default and Image strip,
+ * the Page Header title of Article and case study): the words wait hidden (hero-title-blur) and
+ * clear from a blur once, when the title first comes into view (hero-title-blur-play): on page
+ * load for a hero in the opening viewport, when it is scrolled to for a hero further down. Call it
+ * once the title is in the page. Not in edit mode, for reduced motion, without title text, or for
+ * a title with formatting (child elements).
  *
- * @param {Element} block The Hero block
- * @param {Element} content The Hero content
+ * @param {Element|null} title The Hero title
  */
-function blurTitle(block, content) {
-  const title = content.querySelector('.hero-title');
+function blurTitle(title) {
   const text = title?.textContent.replace(/\s+/g, ' ').trim();
 
   if (
@@ -255,7 +258,6 @@ function blurTitle(block, content) {
     || title.children.length
     || isEditing()
     || prefersReducedMotion()
-    || !block.closest('main > .section:first-of-type')
   ) return;
 
   const fragment = document.createDocumentFragment();
@@ -282,6 +284,10 @@ function blurTitle(block, content) {
 
   title.setAttribute('aria-label', text);
   title.replaceChildren(fragment);
+  title.classList.add('hero-title-blur');
+  // once, when a quarter of the title is in view (at once if it is in view on load); a hero in
+  // a section still loading (hidden) plays when its section is shown
+  onVisible(title, () => title.classList.add('hero-title-blur-play'), { threshold: 0.25 });
 }
 
 /** the CTAs: the CTA List multifield's, then the CTA items (with their instrumentation) */
@@ -359,6 +365,7 @@ async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
   if (ctas && cells.ctas) moveInstrumentation(cells.ctas, ctas);
   block.classList.remove('hero-has-media');
   block.replaceChildren(header);
+  blurTitle(title);
 }
 
 /**
@@ -388,7 +395,6 @@ export default async function decorate(block) {
   if (imageStrip) {
     content.querySelectorAll(IMAGE_STRIP_HIDDEN).forEach((el) => el.remove());
   }
-  blurTitle(block, content);
   const ctas = imageStrip ? null : buildCtas(cells.ctas, ctaRows, hint);
   if (ctas) content.append(ctas);
   tintIcon(block, content);
@@ -399,5 +405,6 @@ export default async function decorate(block) {
 
   block.classList.toggle('hero-has-media', !!media);
   block.replaceChildren(...[media, content, media?.animationToggle].filter(Boolean));
+  blurTitle(content.querySelector('.hero-title'));
   mapLegacyMotion(block);
 }

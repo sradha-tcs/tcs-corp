@@ -585,16 +585,24 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 }
 
 /*
- * Title effect: hero.js wraps each word (kept whole across lines) and each character from the
- * 20th on; the characters clear from a blur one after another, left to right (--index is their
- * delay step), once, only in the opening viewport. Not played for reduced motion
+ * Title effect, every variation: hero.js wraps each word (kept whole across lines); the words
+ * wait hidden (hero-title-blur) and clear from a blur one after another, left to right
+ * (--word-index is their delay step), once, when the title first comes into view
+ * (hero-title-blur-play): on page load in the opening viewport, else when scrolled to. Not played
+ * for reduced motion or in edit mode (hero.js doesn't wrap the words then)
  */
 .hero .hero-title-word {
   display: inline-block;
   white-space: nowrap;
+}
+
+.hero .hero-title-blur .hero-title-word {
   opacity: 0;
   filter: blur(var(--hero-title-motion-blur));
   transform: translateX(var(--hero-title-motion-distance));
+}
+
+.hero .hero-title-blur.hero-title-blur-play .hero-title-word {
   animation:
     hero-title-word-reveal
     var(--hero-title-motion-duration)
@@ -619,7 +627,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 }
  
 @media (prefers-reduced-motion: reduce) {
-  .hero .hero-title-word {
+  .hero .hero-title-blur .hero-title-word,
+  .hero .hero-title-blur.hero-title-blur-play .hero-title-word {
     opacity: 1;
     filter: none;
     transform: none;
