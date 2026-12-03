@@ -538,6 +538,16 @@ function prefetchData(main) {
  * lazy phase, the block animations only for a section with an animated block.
  */
 let dataLayer = null;
+/**
+ * Adobe's aem-martech plugin (Web SDK, ACDL library, Tags; KB-D-080), on demand: in the eager phase
+ * only for pages with the metadata target (Adobe Target personalization), else from the lazy phase
+ * on (scripts/martech/adobeMartech.js; off where scripts/martech/martechConfig.js has no settings).
+ */
+let adobeMartech = null;
+const loadAdobeMartech = () => {
+  adobeMartech ||= import('./martech/adobeMartech.js');
+  return adobeMartech;
+};
 const loadDataLayer = () => {
   // the MarTech foundation (scripts/martech): the data layer decorator with the tracking modules
   dataLayer ||= import('./martech/datalayer.js');
@@ -609,10 +619,14 @@ async function loadEager(doc) {
     // the LCP section's blocks: all their modules at once
     const first = main.querySelector('.section');
     if (first) preloadBlockModules(first);
-    await loadSection(first, async (section) => {
-      await prepareSectionMotion(section);
-      await waitForFirstImage(section);
-    });
+    await Promise.all([
+      // personalization (Adobe Target) applies with the first section, before it is shown
+      getMetadata('target') ? loadAdobeMartech().then((m) => m.martechEagerPhase()).catch(() => {}) : null,
+      loadSection(first, async (section) => {
+        await prepareSectionMotion(section);
+        await waitForFirstImage(section);
+      }),
+    ]);
   }
 
   try {
@@ -651,6 +665,9 @@ async function loadLazy(doc) {
   import('../decorators/seo-decorator.js').then(({ decorateHead }) => decorateHead());
   loadDataLayer().then(({ initDataLayer }) => initDataLayer());
   autolinkModals(doc);
+  // the Web SDK, the ACDL library and the page view (aem-martech plugin), not awaited: the header,
+  // footer and sections don't wait for it
+  loadAdobeMartech().then((m) => m.martechLazyPhase()).catch(() => {});
   const main = doc.querySelector('main');
   // the modules of the other blocks, the header and footer and the blocks of their fragments
   if (main) preloadBlockModules(main);
@@ -694,6 +711,8 @@ function loadDelayed() {
   window.setTimeout(() => {
     // header, footer and blocks loaded later (e.g. modals)
     loadDataLayer().then(({ trackBlocks }) => trackBlocks(document));
+    // the Adobe Tags library (aem-martech plugin)
+    loadAdobeMartech().then((m) => m.martechDelayedPhase()).catch(() => {});
     import('./delayed.js');
   }, 3000);
   // load anything that can be postponed to the latest here

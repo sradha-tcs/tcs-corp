@@ -39,9 +39,12 @@ Rules:
   events with pushDataLayerEvent / pushComponentEvent (utils/analytics.js: event id, timestamp,
   schema version, sanitizing, validation, no duplicates). The Web SDK readiness layer (KB-D-074:
   utils/xdm.js mapper, utils/consent.js CMP interface, utils/web-sdk.js bridge, off until
-  configured) is the only path to the Web SDK; no XDM in blocks, no IDs in code. Adobe Tags, the
-  Web SDK, Target, AJO and a CMP are not configured; configuring any of them needs an approved
-  entry in the decision log.
+  configured) was the only path to the Web SDK; since KB-D-080 Adobe's aem-martech plugin
+  (plugins/martech, a git subtree; started by scripts/martech/adobeMartech.js, settings in
+  scripts/martech/martechConfig.js) loads the Web SDK, the ACDL library and the development Tags
+  library on localhost and *.aem.page only, and the bridge stays off while it runs; no XDM in
+  blocks, no other IDs in code. Target, AJO, a CMP and production values are not configured;
+  configuring any of them needs an approved entry in the decision log.
 - Tests: run npm run lint and npm test before every commit (CI runs lint only); report real
   results. Never fabricate tests, results, measurements or claims; write "Not recorded" or
   "Blocked: <input needed>" instead.
@@ -105,6 +108,7 @@ The repository provides the basic structure, blocks, and configuration needed to
     └── delayed.js                  # Delayed functionality such as martech loading
     └── martech/                    # MarTech tracking modules on the data layer (KB-D-079): datalayer.js entry point, context providers, form and error tracking
     └── editor-support.js           # JavaScript functions used to enhance the WYSIWYG authoring experience in Universal Editor
+├── plugins/martech/            # Adobe's aem-martech plugin (git subtree of adobe-rnd/aem-martech, KB-D-080): Web SDK, ACDL library, Tags loader; update with git subtree pull, never edit
 ├── decorators/                 # Shared code that creates / decorates elements (buttons, headings, images, media, ...), see decorators/README.md
 ├── utils/                      # Shared helpers that build no UI (properties, metadata, placeholders, taxonomy, ...), see utils/README.md
 ├── templates/                  # Code of the Site Global Templates, loaded by Page Type (home, article, blog, press-release), see templates/README.md

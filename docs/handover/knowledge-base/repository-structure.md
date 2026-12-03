@@ -53,7 +53,8 @@ Only paths tracked by Git (file counts from `git ls-files`):
 ├── models/                        default content, page, section and shared models (_*.json)
 ├── package.json / package-lock.json   scripts and dev dependencies (no runtime dependencies)
 ├── paths.json                     generated: AEM path -> published path mappings, includes, excludes
-├── scripts/                       aem.js, scripts.js, delayed.js, editor support, module graph, vendored libs
+├── scripts/                       aem.js, scripts.js, delayed.js, editor support, module graph, vendored libs, martech/
+├── plugins/martech/               Adobe's aem-martech plugin (git subtree, KB-D-080): Web SDK, ACDL library, Tags loader
 ├── styles/                        styles.css, lazy-styles.css, fonts.css, motion.css, card-list.css
 ├── templates/                     home, article, blog, press-release + README.md
 ├── test/                          unit tests (node --test) and helpers

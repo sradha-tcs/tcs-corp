@@ -18,7 +18,7 @@ This page describes the MarTech foundation of the TCS Corporate Website: the eve
 | Payload | Flat fields in the Core Components `eventInfo` (the user's choice: no nested `pageContext` / `componentContext` / `interactionContext` objects); schema version stays `1.0` because fields were only added |
 | Video | DAM and file videos only; YouTube and Vimeo stay at their play-button click (no third-party player API) |
 | Data layer array | `window.adobeDataLayer = window.adobeDataLayer \|\| []`; the ACDL library (`getState`, `addEventListener`) comes with the Adobe Tags ACDL extension, not from this repository (no runtime dependency) |
-| Data leaving the page | None. Nothing is sent until Tags (or the Web SDK bridge, `utils/web-sdk.js`) and a CMP are configured |
+| Data leaving the page | Since KB-D-080 (3 December 2026), on localhost and `*.aem.page` only: Adobe's aem-martech plugin sends page views and link clicks to the Edge Network; see [Adobe Web SDK and Tags](#adobe-web-sdk-and-tags-aem-martech-plugin). The project's own events (`cmp:*`) aren't sent yet |
 
 ## Architecture
 
@@ -179,6 +179,78 @@ Two equivalent routes; use one, never both, or events are counted twice ([data-l
 | xdm:linkType | `web.webInteraction.type` | link type (`pe`: `lnk_o`, `lnk_d`, `lnk_e`) |
 | everything else | `_{tenant}.tcs.page` / `.component` / `.interaction` | eVars, props and events (SDR below) |
 
+## Adobe Web SDK and Tags (aem-martech plugin)
+
+KB-D-080 (approved by the user on 3 December 2026, option A): Adobe's [aem-martech](https://github.com/adobe-rnd/aem-martech) plugin, set up as in the Experience League tutorial [AEM Edge Delivery Services MarTech plugin](https://experienceleague.adobe.com/en/docs/platform-learn/tutorial-one-adobe/assetmgmt/assetm1/ex5), with the tutorial's out-of-the-box data layer entry.
+
+| Part | Where | What |
+| --- | --- | --- |
+| Plugin | `plugins/martech` (git subtree; update with `git subtree pull --squash --prefix plugins/martech https://github.com/adobe-rnd/aem-martech.git main`) | Web SDK (alloy 2.31.1), ACDL library (3.0.1), Tags loader; not edited, not linted |
+| Settings | `scripts/martech/martechConfig.js` | Datastream, IMS Org ID and Tags library per environment: dev (localhost) and stage (`*.aem.page`) set, prod (`*.aem.live`, production domain) off |
+| Start-up | `scripts/martech/adobeMartech.js`, called by `scripts/scripts.js` | Eager: only with the page metadata `target` (Adobe Target, the page hidden until the offers apply, 1 second at most). Lazy: ACDL library, Web SDK, the out-of-the-box entry, the page view (not awaited). Delayed: the Tags library. Never on author (Universal Editor) |
+| Web SDK instance | `martechAlloy` (`ALLOY_INSTANCE_NAME`) | Not `alloy`: the Tags library's own Web SDK extension uses `alloy` and, with the same name, took over the plugin's instance after it loaded, so the plugin's events went to the Tags property's datastream |
+| Consent | `defaultConsent: 'in'` (the user's choice) | Collects without asking until a CMP calls `updateMartechConsent({ collect, marketing, personalize, share })` |
+| Bridge | `scripts/delayed.js` | The project's Web SDK bridge (KB-D-074) stays off while the plugin runs (`<html data-martech="aem-martech">`) |
+
+Out-of-the-box data layer entry (pushed in the lazy phase, merged into every Web SDK event):
+
+```json
+{
+  "pageContext": { "pageType": "home", "pageName": "Home", "eventType": "visibilityHidden", "maxXOffset": 0, "maxYOffset": 0, "minXOffset": 0, "minYOffset": 0 },
+  "_experienceplatform": { "identification": { "core": { "ecid": null } } },
+  "web": { "webPageDetails": { "name": "Home", "URL": "https://…/en/" }, "webReferrer": { "URL": "https://…/previous-page" } }
+}
+```
+
+Project adaptations of the plugin (verified in the browser on 3 December 2026):
+
+| Plugin default | Problem found | Adaptation |
+| --- | --- | --- |
+| Every data layer event is sent to the Web SDK | The project's `cmp:*`, `page:view`, `app:error` events have no `xdm`: they would be empty Experience Events, `page:view` a second page view | `shouldProcessEvent`: only events with an `xdm` object (the plugin's `pushEventToDataLayer` format) |
+| `includeDataLayerState`: the state merged into the XDM shallowly | The entry's `web` replaced the Web SDK's: a link click lost `web.webInteraction`; the project's `page` / `component` entries (not XDM) were sent | `includeDataLayerState: false`; `onBeforeEventSend` deep-merges the state without `page` / `component` (`mergeXdm`, `xdmStateOf`) |
+| The tutorial pushes `window.location.href` | The URL carries query strings (search terms) | URL and referrer without query string or fragment |
+
+What is sent (local preview, datastream of the dev settings, status 200 / 204): one `web.webpagedetails.pageViews` per page (page name, URL, referrer, device, environment, `pageContext`), one `web.webinteraction.linkClicks` per link click (the Web SDK's automatic click collection, with `webInteraction` name, URL, type, region). Cookies: `kndctr_<org>_identity`, `kndctr_<org>_cluster`, `AMCV_<org>` (ECID).
+
+### Validate in the browser console
+
+1. Open a page on the local preview or the feature preview (`https://sravan--tcs-corp--sradha-tcs.aem.page/…`), F12, Console (Preserve log on). The Web SDK logs `[alloy]` lines there on `*.aem.page` and localhost (its debug mode).
+2. Run:
+
+```js
+// what is loaded (martechAlloy: the plugin's Web SDK; alloy: the Tags library's own, if it has one)
+({ plugin: document.documentElement.dataset.martech, webSdk: typeof martechAlloy, tagsWebSdk: typeof alloy, instances: window.__alloyNS, acdl: typeof adobeDataLayer.getState, tags: typeof _satellite, tagsBuild: window._satellite?.buildInfo?.buildDate });
+
+// the out-of-the-box data layer entry and the computed state
+adobeDataLayer.find((e) => e && e.pageContext);
+adobeDataLayer.getState();
+
+// the visitor's ECID (Experience Cloud ID)
+martechAlloy('getIdentity').then((r) => r.identity.ECID);
+
+// send a test event and see the Edge response
+martechAlloy('sendEvent', { xdm: { eventType: 'web.webinteraction.linkClicks', web: { webInteraction: { name: 'console test', type: 'other', linkClicks: { value: 1 } } } } }).then(console.log);
+
+// an event in the plugin's data layer format (forwarded to the Web SDK)
+adobeDataLayer.push({ event: 'test-event', xdm: { eventType: 'web.webinteraction.linkClicks', web: { webInteraction: { name: 'data layer test', type: 'other', linkClicks: { value: 1 } } } } });
+
+// Tags debugging (rules in the console)
+_satellite.setDebug(true);
+```
+
+3. Network tab, filter `adobedc` (check `configId`: `4d0ef298…` is the plugin's datastream, any other is the Tags library's): the first request of a visitor is `POST …/ee/v1/interact?configId=<datastream>` (200, returns the ECID), the next ones `POST …/ee/…/v1/collect?configId=<datastream>` (204). Open a request, Payload: `events[0].xdm.eventType`, `events[0].xdm.web`.
+4. Adobe Experience Platform Debugger (browser extension) or Assurance: the events per datastream; in AEP: Customer > Profiles > Browse, identity namespace ECID, the ECID from step 2, Events (as in the tutorial).
+
+### Known issues and next steps
+
+| Issue | Impact | Next step |
+| --- | --- | --- |
+| The development Tags library has its own Web SDK (instance `alloy`, datastream `8b23fe54…`, another sandbox's edge domain) | Every link click is collected twice, in two datastreams; its URL keeps the query string. With the plugin's instance also named `alloy`, the plugin's events went to that datastream (fixed: `martechAlloy`) | Remove the Web SDK extension from the Tags property (the tutorial's property has only the ACDL extension) or turn off its click collection (Blocked: Tags property owner) |
+| `_experienceplatform` and the `com.adobe.reactor.dataElements.ECID` data element come from the tutorial | The ECID field stays empty and the `_experienceplatform` fields are dropped unless the org's schema and Tags property have them | Confirm the tenant id and the data element with the AEP schema and Tags owners |
+| `defaultConsent: 'in'` without a CMP | ECID cookies and data collection before consent (GDPR for the EU locales) | A CMP calling `updateMartechConsent` before production |
+| The project's events (`cmp:click`, `cmp:media`, forms, errors) aren't sent | Analytics sees page views and the Web SDK's link clicks only | Map them with `utils/xdm.js` and push them with an `xdm` object (next step) |
+| Production | Off on `*.aem.live` and the production domain | A production datastream and Tags library in `martechConfig.js` |
+
 ## SDR Mapping
 
 **Proposed, to be confirmed by the measurement plan.** The report suite, its existing variable allocation and the business KPIs aren't recorded in the repository, so the variable slots below are a proposal for the analytics owner, not a configuration.
@@ -250,6 +322,8 @@ Console checks: `adobeDataLayer.filter((e) => e.event).map((e) => [e.event, e.ev
 | More lazy-phase modules | A few KB of JavaScript after the first section | Loaded on demand after LCP; verify PageSpeed on the feature preview (T16) |
 | Field names may be descriptive | A field name is reported (never its value) | Form fields are authored with neutral names; free text is sanitized |
 | Two sending routes | Double counting in Analytics if Tags rules and the Web SDK bridge both send | Use one route (KB-D-074) |
+| Two Web SDK instances (KB-D-080) | The plugin's and the Tags property's Web SDK both collect link clicks | Remove or align the Web SDK extension of the Tags property |
+| Consent `in` (KB-D-080) | Collection before consent | A CMP before production |
 | `scripts/martech/` outside the decorators / utils layering (KB-D-001) | Two places to look for analytics code | KB-D-079 (Proposed): the facade only registers and classifies; listeners and pushes stay central |
 
 ## Recommendations
@@ -277,6 +351,7 @@ Console checks: `adobeDataLayer.filter((e) => e.event).map((e) => [e.event, e.ev
 | Turn off the MarTech fields only | In `scripts/scripts.js`, import `../decorators/data-layer-decorator.js` again and call `trackInteractions()` instead of `initDataLayer()` | The data layer as before the change (KB-D-074); no new fields or events |
 | Turn off one module | Remove its `addEventContext` line (or `trackErrors()` / `trackForms()`) in `scripts/martech/datalayer.js` | Its fields or events stop; the others keep working |
 | Full revert | Revert the MarTech commit on the branch (or `main` after merge); Code Sync deploys it | Code as before; no content change needed (no models or content were changed) |
+| Web SDK and Tags off (KB-D-080) | Set the environment to `null` in `scripts/martech/martechConfig.js` (or remove the three `loadAdobeMartech` calls in `scripts/scripts.js`) | Nothing is sent; the data layer stays |
 
 Nothing in the content, the models or the site configuration depends on this change, so a rollback needs no content action.
 

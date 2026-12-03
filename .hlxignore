@@ -8,3 +8,9 @@ test/*
 _*
 docs/*
 tools/web-sdk/*
+# aem-martech plugin (plugins/martech, KB-D-080): only src/ is served
+plugins/martech/test/*
+plugins/martech/scripts/*
+plugins/martech/vitest.config.js
+plugins/martech/renovate.json
+plugins/martech/aem-martech.jpg

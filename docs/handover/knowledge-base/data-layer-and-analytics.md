@@ -22,7 +22,7 @@ This file describes the analytics foundation that is implemented in the reposito
 | Search term redaction | Active (unit tested) | `utils/privacy.js` `redactSearchTerm`, `test/privacy/privacy.test.mjs` |
 | Adobe Client Data Layer library (`getState()`, `addEventListener()`) | Not loaded: the array stays a plain JavaScript array | — |
 | Event-to-XDM mapping, Web SDK bridge, environment configuration template | Ready, off until configured (KB-D-074) | `utils/xdm.js`, `utils/web-sdk.js` (started by `scripts/delayed.js` with metadata web-sdk = on), `tools/web-sdk/web-sdk.template.csv`, `test/analytics/xdm-web-sdk.test.mjs` |
-| Adobe Tags (Data Collection), AEP Web SDK, Edge Network, datastreams, XDM schema | Blocked: measurement plan (not configured) | — |
+| Adobe Tags (Data Collection), AEP Web SDK, Edge Network, datastreams, XDM schema | Active on localhost and `*.aem.page` only, through Adobe's aem-martech plugin (KB-D-080): development Tags library, one datastream; page views and link clicks. Production: Blocked (production datastream and Tags library) | `plugins/martech`, `scripts/martech/adobeMartech.js`, `scripts/martech/martechConfig.js` ([martech-implementation.md](./martech-implementation.md#adobe-web-sdk-and-tags-aem-martech-plugin)) |
 | Adobe Analytics, Customer Journey Analytics | Blocked: measurement plan (not configured) | — |
 | Consent interface for a CMP | Ready, no CMP (every category unknown: nothing sent) | `utils/consent.js` |
 | Consent management platform, visitor identity | Not implemented | — |
@@ -30,7 +30,7 @@ This file describes the analytics foundation that is implemented in the reposito
 | Real User Monitoring (RUM, including the 404 checkpoint) | Active (platform) | `scripts/aem.js` `sampleRUM`, `404.html` |
 | MarTech context fields (link category, CTA, navigation, footer, card, asset, media milestone), `cmp:formField`, `app:error` for API and asset failures, the page referrer (KB-D-079, Proposed) | Active (local, 1 December 2026) | `scripts/martech/` ([martech-implementation.md](./martech-implementation.md)) |
 
-Nothing is sent to an analytics server by project code today: the data layer lives only in the visitor's browser until a tag manager processes it. RUM (`sampleRUM`, part of the Edge Delivery library) is the only measurement that leaves the page.
+Since KB-D-080 (3 December 2026) Adobe's aem-martech plugin sends page views and link clicks to the Adobe Edge Network on localhost and `*.aem.page` (not on `*.aem.live` or production); elsewhere the data layer lives only in the visitor's browser. RUM (`sampleRUM`, part of the Edge Delivery library) is measured everywhere.
 
 ## Architecture
 

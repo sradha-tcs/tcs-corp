@@ -7,7 +7,7 @@ This guide is the step-by-step implementation of the MarTech tracking layer desc
 | Audience | Developers, MarTech and analytics engineers, reviewers, AI agents |
 | Source of truth | Commit 5431361 on branch `sravan` (`feat(martech)`), the files of [scripts/martech/](../../../scripts/martech/datalayer.js), [test/martech/martech.test.mjs](../../../test/martech/martech.test.mjs); the listings below are copied from them |
 | Last reviewed | Generated from commit 5431361 (branch `sravan`) on 1 December 2026; the test listing includes the later change of its sample delivery host to `delivery.example.com` |
-| Status | Implemented on `sravan`, Build check passed; KB-D-079 Proposed; not merged to `main` |
+| Status | Implemented on `sravan`, Build check passed; KB-D-079 Proposed; KB-D-080 (Step 16) Approved by the user on 3 December 2026; not merged to `main` |
 
 > **Important:** The code in the repository is authoritative. If a listing here differs from the file, the file is right: regenerate or correct this guide in the same change.
 
@@ -30,6 +30,7 @@ This guide is the step-by-step implementation of the MarTech tracking layer desc
 | 13 | Documentation and decision log | knowledge base, READMEs, AGENTS.md |
 | 14 | Commit, push, feature preview, PR | — |
 | 15 | Rollback | — |
+| 16 | Adobe Web SDK, ACDL library and Tags (aem-martech plugin, KB-D-080) | `plugins/martech`, `scripts/martech/martechConfig.js`, `scripts/martech/adobeMartech.js`, `scripts/scripts.js`, `scripts/delayed.js`, `.eslintignore`, `.hlxignore`, `test/martech/adobe-martech.test.mjs` |
 
 ## Files Modified
 
@@ -1534,6 +1535,528 @@ const loadDataLayer = () => {
 // in loadLazy
 loadDataLayer().then(({ trackInteractions }) => trackInteractions());
 ```
+
+## Step 16: Adobe Web SDK, ACDL Library and Tags (KB-D-080)
+
+Option A of the MarTech analysis, approved by the user on 3 December 2026: Adobe's aem-martech plugin as in the Experience League tutorial, with the tutorial's out-of-the-box data layer entry, adapted to this project. Background, what is sent, known issues and the console checks: [martech-implementation.md](./martech-implementation.md#adobe-web-sdk-and-tags-aem-martech-plugin).
+
+### 16.1 Add the plugin
+
+```bash
+git subtree add --squash --prefix plugins/martech https://github.com/adobe-rnd/aem-martech.git main
+# later updates
+git subtree pull --squash --prefix plugins/martech https://github.com/adobe-rnd/aem-martech.git main
+```
+
+The plugin is third-party code: it isn't linted, and its tests and tooling aren't served.
+
+`.eslintignore` and `.hlxignore` (changes):
+
+```diff
+diff --git a/.eslintignore b/.eslintignore
+index ca0a94e..f84c473 100644
+--- a/.eslintignore
++++ b/.eslintignore
+@@ -2,2 +2,3 @@ helix-importer-ui
+ dompurify.min.js
+ *.min.js
++plugins/martech/*
+diff --git a/.hlxignore b/.hlxignore
+index 3073dd3..285b04e 100644
+--- a/.hlxignore
++++ b/.hlxignore
+@@ -9,2 +9,8 @@ _*
+ docs/*
+ tools/web-sdk/*
++# aem-martech plugin (plugins/martech, KB-D-080): only src/ is served
++plugins/martech/test/*
++plugins/martech/scripts/*
++plugins/martech/vitest.config.js
++plugins/martech/renovate.json
++plugins/martech/aem-martech.jpg
+```
+
+### 16.2 Settings and pure rules
+
+The datastream, IMS Org ID and Tags library per environment (dev and stage set, prod off), the out-of-the-box entry, the event filter and the deep XDM merge.
+
+`scripts/martech/martechConfig.js` (new file, complete):
+
+```js
+/**
+ * The configuration of Adobe's aem-martech plugin (plugins/martech: the AEP Web SDK, the Adobe
+ * Client Data Layer library and Adobe Tags; KB-D-080) and the pure rules around it, unit tested in
+ * test/martech/adobe-martech.test.mjs. Started by scripts/martech/adobeMartech.js.
+ *
+ * The values are public identifiers (they are in every page that loads the Web SDK), not secrets.
+ * They are kept here, by environment, as a recorded exception to "no IDs in code" (KB-D-080): the
+ * Tags library is the development one, so it runs only on the local preview and *.aem.page;
+ * *.aem.live and the production domain stay off until a production datastream and Tags library
+ * are configured (Blocked: production values).
+ */
+import { environmentOf } from '../../utils/web-sdk.js';
+
+/**
+ * The global name of the plugin's Web SDK instance: not alloy, the name a Web SDK extension in the
+ * Tags property uses (the development library has one: with the same name it took over the
+ * plugin's instance and its events went to the Tags property's datastream).
+ */
+export const ALLOY_INSTANCE_NAME = 'martechAlloy';
+
+/** the development Tags library (environment Development of the Tags property) */
+const LAUNCH_DEVELOPMENT = 'https://assets.adobedtm.com/5752c14af2cf/3158273cc7e0/'
+  + 'launch-3ad0692b99d2-development.min.js';
+
+/** the Web SDK and Tags settings per environment (utils/web-sdk.js environmentOf) */
+export const MARTECH_ENVIRONMENTS = {
+  dev: {
+    datastreamId: '4d0ef298-267d-4e1c-ace4-3554f6eda70f',
+    orgId: '711081AF6A6928B90A495E2E@AdobeOrg',
+    launchUrls: [LAUNCH_DEVELOPMENT],
+  },
+  stage: {
+    datastreamId: '4d0ef298-267d-4e1c-ace4-3554f6eda70f',
+    orgId: '711081AF6A6928B90A495E2E@AdobeOrg',
+    launchUrls: [LAUNCH_DEVELOPMENT],
+  },
+  // not configured: a production datastream and the production Tags library
+  prod: null,
+};
+
+/**
+ * The settings of a host (pure), null where the plugin doesn't run.
+ * @param {string} hostname
+ * @returns {{ environment: string, datastreamId: string, orgId: string,
+ *   launchUrls: string[] }|null}
+ */
+export function martechSettingsFor(hostname) {
+  const environment = environmentOf(hostname);
+  const settings = MARTECH_ENVIRONMENTS[environment];
+  if (!settings?.datastreamId || !settings?.orgId) return null;
+  return { environment, ...settings, launchUrls: [...(settings.launchUrls || [])] };
+}
+
+/**
+ * The out-of-the-box data layer entry of the Adobe tutorial (Experience League, "AEM Edge Delivery
+ * Services MarTech plugin"), merged into every Web SDK event by the plugin (its
+ * includeDataLayerState): the page context, the ECID a Tags data element keeps in the session,
+ * and the page name and URL (pure). The URL has no query string or fragment (search terms and
+ * campaign ids may carry personal data). The plugin merges the state into the XDM shallowly, so
+ * this web object replaces the one the Web SDK builds: the referrer (without query string) is
+ * added here, else it would be lost.
+ * @param {{ pageType?: string, title?: string, url?: string, ecid?: string|null,
+ *   referrer?: string }} page
+ */
+export function ootbDataLayerEntry({
+  pageType = '', title = '', url = '', ecid = null, referrer = '',
+} = {}) {
+  const pageURL = String(url).split(/[?#]/)[0];
+  return {
+    pageContext: {
+      pageType,
+      pageName: title,
+      eventType: 'visibilityHidden',
+      maxXOffset: 0,
+      maxYOffset: 0,
+      minXOffset: 0,
+      minYOffset: 0,
+    },
+    _experienceplatform: {
+      identification: {
+        core: {
+          ecid,
+        },
+      },
+    },
+    web: {
+      webPageDetails: {
+        name: title,
+        URL: pageURL,
+      },
+      ...(referrer ? { webReferrer: { URL: referrer } } : {}),
+    },
+  };
+}
+
+/** the project's own data layer state (decorators/data-layer-decorator.js): not XDM */
+export const PROJECT_STATE_KEYS = ['page', 'component'];
+
+/**
+ * An event's XDM without the project's data layer state (pure): the project's page and component
+ * entries (Core Components fields such as dc:title) aren't XDM and aren't sent.
+ * @param {Object} xdm
+ */
+export function withoutProjectState(xdm = {}) {
+  const clean = { ...xdm };
+  PROJECT_STATE_KEYS.forEach((key) => delete clean[key]);
+  return clean;
+}
+
+const isObject = (value) => !!value && typeof value === 'object' && !Array.isArray(value);
+
+/**
+ * A deep merge of the data layer state into an event's XDM (pure; the state's values win, empty
+ * values are skipped). Replaces the plugin's shallow merge (includeDataLayerState), which let the
+ * data layer's web object replace the event's own: a link click lost its web.webInteraction.
+ * @param {Object} xdm the event's XDM (built by the Web SDK)
+ * @param {Object} state the data layer state
+ * @returns {Object}
+ */
+export function mergeXdm(xdm = {}, state = {}) {
+  const merged = { ...xdm };
+  Object.entries(state || {}).forEach(([key, value]) => {
+    if (value === null || value === undefined || value === '') return;
+    merged[key] = isObject(value) && isObject(merged[key]) ? mergeXdm(merged[key], value) : value;
+  });
+  return merged;
+}
+
+/**
+ * The data layer state to send with every event (pure on the entries, as the plugin computes it
+ * before the ACDL library loads): the plain entries merged in order, without events and without
+ * the project's state.
+ * @param {Array} entries window.adobeDataLayer
+ * @param {Function} [getState] the ACDL library's getState, once loaded
+ */
+export function xdmStateOf(entries = [], getState = null) {
+  const state = typeof getState === 'function' ? getState()
+    : [...entries].filter((e) => isObject(e) && !e.event).reduce((all, e) => mergeXdm(all, e), {});
+  return withoutProjectState(state || {});
+}
+
+/**
+ * Whether the plugin forwards a data layer event to the Web SDK (pure): only events in the
+ * plugin's format, with an xdm object (pushEventToDataLayer). The project's own events
+ * (page:view, cmp:*, app:error: { event, eventInfo }) would become empty Experience Events and
+ * page:view a second page view; they are mapped to XDM in a later step (utils/xdm.js).
+ * @param {Object} payload the data layer event
+ */
+export const forwardsToWebSdk = (payload) => !!payload?.xdm && typeof payload.xdm === 'object';
+```
+
+### 16.3 Start-up in the three phases
+
+`scripts/martech/adobeMartech.js` (new file, complete):
+
+```js
+/**
+ * Adobe Experience Platform Web SDK, Adobe Client Data Layer and Adobe Tags through Adobe's
+ * aem-martech plugin (plugins/martech, KB-D-080), as in the Adobe tutorial (Experience League,
+ * "AEM Edge Delivery Services MarTech plugin"), loaded on demand by scripts/scripts.js:
+ * - eager (only on pages with the metadata target: Adobe Target personalization): the plugin and
+ *   the Web SDK with the first section, the page hidden until the offers apply (1 second at most)
+ * - lazy: the ACDL library and the Web SDK, the out-of-the-box data layer entry, the page view
+ *   (web.webpagedetails.pageViews), sent once the Web SDK is configured
+ * - delayed: the Tags library (launchUrls)
+ * Not in Universal Editor (author pages) and only where scripts/martech/martechConfig.js has
+ * settings for the host. While it runs, the project's own Web SDK bridge (utils/web-sdk.js) stays
+ * off (scripts/delayed.js), so nothing is sent twice.
+ */
+import { getMetadata } from '../aem.js';
+import { isAuthor } from '../../utils/environment.js';
+import { getPageContext } from '../../utils/page-context.js';
+import {
+  ALLOY_INSTANCE_NAME, forwardsToWebSdk, martechSettingsFor, mergeXdm, ootbDataLayerEntry,
+  xdmStateOf,
+} from './martechConfig.js';
+
+/** consent until a consent platform is connected (KB-D-080: the user's choice, 'in') */
+const isConsentGiven = true;
+
+let plugin = null;
+let started = null;
+
+/** the plugin's settings for this page, null where it doesn't run */
+export function martechSettings() {
+  if (isAuthor()) return null;
+  return martechSettingsFor(window.location.hostname);
+}
+
+/** whether the page asks for Adobe Target personalization (metadata target) */
+const wantsPersonalization = () => !!getMetadata('target') && isConsentGiven;
+
+/**
+ * Loads and initializes the plugin (once).
+ * @returns {Promise<Object|null>} the plugin module, null where it doesn't run
+ */
+export function startMartech() {
+  if (started) return started;
+  const settings = martechSettings();
+  if (!settings) {
+    started = Promise.resolve(null);
+    return started;
+  }
+  // the vendored plugin (git subtree of adobe-rnd/aem-martech), not an npm package
+  // eslint-disable-next-line import/no-relative-packages
+  started = import('../../plugins/martech/src/index.js').then(async (module) => {
+    plugin = module;
+    document.documentElement.dataset.martech = 'aem-martech';
+    await module.initMartech(
+      {
+        datastreamId: settings.datastreamId,
+        orgId: settings.orgId,
+        defaultConsent: 'in',
+        onBeforeEventSend: (payload) => {
+          /* eslint-disable no-underscore-dangle -- the Web SDK's data.__adobe object */
+          payload.data.__adobe.target ||= {};
+          payload.data.__adobe.analytics ||= {};
+          /* eslint-enable no-underscore-dangle */
+          // the data layer state, deep merged (not the plugin's shallow merge, which dropped a
+          // link click's web.webInteraction); the project's page and component entries aren't XDM
+          const dl = window.adobeDataLayer || [];
+          payload.xdm = mergeXdm(payload.xdm, xdmStateOf(dl, dl.getState?.bind(dl)));
+        },
+        edgeConfigOverrides: {
+          // optional overrides for datasets, report suites, Target tokens
+        },
+      },
+      {
+        launchUrls: settings.launchUrls,
+        // its own name: a Web SDK extension in Tags would take over window.alloy
+        alloyInstanceName: ALLOY_INSTANCE_NAME,
+        personalization: wantsPersonalization(),
+        shouldProcessEvent: forwardsToWebSdk,
+        // the state is merged by onBeforeEventSend above, deeply
+        includeDataLayerState: false,
+      },
+    );
+    return module;
+  }).catch((error) => {
+    // eslint-disable-next-line no-console
+    console.warn('[martech] not started', error);
+    return null;
+  });
+  return started;
+}
+
+/** eager phase: only with personalization (else nothing before the first section) */
+export async function martechEagerPhase() {
+  if (!martechSettings() || !wantsPersonalization()) return;
+  const module = await startMartech();
+  await module?.martechEager();
+}
+
+/** lazy phase: the out-of-the-box data layer entry, the ACDL library, the Web SDK, the page view */
+export async function martechLazyPhase() {
+  const module = await startMartech();
+  if (!module) return;
+  const { pageType, pageTitle, referrer } = getPageContext();
+  let ecid = null;
+  try {
+    ecid = sessionStorage.getItem('com.adobe.reactor.dataElements.ECID');
+  } catch {
+    // storage not available
+  }
+  window.adobeDataLayer = window.adobeDataLayer || [];
+  window.adobeDataLayer.push(ootbDataLayerEntry({
+    pageType: pageType || '',
+    title: document.title || pageTitle,
+    url: window.location.href,
+    ecid,
+    referrer,
+  }));
+  await module.martechLazy();
+}
+
+/** delayed phase: the Tags library */
+export async function martechDelayedPhase() {
+  const module = plugin || await started;
+  await module?.martechDelayed();
+}
+
+/**
+ * Updates the consent (for a consent platform adapter): Adobe 2.0 consent through the plugin.
+ * @param {{ collect?: boolean, marketing?: boolean|Object, personalize?: boolean,
+ *   share?: boolean }} consent
+ */
+export async function updateMartechConsent(consent) {
+  const module = await startMartech();
+  return module?.updateUserConsent(consent);
+}
+```
+
+### 16.4 Page lifecycle and the bridge
+
+The tutorial imports the plugin in `scripts.js` and awaits `martechLazy()`. Here the start-up module is loaded on demand: in the eager phase only for pages with the metadata `target`; in the lazy phase it isn't awaited (the header, footer and sections don't wait for the Web SDK). The project's Web SDK bridge stays off while the plugin runs.
+
+`scripts/scripts.js` (changes):
+
+```diff
+diff --git a/scripts/scripts.js b/scripts/scripts.js
+index 35312b2..8f82062 100644
+--- a/scripts/scripts.js
++++ b/scripts/scripts.js
+@@ -539,4 +539,14 @@ function prefetchData(main) {
+  */
+ let dataLayer = null;
++/**
++ * Adobe's aem-martech plugin (Web SDK, ACDL library, Tags; KB-D-080), on demand: in the eager phase
++ * only for pages with the metadata target (Adobe Target personalization), else from the lazy phase
++ * on (scripts/martech/adobeMartech.js; off where scripts/martech/martechConfig.js has no settings).
++ */
++let adobeMartech = null;
++const loadAdobeMartech = () => {
++  adobeMartech ||= import('./martech/adobeMartech.js');
++  return adobeMartech;
++};
+ const loadDataLayer = () => {
+   // the MarTech foundation (scripts/martech): the data layer decorator with the tracking modules
+@@ -610,8 +620,12 @@ async function loadEager(doc) {
+     const first = main.querySelector('.section');
+     if (first) preloadBlockModules(first);
+-    await loadSection(first, async (section) => {
+-      await prepareSectionMotion(section);
+-      await waitForFirstImage(section);
+-    });
++    await Promise.all([
++      // personalization (Adobe Target) applies with the first section, before it is shown
++      getMetadata('target') ? loadAdobeMartech().then((m) => m.martechEagerPhase()).catch(() => {}) : null,
++      loadSection(first, async (section) => {
++        await prepareSectionMotion(section);
++        await waitForFirstImage(section);
++      }),
++    ]);
+   }
+ 
+@@ -652,4 +666,7 @@ async function loadLazy(doc) {
+   loadDataLayer().then(({ initDataLayer }) => initDataLayer());
+   autolinkModals(doc);
++  // the Web SDK, the ACDL library and the page view (aem-martech plugin), not awaited: the header,
++  // footer and sections don't wait for it
++  loadAdobeMartech().then((m) => m.martechLazyPhase()).catch(() => {});
+   const main = doc.querySelector('main');
+   // the modules of the other blocks, the header and footer and the blocks of their fragments
+@@ -695,4 +712,6 @@ function loadDelayed() {
+     // header, footer and blocks loaded later (e.g. modals)
+     loadDataLayer().then(({ trackBlocks }) => trackBlocks(document));
++    // the Adobe Tags library (aem-martech plugin)
++    loadAdobeMartech().then((m) => m.martechDelayedPhase()).catch(() => {});
+     import('./delayed.js');
+   }, 3000);
+```
+
+`scripts/delayed.js` (changes):
+
+```diff
+diff --git a/scripts/delayed.js b/scripts/delayed.js
+index 34728a9..664f44a 100644
+--- a/scripts/delayed.js
++++ b/scripts/delayed.js
+@@ -2,6 +2,8 @@
+ 
+ // the data layer -> Web SDK bridge (utils/web-sdk.js, KB-D-074): only on pages that turn it on
+-// (metadata web-sdk = on); its module isn't loaded otherwise
+-if (/^(on|yes|true)$/i.test(document.head.querySelector('meta[name="web-sdk"]')?.content?.trim() || '')) {
++// (metadata web-sdk = on); its module isn't loaded otherwise; never while Adobe's aem-martech
++// plugin runs (KB-D-080: it sends to the Web SDK itself, the bridge would send everything twice)
++if (!document.documentElement.dataset.martech
++  && /^(on|yes|true)$/i.test(document.head.querySelector('meta[name="web-sdk"]')?.content?.trim() || '')) {
+   import('../utils/web-sdk.js').then(({ startWebSdkBridge }) => startWebSdkBridge()).catch(() => {});
+ }
+```
+
+### 16.5 Tests and checks
+
+`test/martech/adobe-martech.test.mjs` (new file, complete):
+
+```js
+/*
+ * The configuration and the pure rules around Adobe's aem-martech plugin
+ * (scripts/martech/martechConfig.js, KB-D-080): node --test
+ */
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+
+const {
+  ALLOY_INSTANCE_NAME, MARTECH_ENVIRONMENTS, forwardsToWebSdk, martechSettingsFor, mergeXdm, ootbDataLayerEntry,
+  withoutProjectState, xdmStateOf,
+} = await import('../../scripts/martech/martechConfig.js');
+
+describe('martechSettingsFor', () => {
+  it('runs on the local preview and *.aem.page with the development settings', () => {
+    const local = martechSettingsFor('localhost');
+    assert.equal(local.environment, 'dev');
+    assert.equal(local.datastreamId, MARTECH_ENVIRONMENTS.dev.datastreamId);
+    assert.match(local.launchUrls[0], /-development\.min\.js$/);
+    assert.equal(martechSettingsFor('sravan--tcs-corp--sradha-tcs.aem.page').environment, 'stage');
+  });
+  it('is off on *.aem.live and the production domain until production values exist', () => {
+    assert.equal(martechSettingsFor('main--tcs-corp--sradha-tcs.aem.live'), null);
+    assert.equal(martechSettingsFor('www.tcs.com'), null);
+  });
+  it('names the Web SDK instance apart from a Tags extension\'s alloy', () => {
+    assert.notEqual(ALLOY_INSTANCE_NAME, 'alloy');
+  });
+  it('returns a copy of the Tags URLs', () => {
+    martechSettingsFor('localhost').launchUrls.push('x');
+    assert.equal(MARTECH_ENVIRONMENTS.dev.launchUrls.length, 1);
+  });
+});
+
+describe('ootbDataLayerEntry', () => {
+  it('builds the tutorial entry, the URL without query string or fragment', () => {
+    const entry = ootbDataLayerEntry({
+      pageType: 'home', title: 'Home', url: 'https://x.aem.page/en/?q=secret#top', ecid: '123',
+    });
+    assert.deepEqual(entry.pageContext, {
+      pageType: 'home', pageName: 'Home', eventType: 'visibilityHidden', maxXOffset: 0, maxYOffset: 0, minXOffset: 0, minYOffset: 0,
+    });
+    // eslint-disable-next-line no-underscore-dangle
+    assert.equal(entry._experienceplatform.identification.core.ecid, '123');
+    assert.deepEqual(entry.web, { webPageDetails: { name: 'Home', URL: 'https://x.aem.page/en/' } });
+  });
+  it('adds the referrer only when there is one', () => {
+    assert.deepEqual(ootbDataLayerEntry({ title: 'A', url: '/a', referrer: 'https://www.google.com/search' }).web.webReferrer, { URL: 'https://www.google.com/search' });
+    assert.equal(ootbDataLayerEntry({ title: 'A', url: '/a' }).web.webReferrer, undefined);
+  });
+});
+
+describe('forwardsToWebSdk', () => {
+  it('forwards only events in the plugin format (with xdm)', () => {
+    assert.equal(forwardsToWebSdk({ event: 'custom', xdm: { eventType: 'custom' } }), true);
+    assert.equal(forwardsToWebSdk({ event: 'cmp:click', eventInfo: { path: 'component.x' } }), false);
+    assert.equal(forwardsToWebSdk({ event: 'page:view', eventInfo: {} }), false);
+    assert.equal(forwardsToWebSdk(null), false);
+  });
+});
+
+describe('XDM merge', () => {
+  it('keeps the event’s web.webInteraction and adds the state’s page details', () => {
+    const xdm = {
+      eventType: 'web.webinteraction.linkClicks',
+      web: { webInteraction: { name: 'Read', type: 'exit' }, webPageDetails: { URL: 'https://x/en/?q=1' } },
+    };
+    const merged = mergeXdm(xdm, { web: { webPageDetails: { name: 'Home', URL: 'https://x/en/' } } });
+    assert.deepEqual(merged.web, {
+      webInteraction: { name: 'Read', type: 'exit' }, webPageDetails: { URL: 'https://x/en/', name: 'Home' },
+    });
+    assert.equal(merged.eventType, 'web.webinteraction.linkClicks');
+  });
+  it('skips empty state values', () => {
+    const merged = mergeXdm({ identification: { core: { ecid: 'E1' } } }, { identification: { core: { ecid: null } } });
+    assert.equal(merged.identification.core.ecid, 'E1');
+  });
+  it('leaves the project’s page and component state out', () => {
+    const entries = [
+      { page: { 'page-1': { 'dc:title': 'Home' } } },
+      { component: { 'hero-1': {} } },
+      { event: 'cmp:click', eventInfo: {} },
+      { pageContext: { pageType: 'home' }, web: { webPageDetails: { name: 'Home' } } },
+    ];
+    assert.deepEqual(xdmStateOf(entries), { pageContext: { pageType: 'home' }, web: { webPageDetails: { name: 'Home' } } });
+    assert.deepEqual(xdmStateOf([], () => ({ page: {}, web: { a: 1 } })), { web: { a: 1 } });
+    assert.deepEqual(withoutProjectState({ page: 1, component: 2, web: 3 }), { web: 3 });
+  });
+});
+```
+
+```bash
+npm run lint
+npm test
+node docs/handover/knowledge-base/validate-knowledge-base.mjs
+```
+
+Results on 3 December 2026: lint 0 errors; `npm test` 565 passed; knowledge base validation passed. Browser (local preview): the plugin, the Web SDK (`martechAlloy`), the ACDL library and the Tags library load; one page view per page and one link click per click reach datastream `4d0ef298…` (200 / 204); no Content Security Policy errors; the project's `cmp:*` events aren't forwarded.
 
 ## Related
 
