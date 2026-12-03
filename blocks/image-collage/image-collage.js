@@ -277,6 +277,11 @@ function buildContent(props, newTabHint) {
 
   intro.className = 'image-collage-intro';
 
+  // Eyebrow: a short label above the title
+  if (textOf(props.eyebrow)) {
+    intro.append(fromCell(props.eyebrow, 'p', 'image-collage-eyebrow'));
+  }
+
   const headingRow = document.createElement('div');
 
   headingRow.className = 'image-collage-heading-row';
@@ -403,7 +408,7 @@ function buildCollageImages(rows) {
 }
 
 /** the block's own image properties: their rows are properties, not Collage image items */
-const IMAGE_PROPERTIES = ['backgroundimage'];
+const IMAGE_PROPERTIES = ['backgroundimage', 'textureimage'];
 
 /**
  * Whether a row is one of the block's image properties (a key cell and a value cell).
@@ -445,6 +450,31 @@ function buildBackground(block, props) {
   background.append(picture);
 
   return background;
+}
+
+/**
+ * Builds the Texture image layer: over the background colour, the Background image and its
+ * overlay, under the collage images, at 6% opacity (image-collage.css). Always decorative.
+ *
+ * @param {Object} props Parent block properties
+ * @returns {HTMLElement|null}
+ */
+function buildTexture(props) {
+  const picture = pictureOf(props.textureimage);
+
+  if (!picture) return null;
+
+  const img = picture.querySelector('img');
+
+  if (img) img.alt = '';
+
+  const texture = document.createElement('div');
+
+  texture.className = 'image-collage-texture';
+  texture.setAttribute('aria-hidden', 'true');
+  texture.append(picture);
+
+  return texture;
 }
 
 /**
@@ -565,9 +595,16 @@ export default async function decorate(block) {
 
   block.classList.toggle('image-collage-has-background', !!background);
 
+  // Texture image: over the background (and its overlay), under the collage images
+  const texture = buildTexture(props);
+
+  // the text area grows with an eyebrow instead of keeping the layout's fixed heights
+  block.classList.toggle('image-collage-has-eyebrow', !!content?.querySelector('.image-collage-eyebrow'));
+
   block.replaceChildren(
     ...[
       background,
+      texture,
       collage,
       content,
       pendingItems,

@@ -115,6 +115,32 @@
     object-position: center;
 }
 
+/*
+ * Layers, bottom to top: the background colour, the Background image (0), its overlay
+ * (::before, 1), the Texture image (1, at 6%), the collage images (1, after them in the block),
+ * the content (2) and the pause / play button (3): the text and the buttons are always above the
+ * images. Texture image: decorative, centred and covering the block, 6% opaque (the Background
+ * animation fades it in up to its own opacity).
+ */
+.image-collage .image-collage-texture {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    opacity: 0.06;
+    pointer-events: none;
+}
+
+.image-collage .image-collage-texture :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.image-collage .image-collage-texture img {
+    object-fit: cover;
+    object-position: center;
+}
+
 /* Content */
 
 .image-collage .image-collage-content {
@@ -143,6 +169,19 @@
     align-items: center;
     justify-content: center;
     width: 100%;
+}
+
+/* Eyebrow: a short label above the title, in the description's colour */
+
+.image-collage .image-collage-eyebrow {
+    width: 100%;
+    margin: 0;
+    color: var(--image-collage-text-color);
+    font-size: var(--body-font-size-m);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    letter-spacing: calc(0.01 * var(--body-font-size-m));
+    text-align: center;
 }
 
 /* Title */
@@ -251,7 +290,7 @@
 
 .image-collage .image-collage-media {
     position: absolute;
-    z-index: 0;
+    z-index: 1;
     top: 0;
     left: 50%;
     width: 64rem;
@@ -259,11 +298,6 @@
     height: 64rem;
     transform: translateX(-50%);
     pointer-events: none;
-}
-
-/* the collage images above the overlay (same layer, later in the block) */
-.image-collage.image-collage-has-background .image-collage-media {
-    z-index: 1;
 }
 
 .image-collage .image-collage-item {
@@ -1254,4 +1288,14 @@
 .image-collage.text-regular .image-collage-description {
     font-size: 1.125rem;
     line-height: 1.6;
+}
+
+/*
+ * With an Eyebrow the text area grows with it instead of keeping the layout's fixed heights, so
+ * the eyebrow, title and description never run into the buttons (the block keeps its height; the
+ * content stays centred)
+ */
+.image-collage.image-collage-has-eyebrow :is(.image-collage-content, .image-collage-intro) {
+    height: auto;
+    min-height: 0;
 }

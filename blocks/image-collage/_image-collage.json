@@ -49,6 +49,13 @@
                 {
                     "component": "text",
                     "valueType": "string",
+                    "name": "eyebrow",
+                    "label": "Eyebrow",
+                    "description": "Optional short label above the title."
+                },
+                {
+                    "component": "text",
+                    "valueType": "string",
                     "name": "title",
                     "label": "Title"
                 },
@@ -384,6 +391,14 @@
                     "name": "backgroundImageAlt",
                     "label": "Background image alt text",
                     "description": "Describe the image for screen readers. Leave empty if the image is decorative."
+                },
+                {
+                    "component": "reference",
+                    "valueType": "string",
+                    "name": "textureImage",
+                    "label": "Texture image",
+                    "multi": false,
+                    "description": "Optional. A texture (e.g. a grain or pattern) over the background colour and Background image at 6% opacity, under the collage images. Decorative."
                 },
                 {
                     "component": "select",

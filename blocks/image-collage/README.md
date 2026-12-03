@@ -1,6 +1,6 @@
 # Image Collage
 
-The Image Collage block centres a title, a description and up to two calls to action (CTAs) on a dark background, framed by up to nine decorative images, still or moving as its Image animation says. Each image is a Collage image item, shown in black and white or in colour. It is a key-value block: Universal Editor stores one row per property, the Collage image items follow as rows of their own, and `blocks/image-collage/image-collage.js` turns them into a media layer and a content column.
+The Image Collage block centres an eyebrow, a title, a description and up to two calls to action (CTAs) on a dark background, framed by up to nine decorative images, still or moving as its Image animation says. Each image is a Collage image item, shown in black and white or in colour. It is a key-value block: Universal Editor stores one row per property, the Collage image items follow as rows of their own, and `blocks/image-collage/image-collage.js` turns them into a media layer and a content column.
 
 | Attribute | Value |
 | --------- | ----- |
@@ -14,7 +14,7 @@ The Image Collage block centres a title, a description and up to two calls to ac
 ## Overview
 
 - **Business purpose:** a visual statement section, for example to introduce a portfolio, a story or a brand theme, where many small images set the mood around one message.
-- **User experience:** a dark block at least 64rem high (46.875rem on tablets) with a soft overlay over the images. The text column is centred and at most 37.5rem wide. The images are still by default; Image animation makes them float in a zig-zag (with a pause / play button), move at different speeds as the page scrolls (parallax), or both; nothing moves with reduced motion or in Universal Editor edit mode. The images are decorative (`aria-hidden`), so screen readers read only the text and the CTAs.
+- **User experience:** a dark block (Dark or Navy) at least 64rem high (46.875rem on tablets), optionally with a Background image under a dark overlay and a Texture image at 6% opacity. The text column is centred and at most 37.5rem wide. The images are still by default; Image animation makes them float in a zig-zag (with a pause / play button), move at different speeds as the page scrolls (parallax), or both; nothing moves with reduced motion or in Universal Editor edit mode. The images are decorative (`aria-hidden`), so screen readers read only the text and the CTAs.
 - **Templates / page types:** any page. No template adds the block.
 - **Data source:** authored fields and the Collage image items only. Placeholders: `opensInNewTab` (CTAs opening a new tab), `pauseAnimation` / `playAnimation` (the pause / play button of the float) and `itemEditorHint` (empty items in Universal Editor).
 - **Related blocks:** Teaser (`blocks/teaser`), whose Layout Image collage has the same purpose (see KB-D-063); Hero (`blocks/hero`) for the opening banner of a page.
@@ -40,16 +40,16 @@ Purpose:
 The Content tab of the Image Collage properties in Universal Editor, with the fields of the table "Content tab — Image Collage" in Authorable Fields below.
 
 Annotations:
-A = Title
-B = Title Type
-C = Hide Title
-D = Description
-E = Show Description
-F = Primary CTA Title
-G = Primary CTA Link
-H = Primary CTA Link Type
-I = Primary CTA Link Style
-J = Primary CTA Background
+A = Eyebrow
+B = Title
+C = Title Type
+D = Hide Title
+E = Description
+F = Show Description
+G = Primary CTA Title
+H = Primary CTA Link
+I = Primary CTA Link Type
+J = Primary CTA Link Style
 ```
 
 ```text
@@ -67,7 +67,8 @@ B = Description size
 C = Background color
 D = Background image
 E = Background image alt text
-F = Image animation
+F = Texture image
+G = Image animation
 ```
 
 ```text
@@ -131,6 +132,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Eyebrow | `eyebrow` | text | No | — | — | Optional short label above the title. | — |
 | Title | `title` | text | No | — | — | — | — |
 | Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | Select the semantic heading level. The visual title treatment is controlled by the Image Collage design. The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page. Delivered with `title` (field collapse). | — |
 | Hide Title | `titleHidden` | boolean | No | `false` | on / off | The title stays available to screen readers. | — |
@@ -158,6 +160,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 | Background color | `backgroundColor` | select | No | "" | Dark (""), Navy (`bg-navy`) | Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39). | — |
 | Background image | `backgroundImage` | reference | No | — | — | Optional. Fills the block behind the collage images, under a dark overlay that keeps the text readable; the background colour shows while it loads. It doesn't move. | — |
 | Background image alt text | `backgroundImageAlt` | text | No | — | — | Describe the image for screen readers. Leave empty if the image is decorative. Delivered with `backgroundImage` (field collapse). | — |
+| Texture image | `textureImage` | reference | No | — | — | Optional. A texture (e.g. a grain or pattern) over the background colour and Background image at 6% opacity, under the collage images. Decorative. | — |
 | Image animation | `imageAnimation` | select | No | "" | Disable animation (""), Enable animation (`images-float`), Zig-zag animation + parallax movement (`images-zigzag-parallax`), Parallax movement (`images-parallax`) | How the collage images move. Disable: still. Enable: they float up and down in a zig-zag, with a pause / play button. Zig-zag + parallax: the float, and the images move at different speeds as the page scrolls. Parallax: only the scroll movement (not in Firefox). Nothing moves in the editor or when the visitor prefers reduced motion. | — |
 
 #### Additional tab — Image Collage
@@ -196,7 +199,7 @@ Model `image-collage-item`; template name "Collage image item" (the block class 
 Notes on the significant fields:
 
 - **Title Type and the CTA labels** collapse into their base field (AEM field collapse): the title is delivered as a heading of the chosen level, and the labels as the link text. The block reads them from there, as the Teaser does.
-- **Show Description** is on by default (definition template); turn it off to keep the text authored but hidden. The block has no eyebrow (removed in b06b792; an eyebrow authored before isn't shown).
+- **Show Description** is on by default (definition template); turn it off to keep the text authored but hidden. The **Eyebrow** (optional) shows above the title; eyebrows authored before it was removed in b06b792 show again.
 - **Title hidden** keeps the title for screen readers only (`hideVisually`).
 - **CTA Link Style** Primary / Secondary (with or without the arrow); **CTA Background** (White, Blue, Translucent white) and **CTA Shape** (Rectangle) apply to Primary and Secondary buttons only.
 - **Collage image items:** only the first nine with an image are shown; the others stay in Universal Editor as placeholders below the text, so they can be selected and fixed.
@@ -295,6 +298,26 @@ The parallax needs CSS scroll-driven animations (Chrome, Edge, Safari 26+): Fire
 
 Background image (Style tab, `backgroundImage`, with `backgroundImageAlt`, the names of the Section and Columns Container fields) fills the whole block behind the collage images (`.image-collage-background`, `object-fit: cover`); it doesn't move (the Additional tab's Background animation reveals it with the images). With one, the block gets `image-collage-has-background`: a dark overlay of the block colour (70% at the top to 85% at the bottom, `::before`) lies over the image and under the collage images, and the description turns light (85% white), so the text stays readable over any image. Without alt text the image is decorative (`aria-hidden`); with it, it is announced. When the block opens the page, the image loads first (`loading="eager"`, `fetchPriority="high"`, as the Hero's). Blocks without a background image are unchanged (no overlay).
 
+### Texture image and layers
+
+Texture image (Style tab, `textureImage`) is a decorative texture (a grain or pattern, e.g. career-texture.png) over the background colour and the Background image with its overlay, centred and covering the block at 6% opacity (`.image-collage-texture`, `aria-hidden`, `alt=""`); the Additional tab's Background animation fades it in with the other background layers, up to its 6%. Its row, like the Background image's, isn't taken for a Collage image item.
+
+The layers, bottom to top, always in this order (the text and the buttons are above every image):
+
+| Layer | Element | z-index |
+| --- | --- | --- |
+| Background colour (Dark `--color-bg-neutral`, Navy `--brand-600`) | the block | - |
+| Background image | `.image-collage-background` | 0 |
+| Dark overlay (only with a Background image) | `::before` | 1 |
+| Texture image (6%) | `.image-collage-texture` | 1 |
+| Collage images (their depth stacking stays inside this layer) | `.image-collage-media` | 1 |
+| Eyebrow, title, description, CTAs | `.image-collage-content` | 2 |
+| Pause / play button | `.image-collage-toggle` | 3 |
+
+### Eyebrow
+
+Eyebrow (Content tab, `eyebrow`) is a short label above the title (`p.image-collage-eyebrow`): semibold, `--body-font-size-m` (16px, 18px from 900px), in the description's colour. With an eyebrow the text area grows with it instead of keeping the layout's fixed heights, so the text never runs into the buttons; the block keeps its height.
+
 ### CTA styles
 
 Primary or Secondary, with or without the arrow (`image-collage-cta-no-arrow`), with a White, Blue or Translucent white background and a Rectangle shape (`button-bg-*`, `button-rectangle`).
@@ -327,6 +350,8 @@ Expected result: a dark block with the H2 and the description centred, the two C
 - Image animation Enable and Zig-zag + parallax float the images on their own for ever, so the block has a pause / play button (WCAG 2.2.2; `createAnimationToggle` of `decorators/animation-decorator.js`, the site's secondary icon button, 2.75rem, labels `pauseAnimation` / `playAnimation`) after the CTAs in the tab order, in the bottom right corner on the block's colour; it stops the float and the parallax where they are. Parallax alone moves only while the visitor scrolls (no button).
 - A Background image lies under a dark overlay with light description text: calculated over a white image, the worst case, the title is 8.5:1 and the description 7.0:1 or more (WCAG 1.4.3). It is decorative without alt text (`aria-hidden`, `alt=""`) and announced with it.
 - The depth look (Zig-zag + parallax) blurs and dims only the decorative collage images, never the text.
+- The Texture image is decorative (`aria-hidden`, `alt=""`) and at 6% opacity doesn't lower the text contrast noticeably. The eyebrow is a paragraph above the heading (not a heading itself), in the description's colour (7.4:1 on Dark, 6.9:1 on Navy).
+- The text and the buttons are above every image layer at every width (checked at 390, 800 and 1440px).
 - Nothing moves and the button isn't shown with `prefers-reduced-motion: reduce` (the motion is defined for `no-preference` only) or in Universal Editor edit mode.
 - Check the contrast of the description (`#9e9fa3`-like grey on the dark background) and of any colour images behind the text.
 
@@ -506,3 +531,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Background image (`backgroundImage`, `backgroundImageAlt`) behind the collage images, still, with the overlay (now defined; only with a background image) and light description text, loaded first when the block opens the page; its row is no longer taken for a Collage image item; Background animation reveals it with the images (`decorators/motion-decorator.js`). Depth look for Zig-zag animation + parallax movement (size, blur, brightness, stacking from each image's depth) | feature/image-collage | 3 December 2026 |
 | Not recorded | Description size at every width: Default (16px), Body Large (18px, `title-18`: 25.2px line height) and Body Standard (14px, `title-14`: 19.6px, -0.07px letter-spacing), the design's values as block tokens in rem; the text box grows with these sizes; Description size (Tablet) and (Mobile) removed; Regular (18px) and Large (24px) no longer offered, still read for blocks authored before | feature/image-collage | 3 December 2026 |
 | Not recorded | Background color Dark is rgb(12 12 13) again (`--color-bg-neutral`; since 5c5f993 of 23 November 2026 it was #011627, Navy's colour); Navy `--brand-600` (#011627, unchanged); the Background image overlay follows the chosen colour (`color-mix()`), no longer always navy | feature/image-collage | 3 December 2026 |
+| Not recorded | Eyebrow (`eyebrow`, above the title; the text area grows with it) and Texture image (`textureImage`, 6% over the background and its overlay, under the collage images, decorative); layer order background / overlay / texture / images / text / button, the images always on layer 1; Background animation also fades the texture in | feature/image-collage | 3 December 2026 |
