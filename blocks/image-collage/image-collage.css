@@ -9,7 +9,9 @@
 
 .image-collage {
     --image-collage-content-width: 37.5rem;
-    --image-collage-bg: #011627;
+
+    /* Background color Dark (the default): rgb(12 12 13), #0c0c0d; Navy below */
+    --image-collage-bg: var(--color-bg-neutral);
     --image-collage-overlay-start: rgb(12 12 13 / 45%);
     --image-collage-title-color: #fff;
     --image-collage-text-color: #9e9fa3;
@@ -45,10 +47,11 @@
     color: var(--image-collage-title-color);
 }
 
+/* Background color Navy: rgb(1 22 39), #011627 */
 .image-collage.bg-navy {
-    --image-collage-bg: #011627;
+    --image-collage-bg: var(--brand-600);
     --image-collage-overlay-start: rgb(1 22 39 / 45%);
-    --image-collage-button-bg: #011627;
+    --image-collage-button-bg: var(--brand-600);
 }
 
 .image-collage :is(.image-collage-content,
@@ -75,12 +78,13 @@
 
 /*
  * Background image: the whole block behind the overlay; still (the Additional tab's Background
- * animation reveals it with the collage images). The overlay (70% to 85% of the block colour) and
- * light description text keep the text at 4.5:1 or more over any image, a white one too.
+ * animation reveals it with the collage images). The overlay (70% to 85% of the block colour,
+ * Dark or Navy) and light description text keep the text at 4.5:1 or more over any image, a
+ * white one too.
  */
 .image-collage.image-collage-has-background {
-    --image-collage-overlay-start: rgb(1 22 39 / 70%);
-    --image-collage-overlay-end: rgb(1 22 39 / 85%);
+    --image-collage-overlay-start: color-mix(in srgb, var(--image-collage-bg) 70%, transparent);
+    --image-collage-overlay-end: color-mix(in srgb, var(--image-collage-bg) 85%, transparent);
     --image-collage-text-color: rgb(255 255 255 / 85%);
 }
 
