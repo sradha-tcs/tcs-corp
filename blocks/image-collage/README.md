@@ -1,6 +1,6 @@
 # Image Collage
 
-The Image Collage block centres a title, a description and up to two calls to action (CTAs) on a dark background, framed by up to nine floating decorative images. Each image is a Collage image item, shown in black and white or in colour. It is a key-value block: Universal Editor stores one row per property, the Collage image items follow as rows of their own, and `blocks/image-collage/image-collage.js` turns them into a media layer and a content column.
+The Image Collage block centres a title, a description and up to two calls to action (CTAs) on a dark background, framed by up to nine decorative images, still or moving as its Image animation says. Each image is a Collage image item, shown in black and white or in colour. It is a key-value block: Universal Editor stores one row per property, the Collage image items follow as rows of their own, and `blocks/image-collage/image-collage.js` turns them into a media layer and a content column.
 
 | Attribute | Value |
 | --------- | ----- |
@@ -14,9 +14,9 @@ The Image Collage block centres a title, a description and up to two calls to ac
 ## Overview
 
 - **Business purpose:** a visual statement section, for example to introduce a portfolio, a story or a brand theme, where many small images set the mood around one message.
-- **User experience:** a dark block at least 64rem high (46.875rem on tablets) with a soft overlay over the images. The text column is centred and at most 37.5rem wide. The images float slowly (not with reduced motion) and are decorative (`aria-hidden`), so screen readers read only the text and the CTAs.
+- **User experience:** a dark block at least 64rem high (46.875rem on tablets) with a soft overlay over the images. The text column is centred and at most 37.5rem wide. The images are still by default; Image animation makes them float in a zig-zag (with a pause / play button), move at different speeds as the page scrolls (parallax), or both; nothing moves with reduced motion or in Universal Editor edit mode. The images are decorative (`aria-hidden`), so screen readers read only the text and the CTAs.
 - **Templates / page types:** any page. No template adds the block.
-- **Data source:** authored fields and the Collage image items only. Placeholders: `opensInNewTab` (CTAs opening a new tab) and `itemEditorHint` (empty items in Universal Editor).
+- **Data source:** authored fields and the Collage image items only. Placeholders: `opensInNewTab` (CTAs opening a new tab), `pauseAnimation` / `playAnimation` (the pause / play button of the float) and `itemEditorHint` (empty items in Universal Editor).
 - **Related blocks:** Teaser (`blocks/teaser`), whose Layout Image collage has the same purpose (see KB-D-063); Hero (`blocks/hero`) for the opening banner of a page.
 - **When to use:** one message framed by a set of images, with at most two CTAs.
 - **When not to use:** when the images carry information (they are decorative and hidden from assistive technology; use Cards or a List); for the page's opening banner (use a Hero).
@@ -67,6 +67,7 @@ B = Description size (Desktop)
 C = Description size (Tablet)
 D = Description size (Mobile)
 E = Background color
+F = Image animation
 ```
 
 ```text
@@ -157,6 +158,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 | Description size (Tablet) | `descriptionSizeTablet` | select | No | "" | Same as Desktop (""), Regular (18px) (`text-regular`) | The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop). | — |
 | Description size (Mobile) | `descriptionSizeMobile` | select | No | "" | Same as Desktop (""), Regular (18px) (`text-regular`) | The description's size below 600px. Same as Desktop: the Description size (Desktop). | — |
 | Background color | `backgroundColor` | select | No | "" | Dark (""), Navy (`bg-navy`) | Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39). | — |
+| Image animation | `imageAnimation` | select | No | "" | Disable animation (""), Enable animation (`images-float`), Zig-zag animation + parallax movement (`images-zigzag-parallax`), Parallax movement (`images-parallax`) | How the collage images move. Disable: still. Enable: they float up and down in a zig-zag, with a pause / play button. Zig-zag + parallax: the float, and the images move at different speeds as the page scrolls. Parallax: only the scroll movement (not in Firefox). Nothing moves in the editor or when the visitor prefers reduced motion. | — |
 
 #### Additional tab — Image Collage
 
@@ -250,6 +252,19 @@ Image treatment Normal on some or all items shows them in colour.
 
 Title weight (Regular, Semibold), Description size (Regular, Large) and Background color (Dark, Navy) set block classes (`title-*`, `text-*`, `bg-navy`).
 
+### Image animation
+
+Image animation (Style tab, `imageAnimation`) sets how the collage images move, as a block class:
+
+| Option | Value / class | The images |
+| --- | --- | --- |
+| Disable animation (default) | `""` | Stay at their positions (blocks authored before the option was added too) |
+| Enable animation | `images-float` | Float up and down in a zig-zag (odd images up while even ones go down, 7s / 8s), with a pause / play button |
+| Zig-zag animation + parallax movement | `images-zigzag-parallax` | The float, and the parallax; with a pause / play button |
+| Parallax movement | `images-parallax` | Move at different speeds as the page scrolls past the block: from their depth (1.5 to 4rem, less for the fainter images) below their position to it above, at their Figma position when the block is centred in the viewport; no button |
+
+The parallax needs CSS scroll-driven animations (Chrome, Edge, Safari 26+): Firefox shows the images still (Parallax) or floating only (Zig-zag + parallax). Unknown values are ignored (still).
+
 ### CTA styles
 
 Primary or Secondary, with or without the arrow (`image-collage-cta-no-arrow`), with a White, Blue or Translucent white background and a Rectangle shape (`button-bg-*`, `button-rectangle`).
@@ -264,7 +279,7 @@ Primary or Secondary, with or without the arrow (`image-collage-cta-no-arrow`), 
 | Secondary CTA | /en/contact-us, "Contact us", Secondary |
 | Collage image items | Nine images, Black and white |
 
-Expected result: a dark block with the H2 and the description centred, the two CTAs in one row below them, and nine black and white images floating around the text.
+Expected result: a dark block with the H2 and the description centred, the two CTAs in one row below them, and nine black and white images around the text (floating with Image animation Enable, and the pause / play button in the bottom right corner).
 
 ## Content and Asset Guidelines
 
@@ -279,7 +294,8 @@ Expected result: a dark block with the H2 and the description centred, the two C
 - The title is a real heading of the authored level; Title hidden keeps it for screen readers.
 - CTAs opening a new tab announce it (`opensInNewTab` placeholder, `announceNewTab` through `decorateButton`).
 - CTAs show the same state on hover and on keyboard focus (`:is(:hover, :focus-visible)`), with the site focus outline (`--color-border-brand`, 4.1:1 on the navy block): a default CTA turns white with dark text (`--color-bg-default`, `--color-text-neutral`: 13.2:1), Background White light grey (`--color-bg-default-hover`: 12.1:1), Background Blue a navy fill with its blue border (`--color-bg-brand-hover`: 18.3:1), Background Translucent brighter (25% white: 8.3:1 on navy). The colours fade with the site's button transition.
-- The floating motion stops with `prefers-reduced-motion: reduce`.
+- Image animation Enable and Zig-zag + parallax float the images on their own for ever, so the block has a pause / play button (WCAG 2.2.2; `createAnimationToggle` of `decorators/animation-decorator.js`, the site's secondary icon button, 2.75rem, labels `pauseAnimation` / `playAnimation`) after the CTAs in the tab order, in the bottom right corner on the block's colour; it stops the float and the parallax where they are. Parallax alone moves only while the visitor scrolls (no button).
+- Nothing moves and the button isn't shown with `prefers-reduced-motion: reduce` (the motion is defined for `no-preference` only) or in Universal Editor edit mode.
 - Check the contrast of the description (`#9e9fa3`-like grey on the dark background) and of any colour images behind the text.
 
 ## Data Layer and Analytics
@@ -315,6 +331,7 @@ blocks/image-collage/
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `image-collage.js`: { toClassName } |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `image-collage.js`: { moveInstrumentation } |
 | [`decorators/a11y-decorator.js`](../../decorators/a11y-decorator.js) | `hideVisually`, `createHiddenText` (with `.visually-hidden` in `styles/styles.css`); `addSkipLink` (the "Skip to main content" link, WCAG 2.4.1) | `image-collage.js`: { hideVisually } |
+| [`decorators/animation-decorator.js`](../../decorators/animation-decorator.js) | `createAnimation`, `playAnimation` (Lottie animations of the Lotto image type, loaded when near the viewport; a pause / play button as `element.animationToggle`, WCAG 2.2.2; paused for reduced motion), `createAnimationTo | `image-collage.js`: { createAnimationToggle } |
 | [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `image-collage.js`: { decorateButton } |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `image-collage.js`: { fromCell } |
 | [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `image-collage.js`: { buildEditorItems, editorItemHint, } |
@@ -328,7 +345,7 @@ blocks/image-collage/
 <!-- END GENERATED: files -->
 
 - **JavaScript (`image-collage.js`):** an async `decorate(block)`. It reads the rows with `readProperties`, finds the Collage image items with `itemRows(block, ['image-collage-item'], KEY_VALUE_ITEM)` (by model in Universal Editor, by their cells on the page), loads the placeholders, then builds the media layer, the content and the editor placeholders and replaces the block's children.
-- **CSS (`image-collage.css`):** the dark block and its overlay (`::before`), the content column, the nine image slots and their float animation, the CTA styles, and the three breakpoints.
+- **CSS (`image-collage.css`):** the dark block and its overlay (`::before`), the content column, the nine image slots and their Image animation (float, parallax, paused state, edit mode, the pause / play button), the CTA styles, and the three breakpoints.
 - **Input DOM:** key-value rows `<div><div>name</div><div>value</div></div>`, then one row per Collage image item with three cells (the dialog tab, the image with its alt text, the treatment).
 - **Rendered DOM:**
 
@@ -396,7 +413,9 @@ blocks/image-collage/
 | IC-QA-06 | New tab | CTA target New window | `target="_blank"` and the hidden "(opens in a new tab)" text |
 | IC-QA-07 | Long CTA label | A 30-character label | The button grows; the label isn't cut off |
 | IC-QA-08 | Viewports | 375 / 768 / 1024 / 1440px | Layouts as in Responsive Behavior |
-| IC-QA-09 | Reduced motion | `prefers-reduced-motion: reduce` | The images don't float |
+| IC-QA-09 | Reduced motion | `prefers-reduced-motion: reduce`, any Image animation | The images don't move; no pause / play button |
+| IC-QA-10 | Image animation | Disable / Enable / Zig-zag + parallax / Parallax | Still / zig-zag float with the button / float and parallax with the button / parallax only (Chrome, Edge, Safari 26+; still in Firefox), the images at their Figma positions when the block is centred |
+| IC-QA-11 | Pause / play | Enable, click the button or Tab to it and press Enter | The images stop where they are, the label becomes Play animation; again: they move, Pause animation |
 
 ## Troubleshooting
 
@@ -409,7 +428,7 @@ blocks/image-collage/
 
 - Up to nine images per block: keep them small (they are shown at most a few hundred pixels wide) and use AEM Assets renditions.
 - In the first section the block can hold the Largest Contentful Paint; prefer it below the fold.
-- The float animation runs on `transform` only and stops with reduced motion.
+- The float runs on `transform` and the parallax on `translate` (compositor-only properties); the parallax is a CSS scroll-driven animation on the block's view timeline (`view-timeline: --image-collage`), with no scroll listener or script. `will-change` is set only while the images float. The pause / play button adds `decorators/animation-decorator.js` and `icon-button-decorator.js` to the block's modules (the Lottie player itself loads only for Lottie animations).
 
 ## Security and Privacy
 
@@ -422,6 +441,8 @@ Authored content only. No external HTML is injected, no personal data is read or
 - The Teaser's Layout Image collage offers the same design (KB-D-063, Proposed).
 - The colours are fixed values of the design (`--image-collage-*` custom properties), not the site's semantic tokens, so a dark Section's theme contract doesn't change them (the CTA hover and focus states use the tokens).
 - The block's breakpoints (640 / 1024px, KB-D-080, Proposed) differ from the site's (600 / 900 / 1200px): from 1024px to 1199px the block is in its desktop layout while the header and other blocks are in their tablet layout. The desktop photo sizes are those of the 1440px frame: from 1024px to about 1175px slots 3 and 7 are moved further left than in Figma (more of them is cropped at the block's edge) so they don't reach behind the text.
+- Image animation's parallax needs CSS scroll-driven animations: no parallax in Firefox (decorative, so no script fallback). The pause / play button stops the parallax too (it stays where it was until the images play again).
+- Since the Image animation option, Image Collages without a value (all those authored before) are still: authors choose Enable animation to keep the float they had.
 
 ## Related Documentation
 
@@ -445,3 +466,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | New block (model, code and README) | Repository | 29 October 2026 |
 | Not recorded | Description 1rem (16px) instead of 1.125rem on mobile, tablet and desktop (`.image-collage .image-collage-description`); Description size Regular (`text-regular`) and the Navy background on desktop (`bg-navy`) still set 1.125rem, Large 1.5rem | fix/imagecollage-font-fix | 12 November 2026 |
 | Not recorded | Block breakpoints mobile <= 640px, tablet 641-1023px, desktop >= 1024px instead of < 600 / 600-1199 / >= 1200px (KB-D-080, Proposed); CTA hover and keyboard focus states (default: white with dark text; Background White, Blue, Translucent: their own), which the CTA rules had overridden; from 1024px to about 1175px the desktop slots 3 and 7 end 1rem before the text column instead of reaching behind it (1440px unchanged) | feature/image-collage | 3 December 2026 |
+| Not recorded | Image animation (Style tab): Disable animation (default; the images were always floating before), Enable animation (the zig-zag float), Zig-zag animation + parallax movement, Parallax movement (CSS scroll-driven, not in Firefox); a pause / play button for the float (WCAG 2.2.2, `createAnimationToggle` now exported by `decorators/animation-decorator.js`); nothing moves in Universal Editor edit mode; reduced motion now really stops the float (its rule was less specific than the float's) | feature/image-collage | 3 December 2026 |

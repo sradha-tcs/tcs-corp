@@ -216,8 +216,6 @@
     position: absolute;
     overflow: hidden;
     border-radius: 1.5rem;
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
 }
 
 .image-collage .image-collage-item[data-aue-resource] {
@@ -293,6 +291,66 @@
     opacity: 1;
 }
 
+/*
+ * Image animation (image-collage.js imageanimation; still by default):
+ * - images-float (Enable animation): the zig-zag float, odd images up while even ones go down
+ * - images-zigzag-parallax: the float, and the parallax on scroll
+ * - images-parallax: only the parallax on scroll
+ * The float moves `transform`, the parallax `translate`, so the two add up. The parallax is a
+ * scroll-driven animation on the block's view timeline (no script): from the block entering the
+ * viewport to it leaving, each image moves from its depth below its Figma position to its depth
+ * above it, at its Figma position when the block is centred; fainter images move less. Without
+ * scroll-driven animations (Firefox) there is no parallax: decorative, so no fallback.
+ * Defined for no motion preference only: reduced motion moves nothing. Universal Editor edit
+ * mode moves nothing either (end of file); images-paused (the pause / play button) stops both.
+ */
+
+/* per image: the float's start in its cycle and the parallax depth */
+.image-collage .image-collage-item:nth-child(1) {
+    --image-collage-delay: 0s;
+    --image-collage-depth: 4rem;
+}
+
+.image-collage .image-collage-item:nth-child(2) {
+    --image-collage-delay: -1s;
+    --image-collage-depth: 3rem;
+}
+
+.image-collage .image-collage-item:nth-child(3) {
+    --image-collage-delay: -2.5s;
+    --image-collage-depth: 2.5rem;
+}
+
+.image-collage .image-collage-item:nth-child(4) {
+    --image-collage-delay: -4s;
+    --image-collage-depth: 3.5rem;
+}
+
+.image-collage .image-collage-item:nth-child(5) {
+    --image-collage-delay: -1.75s;
+    --image-collage-depth: 1.5rem;
+}
+
+.image-collage .image-collage-item:nth-child(6) {
+    --image-collage-delay: -3.25s;
+    --image-collage-depth: 2rem;
+}
+
+.image-collage .image-collage-item:nth-child(7) {
+    --image-collage-delay: -5s;
+    --image-collage-depth: 4rem;
+}
+
+.image-collage .image-collage-item:nth-child(8) {
+    --image-collage-delay: -2s;
+    --image-collage-depth: 3rem;
+}
+
+.image-collage .image-collage-item:nth-child(9) {
+    --image-collage-delay: -4.5s;
+    --image-collage-depth: 2.5rem;
+}
+
 @keyframes image-collage-zig {
     0%,
     100% {
@@ -315,44 +373,83 @@
     }
 }
 
-.image-collage .image-collage-item:nth-child(odd) {
-    animation: image-collage-zig 7s ease-in-out infinite;
+@keyframes image-collage-parallax {
+    from {
+        translate: 0 var(--image-collage-depth);
+    }
+
+    to {
+        translate: 0 calc(-1 * var(--image-collage-depth));
+    }
 }
 
-.image-collage .image-collage-item:nth-child(even) {
-    animation: image-collage-zag 8s ease-in-out infinite;
+@media (prefers-reduced-motion: no-preference) {
+    /* Enable animation, and the float of Zig-zag + parallax where there is no parallax */
+    .image-collage:is(.images-float, .images-zigzag-parallax) .image-collage-item {
+        will-change: transform;
+    }
+
+    .image-collage:is(.images-float, .images-zigzag-parallax) .image-collage-item:nth-child(odd) {
+        animation: image-collage-zig 7s ease-in-out var(--image-collage-delay) infinite;
+    }
+
+    .image-collage:is(.images-float, .images-zigzag-parallax) .image-collage-item:nth-child(even) {
+        animation: image-collage-zag 8s ease-in-out var(--image-collage-delay) infinite;
+    }
+
+    /* the parallax: animation-timeline after the shorthand, which would reset it */
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .image-collage:is(.images-parallax, .images-zigzag-parallax) {
+            view-timeline: --image-collage;
+        }
+
+        .image-collage.images-parallax .image-collage-item {
+            animation: image-collage-parallax linear both;
+            animation-timeline: --image-collage;
+        }
+
+        .image-collage.images-zigzag-parallax .image-collage-item:nth-child(odd) {
+            animation:
+                image-collage-zig 7s ease-in-out var(--image-collage-delay) infinite,
+                image-collage-parallax linear both;
+            animation-timeline: auto, --image-collage;
+        }
+
+        .image-collage.images-zigzag-parallax .image-collage-item:nth-child(even) {
+            animation:
+                image-collage-zag 8s ease-in-out var(--image-collage-delay) infinite,
+                image-collage-parallax linear both;
+            animation-timeline: auto, --image-collage;
+        }
+    }
+
+    /* the pause / play button: everything stops where it is (more specific than the shorthands) */
+    .image-collage.images-paused:is(.images-float, .images-zigzag-parallax) .image-collage-item:nth-child(n) {
+        animation-play-state: paused;
+    }
 }
 
-.image-collage .image-collage-item:nth-child(2) {
-    animation-delay: -1s;
+/*
+ * The pause / play button of the float (WCAG 2.2.2; decorators/animation-decorator.js, the site's
+ * secondary icon button): in the block's corner above the images, on the block's colour so it
+ * stays legible over an image; not shown where nothing moves
+ */
+.image-collage .image-collage-toggle {
+    position: absolute;
+    z-index: 3;
+    inset-block-end: var(--space-400);
+    inset-inline-end: var(--space-400);
 }
 
-.image-collage .image-collage-item:nth-child(3) {
-    animation-delay: -2.5s;
+.image-collage button.image-collage-toggle.icon-button,
+.image-collage button.image-collage-toggle.icon-button:is(:hover, :focus-visible) {
+    background-color: var(--image-collage-bg);
 }
 
-.image-collage .image-collage-item:nth-child(4) {
-    animation-delay: -4s;
-}
-
-.image-collage .image-collage-item:nth-child(5) {
-    animation-delay: -1.75s;
-}
-
-.image-collage .image-collage-item:nth-child(6) {
-    animation-delay: -3.25s;
-}
-
-.image-collage .image-collage-item:nth-child(7) {
-    animation-delay: -5s;
-}
-
-.image-collage .image-collage-item:nth-child(8) {
-    animation-delay: -2s;
-}
-
-.image-collage .image-collage-item:nth-child(9) {
-    animation-delay: -4.5s;
+@media (prefers-reduced-motion: reduce) {
+    .image-collage .image-collage-toggle {
+        display: none;
+    }
 }
 
 /* Universal Editor placeholders */
@@ -1004,12 +1101,18 @@
     color: var(--color-text-on-neutral);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .image-collage .image-collage-item {
-        animation: none;
-        transform: none;
-        will-change: auto;
-    }
+/*
+ * Universal Editor edit mode: the images stay at their Figma positions and the pause / play
+ * button isn't shown (they move again when the editor switches to Preview); as specific as the
+ * Image animation rules and after them
+ */
+.adobe-ue-edit .image-collage .image-collage-item:nth-child(n) {
+    animation: none;
+    will-change: auto;
+}
+
+.adobe-ue-edit .image-collage .image-collage-toggle {
+    display: none;
 }
 
 /*

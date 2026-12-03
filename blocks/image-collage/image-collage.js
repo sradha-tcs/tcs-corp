@@ -1,6 +1,7 @@
 import { toClassName } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { hideVisually } from '../../decorators/a11y-decorator.js';
+import { createAnimationToggle } from '../../decorators/animation-decorator.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
 import { fromCell } from '../../decorators/content-decorator.js';
 import {
@@ -64,7 +65,19 @@ const OPTIONS = {
   backgroundcolor: [
     'bg-navy',
   ],
+  // Image animation: none (still) is the default
+  imageanimation: [
+    'images-float',
+    'images-zigzag-parallax',
+    'images-parallax',
+  ],
 };
+
+/** the Image animation values in which the images float on their own (WCAG 2.2.2: pausable) */
+const FLOATING = [
+  'images-float',
+  'images-zigzag-parallax',
+];
 
 /**
  * Returns an authored CSS class when the value is allowed.
@@ -497,11 +510,23 @@ export default async function decorate(block) {
     if (size) block.classList.add(`description-${width}-${size}`);
   });
 
+  // the images float on their own for ever: a pause / play button (WCAG 2.2.2), outside the
+  // aria-hidden image layer; image-collage.css hides it where nothing moves (reduced motion,
+  // Universal Editor edit mode)
+  block.classList.remove('images-paused');
+  const toggle = collage && FLOATING.some((name) => block.classList.contains(name))
+    ? createAnimationToggle({ paused: false }, (paused) => {
+      block.classList.toggle('images-paused', paused);
+    })
+    : null;
+  toggle?.classList.add('image-collage-toggle');
+
   block.replaceChildren(
     ...[
       collage,
       content,
       pendingItems,
+      toggle,
     ].filter(Boolean),
   );
 }

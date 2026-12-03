@@ -16231,6 +16231,32 @@
         "description": "Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39)."
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "imageAnimation",
+        "label": "Image animation",
+        "value": "",
+        "options": [
+          {
+            "name": "Disable animation",
+            "value": ""
+          },
+          {
+            "name": "Enable animation",
+            "value": "images-float"
+          },
+          {
+            "name": "Zig-zag animation + parallax movement",
+            "value": "images-zigzag-parallax"
+          },
+          {
+            "name": "Parallax movement",
+            "value": "images-parallax"
+          }
+        ],
+        "description": "How the collage images move. Disable: still. Enable: they float up and down in a zig-zag, with a pause / play button. Zig-zag + parallax: the float, and the images move at different speeds as the page scrolls. Parallax: only the scroll movement (not in Firefox). Nothing moves in the editor or when the visitor prefers reduced motion."
+      },
+      {
         "component": "tab",
         "name": "additionalTab",
         "label": "Additional"
