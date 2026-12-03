@@ -16,6 +16,7 @@ import { getPlaceholders } from '../../utils/placeholders.js';
 import {
   isOn,
   isOnByDefault,
+  normalizeKey,
   optionOf as option,
   readProperties,
   textOf,
@@ -58,7 +59,12 @@ const OPTIONS = {
     'title-regular',
     'title-semibold',
   ],
+  // Description size, at every width: Body Large (18px), Body Standard (14px); none is the
+  // default (16px). text-regular (18px) and text-large (24px) are no longer offered and read
+  // for blocks authored before
   descriptionsize: [
+    'title-18',
+    'title-14',
     'text-regular',
     'text-large',
   ],
@@ -396,6 +402,51 @@ function buildCollageImages(rows) {
   };
 }
 
+/** the block's own image properties: their rows are properties, not Collage image items */
+const IMAGE_PROPERTIES = ['backgroundimage'];
+
+/**
+ * Whether a row is one of the block's image properties (a key cell and a value cell).
+ * @param {Element} row
+ * @returns {boolean}
+ */
+function isImageProperty(row) {
+  return row.children.length === 2
+    && IMAGE_PROPERTIES.includes(normalizeKey(row.children[0].textContent));
+}
+
+/**
+ * Builds the Background image layer: the block's whole area behind the collage images (under the
+ * overlay). Decorative without alt text; the LCP candidate when the block opens the page, as
+ * the Hero's image.
+ *
+ * @param {Element} block Block element
+ * @param {Object} props Parent block properties
+ * @returns {HTMLElement|null}
+ */
+function buildBackground(block, props) {
+  const picture = pictureOf(props.backgroundimage, props.backgroundimagealt);
+
+  if (!picture) return null;
+
+  const img = picture.querySelector('img');
+
+  if (img && block.closest('main > .section:first-of-type')) {
+    img.loading = 'eager';
+    img.fetchPriority = 'high';
+  }
+
+  const background = document.createElement('div');
+
+  background.className = 'image-collage-background';
+
+  if (!img?.alt) background.setAttribute('aria-hidden', 'true');
+
+  background.append(picture);
+
+  return background;
+}
+
 /**
  * Builds placeholders for empty or excess Collage image child items.
  *
@@ -443,8 +494,9 @@ export default async function decorate(block) {
     KEY_VALUE_ITEM,
   );
 
+  // (not the Background image property, whose row has a picture too)
   const pictureRows = [...block.children].filter(
-    (row) => row.querySelector('picture'),
+    (row) => row.querySelector('picture') && !isImageProperty(row),
   );
 
   const collageRows = [
@@ -497,19 +549,6 @@ export default async function decorate(block) {
   block.classList.remove(...optionClasses);
   block.classList.add(...styles);
 
-  // Description size (Tablet) and (Mobile): Regular (18px) on that width, else the Description
-  // size (Desktop)'s (image-collage.css description-tablet-* / description-mobile-*)
-  const descriptionSizes = OPTIONS.descriptionsize;
-  const desktopSize = descriptionSizes.find((size) => block.classList.contains(size));
-  const widths = { tablet: props.descriptionsizetablet, mobile: props.descriptionsizemobile };
-  block.classList.remove(...Object.keys(widths)
-    .flatMap((width) => descriptionSizes.map((size) => `description-${width}-${size}`)));
-  Object.entries(widths).forEach(([width, cell]) => {
-    const value = toClassName(textOf(cell));
-    const size = value === 'text-regular' ? value : desktopSize;
-    if (size) block.classList.add(`description-${width}-${size}`);
-  });
-
   // the images float on their own for ever: a pause / play button (WCAG 2.2.2), outside the
   // aria-hidden image layer; image-collage.css hides it where nothing moves (reduced motion,
   // Universal Editor edit mode)
@@ -521,8 +560,14 @@ export default async function decorate(block) {
     : null;
   toggle?.classList.add('image-collage-toggle');
 
+  // Background image: behind the collage images, under the overlay (image-collage.css)
+  const background = buildBackground(block, props);
+
+  block.classList.toggle('image-collage-has-background', !!background);
+
   block.replaceChildren(
     ...[
+      background,
       collage,
       content,
       pendingItems,

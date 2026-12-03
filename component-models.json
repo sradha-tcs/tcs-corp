@@ -16158,59 +16158,23 @@
         "component": "select",
         "valueType": "string",
         "name": "descriptionSize",
-        "label": "Description size (Desktop)",
+        "label": "Description size",
         "value": "",
         "options": [
           {
-            "name": "Layout default",
+            "name": "Default (16px)",
             "value": ""
           },
           {
-            "name": "Regular (18px)",
-            "value": "text-regular"
+            "name": "Body Large (18px)",
+            "value": "title-18"
           },
           {
-            "name": "Large (24px)",
-            "value": "text-large"
+            "name": "Body Standard (14px)",
+            "value": "title-14"
           }
         ],
-        "description": "The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionSizeTablet",
-        "label": "Description size (Tablet)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "Regular (18px)",
-            "value": "text-regular"
-          }
-        ],
-        "description": "The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop)."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionSizeMobile",
-        "label": "Description size (Mobile)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "Regular (18px)",
-            "value": "text-regular"
-          }
-        ],
-        "description": "The description's size below 600px. Same as Desktop: the Description size (Desktop)."
+        "description": "The description text at every width: Default 16px; Body Large 18px (line height 25.2px); Body Standard 14px (line height 19.6px)."
       },
       {
         "component": "select",
@@ -16229,6 +16193,21 @@
           }
         ],
         "description": "Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39)."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "backgroundImage",
+        "label": "Background image",
+        "multi": false,
+        "description": "Optional. Fills the block behind the collage images, under a dark overlay that keeps the text readable; the background colour shows while it loads. It doesn't move."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "backgroundImageAlt",
+        "label": "Background image alt text",
+        "description": "Describe the image for screen readers. Leave empty if the image is decorative."
       },
       {
         "component": "select",

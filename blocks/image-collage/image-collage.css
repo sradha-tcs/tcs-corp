@@ -18,6 +18,16 @@
     --image-collage-button-border: #f3f3f3;
     --image-collage-parallax-max: 4rem; /* each way, for a parallax depth of 1 */
 
+    /* Description size: the design's Body Large and Body styles (this block only) */
+    --image-collage-body-large-size: 1.125rem; /* 18px */
+    --image-collage-body-large-weight: var(--font-weight-regular); /* 400 */
+    --image-collage-body-large-spacing: normal;
+    --image-collage-body-large-line-height: 1.575rem; /* 25.2px */
+    --image-collage-body-size: 0.875rem; /* 14px */
+    --image-collage-body-weight: var(--font-weight-regular); /* 400 */
+    --image-collage-body-spacing: calc(-0.005 * var(--image-collage-body-size)); /* -0.07px */
+    --image-collage-body-line-height: 1.225rem; /* 19.6px */
+
     position: relative;
     isolation: isolate;
     display: flex;
@@ -51,20 +61,54 @@
 }
 
 /*
- * Overlay above the photographs and below the content.
+ * Overlay: over the Background image, below the collage images and the content
+ * (image-collage-has-background, image-collage.js). Blocks without a background image have none
+ * (as before: the gradient's end colour was never defined, so it didn't render).
  */
 .image-collage::before {
     content: '';
     position: absolute;
     z-index: 1;
     inset: 0;
+    pointer-events: none;
+}
+
+/*
+ * Background image: the whole block behind the overlay; still (the Additional tab's Background
+ * animation reveals it with the collage images). The overlay (70% to 85% of the block colour) and
+ * light description text keep the text at 4.5:1 or more over any image, a white one too.
+ */
+.image-collage.image-collage-has-background {
+    --image-collage-overlay-start: rgb(1 22 39 / 70%);
+    --image-collage-overlay-end: rgb(1 22 39 / 85%);
+    --image-collage-text-color: rgb(255 255 255 / 85%);
+}
+
+.image-collage.image-collage-has-background::before {
     background:
         radial-gradient(circle at center,
             rgb(255 255 255 / 4%),
             transparent 55%),
         linear-gradient(var(--image-collage-overlay-start),
             var(--image-collage-overlay-end));
+}
+
+.image-collage .image-collage-background {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
     pointer-events: none;
+}
+
+.image-collage .image-collage-background :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.image-collage .image-collage-background img {
+    object-fit: cover;
+    object-position: center;
 }
 
 /* Content */
@@ -213,6 +257,11 @@
     pointer-events: none;
 }
 
+/* the collage images above the overlay (same layer, later in the block) */
+.image-collage.image-collage-has-background .image-collage-media {
+    z-index: 1;
+}
+
 .image-collage .image-collage-item {
     position: absolute;
     overflow: hidden;
@@ -317,6 +366,7 @@
     --image-collage-depth: 0.75;
     --image-collage-duration: 9s;
     --image-collage-delay: 0s;
+    --image-collage-layer: 8;
 }
 
 .image-collage .image-collage-item:nth-child(2) {
@@ -324,6 +374,7 @@
     --image-collage-depth: 0.2;
     --image-collage-duration: 10.7s;
     --image-collage-delay: -2.3s;
+    --image-collage-layer: 2;
 }
 
 .image-collage .image-collage-item:nth-child(3) {
@@ -331,6 +382,7 @@
     --image-collage-depth: 0.9;
     --image-collage-duration: 12.4s;
     --image-collage-delay: -4.6s;
+    --image-collage-layer: 9;
 }
 
 .image-collage .image-collage-item:nth-child(4) {
@@ -338,6 +390,7 @@
     --image-collage-depth: 0.5;
     --image-collage-duration: 9.1s;
     --image-collage-delay: -6.9s;
+    --image-collage-layer: 5;
 }
 
 .image-collage .image-collage-item:nth-child(5) {
@@ -345,6 +398,7 @@
     --image-collage-depth: 0.1;
     --image-collage-duration: 10.8s;
     --image-collage-delay: -2.2s;
+    --image-collage-layer: 1;
 }
 
 .image-collage .image-collage-item:nth-child(6) {
@@ -352,6 +406,7 @@
     --image-collage-depth: 0.35;
     --image-collage-duration: 12.5s;
     --image-collage-delay: -4.5s;
+    --image-collage-layer: 4;
 }
 
 .image-collage .image-collage-item:nth-child(7) {
@@ -359,6 +414,7 @@
     --image-collage-depth: 0.6;
     --image-collage-duration: 9.2s;
     --image-collage-delay: -6.8s;
+    --image-collage-layer: 6;
 }
 
 .image-collage .image-collage-item:nth-child(8) {
@@ -366,6 +422,7 @@
     --image-collage-depth: 0.15;
     --image-collage-duration: 10.9s;
     --image-collage-delay: -2.1s;
+    --image-collage-layer: 2;
 }
 
 .image-collage .image-collage-item:nth-child(9) {
@@ -373,6 +430,21 @@
     --image-collage-depth: 0.85;
     --image-collage-duration: 12.6s;
     --image-collage-delay: -4.4s;
+    --image-collage-layer: 9;
+}
+
+/*
+ * Depth look (Zig-zag animation + parallax movement only): each image's parallax depth also sets
+ * how near it looks: far images (depth 0.1) smaller, softer and dimmer and behind, near ones
+ * (0.9) almost full size, sharp and in front. Scale and filter add to the float (transform) and
+ * the parallax (translate); a look, not motion, so also with reduced motion and in the editor.
+ */
+.image-collage.images-zigzag-parallax .image-collage-item {
+    z-index: var(--image-collage-layer);
+    scale: calc(0.9 + 0.1 * var(--image-collage-depth));
+    filter:
+        blur(calc((1 - var(--image-collage-depth)) * 0.125rem))
+        brightness(calc(0.7 + 0.3 * var(--image-collage-depth)));
 }
 
 @keyframes image-collage-zig {
@@ -1140,39 +1212,42 @@
 }
 
 /*
- * Description size (Desktop) Regular (18px): last in the file with Large above, so a chosen
- * size wins over the widths' and the navy style's own sizes
+ * Description size, at every width (image-collage.js descriptionsize): Body Large (title-18,
+ * 18px / 25.2px) and Body Standard (title-14, 14px / 19.6px, letter-spacing -0.07px); none: the
+ * layout's 16px. Text of these sizes grows its box instead of being cut at the layout's fixed
+ * heights (the block keeps its height; the content stays centred). Last in the file, so they win
+ * over the widths' and the navy style's sizes.
+ */
+.image-collage.title-18 .image-collage-description {
+    font-size: var(--image-collage-body-large-size);
+    font-weight: var(--image-collage-body-large-weight);
+    line-height: var(--image-collage-body-large-line-height);
+    letter-spacing: var(--image-collage-body-large-spacing);
+}
+
+.image-collage.title-14 .image-collage-description {
+    font-size: var(--image-collage-body-size);
+    font-weight: var(--image-collage-body-weight);
+    line-height: var(--image-collage-body-line-height);
+    letter-spacing: var(--image-collage-body-spacing);
+}
+
+.image-collage:is(.title-18, .title-14) :is(.image-collage-content, .image-collage-intro) {
+    height: auto;
+    min-height: 0;
+}
+
+.image-collage:is(.title-18, .title-14) .image-collage-description {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+}
+
+/*
+ * Description sizes no longer offered, for blocks authored before: Regular (text-regular, 18px;
+ * Body Large replaces it) and Large (text-large, 24px, above)
  */
 .image-collage.text-regular .image-collage-description {
     font-size: 1.125rem;
     line-height: 1.6;
-}
-
-/*
- * Description size (Tablet) from 641 to 1023px and (Mobile) up to 640px (image-collage.js
- * description-tablet-* / description-mobile-*: Regular (18px), else the Desktop size): after
- * the Desktop sizes, so they win on those widths
- */
-@media (641px <= width < 1024px) {
-    .image-collage.description-tablet-text-regular .image-collage-description {
-        font-size: 1.125rem;
-        line-height: 1.6;
-    }
-
-    .image-collage.description-tablet-text-large .image-collage-description {
-        font-size: 1.5rem;
-        line-height: 1.4;
-    }
-}
-
-@media (width <= 640px) {
-    .image-collage.description-mobile-text-regular .image-collage-description {
-        font-size: 1.125rem;
-        line-height: 1.6;
-    }
-
-    .image-collage.description-mobile-text-large .image-collage-description {
-        font-size: 1.5rem;
-        line-height: 1.4;
-    }
 }
