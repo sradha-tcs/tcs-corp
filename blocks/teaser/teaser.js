@@ -116,6 +116,7 @@ const OPTIONS = {
     'text-regular',
     'text-large',
     'text-normal',
+    'description-0-875rem',
     'description-4rem',
     'description-3rem',
     'description-2-5rem',

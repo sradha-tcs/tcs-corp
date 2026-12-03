@@ -15,6 +15,8 @@ The site header of every page (the TCS Header of Figma *New Screens from New DS*
 
 **Business purpose.** One consistent, accessible header on every page of every locale site, maintained by authors on a Navigation page (no code change for a new menu or logo).
 
+**Device ranges, 3 December 2026 (KB-D-077, Proposed).** The header follows the page gutter's devices, as the Conversation Canvas and the footer: mobile up to 640px, tablet 641px to 1023px, desktop from 1024px. The desktop logo bar without the menu button (124px, `--nav-height: 7.75rem` in `styles/styles.css`), the tablet and mobile menu (below 1024px; `tcs-header.js` closes it when the window becomes desktop), the logo sizes and paddings and the Desktop / Tablet / Mobile behavior switch there; `utils/header-space.js` remembers the header height by the same devices (`gutterBreakpoint`, key `header-height-v4-*`). Where this README says 1200px read 1024px, and 600px read 641px (below 600px: up to 640px).
+
 **Position and transparency.** The nav page's TCS Header Display tab offers independent Desktop, Tablet and Mobile behavior controls: Float on desktop (>=1200px), Sticky on tablet (600-1199px) and mobile (<600px) by default. Each device supports Sticky, Float or Use shared behavior (the retained shared setting). Resizing switches behavior through CSS; device overrides are remembered before the header loads. Position is independent of **Header over the first block**. Never keeps a solid bar above the page, including pages opening with a light Hero. The setting affects the logo bar, not the Conversation Canvas floating journey.
 
 **Floating overlay correction, 6 November 2026.** When overlaying the Hero, Float remains fully transparent while scrolling away, with its initial theme-based logo colour unchanged. Only Sticky fades its white bar and logo colour with scroll progress. This applies to the selected behavior at every breakpoint, including Use shared behavior. Never stays solid, and opening the mobile/tablet menu still makes its bar solid.
@@ -25,8 +27,8 @@ The site header of every page (the TCS Header of Figma *New Screens from New DS*
 
 **Logo size and spacing correction, 6 November 2026.** Below 1200px, including 1024px tablet, the site header uses TCS 112.82 x 26.89px and TATA 29.55 x 26px (rem equivalents in CSS). Left and right padding are 16px, with a 16px gap between logos. Tablet header height and desktop sizes and spacing are unchanged.
 
-- Desktop (>= 1200px): the Figma logo bar only, TCS logo left and TATA logo right, 124px high. There is no navigation in the header (strict Figma, product decision of 16 October 2026, handover F-72): the site navigation is in the Conversation Canvas.
-- Tablet (600–1199px) and mobile (< 600px): a 90px bar (`--nav-height: 5.625rem`; 124px until 20 November 2026 on tablet) with both logos at the left and a circular menu button at the right. The current drawer expands second-level links as accordions.
+- Desktop (>= 1024px; 1200px before 3 December 2026): the Figma logo bar only, TCS logo left and TATA logo right, 124px high. There is no navigation in the header (strict Figma, product decision of 16 October 2026, handover F-72): the site navigation is in the Conversation Canvas.
+- Tablet (641–1023px) and mobile (<= 640px): a 90px bar (`--nav-height: 5.625rem`; 124px until 20 November 2026 on tablet) with both logos at the left and a circular menu button at the right. The current drawer expands second-level links as accordions.
 - Desktop over a light hero: when the page's first section has a Hero that isn't `bg-dark`, `bg-dark-subtle` or `bg-black`, the header has no band and lies over the hero (Figma Logos 667:52520, Hero 4082:120388). With a TCS Header this applies at every width and its **Header over the first block** can change it (Always: over any first block; Never: never), and the logo bar stays fixed at the top on desktop too, see [TCS Header](../tcs-header/README.md).
 
 Figma: *New Screens from New DS* (`yElx5Tf9wr8G2vCXopi49W`): Navigation (1124:25825; mobile menu frames 1124:27418, 1124:27432, 1124:27453), Home desktop / tablet / mobile (229:15426, 671:52732, 4082:120430).
@@ -502,7 +504,7 @@ B = Menu list
 ### Header Canvas
 
 - **Purpose:** the Conversation Canvas of the header (Figma home-desktop 229:15426, home-tablet 671:52732, mobile Ask TCS 1124:27368) at the bottom of the first screen.
-- **Rendering:** nav page sections with a `.conversation-canvas` are moved into `header .nav-canvas`, out of the flow (`position: absolute`) at every width, as high as the first section and at most the window (`--conversation-canvas-first-section-bottom`, written by the Canvas controller, else `100dvh`); on Home (`body.home`) as high as the hero. The row sits the floating offset above the host's bottom (3.25rem desktop, 3.875rem tablet, 1.25rem mobile, plus the safe area), where it floats once the page scrolls (`canvas-journey.js`); search row 28.9375rem (463px) from 600px, 37.9375rem (607px) from 1200px. Hidden until the journey state is set (`html[data-canvas-journey-state]`); only the search row takes pointer events.
+- **Rendering:** nav page sections with a `.conversation-canvas` are moved into `header .nav-canvas`, out of the flow (`position: absolute`) at every width, as high as the page's opening section (the first section that shows something: a hidden Page Header before it is skipped) and at most the window (`--conversation-canvas-first-section-bottom`, written by the Canvas controller; `100dvh` when the opening section is too short for the row below the header bar), on every page and template, Home too (it was as high as the hero on Home: a hero taller than the window put the bar below the window, out of sight until scrolled, docked on the hero). The row sits the floating offset above the host's bottom (3.25rem desktop, 3.875rem tablet, 1.25rem mobile, plus the safe area), where it floats once the page scrolls (`canvas-journey.js`); the row is as wide as its search bar (Conversation Canvas README, Responsive Behavior: 42.1875rem from 600px; from 1200px 37.5rem in place and 33.75rem while floating). Hidden until the journey state is set (`html[data-canvas-journey-state]`) and the opening section has loaded (`header[data-canvas-opener-pending]`); only the search row takes pointer events.
 - **Data layer:** the Canvas is its own component with its own events.
 
 ```text
@@ -590,7 +592,7 @@ Pre-publish checklist:
 - **Links.** Section labels may link to the section's landing page; menu links are plain rows with an arrow.
 - **Logos.** One asset per logo for all breakpoints, transparent SVG (`/content/dam/tcs-corp/header/tcs-logo.svg`, `tata-logo.svg`, F-77). The CSS sets the height and the width follows the aspect ratio, except the TCS logo has a fixed 9.125rem (146px) desktop width:
 
-| Logo | Mobile | Tablet (>= 600px) | Desktop (>= 1200px) |
+| Logo | Mobile | Tablet (>= 641px) | Desktop (>= 1024px) |
 | ---- | ------ | ----------------- | ------------------- |
 | TCS logo | 1.2104rem (19.4px) | 1.9165rem (30.7px) | 2.175rem (34.8px) |
 | TATA logo | 1.5rem (24px) | 2.375rem (38px) | 2.75rem (44px) |
@@ -646,8 +648,8 @@ This block does not currently expose verified personalization behavior. There is
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
 | Mobile (< 600px) | Fixed bar 5.625rem (90px), 1rem gutters: TCS logo, TATA logo, menu button | TCS logo 1.2104rem, TATA logo 1.5rem high | Menu button opens the full-screen menu, one level at a time |
-| Tablet (600–1199px) | 5.625rem (90px) bar, as mobile, with 1rem (16px) gutters; header Canvas search row 28.9375rem | TCS 1.9165rem, TATA 2.375rem | As mobile |
-| Desktop (>= 1200px) | Logo bar 7.75rem (124px), 5rem (80px) gutters, not fixed (with a TCS Header: fixed at the top, `blocks/tcs-header`); no menu; over a light hero without a band; header Canvas search row 37.9375rem | TCS 2.175rem, TATA 2.75rem | No menu; crossing 1200px resets the menu state (`matchMedia` change) |
+| Tablet (600–1199px) | 5.625rem (90px) bar, as mobile, with 1rem (16px) gutters; header Canvas search bar 42.1875rem | TCS 1.9165rem, TATA 2.375rem | As mobile |
+| Desktop (>= 1200px) | Logo bar 7.75rem (124px), 5rem (80px) gutters, not fixed (with a TCS Header: fixed at the top, `blocks/tcs-header`); no menu; over a light hero without a band; header Canvas search bar 37.5rem (33.75rem while floating) | TCS 2.175rem, TATA 2.75rem | No menu; crossing 1200px resets the menu state (`matchMedia` change) |
 
 ## For Developers
 
@@ -898,5 +900,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.29 | Re-audit: no menu button without a menu (R-D-14) | docs/handover revision history; docs/audit/REAUDIT-2026-10-20.md | 20 October 2026 |
 | Handover 2.36 | Header blocks' modules and stylesheets preloaded (load time, F-106) | docs/handover revision history | 20 October 2026 |
 | — | The nav's label comes from the placeholder mainNavigation (getPlaceholders returns a function); the scroll state is updated once per frame | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
-| — | Inherited Navigation read from the root page in both URL forms (`/<root>/`, else `/<root>`; the live ultimatix header was empty), parent heads only; `references/nav` requested only without a value or when the configured page can't load | KB-D-078 (Approved), branch fix/header-footer-root-page | 25 November 2026 |
-| — | Navigation pages at any path and depth (e.g. `references/header-collection/tcsheader`); relative values in the page's own site root; an empty page (folder page) counts as missing | KB-D-078 (Approved), branch fix/header-footer-root-page | 25 November 2026 |
+| — | The header Canvas host (`.nav-canvas`) no longer pads its sides (1.5rem); the Canvas inside it pads itself with the page gutter (`--conversation-canvas-gutter`: 14px / 64px from 641px / 100px from 1024px); the logo bar is unchanged | Design request, KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
+| — | The header Canvas row is as wide as its bar from 641px (it was from 600px), the Canvas's tablet and desktop devices; the logo bar and the header menu are unchanged (1200px) | Design request, KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
+| — | Device ranges by the page gutter: mobile up to 640px, tablet 641–1023px, desktop from 1024px (the desktop logo bar without the menu button and the 124px height from 1024px instead of 1200px); the header height remembered by the same devices (`header-height-v4-*`) | Design request (screenshot), KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
+| — | The header Canvas host is at most the window high on Home too (the Home-only rule made it as high as the hero): with a hero taller than the window the bar is at the bottom of the window from the start and floats as soon as the page scrolls, on every page and template | Design request, branch Praneeth, not committed | 3 December 2026 |
