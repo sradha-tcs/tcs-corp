@@ -535,6 +535,29 @@
     "fields": [
       {
         "component": "tab",
+        "name": "styleTab",
+        "label": "Style"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_accordionicon",
+        "label": "Accordion Icon",
+        "value": "",
+        "options": [
+          {
+            "name": "Chevron",
+            "value": ""
+          },
+          {
+            "name": "Plus / Minus",
+            "value": "icon-plus-minus"
+          }
+        ],
+        "description": "The icon at the right of each summary: a chevron that turns when the item opens, or a circled plus that becomes a minus."
+      },
+      {
+        "component": "tab",
         "name": "additionalTab",
         "label": "Additional"
       },
