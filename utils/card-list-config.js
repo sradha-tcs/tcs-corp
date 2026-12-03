@@ -5,8 +5,9 @@
  */
 import { isSafeUrl } from './links.js';
 
-export const CARD_STYLES = ['image', 'panel', 'report', 'stat', 'mixed'];
-export const CARD_KINDS = ['image', 'panel', 'report', 'stat'];
+// half-image: Figma "Theme Card: Half Image", the text on a white card above its image
+export const CARD_STYLES = ['image', 'half-image', 'panel', 'report', 'stat', 'mixed'];
+export const CARD_KINDS = ['image', 'half-image', 'panel', 'report', 'stat'];
 export const CARD_THEMES = ['dark', 'navy', 'brand', 'blue', 'brand-light', 'grey', 'mid-grey', 'gradient', 'image'];
 export const IMAGE_RATIOS = ['16-9', '1-1', '4-3', '3-2'];
 export const PANEL_HEIGHTS = ['auto', 'portrait', 'compact'];

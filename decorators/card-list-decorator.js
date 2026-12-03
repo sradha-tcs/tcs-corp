@@ -32,6 +32,9 @@ import { textOf } from '../utils/properties.js';
 import { currentBreakpoint } from '../utils/viewport.js';
 
 const MAX_CARD_TAGS = 3;
+// the card kinds whose picture is their own image: no Card colour; Show description and Show
+// content type apply to them
+const IMAGE_KINDS = ['image', 'half-image'];
 // the tablet / desktop image from the List and Cards' tablet breakpoint (styles/card-list.css)
 const IMAGE_BREAKPOINTS = [{ media: `(min-width: ${CARD_LIST_BREAKPOINTS.tablet}px)`, width: '750' }, { width: '600' }];
 const FEATURE_BREAKPOINTS = [{ media: '(min-width: 900px)', width: '1600' }, { width: '750' }];
@@ -219,14 +222,16 @@ function hiddenTitle(title, display) {
 }
 
 /**
- * A card of a kind (image, panel, report, stat). Its one link covers the card: the call to
- * action when shown, else the title; a card without a destination isn't linked.
+ * A card of a kind (image, half-image, panel, report, stat). Its one link covers the card: the
+ * call to action when shown, else the title; a card without a destination isn't linked.
  */
 export function renderCard(card, listConfig, { t, level, kind }) {
   const config = displayOf(card, listConfig);
   const article = element('article', `list-card list-card-${kind}`);
-  // Card colour paints panel, report and statistic cards; an image card has its image
-  const theme = kind === 'image' ? '' : themeOf(card, config.cardTheme);
+  const imageKind = IMAGE_KINDS.includes(kind);
+  // Card colour paints panel, report and statistic cards; image and half-image cards have their
+  // image
+  const theme = imageKind ? '' : themeOf(card, config.cardTheme);
   if (theme) article.classList.add(`theme-${theme}`);
   // Cards: the Title size (96px, 48px, H1 to H6)
   if (card.titleSize) article.classList.add(`title-size-${card.titleSize}`);
@@ -235,9 +240,9 @@ export function renderCard(card, listConfig, { t, level, kind }) {
   if (card.descriptionColor) article.classList.add(`description-color-${card.descriptionColor}`);
   const ctaButtons = ctaButtonsOf(card, t);
   const readingTime = readingTimeOf(card, t);
-  // Show content type off (List): image cards show neither its tag nor its label
+  // Show content type off (List): image and half-image cards show neither its tag nor its label
   const tags = config.showTags ? visibleTags(card, {
-    contentType: kind !== 'image' || config.showContentLabel, max: MAX_CARD_TAGS,
+    contentType: !imageKind || config.showContentLabel, max: MAX_CARD_TAGS,
   }) : [];
   const eyebrow = config.showEyebrow ? card.eyebrow : '';
   const linked = config.linkItems && !!card.url;
@@ -260,15 +265,25 @@ export function renderCard(card, listConfig, { t, level, kind }) {
   if (title && linked && !cta) title.append(cardLink(card, card.title, t));
   else if (title) title.textContent = card.title;
   hiddenTitle(title, config);
-  // Show description hides it on image cards; text cards (panel, report, stat) show it unless
-  // the card's own Show Description is off
-  const description = (config.showDescription || kind !== 'image') && config.ownDescription
+  // Show description hides it on image and half-image cards; text cards (panel, report, stat)
+  // show it unless the card's own Show Description is off
+  const description = (config.showDescription || !imageKind) && config.ownDescription
     ? descriptionOf(card, 'list-card-description') : null;
   const date = config.showDate ? timeOf(card) : null;
   const contentType = card.contentTypeLabel || card.contentType;
 
   let parts;
-  if (kind === 'image') {
+  // half-image: the text, its CTA buttons and its call to action in one padded group, above the
+  // image
+  let textGroup = null;
+  if (kind === 'half-image') {
+    // Figma "Theme Card: Half Image": eyebrow (or the first tag), title and description on a
+    // white card, the image filling its lower part (no image: a text card)
+    textGroup = element('div', 'list-card-content');
+    textGroup.append(...[labelRow('list-card-kicker', [eyebrow || tags[0]]), title, description,
+      ctaButtons].filter(Boolean));
+    parts = [textGroup, mediaOf(card, config, IMAGE_BREAKPOINTS)];
+  } else if (kind === 'image') {
     parts = [
       mediaOf(card, config, IMAGE_BREAKPOINTS),
       // an eyebrow (e.g. client | industry) takes the place of the tags
@@ -307,14 +322,16 @@ export function renderCard(card, listConfig, { t, level, kind }) {
     ];
   }
   // the CTA buttons of the image and report cards: after the text (panel and statistic cards
-  // have them in their bottom group)
+  // have them in their bottom group, half-image cards in their text group)
   const bottomGroup = ctaButtons?.parentElement;
   if (ctaButtons && !bottomGroup) parts.push(ctaButtons);
   if (cta) {
     const action = element('p', 'list-card-action');
     action.append(cta);
-    // with CTA buttons, the call to action joins their bottom group, after them
-    if (bottomGroup) bottomGroup.append(action);
+    // with CTA buttons, the call to action joins their bottom group, after them; on a half-image
+    // card it stays above the image
+    const group = bottomGroup || textGroup;
+    if (group) group.append(action);
     else parts.push(action);
   }
   article.append(...parts.filter(Boolean));
@@ -542,6 +559,18 @@ export function buildCardListSkeleton(config, { title, count = Infinity }) {
       const panel = bone('media');
       panel.style.setProperty('--skeleton-ratio', config.panelHeight === 'compact' ? '4 / 3' : '3 / 4');
       stack.append(panel);
+      return stack;
+    }
+    // half-image cards: the text above, the image below (4:3, as styles/card-list.css)
+    if (config.cardStyle === 'half-image') {
+      if (config.showEyebrow) stack.append(bone('line', 'short'));
+      stack.append(bone('title'));
+      if (config.showDescription) stack.append(bone('line'), bone('line', 'short'));
+      if (config.showImage) {
+        const media = bone('media');
+        media.style.setProperty('--skeleton-ratio', '4 / 3');
+        stack.append(media);
+      }
       return stack;
     }
     if (config.showImage) {

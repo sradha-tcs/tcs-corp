@@ -2887,6 +2887,10 @@
             "value": "image"
           },
           {
+            "name": "Half image",
+            "value": "half-image"
+          },
+          {
             "name": "Panel",
             "value": "panel"
           },
@@ -5186,6 +5190,10 @@
           {
             "name": "Image card",
             "value": "image"
+          },
+          {
+            "name": "Half image",
+            "value": "half-image"
           },
           {
             "name": "Panel",
@@ -18163,6 +18171,10 @@
             "value": "image"
           },
           {
+            "name": "Half image",
+            "value": "half-image"
+          },
+          {
             "name": "Panel",
             "value": "panel"
           },
@@ -20406,6 +20418,10 @@
           {
             "name": "Image card",
             "value": "image"
+          },
+          {
+            "name": "Half image",
+            "value": "half-image"
           },
           {
             "name": "Panel",

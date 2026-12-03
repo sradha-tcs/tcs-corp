@@ -1372,6 +1372,10 @@
               "value": "image"
             },
             {
+              "name": "Half image",
+              "value": "half-image"
+            },
+            {
               "name": "Panel",
               "value": "panel"
             },

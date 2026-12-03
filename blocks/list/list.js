@@ -36,7 +36,7 @@ const ITEM_MATCHERS = {
   link: (cell) => !!cell.querySelector('a[href]'),
   image: (cell) => !!cell.querySelector('picture, img'),
   newTab: (cell) => /^(true|false)$/i.test(textOf(cell)),
-  kind: (cell) => /^(image|panel|report|stat)$/i.test(textOf(cell)),
+  kind: (cell) => /^(image|half-image|panel|report|stat)$/i.test(textOf(cell)),
   theme: (cell) => /^(dark|navy|brand|brand-light|grey|mid-grey|gradient|image)$/i.test(textOf(cell)),
 };
 ['headline', 'summary', 'eyebrow', 'tags', 'subtitle', 'ctaLabel', 'analyticsLabel', 'ariaLabel']

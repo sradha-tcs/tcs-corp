@@ -90,6 +90,36 @@ describe('Card style of source cards (child pages, tags)', () => {
   });
 });
 
+describe('Card style Half image (Figma "Theme Card: Half Image")', () => {
+  it('is a List Card style that forces every card', () => {
+    const { cfg, cards } = parent({ cardstyle: 'half-image' });
+    assert.equal(cfg.cardStyle, 'half-image');
+    assert.deepEqual(styles(cfg, cards), Array(5).fill('half-image'));
+  });
+  it('is a List Item Card style, over the list style', () => {
+    const { cfg, cards } = fixed({ cardstyle: 'panel' }, [
+      { href: '/en/news/a', kind: 'half-image' }, { href: '/en/news/b' },
+    ]);
+    assert.deepEqual(styles(cfg, cards), ['half-image', 'panel']);
+  });
+  it('comes from the page card-style metadata in a Mixed (by page) list', () => {
+    const halfImage = page('/en/news/f', { title: 'Page F Title', image: '/en/media/f.jpg', cardStyle: 'half-image' });
+    const cfg = config({ source: 'parent', parentpath: '/en/news', cardstyle: 'mixed' });
+    const cards = buildCards(cfg, { pages: [...PAGES, halfImage] });
+    assert.equal(cards.find((card) => card.sourcePath === '/en/news/f').pageKind, 'half-image');
+    assert.deepEqual(styles(cfg, cards), ['report', 'stat', 'panel', 'image', 'image', 'half-image']);
+  });
+  it('is never chosen automatically', () => {
+    const { cfg, cards } = fixed({ cardstyle: 'mixed' }, [{ href: '/en/news/d' }, { href: '/en/news' }]);
+    assert.deepEqual(styles(cfg, cards), ['image', 'panel']);
+  });
+  it('has no Card colour of its own: the colour is kept but not painted (as image cards)', () => {
+    // themeOf still resolves it; the decorator leaves it out for image and half-image cards
+    const { cfg, cards } = fixed({ cardstyle: 'half-image', cardtheme: 'navy' }, [{ href: '/en/news/d' }]);
+    assert.deepEqual(colours(cfg, cards), ['navy']);
+  });
+});
+
 describe('Card colour', () => {
   it('List Item > list > page > the style default', () => {
     assert.deepEqual(colours(...Object.values(fixed({ cardtheme: 'dark' }, [{ href: '/en/news/a', theme: 'brand' }]))), ['brand']);

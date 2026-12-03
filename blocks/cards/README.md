@@ -503,7 +503,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `displayA
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Display as teaser | `displayAsTeaser` | boolean | No | `true` | on / off | Cards; off: a list of links (title rows). | false |
-| Card style | `cardStyle` | select | No | `image` | Image card (`image`), Panel (`panel`), Report (`report`), Statistic (`stat`), Mixed (`mixed`) | A style here applies to every card (an item's own Card style still wins). Mixed: each card's own style, else (List) the page's card-style metadata, else Report content as report cards, cards without an image as panels, the others as image cards. Shown when `displayAsTeaser` is `true`. | image |
+| Card style | `cardStyle` | select | No | `image` | Image card (`image`), Half image (`half-image`), Panel (`panel`), Report (`report`), Statistic (`stat`), Mixed (`mixed`) | A style here applies to every card (an item's own Card style still wins). Mixed: each card's own style, else (List) the page's card-style metadata, else Report content as report cards, cards without an image as panels, the others as image cards. Shown when `displayAsTeaser` is `true`. | image |
 | Card colour | `cardTheme` | select | No | "" | Default for the style (""), Dark (`dark`), Navy (`navy`), Brand blue (`brand`), Light blue (`brand-light`), Light grey (`grey`), Mid grey (`mid-grey`), Grey gradient (`gradient`), Image background (`image`) | Panel, report and statistic cards (image cards keep their image). A colour here applies to every card (an item's own Card colour still wins). Default for the style: the card's own colour, else (List) the page's card-theme metadata, else the style's colour. Shown when `displayAsTeaser` is `true`. | dark |
 | Image ratio | `imageRatio` | select | No | `16-9` | 16:9 (`16-9`), 1:1 (`1-1`), 4:3 (`4-3`), 3:2 (`3-2`) | Shown when `displayAsTeaser` is `true`. | 1-1 |
 | Panel height | `panelHeight` | select | No | `portrait` | Portrait (2:3) (`portrait`), Compact (`compact`), Content (`auto`) | Panel, report and statistic cards. Shown when `displayAsTeaser` is `true`. | compact |
@@ -614,7 +614,7 @@ Model `card`; template name "Card" (the block class AEM renders).
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Card style | `kind` | select | No | "" | As the block (""), Image card (`image`), Panel (`panel`), Report (`report`), Statistic (`stat`) | — | — |
+| Card style | `kind` | select | No | "" | As the block (""), Image card (`image`), Half image (`half-image`), Panel (`panel`), Report (`report`), Statistic (`stat`) | — | — |
 | Card colour | `theme` | select | No | "" | As the block (""), Dark (`dark`), Navy (`navy`), Brand blue (`brand`), Light blue (`brand-light`), Light grey (`grey`), Mid grey (`mid-grey`), Grey gradient (`gradient`), Image background (`image`) | Panel, report and statistic cards (image cards keep their image); overrides the block's Card colour. | — |
 | Analytics label | `analyticsLabel` | text | No | — | maxLength: 120 | — | — |
 | Accessibility label | `ariaLabel` | text | No | — | — | The link's accessible name, when the title or call to action isn't enough. | — |
@@ -852,6 +852,17 @@ B = Kicker
 C = Title
 D = Meta row
 ```
+
+### Half image cards (Card style Half image)
+
+- **Purpose / when to use:** themed cards whose picture sits under the text (Figma "Theme Card: Half Image"). Not for cards that lead with their image (Image card).
+- **Fields:** Image (with alt text), Eyebrow (or Tags), Title and Description; Link; optional CTA 1 / CTA 2 and Title size (a Title size wins over the card's title size).
+- **Dialog:** Display as teaser on, Card style Half image on the block (every card) or on a Card (that card); Panel height sets the card's proportions.
+- **Rendering:** `article.list-card.list-card-half-image` (Figma "Theme Card: Half Image"): a white card (`--color-bg-default`) with a 1px `--color-border-default` border and `--radius-l` corners; at the top `.list-card-content` with the eyebrow in sentence case (else the first tag), the title (regular weight) and the description (`--color-text-neutral-tertiary`, #767676), then the CTA 1 / CTA 2 buttons (above the image), the image at the bottom, edge to edge inside the border, 4:3 of the card's width: half of a card at Panel height Portrait (2:3, the default), with the space left between the text and the image (Compact 9:10: a larger share; Auto: no space). No Card colour (as image cards); the Image ratio applies to Image cards only. A card without an image (or with Show image off) is a framed text card. The title is the card's one link (hover: brand blue with an underline, as image cards); a Call to action label adds a text link above the image.
+- **Responsive:** padding 1.5rem, title 1.5rem / 1.25, eyebrow 1rem and description 1rem / 1.5 on mobile; from 641px padding 2rem, title 1.75rem, description 1.125rem / 1.4; from 1024px title 2rem. The card's own width also steps the type down (a container): below 20rem (320px) padding 1rem and title 1.25rem, below 12.5rem padding 0.75rem and title 1.125rem, so narrow columns (e.g. four per row on a tablet) keep room for the image; for the Figma look use two cards per row on tablet (Tablet columns 2).
+- **Accessibility:** eyebrow #5a5a5a and description #767676 on white pass WCAG 1.4.3 AA; the focus ring is inside the card's edge; inside dark Sections / Columns Containers the white card keeps its dark text (it sets the theme tokens back).
+- **Data layer:** `xdm:variant: half-image` (block Card style); card clicks `interaction: card`.
+- **Known limitation:** on dark Sections / Columns Containers a call to action or CTA button on the card takes the dark background's light button colours (the same as on light-coloured panel cards, on hold for review).
 
 ### Panel cards (Card style Panel)
 
@@ -1369,3 +1380,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Card CTA 1 and CTA 2 (Link, Title, Style, Open in a new tab, as the Teaser's Link) and Title size (96px, 48px, H1 to H6); panels with CTA buttons show the Label, description and buttons at the bottom (fixed CTA fields instead of a multifield, KB-D-015) | Branch feature/card-link-ctas | 20 November 2026 |
 | — | Call-to-action links keep the new-tab hint in their accessible name | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
 | Not recorded | List and Cards breakpoints 640 / 1024px: mobile up to 640px, tablet 641–1023px, desktop 1024px and wider (were 600 / 1200px) in `styles/card-list.css`, `blocks/list/list.css`, `blocks/cards/cards.css`, the decorator's skeleton and image sources (`CARD_LIST_BREAKPOINTS`) and the Desktop / Tablet / Mobile display help texts; 900px unchanged; the section gutters around the block keep 600 / 1200px | KB-D-080 (Proposed), branch feature/tarun | 2 December 2026 |
+| Not recorded | Card style Half image (`half-image`, Figma "Theme Card: Half Image"): the text on a white bordered card above its image (4:3, half of a Portrait card), on the List / Cards Card style, the List Item and Card Card style and the page `card-style` metadata; no Card colour; type per breakpoint and by the card's own width (container); dark backgrounds keep its dark text | Branch feature/tarun | 2 December 2026 |
