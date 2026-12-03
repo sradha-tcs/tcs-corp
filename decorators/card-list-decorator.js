@@ -25,7 +25,8 @@ import { moveInstrumentation } from '../scripts/scripts.js';
 import { pushComponents } from '../utils/analytics.js';
 import { readButtonOptions } from '../utils/buttons.js';
 import {
-  BREAKPOINTS, CARD_LIST_BREAKPOINTS, HEADINGS, kindOf, showsCta, themeOf, visibleTags,
+  BREAKPOINTS, CARD_LIST_BREAKPOINTS, HEADINGS, kindOf, revealsOnHover, showsCta, themeOf,
+  visibleTags,
 } from '../utils/card-list-config.js';
 import { uniqueId } from '../utils/ids.js';
 import { textOf } from '../utils/properties.js';
@@ -247,6 +248,12 @@ export function renderCard(card, listConfig, { t, level, kind }) {
   const eyebrow = config.showEyebrow ? card.eyebrow : '';
   const linked = config.linkItems && !!card.url;
 
+  // Card hover effect Reveal on hover (Panel cards, revealsOnHover; styles/card-list.css): the call
+  // to action appears on hover and focus, so the title is the card's link (always visible, with
+  // its focus ring) and the call to action only its visual
+  const reveal = revealsOnHover(card, listConfig, kind);
+  if (reveal) article.classList.add('hover-reveal');
+
   // the call to action, when shown, is the card's one link; else the title is
   const defaultCta = { report: t('download', 'Download'), panel: t('explore', 'Explore') }[kind] || '';
   const ctaLabel = config.showCta ? card.ctaLabel || defaultCta : '';
@@ -256,13 +263,22 @@ export function renderCard(card, listConfig, { t, level, kind }) {
   // the title stays visible
   const cta = linked && ctaLabel
     ? cardLink(card, ctaLabel, t, card.title ? `${ctaLabel}: ${card.title}` : '') : null;
-  if (linked && !cta) config.titleHidden = false;
+  const titleLinked = linked && (!cta || reveal);
+  if (titleLinked) config.titleHidden = false;
   if (cta) {
     decorateButton(cta, { view: 'button', type: ctaType });
   }
+  if (cta && reveal) {
+    // the title link covers the card: the call to action is out of the tab order and hidden from
+    // screen readers (the title link names the card), its overlay off (styles/card-list.css)
+    cta.classList.add('list-card-cta-visual');
+    cta.setAttribute('aria-hidden', 'true');
+    cta.tabIndex = -1;
+    cta.removeAttribute('aria-label');
+  }
   // a card without a title (e.g. an image and a description) has no heading
   const title = card.title ? element(level, 'list-card-title') : null;
-  if (title && linked && !cta) title.append(cardLink(card, card.title, t));
+  if (title && titleLinked) title.append(cardLink(card, card.title, t));
   else if (title) title.textContent = card.title;
   hiddenTitle(title, config);
   // Show description hides it on image and half-image cards; text cards (panel, report, stat)

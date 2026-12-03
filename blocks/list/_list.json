@@ -1582,6 +1582,28 @@
           ],
           "value": "",
           "description": "For dark card colours. Default: the card style's colour."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "hoverEffect",
+          "label": "Card hover effect",
+          "value": "",
+          "options": [
+            {
+              "name": "Use the list's setting",
+              "value": ""
+            },
+            {
+              "name": "None",
+              "value": "none"
+            },
+            {
+              "name": "Reveal on hover",
+              "value": "reveal"
+            }
+          ],
+          "description": "Panel cards only. Empty (default): the List's Card hover effect. None or Reveal on hover: this card only, whatever the List's."
         }
       ]
     }

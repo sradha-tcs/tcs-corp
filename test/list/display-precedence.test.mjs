@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import {
   buildCards, kindOf, normalizeConfig, normalizePageToCard, themeOf,
 } from '../../blocks/list/list-data.js';
+import { revealsOnHover } from '../../utils/card-list-config.js';
 
 // an index page (utils/query-index.js): columns by their index name (card-style -> cardStyle)
 const page = (path, row = {}) => ({
@@ -87,6 +88,38 @@ describe('Card style of source cards (child pages, tags)', () => {
     const { cfg, cards } = parent({});
     assert.equal(cfg.cardStyle, 'image');
     assert.deepEqual(styles(cfg, cards), ['image', 'image', 'image', 'image', 'image']);
+  });
+});
+
+describe('Card hover effect (Panel cards, KB-D-081)', () => {
+  const reveals = (cfg, cards) => cards.map((card) => revealsOnHover(card, cfg, kindOf(card, cfg.cardStyle)));
+  it('is off unless chosen (lists authored before have none)', () => {
+    assert.equal(config().hoverEffect, 'none');
+    assert.equal(config({ hovereffect: 'Reveal' }).hoverEffect, 'reveal');
+    assert.equal(config({ hovereffect: 'spin' }).hoverEffect, 'none');
+  });
+  it('applies the List setting to its Panel cards only', () => {
+    const { cfg, cards } = fixed({ cardstyle: 'mixed', hovereffect: 'reveal' }, [
+      { href: '/en/news/c' }, { href: '/en/news/a' }, { href: '/en/news/d' },
+    ]);
+    // c: panel, a: report, d: image
+    assert.deepEqual(styles(cfg, cards), ['panel', 'report', 'image']);
+    assert.deepEqual(reveals(cfg, cards), [true, false, false]);
+  });
+  it('a List Item can turn it on or off for its own card; empty follows the List', () => {
+    const off = fixed({ cardstyle: 'panel', hovereffect: 'reveal' }, [
+      { href: '/en/news/a', hoverEffect: 'none' }, { href: '/en/news/b', hoverEffect: '' },
+    ]);
+    assert.deepEqual(reveals(off.cfg, off.cards), [false, true]);
+    const on = fixed({ cardstyle: 'panel' }, [
+      { href: '/en/news/a', hoverEffect: 'Reveal' }, { href: '/en/news/b' },
+    ]);
+    assert.deepEqual(reveals(on.cfg, on.cards), [true, false]);
+  });
+  it('ignores an unknown List Item value (the List decides)', () => {
+    const { cfg, cards } = fixed({ cardstyle: 'panel', hovereffect: 'reveal' }, [{ href: '/en/news/a', hoverEffect: 'spin' }]);
+    assert.equal(cards[0].hoverEffect, undefined);
+    assert.deepEqual(reveals(cfg, cards), [true]);
   });
 });
 

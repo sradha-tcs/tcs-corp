@@ -277,11 +277,11 @@ B = Card style
 C = Card colour
 D = Image ratio
 E = Panel height
-F = First card as feature
-G = Link items
-H = Open links in a new tab
-I = Show image
-J = Show eyebrow
+F = Card hover effect
+G = First card as feature
+H = Link items
+I = Open links in a new tab
+J = Show image
 ```
 
 ```text
@@ -507,6 +507,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `displayA
 | Card colour | `cardTheme` | select | No | "" | Default for the style (""), Dark (`dark`), Navy (`navy`), Brand blue (`brand`), Light blue (`brand-light`), Light grey (`grey`), Mid grey (`mid-grey`), Grey gradient (`gradient`), Image background (`image`) | Panel, report and statistic cards (image cards keep their image). A colour here applies to every card (an item's own Card colour still wins). Default for the style: the card's own colour, else (List) the page's card-theme metadata, else the style's colour. Shown when `displayAsTeaser` is `true`. | dark |
 | Image ratio | `imageRatio` | select | No | `16-9` | 16:9 (`16-9`), 1:1 (`1-1`), 4:3 (`4-3`), 3:2 (`3-2`) | Shown when `displayAsTeaser` is `true`. | 1-1 |
 | Panel height | `panelHeight` | select | No | `portrait` | Portrait (2:3) (`portrait`), Compact (`compact`), Content (`auto`) | Panel, report and statistic cards. Shown when `displayAsTeaser` is `true`. | compact |
+| Card hover effect | `hoverEffect` | select | No | `none` | None (`none`), Reveal on hover (`reveal`) | Panel cards only. Reveal on hover: the call to action (and on an Image background Card colour the description) appears when a visitor points at or tabs to the card; on touch screens and in the editor everything stays visible. A List Item can set its own. Shown when `displayAsTeaser` is `true`. | — |
 | First card as feature | `featureFirst` | boolean | No | `false` | on / off | The first card as a large spotlight above the others. Shown when `displayAsTeaser` is `true`. | true |
 | Link items | `linkItems` | boolean | No | `true` | on / off | — | — |
 | Open links in a new tab | `openInNewTab` | boolean | No | `false` | on / off | The default for the items. | — |
@@ -1026,6 +1027,15 @@ C = Image background
 D = Focus ring
 ```
 
+### Card hover effect (Display tab, Reveal on hover)
+
+- **Purpose / when to use:** rows of Panel cards that reveal their Explore call to action (and, on an Image background, their description) on hover or keyboard focus (Figma Four-Column Row Theme Cards). Opt-in; Cards authored before don't change.
+- **Fields:** the block's **Card hover effect** (Display tab, after Panel height): None (default) or Reveal on hover, for all its Panel cards. A Card has no field of its own (the List Item has one, decision log KB-D-081); the CTA 1 / CTA 2 buttons always stay visible.
+- **Rendering (Panel cards only; other card styles ignore it):** the card gets `hover-reveal`; its description is the card's text colour at 78% (Brand and Blue keep their own colour, for WCAG 1.4.3 AA; a List Item's Description colour wins). On a **solid Card colour** (default, Dark, Navy, Brand, Brand light, Grey, Mid grey, Gradient) the Explore call to action is hidden until the card is hovered or a keyboard user tabs to it, then fades in and slides up 0.75rem (300ms ease); the eyebrow, title and description don't change. On an **Image background** (Card colour Image) the description is hidden too and both appear together, while the image zooms in (1.04) under a 10% dark scrim. Opacity and transform only: the card keeps its size (no layout shift).
+- **Link and accessibility:** with the effect the **title is the card's link** (it covers the card and carries the focus ring), and the call to action is only its visual (`aria-hidden`, out of the tab order), so the card can be clicked anywhere at rest and screen readers read everything (nothing is `display: none`). The effect only runs on devices that hover (a mouse or trackpad): on touch screens every part stays visible. Reduced motion keeps the fades without the slide and the zoom.
+- **Universal Editor:** in edit mode (`html.adobe-ue-edit`) every part is visible and editable in place; Preview shows the effect.
+- **Known limitation:** Image background cards keep their dark text on the image; the 10% dark scrim lowers its contrast slightly (to be confirmed with design, KB-D-081).
+
 ### Grid and horizontal scroll per breakpoint
 
 - **Purpose:** a grid (columns) or a rail (items visible or a fixed card width) on each of desktop (from 1024px), tablet (641–1023px) and mobile (up to 640px); 8 combinations.
@@ -1381,3 +1391,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | Call-to-action links keep the new-tab hint in their accessible name | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
 | Not recorded | List and Cards breakpoints 640 / 1024px: mobile up to 640px, tablet 641–1023px, desktop 1024px and wider (were 600 / 1200px) in `styles/card-list.css`, `blocks/list/list.css`, `blocks/cards/cards.css`, the decorator's skeleton and image sources (`CARD_LIST_BREAKPOINTS`) and the Desktop / Tablet / Mobile display help texts; 900px unchanged; the section gutters around the block keep 600 / 1200px | KB-D-080 (Proposed), branch feature/tarun | 2 December 2026 |
 | Not recorded | Card style Half image (`half-image`, Figma "Theme Card: Half Image"): the text on a white bordered card above its image (4:3, half of a Portrait card), on the List / Cards Card style, the List Item and Card Card style and the page `card-style` metadata; no Card colour; type per breakpoint and by the card's own width (container); dark backgrounds keep its dark text | Branch feature/tarun | 2 December 2026 |
+| Not recorded | Card hover effect (`hoverEffect`, Display tab: None by default or Reveal on hover; the List Item's own, empty = the List's): Panel cards reveal their call to action (and on an Image background the description, with a 1.04 image zoom and a 10% scrim) on hover and keyboard focus; the title becomes the card's link; only on devices that hover, never in edit mode; no slide or zoom for reduced motion | KB-D-081 (Proposed), branch feature/tarun | 2 December 2026 |

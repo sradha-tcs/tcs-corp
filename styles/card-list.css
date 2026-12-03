@@ -1763,6 +1763,82 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 }
 
 /*
+ * Card hover effect Reveal on hover (the Display tab's hoverEffect: reveal, or a List Item's own;
+ * revealsOnHover in utils/card-list-config.js; decision log KB-D-081), Panel cards only:
+ * - the description in the card's text colour at 78% (Figma); Brand and Blue keep theirs (below
+ *   WCAG 1.4.3 AA at 78%); a List Item's Description colour wins; the title is the card's link, the call to
+ *   action only its visual (aria-hidden, without an overlay of its own: card-list-decorator.js)
+ * - solid Card colours: the call to action is hidden until hover or keyboard focus, then fades in
+ *   and slides up 0.75rem (12px, 300ms ease); eyebrow, title and description don't change
+ * - Image background (Card colour Image): the description and the call to action are hidden until
+ *   hover or focus; the image zooms in (1.04) under a 10% dark scrim
+ * Only on devices that hover (a mouse or trackpad; touch screens show everything), never in
+ * Universal Editor edit mode (authors see and edit every part), no slide or zoom for reduced
+ * motion; opacity and transform only, so the layout doesn't move and screen readers read it all.
+ */
+.card-list .list-card-panel.hover-reveal .list-card-description {
+  color: color-mix(in srgb, var(--list-card-fg) 78%, transparent);
+}
+
+/*
+ * Brand and Blue keep their own description colour (78% white is 3.9:1 on Brand and 3.4:1 on Blue);
+ * a List Item's Description colour wins over both (the author colours at the end of the file)
+ */
+.card-list .list-card-panel.hover-reveal:where(.theme-brand, .theme-blue):not(:where(.description-color-white, .description-color-cdcdcd)) .list-card-description {
+  color: var(--list-card-muted);
+}
+
+.card-list .list-card-cta-visual::before {
+  content: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal .list-card-action,
+  html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image .list-card-description {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition: opacity var(--list-hover-duration) ease, transform var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal:is(:hover, :focus-within) :is(.list-card-action, .list-card-description) {
+    opacity: 1;
+    transform: none;
+  }
+
+  html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media img {
+    transition: transform var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(12 12 13 / 10%);
+    opacity: 0;
+    transition: opacity var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image:is(:hover, :focus-within) > .list-card-media::after {
+    opacity: 1;
+  }
+}
+
+/* the image zoom only without reduced motion */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image:is(:hover, :focus-within) > .list-card-media img {
+    transform: scale(1.04);
+  }
+}
+
+/* reduced motion: the parts still fade in, without the slide */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal .list-card-action,
+  html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image .list-card-description {
+    transform: none;
+  }
+}
+
+/*
  * List Item Title colour (Black / White, the rule above the hover rules) and Description colour
  * (White / #CDCDCD): the author's choice wins over the card style's and the dark backgrounds'
  * colours (the hover colour of image cards stays)

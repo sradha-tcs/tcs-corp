@@ -24,6 +24,11 @@ export const CARD_LIST_BREAKPOINTS = Object.freeze({ tablet: 641, desktop: 1024 
 // carousel: a horizontal scroll of Columns cards per view, previous / next on the images
 export const DISPLAY_MODES = ['grid', 'horizontal-scroll', 'carousel'];
 export const STYLE_OPTIONS = ['stat-compact', 'dividers', 'header-center', 'impact-cards'];
+/**
+ * Card hover effect (Display tab, KB-D-081): none, or reveal (Panel cards: the call to action,
+ * and on an Image background the description, shown on hover and keyboard focus)
+ */
+export const HOVER_EFFECTS = ['none', 'reveal'];
 
 /**
  * Impact cards (Style option impact-cards, "Proven impact and outcomes"): three image cards per
@@ -50,7 +55,7 @@ export const PRESENTATION_PROPERTIES = [
   // header
   'title', 'titletype', 'description', 'link', 'linktext', 'linktype', 'listlabel', 'componentid',
   // cards
-  'displayasteaser', 'cardstyle', 'cardtheme', 'imageratio', 'panelheight', 'featurefirst',
+  'displayasteaser', 'cardstyle', 'cardtheme', 'imageratio', 'panelheight', 'hovereffect', 'featurefirst',
   'linkitems', 'openinnewtab', 'showimage', 'showeyebrow', 'showtags', 'showdescription',
   'showdate', 'dateformat', 'showcta', 'imageloading',
   // layout and scroll
@@ -181,6 +186,22 @@ export function themeOf(card, cardTheme) {
 }
 
 /**
+ * Whether a card reveals on hover (Card hover effect Reveal on hover), the first that applies:
+ * 1. the item's own Card hover effect (List Item: None or Reveal on hover; empty: the list's)
+ * 2. the list's (or Cards') Card hover effect
+ * Only Panel cards have the effect; other card styles ignore it.
+ * @param {{ hoverEffect?: string }} card
+ * @param {{ hoverEffect?: string }} config the normalized presentation
+ * @param {string} kind the card's kind (kindOf)
+ * @returns {boolean}
+ */
+export function revealsOnHover(card, config, kind) {
+  if (kind !== 'panel') return false;
+  const own = text(card.hoverEffect).toLowerCase();
+  return (HOVER_EFFECTS.includes(own) ? own : config.hoverEffect) === 'reveal';
+}
+
+/**
  * Whether a card shows its call to action: a List Item's own Show Action Label (the List's Show
  * call to action never applies to it), else the configuration's Show call to action (Cards; the
  * List's applies to Child pages with Panel cards only, on for its other cards: ctaToggleApplies).
@@ -243,6 +264,8 @@ export function normalizePresentation(raw = {}, { idPrefix = 'list' } = {}) {
     cardTheme: pickValue(get('cardtheme'), ['', ...CARD_THEMES], ''),
     imageRatio: pickValue(get('imageratio'), IMAGE_RATIOS, '16-9'),
     panelHeight: pickValue(get('panelheight'), PANEL_HEIGHTS, 'portrait'),
+    // opt-in: blocks authored before have no hover effect
+    hoverEffect: pickValue(get('hovereffect'), HOVER_EFFECTS, 'none'),
     featureFirst: flag(get('featurefirst'), false),
     styleOptions,
     // responsive

@@ -257,6 +257,32 @@
         }
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "hoverEffect",
+        "label": "Card hover effect",
+        "value": "none",
+        "options": [
+          {
+            "name": "None",
+            "value": "none"
+          },
+          {
+            "name": "Reveal on hover",
+            "value": "reveal"
+          }
+        ],
+        "description": "Panel cards only. Reveal on hover: the call to action (and on an Image background Card colour the description) appears when a visitor points at or tabs to the card; on touch screens and in the editor everything stays visible. A List Item can set its own.",
+        "condition": {
+          "===": [
+            {
+              "var": "displayAsTeaser"
+            },
+            true
+          ]
+        }
+      },
+      {
         "component": "boolean",
         "valueType": "boolean",
         "name": "featureFirst",
