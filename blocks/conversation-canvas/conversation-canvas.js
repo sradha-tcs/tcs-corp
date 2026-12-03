@@ -23,8 +23,9 @@ import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-d
 
 let t = (key, fallback, values) => fillPlaceholder(fallback, values);
 
-// the glow (conversation-canvas.css): on hover from this width, on click / tap below it
-const DESKTOP = '(min-width: 1200px)';
+// desktop (the page gutter's devices, KB-D-077): the glow (conversation-canvas.css) on hover from
+// this width, on click / tap below it
+const DESKTOP = '(min-width: 1024px)';
 const GLOW_TAPPED = 'conversation-canvas-glow-tapped';
 
 const FIELDS = [

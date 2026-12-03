@@ -1206,10 +1206,11 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 
 /* ==========================================================================
-   9. Mobile Viewport Layout (< 37.5rem)
+   9. Mobile Viewport Layout (<= 640px)
    ========================================================================== */
 
-@media (width < 600px) {
+/* mobile: up to 640px (the page gutter's devices, KB-D-077) */
+@media (width <= 640px) {
   .conversation-canvas .conversation-canvas-content {
     max-width: 100%;
     width: 22.125rem;
@@ -1474,18 +1475,19 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 
 /* ==========================================================================
-   10. Tablet & Intermediate Screen Viewports (37.5rem - 74.9375rem)
+   10. Tablet & Intermediate Screen Viewports (641px - 1023px)
    ========================================================================== */
 
 /* ==========================================================================
-   10. Tablet & Intermediate Screen Viewports (37.5rem - 74.9375rem)
+   10. Tablet & Intermediate Screen Viewports (641px - 1023px)
    ========================================================================== */
 
 /* ==========================================================================
-   10. Tablet & Intermediate Screen Viewports (37.5rem - 74.9375rem)
+   10. Tablet & Intermediate Screen Viewports (641px - 1023px)
    ========================================================================== */
 
-@media (width >= 600px) and (width < 1200px) {
+/* tablet: 641px to 1023px (KB-D-077) */
+@media (width >= 641px) and (width < 1024px) {
    .conversation-canvas .conversation-canvas-menu-toggle {
     display: none !important;
   }
@@ -1709,8 +1711,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* Intermediate Dock rules for 37.5rem - 56.1875rem */
-@media (width >= 600px) and (width < 900px) {
+/* Intermediate Dock rules for 641px - 899px */
+@media (width >= 641px) and (width < 900px) {
   .conversation-canvas .conversation-canvas-dock {
     gap: 1rem;
     padding: var(--space-300) var(--space-300) var(--conversation-canvas-float-offset);
@@ -1761,10 +1763,11 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 
 /* ==========================================================================
-   11. Desktop Viewport Layout (>= 75rem)
+   11. Desktop Viewport Layout (>= 1024px)
    ========================================================================== */
 
-@media (width >= 1200px) {
+/* desktop: from 1024px (KB-D-077) */
+@media (width >= 1024px) {
   .conversation-canvas {
     padding: var(--space-3000) var(--conversation-canvas-gutter) var(--space-2000);
   }
@@ -2199,7 +2202,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /* desktop: on hover only (Search bar state Default; the Focused state glows on focus, below) */
-@media (width >= 1200px) and (hover: hover) {
+@media (width >= 1024px) and (hover: hover) {
   .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search-form:hover::before,
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button):hover::before {
     opacity: var(--conversation-canvas-glow-opacity);
@@ -2216,7 +2219,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /* tablet and mobile: on click (the bar while it has focus) or tap (a pill, one cycle) */
-@media (width < 1200px) {
+@media (width < 1024px) {
   .conversation-canvas .conversation-canvas-search-form:focus-within::before,
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons .conversation-canvas-glow-tapped::before {
     opacity: var(--conversation-canvas-glow-opacity);
@@ -2255,28 +2258,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
  * (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px. Desktop: wide
  * where it is docked (at the hero or page header and the footer), a bit narrower while it floats;
  * the width eases with the hand-over. Tablet: the same width docked and floating (no shrinking);
- * mobile: the mobile row (22.125rem at most), as below 600px.
+ * mobile: the mobile row (22.125rem at most, set with the other mobile rules).
  */
-@media (600px <= width <= 640px) {
-  .conversation-canvas:not(.primary) .conversation-canvas-search {
-    width: min(22.125rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
-    max-width: 22.125rem;
-  }
-
-  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
-    width: 100%;
-    max-width: 18.6875rem;
-  }
-
-  /* the field takes the room the icons leave (its tablet width doesn't fit the mobile bar) */
-  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form input {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
-    max-width: none;
-  }
-}
-
 @media (641px <= width < 1024px) {
   .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
     width: min(42.1875rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
@@ -2393,13 +2376,13 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /* glowing or typing: still glass (the Glow rules make other bars solid) */
-@media (width >= 1200px) and (hover: hover) {
+@media (width >= 1024px) and (hover: hover) {
   .conversation-canvas:not(.primary, .search-focus-glow) .conversation-canvas-search[data-background] .conversation-canvas-search-form:hover {
     background-color: transparent;
   }
 }
 
-@media (width < 1200px) {
+@media (width < 1024px) {
   .conversation-canvas:not(.primary) .conversation-canvas-search[data-background] .conversation-canvas-search-form:focus-within {
     background-color: transparent;
   }
@@ -2455,7 +2438,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* the page gutter's own breakpoints (KB-D-077: not the 600 / 900 / 1200px of the other rules) */
+/* the page gutter's breakpoints (KB-D-077: the Canvas's devices, mobile up to 640px, tablet 641px to 1023px, desktop from 1024px) */
 @media (width >= 641px) {
   .conversation-canvas {
     --conversation-canvas-gutter: 4rem;

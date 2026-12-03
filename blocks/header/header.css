@@ -249,8 +249,9 @@ header .nav-canvas .conversation-canvas::before {
   display: none;
 }
 
-/* the header Canvas row is as wide as its bar (the docked and floating widths: conversation-canvas.css) */
-@media (width >= 600px) {
+/* the header Canvas row is as wide as its bar (the docked and floating widths: conversation-canvas.css;
+   tablet and desktop from 641px, the page gutter's devices, KB-D-077) */
+@media (width >= 641px) {
   header .nav-canvas .conversation-canvas-search {
     width: auto;
     max-width: 100%;
