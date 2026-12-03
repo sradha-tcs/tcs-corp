@@ -565,7 +565,7 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Mobile (<= 640px) | Padding 3.5rem / gutter / 1.5rem; text 0.75rem; links below the copyright; with Canvas: min height 50rem, title 3.25rem (max 20rem wide), buttons stacked, no Canvas menu button | Social icons 1.5rem; glows: blue at the left, yellow mostly beyond the right edge | Links |
+| Mobile (<= 640px) | Fluid on every phone (320px and up): the Canvas content at most 22.125rem, centred; the bottom bar spans the footer, copyright at the left, Privacy & Terms at the right, Privacy & Terms on its own line where both don't fit (below about 380px); padding 3.5rem / gutter / 1.5rem; text 0.75rem; links below the copyright; with Canvas: min height 50rem, title 3.25rem (max 20rem wide), buttons stacked, no Canvas menu button | Social icons 1.5rem; glows: blue at the left, yellow mostly beyond the right edge | Links |
 | Tablet (641–1023px) | Padding 5rem / gutter / 2.5rem; text 1rem; with Canvas: min height 59.75rem, title 6rem, buttons in a row, Canvas menu button shown | As mobile, glows repositioned | Links, Canvas menu |
 | Desktop (>= 1024px) | Padding 7.5rem / gutter / 2.5rem; content up to `--page-max-width`; with Canvas: min height 50.125rem, title up to 61.5rem wide | As tablet | As tablet |
 
@@ -780,3 +780,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | KB-D-071 (Approved), PR #228 | Page property Hide Footer: `scripts.js` doesn't load the footer on that page (`utils/page-visibility.js`) | branch feature/header-footer-canvas-toggle | 16 November 2026 |
 | — | Page gutter: the footer content's side padding is 14px up to 640px, 64px from 641px, 100px from 1024px (`--footer-gutter`; it was 1.25rem / 1.5rem / 5rem) | Design request (screenshot), KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
 | — | Device ranges by the page gutter, as the Conversation Canvas: mobile up to 640px, tablet 641–1023px, desktop from 1024px (they were below 600px, 600–1199px, from 1200px); the footer Canvas shows its menu button from 1024px | Design request, KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
+| — | Mobile footer fluid: the footer Canvas and the bottom bar span the footer (they were 22.125rem wide: on phones narrower than 382px the page scrolled sideways and Privacy & Terms was cut off, on wider phones it sat next to the copyright); the bar wraps only where needed | Design request (screenshots), branch Praneeth, not committed | 3 December 2026 |

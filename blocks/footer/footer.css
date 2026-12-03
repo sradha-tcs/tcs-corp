@@ -259,8 +259,11 @@ footer .footer .footer-social img {
     padding: calc(var(--space-300, 0.75rem) - 0.0625rem) var(--space-600, 1.5rem);
   }
 
+  /* fluid on every phone (the Figma frame is 399px wide): the Canvas content keeps its 22.125rem
+     at most, centred; the bar spans the footer inside the page gutter, the copyright at the left
+     and Privacy & Terms at the right, on a line of their own only where both don't fit */
   footer .footer-canvas {
-    width: 22.125rem;
+    width: 100%;
     height: 50.625rem;
   }
 
@@ -269,13 +272,13 @@ footer .footer .footer-social img {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap; /* wrap only when necessary */
-    width: 22.125rem;
+    width: 100%;
     gap: 0.75rem;
   }
 
   footer .footer-copyright {
     width: auto;
-    min-width: 14.625rem;
+    min-width: 0;
     height: auto;
     min-height: 1.25rem;
     font-size: 0.875rem;
