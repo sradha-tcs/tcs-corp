@@ -361,8 +361,15 @@ export function renderRow(card, listConfig, { t, level }) {
   const article = element('article', 'list-row');
   const linked = config.linkItems && !!card.url;
   const title = card.title ? element(level, 'list-row-title') : null;
-  if (title && linked) title.append(cardLink(card, card.title, t));
-  else if (title) title.textContent = card.title;
+  if (title && linked) {
+    const link = cardLink(card, card.title, t);
+    // the title's text in a box of its own: it slides on hover (styles/card-list.css) while the
+    // link, whose overlay covers the row, stays in place (a transform on it would shrink that)
+    const text = element('span', 'list-row-title-text');
+    text.append(...link.childNodes);
+    link.append(text);
+    title.append(link);
+  } else if (title) title.textContent = card.title;
   // a row's title is its link: it stays visible when linked
   if (!linked) hiddenTitle(title, config);
   article.append(...[

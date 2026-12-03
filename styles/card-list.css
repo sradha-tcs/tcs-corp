@@ -822,6 +822,10 @@
 
 /* rows of links (Figma variation 5): eyebrow and tag, a large title, an arrow */
 .card-list .list-row {
+  /* hover (design system News List): 320ms, the background tint #edf3fa (no site token) */
+  --list-row-motion: 320ms cubic-bezier(0.22, 0.72, 0.2, 1);
+  --list-row-hover-bg: #edf3fa;
+
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -829,6 +833,7 @@
   align-items: start;
   padding-block: var(--space-1000);
   border-bottom: var(--border-width-100) solid var(--slate-400);
+  transition: background-color var(--list-row-motion);
 }
 
 .card-list .list-row > :not(.list-row-arrow) {
@@ -871,9 +876,38 @@
 }
 
 /*
+ * hover or focus anywhere on a linked row (design system News List): the row's background tints
+ * #edf3fa, the kicker, title and date slide 0.625rem (10px) to the right and the arrow turns
+ * -45deg and darkens (below), 320ms; the colours of the text don't change, nothing moves the
+ * layout (background and transform only). The title's text slides in its own box
+ * (.list-row-title-text): its link, whose overlay covers the row, stays in place.
+ */
+.card-list .list-row-title-text {
+  display: inline-block;
+}
+
+.card-list .list-row :is(.list-card-kicker, .list-row-title-text, .list-card-meta) {
+  transition: transform var(--list-row-motion);
+}
+
+.card-list .list-row:has(.list-card-link):is(:hover, :focus-within) {
+  background-color: var(--list-row-hover-bg);
+}
+
+.card-list .list-row:has(.list-card-link):is(:hover, :focus-within) :is(.list-card-kicker, .list-row-title-text, .list-card-meta) {
+  transform: translateX(0.625rem);
+}
+
+/* on the dark backgrounds of the theme contract: no tint (its light colour is for light rows) */
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-row:has(.list-card-link):is(:hover, :focus-within):not(:is(.teaser, .block.columns-container).bg-grey *) {
+  background-color: transparent;
+}
+
+/*
  * the row's action (Figma): a 40px circle with a 2px stroke and the arrow in a 48px box at the
- * right; circle and arrow are one mask, so they change colour together. Hover or focus anywhere
- * on the row only darkens them (no movement); the title stays as it is.
+ * right; circle and arrow are one mask, so they change colour together: #767676 at rest, #0c0c0d
+ * on the row's hover or focus (200ms ease), when the arrow also turns -45deg (320ms, the circle
+ * looks the same)
  */
 .card-list .list-row-arrow {
   grid-row: 1 / span 4;
@@ -881,13 +915,14 @@
   justify-self: end;
   width: 3rem;
   height: 3rem;
-  background-color: var(--color-icon-tertiary);
+  background-color: var(--color-text-neutral-tertiary);
   mask: url('/icons/circle-arrow.svg') center / contain no-repeat;
-  transition: background-color 0.3s ease-out;
+  transition: background-color 200ms ease, transform var(--list-row-motion);
 }
 
 .card-list .list-row:is(:hover, :focus-within) .list-row-arrow {
-  background-color: var(--color-icon-default);
+  background-color: var(--color-text-default);
+  transform: rotate(-45deg);
 }
 
 /* on the dark backgrounds of the theme contract: the light text colour (styles/styles.css) */
@@ -1023,9 +1058,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   color: var(--color-text-neutral-secondary);
 }
 
+/* reduced motion: rows don't slide and arrows don't turn; the background and colour fades stay */
 @media (prefers-reduced-motion: reduce) {
-  .card-list .list-row-arrow {
-    transition: none;
+  .card-list .list-row:has(.list-card-link):is(:hover, :focus-within) :is(.list-card-kicker, .list-row-title-text, .list-card-meta),
+  .card-list .list-row:is(:hover, :focus-within) .list-row-arrow {
+    transform: none;
   }
 }
 
