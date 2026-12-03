@@ -724,7 +724,7 @@ div.page-header.<layout>[.page-header-has-image]
 
 **Error handling.** Missing sheets resolve to empty results (`.catch`), so the header renders without author and with ID-derived tag labels; missing metadata parts are omitted.
 
-**Exported functions.** Only the default `decorate`.
+**Exported functions.** The default `decorate`, and for the Hero variation Article and case study (`blocks/hero`, which renders the Page Header layouts with its own authored title, description and CTAs): `loadPageHeaderData()` (the page metadata, placeholders, tag labels and author), `renderPageHeader(el, { layout, timingLeft, title, description, ctas, data })` (the layout into an element with class `page-header`: parts, layout class, `page-header-has-image`), `pageTypeLayout(pageType)` (the default layout of a Page Type) and `STYLE_CLASSES` (the classes of the style options besides the Layout). `decorate` uses them itself, so both render the same markup with the same styles; a change to a layout changes both.
 
 **Parent / child contracts.** `decorators/template-decorator.js` `ensurePageHeader` checks `main .page-header` before adding one. Only the `section` filter offers the Page Header (not Columns Containers, Tabs Containers or Gen Carousels).
 
@@ -881,3 +881,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Layout CTA Alignment Left (`cta-alignment-left`): the CTAs below the title on the left. CTA List: Primary CTA Text Color / Background (Primary only) and Secondary CTA Text Color / Background (Secondary only), always shown: Universal Editor doesn't evaluate conditions per entry inside the multi container (KB-D-062, confirmed); text White, Blue, Black (`cta-text-*`), background White, Blue, Translucent white (`button-bg-*`, the Teaser's colours); a CTA applies only its own style's values | fix/page-header-styles | 14 November 2026 |
 | — | Author LinkedIn and listen links only for http(s) or path values (isSafeUrl) | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
 | Not recorded | The listen action reads the metadata column `audio-file-path` (the migrated sheets' column), else `listen-link` (`utils/metadata.js`); Timing Alignment Left shows content type, published date and reading time as one line after the tags ("Insights \| Published 20/11/26 \| 5 min read", the date a `<time>`); date and reading time no longer uppercase | fix/pageheader-pub-time | 25 November 2026 |
+| Not recorded | The layout rendering is exported for the Hero variation Article and case study (`loadPageHeaderData`, `renderPageHeader`, `pageTypeLayout`, `STYLE_CLASSES`); the Page Header's markup and behaviour are unchanged | feature/sravan | 3 December 2026 |

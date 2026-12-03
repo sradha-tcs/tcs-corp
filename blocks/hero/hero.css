@@ -559,7 +559,31 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 .hero.variation-image-strip.align-bottom .hero-content {
   padding-bottom: var(--space-1000); /* 40px */
 }
- 
+
+/*
+ * Hero Variation Article and case study: a Page Header layout in .page-header (hero.js), styled by
+ * blocks/page-header/page-header.css (loaded with it); the hero's own box (fixed heights,
+ * padding, overlay, centring) doesn't apply. After the BG Color rules, so it wins over them.
+ */
+.hero.variation-article-case-study {
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  isolation: auto;
+  background-color: transparent;
+  text-align: start;
+}
+
+/* its CTAs: the Hero's CTA buttons, placed as the Page Header's (.page-header-ctas) */
+.hero.variation-article-case-study .hero-ctas {
+  width: auto;
+  max-width: none;
+  margin-top: 0;
+  justify-content: flex-start;
+}
+
 /*
  * Title effect: hero.js wraps each word (kept whole across lines) and each character from the
  * 20th on; the characters clear from a blur one after another, left to right (--index is their
@@ -819,7 +843,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * screen the hero's content stays above it (Figma home-desktop 229:15426: the hero fills the
  * first screen). Taller content still grows the hero.
  */
-main > .section:first-child .hero {
+main > .section:first-child .hero:not(.variation-article-case-study) {
   min-height: var(--hero-fixed-height, min(var(--hero-min-height), calc(100dvh - var(--nav-height))));
 }
  
@@ -828,12 +852,12 @@ main > .section:first-child .hero {
  * TCS Header says never, any one when it says always): it grows by the header height (at most to
  * the first screen) and keeps its content below the logos.
  */
-html[data-header-overlay='always'] main > .section:first-child .hero {
+html[data-header-overlay='always'] main > .section:first-child .hero:not(.variation-article-case-study) {
   min-height: var(--hero-fixed-height, min(calc(var(--hero-min-height) + var(--header-height, var(--header-reserved))), var(--hero-min-height)));
   padding-top: calc(var(--hero-padding-block) + var(--header-height, var(--header-reserved)));
 }
  
-html:not([data-header-overlay='never']) main > .section:first-child .hero:not(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
+html:not([data-header-overlay='never']) main > .section:first-child .hero:not(.variation-article-case-study, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
   min-height: var(--hero-fixed-height, min(calc(var(--hero-min-height) + var(--header-height, var(--header-reserved))), 100dvh));
   padding-top: calc(var(--hero-padding-block) + var(--header-height, var(--header-reserved)));
 }
@@ -843,8 +867,8 @@ html:not([data-header-overlay='never']) main > .section:first-child .hero:not(.b
  * hero, as in Figma (What we do 57:16843); the Home template sets its own (templates/home)
  */
 @media (width >= 1024px) {
-  html[data-header-overlay='always'] body:not(.home) main > .section:first-child .hero:not(.align-top, .align-bottom),
-  html:not([data-header-overlay='never']) body:not(.home) main > .section:first-child .hero:not(.align-top, .align-bottom, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
+  html[data-header-overlay='always'] body:not(.home) main > .section:first-child .hero:not(.variation-article-case-study, .align-top, .align-bottom),
+  html:not([data-header-overlay='never']) body:not(.home) main > .section:first-child .hero:not(.variation-article-case-study, .align-top, .align-bottom, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
     padding-bottom: calc(var(--hero-padding-block) + var(--header-height, var(--header-reserved)));
   }
 }

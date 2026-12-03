@@ -14,7 +14,7 @@ body.home main > .section:first-of-type > div {
  * every width (blocks/header). svh: the screen with the browser bars shown, so the hero doesn't
  * resize when they hide while scrolling. Taller content still grows the hero.
  */
-body.home main > .section:first-of-type .hero {
+body.home main > .section:first-of-type .hero:not(.variation-article-case-study) {
   /*
    * the space the Canvas row takes at the bottom of the hero: its offset from the bottom of the
    * window and its height (blocks/conversation-canvas: 20px + safe area and 64px mobile, 62px and
@@ -33,7 +33,7 @@ body.home main > .section:first-of-type .hero {
  * can be as high as the page, so a hero as high as the screen would grow with the frame on every
  * resize and its content drift down the page. There the hero keeps its own height (blocks/hero).
  */
-body.home main:not(:has([data-aue-resource])) > .section:first-of-type .hero {
+body.home main:not(:has([data-aue-resource])) > .section:first-of-type .hero:not(.variation-article-case-study) {
   min-height: calc(100svh - var(--nav-height));
 }
 
@@ -42,30 +42,30 @@ body.home main:not(:has([data-aue-resource])) > .section:first-of-type .hero {
  * TCS Header says never; any one when it says always): the hero is the whole screen and its
  * content starts below the logos (Figma: the text centred in the screen)
  */
-html[data-header-overlay='always'] body.home main > .section:first-of-type .hero {
+html[data-header-overlay='always'] body.home main > .section:first-of-type .hero:not(.variation-article-case-study) {
   padding-top: calc(var(--header-height, var(--header-reserved)) + var(--home-hero-gap));
 }
 
-html:not([data-header-overlay='never']) body.home main > .section:first-of-type .hero:not(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
+html:not([data-header-overlay='never']) body.home main > .section:first-of-type .hero:not(.variation-article-case-study, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
   padding-top: calc(var(--header-height, var(--header-reserved)) + var(--home-hero-gap));
 }
 
-html[data-header-overlay='always'] body.home main:not(:has([data-aue-resource])) > .section:first-of-type .hero {
+html[data-header-overlay='always'] body.home main:not(:has([data-aue-resource])) > .section:first-of-type .hero:not(.variation-article-case-study) {
   min-height: 100svh;
 }
 
-html:not([data-header-overlay='never']) body.home main:not(:has([data-aue-resource])) > .section:first-of-type .hero:not(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
+html:not([data-header-overlay='never']) body.home main:not(:has([data-aue-resource])) > .section:first-of-type .hero:not(.variation-article-case-study, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
   min-height: 100svh;
 }
 
 @media (width >= 600px) {
-  body.home main > .section:first-of-type .hero {
+  body.home main > .section:first-of-type .hero:not(.variation-article-case-study) {
     --home-hero-canvas-space: calc(8.375rem + env(safe-area-inset-bottom, 0rem));
   }
 }
 
 @media (width >= 1200px) {
-  body.home main > .section:first-of-type .hero {
+  body.home main > .section:first-of-type .hero:not(.variation-article-case-study) {
     --home-hero-canvas-space: calc(7.75rem + env(safe-area-inset-bottom, 0rem));
   }
 }
@@ -75,7 +75,7 @@ html:not([data-header-overlay='never']) body.home main:not(:has([data-aue-resour
  * follows) and tighter gaps, so the content fits above the Canvas row on the first screen
  */
 @media (height < 640px) {
-  body.home main > .section:first-of-type .hero {
+  body.home main > .section:first-of-type .hero:not(.variation-article-case-study) {
     --display-font-size-2: var(--display-font-size-3);
     --home-hero-gap: var(--space-400);
     --hero-gap-icon: var(--space-200);

@@ -40,7 +40,8 @@ function setupDynamicLogoTheme(toggleBtn) {
       const rect = el.getBoundingClientRect();
       return rect.top <= y && rect.bottom > y;
     });
-    const hero = section?.querySelector('.hero');
+    // a Hero with the Article and case study variation is a Page Header, not a banner
+    const hero = section?.querySelector('.hero:not(.variation-article-case-study)');
     const theme = headerTheme({
       menuOpen: toggleBtn.getAttribute('aria-expanded') === 'true',
       overlay: html.dataset.headerOverlay || '',

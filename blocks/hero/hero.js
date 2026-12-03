@@ -1,3 +1,4 @@
+import { loadCSS } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { createAnimation } from '../../decorators/animation-decorator.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
@@ -45,6 +46,14 @@ let newTabHint = '';
  * authored before the variation was chosen.
  * The title of every hero clears from a blur, left to right, once, when the hero is in the opening
  * viewport (the first section; blurTitle, classes in hero.css).
+ * variation-article-case-study (Hero Variation Article and case study): the Page Header's layouts
+ * and styles (blocks/page-header: renderPageHeader, page-header.css, loaded only for this
+ * variation) with the Hero's authored title, description and CTAs instead of the page's title
+ * and description; the eyebrow, tags, meta row, author and featured image come from the page
+ * metadata, as in the Page Header. Its Style options are classes_* fields: Layout (layout-landing,
+ * layout-secondary, layout-article, layout-display, layout-cta-alignment-left; none: from the Page
+ * Type), Timing Alignment, Title Font per width, Title weight, Description Font and Description
+ * Font weight (the Page Header's classes, STYLE_CLASSES), passed on to its .page-header element.
  */
 
 // Motion Type, authored before the Additional tab's animations: its values as those animations
@@ -83,6 +92,10 @@ const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 // Hero Variation Image strip: the block class, and what the variation leaves out
 const IMAGE_STRIP = 'variation-image-strip';
 const IMAGE_STRIP_HIDDEN = '.hero-icon, .hero-eyebrow, .hero-description';
+// Hero Variation Article and case study: the block class, and the Page Header layouts of its Layout
+// (classes layout-landing ... layout-cta-alignment-left)
+const ARTICLE_CASE_STUDY = 'variation-article-case-study';
+const PAGE_HEADER_LAYOUTS = ['landing', 'secondary', 'article', 'display', 'cta-alignment-left'];
 // Icon color values (the colours are in hero.css)
 const ICON_COLORS = ['icon-black', 'icon-white', 'icon-blue', 'icon-pale-blue'];
 
@@ -305,6 +318,50 @@ function buildCtas(cell, rows, hint) {
 }
 
 /**
+ * Hero Variation Article and case study: a Page Header layout (blocks/page-header) in a
+ * .page-header element, with the Hero's authored title (its heading level kept), description and
+ * CTAs; the rest from the page data, as in the Page Header. The Page Header's code and styles load
+ * only here, so other heroes don't wait for them.
+ * @param {Element} block
+ * @param {{ content: Element|null, ctas: Element|null }} cells the hero's authored cells
+ * @param {Element[]} ctaRows the CTA items
+ * @param {string} hint the editor's placeholder text for empty CTA items
+ */
+async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
+  const [pageHeader] = await Promise.all([
+    import('../page-header/page-header.js'),
+    loadCSS(`${window.hlx.codeBasePath}/blocks/page-header/page-header.css`),
+  ]);
+  const data = await pageHeader.loadPageHeaderData();
+  const content = buildContent(cells.content);
+  const title = content.querySelector('.hero-title');
+  title?.classList.replace('hero-title', 'page-header-title');
+  const description = content.querySelector('.hero-description');
+  description?.classList.replace('hero-description', 'page-header-description');
+  const ctas = buildCtas(cells.ctas, ctaRows, hint);
+  ctas?.classList.add('page-header-ctas');
+
+  const header = document.createElement('div');
+  header.className = 'page-header';
+  const styleClasses = pageHeader.STYLE_CLASSES.filter((name) => block.classList.contains(name));
+  header.classList.add(...styleClasses);
+  pageHeader.renderPageHeader(header, {
+    layout: PAGE_HEADER_LAYOUTS.find((name) => block.classList.contains(`layout-${name}`))
+      || pageHeader.pageTypeLayout(data.metadata.pageType),
+    timingLeft: block.classList.contains('timing-left'),
+    title,
+    description,
+    ctas,
+    data,
+  });
+  // keep Universal Editor instrumentation of the authored cells
+  if (cells.content) moveInstrumentation(cells.content, header);
+  if (ctas && cells.ctas) moveInstrumentation(cells.ctas, ctas);
+  block.classList.remove('hero-has-media');
+  block.replaceChildren(header);
+}
+
+/**
  * loads and decorates the block
  * @param {Element} block The block element
  */
@@ -321,6 +378,11 @@ export default async function decorate(block) {
   const opensNewTab = !imageStrip
     && [...readLinkItems(cells.ctas), ...readLinkRows(ctaRows)].some(({ newWindow }) => newWindow);
   newTabHint = opensNewTab ? (await getPlaceholders())('opensInNewTab', '(opens in a new tab)') : '';
+  if (block.classList.contains(ARTICLE_CASE_STUDY)) {
+    await decorateArticleCaseStudy(block, cells, ctaRows, hint);
+    mapLegacyMotion(block);
+    return;
+  }
   const media = buildMedia(block, cells.media);
   const content = buildContent(cells.content);
   if (imageStrip) {

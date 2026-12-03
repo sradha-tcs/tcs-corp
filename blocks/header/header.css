@@ -255,7 +255,7 @@ header .nav-canvas .conversation-canvas::before {
 }
 
 :where(html[data-header-overlay='always']) header .nav-wrapper,
-:where(html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-light, .bg-white, .light))) header .nav-wrapper {
+:where(html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-light, .bg-white, .light, .variation-article-case-study))) header .nav-wrapper {
   --header-logo-invert: calc(1 - var(--header-fade-progress));
 
   background-color: rgb(255 255 255 / var(--header-fade-progress));
