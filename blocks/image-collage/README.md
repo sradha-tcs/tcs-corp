@@ -259,9 +259,23 @@ Image animation (Style tab, `imageAnimation`) sets how the collage images move, 
 | Option | Value / class | The images |
 | --- | --- | --- |
 | Disable animation (default) | `""` | Stay at their positions (blocks authored before the option was added too) |
-| Enable animation | `images-float` | Float up and down in a zig-zag (odd images up while even ones go down, 7s / 8s), with a pause / play button |
+| Enable animation | `images-float` | Float up and down in a zig-zag (odd images up while even ones go down, each image at its own duration and delay, see below), with a pause / play button |
 | Zig-zag animation + parallax movement | `images-zigzag-parallax` | The float, and the parallax; with a pause / play button |
-| Parallax movement | `images-parallax` | Move at different speeds as the page scrolls past the block: from their depth (1.5 to 4rem, less for the fainter images) below their position to it above, at their Figma position when the block is centred in the viewport; no button |
+| Parallax movement | `images-parallax` | Move at different speeds as the page scrolls past the block: from their depth (a share of 4rem, see below) below their position to it above, at their Figma position when the block is centred in the viewport; no button |
+
+The timing of each image follows the design's image inventory (`image-collage.css`, the `:nth-child(1)` to `(9)` rules: `--image-collage-depth`, `--image-collage-duration`, `--image-collage-delay`). The settings belong to the slot, not to the file: the first Collage image item gets slot 1's, whatever image it shows. The parallax depth is a share of `--image-collage-parallax-max` (4rem each way, on the block): 0.90 moves 3.6rem (57.6px) up and down, 0.10 moves 0.4rem (6.4px). Author the Collage image items in this order to match the design:
+
+| Slot | Image of the design | Parallax depth | Float duration | Delay |
+| --- | --- | --- | --- | --- |
+| 1 | people-04.png | 0.75 | 9.0s | 0s |
+| 2 | career-02.png | 0.20 | 10.7s | -2.3s |
+| 3 | career-03.png | 0.90 | 12.4s | -4.6s |
+| 4 | career-04.png | 0.50 | 9.1s | -6.9s |
+| 5 | career-05.png | 0.10 | 10.8s | -2.2s |
+| 6 | career-02.png | 0.35 | 12.5s | -4.5s |
+| 7 | career-03.png | 0.60 | 9.2s | -6.8s |
+| 8 | career-08.png | 0.15 | 10.9s | -2.1s |
+| 9 | career-09.png | 0.85 | 12.6s | -4.4s |
 
 The parallax needs CSS scroll-driven animations (Chrome, Edge, Safari 26+): Firefox shows the images still (Parallax) or floating only (Zig-zag + parallax). Unknown values are ignored (still).
 
@@ -467,3 +481,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Description 1rem (16px) instead of 1.125rem on mobile, tablet and desktop (`.image-collage .image-collage-description`); Description size Regular (`text-regular`) and the Navy background on desktop (`bg-navy`) still set 1.125rem, Large 1.5rem | fix/imagecollage-font-fix | 12 November 2026 |
 | Not recorded | Block breakpoints mobile <= 640px, tablet 641-1023px, desktop >= 1024px instead of < 600 / 600-1199 / >= 1200px (KB-D-080, Proposed); CTA hover and keyboard focus states (default: white with dark text; Background White, Blue, Translucent: their own), which the CTA rules had overridden; from 1024px to about 1175px the desktop slots 3 and 7 end 1rem before the text column instead of reaching behind it (1440px unchanged) | feature/image-collage | 3 December 2026 |
 | Not recorded | Image animation (Style tab): Disable animation (default; the images were always floating before), Enable animation (the zig-zag float), Zig-zag animation + parallax movement, Parallax movement (CSS scroll-driven, not in Firefox); a pause / play button for the float (WCAG 2.2.2, `createAnimationToggle` now exported by `decorators/animation-decorator.js`); nothing moves in Universal Editor edit mode; reduced motion now really stops the float (its rule was less specific than the float's) | feature/image-collage | 3 December 2026 |
+| Not recorded | Image animation timing per image from the design's image inventory: parallax depth as a share of 4rem each way (0.10 to 0.90), float duration 9.0s to 12.6s and delay 0s to -6.9s per slot (were 7s / 8s and 1.5 to 4rem); the inventory's image order recorded for authors | feature/image-collage | 3 December 2026 |

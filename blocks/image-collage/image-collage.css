@@ -16,6 +16,7 @@
     --image-collage-button-color: #f3f3f3;
     --image-collage-button-bg: rgb(12 12 13 / 90%);
     --image-collage-button-border: #f3f3f3;
+    --image-collage-parallax-max: 4rem; /* each way, for a parallax depth of 1 */
 
     position: relative;
     isolation: isolate;
@@ -299,56 +300,79 @@
  * The float moves `transform`, the parallax `translate`, so the two add up. The parallax is a
  * scroll-driven animation on the block's view timeline (no script): from the block entering the
  * viewport to it leaving, each image moves from its depth below its Figma position to its depth
- * above it, at its Figma position when the block is centred; fainter images move less. Without
+ * above it, at its Figma position when the block is centred. Its depth is a share (0 to 1) of
+ * --image-collage-parallax-max (4rem each way): 0.9 moves 3.6rem, 0.1 moves 0.4rem. Without
  * scroll-driven animations (Firefox) there is no parallax: decorative, so no fallback.
  * Defined for no motion preference only: reduced motion moves nothing. Universal Editor edit
  * mode moves nothing either (end of file); images-paused (the pause / play button) stops both.
  */
 
-/* per image: the float's start in its cycle and the parallax depth */
+/*
+ * Per image (the design's image inventory and animation settings; the image of the design in
+ * the comment, authored as the Collage image items in this order): the parallax depth (share of
+ * --image-collage-parallax-max), the float's duration and its start in its cycle
+ */
 .image-collage .image-collage-item:nth-child(1) {
+    /* people-04.png */
+    --image-collage-depth: 0.75;
+    --image-collage-duration: 9s;
     --image-collage-delay: 0s;
-    --image-collage-depth: 4rem;
 }
 
 .image-collage .image-collage-item:nth-child(2) {
-    --image-collage-delay: -1s;
-    --image-collage-depth: 3rem;
+    /* career-02.png */
+    --image-collage-depth: 0.2;
+    --image-collage-duration: 10.7s;
+    --image-collage-delay: -2.3s;
 }
 
 .image-collage .image-collage-item:nth-child(3) {
-    --image-collage-delay: -2.5s;
-    --image-collage-depth: 2.5rem;
+    /* career-03.png */
+    --image-collage-depth: 0.9;
+    --image-collage-duration: 12.4s;
+    --image-collage-delay: -4.6s;
 }
 
 .image-collage .image-collage-item:nth-child(4) {
-    --image-collage-delay: -4s;
-    --image-collage-depth: 3.5rem;
+    /* career-04.png */
+    --image-collage-depth: 0.5;
+    --image-collage-duration: 9.1s;
+    --image-collage-delay: -6.9s;
 }
 
 .image-collage .image-collage-item:nth-child(5) {
-    --image-collage-delay: -1.75s;
-    --image-collage-depth: 1.5rem;
+    /* career-05.png */
+    --image-collage-depth: 0.1;
+    --image-collage-duration: 10.8s;
+    --image-collage-delay: -2.2s;
 }
 
 .image-collage .image-collage-item:nth-child(6) {
-    --image-collage-delay: -3.25s;
-    --image-collage-depth: 2rem;
+    /* career-02.png */
+    --image-collage-depth: 0.35;
+    --image-collage-duration: 12.5s;
+    --image-collage-delay: -4.5s;
 }
 
 .image-collage .image-collage-item:nth-child(7) {
-    --image-collage-delay: -5s;
-    --image-collage-depth: 4rem;
+    /* career-03.png */
+    --image-collage-depth: 0.6;
+    --image-collage-duration: 9.2s;
+    --image-collage-delay: -6.8s;
 }
 
 .image-collage .image-collage-item:nth-child(8) {
-    --image-collage-delay: -2s;
-    --image-collage-depth: 3rem;
+    /* career-08.png */
+    --image-collage-depth: 0.15;
+    --image-collage-duration: 10.9s;
+    --image-collage-delay: -2.1s;
 }
 
 .image-collage .image-collage-item:nth-child(9) {
-    --image-collage-delay: -4.5s;
-    --image-collage-depth: 2.5rem;
+    /* career-09.png */
+    --image-collage-depth: 0.85;
+    --image-collage-duration: 12.6s;
+    --image-collage-delay: -4.4s;
 }
 
 @keyframes image-collage-zig {
@@ -375,11 +399,11 @@
 
 @keyframes image-collage-parallax {
     from {
-        translate: 0 var(--image-collage-depth);
+        translate: 0 calc(var(--image-collage-depth) * var(--image-collage-parallax-max));
     }
 
     to {
-        translate: 0 calc(-1 * var(--image-collage-depth));
+        translate: 0 calc(-1 * var(--image-collage-depth) * var(--image-collage-parallax-max));
     }
 }
 
@@ -390,11 +414,11 @@
     }
 
     .image-collage:is(.images-float, .images-zigzag-parallax) .image-collage-item:nth-child(odd) {
-        animation: image-collage-zig 7s ease-in-out var(--image-collage-delay) infinite;
+        animation: image-collage-zig var(--image-collage-duration) ease-in-out var(--image-collage-delay) infinite;
     }
 
     .image-collage:is(.images-float, .images-zigzag-parallax) .image-collage-item:nth-child(even) {
-        animation: image-collage-zag 8s ease-in-out var(--image-collage-delay) infinite;
+        animation: image-collage-zag var(--image-collage-duration) ease-in-out var(--image-collage-delay) infinite;
     }
 
     /* the parallax: animation-timeline after the shorthand, which would reset it */
@@ -410,14 +434,14 @@
 
         .image-collage.images-zigzag-parallax .image-collage-item:nth-child(odd) {
             animation:
-                image-collage-zig 7s ease-in-out var(--image-collage-delay) infinite,
+                image-collage-zig var(--image-collage-duration) ease-in-out var(--image-collage-delay) infinite,
                 image-collage-parallax linear both;
             animation-timeline: auto, --image-collage;
         }
 
         .image-collage.images-zigzag-parallax .image-collage-item:nth-child(even) {
             animation:
-                image-collage-zag 8s ease-in-out var(--image-collage-delay) infinite,
+                image-collage-zag var(--image-collage-duration) ease-in-out var(--image-collage-delay) infinite,
                 image-collage-parallax linear both;
             animation-timeline: auto, --image-collage;
         }
