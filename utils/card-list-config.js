@@ -14,6 +14,12 @@ export const DATE_FORMATS = ['dd-mmm-yy', 'dd-mm-yyyy', 'mm-dd-yyyy', 'mmm-d-yyy
   'do-mmmm-yyyy'];
 export const HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
 export const BREAKPOINTS = ['desktop', 'tablet', 'mobile'];
+/**
+ * The List and Cards' own breakpoints (decision log KB-D-080, Proposed): mobile up to 640px,
+ * tablet 641-1023px, desktop 1024px and wider: the min-width (px) of tablet and desktop, as
+ * styles/card-list.css lays the cards out (the rest of the site steps at 600 / 1200px)
+ */
+export const CARD_LIST_BREAKPOINTS = Object.freeze({ tablet: 641, desktop: 1024 });
 // carousel: a horizontal scroll of Columns cards per view, previous / next on the images
 export const DISPLAY_MODES = ['grid', 'horizontal-scroll', 'carousel'];
 export const STYLE_OPTIONS = ['stat-compact', 'dividers', 'header-center', 'impact-cards'];

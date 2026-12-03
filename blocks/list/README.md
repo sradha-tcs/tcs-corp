@@ -620,21 +620,21 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `source` 
 | Show content type | `showContentLabel` | boolean | No | `true` | on / off | Image cards: the content type of the card's page (e.g. Case Study): its content type tag below the image and its content-type label next to the date. Off: image cards without either (the other tags and the date stay); the page metadata and the other card styles don't change. Shown when `displayAsTeaser` is `true` and `cardStyle` is `image` or `cardStyle` is `mixed`. | — |
 | Show call to action | `showCta` | boolean | No | `true` | on / off | Child pages with Card style Panel: the Explore call to action on every card. Not shown for other sources or card styles (their cards keep their call to action; Fixed list: each List Item's Show Action Label). Shown when `source` is `parent` and `displayAsTeaser` is `true` and `cardStyle` is `panel`. | false |
 | Image loading | `imageLoading` | select | No | `lazy` | Lazy (`lazy`), Eager (first screen) (`eager`) | — | — |
-| Desktop display | `desktopMode` | select | No | `grid` | Grid (`grid`), Horizontal scroll (`horizontal-scroll`), Carousel (buttons on the cards) (`carousel`) | Grid, horizontal scroll or carousel on desktop (1200px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card. | horizontal-scroll |
+| Desktop display | `desktopMode` | select | No | `grid` | Grid (`grid`), Horizontal scroll (`horizontal-scroll`), Carousel (buttons on the cards) (`carousel`) | Grid, horizontal scroll or carousel on desktop (1024px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card. | horizontal-scroll |
 | Desktop columns | `desktopColumns` | number | No | `4` | — | Shown when `desktopMode` is `grid` or `desktopMode` is `carousel`. | 3 |
 | Desktop gap (px) | `desktopGap` | number | No | `24` | — | Space between the cards. | — |
 | Desktop items visible | `desktopVisible` | number | No | `4.2` | — | Cards in view, e.g. 4.2 shows 4 and a part of the next one. Shown when `desktopMode` is `horizontal-scroll`. | 4.2 |
 | Desktop card width (px) | `desktopCardWidth` | number | No | `0` | — | A fixed card width (120 or more); 0 uses Items visible. Shown when `desktopMode` is `horizontal-scroll`. | 320 |
 | Previous / next buttons on desktop | `desktopControls` | boolean | No | `false` | on / off | Shown when `desktopMode` is `horizontal-scroll`. | true |
 | Scroll indicator on desktop | `desktopIndicator` | boolean | No | `false` | on / off | Shown when `desktopMode` is `horizontal-scroll`. | true |
-| Tablet display | `tabletMode` | select | No | `grid` | Grid (`grid`), Horizontal scroll (`horizontal-scroll`), Carousel (buttons on the cards) (`carousel`) | Grid, horizontal scroll or carousel on tablet (600 to 1199px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card. | horizontal-scroll |
+| Tablet display | `tabletMode` | select | No | `grid` | Grid (`grid`), Horizontal scroll (`horizontal-scroll`), Carousel (buttons on the cards) (`carousel`) | Grid, horizontal scroll or carousel on tablet (641 to 1023px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card. | horizontal-scroll |
 | Tablet columns | `tabletColumns` | number | No | `4` | — | Shown when `tabletMode` is `grid` or `tabletMode` is `carousel`. | 3 |
 | Tablet gap (px) | `tabletGap` | number | No | `24` | — | Space between the cards. | — |
 | Tablet items visible | `tabletVisible` | number | No | `3.3` | — | Cards in view, e.g. 4.2 shows 4 and a part of the next one. Shown when `tabletMode` is `horizontal-scroll`. | 2.3 |
 | Tablet card width (px) | `tabletCardWidth` | number | No | `0` | — | A fixed card width (120 or more); 0 uses Items visible. Shown when `tabletMode` is `horizontal-scroll`. | — |
 | Previous / next buttons on tablet | `tabletControls` | boolean | No | `false` | on / off | Shown when `tabletMode` is `horizontal-scroll`. | — |
 | Scroll indicator on tablet | `tabletIndicator` | boolean | No | `false` | on / off | Shown when `tabletMode` is `horizontal-scroll`. | — |
-| Mobile display | `mobileMode` | select | No | `grid` | Grid (`grid`), Horizontal scroll (`horizontal-scroll`), Carousel (buttons on the cards) (`carousel`) | Grid, horizontal scroll or carousel on mobile (up to 599px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card. | horizontal-scroll |
+| Mobile display | `mobileMode` | select | No | `grid` | Grid (`grid`), Horizontal scroll (`horizontal-scroll`), Carousel (buttons on the cards) (`carousel`) | Grid, horizontal scroll or carousel on mobile (up to 640px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card. | horizontal-scroll |
 | Mobile columns | `mobileColumns` | number | No | `1` | — | Shown when `mobileMode` is `grid` or `mobileMode` is `carousel`. | 1 |
 | Mobile gap (px) | `mobileGap` | number | No | `16` | — | Space between the cards. | — |
 | Mobile items visible | `mobileVisible` | number | No | `1.2` | — | Cards in view, e.g. 4.2 shows 4 and a part of the next one. Shown when `mobileMode` is `horizontal-scroll`. | 1.2 |
@@ -887,7 +887,7 @@ C = Published list at 402px with the indicator
 
 | Callout | Field | Value | Reason | Expected result |
 |---|---|---|---|---|
-| A | Desktop display / Desktop columns | Grid / 3 | Three cards per row | 3-column grid at 1200px and wider |
+| A | Desktop display / Desktop columns | Grid / 3 | Three cards per row | 3-column grid at 1024px and wider |
 | B | Mobile display / Mobile items visible / Scroll indicator on mobile | Horizontal scroll / 1.2 / on | Swipeable rail | One card and part of the next, progress bar below |
 
 Action: set the layout, switch to Preview, publish the page. Validation: check 402, 1024 and 1440px widths, keyboard scrolling and the links. Common mistake: a page missing from a source list was not published or not reindexed; resolution: publish it and reindex.
@@ -949,7 +949,7 @@ The first card becomes a full-width spotlight above the others (`feature-first` 
 
 **Show author on feature card** (`featureShowAuthor`, on by default; shown in the dialog only while Display as teaser and First card as feature are on) decides whether the feature card shows that lockup. Off: the feature card has no author (a clean hero layout) and the Authors sheet isn't loaded; the page's `author-id` and the other cards don't change (they never show an author), nor does the author elsewhere (Page Header, other Lists). Lists authored before have no value and show the author, as before. The Cards block has no authors, so it has no such option.
 
-**Feature card kicker and type (18 November 2026, Figma "Insights & Opinions", node 5673-18712).** The line above the feature card's title is its **Eyebrow** (List Item or page `eyebrow`, with Show eyebrow and the item's own toggle) in place of its tags, as on image cards; without an eyebrow it shows the tags; the reading time follows (Show tags). The author lockup needs the linked page's `author-id` and a row in the Authors sheet; its photo comes from the sheet's `image` column (without one the lockup has no photo). The author name and role are 1rem / 22px at every width (40px avatar). From 1200px the image cards of a List with a feature card (`feature-first`) keep the tablet type, title 1.25rem / 28px and description 0.875rem / 20px, as in that Figma frame; other Lists keep 1.5rem and 1rem.
+**Feature card kicker and type (18 November 2026, Figma "Insights & Opinions", node 5673-18712).** The line above the feature card's title is its **Eyebrow** (List Item or page `eyebrow`, with Show eyebrow and the item's own toggle) in place of its tags, as on image cards; without an eyebrow it shows the tags; the reading time follows (Show tags). The author lockup needs the linked page's `author-id` and a row in the Authors sheet; its photo comes from the sheet's `image` column (without one the lockup has no photo). The author name and role are 1rem / 22px at every width (40px avatar). From 1024px the image cards of a List with a feature card (`feature-first`) keep the tablet type, title 1.25rem / 28px and description 0.875rem / 20px, as in that Figma frame; other Lists keep 1.5rem and 1rem.
 
 ```text
 [Screenshot Placeholder]
@@ -1034,7 +1034,7 @@ Scenario: an insights hub shows its three newest AI insights as a rail on mobile
 | Desktop / Tablet / Mobile display | Grid 3 / Grid 3 / Horizontal scroll 1.2 with indicator | Rail only on phones |
 | When there are no items | Show the fallback items, with two List Items | Never an empty section |
 
-Steps: add the List to the section, fill the Content tab, set the Display tab, add two fallback List Items, publish. Expected output: three image cards newest first, linked to their redirect targets; with no match the two fallback cards. Responsive: 3 columns at 600px and wider, a rail with indicator below 600px. Accessibility: the region is labelled by the title, card titles are h3. Data layer: `list-1` (or the Anchor ID) with `xdm:listSource` `tags` and `xdm:variant` `image`, three item entries, `cmp:click` on card clicks. Personalization: none; the same list for every visitor.
+Steps: add the List to the section, fill the Content tab, set the Display tab, add two fallback List Items, publish. Expected output: three image cards newest first, linked to their redirect targets; with no match the two fallback cards. Responsive: 3 columns at 641px and wider, a rail with indicator up to 640px. Accessibility: the region is labelled by the title, card titles are h3. Data layer: `list-1` (or the Anchor ID) with `xdm:listSource` `tags` and `xdm:variant` `image`, three item entries, `cmp:click` on card clicks. Personalization: none; the same list for every visitor.
 
 Pre-publish checklist:
 
@@ -1098,13 +1098,13 @@ This block does not currently expose verified personalization behavior. There is
 
 ## Responsive Behavior
 
-Breakpoints from `styles/card-list.css`: mobile below 600px, tablet 600–1199px, desktop 1200px and wider (Figma frames 402 / 1024 / 1440); 900px only steps the type sizes.
+Breakpoints from `styles/card-list.css` (`CARD_LIST_BREAKPOINTS`, `utils/card-list-config.js`): mobile up to 640px, tablet 641–1023px, desktop 1024px and wider (Figma frames 402 / 1024 / 1440); 900px only steps the card padding and image sizes. These are the List and Cards' own breakpoints (decision log KB-D-080, Proposed): the rest of the site, including the section gutters and the heading sizes, still steps at 600 / 900 / 1200px.
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 |---|---|---|---|
-| Mobile (< 600px) | Mobile display: grid (default 1 column, gap 16) or scroller (default 1.2 visible, indicator on) | Image ratio kept; responsive image sources | Swipe (unless swipe off), indicator, optional buttons |
-| Tablet (600–1199px) | Tablet display: grid (default 4 columns, gap 24) or scroller (default 3.3 visible) | Same | Swipe, drag, keyboard, optional buttons and indicator |
-| Desktop (>= 1200px) | Desktop display: grid (default 4 columns, gap 24) or scroller (default 4.2 visible); the header CTA sits on the right of the title (a wrapping flex row: it moves below when there is no room) | Same | Drag, keyboard, optional buttons and indicator |
+| Mobile (<= 640px) | Mobile display: grid (default 1 column, gap 16) or scroller (default 1.2 visible, indicator on) | Image ratio kept; responsive image sources | Swipe (unless swipe off), indicator, optional buttons |
+| Tablet (641–1023px) | Tablet display: grid (default 4 columns, gap 24) or scroller (default 3.3 visible) | Same | Swipe, drag, keyboard, optional buttons and indicator |
+| Desktop (>= 1024px) | Desktop display: grid (default 4 columns, gap 24) or scroller (default 4.2 visible); the header CTA sits on the right of the title (a wrapping flex row: it moves below when there is no room) | Same | Drag, keyboard, optional buttons and indicator |
 
 The layout is CSS only (`{bp}-grid` / `{bp}-scroll` classes, `--list-columns-*`, `--list-gap-*`, `--list-visible-*`, `--list-card-width-*` custom properties, scroll snap), so lists scroll without JavaScript; the scroller decorator adds buttons, indicator, drag and keyboard only where a breakpoint scrolls and the cards don't fit, and recalculates on resize (ResizeObserver).
 
@@ -1203,7 +1203,7 @@ decorate(block)
 - **New dialog field or value:** add it to `blocks/list/_list.json` (or to the shared groups in `models/_card-list.json` for List and Cards), run `npm run build:json` and `npm run lint`. Avoid names ending in Text, Title, Type, Alt or MimeType (they collapse into their base field), don't use grouped `prefix_name` fields in this key-value block, and add no sample content to templates.
 - **New List Item field:** append it to the model and to `ITEM_LAYOUT` (at the end, so rows rendered before still read via `itemLayoutFor`), add a matcher in `ITEM_MATCHERS` (`list.js`) and update `test/list` (the layout is checked against `_list.json`).
 - **Map it to rendering:** presentation options in `normalizePresentation` (`utils/card-list-config.js`) and the card list decorator, for both blocks; data options in `normalizeConfig`.
-- **New card kind:** `kindOf()` and `renderCard()`, styles in `styles/card-list.css` (mobile first, rem, 600 / 900 / 1200px).
+- **New card kind:** `kindOf()` and `renderCard()`, styles in `styles/card-list.css` (mobile first, rem, 641 / 900 / 1024px for the List and Cards, KB-D-080).
 - **New data source:** a `resolve…()` returning index pages or cards, added to `buildCards()`; new metadata: `PAGE_MAPPING` and a column in `helix-query.yaml`.
 - **Accessibility and data layer:** keep one link per card and the region label; describe new interactions with `data-cmp-interaction`, don't push clicks from the block.
 - **Tests and docs:** `npm test`; add a block library example; update this README (`npm run build:docs` for the generated sections); `npm run build:modules` after changing imports.
@@ -1361,3 +1361,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Header CTA with CTA style Text link (e.g. See all, `.list-cta-slot .button.tertiary`): 0.875rem (`--label-font-size`, 14px) medium at every width (Figma "Carousel · 4 columns"); card links and the header's buttons unchanged | Branch fix/list-header-cta-type | 20 November 2026 |
 | Not recorded | Desktop / Tablet / Mobile display Carousel: Columns whole cards per view, previous / next on the image (brand blue, grey at the first and last card), shared with Cards | Branch feature/list-image-carousel | 20 November 2026 |
 | — | Call-to-action links keep the new-tab hint in their accessible name | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
+| Not recorded | List and Cards breakpoints 640 / 1024px: mobile up to 640px, tablet 641–1023px, desktop 1024px and wider (were 600 / 1200px) in `styles/card-list.css`, `blocks/list/list.css`, `blocks/cards/cards.css`, the decorator's skeleton and image sources (`CARD_LIST_BREAKPOINTS`) and the Desktop / Tablet / Mobile display help texts; 900px unchanged; the section gutters around the block keep 600 / 1200px | KB-D-080 (Proposed), branch feature/tarun | 2 December 2026 |

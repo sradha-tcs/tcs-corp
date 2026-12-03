@@ -18,13 +18,13 @@
   letter-spacing: calc(-0.03 * var(--cards-h1-size));
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .cards.card-list h1.list-title {
     --cards-h1-size: 2.5rem;
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .cards.card-list h1.list-title {
     --cards-h1-size: 3rem;
   }

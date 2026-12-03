@@ -3,9 +3,11 @@
  * List and Cards blocks (imported by their block CSS; markup from
  * decorators/card-list-decorator.js). A header (title, description, CTA), then cards (image,
  * panel, report, statistic, feature) or rows of links, in a grid or a horizontal scroller
- * chosen per breakpoint: mobile (< 600px), tablet (600-1199px), desktop (>= 1200px), with the
+ * chosen per breakpoint: mobile (<= 640px), tablet (641-1023px), desktop (>= 1024px), with the
  * classes {breakpoint}-grid / -scroll, -controls, -indicator and the custom properties
  * --list-{columns,gap,visible,card-width}-{breakpoint} set by the decorator.
+ * These breakpoints are the List and Cards' own (decision log KB-D-080, Proposed); the rest of
+ * the site, the section gutters included, steps at 600 / 900 / 1200px.
  * The type scale follows the Figma frames (the site's type tokens step at 900px); colours,
  * spacing and radii are site tokens.
  */
@@ -474,8 +476,8 @@
   color: var(--list-card-kicker, var(--list-card-muted));
 }
 
-/* panel cards on mobile: the kicker and meta at 0.875rem (14px), the size from 600px up */
-@media (width < 600px) {
+/* panel cards on mobile: the kicker and meta at 0.875rem (14px), the size from 641px up */
+@media (width <= 640px) {
   .card-list .list-card-panel {
     --list-kicker-size: 0.875rem;
     --list-meta-size: 0.875rem;
@@ -505,7 +507,7 @@
 
 /*
  * report cards' type (Figma): title 2rem / 600 / 1.1 (32px) at every width; description 500 / 1.2,
- * 0.875rem (14px) on mobile and 1rem (16px) from 600px up; kicker and call to action 0.875rem
+ * 0.875rem (14px) on mobile and 1rem (16px) from 641px up; kicker and call to action 0.875rem
  * (14px) at every width; long words wrap in narrow cards
  */
 .card-list .list-card-report .list-card-title {
@@ -526,7 +528,7 @@
   --button-font-size: 0.875rem;
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .card-list .list-card-report {
     --list-report-text-size: 1rem;
   }
@@ -610,7 +612,7 @@
  * (20px / 32px) on desktop in rows of one to three cards; four or more per row keep 1rem
  * ("Collection Section")
  */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .card-list:is(.desktop-columns-1, .desktop-columns-2, .desktop-columns-3) .list-card-stat .list-card-description {
     --list-stat-text-size: 1.25rem;
 
@@ -619,11 +621,11 @@
 }
 
 /*
- * the same rows of one to three statistic cards below 1200px (Figma tablet "Content Section",
+ * the same rows of one to three statistic cards below 1024px (Figma tablet "Content Section",
  * 1024 frame; its mobile frame is unfinished, so mobile follows tablet): 1.5rem padding (and the
  * 1.5rem gaps), the description 1.125rem / 1.611 (18px / 29px); the title keeps its Title size
  */
-@media (width < 1200px) {
+@media (width < 1024px) {
   .card-list:is(.desktop-columns-1, .desktop-columns-2, .desktop-columns-3) .list-card-stat {
     --list-card-padding: var(--space-600);
   }
@@ -1004,7 +1006,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 }
 
 /* tablet (Figma 1024 frames) */
-@media (width >= 600px) {
+@media (width > 640px) {
   .card-list {
     --list-columns: var(--list-columns-tablet, 4);
     --list-gap: var(--list-gap-tablet, 1.5rem);
@@ -1124,7 +1126,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 }
 
 /* desktop (Figma 1440 frames) */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .card-list {
     --list-columns: var(--list-columns-desktop, 4);
     --list-gap: var(--list-gap-desktop, 1.5rem);
@@ -1247,7 +1249,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   container-type: inline-size;
 }
 
-@media (width < 600px) {
+@media (width <= 640px) {
   .card-list.mobile-carousel .list-nav {
     position: absolute;
     inset-inline: 0;
@@ -1310,7 +1312,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   }
 }
 
-@media (600px <= width < 1200px) {
+@media (640px < width < 1024px) {
   .card-list.tablet-carousel .list-nav {
     position: absolute;
     inset-inline: 0;
@@ -1373,7 +1375,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .card-list.desktop-carousel .list-nav {
     position: absolute;
     inset-inline: 0;
@@ -1489,7 +1491,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 }
 
 /* the heading closer to the cards than the lists' 5rem (Figma: 3rem) */
-@media (width >= 600px) {
+@media (width > 640px) {
   .card-list.impact-cards {
     gap: var(--space-1200);
   }
@@ -1614,7 +1616,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   color: var(--color-text-secondary);
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .card-list.impact-cards {
     --list-card-title-size: 1.5rem;
     --list-card-title-line: 1.3;
@@ -1622,11 +1624,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 }
 
 /*
- * Lists with a feature card (Feature first, Figma "Insights & Opinions" 1440 frame): from 1200px
+ * Lists with a feature card (Feature first, Figma "Insights & Opinions" 1440 frame): from 1024px
  * the image cards under the feature keep the tablet type, title 1.25rem / 1.4 (20px / 28px) and
  * description 0.875rem / 1.4286 (14px / 20px); other lists keep the desktop sizes
  */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .card-list.feature-first .list-card-image {
     --list-card-title-size: 1.25rem;
     --list-card-title-line: 1.4;

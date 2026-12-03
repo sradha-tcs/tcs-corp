@@ -4,8 +4,9 @@
  * and look the same (styles/card-list.css, imported by their block CSS):
  * - a header: title, description and a call to action
  * - image, panel, report and statistic cards, a feature card, or rows of links
- * - grid or horizontal scroll per breakpoint (desktop >= 1200px, tablet 600-1199px, mobile),
- *   with previous / next buttons, a scroll indicator, drag and keyboard (scroller decorator)
+ * - grid or horizontal scroll per breakpoint (the List and Cards' own, CARD_LIST_BREAKPOINTS:
+ *   desktop >= 1024px, tablet 641-1023px, mobile <= 640px), with previous / next buttons, a
+ *   scroll indicator, drag and keyboard (scroller decorator)
  * - the data layer state of the list and its cards (clicks: the data layer decorator)
  * The settings are utils/card-list-config.js (normalizePresentation); a card is the card
  * model of blocks/list/README.md (title, description or body, image, eyebrow, tags, date, ...).
@@ -24,14 +25,15 @@ import { moveInstrumentation } from '../scripts/scripts.js';
 import { pushComponents } from '../utils/analytics.js';
 import { readButtonOptions } from '../utils/buttons.js';
 import {
-  BREAKPOINTS, HEADINGS, kindOf, showsCta, themeOf, visibleTags,
+  BREAKPOINTS, CARD_LIST_BREAKPOINTS, HEADINGS, kindOf, showsCta, themeOf, visibleTags,
 } from '../utils/card-list-config.js';
 import { uniqueId } from '../utils/ids.js';
 import { textOf } from '../utils/properties.js';
 import { currentBreakpoint } from '../utils/viewport.js';
 
 const MAX_CARD_TAGS = 3;
-const IMAGE_BREAKPOINTS = [{ media: '(min-width: 600px)', width: '750' }, { width: '600' }];
+// the tablet / desktop image from the List and Cards' tablet breakpoint (styles/card-list.css)
+const IMAGE_BREAKPOINTS = [{ media: `(min-width: ${CARD_LIST_BREAKPOINTS.tablet}px)`, width: '750' }, { width: '600' }];
 const FEATURE_BREAKPOINTS = [{ media: '(min-width: 900px)', width: '1600' }, { width: '750' }];
 
 const element = (tagName, className, content) => {
@@ -525,7 +527,8 @@ export function buildCardListSkeleton(config, { title, count = Infinity }) {
     header.append(bone('title'));
     root.append(header);
   }
-  const r = config.responsive[currentBreakpoint()];
+  // the List and Cards' breakpoints, as their CSS lays the cards out
+  const r = config.responsive[currentBreakpoint(CARD_LIST_BREAKPOINTS)];
   const rows = r.columns === 1 ? 2 : 1;
   const shown = r.mode !== 'grid' ? Math.ceil(r.visible) : r.columns * rows;
   const total = Math.max(1, Math.min(shown, count, config.maxItems ?? Infinity));

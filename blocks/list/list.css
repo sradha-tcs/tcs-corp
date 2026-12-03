@@ -10,7 +10,7 @@
 }
 
 /* Only reduce the feature-to-cards gap; keep the shared header and navigation gaps. */
-@media (width >= 600px) {
+@media (width > 640px) {
   .list.card-list > .list-header + :is(.list-feature, .list-scroller, .list-stage) {
     margin-block-start: calc(var(--space-1000) - var(--space-2000));
   }
@@ -21,18 +21,19 @@
 }
 
 /* Panel card CTA (e.g. Explore) on mobile: : the mobile Figma scale is smaller than the global button size. */
-@media (width < 600px) {
+@media (width <= 640px) {
   .list.card-list .list-card-panel .list-card-action .button {
     --button-font-size: 0.75rem;
   }
 }
 
 /*
- * The global H2 token steps up at 900px, before the List's tablet range ends at 1200px.
- * Keep the List section heading on the 1024px Figma size through the tablet range; the
- * global H2 rule uses this scoped token for font-size and letter-spacing.
+ * The global H2 token steps up at 900px, before the List's tablet range ends at 1023px
+ * (List and Cards breakpoints 640 / 1024px, KB-D-080). Keep the List section heading on the
+ * Figma tablet size through the tablet range; the global H2 rule uses this scoped token for
+ * font-size and letter-spacing.
  */
-@media (width >= 600px) and (width < 1200px) {
+@media (640px < width < 1024px) {
   .list.card-list h2.list-title {
     --heading-font-size-xl: 2rem;
 

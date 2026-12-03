@@ -209,7 +209,9 @@ There is no global column grid token. Grids are per block:
 | Desktop | `@media (width >= 900px)` | Display / heading / body sizes, section spacing (18 queries) |
 | Large desktop | `@media (width >= 1200px)` | Section gutter and spacing, desktop header (logo bar, `--nav-height: 7.75rem`) (18 queries) |
 
-`utils/viewport.js` `currentBreakpoint()` reports mobile (< 600px), tablet (600–1199px) and desktop (>= 1200px); the header switches to its desktop logo bar at 1200px (`matchMedia('(min-width: 1200px)')` in `blocks/header/header.js`). A few block rules use ranges (`width < 600px`, `600px <= width < 1200px`).
+**Exception: List and Cards (KB-D-080, Proposed, 2 December 2026).** The card list (`styles/card-list.css`, `blocks/list/list.css`, `blocks/cards/cards.css`) uses its own breakpoints: mobile up to 640px (`width <= 640px`), tablet 641–1023px (`width > 640px`, `640px < width < 1024px`), desktop 1024px and wider (`width >= 1024px`); its 900px step (card padding, feature images) stays. `CARD_LIST_BREAKPOINTS` (`utils/card-list-config.js`) gives the same values to the card list decorator (skeleton, image sources). The section gutters and heading sizes around the blocks keep the site's 600 / 900 / 1200px.
+
+`utils/viewport.js` `currentBreakpoint()` reports mobile (< 600px), tablet (600–1199px) and desktop (>= 1200px), or a block's own breakpoints when it passes them (`{ tablet, desktop }`, the List and Cards'); the header switches to its desktop logo bar at 1200px (`matchMedia('(min-width: 1200px)')` in `blocks/header/header.js`). A few block rules use ranges (`width < 600px`, `600px <= width < 1200px`).
 
 ## Responsive strategy
 
