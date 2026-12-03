@@ -822,9 +822,9 @@
 
 /* rows of links (Figma variation 5): eyebrow and tag, a large title, an arrow */
 .card-list .list-row {
-  /* hover (design system News List): 320ms, the background tint #edf3fa (no site token) */
+  /* hover (design system News List): 320ms, the background tint --color-bg-secondary (#f5f5f5) */
   --list-row-motion: 320ms cubic-bezier(0.22, 0.72, 0.2, 1);
-  --list-row-hover-bg: #edf3fa;
+  --list-row-hover-bg: var(--color-bg-secondary);
 
   position: relative;
   display: grid;
@@ -877,7 +877,8 @@
 
 /*
  * hover or focus anywhere on a linked row (design system News List): the row's background tints
- * #edf3fa, the kicker, title and date slide 0.625rem (10px) to the right and the arrow turns
+ * --color-bg-secondary (#f5f5f5; the same colour as a Grey section, where it doesn't show), the
+ * kicker, title and date slide 0.625rem (10px) to the right and the arrow turns
  * -45deg and darkens (below), 320ms; the colours of the text don't change, nothing moves the
  * layout (background and transform only). The title's text slides in its own box
  * (.list-row-title-text): its link, whose overlay covers the row, stays in place.
