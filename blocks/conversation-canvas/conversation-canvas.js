@@ -468,6 +468,14 @@ function buildSearchForm(config, id) {
   // the rotating prompt back
   const focusPrompt = t('canvasFocusPrompt', 'Type your question...');
   input.addEventListener('focus', () => { input.placeholder = focusPrompt; });
+  // a click anywhere on the bar (its padding around the 30px field) puts the cursor in the field,
+  // so the bar is in use at once (a floating bar takes its full width again); the field, the mic
+  // and the submit button handle their own clicks
+  form.addEventListener('pointerdown', (event) => {
+    if (event.target !== form) return;
+    event.preventDefault();
+    input.focus();
+  });
   input.addEventListener('blur', () => { input.placeholder = placeholders[placeholderIndex]; });
 
   // the prompt rotates in the placeholder only (the label, the field's name, stays the same so
