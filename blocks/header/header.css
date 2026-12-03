@@ -1,7 +1,9 @@
 /*
  * TCS Header: Navigation Bar
- * Desktop & Tablet (>= 600px): TCS Logo on the left (nav-brand), TATA Logo on the right (nav-tools).
- * Mobile (< 600px): TCS & TATA logos grouped on the left, circular hamburger toggle on the right.
+ * The page gutter's devices (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px.
+ * Desktop & Tablet (>= 641px): TCS Logo on the left (nav-brand), TATA Logo on the right (nav-tools).
+ * Mobile (<= 640px): TCS & TATA logos grouped on the left, circular hamburger toggle on the right.
+ * Desktop (>= 1024px): the logo bar without the hamburger (blocks/tcs-header).
  */
 
 /* header and nav layout */
@@ -21,7 +23,7 @@ header .nav-wrapper {
   position: absolute;
 }
 
-@media (width < 600px) {
+@media (width <= 640px) {
   :where(html[data-header-position-mobile='sticky']) header .nav-wrapper {
     --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -35,7 +37,7 @@ header .nav-wrapper {
   }
 }
 
-@media (600px <= width < 1200px) {
+@media (641px <= width < 1024px) {
   :where(html[data-header-position-tablet='sticky']) header .nav-wrapper {
     --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -49,7 +51,7 @@ header .nav-wrapper {
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   :where(html[data-header-position-desktop='sticky']) header .nav-wrapper {
     --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -76,7 +78,7 @@ header nav {
   font-family: var(--body-font-family);
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   header nav {
     padding-inline: var(--space-2000);
   }
@@ -121,7 +123,7 @@ header nav .nav-tools img {
   height: var(--icon-size-s);
 }
 
-@media (width >= 600px) {
+@media (width >= 641px) {
   header nav .nav-brand img {
     height: 1.9165rem;
   }
@@ -131,7 +133,7 @@ header nav .nav-tools img {
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   header nav .nav-brand img {
     width: 9.125rem;
     height: 2.175rem;
@@ -143,10 +145,10 @@ header nav .nav-tools img {
 }
 
 /* ==========================================================================
-   Mobile Header Specifics (< 600px)
+   Mobile and Tablet Header Specifics (< 1024px)
    ========================================================================== */
 
-@media (width < 1200px) {
+@media (width < 1024px) {
   header nav {
     --header-brand-width: 7.0512rem;
 
