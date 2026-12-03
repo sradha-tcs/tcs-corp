@@ -654,10 +654,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
     height: var(--hero-fixed-height);
     min-height: var(--hero-fixed-height);
   }
-
-  .hero.variation-image-strip.align-bottom .hero-content {
-    padding-bottom: var(--space-1000); /* 40px */
-  }
  
   .hero .hero-content {
     display: flex;
@@ -665,6 +661,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
     align-items: var(--hero-align);
     width: 100%;
     max-width: var(--hero-content-max-width-tab);
+  }
+
+  .hero.variation-image-strip.align-bottom .hero-content {
+    padding-bottom: var(--space-1000); /* 40px */
   }
  
   .hero .hero-eyebrow {
@@ -756,10 +756,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
     --hero-min-height: 17.5rem;
     --hero-fixed-height: 17.5rem;
   }
-
-  .hero.variation-image-strip.align-bottom .hero-content {
-    padding-bottom: var(--space-600);
-  }
  
   .hero .hero-content {
     width: 100%;
@@ -767,6 +763,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
     height: auto;
     align-items: var(--hero-align);
     gap: var(--space-100);
+  }
+
+  .hero.variation-image-strip.align-bottom .hero-content {
+    padding-bottom: var(--space-600);
   }
  
   .hero .hero-eyebrow {

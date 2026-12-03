@@ -83,7 +83,6 @@ const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 // Hero Variation Image strip: the block class, and what the variation leaves out
 const IMAGE_STRIP = 'variation-image-strip';
 const IMAGE_STRIP_HIDDEN = '.hero-icon, .hero-eyebrow, .hero-description';
-const BLUR_START = 0;
 // Icon color values (the colours are in hero.css)
 const ICON_COLORS = ['icon-black', 'icon-white', 'icon-blue', 'icon-pale-blue'];
 
