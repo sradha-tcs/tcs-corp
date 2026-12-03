@@ -351,12 +351,12 @@ A = Layout
 B = BG Color
 C = Text alignment
 D = Vertical alignment
-E = Title weight
-F = Title color
-G = Description size (Desktop)
-H = Description size (Tablet)
-I = Description size (Mobile)
-J = Description weight
+E = Title weight (Desktop)
+F = Title weight (Tablet)
+G = Title weight (Mobile)
+H = Title color
+I = CTA Label Font weight (Desktop)
+J = CTA Label Font weight (Tablet)
 ```
 
 ```text
@@ -370,15 +370,15 @@ The Additional tab of the Teaser properties in Universal Editor, with the fields
 
 Annotations:
 A = Anchor ID
-B = Hide block
-C = Animation Type
-D = Motion Speed
-E = Animation Trigger
-F = Background animation
-G = Column gap
-H = Padding left
-I = Padding right
-J = Padding top
+B = Theme
+C = Hide block
+D = Animation Type
+E = Motion Speed
+F = Animation Trigger
+G = Background animation
+H = Column gap
+I = Padding left
+J = Padding right
 ```
 
 ```text
@@ -607,9 +607,9 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | Eyebrow | `eyebrow` | text | No | — | — | — | Industry focus |
 | Show Eyebrow | `showEyebrow` | boolean | No | `true` | on / off | — | false |
 | Title | `title` | text | No | — | — | — | Banking in Europe |
-| Title Type (Desktop) | `titleType` | select | No | `h2` | H1 (64px) (`h1`), H2 (48px) (`h2`), H3 (40px) (`h3`), H4 (28px) (`h4`), H5 (24px) (`h5`), H6 (20px) (`h6`), 2.25rem (36px) (`title-2.25rem`) | The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page. Delivered with `title` (field collapse). | h1 |
-| Title Type (Tablet) | `titleTypeTablet` | select | No | `h2` | H1 (40px) (`h1`), H2 (32px) (`h2`), H3 (28px) (`h3`), H4 (24px) (`h4`), H5 (18px) (`h5`), H6 (16px) (`h6`), 2.25rem (36px) (`title-2.25rem`) | The title's size from 600 to 1199px; the heading level (H1 to H6) stays the Title Type (Desktop)'s. | — |
-| Title Type (Mobile) | `titleTypeMobile` | select | No | `h2` | H1 (40px) (`h1`), H2 (32px) (`h2`), H3 (28px) (`h3`), H4 (24px) (`h4`), H5 (18px) (`h5`), H6 (16px) (`h6`), 2.25rem (36px) (`title-2.25rem`) | The title's size below 600px; the heading level (H1 to H6) stays the Title Type (Desktop)'s. | — |
+| Title Type (Desktop) | `titleType` | select | No | `h2` | H1 (64px) (`h1`), H2 (48px) (`h2`), H3 (40px) (`h3`), H4 (28px) (`h4`), H5 (24px) (`h5`), H6 (20px) (`h6`), 2.25rem (36px) (`title-2.25rem`), 3.125rem (50px) (`title-3.125rem`) | The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page. Delivered with `title` (field collapse). | h1 |
+| Title Type (Tablet) | `titleTypeTablet` | select | No | `h2` | H1 (40px) (`h1`), H2 (32px) (`h2`), H3 (28px) (`h3`), H4 (24px) (`h4`), H5 (18px) (`h5`), H6 (16px) (`h6`), 2.25rem (36px) (`title-2.25rem`), 3.125rem (50px) (`title-3.125rem`) | The title's size from 600 to 1199px; the heading level (H1 to H6) stays the Title Type (Desktop)'s. | — |
+| Title Type (Mobile) | `titleTypeMobile` | select | No | `h2` | H1 (40px) (`h1`), H2 (32px) (`h2`), H3 (28px) (`h3`), H4 (24px) (`h4`), H5 (18px) (`h5`), H6 (16px) (`h6`), 2.25rem (36px) (`title-2.25rem`), 3.125rem (50px) (`title-3.125rem`) | The title's size below 600px; the heading level (H1 to H6) stays the Title Type (Desktop)'s. | — |
 | Hide Title | `titleHidden` | boolean | No | `false` | on / off | The title stays available to screen readers. | true |
 | Description | `description` | richtext | No | "" | — | — | — |
 | Show Description | `showDescription` | boolean | No | `true` | on / off | — | false |
@@ -647,7 +647,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | Links (authored before Link items) › CTA Background | `ctaBackground` | select | No | "" | Style default (""), White (`button-bg-white`), Blue (`button-bg-blue`), Translucent white (`button-bg-translucent`) | Sets the background of this CTA button. Blue uses rgb(33 106 195). | — |
 | Links (authored before Link items) › CTA Shape | `ctaShape` | select | No | "" | Style default (""), Rectangle (`button-rectangle`) | Sets this CTA button's shape. Rectangle uses the grey-200 border. | — |
 | List arrow | `linkArrow` | select | No | "" | Right (""), Down right (`arrow-down-right`), None (`arrow-none`) | Right: the default arrows. Down right: the arrow of every link (List links, buttons, Text links) points down and right. None: List links without an arrow (buttons and Text links keep theirs). Links opening a new tab keep their own arrow. | arrow-down-right |
-| Link Arrow Color | `linkArrowColor` | select | No | "" | Default Color (""), Light Gray (`label-light-gray`) | Sets the link arrow color. | — |
+| Link Arrow Color | `linkArrowColor` | select | No | "" | Default Color (""), Light Gray (#E3E3E3) (`label-light-gray`) | Sets the link arrow color. | — |
 | Primary CTA Title | `primaryCtaText` | text | No | — | — | Shown when `multiLinks` is off or empty. Delivered with `primaryCta` (field collapse). | Read the outlook |
 | Primary CTA Link | `primaryCta` | aem-content | No | — | — | Shown when `multiLinks` is off or empty. | /design-block-master/en/dummy-pages/contact |
 | Primary CTA Link Type | `primaryCtaTarget` | select | No | "" | Default (""), Open in New Window (`new-window`) | Shown when `multiLinks` is off or empty. | — |
@@ -656,6 +656,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | Primary CTA Label Color | `primaryCtaLabelColor` | select | No | "" | Default Color (""), Soft Gray (`label-soft-gray`) | Sets the Primary CTA button label color. Shown when `multiLinks` is off or empty. | — |
 | Primary CTA Background | `primaryCtaBackground` | select | No | "" | Style default (""), White (`button-bg-white`), Blue (`button-bg-blue`), Translucent white (`button-bg-translucent`) | Sets the Primary CTA button background. Blue uses rgb(33 106 195). Shown when `multiLinks` is off or empty. | — |
 | Primary CTA Shape | `primaryCtaShape` | select | No | "" | Style default (""), Rectangle (`button-rectangle`) | Sets the Primary CTA shape. Rectangle uses the grey-200 border. Shown when `multiLinks` is off or empty. | — |
+| Primary CTA Border color (Primary only) | `teaserCtaPrimaryBorder` | select | No | "" | Default (""), Very Light Gray (#F3F3F3) (`primary-border-light-gray`) | Border colour of the Primary CTA on dark backgrounds (BG Color Dark, Dark green or Navy, the Background image and Card layouts, or a dark Section); on light backgrounds the button keeps its own border. | — |
 | CTA Shadow (Primary Only) | `primaryCtaShadow` | select | No | "" | Default (""), Shadow (`primary-button-shadow`) | Sets the Primary CTA shadow. Default has no shadow. | — |
 | Secondary CTA Title | `secondaryCtaText` | text | No | — | — | Shown when `multiLinks` is off or empty. Delivered with `secondaryCta` (field collapse). | Explore cloud services |
 | Secondary CTA Link | `secondaryCta` | aem-content | No | — | — | Shown when `multiLinks` is off or empty. | /design-block-master/en/dummy-pages/services/cloud |
@@ -665,6 +666,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | Secondary CTA Label Color | `secondaryCtaLabelColor` | select | No | "" | Default Color (""), Soft Gray (`label-soft-gray`) | Sets the Secondary CTA button label color. Shown when `multiLinks` is off or empty. | — |
 | Secondary CTA Background | `secondaryCtaBackground` | select | No | "" | Style default (""), White (`button-bg-white`), Blue (`button-bg-blue`), Translucent white (`button-bg-translucent`) | Sets the Secondary CTA button background. Blue uses rgb(33 106 195). Shown when `multiLinks` is off or empty. | — |
 | Secondary CTA Shape | `secondaryCtaShape` | select | No | "" | Style default (""), Rectangle (`button-rectangle`) | Sets the Secondary CTA shape. Rectangle uses the grey-200 border. Shown when `multiLinks` is off or empty. | — |
+| Secondary CTA Border color (Secondary only) | `teaserCtaSecondaryBorder` | select | No | "" | Default (""), Very Light Gray (#F3F3F3) (`secondary-border-light-gray`) | Border colour of the Secondary CTA on dark backgrounds (BG Color Dark, Dark green or Navy, the Background image and Card layouts, or a dark Section); on light backgrounds the button keeps its own border. | — |
 | CTA Shadow (Secondary Only) | `secondaryCtaShadow` | select | No | "" | Default (""), Shadow (`secondary-button-shadow`) | Sets the Secondary CTA shadow. Default has no shadow. | — |
 | Buttons side by side | `buttonsSideBySide` | boolean | No | `false` | on / off | On: the CTAs and links in a row (wrapping when there is no room). Off: one below the other. List links always fill the width. | true |
 | Stats (authored before Stat items) | `stats` | container (multiple) | No | — | — | Kept for teasers authored before; add items with Add instead. | — |
@@ -679,11 +681,16 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | BG Color | `bgColor` | select | No | "" | Default (""), Grey (`grey`), Dark (`dark`), Dark green (`dark-green`), Navy (`navy`) | Only the background colour; set the space around the content with the Padding fields of the Additional tab. | grey |
 | Text alignment | `textAlignment` | select | No | "" | Layout default (""), Left (`text-left`), Center (`text-center`), Right (`text-right`), Justify (`text-justify`) | Controls content alignment. Left, Center, Right and Justify use the same content width. Justify applies to paragraph content while headings and buttons remain normally spaced. | text-left |
 | Vertical alignment | `verticalAlignment` | select | No | "" | Layout default (""), Top (`valign-top`), Center (`valign-middle`), Bottom (`valign-bottom`) | How the text and the image (or the two text columns) line up. Layout default: center, top for Text split. | valign-top |
-| Title weight | `titleWeight` | select | No | "" | Layout default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | — | title-regular |
+| Title weight (Desktop) | `titleWeight` | select | No | "" | Layout default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | — | title-regular |
+| Title weight (Tablet) | `titleWeightTablet` | select | No | "" | Layout default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | — | — |
+| Title weight (Mobile) | `titleWeightMobile` | select | No | "" | Layout default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | — | — |
 | Title color | `titleColor` | select | No | "" | Style default (""), Dark (`title-dark`), White (`title-white`), Light blue (`title-light-blue`), Royal blue (`title-royal-blue`), Soft Gray (`title-soft-gray`) | Overrides the layout's default title colour. Dark uses rgb(48 48 48). | — |
-| Description size (Desktop) | `descriptionSize` | select | No | "" | Layout default (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise. | text-regular |
-| Description size (Tablet) | `descriptionSizeTablet` | select | No | "" | Same as Desktop (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop). | — |
-| Description size (Mobile) | `descriptionSizeMobile` | select | No | "" | Same as Desktop (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size below 600px. Same as Desktop: the Description size (Desktop). | — |
+| CTA Label Font weight (Desktop) | `CtaLabelFontWeightDesktop` | select | No | "" | Default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | CTA Label Font weight for Desktop | — |
+| CTA Label Font weight (Tablet) | `CtaLabelFontWeightTablet` | select | No | "" | Default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | CTA Label Font weight for Tablet | — |
+| CTA Label Font weight (Mobile) | `CtaLabelFontWeightMobile` | select | No | "" | Default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | CTA Label Font weight for Mobile | — |
+| Description size (Desktop) | `descriptionSize` | select | No | "" | Layout default (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), 0.875rem (14px) (`description-0-875rem`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise. | text-regular |
+| Description size (Tablet) | `descriptionSizeTablet` | select | No | "" | Same as Desktop (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), 14px (`description-0.875rem`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop). | — |
+| Description size (Mobile) | `descriptionSizeMobile` | select | No | "" | Same as Desktop (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), 14px (`description-0.875rem`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size below 600px. Same as Desktop: the Description size (Desktop). | — |
 | Description weight | `descriptionWeight` | select | No | "" | Layout default (""), Light (300) (`description-light`), Regular (400) (`description-regular`), Medium (500) (`description-medium`), Semibold (600) (`description-semibold`), Bold (700) (`description-bold`) | — | — |
 | Description Color | `descriptionColor` | select | No | "" | Default (""), Black (`description-black`), White (`description-white`) | — | — |
 | Eyebrow Style | `eyebrowStyle` | select | No | "" | Brand (""), Label (uppercase, grey) (`eyebrow-label`), Grey (`eyebrow-grey`), White (`eyebrow-white`), Rich Black (`eyebrow-rich-black`), Medium Light Gray (`eyebrow-medium-light-gray`) | Controls the eyebrow appearance and colour. Grey uses rgb(90 90 90). White is intended for dark or image backgrounds. | eyebrow-label |
@@ -699,6 +706,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Anchor ID | `classes_anchor` | text | No | — | regExp: ^anchor-[a-z0-9][a-z0-9-]*$; customErrorMsg: Start with anchor-, then lower-case letters, digits and hyphens. | A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services. Delivered as a block class. | — |
+| Theme | `classes_theme` | select | No | "" | Light (""), Dark (`theme-dark`) | Delivered as a block class. | — |
 | Hide block | `classes_hideblock` | boolean | No | `false` | on / off | Hides the whole block on the page until it is turned off (shown faded in the editor). Delivered as a block class. | — |
 | Animation Type | `classes_animation` | select | No | "" | None (""), Fade in (`motion-fade-in`), Fade up (`motion-fade-up`), Fade down (`motion-fade-down`), Fade left (`motion-fade-left`), Fade right (`motion-fade-right`), Slide up (`motion-slide-up`), Slide down (`motion-slide-down`), Slide left (`motion-slide-left`), Slide right (`motion-slide-right`), Scale in (`motion-scale-in`) | How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion. Delivered as a block class. | motion-fade-in |
 | Motion Speed | `classes_animationspeed` | select | No | "" | Medium (""), Fast (`motion-fast`), Slow (`motion-slow`) | How fast the block's animations run (Animation Type 0.3 / 0.6 / 0.9 s; the Background animation takes 1.5 times as long). Shown when (`classes_animation` is set and `classes_animation` is not empty) or (`classes_bganimation` is set and `classes_bganimation` is not empty). Delivered as a block class. | motion-fast |
@@ -766,6 +774,7 @@ What the tables don't show:
 - **Image position (mobile):** below 600px (Image & Text) or 900px (Text split). Default keeps the image above (Left / Right) or in the text order (Text split).
 - **Image ratio:** Default 10:9 (16:9 above / below the text; Text split shows the image whole), 8:9, 1:1, Original (pictures only). **Image corners:** Rounded (1rem radius token `--radius-l`) or Square.
 - **Links:** Primary CTA and Secondary CTA (Multiple links off) fall back to Primary and Secondary Button when their style row is missing; Text link is stored as `tertiary`. A Link item without a style is a Text link. Primary Button (no arrow) keeps the Primary Button dimensions and uses `rgba(1, 22, 39, 1)` as its background, with no visible arrow. A Link item can select this style too. List links render as divided full-width rows; consecutive List links share one list. Links set to Open in New Window get `target="_blank"`, `rel="noopener noreferrer"` and the hidden text from the placeholder `opensInNewTab`; List rows that open a new window show an up-right arrow. View All is always a Primary button in the title row, opening in the same window.
+- **White CTA hover:** on dark or image backgrounds, a white CTA becomes transparent with a white outline, label and arrow on hover and keyboard focus; the same treatment applies inside dark Sections and Columns Containers. Other CTA backgrounds keep their normal button hover styles.
 - **List arrow:** Down right turns the arrows of List links, buttons and Text links (not of new-window links). None removes the arrows of List links only. Primary Button (no arrow) hides its arrow independently of List arrow.
 - **CTA alignment:** Left, Center and Right alignment use the same full content-width CTA container; the no-arrow style preserves the regular Primary Button's width and height.
 - **Date:** shown with Show Date on and a Date, in its Date Format (default DD-MM-YYYY) as a `<time>` element, after the Date label. **Reading time:** a number becomes "{n} min read" (placeholder `minRead`); other text is shown as typed.
@@ -1533,3 +1542,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Description size is Description size (Desktop) (from 1200px; still `descriptionSize`) with Description size (Tablet) (`descriptionSizeTablet`, 600 to 1199px) and Description size (Mobile) (`descriptionSizeMobile`, below 600px), the same options; Same as Desktop (empty, the default) keeps the Desktop size, so Teasers authored before are unchanged. Classes `description-tablet-*` / `description-mobile-*` (e.g. `description-mobile-2-5rem`, `description-tablet-text-large`), as Title Type (Tablet) / (Mobile) | feature/teaser-description-font | 20 November 2026 |
 | Not recorded | Title Type (Desktop / Tablet / Mobile) 2.25rem (36px, `title-2.25rem`: a size, the heading level stays the authored one, else H2); Title color Soft Gray (`title-soft-gray`, #F3F3F3); Description size (Desktop / Tablet / Mobile) 2.25rem (`description-2.25rem`); Eyebrow Style Medium Light Gray (`eyebrow-medium-light-gray`, #CDCDCD); Link Arrow Color Light Gray (`linkArrowColor`, `label-light-gray`, #E3E3E3: the arrows of List links, Text links and buttons); Primary / Secondary CTA Label Font 0.875rem (14px) and Label Color Soft Gray (`primaryCtaLabelFont`, `primaryCtaLabelColor`, `secondaryCtaLabelFont`, `secondaryCtaLabelColor`: classes `teaser-cta-font-14`, `teaser-cta-label-soft-gray` of that CTA); Column gap 1.5rem (Additional tab, `classes_columngap`, `cg-24`: between the image and the text) | feature/teaser-block-CTA-Font | 20 November 2026 |
 | Not recorded | Eyebrow Font size (Desktop) (`eyebrowFontSize`, after Eyebrow Style, from 1200px), (Tablet) (`eyebrowFontSizeTablet`, 600 to 1199px) and (Mobile) (`eyebrowFontSizeMobile`, below 600px): 0.75rem (12px, `eyebrow-size-12`) or 0.875rem (14px, `eyebrow-size-14`); Default (Desktop) keeps the Eyebrow Style's size, Same as Desktop (Tablet, Mobile) the Desktop one (classes `eyebrow-tablet-size-*`, `eyebrow-mobile-size-*`) | feature/teaser-block-CTA-Font | 20 November 2026 |
+| Not recorded | Title weight (Desktop) (`titleWeight`), (Tablet) (`titleWeightTablet`) and (Mobile) (`titleWeightMobile`; classes `title-weight-tablet-*` / `title-weight-mobile-*`, else the Desktop weight); CTA Label Font weight (Desktop / Tablet / Mobile) (`CtaLabelFontWeightDesktop`, `...Tablet`, `...Mobile`: the weight of the CTA labels, classes `cta-weight-*`, `cta-weight-tablet-*`, `cta-weight-mobile-*`); Primary / Secondary CTA Border color Very Light Gray (`teaserCtaPrimaryBorder`, `teaserCtaSecondaryBorder`: #F3F3F3, class `teaser-cta-border-light-gray` of that button, token `--color-border-on-neutral`; shown on the dark backgrounds only, as #F3F3F3 on white (1.1:1) would hide a Secondary button's edge); Title Type 3.125rem (50px, `title-3.125rem`) | fix/teaser-font-sizeweight | 24 November 2026 |

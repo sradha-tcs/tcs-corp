@@ -84,12 +84,12 @@ A = Eyebrow
 B = Title
 C = Title Type
 D = Quote
-E = Quote Author
-F = Image
-G = Image Alt Text
-H = Image Position (Desktop)
-I = Image Position (Mobile)
-J = BG Color
+E = Display Quotes
+F = Quote Author
+G = Image
+H = Image Alt Text
+I = Image Position (Desktop)
+J = Image Position (Mobile)
 ```
 
 ```text
@@ -210,6 +210,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `imagePos
 | Title | `title` | text | No | — | — | — | What our clients say |
 | Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | Delivered with `title` (field collapse). | h2 |
 | Quote | `quote` | richtext | No | "" | — | — | — |
+| Display Quotes | `quoteStyle` | boolean | No | `true` | on / off | — | — |
 | Quote Author | `author` | richtext | No | "" | — | Name on the first line, then designation and organisation. | — |
 | Image | `image` | reference | No | — | — | — | /content/dam/tcs-corp/block-library/images/tall-sample.jpg |
 | Image Alt Text | `imageAlt` | text | No | — | — | Leave empty if the image is decorative. Delivered with `image` (field collapse). | Portrait of Anita Rao |
@@ -582,7 +583,7 @@ blocks/quote/
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `quote.js`: { fromCell } |
 | [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `quote.js`: { buildHeading } |
 | [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `quote.js`: { pictureOf } |
-| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `quote.js`: { optionOf, readProperties, textOf } |
+| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `quote.js`: { isOnByDefault, optionOf, readProperties, textOf, } |
 
 <!-- END GENERATED: files -->
 

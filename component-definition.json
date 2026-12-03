@@ -11,7 +11,9 @@
             "xwalk": {
               "page": {
                 "resourceType": "core/franklin/components/text/v1/text",
-                "template": {}
+                "template": {
+                  "filter": "richtext"
+                }
               }
             }
           }
@@ -628,6 +630,8 @@
                   "filter": "gen-carousel",
                   "style": "gen-carousel-section",
                   "carouselNavigation": "manual",
+                  "arrowStyle": "default",
+                  "arrowNavigationStyle": "default",
                   "carouselInterval": 5
                 }
               }

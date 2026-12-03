@@ -3,6 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import {
   buildAuthorLockup, buildPageActions, buildPublished, buildReadingTime,
 } from '../../decorators/article-meta-decorator.js';
+import { buildTime } from '../../decorators/date-decorator.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
 import { HEADINGS } from '../../decorators/heading-decorator.js';
@@ -61,12 +62,19 @@ const TITLE_FONT_WIDTHS = {
 };
 // Description Font: the description's size at every width (Default Font: the layout's)
 const DESCRIPTION_FONTS = ['text-16px', 'text-18px', 'text-20px', 'text-24px', 'text-32px', 'text-40px'];
+// Title weight and Description Font weight: pageheader-title-light ... pageheader-title-bold,
+// pageheader-description-light ... pageheader-description-bold (Layout default: the layout's)
+const WEIGHTS = ['light', 'regular', 'medium', 'semibold', 'bold'];
+const TITLE_WEIGHTS = WEIGHTS.map((weight) => `pageheader-title-${weight}`);
+const DESCRIPTION_WEIGHTS = WEIGHTS.map((weight) => `pageheader-description-${weight}`);
 
 /** Title Font and Description Font as block classes; nothing selected keeps the layout's sizes */
 function applyFonts(block, props) {
   const widths = Object.keys(TITLE_FONT_WIDTHS);
   block.classList.remove(
     ...DESCRIPTION_FONTS,
+    ...TITLE_WEIGHTS,
+    ...DESCRIPTION_WEIGHTS,
     ...widths.flatMap((width) => HEADINGS.map((font) => `title-${width}-${font}`)),
   );
   widths.forEach((width) => {
@@ -75,6 +83,10 @@ function applyFonts(block, props) {
   });
   const descriptionFont = toClassName(textOf(props.pageheaderdescriptionfont));
   if (DESCRIPTION_FONTS.includes(descriptionFont)) block.classList.add(descriptionFont);
+  const titleWeight = toClassName(textOf(props.titleweight));
+  if (TITLE_WEIGHTS.includes(titleWeight)) block.classList.add(titleWeight);
+  const descriptionWeight = toClassName(textOf(props.descriptionfontweight));
+  if (DESCRIPTION_WEIGHTS.includes(descriptionWeight)) block.classList.add(descriptionWeight);
 }
 
 /** the layout: the block's Layout, or from the Page Type */
@@ -173,24 +185,85 @@ function buildAuthor(metadata, author, t) {
 }
 
 /** article: tags and content type | date, reading time and listen / download / share */
-function buildMetaRow(metadata, tags, t) {
+function buildMetaRow(metadata, tags, t, timingLeft) {
   const row = document.createElement('div');
   row.className = 'page-header-meta-row';
   const labels = document.createElement('div');
   labels.className = 'page-header-labels';
   labels.append(...[
     tags,
-    textElement('p', 'page-header-collection', metadata.contentType),
+    // Only add contentType separately if timing is not on the left
+    !timingLeft ? textElement('p', 'page-header-collection', metadata.contentType) : null,
   ].filter(Boolean));
 
   const prefix = 'page-header';
   const info = document.createElement('div');
   info.className = 'page-header-info';
-  const listen = metadata.listenLink && isSafeUrl(metadata.listenLink) ? document.createElement('a') : null;
-  if (listen) listen.href = metadata.listenLink;
+  // Listen: plays the page's audio in place, for an http(s) or path link (never javascript:);
+  // the audio is created on the first click (nothing is downloaded before), aria-pressed and
+  // .is-playing tell whether it plays
+  const listenLink = (metadata.listenLink || '').trim();
+  const listen = listenLink && isSafeUrl(listenLink) ? document.createElement('button') : null;
+  if (listen) {
+    listen.type = 'button';
+    listen.setAttribute('aria-pressed', 'false');
+    let audio = null;
+    const setPlaying = (playing) => {
+      listen.classList.toggle('is-playing', playing);
+      listen.setAttribute('aria-pressed', String(playing));
+    };
+    listen.addEventListener('click', () => {
+      if (!audio) {
+        audio = new Audio(listenLink);
+        audio.addEventListener('play', () => setPlaying(true));
+        audio.addEventListener('pause', () => setPlaying(false));
+        audio.addEventListener('ended', () => setPlaying(false));
+      }
+      if (audio.paused) audio.play().catch(() => setPlaying(false));
+      else audio.pause();
+    });
+  }
+
+  // When timing-left: show contentType | Published Date | Reading Time with pipe separators
+  // (the date stays a <time> element, the labels come from the placeholders)
+  if (timingLeft) {
+    const published = buildTime(metadata.publishDate, 'dd/mm/yy');
+    const readingTime = buildReadingTime(metadata.readingTime, t, prefix)?.textContent;
+    const metaParts = [
+      metadata.contentType,
+      published && [`${t('published', 'Published')} `, published],
+      readingTime,
+    ].filter(Boolean);
+    if (metaParts.length > 0) {
+      const metaLine = document.createElement('p');
+      metaLine.className = 'page-header-meta-line';
+      metaParts.forEach((part, i) => {
+        if (i) {
+          // the separator with 8px on each side (Figma); screen readers skip it
+          const separator = document.createElement('span');
+          separator.className = 'page-header-meta-separator';
+          separator.setAttribute('aria-hidden', 'true');
+          separator.textContent = '|';
+          metaLine.append(' ', separator, ' ');
+        }
+        metaLine.append(...[part].flat());
+      });
+      labels.append(metaLine);
+    }
+  } else {
+    // When timing-right: show timing components separately as before
+    const timing = document.createElement('div');
+    timing.className = 'page-header-timing';
+    timing.append(...[
+      buildPublished(metadata.publishDate, { label: t('published', 'Published'), prefix }),
+      buildReadingTime(metadata.readingTime, t, prefix),
+    ].filter(Boolean));
+    if (timing.children.length) {
+      info.append(timing);
+    }
+  }
+
   info.append(...[
-    buildPublished(metadata.publishDate, { label: t('published', 'Published'), prefix }),
-    buildReadingTime(metadata.readingTime, t, prefix),
     buildPageActions({
       listen, download: true, share: true, title: metadata.title, t, prefix,
     }),
@@ -231,7 +304,7 @@ export default async function decorate(block) {
     editorItemHint(ctaRows),
   ]);
   const layout = layoutOf(block, props, metadata.pageType);
-
+  const timingLeft = block.classList.contains('timing-left');
   const title = textElement('h1', 'page-header-title', metadata.title);
   const tags = buildTagList(pageTags, 'page-header-tags');
   // the eyebrow: the content type (e.g. Industry), else the tags; the tags on Display
@@ -267,11 +340,11 @@ export default async function decorate(block) {
   } else if (layout === 'cta-alignment-left') {
     intro.append(...[title, buildAuthor(metadata, author, t)].filter(Boolean));
     columns.append(...[intro, description, ctas].filter(Boolean));
-    parts.push(buildMetaRow(metadata, tags, t), columns);
+    parts.push(buildMetaRow(metadata, tags, t, timingLeft), columns);
   } else {
     intro.append(...[title, buildAuthor(metadata, author, t)].filter(Boolean));
     columns.append(...[intro, summary].filter((part) => part.children.length));
-    parts.push(buildMetaRow(metadata, tags, t), columns);
+    parts.push(buildMetaRow(metadata, tags, t, timingLeft), columns);
   }
 
   block.classList.remove(...LAYOUTS);

@@ -1,6 +1,6 @@
 # Accordion
 
-The Accordion shows a list of collapsible items, each with an always-visible summary and a rich text body that opens below it. It is the Block Collection accordion on native `details` / `summary` elements, styled for the TCS site with dividers and a chevron; every item renders closed and items open independently.
+The Accordion shows a list of collapsible items, each with an always-visible summary and a rich text body that opens below it. It is the Block Collection accordion on native `details` / `summary` elements, styled for the TCS site with dividers and a chevron or, with Accordion Icon Plus / Minus, a circled plus that becomes a minus; every item renders closed and only one item of a block is open at a time.
 
 | Attribute | Value |
 | --------- | ----- |
@@ -14,7 +14,7 @@ The Accordion shows a list of collapsible items, each with an always-visible sum
 ## Overview
 
 - **Business purpose:** present secondary or reference information (answers, process details, terms) compactly, so visitors scan the summaries and open only what they need while the full text stays in the page HTML.
-- **User experience:** a stack of rows between thin dividers; each summary has a chevron on the right that turns when the item opens. Several items can be open at the same time; nothing is open when the page loads.
+- **User experience:** a stack of rows between thin dividers; each summary has a chevron on the right that turns when the item opens (or a circled plus / minus, Accordion Icon in the Style tab); hovering or focusing a summary gives it a light grey background and moves its text in slightly. Opening an item closes the one open before in the same block (other Accordions on the page keep theirs); nothing is open when the page loads.
 - **Templates / page types:** any page; the block is offered in every Section, in Columns Container columns and in Tabs Container tabs.
 - **Data source:** authored content only (Summary and Text of each item). No sheet, query index, taxonomy or placeholder is read for rendering.
 - **Related blocks:** Tabs Container (content compared or switched in place), Text (content that must always be visible), Fragment (to reuse one Accordion on several pages).
@@ -53,6 +53,19 @@ Screenshots of the handover (6.20 Accordion Block), taken on the preview with sa
 ![Properties panel: The Universal Editor properties panel for the Accordion block Additional tab with Anchor ID, Hide block and the eight spacing selects and, side by side, for an Accordion Item Summary and Text. Dialog reference generated from the com](https://raw.githubusercontent.com/sradha-tcs/tcs-corp-delivery/main/docs/handover/02-development/blocks/accordion/screenshots/handover/accordion-properties-panel.jpg)
 
 Universal Editor dialogs (no screenshot exists yet; to be captured on AEM author):
+
+```text
+[Screenshot Placeholder]
+
+File name:
+accordion-dialog-style-desktop.png
+
+Purpose:
+The Style tab of the Accordion properties in Universal Editor, with the fields of the table "Style tab — Accordion" in Authorable Fields below.
+
+Annotations:
+A = Accordion Icon
+```
 
 ```text
 [Screenshot Placeholder]
@@ -116,7 +129,7 @@ File name:
 accordion-focus-desktop.png
 
 Purpose:
-Keyboard focus on a summary: the 2px brand outline with its 0.125rem offset, the summary text and chevron in the brand colour.
+Keyboard focus on a summary: the 2px brand outline with its 0.125rem offset, at the time of the screenshot the summary text and chevron in the brand colour (now the light grey hover background, the text moved in slightly).
 
 Annotations:
 A = Focused summary with the focus outline
@@ -161,6 +174,12 @@ C = Divider
 ### Accordion (`accordion`)
 
 Model `accordion`; template name "Accordion" (the block class AEM renders); children: `accordion-item`.
+
+#### Style tab — Accordion
+
+| Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
+| ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Accordion Icon | `classes_accordionicon` | select | No | "" | Chevron (""), Plus / Minus (`icon-plus-minus`) | The icon at the right of each summary: a chevron that turns when the item opens, or a circled plus that becomes a minus. Delivered as a block class. | — |
 
 #### Additional tab — Accordion
 
@@ -336,12 +355,12 @@ The Accordion has no style, layout or variant field (its model has only the Addi
 | Aspect | Detail |
 | ------ | ------ |
 | Purpose | Question / answer or label / detail pairs, compact, all closed on load |
-| When to use | Several independent items of which visitors read one or a few |
+| When to use | Several items of which visitors read one at a time (opening one closes the other) |
 | When not to use | Content every visitor must see; alternative views to compare (Tabs Container) |
 | Required fields | One Accordion Item with a Summary |
 | Optional fields | Text (recommended), Additional tab |
-| Dialog configuration | None besides the Additional tab |
-| Rendering | `details.accordion-item` per item with `summary.accordion-item-label` and `div.accordion-item-body`; native marker hidden, chevron drawn by `summary::after` and rotated 180 degrees when open |
+| Dialog configuration | Style (Accordion Icon, `classes_accordionicon`: Chevron, Plus / Minus `icon-plus-minus`) and Additional; each tab adds an empty row, which the block removes |
+| Rendering | `details.accordion-item` per item with `summary.accordion-item-label` and `div.accordion-item-body`; native marker hidden, chevron drawn by `summary::after` and rotated 180 degrees when open (Plus / Minus: a circle with a plus, a minus when open); a captured `toggle` listener closes the block's other open items |
 | Desktop / tablet / mobile | Same layout at every width; summary and body sizes come from the typography tokens, which switch at 900px |
 | Accessibility | Native disclosure semantics and keyboard support; visible focus outline; decorative chevron |
 | Data layer | `cmp:show` / `cmp:hide` per toggle, `dc:title` = summary |

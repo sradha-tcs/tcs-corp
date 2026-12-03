@@ -14,7 +14,7 @@ import {
 import { normalizeKey as normalize, textOf } from '../../utils/properties.js';
 import { toSitePath } from '../../utils/urls.js';
 import { uniqueId } from '../../utils/ids.js';
-import { prefersReducedMotion } from '../../utils/environment.js';
+import { isInEditor, prefersReducedMotion } from '../../utils/environment.js';
 import { pageHides } from '../../utils/page-visibility.js';
 import { fillPlaceholder, getPlaceholders } from '../../utils/placeholders.js';
 import registerCanvas from './canvas-controller.js';
@@ -23,10 +23,15 @@ import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-d
 
 let t = (key, fallback, values) => fillPlaceholder(fallback, values);
 
+// desktop (the page gutter's devices, KB-D-077): the glow (conversation-canvas.css) on hover from
+// this width, on click / tap below it
+const DESKTOP = '(min-width: 1024px)';
+const GLOW_TAPPED = 'conversation-canvas-glow-tapped';
+
 const FIELDS = [
   'classes', 'bgstyle', 'backgroundimage', 'icon', 'iconalt', 'eyebrow', 'title', 'titlesize',
   'text', 'menurootpath', 'menudepth', 'searchplaceholder', 'searchaudioicon',
-  'searchaudioiconalt', 'searchbuttonstyle', 'searchbuttonlabel', 'searchpage',
+  'searchaudioiconalt', 'searchbuttonstyle', 'searchbuttonlabel', 'searchpage', 'searchbuttonicon',
 ];
 const COLLAPSED = ['classes', 'iconalt', 'searchaudioiconalt'];
 const STYLES = ['primary', 'secondary'];
@@ -459,6 +464,20 @@ function buildSearchForm(config, id) {
   label.htmlFor = input.id;
   label.textContent = firstPlaceholder;
 
+  // in the field (a click or tap) a single prompt replaces the rotating ones; leaving it brings
+  // the rotating prompt back
+  const focusPrompt = t('canvasFocusPrompt', 'Type your question...');
+  input.addEventListener('focus', () => { input.placeholder = focusPrompt; });
+  // a click anywhere on the bar (its padding around the 30px field) puts the cursor in the field,
+  // so the bar is in use at once (a floating bar takes its full width again); the field, the mic
+  // and the submit button handle their own clicks
+  form.addEventListener('pointerdown', (event) => {
+    if (event.target !== form) return;
+    event.preventDefault();
+    input.focus();
+  });
+  input.addEventListener('blur', () => { input.placeholder = placeholders[placeholderIndex]; });
+
   // the prompt rotates in the placeholder only (the label, the field's name, stays the same so
   // screen readers don't announce a new name every 3s); none for reduced motion (WCAG 2.2.2),
   // in a background tab or while the visitor uses the field
@@ -483,6 +502,8 @@ function buildSearchForm(config, id) {
   else audio.classList.add('conversation-canvas-audio-default');
 
   const submitLabel = textOf(config.searchbuttonlabel) || t('submit', 'Submit');
+  // Default state: the field, the mic and the submit button, an arrow pointing right unless an
+  // icon image is authored (Search bar button icon; decorative: the hover text names the button)
   const submit = createIconButton({
     label: submitLabel,
     icon: 'arrow-right',
@@ -490,10 +511,16 @@ function buildSearchForm(config, id) {
     buttonType: 'submit',
   });
   submit.classList.add('conversation-canvas-search-submit');
+  const submitImage = imageOf(config.searchbuttonicon, '');
+  if (submitImage) {
+    submit.classList.add('conversation-canvas-search-submit-image');
+    submit.append(submitImage);
+  }
   submit.disabled = true;
 
   const updateSearchState = () => {
-    const isActive = input.value.trim().length > 0 || document.activeElement === input;
+    // active (blue, enabled) once something is typed; in the field but empty it stays light grey
+    const isActive = input.value.trim().length > 0;
     form.classList.toggle('has-value', isActive);
     submit.disabled = !isActive;
   };
@@ -584,6 +611,98 @@ function buildSearchForm(config, id) {
   };
 
   return form;
+}
+
+/**
+ * The glow of the pills on tablet and mobile (conversation-canvas.css): a tap shows it for one
+ * cycle of its animation (a tapped link isn't left focused on touch devices); on desktop the glow
+ * is on hover, in CSS only.
+ * @param {Element} container
+ * @param {string} selector the elements that glow
+ */
+function glowOnTap(container, selector) {
+  container.addEventListener('pointerdown', (event) => {
+    const item = event.target.closest(selector);
+    if (!item || event.pointerType === 'mouse' || window.matchMedia(DESKTOP).matches) return;
+    item.classList.add(GLOW_TAPPED);
+    const duration = parseFloat(getComputedStyle(item).getPropertyValue('--conversation-canvas-glow-duration')) || 4.5;
+    clearTimeout(item.glowTimer);
+    item.glowTimer = setTimeout(() => item.classList.remove(GLOW_TAPPED), duration * 1000);
+  });
+}
+
+/**
+ * The title's word reveal (conversation-canvas.css): its words slide in from the right out of a
+ * blur, one after another. Where the browser has scroll-driven animations the words follow the
+ * scroll as the title comes into view (a view timeline); elsewhere they play when the title comes
+ * into view and again each time it comes back. A title already in view when the page opens shows
+ * as it is. The words are spans of the heading, which keeps its text (read as one); the spaces
+ * stay text, so the title wraps as before. None for reduced motion, in Universal Editor (authors
+ * edit the title) or without IntersectionObserver: the title shows as it is.
+ * @param {Element} title the title heading, with its text
+ * @param {Element} block the Canvas block
+ */
+function revealTitleWords(title, block) {
+  if (prefersReducedMotion() || isInEditor(block) || !('IntersectionObserver' in window)) return;
+
+  const words = title.textContent.trim().split(/\s+/);
+  title.replaceChildren(...words.flatMap((word, index) => {
+    const span = document.createElement('span');
+    span.className = 'conversation-canvas-title-word';
+    const text = document.createElement('span');
+    text.className = 'conversation-canvas-title-word-text';
+    text.textContent = word;
+    span.append(text);
+    span.style.setProperty('--conversation-canvas-word', index);
+    // where the word starts in the view timeline (0 for the first word, 1 for the last)
+    span.style.setProperty('--conversation-canvas-word-progress', index / Math.max(words.length - 1, 1));
+    return index ? [' ', span] : [span];
+  }));
+
+  title.classList.add('conversation-canvas-title-scroll-reveal', 'conversation-canvas-title-scroll-tracked');
+
+  let firstReport = true;
+  let resizeObserver;
+  const observer = new IntersectionObserver(([entry]) => {
+    const { boundingClientRect: bounds, rootBounds } = entry;
+
+    // not laid out yet (a hidden tab, a section still loading): observe again once it has a size
+    if (firstReport && (!bounds.width || !bounds.height)) {
+      if (!('ResizeObserver' in window)) {
+        title.classList.remove('conversation-canvas-title-scroll-reveal', 'conversation-canvas-title-scroll-tracked');
+        observer.disconnect();
+      } else if (!resizeObserver) {
+        resizeObserver = new ResizeObserver(([size]) => {
+          if (!size.contentRect.width || !size.contentRect.height) return;
+          resizeObserver.disconnect();
+          observer.unobserve(title);
+          observer.observe(title);
+        });
+        resizeObserver.observe(title);
+      }
+      return;
+    }
+    resizeObserver?.disconnect();
+
+    // in view when the page opens: shown as it is (no reveal of what the visitor already sees)
+    const alreadyVisible = firstReport && rootBounds
+      && bounds.width > 0 && bounds.height > 0
+      && bounds.top < rootBounds.bottom && bounds.bottom > rootBounds.top
+      && bounds.left < rootBounds.right && bounds.right > rootBounds.left;
+    firstReport = false;
+    if (alreadyVisible) {
+      title.classList.remove('conversation-canvas-title-scroll-reveal');
+      return;
+    }
+
+    if (entry.isIntersecting) {
+      title.classList.add('conversation-canvas-title-revealed');
+    } else {
+      title.classList.add('conversation-canvas-title-scroll-reveal');
+      title.classList.remove('conversation-canvas-title-revealed');
+    }
+  });
+  observer.observe(title);
 }
 
 function buildSearch(config, id) {
@@ -987,6 +1106,7 @@ export default async function decorate(block) {
     const title = document.createElement('h2');
     title.className = 'conversation-canvas-title';
     title.textContent = textOf(config.title);
+    revealTitleWords(title, block);
     intro.append(title);
   }
   if (config.text && textOf(config.text)) {
@@ -1020,6 +1140,7 @@ export default async function decorate(block) {
     list.className = 'conversation-canvas-buttons';
     list.append(...buttons);
     content.append(list);
+    glowOnTap(list, ':is(.button, .link-button)');
   }
 
   block.replaceChildren(...block.querySelectorAll(':scope > .conversation-canvas-background'), content);

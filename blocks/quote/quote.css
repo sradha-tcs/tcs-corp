@@ -129,6 +129,15 @@
   background-image: url('/icons/quote-close.svg');
 }
 
+.quote .quote-card.no-quote-marks::before,
+.quote .quote-card.no-quote-marks::after {
+  content: none;
+}
+
+.quote .quote-card.no-quote-marks {
+  grid-template-columns: 1fr;
+}
+
 .quote .quote-card-text {
   display: flex;
   flex-direction: column;

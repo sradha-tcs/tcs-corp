@@ -535,6 +535,29 @@
     "fields": [
       {
         "component": "tab",
+        "name": "styleTab",
+        "label": "Style"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_accordionicon",
+        "label": "Accordion Icon",
+        "value": "",
+        "options": [
+          {
+            "name": "Chevron",
+            "value": ""
+          },
+          {
+            "name": "Plus / Minus",
+            "value": "icon-plus-minus"
+          }
+        ],
+        "description": "The icon at the right of each summary: a chevron that turns when the item opens, or a circled plus that becomes a minus."
+      },
+      {
+        "component": "tab",
         "name": "additionalTab",
         "label": "Additional"
       },
@@ -7689,6 +7712,74 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "classes_glow",
+        "label": "Glow",
+        "description": "The glow animation of the search bar and the pills (#0076DF and #F5A623 at 30%): on hover on desktop, on click on tablet and mobile. Twin comets: 4.5s, even taper, long blue-to-yellow glow, standard ease. Long and soft: 6s, very long glow, wide halo, gentle ease. Short and Sharp: 4s, shorter glow, tight blur, strong ease. Four lobes: 5s, four glows, four eased quarter-turns. Fat head comet: 6s, fat front and a long thin tail. Wide halo: 5s, very soft and wide, low opacity. Slow breathing: 8s, longest and gentlest. Blue only: 4.5s, single blue glow.",
+        "value": "",
+        "options": [
+          {
+            "name": "Twin comets",
+            "value": ""
+          },
+          {
+            "name": "Long and soft",
+            "value": "glow-long-and-soft"
+          },
+          {
+            "name": "Short and Sharp",
+            "value": "glow-short-and-sharp"
+          },
+          {
+            "name": "Four lobes",
+            "value": "glow-four-lobes"
+          },
+          {
+            "name": "Fat head comet",
+            "value": "glow-fat-head-comet"
+          },
+          {
+            "name": "Wide halo",
+            "value": "glow-wide-halo"
+          },
+          {
+            "name": "Slow breathing",
+            "value": "glow-slow-breathing"
+          },
+          {
+            "name": "Blue only",
+            "value": "glow-blue-only"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_searchstate",
+        "label": "Search bar state",
+        "description": "Default state: the field with the mic and the search button (an arrow, or the Search bar button icon); it glows on hover on desktop and on click on tablet and mobile (Glow). Focused state with glow animation: only the field, without icons; it glows while it has the focus (on click or tap) on every screen, Enter searches. Both show \"Type your question...\" while the visitor is in the field.",
+        "value": "",
+        "options": [
+          {
+            "name": "Default state",
+            "value": ""
+          },
+          {
+            "name": "Focused state with glow animation",
+            "value": "search-focus-glow"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "primary"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "bgStyle",
         "label": "BG Style",
         "value": "default",
@@ -7881,6 +7972,14 @@
             "name": "searchPage",
             "label": "Search page",
             "description": "The page that shows search results (opened with ?q=the query). Without it, and without a search integration, visitors are told search isn’t available."
+          },
+          {
+            "component": "reference",
+            "valueType": "string",
+            "name": "searchButtonIcon",
+            "label": "Search bar button icon",
+            "description": "An image for the icon of the search button (a square SVG or PNG, shown on its own at 1.25rem, in its own colours). Empty: the arrow pointing right on its round grey button. The button's name for screen readers is the hover text.",
+            "multi": false
           }
         ]
       },
@@ -12913,8 +13012,13 @@
           {
             "name": "Default",
             "value": "gen-carousel-section"
+          },
+          {
+            "name": "Sticky Scroll Teaser",
+            "value": "gen-carousel-sticky-scroll"
           }
-        ]
+        ],
+        "description": "Default: the standard carousel. Sticky Scroll Teaser: on desktop the carousel stays pinned below the header while scrolling moves through its slides (back when scrolling up), then the page scrolls on; on tablet and mobile, in the editor and for reduced motion it is the standard carousel."
       },
       {
         "component": "select",
@@ -12937,6 +13041,86 @@
             "value": "manual-auto"
           }
         ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "arrowStyle",
+        "label": "Navigation arrow style",
+        "description": "How the previous / next arrows look and where they sit (Manual and Manual and Auto). Carousels authored before this field keep their arrows inline with the dots.",
+        "value": "default",
+        "options": [
+          {
+            "name": "‹ › Default (Overlay Circle Chevrons)",
+            "value": "default"
+          },
+          {
+            "name": "• • • None (Dots Only)",
+            "value": "arrows-none"
+          },
+          {
+            "name": "‹ • • • › Inline with Dots",
+            "value": "arrows-inline-dots"
+          },
+          {
+            "name": "← → Top-Right Header Arrows",
+            "value": "arrows-top-right"
+          },
+          {
+            "name": "❮ ❯ Outside Edge Bold Chevrons",
+            "value": "arrows-outside"
+          },
+          {
+            "name": "◁ ▷ Minimal Outline Triangles",
+            "value": "arrows-triangle"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "carouselNavigation"
+            },
+            "auto"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "arrowNavigationStyle",
+        "label": "Arrow navigation style",
+        "description": "Default keeps the arrows of Navigation arrow style. The other options set the arrows instead (Manual and Manual and Auto); the dots and the pause button stay.",
+        "value": "default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "‹ › Overlay Circle Chevrons",
+            "value": "arrows-overlay-circle"
+          },
+          {
+            "name": "‹ • • • › Inline with Dots",
+            "value": "arrows-inline-dots"
+          },
+          {
+            "name": "← → Top-Right Header Arrows",
+            "value": "arrows-top-right"
+          },
+          {
+            "name": "❮ ❯ Outside Edge Bold Chevrons",
+            "value": "arrows-outside"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "carouselNavigation"
+            },
+            "auto"
+          ]
+        }
       },
       {
         "component": "text",
@@ -13678,14 +13862,30 @@
         "valueType": "string",
         "name": "content_icon",
         "label": "Icon",
-        "multi": false
+        "multi": false,
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        }
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "content_iconAlt",
         "label": "Icon Image Alt Text",
-        "description": "Leave empty if the icon is decorative."
+        "description": "Leave empty if the icon is decorative.",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        }
       },
       {
         "component": "select",
@@ -13746,7 +13946,15 @@
         "component": "text",
         "valueType": "string",
         "name": "content_eyebrow",
-        "label": "Eyebrow"
+        "label": "Eyebrow",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        }
       },
       {
         "component": "text",
@@ -13777,13 +13985,29 @@
         "valueType": "string",
         "name": "content_description",
         "label": "Description",
-        "value": ""
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        }
       },
       {
         "component": "container",
         "name": "ctas",
         "label": "CTA List",
         "multi": true,
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        },
         "fields": [
           {
             "component": "text",
@@ -13986,6 +14210,24 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "classes_variation",
+        "label": "Hero Variation",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Image strip",
+            "value": "variation-image-strip"
+          }
+        ],
+        "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "classes_alignment",
         "label": "Vertical Alignment",
         "value": "align-middle",
@@ -14087,10 +14329,6 @@
           {
             "name": "Charcoal Black 40 (deep charcoal)",
             "value": "bg-charcoal-40"
-          },
-          {
-            "name": "Brand blue (#216AC3)",
-            "value": "bg-brand"
           }
         ],
         "description": "Default: light, the image under a white overlay. Light, no overlay: the image as is (e.g. a light gradient) with dark text. The dark options put white text over a navy, black or charcoal overlay."
@@ -14101,6 +14339,14 @@
         "name": "classes_iconcolor",
         "label": "Icon color",
         "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        },
         "options": [
           {
             "name": "Default (as authored)",
@@ -14131,6 +14377,14 @@
         "name": "classes_eyebrowcolor",
         "label": "Eyebrow color",
         "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        },
         "options": [
           {
             "name": "Default (white)",
@@ -14175,6 +14429,14 @@
         "name": "classes_descriptioncolor",
         "label": "Description color",
         "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        },
         "options": [
           {
             "name": "Default",
@@ -16174,7 +16436,7 @@
         "component": "select",
         "valueType": "string",
         "name": "descriptionSize",
-        "label": "Description size",
+        "label": "Description size (Desktop)",
         "value": "",
         "options": [
           {
@@ -16189,7 +16451,44 @@
             "name": "Large (24px)",
             "value": "text-large"
           }
-        ]
+        ],
+        "description": "The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "descriptionSizeTablet",
+        "label": "Description size (Tablet)",
+        "value": "",
+        "options": [
+          {
+            "name": "Same as Desktop",
+            "value": ""
+          },
+          {
+            "name": "Regular (18px)",
+            "value": "text-regular"
+          }
+        ],
+        "description": "The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop)."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "descriptionSizeMobile",
+        "label": "Description size (Mobile)",
+        "value": "",
+        "options": [
+          {
+            "name": "Same as Desktop",
+            "value": ""
+          },
+          {
+            "name": "Regular (18px)",
+            "value": "text-regular"
+          }
+        ],
+        "description": "The description's size below 600px. Same as Desktop: the Description size (Desktop)."
       },
       {
         "component": "select",
@@ -20280,6 +20579,32 @@
         ]
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaStyle",
+        "label": "CTA style",
+        "options": [
+          {
+            "name": "As the card style",
+            "value": ""
+          },
+          {
+            "name": "Text link",
+            "value": "tertiary"
+          },
+          {
+            "name": "Primary button",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary button",
+            "value": "secondary"
+          }
+        ],
+        "value": "",
+        "description": "The style of this card's call to action (Call to action label); As the card style: a text link, a Secondary button on statistic cards."
+      },
+      {
         "component": "tab",
         "name": "contentTab",
         "label": "Content"
@@ -20399,6 +20724,10 @@
             "value": "brand"
           },
           {
+            "name": "Blue (#4673DB)",
+            "value": "blue"
+          },
+          {
             "name": "Light blue",
             "value": "brand-light"
           },
@@ -20481,6 +20810,88 @@
         "label": "Show Action Label",
         "value": true,
         "description": "On (default): the card shows its call to action (the Call to action label, else the card style's default, e.g. Explore on panels). Off: no call to action, no action element and no default label; the title is the card's link. Only this card follows it."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "titleSize",
+        "label": "Title size",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "H1",
+            "value": "h1"
+          },
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          },
+          {
+            "name": "H5",
+            "value": "h5"
+          },
+          {
+            "name": "H6",
+            "value": "h6"
+          }
+        ],
+        "value": "",
+        "description": "The card title's font size: the site's heading sizes (larger from the tablet up); the heading level stays as it is. Default: the card style's size."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "titleColor",
+        "label": "Title colour",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Black",
+            "value": "black"
+          },
+          {
+            "name": "White",
+            "value": "white"
+          }
+        ],
+        "value": "",
+        "description": "Default: the card style's colour. Choose one with enough contrast on the card colour."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "descriptionColor",
+        "label": "Description colour",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "White",
+            "value": "white"
+          },
+          {
+            "name": "#CDCDCD",
+            "value": "cdcdcd"
+          }
+        ],
+        "value": "",
+        "description": "For dark card colours. Default: the card style's colour."
       }
     ]
   },
@@ -22109,6 +22520,24 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "classes_timingalignment",
+        "label": "Timing Alignment",
+        "description": "Place the published date and reading time next to the tags (Left) or next to the action buttons (Right) in layouts with an article metadata row.",
+        "value": "timing-right",
+        "options": [
+          {
+            "name": "Left",
+            "value": "timing-left"
+          },
+          {
+            "name": "Right",
+            "value": "timing-right"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "pageHeaderTitleFont",
         "label": "Title Font (Desktop)",
         "value": "h2",
@@ -22211,6 +22640,39 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "titleWeight",
+        "label": "Title weight",
+        "value": "",
+        "options": [
+          {
+            "name": "Layout default",
+            "value": ""
+          },
+          {
+            "name": "Light (300)",
+            "value": "pageheader-title-light"
+          },
+          {
+            "name": "Regular (400)",
+            "value": "pageheader-title-regular"
+          },
+          {
+            "name": "Medium (500)",
+            "value": "pageheader-title-medium"
+          },
+          {
+            "name": "Semibold (600)",
+            "value": "pageheader-title-semibold"
+          },
+          {
+            "name": "Bold (700)",
+            "value": "pageheader-title-bold"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "pageHeaderDescriptionFont",
         "label": "Description Font",
         "value": "",
@@ -22242,6 +22704,39 @@
           {
             "name": "2.5rem (40px)",
             "value": "text-40px"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "descriptionFontWeight",
+        "label": "Description Font weight",
+        "value": "",
+        "options": [
+          {
+            "name": "Layout default",
+            "value": ""
+          },
+          {
+            "name": "Light (300)",
+            "value": "pageheader-description-light"
+          },
+          {
+            "name": "Regular (400)",
+            "value": "pageheader-description-regular"
+          },
+          {
+            "name": "Medium (500)",
+            "value": "pageheader-description-medium"
+          },
+          {
+            "name": "Semibold (600)",
+            "value": "pageheader-description-semibold"
+          },
+          {
+            "name": "Bold (700)",
+            "value": "pageheader-description-bold"
           }
         ]
       },
@@ -23266,6 +23761,13 @@
         "name": "quote",
         "label": "Quote",
         "value": ""
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "quoteStyle",
+        "label": "Display Quotes",
+        "value": true
       },
       {
         "component": "richtext",
@@ -26027,7 +26529,7 @@
         "valueType": "string",
         "name": "headerPosition",
         "label": "Heading position",
-        "description": "Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 900px wide (above it on smaller screens), with a larger statement-style heading.",
+        "description": "Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 768px wide (above it on smaller screens), with a larger statement-style heading.",
         "value": "",
         "options": [
           {
@@ -29864,6 +30366,10 @@
           {
             "name": "2.25rem (36px)",
             "value": "title-2.25rem"
+          },
+          {
+            "name": "3.125rem (50px)",
+            "value": "title-3.125rem"
           }
         ],
         "description": "The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page."
@@ -29902,6 +30408,10 @@
           {
             "name": "2.25rem (36px)",
             "value": "title-2.25rem"
+          },
+          {
+            "name": "3.125rem (50px)",
+            "value": "title-3.125rem"
           }
         ],
         "description": "The title's size from 600 to 1199px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
@@ -29940,6 +30450,10 @@
           {
             "name": "2.25rem (36px)",
             "value": "title-2.25rem"
+          },
+          {
+            "name": "3.125rem (50px)",
+            "value": "title-3.125rem"
           }
         ],
         "description": "The title's size below 600px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
@@ -30509,7 +31023,7 @@
             "value": ""
           },
           {
-            "name": "Light Gray",
+            "name": "Light Gray (#E3E3E3)",
             "value": "label-light-gray"
           }
         ],
@@ -30695,6 +31209,24 @@
           }
         ],
         "description": "Sets the Primary CTA shape. Rectangle uses the grey-200 border."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "teaserCtaPrimaryBorder",
+        "label": "Primary CTA Border color (Primary only)",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Very Light Gray (#F3F3F3)",
+            "value": "primary-border-light-gray"
+          }
+        ],
+        "description": "Border colour of the Primary CTA on dark backgrounds (BG Color Dark, Dark green or Navy, the Background image and Card layouts, or a dark Section); on light backgrounds the button keeps its own border."
       },
       {
         "component": "select",
@@ -30898,6 +31430,24 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "teaserCtaSecondaryBorder",
+        "label": "Secondary CTA Border color (Secondary only)",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Very Light Gray (#F3F3F3)",
+            "value": "secondary-border-light-gray"
+          }
+        ],
+        "description": "Border colour of the Secondary CTA on dark backgrounds (BG Color Dark, Dark green or Navy, the Background image and Card layouts, or a dark Section); on light backgrounds the button keeps its own border."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "secondaryCtaShadow",
         "label": "CTA Shadow (Secondary Only)",
         "value": "",
@@ -31070,7 +31620,73 @@
         "component": "select",
         "valueType": "string",
         "name": "titleWeight",
-        "label": "Title weight",
+        "label": "Title weight (Desktop)",
+        "value": "",
+        "options": [
+          {
+            "name": "Layout default",
+            "value": ""
+          },
+          {
+            "name": "Light (300)",
+            "value": "title-light"
+          },
+          {
+            "name": "Regular (400)",
+            "value": "title-regular"
+          },
+          {
+            "name": "Medium (500)",
+            "value": "title-medium"
+          },
+          {
+            "name": "Semibold (600)",
+            "value": "title-semibold"
+          },
+          {
+            "name": "Bold (700)",
+            "value": "title-bold"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "titleWeightTablet",
+        "label": "Title weight (Tablet)",
+        "value": "",
+        "options": [
+          {
+            "name": "Layout default",
+            "value": ""
+          },
+          {
+            "name": "Light (300)",
+            "value": "title-light"
+          },
+          {
+            "name": "Regular (400)",
+            "value": "title-regular"
+          },
+          {
+            "name": "Medium (500)",
+            "value": "title-medium"
+          },
+          {
+            "name": "Semibold (600)",
+            "value": "title-semibold"
+          },
+          {
+            "name": "Bold (700)",
+            "value": "title-bold"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "titleWeightMobile",
+        "label": "Title weight (Mobile)",
         "value": "",
         "options": [
           {
@@ -31136,6 +31752,108 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "CtaLabelFontWeightDesktop",
+        "label": "CTA Label Font weight (Desktop)",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Light (300)",
+            "value": "title-light"
+          },
+          {
+            "name": "Regular (400)",
+            "value": "title-regular"
+          },
+          {
+            "name": "Medium (500)",
+            "value": "title-medium"
+          },
+          {
+            "name": "Semibold (600)",
+            "value": "title-semibold"
+          },
+          {
+            "name": "Bold (700)",
+            "value": "title-bold"
+          }
+        ],
+        "description": "CTA Label Font weight for Desktop"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "CtaLabelFontWeightTablet",
+        "label": "CTA Label Font weight (Tablet)",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Light (300)",
+            "value": "title-light"
+          },
+          {
+            "name": "Regular (400)",
+            "value": "title-regular"
+          },
+          {
+            "name": "Medium (500)",
+            "value": "title-medium"
+          },
+          {
+            "name": "Semibold (600)",
+            "value": "title-semibold"
+          },
+          {
+            "name": "Bold (700)",
+            "value": "title-bold"
+          }
+        ],
+        "description": "CTA Label Font weight for Tablet"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "CtaLabelFontWeightMobile",
+        "label": "CTA Label Font weight (Mobile)",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Light (300)",
+            "value": "title-light"
+          },
+          {
+            "name": "Regular (400)",
+            "value": "title-regular"
+          },
+          {
+            "name": "Medium (500)",
+            "value": "title-medium"
+          },
+          {
+            "name": "Semibold (600)",
+            "value": "title-semibold"
+          },
+          {
+            "name": "Bold (700)",
+            "value": "title-bold"
+          }
+        ],
+        "description": "CTA Label Font weight for Mobile"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "descriptionSize",
         "label": "Description size (Desktop)",
         "value": "",
@@ -31171,6 +31889,10 @@
           {
             "name": "1rem (16px)",
             "value": "text-normal"
+          },
+          {
+            "name": "0.875rem (14px)",
+            "value": "description-0-875rem"
           },
           {
             "name": "Regular (18px)",
@@ -31227,6 +31949,10 @@
             "value": "text-normal"
           },
           {
+            "name": "14px",
+            "value": "description-0.875rem"
+          },
+          {
             "name": "Regular (18px)",
             "value": "text-regular"
           },
@@ -31279,6 +32005,10 @@
           {
             "name": "1rem (16px)",
             "value": "text-normal"
+          },
+          {
+            "name": "14px",
+            "value": "description-0.875rem"
           },
           {
             "name": "Regular (18px)",
@@ -31518,6 +32248,23 @@
           "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
           "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
         }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_theme",
+        "label": "Theme",
+        "value": "",
+        "options": [
+          {
+            "name": "Light",
+            "value": ""
+          },
+          {
+            "name": "Dark",
+            "value": "theme-dark"
+          }
+        ]
       },
       {
         "component": "boolean",
