@@ -935,6 +935,7 @@ C = Title, description, content type and date
 - **Report:** content type and date, title, description and an outlined "Download" action (placeholder `download`); automatic for Report content under Mixed.
 - **Statistic:** the Title as a large number, the Label (`subtitle`) above the description, a secondary-button action when a Call to action label is set; Style option `stat-compact` for statement titles (Figma variations 7 and 12).
 - **Card colour** paints these three (Dark, Navy, Brand blue, Light blue, Light grey, Mid grey, Grey gradient, Image background): `theme-*` class on the card.
+- **Title hover:** a panel's title never underlines, also when it is the card's link (no call to action, or the Card hover effect); a report or statistic card's title link underlines on hover.
 
 ```text
 [Screenshot Placeholder]
@@ -1388,3 +1389,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Image cards: hovering or focusing a linked image card also zooms its image in 2.5% (`scale(1.025)`, 400ms ease, clipped by the rounded image frame, no layout shift), with the title's brand blue hover; every linked Image card (no field); no zoom for reduced motion | Branch feature/tarun | 2 December 2026 |
 | Not recorded | Rows of links hover (design system News List): a linked row tints `#edf3fa`, its kicker, title and date slide 10px and its arrow turns -45deg (320ms `cubic-bezier(0.22, 0.72, 0.2, 1)`); the arrow #767676 at rest, #0C0C0D on hover (200ms ease, was #D9D9D9 / #1E1E1E over 300ms); the title text in its own span (`.list-row-title-text`) so the row's link overlay stays; no tint on Dark backgrounds; no slide or rotation for reduced motion | Branch feature/tarun | 3 December 2026 |
 | Not recorded | Rows of links hover: the background tint is `--color-bg-secondary` (`--grey-100`, #f5f5f5; was #edf3fa); on Grey sections, which have the same colour, the tint doesn't show (the slide and the arrow do) | Branch feature/tarun | 3 December 2026 |
+| Not recorded | Panel cards: the title no longer underlines on hover when it is the card's link (no call to action, or the Card hover effect, where the title link covered the card so hovering anywhere underlined it); report and statistic cards keep the underline | Branch feature/tarun | 3 December 2026 |

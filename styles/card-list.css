@@ -1002,8 +1002,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   overflow-wrap: break-word;
 }
 
-/* hover: the title underlines (image cards: below; rows of links: never, the action shows it) */
-.card-list :is(.list-card:not(.list-card-image, .list-card-half-image) .list-card-title, .list-feature-title) .list-card-link:hover {
+/*
+ * hover: the title underlines when it is the card's link (report and statistic cards, the feature
+ * card); image cards: below; panel cards and rows of links: never (an Explore, the revealed one of
+ * the Card hover effect, or the row's arrow shows it)
+ */
+.card-list :is(.list-card:not(.list-card-image, .list-card-half-image, .list-card-panel) .list-card-title, .list-feature-title) .list-card-link:hover {
   text-decoration: underline;
 }
 
