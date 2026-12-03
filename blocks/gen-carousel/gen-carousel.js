@@ -11,6 +11,9 @@ import { getPlaceholders } from '../../utils/placeholders.js';
 import {
   STICKY_SCROLL, STICKY_SCROLL_MEDIA, scrollDrivenAllowed, slideScrollTop, stepIndex,
 } from './gen-carousel-scroll.js';
+import {
+  ARROW_STYLES, controlsLayout, readArrowStyle, readControlBars,
+} from './gen-carousel-controls.js';
 
 /*
  * Gen Carousel: built by scripts.js from a Gen Carousel section. Every child of the block is a
@@ -87,22 +90,12 @@ export default async function decorate(block) {
   }
 
   let current = 0;
-  const controls = document.createElement('div');
-  controls.className = 'gen-carousel-controls';
-
-  const dots = document.createElement('ul');
-  dots.className = 'gen-carousel-dots';
-  const dotButtons = slides.map((slide, i) => {
-    const li = document.createElement('li');
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'gen-carousel-dot';
-    dot.setAttribute('aria-label', t('showSlide', 'Show slide {n} of {total}', { n: i + 1, total: slides.length }));
-    dot.setAttribute('aria-controls', slide.id);
-    li.append(dot);
-    dots.append(li);
-    return dot;
-  });
+  // Navigation arrow style and Pagination & pause bar position (gen-carousel-controls.js);
+  // carousels authored before them: the arrows inline with the dots, the bar below the slides
+  const arrowStyle = readArrowStyle(block.classList);
+  const layout = controlsLayout({ nav, arrowStyle, bars: readControlBars(block.classList) });
+  // every bar has its own dots; they all show the current slide
+  const dotSets = [];
 
   const setCurrent = (index) => {
     // a change of slide in the data layer (not the first slide on load)
@@ -119,7 +112,7 @@ export default async function decorate(block) {
       // media of a slide that is no longer shown stops (videos, YouTube, Vimeo)
       if (!active) pauseMedia(slide);
     });
-    dotButtons.forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false'));
+    dotSets.forEach((set) => set.forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false')));
   };
 
   // while a navigation scrolls to a slide, the slides passed on the way aren't "shown"
@@ -163,7 +156,7 @@ export default async function decorate(block) {
   let hovered = false;
   let focused = false;
   let onScreen = true;
-  let toggle;
+  const toggles = [];
 
   const playing = () => nav.auto && !userPaused && !scrollDriven;
   const stop = () => {
@@ -183,55 +176,128 @@ export default async function decorate(block) {
 
   const updateToggle = () => {
     const label = playing() ? t('pauseSlides', 'Pause slides') : t('playSlides', 'Play slides');
-    toggle.setAttribute('aria-label', label);
-    decorateButton(toggle, {
-      view: 'icon', type: 'secondary', icon: playing() ? 'pause' : 'play', title: label,
+    toggles.forEach((toggle) => {
+      toggle.setAttribute('aria-label', label);
+      decorateButton(toggle, {
+        view: 'icon', type: 'secondary', icon: playing() ? 'pause' : 'play', title: label,
+      });
+      // the data layer reads the action a click takes (before the click handler runs)
+      toggle.dataset.cmpInteraction = playing() ? 'pause' : 'play';
     });
     // announce slide changes only when they are made by the user
     track.setAttribute('aria-live', playing() ? 'off' : 'polite');
-    // the data layer reads the action a click takes (before the click handler runs)
-    toggle.dataset.cmpInteraction = playing() ? 'pause' : 'play';
   };
 
-  if (nav.auto) {
-    toggle = createIconButton({ className: 'gen-carousel-toggle', label: t('pauseSlides', 'Pause slides'), icon: 'pause' });
+  // the controls: built per bar / placement, all kept in step
+  const createToggle = () => {
+    const toggle = createIconButton({ className: 'gen-carousel-toggle', label: t('pauseSlides', 'Pause slides'), icon: 'pause' });
     toggle.setAttribute('aria-controls', track.id);
     toggle.addEventListener('click', () => {
       userPaused = !userPaused;
       updateToggle();
       schedule();
     });
-    controls.append(toggle);
-    updateToggle();
-  }
+    toggles.push(toggle);
+    return toggle;
+  };
 
-  if (nav.manual) {
-    const prev = createIconButton({ className: 'gen-carousel-prev', label: t('previousSlide', 'Previous slide'), icon: 'chevron-left' });
-    const next = createIconButton({ className: 'gen-carousel-next', label: t('nextSlide', 'Next slide'), icon: 'chevron-right' });
+  const { prev: prevIcon, next: nextIcon, type: arrowType } = ARROW_STYLES[arrowStyle];
+  const createArrows = () => {
+    const prev = createIconButton({
+      className: 'gen-carousel-prev', label: t('previousSlide', 'Previous slide'), icon: prevIcon, type: arrowType,
+    });
+    const next = createIconButton({
+      className: 'gen-carousel-next', label: t('nextSlide', 'Next slide'), icon: nextIcon, type: arrowType,
+    });
     prev.dataset.cmpInteraction = 'previous';
     next.dataset.cmpInteraction = 'next';
     prev.setAttribute('aria-controls', track.id);
     next.setAttribute('aria-controls', track.id);
     prev.addEventListener('click', () => { navigate(position() - 1); schedule(); });
     next.addEventListener('click', () => { navigate(position() + 1); schedule(); });
-    controls.append(prev, dots, next);
+    return [prev, next];
+  };
 
+  const createDots = () => {
+    const dots = document.createElement('ul');
+    dots.className = 'gen-carousel-dots';
+    const set = slides.map((slide, i) => {
+      const li = document.createElement('li');
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'gen-carousel-dot';
+      dot.setAttribute('aria-label', t('showSlide', 'Show slide {n} of {total}', { n: i + 1, total: slides.length }));
+      dot.setAttribute('aria-controls', slide.id);
+      dot.addEventListener('click', () => {
+        navigate(i);
+        schedule();
+      });
+      li.append(dot);
+      dots.append(li);
+      return dot;
+    });
+    dotSets.push(set);
+    return dots;
+  };
+
+  // a bar: pause / play (Auto modes), then the dots, with the arrows beside them when inline
+  const createBar = (where) => {
+    const bar = document.createElement('div');
+    bar.className = `gen-carousel-controls gen-carousel-controls-${where}`;
+    if (nav.auto) bar.append(createToggle());
+    const dots = layout.dots ? [createDots()] : [];
+    if (layout.arrows === 'inline') {
+      const [prev, next] = createArrows();
+      bar.append(prev, ...dots, next);
+    } else {
+      bar.append(...dots);
+    }
+    return bar;
+  };
+
+  // the arrows on, beside or above the slides; a frame around the track positions them
+  let frame = null;
+  if (['overlay', 'outside'].includes(layout.arrows) || layout.floatingToggle) {
+    frame = document.createElement('div');
+    frame.className = 'gen-carousel-frame';
+    track.replaceWith(frame);
+    frame.append(track);
+  }
+  if (['overlay', 'outside'].includes(layout.arrows)) {
+    const arrows = document.createElement('div');
+    arrows.className = `gen-carousel-arrows gen-carousel-arrows-${layout.arrows}`;
+    arrows.append(...createArrows());
+    frame.append(arrows);
+  }
+  if (layout.floatingToggle) {
+    // no bar: moving content keeps its pause button (WCAG 2.2.2), on the slides
+    const floating = document.createElement('div');
+    floating.className = 'gen-carousel-controls gen-carousel-controls-floating';
+    floating.append(createToggle());
+    frame.append(floating);
+  }
+  const body = frame || track;
+  if (layout.arrows === 'header') {
+    const header = document.createElement('div');
+    header.className = 'gen-carousel-header';
+    header.append(...createArrows());
+    stage.prepend(header);
+  }
+  if (layout.bars.includes('top')) body.before(createBar('top'));
+  if (layout.bars.includes('bottom')) stage.append(createBar('bottom'));
+  if (toggles.length) updateToggle();
+
+  if (nav.manual) {
     block.addEventListener('keydown', (e) => {
       // the arrow keys belong to the controls; widgets inside slides keep theirs
-      if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || !e.target.closest('.gen-carousel-controls')) return;
+      const controls = e.target.closest('.gen-carousel-controls, .gen-carousel-arrows, .gen-carousel-header');
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || !controls) return;
       e.preventDefault();
       const index = navigate(position() + (e.key === 'ArrowLeft' ? -1 : 1));
-      dotButtons[index].focus({ preventScroll: true });
+      // focus moves to the current dot of the bar, if it has dots
+      controls.querySelectorAll('.gen-carousel-dot')[index]?.focus({ preventScroll: true });
     });
-  } else {
-    controls.append(dots);
   }
-  stage.append(controls);
-
-  dotButtons.forEach((dot, i) => dot.addEventListener('click', () => {
-    navigate(i);
-    schedule();
-  }));
 
   // follow swipes and scrolling: the slide that is mostly in view is the current one
   const slideObserver = new IntersectionObserver((entries) => {
@@ -250,11 +316,13 @@ export default async function decorate(block) {
     schedule();
   }, { threshold: 0.25 });
 
-  track.addEventListener('pointerenter', () => { hovered = true; stop(); });
-  track.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+  // the frame holds the arrows on the slides: hovering them also pauses the rotation
+  const hoverArea = frame || track;
+  hoverArea.addEventListener('pointerenter', () => { hovered = true; stop(); });
+  hoverArea.addEventListener('pointerleave', () => { hovered = false; schedule(); });
   block.addEventListener('focusin', (e) => {
     // pointer clicks on controls and the pause / play button don't pause the rotation
-    focused = e.target !== toggle && e.target.matches(':focus-visible');
+    focused = !toggles.includes(e.target) && e.target.matches(':focus-visible');
     schedule();
   });
   block.addEventListener('focusout', (e) => {
@@ -325,7 +393,7 @@ export default async function decorate(block) {
       if (on) steps.forEach((step) => stepObserver.observe(step));
       else stepObserver.disconnect();
       // the scroll replaces autoplay: its pause / play button returns with the swipe carousel
-      if (toggle) updateToggle();
+      if (toggles.length) updateToggle();
       schedule();
     };
     desktop.addEventListener('change', updateMode);

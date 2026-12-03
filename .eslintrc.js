@@ -27,7 +27,8 @@ module.exports = {
       section: 9,
       // container sections: their Additional tab is container* section fields (data attributes)
       tabs: 21,
-      'gen-carousel': 18,
+      // Gen Carousel: also Navigation arrow style and Pagination & pause bar position
+      'gen-carousel': 19,
       'columns-container': 22,
       'table-list': 10,
       'table-list-card': 6,

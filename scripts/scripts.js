@@ -188,8 +188,16 @@ function buildCarouselSections(container) {
     if (section.classList.contains('gen-carousel-sticky-scroll')) carousel.classList.add('sticky-scroll');
     const {
       carouselnavigation: navigation, carouselinterval: interval, carouselarialabel: label,
+      arrowstyle: arrowStyle, controlsposition: controlsPosition,
     } = section.dataset;
     if (navigation) carousel.classList.add(toClassName(navigation));
+    // Navigation arrow style ("default" is arrows-default) and Pagination & pause bar position
+    // (controls-<value>); without them the carousel keeps the layout authored before
+    // (blocks/gen-carousel/gen-carousel-controls.js)
+    const arrows = toClassName(arrowStyle || '');
+    if (arrows) carousel.classList.add(arrows === 'default' ? 'arrows-default' : arrows);
+    const bars = toClassName(controlsPosition || '');
+    if (bars) carousel.classList.add(`controls-${bars}`);
     if (interval) carousel.dataset.interval = interval;
     if (label?.trim()) carousel.setAttribute('aria-label', label.trim());
     applySectionBlockOptions(section, carousel);

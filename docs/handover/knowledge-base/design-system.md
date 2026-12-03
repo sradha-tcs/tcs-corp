@@ -223,7 +223,7 @@ There is no global column grid token. Grids are per block:
 
 | Item | Implementation |
 | --- | --- |
-| Files | 22 SVGs in [`icons/`](../../../icons/): `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up-right`, `chevron-down`, `chevron-left`, `chevron-right`, `close`, `download`, `facebook`, `filter`, `headphones`, `instagram`, `linkedin`, `menu`, `mic`, `pause`, `play`, `search`, `share`, `x`, `youtube` |
+| Files | 32 SVGs in [`icons/`](../../../icons/): `arrow-down`, `arrow-left`, `arrow-right`, `arrow-right-circle`, `arrow-up-right`, `chevron-bold-left`, `chevron-bold-right`, `chevron-down`, `chevron-left`, `chevron-right`, `circle-arrow`, `close`, `download`, `facebook`, `filter`, `headphones`, `instagram`, `linkedin`, `mail`, `menu`, `mic`, `pause`, `phone`, `play`, `quote-close`, `quote-open`, `search`, `share`, `triangle-left`, `triangle-right`, `x`, `youtube` (the Gen Carousel arrow styles add `chevron-bold-left` / `-right` and `triangle-left` / `-right`) |
 | Authored icons | `span.icon.icon-<name>` becomes an `<img src="/icons/<name>.svg" loading="lazy" width="16" height="16">` (`decorateIcons` in `scripts/aem.js`); `.icon` is sized `--icon-size-s` |
 | Button icons | Drawn as a CSS `mask` tinted with `currentcolor`: the trailing arrow of `.button` (`icons/arrow-right.svg`), the chevron of `.link-button`, and icon buttons through `--icon-url` set by `decorators/button-decorator.js` |
 | Button Block Icon values | Arrow right, Chevron right, Chevron down, Search ([Button README](../../../blocks/button-block/README.md)) |

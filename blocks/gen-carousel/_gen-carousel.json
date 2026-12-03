@@ -13,6 +13,8 @@
               "filter": "gen-carousel",
               "style": "gen-carousel-section",
               "carouselNavigation": "manual",
+              "arrowStyle": "default",
+              "controlsPosition": "bottom",
               "carouselInterval": 5
             }
           }
@@ -66,6 +68,74 @@
             {
               "name": "Manual and Auto",
               "value": "manual-auto"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "arrowStyle",
+          "label": "Navigation arrow style",
+          "description": "How the previous / next arrows look and where they sit (Manual and Manual and Auto). Carousels authored before this field keep their arrows inline with the dots.",
+          "value": "default",
+          "options": [
+            {
+              "name": "‹ › Default (Overlay Circle Chevrons)",
+              "value": "default"
+            },
+            {
+              "name": "• • • None (Dots Only)",
+              "value": "arrows-none"
+            },
+            {
+              "name": "‹ • • • › Inline with Dots",
+              "value": "arrows-inline-dots"
+            },
+            {
+              "name": "← → Top-Right Header Arrows",
+              "value": "arrows-top-right"
+            },
+            {
+              "name": "❮ ❯ Outside Edge Bold Chevrons",
+              "value": "arrows-outside"
+            },
+            {
+              "name": "◁ ▷ Minimal Outline Triangles",
+              "value": "arrows-triangle"
+            }
+          ],
+          "condition": {
+            "!==": [
+              {
+                "var": "carouselNavigation"
+              },
+              "auto"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "controlsPosition",
+          "label": "Pagination & pause bar position",
+          "description": "Where the dots (and the pause button in Auto modes) appear. Hidden: arrows and swipe only; with autoplay a small pause button stays on the slides.",
+          "value": "bottom",
+          "options": [
+            {
+              "name": "Bottom Center (⏸ • ▬ •)",
+              "value": "bottom"
+            },
+            {
+              "name": "Top Center (⏸ • ▬ •)",
+              "value": "top"
+            },
+            {
+              "name": "Top & Bottom Bars",
+              "value": "both"
+            },
+            {
+              "name": "Hidden (Arrows / Swipe Only)",
+              "value": "none"
             }
           ]
         },
