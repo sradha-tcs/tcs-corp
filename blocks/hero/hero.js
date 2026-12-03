@@ -5,6 +5,7 @@ import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-d
 import { createBackgroundVideo } from '../../decorators/media-decorator.js';
 import { readButtonOptions } from '../../utils/buttons.js';
 import { FIELD_ROW_ITEM, itemRows } from '../../utils/cells.js';
+import { isEditing, prefersReducedMotion } from '../../utils/environment.js';
 import { NEW_WINDOW, readLinkItems, readLinkRows } from '../../utils/links.js';
 import { addLegacyMotion } from '../../utils/motion.js';
 import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
@@ -39,6 +40,11 @@ let newTabHint = '';
  * icon, see tintIcon), eyebrow-royal-blue | eyebrow-sky-blue (Eyebrow color, white by default,
  * in hero.css), title-black | title-white (Title color), description-black | description-white
  * (Description color; in hero.css, over the BG Color's).
+ * variation-image-strip (Hero Variation Image strip): a shorter hero (heights in hero.css) with the
+ * image and the title only; the icon, eyebrow, description and CTAs are left out, even when
+ * authored before the variation was chosen.
+ * The title of every hero clears from a blur, left to right, once, when the hero is in the opening
+ * viewport (the first section; blurTitle, classes in hero.css).
  */
 
 // Motion Type, authored before the Additional tab's animations: its values as those animations
@@ -74,6 +80,9 @@ const CTA_VALUES = [
 const CTA_STYLES = ['primary', 'secondary'];
 
 const HEADINGS = 'h1, h2, h3, h4, h5, h6';
+// Hero Variation Image strip: the block class, and what the variation leaves out
+const IMAGE_STRIP = 'variation-image-strip';
+const IMAGE_STRIP_HIDDEN = '.hero-icon, .hero-eyebrow, .hero-description';
 // Icon color values (the colours are in hero.css)
 const ICON_COLORS = ['icon-black', 'icon-white', 'icon-blue', 'icon-pale-blue'];
 
@@ -216,6 +225,52 @@ function tintIcon(block, content) {
   icon.classList.add('hero-icon-tinted');
 }
 
+/**
+ * Reveals the opening Hero title word by word.
+ * The animation does not run in edit mode, with reduced motion,
+ * or when the Hero is outside the first section.
+ *
+ * @param {Element} block The Hero block
+ * @param {Element} content The Hero content
+ */
+function blurTitle(block, content) {
+  const title = content.querySelector('.hero-title');
+  const text = title?.textContent.replace(/\s+/g, ' ').trim();
+
+  if (
+    !text
+    || title.children.length
+    || isEditing()
+    || prefersReducedMotion()
+    || !block.closest('main > .section:first-of-type')
+  ) return;
+
+  const fragment = document.createDocumentFragment();
+  let wordIndex = 0;
+
+  text.split(/(\s+)/).forEach((part) => {
+    if (!part) return;
+
+    if (/^\s+$/.test(part)) {
+      fragment.append(' ');
+      return;
+    }
+
+    const word = document.createElement('span');
+
+    word.className = 'hero-title-word';
+    word.setAttribute('aria-hidden', 'true');
+    word.style.setProperty('--word-index', wordIndex);
+    word.textContent = part;
+
+    fragment.append(word);
+    wordIndex += 1;
+  });
+
+  title.setAttribute('aria-label', text);
+  title.replaceChildren(fragment);
+}
+
 /** the CTAs: the CTA List multifield's, then the CTA items (with their instrumentation) */
 function buildCtas(cell, rows, hint) {
   const ctas = document.createElement('div');
@@ -255,18 +310,24 @@ function buildCtas(cell, rows, hint) {
  */
 
 export default async function decorate(block) {
+  const imageStrip = block.classList.contains(IMAGE_STRIP);
   const ctaRows = itemRows(block, ['hero-cta'], FIELD_ROW_ITEM);
   const cells = readCells([...block.children].filter((row) => !ctaRows.includes(row)));
   // the editor's placeholder text; on the page the hero doesn't wait for anything
-  const hint = await editorItemHint(ctaRows);
+  const hint = imageStrip ? '' : await editorItemHint(ctaRows);
   // placeholders only when a CTA opens a new tab (the hero is often the LCP); read from the
-  // parsed CTAs (decorateBlock has wrapped the cell text in paragraphs)
-  const opensNewTab = [...readLinkItems(cells.ctas), ...readLinkRows(ctaRows)]
-    .some(({ newWindow }) => newWindow);
+  // parsed CTAs (decorateBlock has wrapped the cell text in paragraphs); the Image strip has no
+  // CTAs
+  const opensNewTab = !imageStrip
+    && [...readLinkItems(cells.ctas), ...readLinkRows(ctaRows)].some(({ newWindow }) => newWindow);
   newTabHint = opensNewTab ? (await getPlaceholders())('opensInNewTab', '(opens in a new tab)') : '';
   const media = buildMedia(block, cells.media);
   const content = buildContent(cells.content);
-  const ctas = buildCtas(cells.ctas, ctaRows, hint);
+  if (imageStrip) {
+    content.querySelectorAll(IMAGE_STRIP_HIDDEN).forEach((el) => el.remove());
+  }
+  blurTitle(block, content);
+  const ctas = imageStrip ? null : buildCtas(cells.ctas, ctaRows, hint);
   if (ctas) content.append(ctas);
   tintIcon(block, content);
   // keep Universal Editor instrumentation of the authored cells

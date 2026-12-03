@@ -21,6 +21,12 @@
     align-items: center;
   }
 
+  .teaser.theme-dark {
+    --teaser-overlay: rgb(12 12 13 / 80%);
+
+    background-color: var(--color-bg-neutral);
+  }
+
   /* BG Color: only the background colour (the space around the content: the Padding fields) */
   .teaser.bg-grey {
     background-color: var(--color-bg-secondary);
@@ -32,7 +38,7 @@
     background-color: rgb(1 22 39);
   }
 
-  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) {
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) {
     --teaser-divider: #767676;
     --teaser-title-color: var(--color-text-on-neutral);
     --teaser-text-color: rgb(255 255 255 / 70%);
@@ -219,7 +225,7 @@
 
   .teaser .teaser-content,
   .teaser .teaser-header {
-    gap: var(--space-300);
+    gap: var(--space-200);
   }
 
   /* without a description, space above the buttons: side by side, above the row */
@@ -365,7 +371,7 @@
   .teaser h3.teaser-title {
     --teaser-title-size: var(--heading-font-size-xl);
 
-    letter-spacing: calc(-0.025 * var(--teaser-title-size));
+    letter-spacing: calc(-0.03 * var(--teaser-title-size));
   }
 
   .teaser h4.teaser-title {
@@ -537,7 +543,7 @@
     align-items: start;
   }
 
-  .teaser.no-image:is(.bg-dark, .bg-dark-green, .bg-navy) {
+  .teaser.no-image:is(.bg-dark, .bg-dark-green, .bg-navy, .theme-dark) {
     --teaser-text-color: rgb(255 255 255 / 70%);
   }
 
@@ -546,7 +552,8 @@
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card) a.button.tertiary:not(:hover, :focus-visible) {
+    .card,
+    .theme-dark) a.button.tertiary:not(:hover, :focus-visible) {
     color: var(--color-text-on-neutral);
   }
 
@@ -554,12 +561,14 @@
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card) a.button.tertiary:is(:hover, :focus-visible),
+    .card,
+    .theme-dark) a.button.tertiary:is(:hover, :focus-visible),
   .teaser:where(.bg-dark,
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card) .teaser-link-list-item:is(:hover, :focus-visible) {
+    .card,
+    .theme-dark) .teaser-link-list-item:is(:hover, :focus-visible) {
     color: var(--brand-300);
   }
 
@@ -567,7 +576,8 @@
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card) a.button.secondary:not(.button-bg-white,
+    .card,
+    .theme-dark) a.button.secondary:not(.button-bg-white,
     .button-bg-blue,
     .button-bg-translucent,
     :hover,
@@ -581,6 +591,13 @@
     border-color: var(--grey-200);
     background-color: #fff;
     color: rgb(48 48 48);
+  }
+
+  .teaser:where(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links .button.button-bg-white:is(:hover, :focus-visible),
+  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .teaser:not(.bg-grey) .teaser-links .button.button-bg-white:is(:hover, :focus-visible) {
+    border-color: var(--color-border-on-neutral);
+    background-color: transparent;
+    color: var(--color-text-on-neutral);
   }
 
   /* Authored blue CTA background */
@@ -695,7 +712,7 @@
   }
 
   .teaser.card.text-left .teaser-title {
-    max-width: min(100%, 30rem);
+    max-width: min(100%, 37.5rem);
   }
 
   .teaser:not(.no-image,
@@ -713,7 +730,7 @@
   .teaser.card .teaser-content {
     flex: 1;
     justify-content: space-between;
-    gap: var(--space-1000);
+    gap: var(--space-200);
   }
 
   .teaser.image-collage .teaser-content {
@@ -1205,7 +1222,7 @@
    MOBILE (< 600px)
    ========================================================================== */
 
-@media (width < 600px) {
+@media (width < 640px) {
   .teaser {
     --teaser-gap: var(--space-600);
     --teaser-body-gap: var(--space-600);
@@ -1361,7 +1378,7 @@
    TABLET AND ABOVE (>= 600px)
    ========================================================================== */
 
-@media (width >= 600px) {
+@media (width >= 640px) {
   .teaser.teaser-has-media:not(.image-top, .image-bottom) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1384,7 +1401,7 @@
    TABLET ONLY (600px - 1199px)
    ========================================================================== */
 
-@media (600px <= width < 1200px) {
+@media (641px <= width < 1024px) {
   .teaser.image-collage {
     min-height: 64rem;
     padding-inline: var(--space-800);
@@ -1517,7 +1534,7 @@
    LAPTOP / DESKTOP (>= 1200px)
    ========================================================================== */
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .teaser {
     --teaser-gap: var(--space-2000);
     --teaser-body-gap: var(--space-1000);
@@ -1576,7 +1593,7 @@
   }
 
   .teaser.card {
-    min-height: 35.625rem;
+    min-height: 40.625rem;
     padding: var(--space-1000);
   }
 
@@ -1676,7 +1693,7 @@
    * there (teaser.js title-mobile-h1 ... title-tablet-h6; H1 40, H2 32, H3 28, H4 24, H5 18, H6 16px);
    * from 1200px the Title Type (Desktop) sizes above (64, 48, 40, 28, 24, 20px)
    */
-  @media (width < 600px) {
+  @media (width < 640px) {
     .teaser.title-mobile-h1 .teaser-content .teaser-title {
       --teaser-title-size: 2.5rem;
     }
@@ -1702,7 +1719,7 @@
     }
   }
 
-  @media (600px <= width < 1200px) {
+  @media (641px <= width < 1024px) {
     .teaser.title-tablet-h1 .teaser-content .teaser-title {
       --teaser-title-size: 2.5rem;
     }
@@ -1805,6 +1822,11 @@
     line-height: 1.6;
   }
 
+  .teaser.description-0-875rem :is(.teaser-description, .teaser-short-description) {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
   .teaser.description-light :is(.teaser-description, .teaser-short-description) {
     font-weight: var(--font-weight-light);
   }
@@ -1829,8 +1851,8 @@
    * A description authored as headings (h1 to h6 in its rich text: styles/styles.css gives them
    * their own size, weight and spacing) takes the chosen Description size and weight too
    */
-  @media (width >= 1200px) {
-    .teaser:is(.text-normal, .text-regular, .text-large, .description-4rem, .description-3rem, .description-2-5rem, .description-2-25rem, .description-2rem, .description-1-75rem, .description-1-25rem) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
+  @media (width >= 1024px) {
+    .teaser:is(.text-normal, .text-regular, .text-large, .description-0-875rem, .description-4rem, .description-3rem, .description-2-5rem, .description-2-25rem, .description-2rem, .description-1-75rem, .description-1-25rem) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
       font-size: inherit;
       line-height: inherit;
       letter-spacing: inherit;
@@ -1847,7 +1869,7 @@
    * after the Description size (Desktop) rules above, so they win on those widths; a description
    * authored as headings takes the size too
    */
-  @media (600px <= width < 1200px) {
+  @media (641px <= width < 1024px) {
     .teaser.description-tablet-4rem :is(.teaser-description, .teaser-short-description) {
       font-size: 4rem;
       line-height: 1.2;
@@ -1898,14 +1920,19 @@
       line-height: 1.6;
     }
 
-    .teaser:is(.description-tablet-4rem, .description-tablet-3rem, .description-tablet-2-5rem, .description-tablet-2-25rem, .description-tablet-2rem, .description-tablet-1-75rem, .description-tablet-text-large, .description-tablet-1-25rem, .description-tablet-text-regular, .description-tablet-text-normal) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
+    .teaser.description-tablet-0-875rem :is(.teaser-description, .teaser-short-description) {
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .teaser:is(.description-tablet-0-875rem, .description-tablet-4rem, .description-tablet-3rem, .description-tablet-2-5rem, .description-tablet-2-25rem, .description-tablet-2rem, .description-tablet-1-75rem, .description-tablet-text-large, .description-tablet-1-25rem, .description-tablet-text-regular, .description-tablet-text-normal) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
       font-size: inherit;
       line-height: inherit;
       letter-spacing: inherit;
     }
   }
 
-  @media (width < 600px) {
+  @media (width < 640px) {
     .teaser.description-mobile-4rem :is(.teaser-description, .teaser-short-description) {
       font-size: 4rem;
       line-height: 1.2;
@@ -1956,7 +1983,12 @@
       line-height: 1.6;
     }
 
-    .teaser:is(.description-mobile-4rem, .description-mobile-3rem, .description-mobile-2-5rem, .description-mobile-2-25rem, .description-mobile-2rem, .description-mobile-1-75rem, .description-mobile-text-large, .description-mobile-1-25rem, .description-mobile-text-regular, .description-mobile-text-normal) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
+    .teaser.description-mobile-0-875rem :is(.teaser-description, .teaser-short-description) {
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .teaser:is(.description-mobile-0-875rem, .description-mobile-4rem, .description-mobile-3rem, .description-mobile-2-5rem, .description-mobile-2-25rem, .description-mobile-2rem, .description-mobile-1-75rem, .description-mobile-text-large, .description-mobile-1-25rem, .description-mobile-text-regular, .description-mobile-text-normal) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
       font-size: inherit;
       line-height: inherit;
       letter-spacing: inherit;
@@ -1968,19 +2000,19 @@
    * stays the authored heading, else an H2): from 1200px; Title Type (Tablet) / (Mobile)
    * 2.25rem (title-tablet-2-25rem, title-mobile-2-25rem) on those widths
    */
-  @media (width >= 1200px) {
+  @media (width >= 1024px) {
     .teaser.title-2-25rem .teaser-content .teaser-title {
       --teaser-title-size: 2.25rem;
     }
   }
 
-  @media (600px <= width < 1200px) {
+  @media (641px <= width < 1024px) {
     .teaser.title-tablet-2-25rem .teaser-content .teaser-title {
       --teaser-title-size: 2.25rem;
     }
   }
 
-  @media (width < 600px) {
+  @media (width < 640px) {
     .teaser.title-mobile-2-25rem .teaser-content .teaser-title {
       --teaser-title-size: 2.25rem;
     }
@@ -2041,7 +2073,7 @@
    * eyebrow-tablet-size-* / eyebrow-mobile-size-*: the Desktop size unless set): after the Desktop
    * rules, so they win on those widths
    */
-  @media (600px <= width < 1200px) {
+  @media (641px <= width < 1024px) {
     .teaser.eyebrow-tablet-size-12 .teaser-eyebrow {
       font-size: 0.75rem;
     }
@@ -2059,7 +2091,7 @@
     }
   }
 
-  @media (width < 600px) {
+  @media (width < 640px) {
     .teaser.eyebrow-mobile-size-12 .teaser-eyebrow {
       font-size: 0.75rem;
     }
@@ -2075,4 +2107,162 @@
     .teaser.eyebrow-label.eyebrow-mobile-size-14 .teaser-eyebrow {
       letter-spacing: calc(0.01 * var(--label-font-size));
     }
+  }
+
+  /*
+   * Title Type 3.125rem (50px), a size without a heading level (teaser.js title-3-125rem: the
+   * title stays the authored heading, else an H2): from 1200px; Tablet / Mobile on those widths
+   */
+  @media (width >= 1024px) {
+    .teaser.title-3-125rem .teaser-content .teaser-title {
+      --teaser-title-size: 3.125rem;
+    }
+  }
+
+  @media (641px <= width < 1024px) {
+    .teaser.title-tablet-3-125rem .teaser-content .teaser-title {
+      --teaser-title-size: 3.125rem;
+    }
+  }
+
+  @media (width < 640px) {
+    .teaser.title-mobile-3-125rem .teaser-content .teaser-title {
+      --teaser-title-size: 3.125rem;
+    }
+  }
+
+  /*
+   * Title weight (Tablet) from 600 to 1199px and (Mobile) below 600px (teaser.js
+   * title-weight-tablet-* / title-weight-mobile-*: the Desktop weight unless set), after the
+   * Title weight (Desktop) rules above, so they win on those widths
+   */
+  @media (641px <= width < 1024px) {
+    .teaser.title-weight-tablet-light .teaser-content .teaser-title {
+      font-weight: var(--font-weight-light);
+    }
+
+    .teaser.title-weight-tablet-regular .teaser-content .teaser-title {
+      font-weight: var(--font-weight-regular);
+    }
+
+    .teaser.title-weight-tablet-medium .teaser-content .teaser-title {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .teaser.title-weight-tablet-semibold .teaser-content .teaser-title {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .teaser.title-weight-tablet-bold .teaser-content .teaser-title {
+      font-weight: var(--font-weight-bold);
+    }
+  }
+
+  @media (width < 640px) {
+    .teaser.title-weight-mobile-light .teaser-content .teaser-title {
+      font-weight: var(--font-weight-light);
+    }
+
+    .teaser.title-weight-mobile-regular .teaser-content .teaser-title {
+      font-weight: var(--font-weight-regular);
+    }
+
+    .teaser.title-weight-mobile-medium .teaser-content .teaser-title {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .teaser.title-weight-mobile-semibold .teaser-content .teaser-title {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .teaser.title-weight-mobile-bold .teaser-content .teaser-title {
+      font-weight: var(--font-weight-bold);
+    }
+  }
+
+  /*
+   * CTA Label Font weight (Desktop / Tablet / Mobile): the weight of the CTA labels (buttons and
+   * Text links in the links row), at every width from the Desktop one, Tablet / Mobile on their
+   * widths; last in the file, so it wins over the layouts' own (Image collage too).
+   * no-descending-specificity is off here: the earlier, more specific a.button rules (e.g. the
+   * spacing above the buttons without a description) set other properties, not font-weight
+   */
+  /* stylelint-disable no-descending-specificity */
+  .teaser.cta-weight-light .teaser-links a.button {
+    font-weight: var(--font-weight-light);
+  }
+
+  .teaser.cta-weight-regular .teaser-links a.button {
+    font-weight: var(--font-weight-regular);
+  }
+
+  .teaser.cta-weight-medium .teaser-links a.button {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .teaser.cta-weight-semibold .teaser-links a.button {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .teaser.cta-weight-bold .teaser-links a.button {
+    font-weight: var(--font-weight-bold);
+  }
+
+  @media (641px <= width < 1024px) {
+    .teaser.cta-weight-tablet-light .teaser-links a.button {
+      font-weight: var(--font-weight-light);
+    }
+
+    .teaser.cta-weight-tablet-regular .teaser-links a.button {
+      font-weight: var(--font-weight-regular);
+    }
+
+    .teaser.cta-weight-tablet-medium .teaser-links a.button {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .teaser.cta-weight-tablet-semibold .teaser-links a.button {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .teaser.cta-weight-tablet-bold .teaser-links a.button {
+      font-weight: var(--font-weight-bold);
+    }
+  }
+
+  @media (width < 640px) {
+    .teaser.cta-weight-mobile-light .teaser-links a.button {
+      font-weight: var(--font-weight-light);
+    }
+
+    .teaser.cta-weight-mobile-regular .teaser-links a.button {
+      font-weight: var(--font-weight-regular);
+    }
+
+    .teaser.cta-weight-mobile-medium .teaser-links a.button {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .teaser.cta-weight-mobile-semibold .teaser-links a.button {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .teaser.cta-weight-mobile-bold .teaser-links a.button {
+      font-weight: var(--font-weight-bold);
+    }
+  }
+
+  /* stylelint-enable no-descending-specificity */
+
+  /*
+   * Primary / Secondary CTA Border color Very Light Gray (#F3F3F3, teaser-cta-border-light-gray):
+   * the border of that CTA's button on the dark backgrounds only: the Teaser's Dark, Dark green,
+   * Navy, Background image and Card layouts, and Teasers in a dark Section or Columns Container
+   * (not one with BG Color Grey, which is light again). On a light background the button keeps
+   * its own border: #F3F3F3 on white is 1.1:1, so a Secondary button (no fill) would lose its
+   * edge (WCAG 1.4.11). Hover and focus keep the button's.
+   */
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible),
+  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .teaser:not(.bg-grey) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible) {
+    border-color: var(--color-border-on-neutral);
   }
