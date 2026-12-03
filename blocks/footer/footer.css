@@ -15,6 +15,24 @@ footer {
   overflow-x: clip; /* Eliminates the horizontal scrollbar */
 }
 
+/* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from
+   641px, 100px from 1024px; the side padding of the footer's content (and of its Canvas) */
+footer > .footer {
+  --footer-gutter: 0.875rem;
+}
+
+@media (width >= 641px) {
+  footer > .footer {
+    --footer-gutter: 4rem;
+  }
+}
+
+@media (width >= 1024px) {
+  footer > .footer {
+    --footer-gutter: 6.25rem;
+  }
+}
+
 footer > .footer > div {
   display: flex;
   flex-direction: column;
@@ -192,7 +210,7 @@ footer .footer .footer-social img {
   footer > .footer > div {
     width: 100%;
     gap: var(--space-1600, 4rem);
-    padding: 3.5rem var(--space-500, 1.25rem) var(--space-600, 1.5rem);
+    padding: 3.5rem var(--footer-gutter) var(--space-600, 1.5rem);
   }
 
   footer .footer-canvas .conversation-canvas .conversation-canvas-content {
@@ -301,7 +319,7 @@ footer .footer .footer-social img {
     gap: var(--space-2000, 5rem); /* Space/2000 (5rem) */
 
     /* padding: 2.5rem 0 1.5rem; */
-    padding: 5rem 1.5rem 2.5rem;
+    padding: 5rem var(--footer-gutter) 2.5rem;
     box-sizing: border-box;
   }
 
@@ -402,7 +420,7 @@ footer .footer .footer-social img {
     gap: var(--space-2000, 5rem);
 
     /* padding: var(--space-3000, 7.5rem) var(--space-2000, 5rem) var(--space-1000, 2.5rem); */
-    padding: 7.5rem 5rem 2.5rem;
+    padding: 7.5rem var(--footer-gutter) 2.5rem;
     box-sizing: border-box;
   }
 

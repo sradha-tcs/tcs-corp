@@ -200,7 +200,6 @@ header .nav-canvas {
   justify-content: flex-end;
   box-sizing: border-box;
   height: min(var(--conversation-canvas-first-section-bottom, 100dvh), 100dvh);
-  padding-inline: var(--space-600);
   pointer-events: none;
 }
 
@@ -222,9 +221,11 @@ header:has(.tcs-header-menu-toggle[aria-expanded='true']) .nav-canvas {
   visibility: hidden;
 }
 
+/* the Canvas's page gutter (--conversation-canvas-gutter, conversation-canvas.css) as its side
+   padding, as a Canvas in the page and the footer's */
 header .nav-canvas .conversation-canvas {
   border-radius: 0;
-  padding: 0 0 var(--conversation-canvas-float-offset);
+  padding: 0 var(--conversation-canvas-gutter) var(--conversation-canvas-float-offset);
   background-color: transparent;
 }
 

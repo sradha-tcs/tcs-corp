@@ -3,6 +3,10 @@
    ========================================================================== */
 
 .conversation-canvas {
+  /* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from
+     641px, 100px from 1024px; the Canvas's side padding and the search bars' screen margin */
+  --conversation-canvas-gutter: 0.875rem;
+
   /* the search bar's controls (floating prompt bar, light background) */
   --conversation-canvas-secondary: #5a5a5a;
   --conversation-canvas-control-surface: #e8e8e8;
@@ -42,7 +46,7 @@
   isolation: isolate;
   box-sizing: border-box;
   border-radius: 1.25rem;
-  padding: var(--space-1600) var(--space-600);
+  padding: var(--space-1600) var(--conversation-canvas-gutter);
   background-color: var(--color-bg-default);
   color: var(--color-text-default);
   text-align: center;
@@ -649,7 +653,7 @@ header .nav-toggle {
   left: 50%;
   z-index: var(--conversation-canvas-z-floating);
   width: auto;
-  max-width: calc(100vw - 2 * var(--space-600));
+  max-width: calc(100vw - 2 * var(--conversation-canvas-gutter));
   transform: translateX(-50%);
   translate: 0 calc(-1 * var(--conversation-canvas-lift, 0rem));
   animation: conversation-canvas-float-in 0.3s ease-out;
@@ -1247,7 +1251,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    width: min(22.125rem, calc(100vw - 2rem));
+    width: min(22.125rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
     min-width: 22.125rem;
     max-width: 22.125rem;
     height: 4.5rem;
@@ -1258,7 +1262,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     display: flex;
     opacity: 1;
     visibility: visible;
-    width: min(22.125rem, calc(100vw - 2rem));
+    width: min(22.125rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
     z-index: 9999;
   }
 
@@ -1762,7 +1766,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 @media (width >= 1200px) {
   .conversation-canvas {
-    padding: var(--space-3000) var(--space-2000) var(--space-2000);
+    padding: var(--space-3000) var(--conversation-canvas-gutter) var(--space-2000);
   }
 
   .conversation-canvas:not(.primary) {
@@ -1770,11 +1774,11 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 
   main .conversation-canvas:not(.primary) {
-    padding: var(--space-4000) var(--space-2000);
+    padding: var(--space-4000) var(--conversation-canvas-gutter);
   }
 
   .conversation-canvas.secondary {
-    padding: var(--space-4000) var(--space-2000);
+    padding: var(--space-4000) var(--conversation-canvas-gutter);
   }
 
   .conversation-canvas .conversation-canvas-content {
@@ -2254,20 +2258,29 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
  */
 @media (600px <= width < 1200px) {
   .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
-    width: min(42.1875rem, calc(100vw - 2 * var(--space-600)));
+    width: min(42.1875rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+    max-width: none;
+  }
+
+  /* the field takes the room the icons leave (the bar is narrower than the field's own width
+     inside the 64px page gutter) */
+  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
     max-width: none;
   }
 }
 
 @media (width >= 1200px) {
   .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
-    width: min(37.5rem, calc(100vw - 2 * var(--space-600)));
+    width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
     max-width: none;
     transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s;
   }
 
   .conversation-canvas:not(.primary) .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form {
-    width: min(33.75rem, calc(100vw - 2 * var(--space-600)));
+    width: min(33.75rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
   }
 
   /* the field takes the room the icons leave */
@@ -2415,6 +2428,19 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 /* the floating bar on desktop takes its full width again while the visitor is in it */
 @media (width >= 1200px) {
   .conversation-canvas:not(.primary) .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form:focus-within {
-    width: min(37.5rem, calc(100vw - 2 * var(--space-600)));
+    width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+  }
+}
+
+/* the page gutter's own breakpoints (KB-D-077: not the 600 / 900 / 1200px of the other rules) */
+@media (width >= 641px) {
+  .conversation-canvas {
+    --conversation-canvas-gutter: 4rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .conversation-canvas {
+    --conversation-canvas-gutter: 6.25rem;
   }
 }
