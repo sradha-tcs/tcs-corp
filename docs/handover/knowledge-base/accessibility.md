@@ -90,7 +90,7 @@ Fixes of the review of 22 November 2026 (KB-D-075): the TCS Header's open tablet
 | --- | --- | --- |
 | Accordion | Native `details` / `summary` | [accordion](../../../blocks/accordion/README.md#accessibility) |
 | Tabs Container / Tabs | ARIA tabs (tablist, tab, tabpanel, `aria-selected`), arrows, Home / End | [tabs](../../../blocks/tabs/README.md#accessibility) |
-| Gen Carousel | Named region, slide labels, `inert` inactive slides, `aria-live="polite"` track (off while playing), pause / play for Auto, arrows for Manual; autoplay starts paused for reduced motion | [gen-carousel](../../../blocks/gen-carousel/README.md#accessibility) |
+| Gen Carousel | Named region, slide labels, `inert` inactive slides, `aria-live="polite"` track (off while playing), pause / play for Auto, arrows for Manual; autoplay starts paused for reduced motion; Style Sticky Scroll Teaser: the scroll drives the slides only on desktop without reduced motion (else the standard carousel), the controls stay usable and scroll the page to the slide, media of inactive slides is paused | [gen-carousel](../../../blocks/gen-carousel/README.md#accessibility) |
 | Modal | Native `dialog`, named, focus return | [modal](../../../blocks/modal/README.md#accessibility) |
 | Header navigation | Disclosure buttons, `inert` page while the menu is open, Escape, focus loss closes; `header:menu` event | [header](../../../blocks/header/README.md#accessibility) |
 | Anchor List | Links to section anchors; the current link is marked; Sticky pins the row | [anchor-list](../../../blocks/anchor-list/README.md#accessibility) |
@@ -141,7 +141,7 @@ Open: the video pause button's brand outline may have low contrast on dark poste
 
 ## Reduced motion
 
-`utils/environment.js` `prefersReducedMotion()` and `scrollBehavior()` (`auto` instead of `smooth`) are shared. With `prefers-reduced-motion: reduce`: the Additional tab animations aren't prepared (content shows at once), skeletons don't pulse, Lottie stays on its first frame, videos don't autoplay, the Gen Carousel starts paused, smooth scrolling is off. Nothing animates in Universal Editor edit mode. Background animation on the first hero delays the LCP image (F-94; author guidance). See [animation report](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/animation/README.md) section H.
+`utils/environment.js` `prefersReducedMotion()` and `scrollBehavior()` (`auto` instead of `smooth`) are shared. With `prefers-reduced-motion: reduce`: the Additional tab animations aren't prepared (content shows at once), skeletons don't pulse, Lottie stays on its first frame, videos don't autoplay, the Gen Carousel starts paused (and a Sticky Scroll Teaser carousel isn't pinned), smooth scrolling is off. Nothing animates in Universal Editor edit mode. Background animation on the first hero delays the LCP image (F-94; author guidance). See [animation report](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/animation/README.md) section H.
 
 ## Personalized content
 

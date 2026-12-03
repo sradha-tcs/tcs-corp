@@ -12897,8 +12897,13 @@
           {
             "name": "Default",
             "value": "gen-carousel-section"
+          },
+          {
+            "name": "Sticky Scroll Teaser",
+            "value": "gen-carousel-sticky-scroll"
           }
-        ]
+        ],
+        "description": "Default: the standard carousel. Sticky Scroll Teaser: on desktop the carousel stays pinned below the header while scrolling moves through its slides (back when scrolling up), then the page scrolls on; on tablet and mobile, in the editor and for reduced motion it is the standard carousel."
       },
       {
         "component": "select",

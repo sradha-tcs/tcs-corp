@@ -51,24 +51,12 @@
   width: 100%;
 }
 
-/* Scroll-driven mode: carousel locked in viewport with scroll runway */
-.gen-carousel.gen-carousel-scroll-locked {
-  height: calc(var(--gen-carousel-slides, 1) * 100vh);
-}
-
-.gen-carousel.gen-carousel-scroll-locked .gen-carousel-stage {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
-}
-
-.gen-carousel.gen-carousel-scroll-locked .gen-carousel-slides {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-x: hidden;
+/* steps are scroll markers only; outside the scroll-driven mode they take no space */
+.gen-carousel .gen-carousel-step {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
 /* controls: pause / play, previous, dots, next */
@@ -80,16 +68,6 @@
   gap: var(--space-400);
   margin-top: var(--space-600);
 }
-
-.gen-carousel.gen-carousel-scroll-locked .gen-carousel-controls {
-  position: absolute;
-  bottom: var(--space-600);
-  left: 0;
-  width: 100%;
-  margin-top: 0;
-  z-index: 20;
-}
-
 
 .gen-carousel .gen-carousel-dots {
   display: flex;
@@ -143,10 +121,79 @@
   .gen-carousel .gen-carousel-controls {
     margin-top: var(--space-800);
   }
-
-  .gen-carousel.gen-carousel-scroll-locked .gen-carousel-controls {
-    margin-top: 0;
-    bottom: var(--space-800);
-  }
 }
 
+/*
+ * Style Sticky Scroll Teaser (sticky-scroll), desktop only: gen-carousel.js adds
+ * gen-carousel-scroll-driven when the scroll drives the slides (not for reduced motion, in
+ * Universal Editor or when hidden). The runway is the stage plus one step per slide; the stage
+ * (slides and controls) is pinned below the header while the page scrolls through the steps.
+ * The steps are invisible scroll markers: the one crossing the middle of the viewport is the
+ * current slide. Below 1200px it is the standard carousel above.
+ */
+@media (width >= 1200px) {
+  .gen-carousel.sticky-scroll.gen-carousel-scroll-driven {
+    --gen-carousel-top: var(--nav-height, 0rem);
+    --gen-carousel-stage-height: calc(100vh - var(--gen-carousel-top));
+    --gen-carousel-step: 60vh;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-runway {
+    position: relative;
+    height: calc(var(--gen-carousel-stage-height) + var(--gen-carousel-slides, 1) * var(--gen-carousel-step));
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-stage {
+    position: sticky;
+    top: var(--gen-carousel-top);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: var(--gen-carousel-stage-height);
+    padding-bottom: var(--space-600);
+    box-sizing: border-box;
+  }
+
+  /* the slides fill the stage above the controls; the scroll moves them, not a swipe */
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-slides {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-slide > * {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-controls {
+    flex: 0 0 auto;
+    margin-top: var(--space-600);
+  }
+
+  /* the scroll replaces autoplay while it drives the slides */
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-toggle {
+    display: none;
+  }
+
+  /* step n covers the scroll distance of slide n; the first one also the way in, the last one
+     the way out, so the middle of the viewport always crosses a step inside the runway */
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-step {
+    position: absolute;
+    top: calc(50vh - var(--gen-carousel-top) + var(--gen-carousel-step-index) * var(--gen-carousel-step));
+    left: 0;
+    width: 100%;
+    height: var(--gen-carousel-step);
+    pointer-events: none;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-stage + .gen-carousel-step {
+    top: 0;
+    height: calc(50vh - var(--gen-carousel-top) + var(--gen-carousel-step));
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-step:last-child {
+    height: auto;
+    bottom: 0;
+  }
+}

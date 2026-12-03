@@ -68,7 +68,7 @@ One line per block folder; the field tables, variations and guidance are in each
 | [Footer](../../../blocks/footer/README.md) (`footer`) | Structural | Active | Site footer bar on the footer reference page |
 | [Form Variations](../../../blocks/form-variations/README.md) (`form-variations`) | Container | Active | Forms (contact, download, subscribe) built from field items |
 | [Fragment](../../../blocks/fragment/README.md) (`fragment`) | Structural | Active | Includes the sections of another page |
-| [Gen Carousel](../../../blocks/gen-carousel/README.md) (`gen-carousel`) | Container (section) | Active | A section whose Heroes or Teasers rotate as slides |
+| [Gen Carousel](../../../blocks/gen-carousel/README.md) (`gen-carousel`) | Container (section) | Active | A section whose Heroes, Teasers, Videos or Cards rotate as slides; Style Sticky Scroll Teaser moves through them with the page scroll on desktop |
 | [Header](../../../blocks/header/README.md) (`header`) | Structural | Active | Site header from the nav reference page (no model of its own: authored through the nav page) |
 | [Hero](../../../blocks/hero/README.md) (`hero`) | Container | Active | Full-width banner with image or Lottie, title, description and CTAs |
 | [Interactive Dashboard](../../../blocks/interactive-dashboard/README.md) (`interactive-dashboard`) | Independent | Experimental | Placeholder reserved for a future dashboard; renders nothing; in no filter |
@@ -98,7 +98,7 @@ The allowed children come from the filters in [component-filters.json](../../../
 | Section | `section` | Text, Image, Button (`button-block`), Title, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs block, Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards, Fragment, Footer, TCS Header |
 | Columns Container | `columns-container` | Column Break and the section components except Page Header, Footer and TCS Header |
 | Tabs Container | `tabs` | Tab, Column Break and the Columns Container components except Conversation Canvas (re-audit R-C-4: a Canvas in a hidden tab took over the floating Canvas) |
-| Gen Carousel | `gen-carousel` | Hero, Teaser |
+| Gen Carousel | `gen-carousel` | Hero, Teaser, Video, Cards |
 
 | Container block | Item components |
 | --- | --- |

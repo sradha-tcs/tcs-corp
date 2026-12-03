@@ -98,7 +98,7 @@ What the **Add (+)** picker offers is defined by the filters in [component-filte
 | Section | Text, Image, Button (Button Block), Title, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs (block), Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards, Fragment, Footer, TCS Header |
 | Columns Container | Column Break, then the Section's components except Page Header, Footer and TCS Header |
 | Tabs Container | Tab, Column Break, then the Section's components except Page Header, Conversation Canvas, Footer and TCS Header |
-| Gen Carousel | Hero, Teaser |
+| Gen Carousel | Hero, Teaser, Video, Cards |
 
 The item filters of each block (Accordion Item, Card, List Item, CTA, Link, Stat, form fields, Table rows, ...) are listed in [blocks/README.md](../../../blocks/README.md#container-and-child-relationships). Not offered in any filter: the built-in Columns (compatibility only), the built-in Button ("Button (basic)"), and Interactive Dashboard (placeholder) ([blocks/README.md](../../../blocks/README.md#deprecated-blocks)).
 
@@ -157,7 +157,7 @@ Container sections (Columns Container, Tabs Container, Gen Carousel) carry the s
 
 ## Containers and child items
 
-- **Section containers** are added at page level (Main): a [Columns Container](../../../blocks/columns-container/README.md) holds Column Breaks and the components of each column; a [Tabs Container](../../../blocks/tabs/README.md) holds Tabs (and Column Breaks inside a tab: a section can't hold a section); a [Gen Carousel](../../../blocks/gen-carousel/README.md) holds Heroes and Teasers as slides. `scripts.js` wraps each in a synthetic block.
+- **Section containers** are added at page level (Main): a [Columns Container](../../../blocks/columns-container/README.md) holds Column Breaks and the components of each column; a [Tabs Container](../../../blocks/tabs/README.md) holds Tabs (and Column Breaks inside a tab: a section can't hold a section); a [Gen Carousel](../../../blocks/gen-carousel/README.md) holds Heroes, Teasers, Videos and Cards as slides (Style Default, or Sticky Scroll Teaser: on desktop the page scroll moves through the slides while the carousel is pinned; not in the editor). `scripts.js` wraps each in a synthetic block.
 - **Column Break** ([README](../../../blocks/column-break/README.md)) starts a column: the components after it belong to that column. In a Tab, content before the first Column Break stays above the columns; the Tab's **Columns per row** sets the layout.
 - **Item children**: repeating content is added to the block with **Add (+)**, not with composite multifields: List Items, Cards, Hero and Page Header CTAs, Teaser Links and Stats, Testimonial Stats, Anchor Links, Filter List tags / categories / pages, Footer Links, form fields, Table rows, Canvas buttons ([AGENTS.md](../../../AGENTS.md#blocks), "Item children"). The multifields authored before are still read but don't render from content packages (handover finding F-87).
 - An item without content yet is a dashed placeholder in the editor (placeholder key `itemEditorHint`).

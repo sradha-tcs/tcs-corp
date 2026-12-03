@@ -34,7 +34,7 @@ The project-wide rules, architecture and standards are in the [project knowledge
 | [Footer](./footer/README.md) (`footer`) | Structural | Site footer bar on the footer reference page (copyright, links, Conversation Canvas) | Footer Link items; Conversation Canvas page | Yes | Active | [README](./footer/README.md) |
 | [Form Variations](./form-variations/README.md) (`form-variations`) | Container | Forms (contact, download, subscribe) built from field items | Form variations and field items | Yes | Active | [README](./form-variations/README.md) |
 | [Fragment](./fragment/README.md) (`fragment`) | Structural | Includes the sections of another page | — | Yes | Active | [README](./fragment/README.md) |
-| [Gen Carousel](./gen-carousel/README.md) (`gen-carousel`) | Container (section) | A section whose Heroes or Teasers rotate as slides | Navigation (dots, arrows), automatic interval | Yes | Active | [README](./gen-carousel/README.md) |
+| [Gen Carousel](./gen-carousel/README.md) (`gen-carousel`) | Container (section) | A section whose Heroes or Teasers rotate as slides | Navigation (dots, arrows), automatic interval; Style Sticky Scroll Teaser (desktop scroll-driven slides) | Yes | Active | [README](./gen-carousel/README.md) |
 | [Header](./header/README.md) (`header`) | Structural | Site header from the nav reference page: brand, menu sections, tools | Desktop logo bar; tablet / mobile full-screen menu | Through the nav page | Active | [README](./header/README.md) |
 | [Hero](./hero/README.md) (`hero`) | Container | Full-width banner with image or Lottie, title, description and CTAs | Views, nine positions, BG Color, animation | Yes | Active | [README](./hero/README.md) |
 | [History Timeline](./history-timeline/README.md) (`history-timeline`) | Container | The company history as a horizontal strip of milestone cards (year, title, description, image, optional CTA) with a progress line and previous / next buttons | Milestone heading level, closing panel text or hidden | Yes | Active | [README](./history-timeline/README.md) |
@@ -96,7 +96,7 @@ Default content (Text, Title, Image) is authored with AEM's built-in components,
 | [Filter List](./filter-list/README.md) (`filter-list`) | `filter-list` | Filter Tag (`filter-list-tag`), Filter Category (`filter-list-category`), Filter Page (`filter-list-page`) |
 | [Footer](./footer/README.md) (`footer`) | `footer` | Footer Link (`footer-link`) |
 | [Form Variations](./form-variations/README.md) (`form-variations`) | `form-variations` | Text Input Field (`field-text`), Dropdown / Select Field (`field-select`), Combined Input Field (`field-combined`), Textarea Field (`field-textarea`), Consent Checkbox Field (`field-checkbox`), Rich Text Field (`field-richtext`), Contact Card Output (`contact-card`), Submit Button (`field-submit`) |
-| [Gen Carousel](./gen-carousel/README.md) (`gen-carousel`) | `gen-carousel` | [Hero](./hero/README.md) (`hero`), [Teaser](./teaser/README.md) (`teaser`) |
+| [Gen Carousel](./gen-carousel/README.md) (`gen-carousel`) | `gen-carousel` | [Hero](./hero/README.md) (`hero`), [Teaser](./teaser/README.md) (`teaser`), [Video](./video/README.md) (`video`), [Cards](./cards/README.md) (`cards`) |
 | [Hero](./hero/README.md) (`hero`) | `hero` | CTA (`hero-cta`) |
 | [History Timeline](./history-timeline/README.md) (`history-timeline`) | `history-timeline` | Milestone (`history-timeline-item`) |
 | [Image Collage](./image-collage/README.md) (`image-collage`) | `image-collage` | Collage image item (`image-collage-item`) |

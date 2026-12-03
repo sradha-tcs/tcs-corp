@@ -175,14 +175,17 @@ function applySectionBlockOptions(section, block) {
 /**
  * Gen Carousel sections (blocks/gen-carousel/_gen-carousel.json): the section's content is
  * wrapped in a synthetic gen-carousel block that turns each piece of content into a slide;
- * the carousel options move from the section to the carousel block.
+ * the carousel options move from the section to the carousel block. The Style is the section
+ * class: Default `gen-carousel-section`, Sticky Scroll Teaser `gen-carousel-sticky-scroll`
+ * (the block class `sticky-scroll`).
  * @param {Element} container The main element, or the parent of re-rendered sections
  */
 function buildCarouselSections(container) {
-  container.querySelectorAll(':scope > .section.gen-carousel-section').forEach((section) => {
+  container.querySelectorAll(':scope > .section:is(.gen-carousel-section, .gen-carousel-sticky-scroll)').forEach((section) => {
     if (section.querySelector(':scope > .gen-carousel-wrapper')) return;
     const carousel = document.createElement('div');
     carousel.className = 'gen-carousel';
+    if (section.classList.contains('gen-carousel-sticky-scroll')) carousel.classList.add('sticky-scroll');
     const {
       carouselnavigation: navigation, carouselinterval: interval, carouselarialabel: label,
     } = section.dataset;

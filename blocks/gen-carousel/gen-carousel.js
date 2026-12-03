@@ -1,19 +1,27 @@
 import { decorateButton } from '../../decorators/button-decorator.js';
 import { createIconButton } from '../../decorators/icon-button-decorator.js';
 import { pushComponentEvent } from '../../utils/analytics.js';
-import { isEditing, prefersReducedMotion, scrollBehavior } from '../../utils/environment.js';
+import {
+  isEditing, isInEditor, prefersReducedMotion, scrollBehavior,
+} from '../../utils/environment.js';
+import { pauseMedia } from '../../utils/media.js';
 import { watchVisibility } from '../../utils/viewport.js';
 import { uniqueId } from '../../utils/ids.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
+import {
+  STICKY_SCROLL, STICKY_SCROLL_MEDIA, scrollDrivenAllowed, slideScrollTop, stepIndex,
+} from './gen-carousel-scroll.js';
 
 /*
  * Gen Carousel: built by scripts.js from a Gen Carousel section. Every child of the block is a
  * slide, whatever it contains (a Hero, a Teaser or any other block the section allows), so the
  * carousel never depends on the markup of its slides.
  *
- * Scroll-driven mode: when scrolling vertically over the carousel, it locks in place and
- * cycles through slides based on scroll position, then releases to allow normal scrolling
- * to the next section.
+ * Style Sticky Scroll Teaser (class sticky-scroll): on desktop the block is a scroll runway with
+ * one step per slide; its stage (slides and controls) is pinned below the header while the page
+ * scrolls through the runway, the step under the middle of the viewport is the current slide
+ * (forwards and backwards), and after the last step the page scrolls on. On tablet and mobile,
+ * for reduced motion, in Universal Editor and when hidden it is the standard carousel.
  */
 
 /* Navigation block options: manual | auto | manual-auto */
@@ -67,7 +75,7 @@ export default async function decorate(block) {
     track.append(slide);
     return slide;
   });
-  // the stage stays pinned while the page scrolls through the block's runway
+  // the slides and controls; pinned while the page scrolls through a Sticky Scroll runway
   const stage = document.createElement('div');
   stage.className = 'gen-carousel-stage';
   stage.append(track);
@@ -108,17 +116,8 @@ export default async function decorate(block) {
       slide.classList.toggle('gen-carousel-slide-active', active);
       // keep keyboard focus out of slides that are scrolled out of view
       slide.inert = !active && !editing;
-      // pause videos in inactive slides
-      if (!active) {
-        const video = slide.querySelector('video');
-        if (video) {
-          video.pause();
-        }
-        // reset or pause embedded iframes (YouTube, Vimeo)
-        slide.querySelectorAll('iframe').forEach((iframe) => {
-          iframe.contentWindow?.postMessage({ method: 'pause' }, '*');
-        });
-      }
+      // media of a slide that is no longer shown stops (videos, YouTube, Vimeo)
+      if (!active) pauseMedia(slide);
     });
     dotButtons.forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false'));
   };
@@ -133,10 +132,32 @@ export default async function decorate(block) {
     targetTimer = setTimeout(() => { target = null; }, 1000);
     track.scrollTo({ left: slides[i].offsetLeft, behavior: scrollBehavior() });
     setCurrent(i);
+    return i;
+  };
+
+  // Sticky Scroll Teaser: true while the page scroll drives the slides (see below)
+  let scrollDriven = false;
+  let scrollToSlide = null;
+  // the controls: in scroll-driven mode they scroll the page to the slide's step, so the
+  // slide, the dots and the scroll position stay in step (no wrap around: the runway has ends)
+  // the slide a control scrolls to, until the page gets there (two quick clicks move two slides)
+  let pending = null;
+  let pendingTimer;
+  const position = () => (scrollDriven && pending !== null ? pending : current);
+  // returns the slide navigated to
+  const navigate = (index) => {
+    if (!scrollDriven) return goTo(index);
+    const i = Math.max(0, Math.min(slides.length - 1, index));
+    pending = i;
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(() => { pending = null; }, 1500);
+    scrollToSlide(i);
+    return i;
   };
 
   // autoplay: runs for Auto and Manual and Auto, pauses while the pointer is over the
-  // slides, while keyboard focus is inside, off screen, in a hidden tab and in the editor
+  // slides, while keyboard focus is inside, off screen, in a hidden tab and in the editor;
+  // the scroll drives a Sticky Scroll carousel instead (no autoplay while it does)
   let timer;
   let userPaused = !nav.auto || prefersReducedMotion();
   let hovered = false;
@@ -144,7 +165,7 @@ export default async function decorate(block) {
   let onScreen = true;
   let toggle;
 
-  const playing = () => nav.auto && !userPaused;
+  const playing = () => nav.auto && !userPaused && !scrollDriven;
   const stop = () => {
     clearTimeout(timer);
     timer = null;
@@ -191,16 +212,16 @@ export default async function decorate(block) {
     next.dataset.cmpInteraction = 'next';
     prev.setAttribute('aria-controls', track.id);
     next.setAttribute('aria-controls', track.id);
-    prev.addEventListener('click', () => { goTo(current - 1); schedule(); });
-    next.addEventListener('click', () => { goTo(current + 1); schedule(); });
+    prev.addEventListener('click', () => { navigate(position() - 1); schedule(); });
+    next.addEventListener('click', () => { navigate(position() + 1); schedule(); });
     controls.append(prev, dots, next);
 
     block.addEventListener('keydown', (e) => {
       // the arrow keys belong to the controls; widgets inside slides keep theirs
       if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || !e.target.closest('.gen-carousel-controls')) return;
       e.preventDefault();
-      goTo(current + (e.key === 'ArrowLeft' ? -1 : 1));
-      dotButtons[current].focus({ preventScroll: true });
+      const index = navigate(position() + (e.key === 'ArrowLeft' ? -1 : 1));
+      dotButtons[index].focus({ preventScroll: true });
     });
   } else {
     controls.append(dots);
@@ -208,7 +229,7 @@ export default async function decorate(block) {
   stage.append(controls);
 
   dotButtons.forEach((dot, i) => dot.addEventListener('click', () => {
-    goTo(i);
+    navigate(i);
     schedule();
   }));
 
@@ -243,34 +264,75 @@ export default async function decorate(block) {
   });
   document.addEventListener('visibilitychange', schedule);
 
-  // Scroll-driven slide cycling: lock carousel in viewport and cycle through slides
-  // based on scroll position, then release to normal scrolling
-  // The block is as tall as one viewport per slide (CSS var --gen-carousel-slides) and its
-  // stage is sticky, so the page scroll position inside the block picks the slide. After the
-  // last slide the runway ends and the page scrolls on to the next block.
-  if (!prefersReducedMotion() && !isEditing()) {
-    block.style.setProperty('--gen-carousel-slides', slides.length);
-    block.classList.add('gen-carousel-scroll-locked');
+  // Sticky Scroll Teaser: the stage is pinned (CSS position: sticky) in a runway as tall as the
+  // stage plus one step per slide; an IntersectionObserver reports which step crosses the
+  // middle of the viewport, so the page is never measured while it scrolls, and scrolling up
+  // goes back through the slides. After the last step the runway ends and the page scrolls on.
+  if (block.classList.contains(STICKY_SCROLL)) {
+    const runway = document.createElement('div');
+    runway.className = 'gen-carousel-runway';
+    runway.style.setProperty('--gen-carousel-slides', slides.length);
+    const steps = slides.map((slide, i) => {
+      const step = document.createElement('div');
+      step.className = 'gen-carousel-step';
+      step.setAttribute('aria-hidden', 'true');
+      step.style.setProperty('--gen-carousel-step-index', i);
+      return step;
+    });
+    runway.append(stage, ...steps);
+    block.append(runway);
 
-    let scrollIndex = 0;
-    let ticking = false;
-    const syncToScroll = () => {
-      ticking = false;
-      const { top } = block.getBoundingClientRect();
-      const runway = block.offsetHeight - window.innerHeight;
-      // only while the stage is pinned; before and after the runway nothing changes
-      if (runway <= 0 || top > 0 || top < -runway) return;
-      const index = Math.min(slides.length - 1, Math.floor((-top / runway) * slides.length));
-      if (index === scrollIndex) return;
-      scrollIndex = index;
-      goTo(index);
+    const inView = new Set();
+    const stepObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ target: step, isIntersecting }) => {
+        const i = steps.indexOf(step);
+        if (isIntersecting) inView.add(i);
+        else inView.delete(i);
+      });
+      const index = stepIndex(inView, current);
+      if (index === pending) pending = null;
+      if (scrollDriven && index !== current) goTo(index);
+    }, { rootMargin: '-50% 0px -50% 0px' });
+
+    // a control scrolls the page to the middle of the slide's step (measured on the click only)
+    scrollToSlide = (index) => {
+      const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+      const step = (runway.offsetHeight - stage.offsetHeight) / slides.length;
+      const pinStart = runway.getBoundingClientRect().top + window.scrollY - stickyTop;
+      window.scrollTo({
+        top: slideScrollTop({
+          index, slides: slides.length, pinStart, step,
+        }),
+        behavior: scrollBehavior(),
+      });
+    };
+
+    const desktop = window.matchMedia(STICKY_SCROLL_MEDIA);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMode = () => {
+      const on = scrollDrivenAllowed({
+        slides: slides.length,
+        desktop: desktop.matches,
+        reducedMotion: reducedMotion.matches,
+        // Universal Editor: the instrumented section, or edit mode (its class on <html>)
+        editor: isEditing() || isInEditor(block),
+        hidden: block.classList.contains('hideblock'),
+      });
+      if (on === scrollDriven) return;
+      scrollDriven = on;
+      block.classList.toggle('gen-carousel-scroll-driven', on);
+      inView.clear();
+      if (on) steps.forEach((step) => stepObserver.observe(step));
+      else stepObserver.disconnect();
+      // the scroll replaces autoplay: its pause / play button returns with the swipe carousel
+      if (toggle) updateToggle();
       schedule();
     };
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(syncToScroll);
-    }, { passive: true });
+    desktop.addEventListener('change', updateMode);
+    reducedMotion.addEventListener('change', updateMode);
+    // the editor sets its edit mode class after the page has loaded
+    new MutationObserver(updateMode).observe(document.documentElement, { attributeFilter: ['class'] });
+    updateMode();
   }
 
   // Universal Editor: show the slide of the component selected in the editor
