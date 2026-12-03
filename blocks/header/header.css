@@ -201,6 +201,10 @@ header .nav-canvas {
   flex-direction: column;
   justify-content: flex-end;
   box-sizing: border-box;
+
+  /* the header Canvas row rests on the bottom of the opening section, but never below the bottom
+     of the window (a hero taller than the window, on every page and template, Home too): the
+     visitor sees the bar from the start, and it floats as soon as the page scrolls */
   height: min(var(--conversation-canvas-first-section-bottom, 100dvh), 100dvh);
   pointer-events: none;
 }
@@ -209,10 +213,6 @@ header[data-canvas-opener-pending] .nav-canvas {
   /* not shown until its place is known: the page's opening section (the first one that shows
      something, canvas-controller.js) has loaded */
   visibility: hidden;
-}
-
-body.home header .nav-canvas {
-  height: var(--conversation-canvas-first-section-bottom, 100dvh);
 }
 
 html:not([data-canvas-journey-state]) header .nav-canvas {
