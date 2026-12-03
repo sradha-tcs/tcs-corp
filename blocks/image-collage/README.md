@@ -292,6 +292,36 @@ The timing of each image follows the design's image inventory (`image-collage.cs
 
 The parallax needs CSS scroll-driven animations (Chrome, Edge, Safari 26+): Firefox shows the images still (Parallax) or floating only (Zig-zag + parallax). Unknown values are ignored (still).
 
+**Positions (Zig-zag animation + parallax movement only).** In this mode the 9 images are placed at the design's positions, in % of the whole block at every width (the image layer covers the block; the other modes keep the slot positions of their 64rem composition), each image filling and cropping its box (`object-fit: cover`); the float, the parallax and the depth look move and scale them from there:
+
+| Slot | Left | Top | Width | Height |
+| --- | --- | --- | --- | --- |
+| 1 | 34% | -2% | 17% | 30% |
+| 2 | 70% | 4% | 24% | 25% |
+| 3 | 1% | 70% | 22% | 28% |
+| 4 | 25% | 74% | 24% | 24% |
+| 5 | 2% | 3% | 22% | 24% |
+| 6 | 86% | 40% | 17% | 26% |
+| 7 | -2% | 38% | 15% | 26% |
+| 8 | 52% | 76% | 22% | 24% |
+| 9 | 77% | 68% | 18% | 28% |
+
+On phones (640px and below) the images take the design's mobile positions instead, clear of the text above and below it:
+
+| Slot | Left | Top | Width | Height |
+| --- | --- | --- | --- | --- |
+| 1 | 35% | -1% | 24% | 17% |
+| 2 | 66% | 3% | 32% | 14% |
+| 3 | -4% | 80% | 34% | 18% |
+| 4 | 28% | 84% | 32% | 15% |
+| 5 | 2% | 1% | 30% | 14% |
+| 6 | 94% | 38% | 20% | 17% |
+| 7 | -14% | 36% | 20% | 17% |
+| 8 | 62% | 80% | 34% | 18% |
+| 9 | 92% | 60% | 20% | 14% |
+
+Width and height are shares of the block, so an image's shape follows the block's. Measured against the text's element boxes (wider than the text lines): at 1440px no image reaches the text, at 641px to 1023px images 6, 7 and 9 reach behind its edges, at 390px only image 9, at 640px images 6, 7 and 9 (the text stays above them, layer 2).
+
 **Depth look (Zig-zag animation + parallax movement only).** Each image's parallax depth d (the table above) also sets how near it looks, so the collage reads as layers: size `scale: 0.9 + 0.1·d` (91% for 0.10, 99% for 0.90), softness `blur((1 − d) × 0.125rem)` (1.8px to 0.2px), brightness `0.7 + 0.3·d` (73% to 97%) and stacking (depth × 10, rounded: near images in front). It is a look, not motion: it also shows with reduced motion, in Firefox and in the editor. The Figma opacity of each slot and the Image treatment (black and white) stay as they are.
 
 ### Background image
@@ -494,6 +524,7 @@ Authored content only. No external HTML is injected, no personal data is read or
 
 ## Known Limitations
 
+- In Zig-zag animation + parallax movement some images reach behind the edges of the text on tablets and narrow phones (images 6, 7 and 9; the text stays above them, but where they meet its legibility depends on the images: the Background image overlay doesn't cover the collage images).
 - The overlay applies only with a Background image (the photos of blocks without one aren't darkened, as before). Its strength is fixed (70% to 85% of the block colour): a very busy image can still make the collage images behind the text compete with it.
 - The depth look applies only to Zig-zag animation + parallax movement; its values come from the slot depths, not from authored fields.
 - At most nine images; the slot positions are fixed by the design.
@@ -532,3 +563,5 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Description size at every width: Default (16px), Body Large (18px, `title-18`: 25.2px line height) and Body Standard (14px, `title-14`: 19.6px, -0.07px letter-spacing), the design's values as block tokens in rem; the text box grows with these sizes; Description size (Tablet) and (Mobile) removed; Regular (18px) and Large (24px) no longer offered, still read for blocks authored before | feature/image-collage | 3 December 2026 |
 | Not recorded | Background color Dark is rgb(12 12 13) again (`--color-bg-neutral`; since 5c5f993 of 23 November 2026 it was #011627, Navy's colour); Navy `--brand-600` (#011627, unchanged); the Background image overlay follows the chosen colour (`color-mix()`), no longer always navy | feature/image-collage | 3 December 2026 |
 | Not recorded | Eyebrow (`eyebrow`, above the title; the text area grows with it) and Texture image (`textureImage`, 6% over the background and its overlay, under the collage images, decorative); layer order background / overlay / texture / images / text / button, the images always on layer 1; Background animation also fades the texture in | feature/image-collage | 3 December 2026 |
+| Not recorded | Zig-zag animation + parallax movement places the 9 images at the design's positions (left, top, width, height in % of the whole block at every width; the image layer covers the block; images fill and crop their box); other modes unchanged; the depth look still only in this mode | feature/image-collage | 3 December 2026 |
+| Not recorded | Zig-zag animation + parallax movement: the design's mobile positions of the 9 images on phones (640px and below), clear of the text; tablet and desktop keep the design's positions | feature/image-collage | 3 December 2026 |

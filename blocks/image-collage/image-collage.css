@@ -397,7 +397,9 @@
 /*
  * Per image (the design's image inventory and animation settings; the image of the design in
  * the comment, authored as the Collage image items in this order): the parallax depth (share of
- * --image-collage-parallax-max), the float's duration and its start in its cycle
+ * --image-collage-parallax-max), the float's duration and its start in its cycle, and the image's
+ * position in Zig-zag animation + parallax movement (% of the whole block: left, top, width,
+ * height; the other modes keep the slot positions below)
  */
 .image-collage .image-collage-item:nth-child(1) {
     /* people-04.png */
@@ -405,6 +407,10 @@
     --image-collage-duration: 9s;
     --image-collage-delay: 0s;
     --image-collage-layer: 8;
+    --image-collage-left: 34%;
+    --image-collage-top: -2%;
+    --image-collage-width: 17%;
+    --image-collage-height: 30%;
 }
 
 .image-collage .image-collage-item:nth-child(2) {
@@ -413,6 +419,10 @@
     --image-collage-duration: 10.7s;
     --image-collage-delay: -2.3s;
     --image-collage-layer: 2;
+    --image-collage-left: 70%;
+    --image-collage-top: 4%;
+    --image-collage-width: 24%;
+    --image-collage-height: 25%;
 }
 
 .image-collage .image-collage-item:nth-child(3) {
@@ -421,6 +431,10 @@
     --image-collage-duration: 12.4s;
     --image-collage-delay: -4.6s;
     --image-collage-layer: 9;
+    --image-collage-left: 1%;
+    --image-collage-top: 70%;
+    --image-collage-width: 22%;
+    --image-collage-height: 28%;
 }
 
 .image-collage .image-collage-item:nth-child(4) {
@@ -429,6 +443,10 @@
     --image-collage-duration: 9.1s;
     --image-collage-delay: -6.9s;
     --image-collage-layer: 5;
+    --image-collage-left: 25%;
+    --image-collage-top: 74%;
+    --image-collage-width: 24%;
+    --image-collage-height: 24%;
 }
 
 .image-collage .image-collage-item:nth-child(5) {
@@ -437,6 +455,10 @@
     --image-collage-duration: 10.8s;
     --image-collage-delay: -2.2s;
     --image-collage-layer: 1;
+    --image-collage-left: 2%;
+    --image-collage-top: 3%;
+    --image-collage-width: 22%;
+    --image-collage-height: 24%;
 }
 
 .image-collage .image-collage-item:nth-child(6) {
@@ -445,6 +467,10 @@
     --image-collage-duration: 12.5s;
     --image-collage-delay: -4.5s;
     --image-collage-layer: 4;
+    --image-collage-left: 86%;
+    --image-collage-top: 40%;
+    --image-collage-width: 17%;
+    --image-collage-height: 26%;
 }
 
 .image-collage .image-collage-item:nth-child(7) {
@@ -453,6 +479,10 @@
     --image-collage-duration: 9.2s;
     --image-collage-delay: -6.8s;
     --image-collage-layer: 6;
+    --image-collage-left: -2%;
+    --image-collage-top: 38%;
+    --image-collage-width: 15%;
+    --image-collage-height: 26%;
 }
 
 .image-collage .image-collage-item:nth-child(8) {
@@ -461,6 +491,10 @@
     --image-collage-duration: 10.9s;
     --image-collage-delay: -2.1s;
     --image-collage-layer: 2;
+    --image-collage-left: 52%;
+    --image-collage-top: 76%;
+    --image-collage-width: 22%;
+    --image-collage-height: 24%;
 }
 
 .image-collage .image-collage-item:nth-child(9) {
@@ -469,6 +503,10 @@
     --image-collage-duration: 12.6s;
     --image-collage-delay: -4.4s;
     --image-collage-layer: 9;
+    --image-collage-left: 77%;
+    --image-collage-top: 68%;
+    --image-collage-width: 18%;
+    --image-collage-height: 28%;
 }
 
 /*
@@ -476,8 +514,100 @@
  * how near it looks: far images (depth 0.1) smaller, softer and dimmer and behind, near ones
  * (0.9) almost full size, sharp and in front. Scale and filter add to the float (transform) and
  * the parallax (translate); a look, not motion, so also with reduced motion and in the editor.
+ *
+ * Zig-zag animation + parallax movement also places the 9 images at the design's positions
+ * (the per-image --image-collage-left / -top / -width / -height above), in % of the whole block
+ * at every width: the image layer covers the block (not the 64rem composition of the other modes
+ * below 1024px). More specific than the widths' slot rules; the images fill their box and are
+ * cropped (cover). The float, the parallax and the depth look move and scale them from there;
+ * the text stays above them (layer 2).
  */
+.image-collage.images-zigzag-parallax .image-collage-media {
+    inset: 0;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    transform: none;
+}
+
+.image-collage.images-zigzag-parallax .image-collage-item :is(picture, img) {
+    height: 100%;
+}
+
+/*
+ * Phones (640px and below): the design's mobile positions of the 9 images in Zig-zag animation +
+ * parallax movement (% of the whole block), clear of the text above and below it; more specific
+ * than the per-image positions above
+ */
+@media (width <= 640px) {
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(1) {
+        --image-collage-left: 35%;
+        --image-collage-top: -1%;
+        --image-collage-width: 24%;
+        --image-collage-height: 17%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(2) {
+        --image-collage-left: 66%;
+        --image-collage-top: 3%;
+        --image-collage-width: 32%;
+        --image-collage-height: 14%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(3) {
+        --image-collage-left: -4%;
+        --image-collage-top: 80%;
+        --image-collage-width: 34%;
+        --image-collage-height: 18%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(4) {
+        --image-collage-left: 28%;
+        --image-collage-top: 84%;
+        --image-collage-width: 32%;
+        --image-collage-height: 15%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(5) {
+        --image-collage-left: 2%;
+        --image-collage-top: 1%;
+        --image-collage-width: 30%;
+        --image-collage-height: 14%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(6) {
+        --image-collage-left: 94%;
+        --image-collage-top: 38%;
+        --image-collage-width: 20%;
+        --image-collage-height: 17%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(7) {
+        --image-collage-left: -14%;
+        --image-collage-top: 36%;
+        --image-collage-width: 20%;
+        --image-collage-height: 17%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(8) {
+        --image-collage-left: 62%;
+        --image-collage-top: 80%;
+        --image-collage-width: 34%;
+        --image-collage-height: 18%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(9) {
+        --image-collage-left: 92%;
+        --image-collage-top: 60%;
+        --image-collage-width: 20%;
+        --image-collage-height: 14%;
+    }
+}
+
 .image-collage.images-zigzag-parallax .image-collage-item {
+    inset: var(--image-collage-top) auto auto var(--image-collage-left);
+    width: var(--image-collage-width);
+    height: var(--image-collage-height);
     z-index: var(--image-collage-layer);
     scale: calc(0.9 + 0.1 * var(--image-collage-depth));
     filter:
