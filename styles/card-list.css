@@ -977,6 +977,21 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   text-decoration-color: currentcolor;
 }
 
+/*
+ * image cards: the same hover or focus (anywhere on a linked card) also zooms the image in 2.5%
+ * from its centre (400ms ease), clipped by its rounded frame (.list-card-media, overflow hidden),
+ * so nothing moves around it; not for reduced motion
+ */
+.card-list .list-card-image > .list-card-media img {
+  transition: transform 400ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-list .list-card-image:has(.list-card-link):is(:hover, :focus-within) > .list-card-media img {
+    transform: scale(1.025);
+  }
+}
+
 .card-list .list-empty {
   margin: 0;
   padding: var(--space-1000);
