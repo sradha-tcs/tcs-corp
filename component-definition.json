@@ -630,6 +630,8 @@
                   "filter": "gen-carousel",
                   "style": "gen-carousel-section",
                   "carouselNavigation": "manual",
+                  "arrowStyle": "default",
+                  "arrowNavigationStyle": "default",
                   "carouselInterval": 5
                 }
               }

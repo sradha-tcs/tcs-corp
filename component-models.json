@@ -12897,8 +12897,13 @@
           {
             "name": "Default",
             "value": "gen-carousel-section"
+          },
+          {
+            "name": "Sticky Scroll Teaser",
+            "value": "gen-carousel-sticky-scroll"
           }
-        ]
+        ],
+        "description": "Default: the standard carousel. Sticky Scroll Teaser: on desktop the carousel stays pinned below the header while scrolling moves through its slides (back when scrolling up), then the page scrolls on; on tablet and mobile, in the editor and for reduced motion it is the standard carousel."
       },
       {
         "component": "select",
@@ -12921,6 +12926,86 @@
             "value": "manual-auto"
           }
         ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "arrowStyle",
+        "label": "Navigation arrow style",
+        "description": "How the previous / next arrows look and where they sit (Manual and Manual and Auto). Carousels authored before this field keep their arrows inline with the dots.",
+        "value": "default",
+        "options": [
+          {
+            "name": "‹ › Default (Overlay Circle Chevrons)",
+            "value": "default"
+          },
+          {
+            "name": "• • • None (Dots Only)",
+            "value": "arrows-none"
+          },
+          {
+            "name": "‹ • • • › Inline with Dots",
+            "value": "arrows-inline-dots"
+          },
+          {
+            "name": "← → Top-Right Header Arrows",
+            "value": "arrows-top-right"
+          },
+          {
+            "name": "❮ ❯ Outside Edge Bold Chevrons",
+            "value": "arrows-outside"
+          },
+          {
+            "name": "◁ ▷ Minimal Outline Triangles",
+            "value": "arrows-triangle"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "carouselNavigation"
+            },
+            "auto"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "arrowNavigationStyle",
+        "label": "Arrow navigation style",
+        "description": "Default keeps the arrows of Navigation arrow style. The other options set the arrows instead (Manual and Manual and Auto); the dots and the pause button stay.",
+        "value": "default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "‹ › Overlay Circle Chevrons",
+            "value": "arrows-overlay-circle"
+          },
+          {
+            "name": "‹ • • • › Inline with Dots",
+            "value": "arrows-inline-dots"
+          },
+          {
+            "name": "← → Top-Right Header Arrows",
+            "value": "arrows-top-right"
+          },
+          {
+            "name": "❮ ❯ Outside Edge Bold Chevrons",
+            "value": "arrows-outside"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "carouselNavigation"
+            },
+            "auto"
+          ]
+        }
       },
       {
         "component": "text",
