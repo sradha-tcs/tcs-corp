@@ -14,3 +14,5 @@ plugins/martech/scripts/*
 plugins/martech/vitest.config.js
 plugins/martech/renovate.json
 plugins/martech/aem-martech.jpg
+# MarTech export package (branch feature/martech-export): files for another repository, not this site
+martech-export/*
