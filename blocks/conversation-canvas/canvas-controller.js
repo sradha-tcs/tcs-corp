@@ -1,5 +1,6 @@
 import { prefersReducedMotion } from '../../utils/environment.js';
 import { assignRoles, resolveJourney, STATES } from './canvas-journey.js';
+import { LIGHT, toneAt, toneOf } from './canvas-tone.js';
 
 /*
  * Canvas controller: one per page, shared by every Conversation Canvas (header, page, footer).
@@ -19,6 +20,9 @@ import { assignRoles, resolveJourney, STATES } from './canvas-journey.js';
  *   Canvas docked) every Canvas row is in use
  * - only active Canvases take part: one with Hide block or not shown (a hidden tab or section)
  *   never floats and nothing docks on it, wherever it is (header, page, footer, Primary)
+ * - the bars over the page (the floating row, the header Canvas row on the opening section) take
+ *   the tone of what is behind them (<row data-background="light | dark">, canvas-tone.js): the
+ *   page's sections and blocks are measured with the rest, the scroll only looks the bar up
  * - a failure here only stops the floating (nothing floats): page, header and footer still work
  * - writes on <html> (custom properties, the journey state) restyle the whole page: they are
  *   made only when the value changes, and resizes while the page loads are measured once they
@@ -35,6 +39,8 @@ const GLIDE_OPTIONS = { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' 
 const glides = new WeakMap();
 // the row the user sees ({ entry, floating }): the floating row, else the docked one
 let shown = null;
+// px the header Canvas row keeps below the fixed header bar when it rests on the opening section
+const REST_GAP = 16;
 
 const entries = [];
 const registered = new WeakSet();
@@ -51,6 +57,12 @@ let firstSectionBottom = null;
 const RESIZE_SETTLE = 100;
 let settleTimer = 0;
 const rootValues = new Map();
+// the tone last written on each row (data-background), so it's written only when it changes
+const tones = new WeakMap();
+// the page parts a bar can be over, outside in (a section before its blocks, the innermost wins)
+const BANDS = 'main > .section, main .section .block, footer, footer .block';
+// an image or video covering at least this share of an element is its background
+const COVERS = 0.5;
 
 /**
  * A custom property (or the journey state) on <html>, or on another element that holds every use
@@ -84,6 +96,94 @@ function release(entry) {
 const isActive = (entry) => !entry.block.classList.contains('hideblock')
   && (entry.primary ? entry.block : entry.slot).getClientRects().length > 0;
 
+/**
+ * Whether a section shows nothing: every item in it is a hidden block (Hide block, e.g. a hidden
+ * Page Header opening the page) or empty. Read from the markup, so a section still loading
+ * (display: none) counts by its content. In edit mode hidden blocks show (faded), so they count.
+ */
+function showsNothing(section, editing) {
+  return ![...section.children].some((wrapper) => wrapper.matches('.section-background')
+    || [...wrapper.children].some((item) => {
+      if (item.matches('.section-metadata')) return false;
+      if (item.classList.contains('block')) return editing || !item.classList.contains('hideblock');
+      return !!(item.textContent.trim() || item.querySelector('img, picture, video, iframe'));
+    }));
+}
+
+/**
+ * The section that opens the page: the first one that shows something, whatever its blocks are
+ * (Hero, Teaser, Image Collage, text ...); hidden or empty sections before it are skipped.
+ * @returns {Element | null}
+ */
+function openingSection() {
+  const editing = document.documentElement.classList.contains('adobe-ue-edit');
+  return [...document.querySelectorAll('main > .section')]
+    .find((section) => !section.hidden && !showsNothing(section, editing)) || null;
+}
+
+/**
+ * Where the header Canvas row rests at the top of the page: the bottom of the opening section
+ * (document px), or '' for the bottom of the window (blocks/header/header.css falls back to it)
+ * when the opening section is too short for the row to sit below the fixed header bar.
+ * @param {Element | null} opener the opening section (loaded)
+ * @param {Object | undefined} row the header Canvas entry
+ * @returns {string}
+ */
+function restOf(opener, row) {
+  if (!opener || !row) return '';
+  const bottom = Math.round(opener.getBoundingClientRect().bottom + window.scrollY);
+  // the row and the space below it, then the fixed header bar (its bottom at the top of the page)
+  const below = parseFloat(getComputedStyle(row.slot).scrollMarginBottom) || 0;
+  const room = row.row.offsetHeight + below;
+  const bar = document.querySelector('header .nav-wrapper')?.getBoundingClientRect().bottom || 0;
+  return bottom - room >= bar + REST_GAP ? `${bottom}px` : '';
+}
+
+/**
+ * Whether an image, a video or a CSS background image covers an element (its background).
+ * @param {Element} element
+ * @param {DOMRect} box its box
+ * @param {CSSStyleDeclaration} style its computed style
+ */
+function coveredByMedia(element, box, style) {
+  if (/url\(/.test(style.backgroundImage)) return true;
+  const area = box.width * box.height;
+  if (!area) return false;
+  return [...element.querySelectorAll('img, video')].some((media) => {
+    const r = media.getBoundingClientRect();
+    return r.width * r.height >= area * COVERS;
+  });
+}
+
+/**
+ * The page parts a bar can be over, with their tone (canvas-tone.js `toneOf`): sections and
+ * blocks of the page and the footer, outside in. Parts with no background of their own (null
+ * tone) are left out: the part behind them shows.
+ * @param {number} scrollY
+ * @returns {Array<{ top: number, bottom: number, left: number, right: number, tone: string }>}
+ */
+function measureBands(scrollY) {
+  const bands = [];
+  document.querySelectorAll(BANDS).forEach((element) => {
+    if (element.classList.contains('hideblock') || element.closest('.conversation-canvas-search')) return;
+    const box = element.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const style = getComputedStyle(element);
+    const media = coveredByMedia(element, box, style);
+    const text = media ? element.querySelector('h1, h2, h3, h4, h5, h6, p') : null;
+    const tone = toneOf({
+      backgroundColor: style.backgroundColor,
+      media,
+      textColor: text ? getComputedStyle(text).color : '',
+    });
+    if (!tone) return;
+    bands.push({
+      top: box.top + scrollY, bottom: box.bottom + scrollY, left: box.left, right: box.right, tone,
+    });
+  });
+  return bands;
+}
+
 /** reads the page geometry (layout reads only, the writes follow in apply) */
 function measure() {
   // drop Canvases taken off the page (re-decorated in Universal Editor); keep ones not attached
@@ -104,22 +204,27 @@ function measure() {
     release(e);
     delete e.block.dataset.canvasRole;
   });
-  const firstSection = document.querySelector('main > .section');
+  // the page's opening section, whatever its blocks (a hidden Page Header before it is skipped)
+  const opener = openingSection();
   const roles = assignRoles(live.map((e) => ({
     primary: e.primary,
     inHeader: !!e.block.closest('header'),
-    inFirstSection: !!firstSection?.contains(e.block),
+    inFirstSection: !!opener?.contains(e.block),
     inFooter: !!e.block.closest('footer'),
   })));
   const { scrollY } = window;
-  // the header Canvas over an opening hero lines up with the bottom of the first section
-  // (blocks/header/header.css); written before the rows are measured, as it moves that row
-  const bottom = firstSection
-    ? Math.round(firstSection.getBoundingClientRect().bottom + scrollY) : 0;
-  if (bottom !== firstSectionBottom) {
-    firstSectionBottom = bottom;
+  // the header Canvas row rests on the bottom of the opening section (blocks/header/header.css);
+  // written before the rows are measured, as it moves that row. Until the opening section has
+  // loaded its place isn't known: the header Canvas stays hidden, so it doesn't jump into place
+  const header = document.querySelector('header');
+  const pending = !!opener && opener.dataset.sectionStatus !== 'loaded';
+  header?.toggleAttribute('data-canvas-opener-pending', pending);
+  const rest = pending ? firstSectionBottom
+    : restOf(opener, live.find((e) => !e.primary && e.block.closest('header')));
+  if (rest !== firstSectionBottom) {
+    firstSectionBottom = rest;
     // used only by the header Canvas (blocks/header/header.css): set on the header
-    setRoot('--conversation-canvas-first-section-bottom', `${bottom}px`, document.querySelector('header') || document.documentElement);
+    setRoot('--conversation-canvas-first-section-bottom', rest, header || document.documentElement);
   }
   const canvases = live.map((e, i) => {
     if (e.primary) {
@@ -152,6 +257,10 @@ function measure() {
     footerTop: footerShown ? footer.getBoundingClientRect().top + scrollY : null,
     documentHeight: document.documentElement.scrollHeight,
     viewportHeight: window.innerHeight,
+    viewportWidth: document.documentElement.clientWidth,
+    bands: measureBands(scrollY),
+    // the page's own tone, where no section or block has a background of its own
+    base: toneOf({ backgroundColor: getComputedStyle(document.body).backgroundColor }) || LIGHT,
   };
   dirty = false;
 }
@@ -170,8 +279,11 @@ function inWindow(row) {
  * fades in. Reduced motion and the editor: the rows swap at once (no movement, no fade).
  * @param {Element} row the row now shown
  * @param {DOMRect} from where the previous row was (read before this frame's writes)
+ * @param {boolean} [sameRow] the same row starts or stops floating: its bar eases its own width
+ *   (conversation-canvas.css), so the row's width isn't animated (it would hold the bar at the
+ *   width it had)
  */
-function handOver(row, from) {
+function handOver(row, from, sameRow = false) {
   glides.get(row)?.cancel();
   if (typeof row.animate !== 'function') return;
   // the floating row's fade-in would start over it; kept while it floats (taking it off would
@@ -190,8 +302,8 @@ function handOver(row, from) {
   const keyframes = still
     ? [{ opacity: 1 }, { opacity: 1 }]
     : [
-      { transform: at(Math.round(from.top - to.top)), ...size(from.width), opacity: 1 },
-      { transform: at(0), ...size(to.width), opacity: 1 },
+      { transform: at(Math.round(from.top - to.top)), opacity: 1, ...(sameRow ? {} : { width: `${from.width}px` }) },
+      { transform: at(0), opacity: 1, ...(sameRow ? {} : { width: `${to.width}px` }) },
     ];
   const animation = row.animate(keyframes, still ? { duration: 200 } : GLIDE_OPTIONS);
   glides.set(row, animation);
@@ -248,7 +360,7 @@ function apply(result) {
   const now = index >= 0 ? { entry: live[index], floating: result.owner >= 0 } : null;
   if (from && now && !now.entry.primary
     && (now.entry !== was.entry || now.floating !== was.floating)) {
-    handOver(now.entry.row, from);
+    handOver(now.entry.row, from, now.entry === was.entry);
   }
   shown = now;
   // focused elements scroll clear of the floating row (scroll-padding-bottom in the CSS)
@@ -256,6 +368,32 @@ function apply(result) {
   const obscured = owner && !owner.primary ? owner.rowHeight + offset : 0;
   setRoot('--conversation-canvas-obscured', `${obscured}px`);
   setRoot('state', result.state);
+}
+
+/**
+ * Gives the bars over the page the tone of what is behind their middle (data-background): the
+ * floating row (fixed above the bottom of the window, lifted over the footer) and the header
+ * Canvas row in place (on the opening section). Rows sitting on their own Canvas (a section or
+ * footer Canvas in place) keep their look (no data-background). Reads only scrollY.
+ * @param {Object} result the journey result
+ */
+function applyTones(result) {
+  const {
+    live, canvases, bands, base, offset, viewportHeight, viewportWidth,
+  } = geometry;
+  live.forEach((entry, i) => {
+    if (entry.primary) return;
+    const { rowHeight, top, inHeader } = canvases[i];
+    let middle = null;
+    if (i === result.owner) {
+      middle = window.scrollY + viewportHeight - offset - (result.lift || 0) - rowHeight / 2;
+    } else if (inHeader) middle = top + rowHeight / 2;
+    const tone = middle === null ? '' : toneAt(bands, viewportWidth / 2, middle, base);
+    if (tones.get(entry.row) === tone) return;
+    tones.set(entry.row, tone);
+    if (tone) entry.row.dataset.background = tone;
+    else delete entry.row.dataset.background;
+  });
 }
 
 function update() {
@@ -269,6 +407,7 @@ function update() {
     });
     const changed = Object.keys(result).some((key) => result[key] !== previous[key]);
     if (changed) apply(result);
+    applyTones(result);
     previous = result;
   } catch {
     // isolate the failure: nothing floats, every row stays in its place

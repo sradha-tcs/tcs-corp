@@ -15,6 +15,24 @@ footer {
   overflow-x: clip; /* Eliminates the horizontal scrollbar */
 }
 
+/* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from
+   641px, 100px from 1024px; the side padding of the footer's content (and of its Canvas) */
+footer > .footer {
+  --footer-gutter: 0.875rem;
+}
+
+@media (width >= 641px) {
+  footer > .footer {
+    --footer-gutter: 4rem;
+  }
+}
+
+@media (width >= 1024px) {
+  footer > .footer {
+    --footer-gutter: 6.25rem;
+  }
+}
+
 footer > .footer > div {
   display: flex;
   flex-direction: column;
@@ -177,9 +195,11 @@ footer .footer .footer-social img {
 
 
 /* ==========================================================================
-   2. MOBILE VIEW (viewport < 37.5rem | Figma: 399 × 800)
+   2. MOBILE VIEW (viewport <= 640px | Figma: 399 × 800)
    ========================================================================== */
-@media (width < 600px) {
+
+/* mobile: up to 640px (the page gutter's devices, KB-D-077, as the Conversation Canvas) */
+@media (width <= 640px) {
   footer {
     --footer-canvas-min-height: 56.875rem;
     --footer-canvas-title-size: 3.25rem;
@@ -192,7 +212,7 @@ footer .footer .footer-social img {
   footer > .footer > div {
     width: 100%;
     gap: var(--space-1600, 4rem);
-    padding: 3.5rem var(--space-500, 1.25rem) var(--space-600, 1.5rem);
+    padding: 3.5rem var(--footer-gutter) var(--space-600, 1.5rem);
   }
 
   footer .footer-canvas .conversation-canvas .conversation-canvas-content {
@@ -239,8 +259,11 @@ footer .footer .footer-social img {
     padding: calc(var(--space-300, 0.75rem) - 0.0625rem) var(--space-600, 1.5rem);
   }
 
+  /* fluid on every phone (the Figma frame is 399px wide): the Canvas content keeps its 22.125rem
+     at most, centred; the bar spans the footer inside the page gutter, the copyright at the left
+     and Privacy & Terms at the right, on a line of their own only where both don't fit */
   footer .footer-canvas {
-    width: 22.125rem;
+    width: 100%;
     height: 50.625rem;
   }
 
@@ -249,13 +272,13 @@ footer .footer .footer-social img {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap; /* wrap only when necessary */
-    width: 22.125rem;
+    width: 100%;
     gap: 0.75rem;
   }
 
   footer .footer-copyright {
     width: auto;
-    min-width: 14.625rem;
+    min-width: 0;
     height: auto;
     min-height: 1.25rem;
     font-size: 0.875rem;
@@ -285,9 +308,11 @@ footer .footer .footer-social img {
 
 
 /* ==========================================================================
-   3. TABLET VIEW (37.5rem <= viewport < 75rem | Figma: 1024 × 800)
+   3. TABLET VIEW (641px <= viewport < 1024px | Figma: 1024 × 800)
    ========================================================================== */
-@media (width >= 600px) and (width < 1200px) {
+
+/* tablet: 641px to 1023px (KB-D-077) */
+@media (width >= 641px) and (width < 1024px) {
   footer {
     --footer-canvas-min-height: 50rem;
 
@@ -301,7 +326,7 @@ footer .footer .footer-social img {
     gap: var(--space-2000, 5rem); /* Space/2000 (5rem) */
 
     /* padding: 2.5rem 0 1.5rem; */
-    padding: 5rem 1.5rem 2.5rem;
+    padding: 5rem var(--footer-gutter) 2.5rem;
     box-sizing: border-box;
   }
 
@@ -384,9 +409,11 @@ footer .footer .footer-social img {
 }
 
 /* ==========================================================================
-   4. DESKTOP VIEW (viewport >= 75rem | Figma: 1440 × 1000)
+   4. DESKTOP VIEW (viewport >= 1024px | Figma: 1440 × 1000)
    ========================================================================== */
-@media (width >= 1200px) {
+
+/* desktop: from 1024px (KB-D-077) */
+@media (width >= 1024px) {
   footer {
     --footer-canvas-min-height: 62.5rem;
 
@@ -402,7 +429,7 @@ footer .footer .footer-social img {
     gap: var(--space-2000, 5rem);
 
     /* padding: var(--space-3000, 7.5rem) var(--space-2000, 5rem) var(--space-1000, 2.5rem); */
-    padding: 7.5rem 5rem 2.5rem;
+    padding: 7.5rem var(--footer-gutter) 2.5rem;
     box-sizing: border-box;
   }
 

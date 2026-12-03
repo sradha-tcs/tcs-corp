@@ -1,10 +1,20 @@
-/* Accordion (Block Collection), site styles: rows with dividers and a chevron */
+/* Accordion (Block Collection), site styles: rows with dividers and a chevron or plus / minus */
 .accordion {
-  border-top: var(--border-width-100) solid var(--color-border-default);
+  --accordion-divider: var(--color-border-default);
+  --accordion-body-divider: var(--grey-300);
+  --accordion-body-color: var(--color-text-neutral-secondary);
+  --accordion-hover-bg: var(--color-bg-secondary);
+  --accordion-icon-color: #808080; /* 3.9:1 on white (WCAG 1.4.11; --color-icon-secondary: 2.8:1) */
+  --accordion-icon-stroke: 0.0938rem; /* 1.5px */
 }
 
 .accordion .accordion-item {
-  border-bottom: var(--border-width-100) solid var(--color-border-default);
+  margin-inline: 1.75rem;
+  border-bottom: var(--border-width-100) solid var(--accordion-divider);
+}
+
+.accordion .accordion-item:first-child {
+  border-top: var(--border-width-100) solid var(--accordion-divider);
 }
 
 .accordion .accordion-item-label {
@@ -13,15 +23,16 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-600);
-  padding: var(--space-600) 0;
+  margin: 0;
+  padding: var(--space-600) 0.625rem var(--space-600) 0;
   color: var(--color-text-default);
   font-size: var(--heading-font-size-m);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-semibold);
   line-height: 1.417;
   letter-spacing: calc(-0.015 * var(--heading-font-size-m));
   list-style: none;
   cursor: pointer;
-  transition: color 0.2s;
+  transition: background-color 0.2s ease;
 }
 
 .accordion .accordion-item-label::-webkit-details-marker {
@@ -34,6 +45,11 @@
   line-height: inherit;
 }
 
+/* the summary's text moves in a little on hover / focus */
+.accordion .accordion-item-label > :first-child {
+  transition: transform 0.2s ease;
+}
+
 .accordion .accordion-item-label::after {
   content: '';
   flex: none;
@@ -44,9 +60,32 @@
   transition: transform 0.2s;
 }
 
+/* Accordion Icon Plus / Minus: a grey circle with a plus, a minus when open */
+.accordion.icon-plus-minus .accordion-item-label::after {
+  box-sizing: border-box;
+  border: var(--accordion-icon-stroke) solid currentcolor;
+  border-radius: 50%;
+  color: var(--accordion-icon-color);
+  background:
+    linear-gradient(currentcolor, currentcolor) center / 0.5rem var(--accordion-icon-stroke) no-repeat,
+    linear-gradient(currentcolor, currentcolor) center / var(--accordion-icon-stroke) 0.5rem no-repeat;
+  mask: none;
+  transition: color 0.2s ease;
+}
+
 .accordion .accordion-item-label:hover,
 .accordion .accordion-item-label:focus-visible {
-  color: var(--color-text-brand);
+  background-color: var(--accordion-hover-bg);
+  color: var(--color-text-default);
+}
+
+.accordion .accordion-item-label:hover > :first-child,
+.accordion .accordion-item-label:focus-visible > :first-child {
+  transform: translateX(var(--space-200));
+}
+
+.accordion.icon-plus-minus .accordion-item-label:is(:hover, :focus-visible)::after {
+  color: var(--color-text-default);
 }
 
 .accordion .accordion-item-label:focus-visible {
@@ -54,14 +93,19 @@
   outline-offset: 0.125rem;
 }
 
-.accordion .accordion-item[open] .accordion-item-label::after {
+.accordion:not(.icon-plus-minus) .accordion-item[open] .accordion-item-label::after {
   transform: rotate(180deg);
 }
 
+.accordion.icon-plus-minus .accordion-item[open] .accordion-item-label::after {
+  background: linear-gradient(currentcolor, currentcolor) center / 0.5rem var(--accordion-icon-stroke) no-repeat;
+}
+
 .accordion .accordion-item-body {
-  padding: 0 0 var(--space-600);
-  color: var(--color-text-neutral-secondary);
-  font-size: var(--body-font-size-m);
+  padding: var(--space-400) 0 var(--space-600);
+  border-top: var(--border-width-100) solid var(--accordion-body-divider);
+  color: var(--accordion-body-color);
+  font-size: var(--body-font-size-l);
   line-height: 1.6;
 }
 
@@ -73,8 +117,21 @@
   margin-bottom: 0;
 }
 
+/*
+ * Dark section backgrounds: white titles and icons (the theme contract), softer lines and body;
+ * not inside a Columns Container with BG Color Grey, which sets the light tokens back
+ */
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *) {
+  --accordion-divider: rgb(255 255 255 / 24%);
+  --accordion-body-divider: rgb(255 255 255 / 24%);
+  --accordion-body-color: #cdcdcd;
+  --accordion-hover-bg: rgb(255 255 255 / 8%);
+  --accordion-icon-color: var(--color-text-on-neutral);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .accordion .accordion-item-label,
+  .accordion .accordion-item-label > :first-child,
   .accordion .accordion-item-label::after {
     transition: none;
   }

@@ -535,6 +535,29 @@
     "fields": [
       {
         "component": "tab",
+        "name": "styleTab",
+        "label": "Style"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_accordionicon",
+        "label": "Accordion Icon",
+        "value": "",
+        "options": [
+          {
+            "name": "Chevron",
+            "value": ""
+          },
+          {
+            "name": "Plus / Minus",
+            "value": "icon-plus-minus"
+          }
+        ],
+        "description": "The icon at the right of each summary: a chevron that turns when the item opens, or a circled plus that becomes a minus."
+      },
+      {
+        "component": "tab",
         "name": "additionalTab",
         "label": "Additional"
       },
@@ -7689,6 +7712,74 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "classes_glow",
+        "label": "Glow",
+        "description": "The glow animation of the search bar and the pills (#0076DF and #F5A623 at 30%): on hover on desktop, on click on tablet and mobile. Twin comets: 4.5s, even taper, long blue-to-yellow glow, standard ease. Long and soft: 6s, very long glow, wide halo, gentle ease. Short and Sharp: 4s, shorter glow, tight blur, strong ease. Four lobes: 5s, four glows, four eased quarter-turns. Fat head comet: 6s, fat front and a long thin tail. Wide halo: 5s, very soft and wide, low opacity. Slow breathing: 8s, longest and gentlest. Blue only: 4.5s, single blue glow.",
+        "value": "",
+        "options": [
+          {
+            "name": "Twin comets",
+            "value": ""
+          },
+          {
+            "name": "Long and soft",
+            "value": "glow-long-and-soft"
+          },
+          {
+            "name": "Short and Sharp",
+            "value": "glow-short-and-sharp"
+          },
+          {
+            "name": "Four lobes",
+            "value": "glow-four-lobes"
+          },
+          {
+            "name": "Fat head comet",
+            "value": "glow-fat-head-comet"
+          },
+          {
+            "name": "Wide halo",
+            "value": "glow-wide-halo"
+          },
+          {
+            "name": "Slow breathing",
+            "value": "glow-slow-breathing"
+          },
+          {
+            "name": "Blue only",
+            "value": "glow-blue-only"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_searchstate",
+        "label": "Search bar state",
+        "description": "Default state: the field with the mic and the search button (an arrow, or the Search bar button icon); it glows on hover on desktop and on click on tablet and mobile (Glow). Focused state with glow animation: only the field, without icons; it glows while it has the focus (on click or tap) on every screen, Enter searches. Both show \"Type your question...\" while the visitor is in the field.",
+        "value": "",
+        "options": [
+          {
+            "name": "Default state",
+            "value": ""
+          },
+          {
+            "name": "Focused state with glow animation",
+            "value": "search-focus-glow"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "primary"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "bgStyle",
         "label": "BG Style",
         "value": "default",
@@ -7881,6 +7972,14 @@
             "name": "searchPage",
             "label": "Search page",
             "description": "The page that shows search results (opened with ?q=the query). Without it, and without a search integration, visitors are told search isn’t available."
+          },
+          {
+            "component": "reference",
+            "valueType": "string",
+            "name": "searchButtonIcon",
+            "label": "Search bar button icon",
+            "description": "An image for the icon of the search button (a square SVG or PNG, shown on its own at 1.25rem, in its own colours). Empty: the arrow pointing right on its round grey button. The button's name for screen readers is the hover text.",
+            "multi": false
           }
         ]
       },
@@ -12897,8 +12996,13 @@
           {
             "name": "Default",
             "value": "gen-carousel-section"
+          },
+          {
+            "name": "Sticky Scroll Teaser",
+            "value": "gen-carousel-sticky-scroll"
           }
-        ]
+        ],
+        "description": "Default: the standard carousel. Sticky Scroll Teaser: on desktop the carousel stays pinned below the header while scrolling moves through its slides (back when scrolling up), then the page scrolls on; on tablet and mobile, in the editor and for reduced motion it is the standard carousel."
       },
       {
         "component": "select",
@@ -12921,6 +13025,86 @@
             "value": "manual-auto"
           }
         ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "arrowStyle",
+        "label": "Navigation arrow style",
+        "description": "How the previous / next arrows look and where they sit (Manual and Manual and Auto). Carousels authored before this field keep their arrows inline with the dots.",
+        "value": "default",
+        "options": [
+          {
+            "name": "‹ › Default (Overlay Circle Chevrons)",
+            "value": "default"
+          },
+          {
+            "name": "• • • None (Dots Only)",
+            "value": "arrows-none"
+          },
+          {
+            "name": "‹ • • • › Inline with Dots",
+            "value": "arrows-inline-dots"
+          },
+          {
+            "name": "← → Top-Right Header Arrows",
+            "value": "arrows-top-right"
+          },
+          {
+            "name": "❮ ❯ Outside Edge Bold Chevrons",
+            "value": "arrows-outside"
+          },
+          {
+            "name": "◁ ▷ Minimal Outline Triangles",
+            "value": "arrows-triangle"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "carouselNavigation"
+            },
+            "auto"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "arrowNavigationStyle",
+        "label": "Arrow navigation style",
+        "description": "Default keeps the arrows of Navigation arrow style. The other options set the arrows instead (Manual and Manual and Auto); the dots and the pause button stay.",
+        "value": "default",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "‹ › Overlay Circle Chevrons",
+            "value": "arrows-overlay-circle"
+          },
+          {
+            "name": "‹ • • • › Inline with Dots",
+            "value": "arrows-inline-dots"
+          },
+          {
+            "name": "← → Top-Right Header Arrows",
+            "value": "arrows-top-right"
+          },
+          {
+            "name": "❮ ❯ Outside Edge Bold Chevrons",
+            "value": "arrows-outside"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "carouselNavigation"
+            },
+            "auto"
+          ]
+        }
       },
       {
         "component": "text",
@@ -13662,14 +13846,30 @@
         "valueType": "string",
         "name": "content_icon",
         "label": "Icon",
-        "multi": false
+        "multi": false,
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        }
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "content_iconAlt",
         "label": "Icon Image Alt Text",
-        "description": "Leave empty if the icon is decorative."
+        "description": "Leave empty if the icon is decorative.",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        }
       },
       {
         "component": "select",
@@ -13730,7 +13930,15 @@
         "component": "text",
         "valueType": "string",
         "name": "content_eyebrow",
-        "label": "Eyebrow"
+        "label": "Eyebrow",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        }
       },
       {
         "component": "text",
@@ -13761,13 +13969,29 @@
         "valueType": "string",
         "name": "content_description",
         "label": "Description",
-        "value": ""
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        }
       },
       {
         "component": "container",
         "name": "ctas",
         "label": "CTA List",
         "multi": true,
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        },
         "fields": [
           {
             "component": "text",
@@ -13970,6 +14194,24 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "classes_variation",
+        "label": "Hero Variation",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Image strip",
+            "value": "variation-image-strip"
+          }
+        ],
+        "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "classes_alignment",
         "label": "Vertical Alignment",
         "value": "align-middle",
@@ -14071,10 +14313,6 @@
           {
             "name": "Charcoal Black 40 (deep charcoal)",
             "value": "bg-charcoal-40"
-          },
-          {
-            "name": "Brand blue (#216AC3)",
-            "value": "bg-brand"
           }
         ],
         "description": "Default: light, the image under a white overlay. Light, no overlay: the image as is (e.g. a light gradient) with dark text. The dark options put white text over a navy, black or charcoal overlay."
@@ -14085,6 +14323,14 @@
         "name": "classes_iconcolor",
         "label": "Icon color",
         "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        },
         "options": [
           {
             "name": "Default (as authored)",
@@ -14115,6 +14361,14 @@
         "name": "classes_eyebrowcolor",
         "label": "Eyebrow color",
         "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        },
         "options": [
           {
             "name": "Default (white)",
@@ -14159,6 +14413,14 @@
         "name": "classes_descriptioncolor",
         "label": "Description color",
         "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-image-strip"
+          ]
+        },
         "options": [
           {
             "name": "Default",
@@ -23485,6 +23747,13 @@
         "value": ""
       },
       {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "quoteStyle",
+        "label": "Display Quotes",
+        "value": true
+      },
+      {
         "component": "richtext",
         "valueType": "string",
         "name": "author",
@@ -31606,6 +31875,10 @@
             "value": "text-normal"
           },
           {
+            "name": "0.875rem (14px)",
+            "value": "description-0-875rem"
+          },
+          {
             "name": "Regular (18px)",
             "value": "text-regular"
           },
@@ -31660,6 +31933,10 @@
             "value": "text-normal"
           },
           {
+            "name": "14px",
+            "value": "description-0.875rem"
+          },
+          {
             "name": "Regular (18px)",
             "value": "text-regular"
           },
@@ -31712,6 +31989,10 @@
           {
             "name": "1rem (16px)",
             "value": "text-normal"
+          },
+          {
+            "name": "14px",
+            "value": "description-0.875rem"
           },
           {
             "name": "Regular (18px)",
@@ -31951,6 +32232,23 @@
           "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
           "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
         }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_theme",
+        "label": "Theme",
+        "value": "",
+        "options": [
+          {
+            "name": "Light",
+            "value": ""
+          },
+          {
+            "name": "Dark",
+            "value": "theme-dark"
+          }
+        ]
       },
       {
         "component": "boolean",
