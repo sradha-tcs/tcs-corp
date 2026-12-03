@@ -346,7 +346,7 @@ The layers, bottom to top, always in this order (the text and the buttons are ab
 
 ### Eyebrow
 
-Eyebrow (Content tab, `eyebrow`) is a short label above the title (`p.image-collage-eyebrow`): semibold, `--body-font-size-m` (16px, 18px from 900px), in the description's colour. With an eyebrow the text area grows with it instead of keeping the layout's fixed heights, so the text never runs into the buttons; the block keeps its height.
+Eyebrow (Content tab, `eyebrow`) is a short label above the title (`p.image-collage-eyebrow`): semibold, 0.75rem (12px) at every width, in the description's colour. With an eyebrow the text area grows with it instead of keeping the layout's fixed heights, so the text never runs into the buttons; the block keeps its height.
 
 ### CTA styles
 
@@ -397,9 +397,9 @@ None. No Target, AJO or consent integration exists.
 
 The block has its own breakpoints, not the site's 600 / 900 / 1200px (KB-D-080, Proposed): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (`image-collage.css`: `width <= 640px`, `641px <= width < 1024px`, `width >= 1024px`). The rest of the page, the header included (1200px), keeps the site's breakpoints.
 
-- **Mobile (640px and below):** the block is 50rem high; the images keep their positions in a fixed 64rem wide composition, centred and cropped at the sides; title 2rem; CTAs 3rem high with 0.75rem text.
-- **Tablet (641px to 1023px):** the block is 46.875rem high (50rem with Navy); the content column is 37.5rem wide; title 2.5rem; CTAs 3rem high with 0.875rem text; the photos at the tablet sizes.
-- **Desktop (1024px and above):** the block is 64rem high; the images are placed in percentages of the block at the desktop sizes (designed for the 1440px frame); title 3rem; CTAs 3rem high with 1rem text. From 1024px to about 1175px, where they would reach behind the text column, slots 3 and 7 move further left so they end 1rem (`--space-400`) before it (`min()` of their Figma left edge and the column's); from about 1176px, and at 1440px, they are at their Figma positions.
+- **Mobile (640px and below):** the block is 50rem high; the images keep their positions in a fixed 64rem wide composition, centred and cropped at the sides; title 2rem; CTAs 3rem high with 0.875rem (14px) text.
+- **Tablet (641px to 1023px):** the block is 46.875rem high (50rem with Navy); the content column is 37.5rem wide; title 2.5rem; CTAs 3rem high with 0.875rem (14px) text; the photos at the tablet sizes.
+- **Desktop (1024px and above):** the block is 64rem high; the images are placed in percentages of the block at the desktop sizes (designed for the 1440px frame); title 3rem; CTAs 3rem high with 0.875rem (14px) text. From 1024px to about 1175px, where they would reach behind the text column, slots 3 and 7 move further left so they end 1rem (`--space-400`) before it (`min()` of their Figma left edge and the column's); from about 1176px, and at 1440px, they are at their Figma positions.
 
 ## For Developers
 
@@ -530,7 +530,7 @@ Authored content only. No external HTML is injected, no personal data is read or
 - At most nine images; the slot positions are fixed by the design.
 - The images are decorative only (`aria-hidden`); their alt text isn't announced.
 - The Teaser's Layout Image collage offers the same design (KB-D-063, Proposed).
-- The colours are fixed values of the design (`--image-collage-*` custom properties), not the site's semantic tokens, so a dark Section's theme contract doesn't change them (the CTA hover and focus states use the tokens).
+- The block's colours, spacing, button padding / border / radius and line heights use the global tokens (`--color-*`, `--slate-*`, `--space-*`, `--border-width-100`, `--radius-full`, `--radius-xl`, `--body-line-height`); constant tokens only, none that the dark Section theme changes, so the block keeps its own dark look in any section. Still block-specific: the description grey `#9e9fa3` (no global token), the title and description font sizes (the global type tokens switch at 900px, the block at 641 / 1024px), the 14px CTA text and 3rem CTA height (the global button is 16px / 3.125rem), the title line height 1.2, the rectangle CTA corner and the breakpoints (KB-D-080).
 - The block's breakpoints (640 / 1024px, KB-D-080, Proposed) differ from the site's (600 / 900 / 1200px): from 1024px to 1199px the block is in its desktop layout while the header and other blocks are in their tablet layout. The desktop photo sizes are those of the 1440px frame: from 1024px to about 1175px slots 3 and 7 are moved further left than in Figma (more of them is cropped at the block's edge) so they don't reach behind the text.
 - Image animation's parallax needs CSS scroll-driven animations: no parallax in Firefox (decorative, so no script fallback). The pause / play button stops the parallax too (it stays where it was until the images play again).
 - Since the Image animation option, Image Collages without a value (all those authored before) are still: authors choose Enable animation to keep the float they had.
@@ -565,3 +565,5 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Eyebrow (`eyebrow`, above the title; the text area grows with it) and Texture image (`textureImage`, 6% over the background and its overlay, under the collage images, decorative); layer order background / overlay / texture / images / text / button, the images always on layer 1; Background animation also fades the texture in | feature/image-collage | 3 December 2026 |
 | Not recorded | Zig-zag animation + parallax movement places the 9 images at the design's positions (left, top, width, height in % of the whole block at every width; the image layer covers the block; images fill and crop their box); other modes unchanged; the depth look still only in this mode | feature/image-collage | 3 December 2026 |
 | Not recorded | Zig-zag animation + parallax movement: the design's mobile positions of the 9 images on phones (640px and below), clear of the text; tablet and desktop keep the design's positions | feature/image-collage | 3 December 2026 |
+| Not recorded | CTA text 14px (0.875rem) at every width (was 12px on mobile, 14px on tablet, 16px on desktop); eyebrow 12px (0.75rem) at every width (was 16px, 18px from 900px); letter-spacing from the new sizes | feature/image-collage | 3 December 2026 |
+| Not recorded | Synced with the global styles, no visual change (375 computed values per width identical at 390, 641, 1024, 1280 and 1440px, 8 variations): colours, spacing, CTA padding / border / radius, photo radius and description line height from the global tokens; title and description letter-spacing in rem from their font size (was em) | feature/image-collage | 3 December 2026 |
