@@ -14,7 +14,7 @@
               "style": "gen-carousel-section",
               "carouselNavigation": "manual",
               "arrowStyle": "default",
-              "controlsPosition": "bottom",
+              "arrowNavigationStyle": "default",
               "carouselInterval": 5
             }
           }
@@ -116,28 +116,40 @@
         {
           "component": "select",
           "valueType": "string",
-          "name": "controlsPosition",
-          "label": "Pagination & pause bar position",
-          "description": "Where the dots (and the pause button in Auto modes) appear. Hidden: arrows and swipe only; with autoplay a small pause button stays on the slides.",
-          "value": "bottom",
+          "name": "arrowNavigationStyle",
+          "label": "Arrow navigation style",
+          "description": "Default keeps the arrows of Navigation arrow style. The other options set the arrows instead (Manual and Manual and Auto); the dots and the pause button stay.",
+          "value": "default",
           "options": [
             {
-              "name": "Bottom Center (⏸ • ▬ •)",
-              "value": "bottom"
+              "name": "Default",
+              "value": "default"
             },
             {
-              "name": "Top Center (⏸ • ▬ •)",
-              "value": "top"
+              "name": "‹ › Overlay Circle Chevrons",
+              "value": "arrows-overlay-circle"
             },
             {
-              "name": "Top & Bottom Bars",
-              "value": "both"
+              "name": "‹ • • • › Inline with Dots",
+              "value": "arrows-inline-dots"
             },
             {
-              "name": "Hidden (Arrows / Swipe Only)",
-              "value": "none"
+              "name": "← → Top-Right Header Arrows",
+              "value": "arrows-top-right"
+            },
+            {
+              "name": "❮ ❯ Outside Edge Bold Chevrons",
+              "value": "arrows-outside"
             }
-          ]
+          ],
+          "condition": {
+            "!==": [
+              {
+                "var": "carouselNavigation"
+              },
+              "auto"
+            ]
+          }
         },
         {
           "component": "text",

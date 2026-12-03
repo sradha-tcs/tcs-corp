@@ -12,7 +12,7 @@ import {
   STICKY_SCROLL, STICKY_SCROLL_MEDIA, scrollDrivenAllowed, slideScrollTop, stepIndex,
 } from './gen-carousel-scroll.js';
 import {
-  ARROW_STYLES, controlsLayout, readArrowStyle, readControlBars,
+  ARROW_STYLES, controlsLayout, readArrowStyle,
 } from './gen-carousel-controls.js';
 
 /*
@@ -90,12 +90,14 @@ export default async function decorate(block) {
   }
 
   let current = 0;
-  // Navigation arrow style and Pagination & pause bar position (gen-carousel-controls.js);
-  // carousels authored before them: the arrows inline with the dots, the bar below the slides
+  // Navigation arrow style / Arrow navigation style (gen-carousel-controls.js); carousels
+  // authored before them: the arrows inline with the dots in the bar below the slides
   const arrowStyle = readArrowStyle(block.classList);
-  const layout = controlsLayout({ nav, arrowStyle, bars: readControlBars(block.classList) });
-  // every bar has its own dots; they all show the current slide
+  const layout = controlsLayout({ nav, arrowStyle });
   const dotSets = [];
+  // previous / next buttons; without wrap-around (Overlay Circle Chevrons) disabled at the ends
+  const arrowButtons = [];
+  const clamp = (index) => Math.max(0, Math.min(slides.length - 1, index));
 
   const setCurrent = (index) => {
     // a change of slide in the data layer (not the first slide on load)
@@ -113,6 +115,14 @@ export default async function decorate(block) {
       if (!active) pauseMedia(slide);
     });
     dotSets.forEach((set) => set.forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false')));
+    if (!layout.loop) {
+      // aria-disabled (not disabled): a focused arrow keeps the focus at the first / last slide
+      arrowButtons.forEach((button) => {
+        const end = button.classList.contains('gen-carousel-prev') ? 0 : slides.length - 1;
+        if (index === end) button.setAttribute('aria-disabled', 'true');
+        else button.removeAttribute('aria-disabled');
+      });
+    }
   };
 
   // while a navigation scrolls to a slide, the slides passed on the way aren't "shown"
@@ -139,8 +149,8 @@ export default async function decorate(block) {
   const position = () => (scrollDriven && pending !== null ? pending : current);
   // returns the slide navigated to
   const navigate = (index) => {
-    if (!scrollDriven) return goTo(index);
-    const i = Math.max(0, Math.min(slides.length - 1, index));
+    if (!scrollDriven) return goTo(layout.loop ? index : clamp(index));
+    const i = clamp(index);
     pending = i;
     clearTimeout(pendingTimer);
     pendingTimer = setTimeout(() => { pending = null; }, 1500);
@@ -188,7 +198,7 @@ export default async function decorate(block) {
     track.setAttribute('aria-live', playing() ? 'off' : 'polite');
   };
 
-  // the controls: built per bar / placement, all kept in step
+  // the controls: the bar and the arrows of the style, kept in step
   const createToggle = () => {
     const toggle = createIconButton({ className: 'gen-carousel-toggle', label: t('pauseSlides', 'Pause slides'), icon: 'pause' });
     toggle.setAttribute('aria-controls', track.id);
@@ -215,6 +225,7 @@ export default async function decorate(block) {
     next.setAttribute('aria-controls', track.id);
     prev.addEventListener('click', () => { navigate(position() - 1); schedule(); });
     next.addEventListener('click', () => { navigate(position() + 1); schedule(); });
+    arrowButtons.push(prev, next);
     return [prev, next];
   };
 
@@ -240,24 +251,23 @@ export default async function decorate(block) {
     return dots;
   };
 
-  // a bar: pause / play (Auto modes), then the dots, with the arrows beside them when inline
-  const createBar = (where) => {
+  // the bar below the slides: pause / play (Auto modes), the dots, the arrows beside them if inline
+  const createBar = () => {
     const bar = document.createElement('div');
-    bar.className = `gen-carousel-controls gen-carousel-controls-${where}`;
+    bar.className = 'gen-carousel-controls gen-carousel-controls-bottom';
     if (nav.auto) bar.append(createToggle());
-    const dots = layout.dots ? [createDots()] : [];
     if (layout.arrows === 'inline') {
       const [prev, next] = createArrows();
-      bar.append(prev, ...dots, next);
+      bar.append(prev, createDots(), next);
     } else {
-      bar.append(...dots);
+      bar.append(createDots());
     }
     return bar;
   };
 
   // the arrows on, beside or above the slides; a frame around the track positions them
   let frame = null;
-  if (['overlay', 'outside'].includes(layout.arrows) || layout.floatingToggle) {
+  if (['overlay', 'outside'].includes(layout.arrows)) {
     frame = document.createElement('div');
     frame.className = 'gen-carousel-frame';
     track.replaceWith(frame);
@@ -269,22 +279,13 @@ export default async function decorate(block) {
     arrows.append(...createArrows());
     frame.append(arrows);
   }
-  if (layout.floatingToggle) {
-    // no bar: moving content keeps its pause button (WCAG 2.2.2), on the slides
-    const floating = document.createElement('div');
-    floating.className = 'gen-carousel-controls gen-carousel-controls-floating';
-    floating.append(createToggle());
-    frame.append(floating);
-  }
-  const body = frame || track;
   if (layout.arrows === 'header') {
     const header = document.createElement('div');
     header.className = 'gen-carousel-header';
     header.append(...createArrows());
     stage.prepend(header);
   }
-  if (layout.bars.includes('top')) body.before(createBar('top'));
-  if (layout.bars.includes('bottom')) stage.append(createBar('bottom'));
+  stage.append(createBar());
   if (toggles.length) updateToggle();
 
   if (nav.manual) {
@@ -294,7 +295,7 @@ export default async function decorate(block) {
       if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || !controls) return;
       e.preventDefault();
       const index = navigate(position() + (e.key === 'ArrowLeft' ? -1 : 1));
-      // focus moves to the current dot of the bar, if it has dots
+      // focus moves to the current dot when the focus is in the bar
       controls.querySelectorAll('.gen-carousel-dot')[index]?.focus({ preventScroll: true });
     });
   }

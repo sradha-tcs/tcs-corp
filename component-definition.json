@@ -631,7 +631,7 @@
                   "style": "gen-carousel-section",
                   "carouselNavigation": "manual",
                   "arrowStyle": "default",
-                  "controlsPosition": "bottom",
+                  "arrowNavigationStyle": "default",
                   "carouselInterval": 5
                 }
               }

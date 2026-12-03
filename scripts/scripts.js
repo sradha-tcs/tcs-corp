@@ -188,16 +188,16 @@ function buildCarouselSections(container) {
     if (section.classList.contains('gen-carousel-sticky-scroll')) carousel.classList.add('sticky-scroll');
     const {
       carouselnavigation: navigation, carouselinterval: interval, carouselarialabel: label,
-      arrowstyle: arrowStyle, controlsposition: controlsPosition,
+      arrowstyle: arrowStyle, arrownavigationstyle: arrowNavigationStyle,
     } = section.dataset;
     if (navigation) carousel.classList.add(toClassName(navigation));
-    // Navigation arrow style ("default" is arrows-default) and Pagination & pause bar position
-    // (controls-<value>); without them the carousel keeps the layout authored before
-    // (blocks/gen-carousel/gen-carousel-controls.js)
+    // the arrows: Arrow navigation style when it isn't Default (its value is the modifier class),
+    // else Navigation arrow style ("default" is arrows-default); without either the carousel
+    // keeps the layout authored before (blocks/gen-carousel/gen-carousel-controls.js)
+    const navStyle = toClassName(arrowNavigationStyle || '');
     const arrows = toClassName(arrowStyle || '');
-    if (arrows) carousel.classList.add(arrows === 'default' ? 'arrows-default' : arrows);
-    const bars = toClassName(controlsPosition || '');
-    if (bars) carousel.classList.add(`controls-${bars}`);
+    if (navStyle && navStyle !== 'default') carousel.classList.add(navStyle);
+    else if (arrows) carousel.classList.add(arrows === 'default' ? 'arrows-default' : arrows);
     if (interval) carousel.dataset.interval = interval;
     if (label?.trim()) carousel.setAttribute('aria-label', label.trim());
     applySectionBlockOptions(section, carousel);

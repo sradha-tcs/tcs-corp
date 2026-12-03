@@ -1,21 +1,26 @@
 /*
- * Gen Carousel "Navigation arrow style" (arrowStyle) and "Pagination & pause bar position"
- * (controlsPosition): the pure rules of where the controls go, kept apart from the DOM code so
+ * Gen Carousel "Navigation arrow style" (arrowStyle) and "Arrow navigation style"
+ * (arrowNavigationStyle): the pure rules of where the arrows go, kept apart from the DOM code so
  * they can be unit tested (test/gen-carousel/gen-carousel-controls.test.mjs). scripts.js
- * buildCarouselSections turns the section's values into block classes: arrowStyle "default"
- * becomes arrows-default (the other values are classes already), controlsPosition "<value>"
- * becomes controls-<value>.
+ * buildCarouselSections puts one of them on the block as a class: Arrow navigation style when it
+ * isn't Default (its value is the class), else Navigation arrow style ("default" becomes
+ * arrows-default, the other values are classes already).
  */
 
 /**
  * The arrow styles: where the previous / next buttons go (placement), their icons (/icons) and
  * button type. Placements: inline (in the pagination bar, beside the dots), overlay (on the left
  * and right edges of the slides), outside (in gutters outside the slide track), header (top
- * right, above the slides), none (no arrows).
+ * right, above the slides), none (no arrows). loop false: previous / next stop at the first and
+ * last slide, where they are disabled, instead of wrapping around.
  */
 export const ARROW_STYLES = {
   'arrows-default': {
     placement: 'overlay', prev: 'chevron-left', next: 'chevron-right', type: 'secondary',
+  },
+  // Arrow navigation style "Overlay Circle Chevrons": royal blue circles, disabled at the ends
+  'arrows-overlay-circle': {
+    placement: 'overlay', prev: 'chevron-left', next: 'chevron-right', type: 'primary', loop: false,
   },
   'arrows-none': { placement: 'none' },
   'arrows-inline-dots': {
@@ -38,53 +43,21 @@ export const ARROW_STYLES = {
  */
 export const LEGACY_ARROW_STYLE = 'arrows-inline-dots';
 
-/** the bars of each position, in page order; carousels authored before: bottom */
-export const CONTROL_POSITIONS = {
-  'controls-bottom': ['bottom'],
-  'controls-top': ['top'],
-  'controls-both': ['top', 'bottom'],
-  'controls-none': [],
-};
-
 /** @param {{ contains: (name: string) => boolean }} classList @returns {string} */
 export function readArrowStyle(classList) {
   return Object.keys(ARROW_STYLES).find((name) => classList.contains(name)) || LEGACY_ARROW_STYLE;
 }
 
-/** @param {{ contains: (name: string) => boolean }} classList @returns {string[]} */
-export function readControlBars(classList) {
-  const position = Object.keys(CONTROL_POSITIONS).find((name) => classList.contains(name));
-  return CONTROL_POSITIONS[position || 'controls-bottom'];
-}
-
 /**
- * What the carousel builds for its navigation and the two fields.
+ * Where the arrows go for the Navigation mode and arrow style.
  * @param {Object} options
  * @param {{ manual: boolean, auto: boolean }} options.nav the Navigation mode
  * @param {string} options.arrowStyle from readArrowStyle
- * @param {string[]} options.bars from readControlBars
- * @returns {{
- *   arrows: string, bars: string[], dots: boolean, floatingToggle: boolean,
- * }} arrows: the placement ('none' without Manual); bars: the pagination bars (with the
- *   pause / play button in Auto modes, and the arrows when inline); dots: the bars show the
- *   dots (no: arrows only); floatingToggle: the pause / play button sits on the slides because
- *   there is no bar (moving content always has a pause button, WCAG 2.2.2)
+ * @returns {{ arrows: string, loop: boolean }} arrows: the placement ('none' without Manual);
+ *   loop: previous / next wrap around at the ends. The pagination bar (pause / play in Auto
+ *   modes, the dots, the arrows when inline) is always below the slides
  */
-export function controlsLayout({ nav, arrowStyle, bars }) {
+export function controlsLayout({ nav, arrowStyle }) {
   const style = ARROW_STYLES[arrowStyle] || ARROW_STYLES[LEGACY_ARROW_STYLE];
-  const arrows = nav.manual ? style.placement : 'none';
-  if (bars.length) {
-    return {
-      arrows, bars, dots: true, floatingToggle: false,
-    };
-  }
-  // no pagination bar: inline arrows keep a bar of their own (arrows only, below the slides)
-  if (arrows === 'inline') {
-    return {
-      arrows, bars: ['bottom'], dots: false, floatingToggle: false,
-    };
-  }
-  return {
-    arrows, bars: [], dots: false, floatingToggle: nav.auto,
-  };
+  return { arrows: nav.manual ? style.placement : 'none', loop: style.loop !== false };
 }

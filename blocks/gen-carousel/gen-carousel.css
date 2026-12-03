@@ -116,36 +116,15 @@
   }
 }
 
-/*
- * Pagination & pause bar position (controls-*): the bar above the slides (top, both); a pause
- * button on the slides when there is no bar and the slides play (none)
- */
-.gen-carousel .gen-carousel-controls.gen-carousel-controls-top {
-  margin-top: 0;
-  margin-bottom: var(--space-600);
-}
-
-/* the arrows and the floating pause button are positioned on the frame around the slides */
+/* the arrows on or beside the slides are positioned on the frame around the slides */
 .gen-carousel .gen-carousel-frame {
   position: relative;
 }
 
-.gen-carousel .gen-carousel-controls.gen-carousel-controls-floating {
-  position: absolute;
-  right: var(--space-400);
-  bottom: var(--space-400);
-  z-index: 2;
-  margin: 0;
-}
-
-.gen-carousel .gen-carousel-controls-floating .gen-carousel-toggle {
-  background-color: var(--color-bg-default);
-}
-
 /*
  * Navigation arrow style (arrows-*). Inline with Dots (and carousels authored before the
- * field): in the bar, as above. Default and Minimal Outline Triangles: on the left and right
- * edges of the slides. Outside Edge Bold Chevrons: in gutters outside the slides. Top-Right
+ * field): in the bar, as above. Default, Overlay Circle Chevrons and Minimal Outline Triangles:
+ * on the left and right edges of the slides. Outside Edge Bold Chevrons: in gutters outside the slides. Top-Right
  * Header Arrows: above the slides, on the right.
  */
 .gen-carousel .gen-carousel-arrows {
@@ -163,12 +142,55 @@
   pointer-events: auto;
 }
 
-/* on the slides, the arrows have a white backing so they read over any image (non-text
-   contrast, WCAG 1.4.11): Default as circles with a brand border and chevrons, Minimal Outline
-   Triangles without a border */
-.gen-carousel:is(.arrows-default, .arrows-triangle) .gen-carousel-arrows > .button.icon-button,
+/*
+ * Arrows on the slides. Default and Minimal Outline Triangles have a white backing so they read
+ * over any image (non-text contrast, WCAG 1.4.11): Default as circles with a brand border and
+ * chevrons, Triangles without a border. Overlay Circle Chevrons (Arrow navigation style): royal
+ * blue circles with white chevrons, centred on the left and right edges of the slides; at the
+ * first / last slide the arrow is disabled (aria-disabled): a light, semi-transparent circle
+ * with a dark chevron.
+ */
+.gen-carousel.arrows-overlay-circle {
+  --gen-carousel-arrow-disabled-bg: rgb(255 255 255 / 75%);
+}
+
+.gen-carousel:is(.arrows-default, .arrows-triangle) .gen-carousel-arrows > .button.icon-button {
+  background-color: var(--color-bg-default);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border-color: transparent;
+  background-color: var(--color-bg-brand);
+  color: var(--color-icon-on-brand);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-prev {
+  left: var(--space-300);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-next {
+  right: var(--space-300);
+}
+
 .gen-carousel:is(.arrows-default, .arrows-triangle) .gen-carousel-arrows > .button.icon-button:is(:hover, :focus-visible) {
   background-color: var(--color-bg-default);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button:is(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--color-bg-brand-hover);
+  color: var(--color-icon-on-brand);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button[aria-disabled='true'],
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button[aria-disabled='true']:is(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--gen-carousel-arrow-disabled-bg);
+  color: var(--color-icon-default);
+  cursor: default;
 }
 
 /* Outside Edge Bold Chevrons: the slides leave room for the arrows on both sides */
@@ -207,6 +229,14 @@
     padding: 0;
   }
 
+  .gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-prev {
+    left: var(--space-600);
+  }
+
+  .gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-next {
+    right: var(--space-600);
+  }
+
   .gen-carousel.arrows-outside .gen-carousel-frame {
     padding: 0 calc(var(--icon-button-size) + var(--space-400));
   }
@@ -216,15 +246,6 @@
 @media (width >= 1024px) {
   .gen-carousel .gen-carousel-controls {
     margin-top: var(--space-800);
-  }
-
-  .gen-carousel .gen-carousel-controls.gen-carousel-controls-top {
-    margin-top: 0;
-    margin-bottom: var(--space-800);
-  }
-
-  .gen-carousel .gen-carousel-controls.gen-carousel-controls-floating {
-    margin: 0;
   }
 }
 
@@ -274,15 +295,6 @@
   .gen-carousel.gen-carousel-scroll-driven .gen-carousel-controls {
     flex: 0 0 auto;
     margin-top: var(--space-600);
-  }
-
-  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-controls.gen-carousel-controls-top {
-    margin-top: 0;
-    margin-bottom: var(--space-600);
-  }
-
-  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-controls.gen-carousel-controls-floating {
-    margin: 0;
   }
 
   /* the frame (arrows on or beside the slides) takes the slides' place in the stage */
