@@ -598,7 +598,7 @@ C = Explore button
 - **Purpose / when to use:** products and platforms with numbers and trademark signs.
 - **Fields:** Title (up to about 15 characters recommended), Trademark, Description, Link; Number optional.
 - **Dialog:** Variation 3; defaults: Style text link, Numbers shown, Item link Diagonal arrow.
-- **Rendering:** `description | main | action` with 2px light grey dividers; the number in `--slate-500` (3:1 for large text).
+- **Rendering:** `description | main | action` with 2px light grey dividers; the number in `--slate-600` (#767676, 4.5:1) below 1024px and `--slate-500` (#949494, 3:1 for its 24px large text) from 1024px; `--slate-700` on the grey background, `--slate-500` on dark ones.
 - **Responsive:** titles 1.125rem, 1.375rem from 641px, 1.5rem from 1024px; columns 2 : 3 : auto from 641px, 476 : 695 : auto from 1024px.
 - **Accessibility:** diagonal arrow link "Explore {title}" (the trademark sign isn't part of the name).
 - **Data layer:** clicks `interaction: link`.
@@ -675,7 +675,7 @@ Steps: add the Table List; choose Variation 3; fill the heading and call to acti
 - **Accessible names:** arrows "Explore {title}" (else "Explore"); item buttons "{text}: {title}"; the call to action uses its text. The name uses the title, else the description, else the link text.
 - **Unlinked states:** an arrow without a Link is `aria-hidden`; button and call to action previews without a Link (editor only) are `aria-hidden` with `tabindex="-1"`.
 - **Reduced motion:** the arrow transition is off; the Additional tab animation doesn't play.
-- **Contrast:** the products number uses `--slate-500` (3:1 for large text, per the CSS comment); text uses the theme tokens (`--color-text-default`).
+- **Contrast:** the products number takes the title's size, so it uses `--slate-600` (4.5:1) below 1024px, where it is under 24px, and `--slate-500` (3:1 for large text) from 1024px; `--slate-700` on the grey background (`--table-list-number-color`); text uses the theme tokens (`--color-text-default`).
 - **Empty states:** no empty headings on the page; no loading state (authored content).
 - **Reflow:** single column stacks to 640px.
 
