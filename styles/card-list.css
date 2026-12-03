@@ -1896,6 +1896,20 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 }
 
 /*
+ * Image background panel cards (Card colour Image): the description and the Explore call to
+ * action (its text and arrow) are #0c0c0d (--black-1000) at rest and on hover, with or without
+ * the Card hover effect; the title keeps the card's text colour; a List Item's Description colour
+ * wins (the author colours below)
+ */
+.card-list .list-card-panel.theme-image .list-card-description {
+  color: var(--black-1000);
+}
+
+.card-list .list-card-panel.theme-image .list-card-action .button.tertiary {
+  color: var(--black-1000);
+}
+
+/*
  * List Item Title colour (Black / White, the rule above the hover rules) and Description colour
  * (White / #CDCDCD): the author's choice wins over the card style's and the dark backgrounds'
  * colours (the hover colour of image cards stays)
