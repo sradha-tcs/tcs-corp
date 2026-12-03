@@ -2251,12 +2251,33 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /*
- * The bar's width through the journey (not the Primary dock). Desktop: wide where it is docked
- * (at the hero or page header and the footer), a bit narrower while it floats; the width eases
- * with the hand-over. Tablet: the same width docked and floating (no shrinking); mobile: the
- * window width, as before.
+ * The bar's width through the journey (not the Primary dock), by the page gutter's devices
+ * (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px. Desktop: wide
+ * where it is docked (at the hero or page header and the footer), a bit narrower while it floats;
+ * the width eases with the hand-over. Tablet: the same width docked and floating (no shrinking);
+ * mobile: the mobile row (22.125rem at most), as below 600px.
  */
-@media (600px <= width < 1200px) {
+@media (600px <= width <= 640px) {
+  .conversation-canvas:not(.primary) .conversation-canvas-search {
+    width: min(22.125rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
+    max-width: 22.125rem;
+  }
+
+  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
+    width: 100%;
+    max-width: 18.6875rem;
+  }
+
+  /* the field takes the room the icons leave (its tablet width doesn't fit the mobile bar) */
+  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+@media (641px <= width < 1024px) {
   .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
     width: min(42.1875rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
     max-width: none;
@@ -2272,8 +2293,10 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
+  /* its own width, also in a row wider than the bar (the footer's, which the bar filled) */
   .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
+    flex: 0 1 auto;
     width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
     max-width: none;
     transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s;
@@ -2426,7 +2449,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /* the floating bar on desktop takes its full width again while the visitor is in it */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .conversation-canvas:not(.primary) .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form:focus-within {
     width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
   }
