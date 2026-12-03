@@ -2450,3 +2450,10 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     --conversation-canvas-gutter: 6.25rem;
   }
 }
+
+/* the site menu opens below the bar, where a docked Canvas (the footer's, a section's) has its
+   quick actions: they give way while the menu is open (their place is kept, nothing moves), so the
+   menu's pills don't lie over them; the floating bar has nothing below it */
+.conversation-canvas:has(.conversation-canvas-search > .conversation-canvas-menu:not([hidden])) .conversation-canvas-buttons {
+  visibility: hidden;
+}
