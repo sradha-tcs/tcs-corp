@@ -37,7 +37,15 @@
   --hero-content-max-width-tab: 60rem;
   --hero-eyebrow-max-width: 62.5rem;
   --hero-eyebrow-max-width-tab: 60rem;
- 
+
+  /* Title flourish effect values */
+  --hero-title-motion-duration: 1800ms;
+  --hero-title-motion-stagger: 120ms;
+  --hero-title-motion-easing: cubic-bezier(.22, .61, .36, 1);
+  --hero-title-motion-distance: 16px;
+  --hero-title-motion-blur: 4px;
+
+  
   position: relative;
   display: flex;
   flex-direction: column;
@@ -114,9 +122,9 @@
 }
  
 .hero.bg-dark {
-  --hero-overlay: rgb(1 18 31 / 80%);
+  --hero-overlay: rgb(1 22 39 / 80%);
  
-  background-color: var(--hero-navy);
+  background-color: #011627;
 }
  
 .hero.bg-dark-subtle {
@@ -149,18 +157,6 @@
   --hero-overlay: rgb(12 12 13 / 40%);
  
   background-color: var(--black-1000);
-}
- 
-/*
- * Brand blue (#216AC3): the background (over an image, its overlay) with white text, as in
- * Figma; the description at 95% white (5.0:1 on the blue)
- */
-.hero.bg-brand {
-  --hero-overlay: rgb(33 106 195 / 80%);
-  --hero-title-color: var(--color-text-on-neutral);
-  --hero-description-color: rgb(255 255 255 / 95%);
- 
-  background-color: var(--color-bg-brand);
 }
  
 /* Title color and Description color: Black or White whatever the BG Color (after its rules) */
@@ -535,13 +531,86 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 }
  
 /*
+ * Hero Variation Image strip: the same full-width hero, only shorter: 360px (22.5rem) on desktop
+ * and tablet (here, before the breakpoints), 280px (17.5rem) on mobile (in the mobile media query
+ * below). hero.js leaves out the icon, eyebrow, description and CTAs; the padding is smaller so the
+ * title (bottom left with the Vertical, Horizontal and Text Alignment) fits. --hero-fixed-height is
+ * also read by the first-section rules at the end of this file
+ */
+.hero.variation-image-strip {
+  --hero-min-height: 22.5rem;
+  --hero-fixed-height: 22.5rem;
+  --hero-padding-block: 0px;
+  --hero-padding-inline: 0px;
+
+  height: var(--hero-fixed-height);
+  min-height: var(--hero-fixed-height);
+  padding: 0;
+}
+
+.hero.variation-image-strip .hero-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--hero-content-max-width);
+  padding: 0;
+}
+
+/* Desktop and tablet design spacing for bottom alignment. */
+.hero.variation-image-strip.align-bottom .hero-content {
+  padding-bottom: var(--space-1000); /* 40px */
+}
+ 
+/*
+ * Title effect: hero.js wraps each word (kept whole across lines) and each character from the
+ * 20th on; the characters clear from a blur one after another, left to right (--index is their
+ * delay step), once, only in the opening viewport. Not played for reduced motion
+ */
+.hero .hero-title-word {
+  display: inline-block;
+  white-space: nowrap;
+  opacity: 0;
+  filter: blur(var(--hero-title-motion-blur));
+  transform: translateX(var(--hero-title-motion-distance));
+  animation:
+    hero-title-word-reveal
+    var(--hero-title-motion-duration)
+    var(--hero-title-motion-easing)
+    both;
+  animation-delay:
+    calc(var(--word-index) * var(--hero-title-motion-stagger));
+}
+ 
+@keyframes hero-title-word-reveal {
+  from {
+    opacity: 0;
+    filter: blur(var(--hero-title-motion-blur));
+    transform: translateX(var(--hero-title-motion-distance));
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateX(0);
+  }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-title-word {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+  }
+}
+ 
+/*
  * desktop: a fixed 900px (56.25rem) high, across the full width. Figma "Hero" 57:16843 (What we
  * do) and "Hero Header" 3670:14111 (Home): the text column has 200px of space below it, so
  * middle-aligned content sits above the centre; 8px from the icon to the eyebrow; the eyebrow
  * 14 / 22px; the CTAs 50px high with 14px text. --hero-fixed-height is read by the first-section
  * minimum heights at the end of this file; every page, the Home template included
  */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .hero {
     --hero-min-height: 56.25rem;
     --hero-gap-icon: var(--space-200);
@@ -551,9 +620,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
     min-height: var(--hero-fixed-height);
   }
  
-  .hero:not(.align-top, .align-bottom) .hero-content {
+  .hero:not(.variation-image-strip, .align-top, .align-bottom) .hero-content {
     padding-bottom: 12.5rem;
   }
+ 
  
   .hero .hero-eyebrow {
     --hero-eyebrow-size: var(--body-font-size-xs);
@@ -573,7 +643,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 }
  
 /* tablet: a fixed 750px (46.875rem) high, across the full width */
-@media (600px <= width < 1200px) {
+@media (641px <= width <= 1023px) {
   .hero {
     --hero-min-height: 46.875rem;
     --hero-padding-block: 7.625rem;
@@ -583,6 +653,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  
     height: var(--hero-fixed-height);
     min-height: var(--hero-fixed-height);
+  }
+
+  .hero.variation-image-strip.align-bottom .hero-content {
+    padding-bottom: var(--space-1000); /* 40px */
   }
  
   .hero .hero-content {
@@ -658,7 +732,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
   }
 }
  
-@media (width < 600px) {
+@media (width <= 640px) {
   .hero {
     --hero-min-height: 46.875rem;
     --hero-padding-block: var(--space-1600);
@@ -676,6 +750,15 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 
     height: var(--hero-fixed-height);
     min-height: var(--hero-fixed-height);
+  }
+ 
+  .hero.variation-image-strip {
+    --hero-min-height: 17.5rem;
+    --hero-fixed-height: 17.5rem;
+  }
+
+  .hero.variation-image-strip.align-bottom .hero-content {
+    padding-bottom: var(--space-600);
   }
  
   .hero .hero-content {
@@ -747,7 +830,7 @@ html:not([data-header-overlay='never']) main > .section:first-child .hero:not(.b
  * desktop, middle-aligned: as much space below as above, so the content is centred in the whole
  * hero, as in Figma (What we do 57:16843); the Home template sets its own (templates/home)
  */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   html[data-header-overlay='always'] body:not(.home) main > .section:first-child .hero:not(.align-top, .align-bottom),
   html:not([data-header-overlay='never']) body:not(.home) main > .section:first-child .hero:not(.align-top, .align-bottom, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
     padding-bottom: calc(var(--hero-padding-block) + var(--header-height, var(--header-reserved)));
