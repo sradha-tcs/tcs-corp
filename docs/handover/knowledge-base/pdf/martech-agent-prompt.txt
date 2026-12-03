@@ -1,0 +1,198 @@
+# Context: the MarTech implementation in this repository
+
+The MarTech implementation of the TCS Corporate Website (sradha-tcs/tcs-corp, branch sravan,
+commit 8ffd4e0) has been copied into this repository at the same paths. This repository is
+built from the same codebase (same header, footer, List / Cards blocks, utils/site.js), and
+uses the same Adobe values.
+
+Your first job is to understand it and verify it. Don't change code yet. Then report back
+and wait: I will send use cases (production setup, consent platform, sending the site's own
+events, and others), one at a time. For each one: plan, ask me when something is unclear or
+needs a decision, implement, test, report.
+
+## Rules
+- Start with this repository's AGENTS.md and docs/handover/knowledge-base/README.md (the
+  knowledge base). Read data-layer-and-analytics.md, martech-implementation.md and
+  martech-implementation-guide.md, and the decision log entries KB-D-074, KB-D-079 and
+  KB-D-080.
+- Reuse the central data layer. Each interaction has exactly one listener and one event.
+  Never add a second listener, a second data layer or a second route to the Web SDK.
+- Configuring Adobe Tags, the Web SDK, Target, AJO, a CMP or production values needs a
+  decision log entry (Proposed until I approve it).
+- No personal data: field names never values, no query strings in URLs, e-mail addresses
+  and phone numbers redacted. No secrets or tokens. The datastream ID, IMS Org ID and Tags
+  URLs are public identifiers.
+- Work on a feature branch. Never push to main, open a PR or merge without my explicit
+  permission. Ask before every push.
+- Run npm run lint and npm test before every commit; run npm run build:modules / build:docs
+  when their inputs change. Report real results; write "Not verified" otherwise.
+
+## Architecture
+Two layers on window.adobeDataLayer:
+1. The data layer (KB-D-074, extended by KB-D-079):
+   - decorators/data-layer-decorator.js is the engine. It pushes the page entry, a component
+     entry per block, and page:view / cmp:* / app:error events, from one document listener
+     per interaction.
+   - utils/analytics.js builds every event: eventId, eventName, eventTimestamp,
+     schemaVersion 1.0, cleaning, validation, de-duplication.
+   - The modules in scripts/martech/ only classify. They add flat fields to the engine's
+     events through addEventContext(kind, provider), for the kinds click, media and
+     formResult.
+2. Adobe's aem-martech plugin (KB-D-080):
+   - plugins/martech is a git subtree of adobe-rnd/aem-martech (Web SDK alloy 2.31.1, ACDL
+     3.0.1, Tags loader). Never edit it; update it with
+     git subtree pull --squash --prefix plugins/martech https://github.com/adobe-rnd/aem-martech.git main
+   - It loads the Web SDK, the ACDL library and Adobe Tags, and sends page views and link
+     clicks to the Adobe Edge Network, set up as in the Experience League tutorial
+     "AEM Edge Delivery Services MarTech plugin", with that tutorial's out-of-the-box data
+     layer entry.
+
+## Files
+New:
+- scripts/martech/datalayer.js: initDataLayer() creates the array, registers the
+  providers, starts form and error tracking, then the engine's listeners.
+- scripts/martech/analytics.js: public API (push functions, trackComponentEvent).
+- scripts/martech/pageTracking.js: getPageLoadContext() (pageName, pageURL, language,
+  referrer, referrerType, pageType).
+- scripts/martech/clickTracking.js: linkCategory (internal, external, download, anchor),
+  cta / ctaType, newWindow.
+- scripts/martech/navigationTracking.js: header navType (logo, utility, menu-toggle, menu,
+  megamenu…), navLevel 1–3, navParent, from the .tcs-header-* / .nav-* classes.
+- scripts/martech/footerTracking.js: footerType (social, legal, canvas, links),
+  socialNetwork.
+- scripts/martech/cardTracking.js: List / Cards cards: cardList, cardStyle, cardFeatured,
+  cardCategory (data-cmp-category).
+- scripts/martech/assetTracking.js: assetType, assetName, assetSource (openapi,
+  dynamic-media, dam, media-bus, site, external), assetId, download.
+- scripts/martech/videoTracking.js: milestone (start, resume, pause, progress, complete),
+  mediaType, mediaName, mediaSource, duration (file videos only).
+- scripts/martech/formTracking.js: cmp:formField (field name and type, never the value),
+  the invalid field names on a validation cmp:formError, browser validation errors.
+- scripts/martech/errorTracking.js: app:error with interaction api or asset. Failures come
+  from the resource timing (buffered) where it has the status, else from a fetch wrapper and
+  element error events.
+- scripts/martech/martechConfig.js: the settings per environment and the pure rules:
+  ootbDataLayerEntry, forwardsToWebSdk, mergeXdm, xdmStateOf, withoutProjectState,
+  ALLOY_INSTANCE_NAME = 'martechAlloy'.
+- scripts/martech/adobeMartech.js: starts the plugin.
+  - martechEagerPhase(): only for pages with the metadata target.
+  - martechLazyPhase(): pushes the out-of-the-box entry, then martechLazy().
+  - martechDelayedPhase(): loads Tags.
+  - updateMartechConsent(consent).
+  - Settings are null on author (Universal Editor).
+- plugins/martech/: the plugin (only src/ is served).
+- test/martech/martech.test.mjs, test/martech/adobe-martech.test.mjs.
+- docs/handover/knowledge-base/martech-implementation.md, martech-implementation-guide.md,
+  pdf/martech-implementation.pdf, pdf/martech-implementation-guide.pdf.
+
+Changed:
+- decorators/data-layer-decorator.js: addEventContext; the page load fields on page:view.
+- decorators/card-list-decorator.js: data-cmp-category (the card's content type) on cards.
+- utils/analytics.js: referrer and source are URL fields (not redacted).
+- utils/page-context.js: referrer and referrerType; utils/urls.js: referrerOf.
+- utils/xdm.js: cmp:formField, web.webReferrer, the MarTech fields in _{tenant}.tcs.
+- scripts/scripts.js: loadDataLayer() / loadAdobeMartech() on demand.
+  - Eager: martechEagerPhase only with getMetadata('target').
+  - Lazy: initDataLayer() and martechLazyPhase(), not awaited.
+  - trackBlocks(main) after the sections.
+  - Delayed: trackBlocks(document) and martechDelayedPhase().
+- scripts/delayed.js: the project's own Web SDK bridge (utils/web-sdk.js) stays off while
+  the plugin runs (<html data-martech="aem-martech">).
+- .eslintignore: plugins/martech/*. .hlxignore: the plugin's test/, scripts/,
+  vitest.config.js, renovate.json, aem-martech.jpg.
+- AGENTS.md, decorators/README.md, utils/README.md, the knowledge base pages
+  (data-layer-and-analytics.md, decision-log.md, README.md, repository-structure.md,
+  validate-knowledge-base.mjs), and five block READMEs regenerated by npm run build:docs.
+
+## Current settings (scripts/martech/martechConfig.js)
+- dev (localhost) and stage (*.aem.page):
+  - datastreamId 4d0ef298-267d-4e1c-ace4-3554f6eda70f
+  - orgId 711081AF6A6928B90A495E2E@AdobeOrg
+  - Tags https://assets.adobedtm.com/5752c14af2cf/3158273cc7e0/launch-3ad0692b99d2-development.min.js
+- prod (*.aem.live and the production domain): null, so off. There is no production
+  datastream or Tags library yet.
+- defaultConsent 'in': collects before asking (the user's choice; recorded as a risk).
+- Plugin options: alloyInstanceName 'martechAlloy', shouldProcessEvent forwardsToWebSdk,
+  includeDataLayerState false; onBeforeEventSend deep-merges the data layer state.
+
+## Why the plugin is configured this way (keep all of these)
+- The plugin forwards every data layer event to the Web SDK. Only events with an xdm
+  object are forwarded, because the site's own cmp:* / page:view / app:error events have
+  none: they would become empty Experience Events, and page:view a second page view.
+- The plugin's includeDataLayerState merges shallowly. The out-of-the-box entry's web
+  object replaced the event's, so link clicks lost web.webInteraction, and the site's
+  non-XDM page / component state was sent. Hence includeDataLayerState false, with
+  mergeXdm / xdmStateOf.
+- The Web SDK instance is martechAlloy. The development Tags library has its own Web SDK
+  extension named alloy, which took over the plugin's instance and sent its events to the
+  Tags property's datastream.
+- The out-of-the-box entry's URL and referrer have no query string.
+- Not on author; production off; the lazy phase isn't awaited, so the header, footer and
+  sections don't wait for the Web SDK.
+
+## Known open items
+- The development Tags library has its own Web SDK extension (datastream 8b23fe54…, edge
+  domain tcsdemopartnersandbox.data.adobedc.net). It collects every link click a second
+  time, with the query string in the URL. It must be removed from the Tags property, or its
+  click collection turned off. That is a Tags property setting, not code.
+- _experienceplatform and the sessionStorage key com.adobe.reactor.dataElements.ECID come
+  from the tutorial. They must match the org's AEP schema and the Tags property's data
+  element, or the ECID field stays empty.
+- The site's own events (cmp:click, cmp:media, forms, app:error) are in the data layer but
+  not sent. utils/xdm.js (toXdm) already maps most of them.
+- No consent platform; defaultConsent 'in'.
+- No production datastream or Tags library.
+
+## First task: understand and verify (no code changes)
+1. Check that every file above is present and that the copy didn't overwrite this
+   repository's own work. For each changed file, compare it with this repository's version
+   from before the copy (git log / git diff of the copy commit) and list any of this
+   repository's changes that were lost.
+2. Check decision log IDs: if KB-D-079 / KB-D-080 clash with this repository's own
+   entries, report it.
+3. Run npm install, npm run lint, npm test, npm run build:modules and npm run build:docs
+   (they must change nothing), and node docs/handover/knowledge-base/validate-knowledge-base.mjs.
+4. Start the local preview and check on a real page:
+   - document.documentElement.dataset.martech === 'aem-martech', and typeof martechAlloy,
+     adobeDataLayer.getState and _satellite.
+   - Network tab, filter adobedc: one web.webpagedetails.pageViews per page and one
+     web.webinteraction.linkClicks per link click to configId=4d0ef298-267d-4e1c-ace4-3554f6eda70f.
+   - The payload has web.webPageDetails (URL without query string), web.webReferrer and
+     pageContext, and no page or component keys.
+   - cmp:click events are in adobeDataLayer but not sent; no Content Security Policy errors.
+   - Header, footer, card, download and form interactions get their MarTech fields.
+   - Report any request to another datastream.
+   These console checks must work:
+     ({ plugin: document.documentElement.dataset.martech, webSdk: typeof martechAlloy, tagsWebSdk: typeof alloy, acdl: typeof adobeDataLayer.getState, tags: typeof _satellite });
+     adobeDataLayer.filter((e) => e.event).map((e) => [e.event, e.eventInfo || e.xdm]);
+     adobeDataLayer.find((e) => e && e.pageContext);
+     martechAlloy('getIdentity').then((r) => r.identity.ECID);
+5. Report:
+   - your understanding of the architecture, in a few lines
+   - the results of steps 1–4, with evidence
+   - anything that differs from this description
+   - open questions
+   Then wait for my use cases.
+
+## Guidance for the use cases I'll send
+- Sending the site's own events:
+  - Map the engine's events with utils/xdm.js (toXdm) and push them in the plugin's format
+    ({ event, xdm }) so they're forwarded.
+  - Never send page:view twice, since the plugin already sends the page view.
+  - Keep the fields flat and the privacy rules. Extend the XDM schema field group
+    _{tenant}.tcs only with the AEP schema owner's agreement.
+- Consent platform:
+  - Connect the CMP to updateMartechConsent({ collect, marketing, personalize, share }) and
+    to utils/consent.js (updateConsent, so consent:update is in the data layer).
+  - Change defaultConsent to 'pending' once the CMP answers on every page.
+  - Decide the EU locales with me.
+- Production setup:
+  - Add the prod entry in martechConfig.js (production datastream and production Tags
+    library) only with values I give you.
+  - Fix or flag the Tags property's own Web SDK first.
+  - Check the Content Security Policy, PageSpeed (target 100) and the Adobe Debugger on the
+    feature preview before any PR.
+- For every use case:
+  - Add or update the decision log entry (Proposed until I approve), and update the
+    knowledge base pages and the guide.
+  - Regenerate the PDFs if you change those pages.
