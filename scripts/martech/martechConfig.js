@@ -25,8 +25,8 @@ const LAUNCH_DEVELOPMENT = 'https://assets.adobedtm.com/5752c14af2cf/3158273cc7e
 /** the Web SDK and Tags settings per environment (utils/web-sdk.js environmentOf) */
 export const MARTECH_ENVIRONMENTS = {
   dev: {
-    /*datastreamId: '4d0ef298-267d-4e1c-ace4-3554f6eda70f',
-    orgId: '711081AF6A6928B90A495E2E@AdobeOrg', */
+    datastreamId: '',
+    orgId: '',
     launchUrls: [LAUNCH_DEVELOPMENT],
   },
   stage: {
