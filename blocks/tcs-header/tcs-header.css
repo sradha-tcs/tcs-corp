@@ -29,7 +29,8 @@
   height: var(--icon-size-s);
 }
 
-@media (width >= 600px) {
+/* the page gutter's devices (KB-D-077): tablet from 641px, desktop from 1024px */
+@media (width >= 641px) {
   .tcs-header .tcs-header-brand img {
     height: 1.9165rem;
   }
@@ -39,7 +40,7 @@
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .tcs-header .tcs-header-brand img {
     width: 9.125rem;
     height: 2.175rem;
@@ -85,7 +86,7 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
 }
 
 /* Hide Hamburger toggle & Drawer on Desktop */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .tcs-header-menu-toggle,
   .tcs-header-menu-drawer {
     display: none !important;
@@ -93,10 +94,10 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
 }
 
 /* ==========================================================================
-   Mobile Responsive Layout (< 600px)
+   Mobile and Tablet Responsive Layout (< 1024px)
    ========================================================================== */
 
-@media (width < 1200px) {
+@media (width < 1024px) {
   /* 59px Circular Hamburger Button */
   .tcs-header-menu-toggle {
     display: flex !important;

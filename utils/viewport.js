@@ -33,6 +33,16 @@ export function watchVisibility(el, callback, options = {}) {
 }
 
 /**
+ * The current device of the page gutter's breakpoints (KB-D-077: mobile up to 640px, tablet
+ * 641-1023px, desktop from 1024px), which the header, the Conversation Canvas and the footer use.
+ * @returns {'desktop'|'tablet'|'mobile'}
+ */
+export function gutterBreakpoint() {
+  if (window.matchMedia('(min-width: 1024px)').matches) return 'desktop';
+  return window.matchMedia('(min-width: 641px)').matches ? 'tablet' : 'mobile';
+}
+
+/**
  * The current breakpoint (the project's: mobile < 600px, tablet 600-1199px, desktop >= 1200px).
  * @returns {'desktop'|'tablet'|'mobile'}
  */

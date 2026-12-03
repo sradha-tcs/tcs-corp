@@ -10,11 +10,15 @@
  * pages lay the page out for it from the start; a visitor's first page has the automatic layout
  * until the header loads, unless the page declares the mode (metadata header-overlay).
  */
-import { currentBreakpoint } from './viewport.js';
+import { gutterBreakpoint } from './viewport.js';
+
+// the header's devices (KB-D-077: mobile up to 640px, tablet 641-1023px, desktop from 1024px)
+const currentBreakpoint = gutterBreakpoint;
 
 // v2: heights remembered before the header Canvas left the header's flow included the Canvas;
-// v3: tablet heights remembered before the tablet bar went from 124px to 90px
-const key = () => `header-height-v3-${currentBreakpoint()}`;
+// v3: tablet heights remembered before the tablet bar went from 124px to 90px;
+// v4: heights remembered by the 600 / 1200px breakpoints, before the header's own (1024px: desktop)
+const key = () => `header-height-v4-${currentBreakpoint()}`;
 const MIN_HEADER_HEIGHTS = { mobile: 5.625, tablet: 5.625, desktop: 7.75 };
 const OVERLAY_KEY = 'header-overlay-v1';
 const OVERLAYS = ['always', 'never'];
