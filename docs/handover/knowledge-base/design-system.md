@@ -211,6 +211,8 @@ There is no global column grid token. Grids are per block:
 
 `utils/viewport.js` `currentBreakpoint()` reports mobile (< 600px), tablet (600–1199px) and desktop (>= 1200px); the header switches to its desktop logo bar at 1200px (`matchMedia('(min-width: 1200px)')` in `blocks/header/header.js`). A few block rules use ranges (`width < 600px`, `600px <= width < 1200px`).
 
+Exception: the [Image Collage](../../../blocks/image-collage/README.md) block switches at its own breakpoints, mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (`width <= 640px`, `641px <= width < 1024px`, `width >= 1024px` in `blocks/image-collage/image-collage.css`; KB-D-080, Proposed); from 1024px to 1199px it shows its desktop layout next to blocks in their tablet layout.
+
 ## Responsive strategy
 
 - **Mobile first**: base rules are the mobile design; `min-width` range queries (`width >= 600px` / `900px` / `1200px`) add tablet and desktop rules (AGENTS.md "CSS").

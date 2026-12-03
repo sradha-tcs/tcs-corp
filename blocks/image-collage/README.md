@@ -278,6 +278,7 @@ Expected result: a dark block with the H2 and the description centred, the two C
 - The images are in an `aria-hidden` layer: only the text and the CTAs are announced.
 - The title is a real heading of the authored level; Title hidden keeps it for screen readers.
 - CTAs opening a new tab announce it (`opensInNewTab` placeholder, `announceNewTab` through `decorateButton`).
+- CTAs show the same state on hover and on keyboard focus (`:is(:hover, :focus-visible)`), with the site focus outline (`--color-border-brand`, 4.1:1 on the navy block): a default CTA turns white with dark text (`--color-bg-default`, `--color-text-neutral`: 13.2:1), Background White light grey (`--color-bg-default-hover`: 12.1:1), Background Blue a navy fill with its blue border (`--color-bg-brand-hover`: 18.3:1), Background Translucent brighter (25% white: 8.3:1 on navy). The colours fade with the site's button transition.
 - The floating motion stops with `prefers-reduced-motion: reduce`.
 - Check the contrast of the description (`#9e9fa3`-like grey on the dark background) and of any colour images behind the text.
 
@@ -291,9 +292,11 @@ None. No Target, AJO or consent integration exists.
 
 ## Responsive Behavior
 
-- **Mobile (< 600px):** the images keep their positions in a fixed 64rem square composition, centred and cropped at the sides; title 2rem; CTAs 3.125rem high with 0.75rem text.
-- **Tablet (600px to 1199px):** the block is at least 46.875rem high; title 2.5rem; CTAs 3rem high with 0.875rem text.
-- **Desktop (1200px and above):** the images are placed in percentages of the block; title 3rem; CTAs 3rem high with 1rem text.
+The block has its own breakpoints, not the site's 600 / 900 / 1200px (KB-D-080, Proposed): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (`image-collage.css`: `width <= 640px`, `641px <= width < 1024px`, `width >= 1024px`). The rest of the page, the header included (1200px), keeps the site's breakpoints.
+
+- **Mobile (640px and below):** the block is 50rem high; the images keep their positions in a fixed 64rem wide composition, centred and cropped at the sides; title 2rem; CTAs 3rem high with 0.75rem text.
+- **Tablet (641px to 1023px):** the block is 46.875rem high (50rem with Navy); the content column is 37.5rem wide; title 2.5rem; CTAs 3rem high with 0.875rem text; the photos at the tablet sizes.
+- **Desktop (1024px and above):** the block is 64rem high; the images are placed in percentages of the block at the desktop sizes (designed for the 1440px frame); title 3rem; CTAs 3rem high with 1rem text. From 1024px to about 1175px, where they would reach behind the text column, slots 3 and 7 move further left so they end 1rem (`--space-400`) before it (`min()` of their Figma left edge and the column's); from about 1176px, and at 1440px, they are at their Figma positions.
 
 ## For Developers
 
@@ -417,7 +420,8 @@ Authored content only. No external HTML is injected, no personal data is read or
 - At most nine images; the slot positions are fixed by the design.
 - The images are decorative only (`aria-hidden`); their alt text isn't announced.
 - The Teaser's Layout Image collage offers the same design (KB-D-063, Proposed).
-- The colours are fixed values of the design (`--image-collage-*` custom properties), not the site's semantic tokens, so a dark Section's theme contract doesn't change them.
+- The colours are fixed values of the design (`--image-collage-*` custom properties), not the site's semantic tokens, so a dark Section's theme contract doesn't change them (the CTA hover and focus states use the tokens).
+- The block's breakpoints (640 / 1024px, KB-D-080, Proposed) differ from the site's (600 / 900 / 1200px): from 1024px to 1199px the block is in its desktop layout while the header and other blocks are in their tablet layout. The desktop photo sizes are those of the 1440px frame: from 1024px to about 1175px slots 3 and 7 are moved further left than in Figma (more of them is cropped at the block's edge) so they don't reach behind the text.
 
 ## Related Documentation
 
@@ -440,3 +444,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | ------- | ------ | ------ | ---- |
 | Not recorded | New block (model, code and README) | Repository | 29 October 2026 |
 | Not recorded | Description 1rem (16px) instead of 1.125rem on mobile, tablet and desktop (`.image-collage .image-collage-description`); Description size Regular (`text-regular`) and the Navy background on desktop (`bg-navy`) still set 1.125rem, Large 1.5rem | fix/imagecollage-font-fix | 12 November 2026 |
+| Not recorded | Block breakpoints mobile <= 640px, tablet 641-1023px, desktop >= 1024px instead of < 600 / 600-1199 / >= 1200px (KB-D-080, Proposed); CTA hover and keyboard focus states (default: white with dark text; Background White, Blue, Translucent: their own), which the CTA rules had overridden; from 1024px to about 1175px the desktop slots 3 and 7 end 1rem before the text column instead of reaching behind it (1440px unchanged) | feature/image-collage | 3 December 2026 |

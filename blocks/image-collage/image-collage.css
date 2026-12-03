@@ -1,10 +1,10 @@
 /*
  * Image Collage
  *
- * Breakpoints:
- * - Mobile: less than 600px
- * - Tablet: 600px to 1199px
- * - Desktop: 1200px and above
+ * Breakpoints (this block only, KB-D-080, Proposed; the site's are 600 / 900 / 1200px):
+ * - Mobile: 640px and below
+ * - Tablet: 641px to 1023px
+ * - Desktop: 1024px and above
  */
 
 .image-collage {
@@ -366,7 +366,7 @@
     margin-top: var(--space-600);
 }
 
-@media (width < 600px) {
+@media (width <= 640px) {
     /*
      * Shared mobile frame
      *
@@ -522,7 +522,7 @@
     }
 }
 
-@media (width >=600px) and (width < 1200px) {
+@media (641px <= width < 1024px) {
     .image-collage {
         height: 46.875rem;
         min-height: 46.875rem;
@@ -725,7 +725,7 @@
 
 }
 
-@media (width >=1200px) {
+@media (width >= 1024px) {
     .image-collage {
         height: 64rem;
         min-height: 64rem;
@@ -873,8 +873,14 @@
         height: 32.9375rem; /* 527px */
     }
 
+    /*
+     * Slots 3 and 7 (left of the text): their Figma left edge (% of the block, the 1440px frame),
+     * else further left, so they end a --space-400 gap before the 37.5rem text column, which they
+     * would reach behind from 1024px to about 1175px (KB-D-080); from about 1176px the Figma
+     * position is the smaller one, so the 1440px frame is unchanged
+     */
     .image-collage .image-collage-item-3 {
-        inset: 60.94% 84.58% 16.11% -16.11%;
+        inset: 60.94% 84.58% 16.11% min(-16.11%, calc(50% - 18.75rem - 28.375rem - var(--space-400)));
         width: 28.375rem; /* 454px */
         height: 14.6875rem; /* 235px */
     }
@@ -898,7 +904,7 @@
     }
 
     .image-collage .image-collage-item-7 {
-        inset: 14.16% 82.15% 50% -11.88%;
+        inset: 14.16% 82.15% 50% min(-11.88%, calc(50% - 18.75rem - 26.75rem - var(--space-400)));
         width: 26.75rem; /* 428px */
         height: 22.9375rem; /* 367px */
     }
@@ -964,6 +970,40 @@
     border-radius: 0.3125rem;
 }
 
+/*
+ * CTA hover and keyboard focus (one rule, as the site's buttons in styles/styles.css; the colours
+ * fade with the site button transition). The CTA rules above match the site's a.button:hover
+ * exactly and load later, so the block states its own: an extra pseudo-class wins at every width.
+ * - Default (dark pill): inverted, white with dark text, as buttons on the site's dark
+ *   backgrounds; --color-text-neutral, not --color-text-default, which a dark Section turns white
+ * - Background White: light grey; Blue: navy fill, blue border kept so it shows on the navy block;
+ *   Translucent: brighter, as the Teaser's translucent CTA
+ * The arrow follows the text colour; the site focus outline stays.
+ */
+.image-collage .image-collage-links > :is(a, button).image-collage-cta:is(:hover, :focus-visible) {
+    border-color: var(--color-bg-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-text-neutral);
+}
+
+.image-collage .image-collage-links .image-collage-cta.button-bg-white:is(:hover, :focus-visible) {
+    border-color: var(--color-bg-default-hover);
+    background-color: var(--color-bg-default-hover);
+    color: var(--color-text-neutral);
+}
+
+.image-collage .image-collage-links .image-collage-cta.button-bg-blue:is(:hover, :focus-visible) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand-hover);
+    color: var(--color-text-on-brand);
+}
+
+.image-collage .image-collage-links .image-collage-cta.button-bg-translucent:is(:hover, :focus-visible) {
+    border-color: rgb(255 255 255 / 45%);
+    background-color: rgb(255 255 255 / 25%);
+    color: var(--color-text-on-neutral);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .image-collage .image-collage-item {
         animation: none;
@@ -982,11 +1022,11 @@
 }
 
 /*
- * Description size (Tablet) from 600 to 1199px and (Mobile) below 600px (image-collage.js
+ * Description size (Tablet) from 641 to 1023px and (Mobile) up to 640px (image-collage.js
  * description-tablet-* / description-mobile-*: Regular (18px), else the Desktop size): after
  * the Desktop sizes, so they win on those widths
  */
-@media (width >=600px) and (width < 1200px) {
+@media (641px <= width < 1024px) {
     .image-collage.description-tablet-text-regular .image-collage-description {
         font-size: 1.125rem;
         line-height: 1.6;
@@ -998,7 +1038,7 @@
     }
 }
 
-@media (width < 600px) {
+@media (width <= 640px) {
     .image-collage.description-mobile-text-regular .image-collage-description {
         font-size: 1.125rem;
         line-height: 1.6;
