@@ -31606,6 +31606,10 @@
             "value": "text-normal"
           },
           {
+            "name": "0.875rem (14px)",
+            "value": "description-0-875rem"
+          },
+          {
             "name": "Regular (18px)",
             "value": "text-regular"
           },
@@ -31660,6 +31664,10 @@
             "value": "text-normal"
           },
           {
+            "name": "14px",
+            "value": "description-0.875rem"
+          },
+          {
             "name": "Regular (18px)",
             "value": "text-regular"
           },
@@ -31712,6 +31720,10 @@
           {
             "name": "1rem (16px)",
             "value": "text-normal"
+          },
+          {
+            "name": "14px",
+            "value": "description-0.875rem"
           },
           {
             "name": "Regular (18px)",
@@ -31951,6 +31963,23 @@
           "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
           "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
         }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_theme",
+        "label": "Theme",
+        "value": "",
+        "options": [
+          {
+            "name": "Light",
+            "value": ""
+          },
+          {
+            "name": "Dark",
+            "value": "theme-dark"
+          }
+        ]
       },
       {
         "component": "boolean",

@@ -773,6 +773,7 @@ What the tables don't show:
 - **Image position (mobile):** below 600px (Image & Text) or 900px (Text split). Default keeps the image above (Left / Right) or in the text order (Text split).
 - **Image ratio:** Default 10:9 (16:9 above / below the text; Text split shows the image whole), 8:9, 1:1, Original (pictures only). **Image corners:** Rounded (1rem radius token `--radius-l`) or Square.
 - **Links:** Primary CTA and Secondary CTA (Multiple links off) fall back to Primary and Secondary Button when their style row is missing; Text link is stored as `tertiary`. A Link item without a style is a Text link. Primary Button (no arrow) keeps the Primary Button dimensions and uses `rgba(1, 22, 39, 1)` as its background, with no visible arrow. A Link item can select this style too. List links render as divided full-width rows; consecutive List links share one list. Links set to Open in New Window get `target="_blank"`, `rel="noopener noreferrer"` and the hidden text from the placeholder `opensInNewTab`; List rows that open a new window show an up-right arrow. View All is always a Primary button in the title row, opening in the same window.
+- **White CTA hover:** on dark or image backgrounds, a white CTA becomes transparent with a white outline, label and arrow on hover and keyboard focus; the same treatment applies inside dark Sections and Columns Containers. Other CTA backgrounds keep their normal button hover styles.
 - **List arrow:** Down right turns the arrows of List links, buttons and Text links (not of new-window links). None removes the arrows of List links only. Primary Button (no arrow) hides its arrow independently of List arrow.
 - **CTA alignment:** Left, Center and Right alignment use the same full content-width CTA container; the no-arrow style preserves the regular Primary Button's width and height.
 - **Date:** shown with Show Date on and a Date, in its Date Format (default DD-MM-YYYY) as a `<time>` element, after the Date label. **Reading time:** a number becomes "{n} min read" (placeholder `minRead`); other text is shown as typed.
@@ -1288,26 +1289,26 @@ blocks/teaser/
 
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
-| [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `teaser.js`: { toClassName } |
-| [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `teaser.js`: { moveInstrumentation } |
-| [`decorators/a11y-decorator.js`](../../decorators/a11y-decorator.js) | `hideVisually`, `createHiddenText` (with `.visually-hidden` in `styles/styles.css`); `addSkipLink` (the "Skip to main content" link, WCAG 2.4.1) | `teaser.js`: { hideVisually } |
-| [`decorators/animation-decorator.js`](../../decorators/animation-decorator.js) | `createAnimation`, `playAnimation` (Lottie animations of the Lotto image type, loaded when near the viewport; a pause / play button as `element.animationToggle`, WCAG 2.2.2; paused for reduced motion) | `teaser.js`: { createAnimation } |
-| [`decorators/article-meta-decorator.js`](../../decorators/article-meta-decorator.js) | `buildPublished`, `buildReadingTime`, `buildPageActions` (listen / download / share), `buildAuthorLockup` | `teaser.js`: { buildAuthorLockup, buildPageActions, buildPublished, buildReadingTime, } |
-| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `teaser.js`: { decorateButton } |
-| [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `teaser.js`: { fromCell } |
-| [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `teaser.js`: { buildEditorItems, editorItemHint } |
-| [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `teaser.js`: { HEADINGS, buildHeading } |
-| [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `teaser.js`: { pictureOf } |
-| [`decorators/link-decorator.js`](../../decorators/link-decorator.js) | `setLinkTarget` (open in a new window), `announceNewTab` (tells screen reader users a link opens in a new tab: hidden text, or added to its aria-label) | `teaser.js`: { announceNewTab, setLinkTarget } |
-| [`decorators/stats-decorator.js`](../../decorators/stats-decorator.js) | `buildStats` (Stat items, and the Stats composite multifield authored before them, as a description list) | `teaser.js`: { buildStats } |
-| [`decorators/tag-decorator.js`](../../decorators/tag-decorator.js) | `buildTagList` | `teaser.js`: { buildTagList } |
-| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `teaser.js`: { KEY_VALUE_ITEM, itemRows, withoutTabCells } |
-| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `teaser.js`: { NEW_WINDOW, linkOf, readLinkItems, readLinkRows, } |
-| [`utils/media.js`](../../utils/media.js) | `isYoutube`, `isVimeo`, `isAnimation`, `isVideoFile` (a video file URL: .mp4, .webm, .ogv, .mov, .m4v), `youtubeEmbedUrl`, `vimeoEmbedUrl`, `videoType`, `deliveryAsset` (reads a Dynamic Media with OpenAPI delivery URL of | `teaser.js`: { animationLabel, isAnimation } |
-| [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `teaser.js`: { getPlaceholders } |
-| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `teaser.js`: { isOn, isOnByDefault, optionOf as option, readProperties, textOf, } |
-| [`utils/tags.js`](../../utils/tags.js) | `readTagValues`, `parseTag`, `readTags` (tag IDs; ID-derived labels as the taxonomy fallback) | `teaser.js`: { readTagValues } |
-| [`utils/taxonomy.js`](../../utils/taxonomy.js) | `loadTaxonomy`, `resolveTags` (tag labels from the locale's taxonomy) | `teaser.js`: { resolveTags } |
+| [`scripts\aem.js`](../../scripts\aem.js) | — | `teaser.js`: { toClassName } |
+| [`scripts\scripts.js`](../../scripts\scripts.js) | — | `teaser.js`: { moveInstrumentation } |
+| [`decorators\a11y-decorator.js`](../../decorators\a11y-decorator.js) | — | `teaser.js`: { hideVisually } |
+| [`decorators\animation-decorator.js`](../../decorators\animation-decorator.js) | — | `teaser.js`: { createAnimation } |
+| [`decorators\article-meta-decorator.js`](../../decorators\article-meta-decorator.js) | — | `teaser.js`: { buildAuthorLockup, buildPageActions, buildPublished, buildReadingTime, } |
+| [`decorators\button-decorator.js`](../../decorators\button-decorator.js) | — | `teaser.js`: { decorateButton } |
+| [`decorators\content-decorator.js`](../../decorators\content-decorator.js) | — | `teaser.js`: { fromCell } |
+| [`decorators\editor-item-decorator.js`](../../decorators\editor-item-decorator.js) | — | `teaser.js`: { buildEditorItems, editorItemHint } |
+| [`decorators\heading-decorator.js`](../../decorators\heading-decorator.js) | — | `teaser.js`: { HEADINGS, buildHeading } |
+| [`decorators\image-decorator.js`](../../decorators\image-decorator.js) | — | `teaser.js`: { pictureOf } |
+| [`decorators\link-decorator.js`](../../decorators\link-decorator.js) | — | `teaser.js`: { announceNewTab, setLinkTarget } |
+| [`decorators\stats-decorator.js`](../../decorators\stats-decorator.js) | — | `teaser.js`: { buildStats } |
+| [`decorators\tag-decorator.js`](../../decorators\tag-decorator.js) | — | `teaser.js`: { buildTagList } |
+| [`utils\cells.js`](../../utils\cells.js) | — | `teaser.js`: { KEY_VALUE_ITEM, itemRows, withoutTabCells } |
+| [`utils\links.js`](../../utils\links.js) | — | `teaser.js`: { NEW_WINDOW, linkOf, readLinkItems, readLinkRows, } |
+| [`utils\media.js`](../../utils\media.js) | — | `teaser.js`: { animationLabel, isAnimation } |
+| [`utils\placeholders.js`](../../utils\placeholders.js) | — | `teaser.js`: { getPlaceholders } |
+| [`utils\properties.js`](../../utils\properties.js) | — | `teaser.js`: { isOn, isOnByDefault, optionOf as option, readProperties, textOf, } |
+| [`utils\tags.js`](../../utils\tags.js) | — | `teaser.js`: { readTagValues } |
+| [`utils\taxonomy.js`](../../utils\taxonomy.js) | — | `teaser.js`: { resolveTags } |
 
 <!-- END GENERATED: files -->
 
