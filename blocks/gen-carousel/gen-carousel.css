@@ -42,11 +42,33 @@
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
+  width: 100%;
   margin: 0;
 }
 
 .gen-carousel .gen-carousel-slide > * > .block {
   flex: 1 0 auto;
+  width: 100%;
+}
+
+/* Scroll-driven mode: carousel locked in viewport with scroll runway */
+.gen-carousel.gen-carousel-scroll-locked {
+  height: calc(var(--gen-carousel-slides, 1) * 100vh);
+}
+
+.gen-carousel.gen-carousel-scroll-locked .gen-carousel-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.gen-carousel.gen-carousel-scroll-locked .gen-carousel-slides {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
 }
 
 /* controls: pause / play, previous, dots, next */
@@ -58,6 +80,16 @@
   gap: var(--space-400);
   margin-top: var(--space-600);
 }
+
+.gen-carousel.gen-carousel-scroll-locked .gen-carousel-controls {
+  position: absolute;
+  bottom: var(--space-600);
+  left: 0;
+  width: 100%;
+  margin-top: 0;
+  z-index: 20;
+}
+
 
 .gen-carousel .gen-carousel-dots {
   display: flex;
@@ -106,8 +138,15 @@
   }
 }
 
-@media (width >= 900px) {
+/* Desktop: >= 1024px | Tablet: 641px - 1023px | Mobile: <= 640px */
+@media (width >= 1024px) {
   .gen-carousel .gen-carousel-controls {
     margin-top: var(--space-800);
   }
+
+  .gen-carousel.gen-carousel-scroll-locked .gen-carousel-controls {
+    margin-top: 0;
+    bottom: var(--space-800);
+  }
 }
+

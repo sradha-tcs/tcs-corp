@@ -17,6 +17,8 @@ The Gen Carousel shows a sequence of slides one at a time, with previous / next 
 
 **User experience.** One slide is visible at a time. With two or more slides, controls appear below the slides: a pause / play button (Auto modes), previous and next arrows (Manual modes) and one dot per slide (the current one a wide brand pill). Slides can be swiped or scrolled (except in Auto-only mode). Autoplay pauses while the pointer is over the slides, while keyboard focus is inside the carousel, when it is mostly off screen and when the browser tab is hidden.
 
+**Scroll-driven cycling.** When the carousel enters the viewport, vertical scrolling automatically cycles through slides. Scroll down to advance to the next slide, scroll up to go back. Once the final slide is reached and scrolling continues, the carousel releases and normal page scrolling resumes to reach the next block. Scroll-driven mode disables for reduced motion preference and in Universal Editor edit mode; click and keyboard navigation remain active throughout.
+
 **Templates / page types.** Any page; typically the Home template and landing pages. `templates/home/home.css` makes the first section (usually a Hero or a Gen Carousel) meet the header.
 
 **Data source.** The authored slides and the section's properties; UI text from the locale's placeholders. No metadata, tags, sheets or query index.
@@ -477,7 +479,7 @@ Pre-publish checklist:
 - **Focus.** Keyboard focus inside the carousel (`:focus-visible`, except on the pause / play button) pauses autoplay.
 - **Accessible names.** Dots "Show slide {n} of {total}" (`showSlide`) with `aria-controls` and `aria-current`; previous / next (`previousSlide`, `nextSlide`); pause / play (`pauseSlides`, `playSlides`) with `aria-controls` on the track.
 - **Announcements.** The track is `aria-live="polite"` when not playing and `off` while playing.
-- **Reduced motion.** Autoplay starts paused, slide scrolling is instant, the dot transition is off.
+- **Reduced motion.** Autoplay starts paused, slide scrolling is instant, the dot transition is off. Scroll-driven cycling disables for `prefers-reduced-motion: reduce`.
 - **Contrast.** Dots use `--color-border-neutral-tertiary` and the brand fill for the current one.
 - **Hit area.** Dots are at least 1.5rem (`--space-600`).
 - **Empty state.** A single slide has no controls.
@@ -567,9 +569,11 @@ blocks/gen-carousel/
 </div>
 ```
 
-**Decoration flow.** Await placeholders → set the region roles and label → wrap each child in a slide → if fewer than two slides, mark the first active and stop → build the controls for the navigation mode → `IntersectionObserver` on the slides (root the track, threshold 0.6) sets the current slide on swipe / scroll → `watchVisibility` (threshold 0.25) pauses off screen → pointer, focus, `visibilitychange` and `aue:ui-select` listeners → `setCurrent(0)` and `schedule()`.
+**Decoration flow.** Await placeholders → set the region roles and label → wrap each child in a slide → if fewer than two slides, mark the first active and stop → build the controls for the navigation mode → `IntersectionObserver` on the slides (root the track, threshold 0.6) sets the current slide on swipe / scroll → `watchVisibility` (threshold 0.25) pauses off screen → pointer, focus, `visibilitychange` and `aue:ui-select` listeners → initialize scroll-driven cycling (vertical scroll locks carousel in viewport and cycles through all slides; released when reaching the first or last slide) → `setCurrent(0)` and `schedule()`.
 
-**Events and async behavior.** Autoplay uses one `setTimeout` per interval; it doesn't run in edit mode (`isEditing()`), off screen, in a hidden browser tab, while hovered or keyboard-focused, or once the block is disconnected. A navigation suppresses the `cmp:show` of slides passed on the way for 1 second. `aue:ui-select` (Universal Editor) scrolls to the slide holding the selected component.
+**Events and async behavior.** Autoplay uses one `setTimeout` per interval; it doesn't run in edit mode (`isEditing()`), off screen, in a hidden browser tab, while hovered or keyboard-focused, or once the block is disconnected. Scroll-driven cycling activates when the carousel enters the viewport (`IntersectionObserver`, threshold 0.25), disabled for reduced motion (`prefersReducedMotion()`) and in edit mode; it releases when the user scrolls past the first or last slide. A navigation suppresses the `cmp:show` of slides passed on the way for 1 second. `aue:ui-select` (Universal Editor) scrolls to the slide holding the selected component.
+
+**CSS classes and states.** Navigation modes add their class: `manual`, `auto`, or `manual-auto`. The active slide gets `gen-carousel-slide-active`; inactive slides are `inert` outside edit mode. Scroll-driven mode adds `gen-carousel-scroll-locked` to the block while cycling through slides (triggers `position: sticky; top: 0; height: 100vh` and repositions controls absolutely during scroll); the class is removed when scrolling past the first or last slide, releasing normal page scrolling.
 
 **Error handling.** No console output of its own; missing placeholders fall back to English.
 

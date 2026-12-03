@@ -10,6 +10,10 @@ import { getPlaceholders } from '../../utils/placeholders.js';
  * Gen Carousel: built by scripts.js from a Gen Carousel section. Every child of the block is a
  * slide, whatever it contains (a Hero, a Teaser or any other block the section allows), so the
  * carousel never depends on the markup of its slides.
+ *
+ * Scroll-driven mode: when scrolling vertically over the carousel, it locks in place and
+ * cycles through slides based on scroll position, then releases to allow normal scrolling
+ * to the next section.
  */
 
 /* Navigation block options: manual | auto | manual-auto */
@@ -63,7 +67,11 @@ export default async function decorate(block) {
     track.append(slide);
     return slide;
   });
-  block.replaceChildren(track);
+  // the stage stays pinned while the page scrolls through the block's runway
+  const stage = document.createElement('div');
+  stage.className = 'gen-carousel-stage';
+  stage.append(track);
+  block.replaceChildren(stage);
 
   if (slides.length < 2) {
     slides[0]?.classList.add('gen-carousel-slide-active');
@@ -100,6 +108,17 @@ export default async function decorate(block) {
       slide.classList.toggle('gen-carousel-slide-active', active);
       // keep keyboard focus out of slides that are scrolled out of view
       slide.inert = !active && !editing;
+      // pause videos in inactive slides
+      if (!active) {
+        const video = slide.querySelector('video');
+        if (video) {
+          video.pause();
+        }
+        // reset or pause embedded iframes (YouTube, Vimeo)
+        slide.querySelectorAll('iframe').forEach((iframe) => {
+          iframe.contentWindow?.postMessage({ method: 'pause' }, '*');
+        });
+      }
     });
     dotButtons.forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false'));
   };
@@ -186,7 +205,7 @@ export default async function decorate(block) {
   } else {
     controls.append(dots);
   }
-  block.append(controls);
+  stage.append(controls);
 
   dotButtons.forEach((dot, i) => dot.addEventListener('click', () => {
     goTo(i);
@@ -223,6 +242,36 @@ export default async function decorate(block) {
     schedule();
   });
   document.addEventListener('visibilitychange', schedule);
+
+  // Scroll-driven slide cycling: lock carousel in viewport and cycle through slides
+  // based on scroll position, then release to normal scrolling
+  // The block is as tall as one viewport per slide (CSS var --gen-carousel-slides) and its
+  // stage is sticky, so the page scroll position inside the block picks the slide. After the
+  // last slide the runway ends and the page scrolls on to the next block.
+  if (!prefersReducedMotion() && !isEditing()) {
+    block.style.setProperty('--gen-carousel-slides', slides.length);
+    block.classList.add('gen-carousel-scroll-locked');
+
+    let scrollIndex = 0;
+    let ticking = false;
+    const syncToScroll = () => {
+      ticking = false;
+      const { top } = block.getBoundingClientRect();
+      const runway = block.offsetHeight - window.innerHeight;
+      // only while the stage is pinned; before and after the runway nothing changes
+      if (runway <= 0 || top > 0 || top < -runway) return;
+      const index = Math.min(slides.length - 1, Math.floor((-top / runway) * slides.length));
+      if (index === scrollIndex) return;
+      scrollIndex = index;
+      goTo(index);
+      schedule();
+    };
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(syncToScroll);
+    }, { passive: true });
+  }
 
   // Universal Editor: show the slide of the component selected in the editor
   block.addEventListener('aue:ui-select', (e) => {
