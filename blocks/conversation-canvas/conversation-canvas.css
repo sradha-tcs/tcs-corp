@@ -7,11 +7,12 @@
   --conversation-canvas-secondary: #5a5a5a;
   --conversation-canvas-control-surface: #e8e8e8;
 
-  /* the title's blur-in: start and middle colours, each word's duration, the delay between words */
-  --conversation-canvas-title-blur-from: #b9c4d4;
-  --conversation-canvas-title-blur-mid: #6b7a90;
-  --conversation-canvas-title-blur-duration: 1.2s;
-  --conversation-canvas-title-blur-stagger: 0.18s;
+  /* the title's word reveal: each word's duration, the delay between words, how far it slides in
+     and how blurred it starts */
+  --conversation-canvas-title-reveal-duration: 1.8s;
+  --conversation-canvas-title-reveal-stagger: 0.12s;
+  --conversation-canvas-title-reveal-distance: 1rem;
+  --conversation-canvas-title-reveal-blur: 0.25rem;
 
   /* Glow, Twin comets (default): 4.5s, even taper, long blue-to-yellow glow, standard ease */
   --conversation-canvas-glow-blue: rgb(0 118 223 / 30%);
@@ -176,49 +177,62 @@ header .nav-toggle {
   margin-top: var(--space-600);
 }
 
-/* the title's blur-in (conversation-canvas.js blurInTitle): each word comes out of a blur, from a
-   light slate to the title colour, one after another once the title is in view */
-.conversation-canvas .conversation-canvas-title-word {
+/* the title's word reveal (conversation-canvas.js revealTitleWords): the words slide in from the
+   right out of a blur, one after another */
+.conversation-canvas .conversation-canvas-title-word,
+.conversation-canvas .conversation-canvas-title-word-text {
   display: inline-block;
 }
 
-/* no fill after the end: the word is the title as it is (no filter left on it) */
-.conversation-canvas .conversation-canvas-title-revealed .conversation-canvas-title-word {
-  animation: conversation-canvas-title-blur-in var(--conversation-canvas-title-blur-duration) cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--conversation-canvas-word, 0) * var(--conversation-canvas-title-blur-stagger));
+/* played when the title comes into view (each time it comes back); no fill after the end */
+.conversation-canvas .conversation-canvas-title-revealed .conversation-canvas-title-word-text {
+  animation: conversation-canvas-title-reveal var(--conversation-canvas-title-reveal-duration) cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: calc(var(--conversation-canvas-word, 0) * var(--conversation-canvas-title-reveal-stagger));
 }
 
 /* waiting to come into view */
-.conversation-canvas .conversation-canvas-title-blur:not(.conversation-canvas-title-revealed) .conversation-canvas-title-word {
+.conversation-canvas .conversation-canvas-title-scroll-reveal:not(.conversation-canvas-title-revealed) .conversation-canvas-title-word-text {
   opacity: 0;
 }
 
-@keyframes conversation-canvas-title-blur-in {
+@keyframes conversation-canvas-title-reveal {
   0% {
     opacity: 0;
-    color: var(--conversation-canvas-title-blur-from);
-    filter: blur(0.75rem);
-    transform: translateY(0.25rem);
-  }
-
-  50% {
-    opacity: 0.8;
-    color: var(--conversation-canvas-title-blur-mid);
-    filter: blur(0.3125rem);
+    transform: translateX(var(--conversation-canvas-title-reveal-distance));
+    filter: blur(var(--conversation-canvas-title-reveal-blur));
   }
 
   100% {
     opacity: 1;
+    transform: translateX(0);
     filter: blur(0);
-    transform: translateY(0);
+  }
+}
+
+/* where the browser has scroll-driven animations the words follow the scroll as the title comes
+   into view, one after another */
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 30%) {
+  .conversation-canvas .conversation-canvas-title-scroll-tracked {
+    view-timeline-name: --conversation-canvas-title;
+    view-timeline-axis: block;
+    view-timeline-inset: 0;
+  }
+
+  .conversation-canvas .conversation-canvas-title-scroll-tracked .conversation-canvas-title-word {
+    animation: conversation-canvas-title-reveal 1s linear both;
+    animation-timeline: --conversation-canvas-title;
+    animation-range:
+      cover calc(var(--conversation-canvas-word-progress) * 18%)
+      cover calc(12% + var(--conversation-canvas-word-progress) * 18%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .conversation-canvas .conversation-canvas-title-blur .conversation-canvas-title-word {
+  .conversation-canvas .conversation-canvas-title-scroll-tracked .conversation-canvas-title-word,
+  .conversation-canvas .conversation-canvas-title-scroll-tracked .conversation-canvas-title-word-text {
     opacity: 1;
-    filter: none;
     transform: none;
+    filter: none;
     animation: none;
   }
 }

@@ -623,30 +623,76 @@ function glowOnTap(container, selector) {
 }
 
 /**
- * The title's blur-in (conversation-canvas.css): its words come out of a blur one after another,
- * from a light slate to the title colour, once the title is in view (once). The words are spans
- * of the title (the heading keeps its text, read as one); none for reduced motion, in Universal
- * Editor (authors edit the title) or without IntersectionObserver: the title shows as it is.
+ * The title's word reveal (conversation-canvas.css): its words slide in from the right out of a
+ * blur, one after another. Where the browser has scroll-driven animations the words follow the
+ * scroll as the title comes into view (a view timeline); elsewhere they play when the title comes
+ * into view and again each time it comes back. A title already in view when the page opens shows
+ * as it is. The words are spans of the heading, which keeps its text (read as one); the spaces
+ * stay text, so the title wraps as before. None for reduced motion, in Universal Editor (authors
+ * edit the title) or without IntersectionObserver: the title shows as it is.
  * @param {Element} title the title heading, with its text
  * @param {Element} block the Canvas block
  */
-function blurInTitle(title, block) {
+function revealTitleWords(title, block) {
   if (prefersReducedMotion() || isInEditor(block) || !('IntersectionObserver' in window)) return;
+
   const words = title.textContent.trim().split(/\s+/);
   title.replaceChildren(...words.flatMap((word, index) => {
     const span = document.createElement('span');
     span.className = 'conversation-canvas-title-word';
-    span.textContent = word;
+    const text = document.createElement('span');
+    text.className = 'conversation-canvas-title-word-text';
+    text.textContent = word;
+    span.append(text);
     span.style.setProperty('--conversation-canvas-word', index);
-    // the spaces stay text between the words, so the title wraps as before
+    // where the word starts in the view timeline (0 for the first word, 1 for the last)
+    span.style.setProperty('--conversation-canvas-word-progress', index / Math.max(words.length - 1, 1));
     return index ? [' ', span] : [span];
   }));
-  title.classList.add('conversation-canvas-title-blur');
-  const observer = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    observer.disconnect();
-    title.classList.add('conversation-canvas-title-revealed');
-  }, { threshold: 0.4 });
+
+  title.classList.add('conversation-canvas-title-scroll-reveal', 'conversation-canvas-title-scroll-tracked');
+
+  let firstReport = true;
+  let resizeObserver;
+  const observer = new IntersectionObserver(([entry]) => {
+    const { boundingClientRect: bounds, rootBounds } = entry;
+
+    // not laid out yet (a hidden tab, a section still loading): observe again once it has a size
+    if (firstReport && (!bounds.width || !bounds.height)) {
+      if (!('ResizeObserver' in window)) {
+        title.classList.remove('conversation-canvas-title-scroll-reveal', 'conversation-canvas-title-scroll-tracked');
+        observer.disconnect();
+      } else if (!resizeObserver) {
+        resizeObserver = new ResizeObserver(([size]) => {
+          if (!size.contentRect.width || !size.contentRect.height) return;
+          resizeObserver.disconnect();
+          observer.unobserve(title);
+          observer.observe(title);
+        });
+        resizeObserver.observe(title);
+      }
+      return;
+    }
+    resizeObserver?.disconnect();
+
+    // in view when the page opens: shown as it is (no reveal of what the visitor already sees)
+    const alreadyVisible = firstReport && rootBounds
+      && bounds.width > 0 && bounds.height > 0
+      && bounds.top < rootBounds.bottom && bounds.bottom > rootBounds.top
+      && bounds.left < rootBounds.right && bounds.right > rootBounds.left;
+    firstReport = false;
+    if (alreadyVisible) {
+      title.classList.remove('conversation-canvas-title-scroll-reveal');
+      return;
+    }
+
+    if (entry.isIntersecting) {
+      title.classList.add('conversation-canvas-title-revealed');
+    } else {
+      title.classList.add('conversation-canvas-title-scroll-reveal');
+      title.classList.remove('conversation-canvas-title-revealed');
+    }
+  });
   observer.observe(title);
 }
 
@@ -1051,7 +1097,7 @@ export default async function decorate(block) {
     const title = document.createElement('h2');
     title.className = 'conversation-canvas-title';
     title.textContent = textOf(config.title);
-    blurInTitle(title, block);
+    revealTitleWords(title, block);
     intro.append(title);
   }
   if (config.text && textOf(config.text)) {
