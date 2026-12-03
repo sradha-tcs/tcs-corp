@@ -4,7 +4,13 @@
  * placed at one of nine positions (Vertical x Horizontal Alignment), its text aligned on its
  * own (Text Alignment); an optional motion when the hero comes into view.
  */
-.hero-container .hero-wrapper {
+
+/*
+ * a hero fills the width of the screen whatever the section's Width Type; not the Article and
+ * case study variation: like the Page Header it follows the section (Fixed width: the content
+ * width inside the section gutter; Full width: edge to edge)
+ */
+.hero-container .hero-wrapper:not(:has(> .hero.variation-article-case-study)) {
   max-width: unset;
   padding: 0;
 }
