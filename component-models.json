@@ -15915,7 +15915,7 @@
             "value": "h6"
           }
         ],
-        "description": "Select the semantic heading level. The visual title treatment is controlled by the Image Collage design. The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page."
+        "description": "The heading level of the title. From 1024px it also sets the title's style (the design's headings): H1 48px, H2 40px, H3 28px, H4 24px, H5 and H6 14px; below 1024px the title is 40px (tablet) and 32px (mobile). Use one H1 per page."
       },
       {
         "component": "boolean",

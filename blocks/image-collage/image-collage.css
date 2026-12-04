@@ -30,6 +30,28 @@
     --image-collage-body-spacing: calc(-0.005 * var(--image-collage-body-size)); /* -0.07px */
     --image-collage-body-line-height: 1.225rem; /* 19.6px */
 
+    /* Title from 1024px, by its Title Type: the design's Heading 1 to 5 (this block only) */
+    --image-collage-heading-1-size: 3rem; /* 48px */
+    --image-collage-heading-1-weight: var(--font-weight-regular); /* 400 */
+    --image-collage-heading-1-spacing: calc(-0.03 * var(--image-collage-heading-1-size)); /* -1.44px */
+    --image-collage-heading-1-line-height: 3.45rem; /* 55.2px */
+    --image-collage-heading-2-size: 2.5rem; /* 40px */
+    --image-collage-heading-2-weight: var(--font-weight-regular); /* 400 */
+    --image-collage-heading-2-spacing: calc(-0.025 * var(--image-collage-heading-2-size)); /* -1px */
+    --image-collage-heading-2-line-height: 3rem; /* 48px */
+    --image-collage-heading-3-size: 1.75rem; /* 28px */
+    --image-collage-heading-3-weight: var(--font-weight-medium); /* 500 */
+    --image-collage-heading-3-spacing: calc(-0.02 * var(--image-collage-heading-3-size)); /* -0.56px */
+    --image-collage-heading-3-line-height: 2.1875rem; /* 35px */
+    --image-collage-heading-4-size: 1.5rem; /* 24px */
+    --image-collage-heading-4-weight: var(--font-weight-regular); /* 400 */
+    --image-collage-heading-4-spacing: calc(-0.015 * var(--image-collage-heading-4-size)); /* -0.36px */
+    --image-collage-heading-4-line-height: 1.95rem; /* 31.2px */
+    --image-collage-heading-5-size: 0.875rem; /* 14px */
+    --image-collage-heading-5-weight: var(--font-weight-regular); /* 400 */
+    --image-collage-heading-5-spacing: normal;
+    --image-collage-heading-5-line-height: 1.225rem; /* 19.6px */
+
     position: relative;
     isolation: isolate;
     display: flex;
@@ -194,9 +216,9 @@
     --image-collage-title-size: 2rem;
 
     font-size: var(--image-collage-title-size);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--image-collage-title-weight, var(--font-weight-semibold));
     line-height: 1.2;
-    letter-spacing: calc(-0.03 * var(--image-collage-title-size));
+    letter-spacing: var(--image-collage-title-spacing, calc(-0.03 * var(--image-collage-title-size)));
     text-align: center;
 }
 
@@ -1423,4 +1445,52 @@
 .image-collage.image-collage-has-eyebrow :is(.image-collage-content, .image-collage-intro) {
     height: auto;
     min-height: 0;
+}
+
+/*
+ * Title from 1024px: the design's Heading 1 to 5 by the title's Title Type (H6 as H5): size,
+ * weight, letter-spacing and line height (--image-collage-heading-*). Below 1024px the title
+ * keeps the widths' sizes (2rem, 2.5rem). An authored Title weight (title-regular,
+ * title-semibold) still wins: the heading only sets the default weight.
+ */
+@media (width >= 1024px) {
+    .image-collage .image-collage-heading-row > h1.image-collage-title {
+        --image-collage-title-size: var(--image-collage-heading-1-size);
+        --image-collage-title-weight: var(--image-collage-heading-1-weight);
+        --image-collage-title-spacing: var(--image-collage-heading-1-spacing);
+
+        line-height: var(--image-collage-heading-1-line-height);
+    }
+
+    .image-collage .image-collage-heading-row > h2.image-collage-title {
+        --image-collage-title-size: var(--image-collage-heading-2-size);
+        --image-collage-title-weight: var(--image-collage-heading-2-weight);
+        --image-collage-title-spacing: var(--image-collage-heading-2-spacing);
+
+        line-height: var(--image-collage-heading-2-line-height);
+    }
+
+    .image-collage .image-collage-heading-row > h3.image-collage-title {
+        --image-collage-title-size: var(--image-collage-heading-3-size);
+        --image-collage-title-weight: var(--image-collage-heading-3-weight);
+        --image-collage-title-spacing: var(--image-collage-heading-3-spacing);
+
+        line-height: var(--image-collage-heading-3-line-height);
+    }
+
+    .image-collage .image-collage-heading-row > h4.image-collage-title {
+        --image-collage-title-size: var(--image-collage-heading-4-size);
+        --image-collage-title-weight: var(--image-collage-heading-4-weight);
+        --image-collage-title-spacing: var(--image-collage-heading-4-spacing);
+
+        line-height: var(--image-collage-heading-4-line-height);
+    }
+
+    .image-collage .image-collage-heading-row > :is(h5, h6).image-collage-title {
+        --image-collage-title-size: var(--image-collage-heading-5-size);
+        --image-collage-title-weight: var(--image-collage-heading-5-weight);
+        --image-collage-title-spacing: var(--image-collage-heading-5-spacing);
+
+        line-height: var(--image-collage-heading-5-line-height);
+    }
 }

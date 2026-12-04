@@ -134,7 +134,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Eyebrow | `eyebrow` | text | No | — | — | Optional short label above the title. | — |
 | Title | `title` | text | No | — | — | — | — |
-| Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | Select the semantic heading level. The visual title treatment is controlled by the Image Collage design. The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page. Delivered with `title` (field collapse). | — |
+| Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | The heading level of the title. From 1024px it also sets the title's style (the design's headings): H1 48px, H2 40px, H3 28px, H4 24px, H5 and H6 14px; below 1024px the title is 40px (tablet) and 32px (mobile). Use one H1 per page. Delivered with `title` (field collapse). | — |
 | Hide Title | `titleHidden` | boolean | No | `false` | on / off | The title stays available to screen readers. | — |
 | Description | `description` | richtext | No | "" | — | — | — |
 | Show Description | `showDescription` | boolean | No | `true` | on / off | — | — |
@@ -254,6 +254,16 @@ Image treatment Normal on some or all items shows them in colour.
 ### Style options
 
 Title weight (Regular, Semibold), Description size and Background color (Dark, Navy) set block classes (`title-regular` / `title-semibold`, `title-18` / `title-14`, `bg-navy`).
+
+From 1024px the title takes the design's heading style of its Title Type (block tokens `--image-collage-heading-1-*` to `-5-*` in rem; letter-spacing from the size); below 1024px it keeps 40px (tablet) and 32px (mobile), semibold, whatever the Title Type. An authored Title weight (Regular, Semibold) still wins over the heading's weight:
+
+| Title Type | Size | Weight | Letter-spacing | Line height |
+| --- | --- | --- | --- | --- |
+| H1 | 48px (3rem) | 400 | -1.44px | 55.2px |
+| H2 (default) | 40px (2.5rem) | 400 | -1px | 48px |
+| H3 | 28px (1.75rem) | 500 | -0.56px | 35px |
+| H4 | 24px (1.5rem) | 400 | -0.36px | 31.2px |
+| H5, H6 | 14px (0.875rem) | 400 | normal | 19.6px |
 
 Description size applies at every width (the former Description size (Tablet) and (Mobile) fields are removed):
 
@@ -399,7 +409,7 @@ The block has its own breakpoints, not the site's 600 / 900 / 1200px (KB-D-080, 
 
 - **Mobile (640px and below):** the block is 50rem high; the images keep their positions in a fixed 64rem wide composition, centred and cropped at the sides; title 2rem; CTAs 3rem high with 0.875rem (14px) text.
 - **Tablet (641px to 1023px):** the block is 46.875rem high (50rem with Navy); the content column is 37.5rem wide; title 2.5rem; CTAs 3rem high with 0.875rem (14px) text; the photos at the tablet sizes.
-- **Desktop (1024px and above):** the block is 64rem high; the images are placed in percentages of the block at the desktop sizes (designed for the 1440px frame); title 3rem; CTAs 3rem high with 0.875rem (14px) text. From 1024px to about 1175px, where they would reach behind the text column, slots 3 and 7 move further left so they end 1rem (`--space-400`) before it (`min()` of their Figma left edge and the column's); from about 1176px, and at 1440px, they are at their Figma positions.
+- **Desktop (1024px and above):** the block is 64rem high; the images are placed in percentages of the block at the desktop sizes (designed for the 1440px frame); the title in the heading style of its Title Type (see Style options); CTAs 3rem high with 0.875rem (14px) text. From 1024px to about 1175px, where they would reach behind the text column, slots 3 and 7 move further left so they end 1rem (`--space-400`) before it (`min()` of their Figma left edge and the column's); from about 1176px, and at 1440px, they are at their Figma positions.
 
 ## For Developers
 
@@ -572,3 +582,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Depth look of Zig-zag animation + parallax movement as the design's career photos: opacity 0.35 + 0.55 x depth (instead of the slot's Figma opacity) and blur 4px x (1 - depth) (was blur 2px x (1 - depth) with a brightness filter); measured equal to the design's 9 values at 1440px | feature/image-collage | 4 December 2026 |
 | Not recorded | Image animation as the prototype: the float (career-float) moves every image by ±(4px + 8px × depth), alternate (was ±0.5rem, odd and even images opposite, one cycle per duration); the parallax from the block's progress through the viewport (`sectionProgress` in `utils/viewport.js`, `--parallax-progress`) × 4rem × (1 − 2 × depth), opposing around depth 0.5, in every browser (was a CSS scroll-driven animation, depth × 4rem in one direction, not in Firefox); image 9: 282px high and delay 0s | feature/image-collage | 4 December 2026 |
 | Not recorded | CTA text from the global `--label-font-size` (14px at every width, the token of the card lists' buttons) instead of a fixed 0.875rem; no visual change; the other font sizes stay block-level (no global token has them at every width: the global type tokens switch at 900px) | feature/image-collage | 4 December 2026 |
+| Not recorded | Title from 1024px in the design's heading style of its Title Type (H1 48px / 400 / -1.44px / 55.2px, H2 40px / 400 / -1px / 48px, H3 28px / 500 / -0.56px / 35px, H4 24px / 400 / -0.36px / 31.2px, H5 and H6 14px / 400 / normal / 19.6px; block tokens); was 48px semibold for every Title Type; tablet and mobile unchanged; an authored Title weight still wins | feature/image-collage | 4 December 2026 |
