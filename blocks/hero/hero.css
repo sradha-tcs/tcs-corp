@@ -597,36 +597,52 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 }
 
 /*
- * Hero Variation Image strip (hero.js leaves out the icon, eyebrow, description and CTAs): the
+ * Hero Variation Image strip (hero.js leaves out the icon, eyebrow, description and CTAs), and
+ * Minimal text (the same, without media: only the BG Color, with the content type): the
  * same full-width hero, only shorter, 280px (17.5rem) high on mobile and 360px (22.5rem) from
  * 641px, without the block padding (the content stays in the page gutter); the title as
  * Vertical, Horizontal and Text Alignment place it, 24px / 40px above the bottom edge with
  * Vertical Alignment Bottom. --hero-fixed-height is also read by the first-section rules at the
  * end of this file
  */
-.hero.variation-image-strip {
+.hero:is(.variation-image-strip, .variation-minimal-text) {
   --hero-min-height: 17.5rem;
   --hero-fixed-height: 17.5rem;
   --hero-padding-block: 0rem;
 }
 
-.hero.variation-image-strip .hero-content {
+.hero:is(.variation-image-strip, .variation-minimal-text) .hero-content {
   box-sizing: border-box;
   width: 100%;
   max-width: var(--hero-content-max-width);
 }
 
-.hero.variation-image-strip.align-bottom .hero-content {
+.hero:is(.variation-image-strip, .variation-minimal-text).align-bottom .hero-content {
   padding-bottom: var(--space-600);
 }
 
+/*
+ * Minimal text: the content type above the title, the eyebrow's Label type (12px / 1.4, regular,
+ * +0.01em) and gap, in the description's colour (grey; light on the dark BG Colors)
+ */
+.hero.variation-minimal-text .hero-content-type {
+  width: 100%;
+  margin: 0 0 var(--hero-gap-eyebrow);
+  color: var(--hero-description-color);
+  font-size: var(--label-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--label-line-height);
+  letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
+  text-align: var(--hero-text-align);
+}
+
 @media (width > 640px) {
-  .hero.variation-image-strip {
+  .hero:is(.variation-image-strip, .variation-minimal-text) {
     --hero-min-height: 22.5rem;
     --hero-fixed-height: 22.5rem;
   }
 
-  .hero.variation-image-strip.align-bottom .hero-content {
+  .hero:is(.variation-image-strip, .variation-minimal-text).align-bottom .hero-content {
     padding-bottom: var(--space-1000);
   }
 }
@@ -729,7 +745,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
     --hero-fixed-height: 56.25rem;
   }
  
-  .hero:not(.variation-image-strip, .align-top, .align-bottom) .hero-content {
+  .hero:not(.variation-image-strip, .variation-minimal-text, .align-top, .align-bottom) .hero-content {
     padding-bottom: 12.5rem;
   }
 }
@@ -772,8 +788,8 @@ html:not([data-header-overlay='never']) main > .section:first-child .hero:not(.v
 
 /* Image strip on tablet: the same as desktop (above) */
 @media (641px <= width <= 1023px) {
-  html[data-header-overlay='always'] body:not(.home) main > .section:first-child .hero.variation-image-strip:not(.align-top, .align-bottom),
-  html:not([data-header-overlay='never']) body:not(.home) main > .section:first-child .hero.variation-image-strip:not(.align-top, .align-bottom, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
+  html[data-header-overlay='always'] body:not(.home) main > .section:first-child .hero:is(.variation-image-strip, .variation-minimal-text):not(.align-top, .align-bottom),
+  html:not([data-header-overlay='never']) body:not(.home) main > .section:first-child .hero:is(.variation-image-strip, .variation-minimal-text):not(.align-top, .align-bottom, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
     padding-bottom: calc(var(--hero-padding-block) + var(--header-height, var(--header-reserved)));
   }
 }

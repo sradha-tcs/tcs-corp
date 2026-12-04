@@ -13914,6 +13914,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         }
@@ -13941,6 +13949,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         }
@@ -13967,11 +13983,23 @@
         ],
         "description": "Default: the Hero Media Path is an image. Lotto: it is a Lottie animation file (.json), played as the hero background. Video: it is a video file (MP4 or WebM), played muted and looping as the hero background.",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -13983,11 +14011,23 @@
         "description": "Default: an image. Lotto: a Lottie animation file (.json). Video: a video file (MP4 or WebM, published with the page).",
         "multi": false,
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -13998,11 +14038,23 @@
         "label": "Hero Image alt text",
         "description": "Leave empty if the image, animation or video is decorative.",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14024,11 +14076,23 @@
         ],
         "description": "Default: the image fills the hero behind the content. Contained image: the image (e.g. an illustration) is shown whole, centered behind the content.",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14054,6 +14118,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         }
@@ -14063,13 +14135,25 @@
         "valueType": "string",
         "name": "content_contentLabel",
         "label": "Content type",
-        "description": "The meta row's content type (e.g. Case study). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
+        "description": "The content type (e.g. Case study, Careers): in the meta row (Article and case study) or above the title (Minimal text). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
         "condition": {
-          "===": [
+          "or": [
             {
-              "var": "classes_variation"
+              "===": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "===": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14192,11 +14276,23 @@
         "label": "Description",
         "value": "",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
             },
-            "variation-image-strip"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14206,11 +14302,23 @@
         "label": "CTA List",
         "multi": true,
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
             },
-            "variation-image-strip"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         },
         "fields": [
@@ -14430,6 +14538,10 @@
           {
             "name": "Article and case study",
             "value": "variation-article-case-study"
+          },
+          {
+            "name": "Minimal text",
+            "value": "variation-minimal-text"
           }
         ],
         "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: the Page Header's layouts and styles with this hero's Title, Description and CTAs; the eyebrow, tags, date, reading time, author and featured image come from the page's metadata, as in the Page Header."
@@ -14921,6 +15033,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         },
@@ -14970,6 +15090,14 @@
                   "var": "classes_variation"
                 },
                 "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
               ]
             }
           ]
@@ -15042,6 +15170,14 @@
                   "var": "classes_variation"
                 },
                 "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
               ]
             }
           ]

@@ -8,6 +8,7 @@ import { readButtonOptions } from '../../utils/buttons.js';
 import { FIELD_ROW_ITEM, itemRows } from '../../utils/cells.js';
 import { isEditing, prefersReducedMotion } from '../../utils/environment.js';
 import { NEW_WINDOW, readLinkItems, readLinkRows } from '../../utils/links.js';
+import { getPageMetadata } from '../../utils/metadata.js';
 import { addLegacyMotion } from '../../utils/motion.js';
 import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
@@ -47,6 +48,10 @@ let newTabHint = '';
  * variation-image-strip (Hero Variation Image strip): a shorter hero (heights in hero.css) with the
  * image and the title only; the icon, eyebrow, description and CTAs are left out, even when
  * authored before the variation was chosen.
+ * variation-minimal-text (Hero Variation Minimal text): the Image strip's box and title without
+ * media (only the BG Color): the content type above the title (the page metadata's content-type,
+ * else the authored Content type) and the title; the media, icon, eyebrow, description and CTAs
+ * are left out, even when authored before the variation was chosen.
  * The title of every hero, in every variation, clears from a blur, left to right, once, when it
  * first comes into view: on page load in the opening viewport, else when scrolled to (blurTitle,
  * classes in hero.css).
@@ -96,6 +101,8 @@ const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 // Hero Variation Image strip: the block class, and what the variation leaves out
 const IMAGE_STRIP = 'variation-image-strip';
 const IMAGE_STRIP_HIDDEN = '.hero-icon, .hero-eyebrow, .hero-description';
+// Hero Variation Minimal text: the block class (the Image strip's box, no media)
+const MINIMAL_TEXT = 'variation-minimal-text';
 // Hero Variation Article and case study: the block class, and the Page Header layouts of its Layout
 // (classes layout-landing ... layout-cta-alignment-left)
 const ARTICLE_CASE_STUDY = 'variation-article-case-study';
@@ -367,7 +374,7 @@ function buildCtas(cell, rows, hint) {
  * parts of these fields (data-aue-prop); on the page every text or link part before the title
  * (the icon's picture is left).
  * @param {Element|null} cell
- * @returns {Array<{ prop: string, text: string, href: string }>}
+ * @returns {Array<{ prop: string, text: string, href: string, el: Element }>}
  */
 function takeMetaParts(cell) {
   if (!cell) return [];
@@ -386,10 +393,35 @@ function takeMetaParts(cell) {
     const iconOnly = el.querySelector('picture') && !el.textContent.trim();
     if (!(metaField || (beforeTitle && !prop && !iconOnly))) return;
     const link = el.matches('a[href]') ? el : el.querySelector('a[href]');
-    parts.push({ prop, text: el.textContent, href: link?.getAttribute('href') || '' });
+    parts.push({
+      prop, text: el.textContent, href: link?.getAttribute('href') || '', el,
+    });
     el.remove();
   });
   return parts;
+}
+
+/**
+ * Hero Variation Minimal text: the content type above the title, p.hero-content-type: the page
+ * metadata's content-type (the metadata sheet) wins, the authored Content type is the fallback
+ * (e.g. the author view, where the sheet doesn't apply). Takes the meta parts out of the content
+ * cell (takeMetaParts), so call it before buildContent.
+ * @param {Element|null} cell the hero's content cell
+ * @returns {Element|null}
+ */
+function buildContentType(cell) {
+  const parts = takeMetaParts(cell);
+  const authored = readAuthoredMeta(parts).contentType || '';
+  const text = String(getPageMetadata().contentType || '').trim() || authored;
+  if (!text) return null;
+  const label = document.createElement('p');
+  label.className = 'hero-content-type';
+  label.textContent = text;
+  // in Universal Editor the authored field stays selectable on the label
+  const field = parts.find(({ prop }) => prop === 'content_contentLabel')?.el;
+  const instrumented = field?.matches('[data-aue-prop]') ? field : field?.querySelector('[data-aue-prop]');
+  if (instrumented && text === authored) moveInstrumentation(instrumented, label);
+  return label;
 }
 
 async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
@@ -438,14 +470,17 @@ async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
 
 export default async function decorate(block) {
   const imageStrip = block.classList.contains(IMAGE_STRIP);
+  const minimalText = block.classList.contains(MINIMAL_TEXT);
+  // Image strip and Minimal text: the title only (Minimal text with its content type), no CTAs
+  const titleOnly = imageStrip || minimalText;
   const ctaRows = itemRows(block, ['hero-cta'], FIELD_ROW_ITEM);
   const cells = readCells([...block.children].filter((row) => !ctaRows.includes(row)));
   // the editor's placeholder text; on the page the hero doesn't wait for anything
-  const hint = imageStrip ? '' : await editorItemHint(ctaRows);
+  const hint = titleOnly ? '' : await editorItemHint(ctaRows);
   // placeholders only when a CTA opens a new tab (the hero is often the LCP); read from the
-  // parsed CTAs (decorateBlock has wrapped the cell text in paragraphs); the Image strip has no
-  // CTAs
-  const opensNewTab = !imageStrip
+  // parsed CTAs (decorateBlock has wrapped the cell text in paragraphs); Image strip and Minimal
+  // text have no CTAs
+  const opensNewTab = !titleOnly
     && [...readLinkItems(cells.ctas), ...readLinkRows(ctaRows)].some(({ newWindow }) => newWindow);
   newTabHint = opensNewTab ? (await getPlaceholders())('opensInNewTab', '(opens in a new tab)') : '';
   if (block.classList.contains(ARTICLE_CASE_STUDY)) {
@@ -453,12 +488,15 @@ export default async function decorate(block) {
     mapLegacyMotion(block);
     return;
   }
-  const media = buildMedia(block, cells.media);
+  // Minimal text: no media (only the BG Color), the content type above the title
+  const media = minimalText ? null : buildMedia(block, cells.media);
+  const contentType = minimalText ? buildContentType(cells.content) : null;
   const content = buildContent(cells.content);
-  if (imageStrip) {
+  if (titleOnly) {
     content.querySelectorAll(IMAGE_STRIP_HIDDEN).forEach((el) => el.remove());
   }
-  const ctas = imageStrip ? null : buildCtas(cells.ctas, ctaRows, hint);
+  if (contentType) content.prepend(contentType);
+  const ctas = titleOnly ? null : buildCtas(cells.ctas, ctaRows, hint);
   if (ctas) content.append(ctas);
   tintIcon(block, content);
   // keep Universal Editor instrumentation of the authored cells
