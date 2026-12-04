@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="script-src 'nonce-aem' 'strict-dynamic' 'unsafe-inline' http: https:; base-uri 'self'; object-src 'none';"
+    move-to-http-header="true"
+  >
+  <title>Ask TCS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- no footer: the conversation ends with the bar (utils/page-visibility.js, Hide Footer) -->
+  <meta name="hide-footer" content="true">
+  <meta property="og:title" content="Ask TCS">
+  <script nonce="aem" type="text/javascript">
+    /*
+     * The Canvas answers page stands for the page the visitor asked on (?from=, else the referrer
+     * on this site): its locale or review root, header, footer, sheets and query index
+     * (utils/site.js pagePath). Same-site paths only.
+     */
+    (function contextPath() {
+      var path = '';
+      try {
+        path = new URLSearchParams(window.location.search).get('from') || '';
+        if (!path && document.referrer) {
+          var referrer = new URL(document.referrer);
+          if (referrer.origin === window.location.origin && referrer.pathname !== window.location.pathname) path = referrer.pathname;
+        }
+      } catch (e) {
+        path = '';
+      }
+      if (/^\/(?!\/)[^?#\s]*$/.test(path)) {
+        var meta = document.createElement('meta');
+        meta.name = 'context-path';
+        meta.content = path;
+        document.head.append(meta);
+      }
+    }());
+  </script>
+  <script nonce="aem" src="/scripts/aem.js" type="module"></script>
+  <script nonce="aem" src="/scripts/scripts.js" type="module"></script>
+  <script nonce="aem" src="/scripts/canvas/canvas-page.js" type="module"></script>
+  <link rel="stylesheet" href="/styles/styles.css">
+  <link rel="stylesheet" href="/styles/canvas.css">
+</head>
+
+<body class="canvas-page">
+  <header></header>
+  <main>
+    <div data-sectionwidth="fixed-width">
+      <div id="canvas-conversation"></div>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+
+</html>

@@ -98,7 +98,7 @@
   --conversation-canvas-float-offset: calc(1.25rem + env(safe-area-inset-bottom, 0rem));
 }
 
-@media (width >= 641px) {
+@media (width > 640px) {
   .conversation-canvas {
     --conversation-canvas-gutter: 4rem;
   }
@@ -532,6 +532,30 @@
   opacity: 1;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Stop: while an answer is pending on the answers page it replaces the submit button, a white
+   square on the blue control (canvas-page.js, conversation-canvas:busy) */
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop.button.icon-button {
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 0;
+  border: 0;
+  padding: 0.5rem;
+  background-color: var(--brand-400);
+  color: var(--white-1000);
+}
+
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop.button.icon-button::after {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* busy: Stop shows instead of the submit button (both carry their own display) */
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop[hidden],
+.conversation-canvas .conversation-canvas-search-form button[type='submit'][hidden] {
+  display: none;
 }
 
 /* the arrow (the global icon button's ::after) */
@@ -1608,6 +1632,9 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 /* ==========================================================================
    12. Devices (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px; the
        Figma sizes of the intro, the search bar and the quick actions
+       The ranges meet without a gap, as in styles/styles.css (`width <= 640px`, `width > 640px`,
+       `640px < width < 1024px`, `width >= 1024px`): a width between 640 and 641px (display scaling,
+       browser zoom, some tablets) gets the tablet rules, not neither
    ========================================================================== */
 
 /* mobile: the Figma frame (22.125rem, 399px; narrower on smaller phones) */
@@ -1692,7 +1719,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /* tablet and desktop: the search row of the Figma frame (42.1875rem x 4.5rem) */
-@media (width >= 641px) {
+@media (width > 640px) {
   .conversation-canvas .conversation-canvas-search-slot {
     width: 42.1875rem;
     max-width: 100%;
@@ -1720,7 +1747,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /* tablet: no menu toggle; the bar is as wide docked as floating (no shrinking) */
-@media (width >= 641px) and (width < 1024px) {
+@media (640px < width < 1024px) {
   .conversation-canvas .conversation-canvas-menu-toggle {
     display: none !important;
   }

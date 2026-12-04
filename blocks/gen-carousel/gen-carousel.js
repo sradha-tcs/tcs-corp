@@ -1,9 +1,10 @@
-import { decorateButton } from '../../decorators/button-decorator.js';
+import { createButton, decorateButton } from '../../decorators/button-decorator.js';
 import { createIconButton } from '../../decorators/icon-button-decorator.js';
 import { pushComponentEvent } from '../../utils/analytics.js';
 import {
-  isEditing, isInEditor, prefersReducedMotion, scrollBehavior,
+  isAuthor, isEditing, isInEditor, prefersReducedMotion, scrollBehavior,
 } from '../../utils/environment.js';
+import { isSafeUrl } from '../../utils/links.js';
 import { pauseMedia } from '../../utils/media.js';
 import { watchVisibility } from '../../utils/viewport.js';
 import { uniqueId } from '../../utils/ids.js';
@@ -14,6 +15,7 @@ import {
 import {
   ARROW_STYLES, controlsLayout, readArrowStyle,
 } from './gen-carousel-controls.js';
+import { CTA_STYLES, INTRO_KEYS, readIntro } from './gen-carousel-intro.js';
 
 /*
  * Gen Carousel: built by scripts.js from a Gen Carousel section. Every child of the block is a
@@ -37,6 +39,94 @@ function readNavigation(block) {
   return { manual: mode !== 'auto', auto: mode !== 'manual' };
 }
 
+/* the formatting a header Description keeps (the Universal Editor rich text toolbar's) */
+const DESCRIPTION_TAGS = ['P', 'BR', 'STRONG', 'B', 'EM', 'I', 'U', 'SUB', 'SUP', 'A', 'UL', 'OL', 'LI'];
+const DESCRIPTION_BLOCKS = ['P', 'UL', 'OL'];
+/* elements left out with their content (code, not text) */
+const DESCRIPTION_DROPPED = ['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH'];
+
+/**
+ * The Description's nodes: AEM delivers the section's rich text as the HTML of a data attribute,
+ * parsed in an inert document and rebuilt with the formatting tags only (no attributes but a
+ * safe link href), so nothing authored can run; text outside paragraphs and lists becomes a
+ * paragraph.
+ * @param {string} value
+ * @returns {Node[]}
+ */
+function descriptionNodes(value) {
+  const { body } = new DOMParser().parseFromString(value, 'text/html');
+  const clean = (node) => [...node.childNodes].flatMap((child) => {
+    if (child.nodeType === Node.TEXT_NODE) return [document.createTextNode(child.textContent)];
+    if (child.nodeType !== Node.ELEMENT_NODE) return [];
+    if (DESCRIPTION_DROPPED.includes(child.tagName.toUpperCase())) return [];
+    const children = clean(child);
+    if (!DESCRIPTION_TAGS.includes(child.tagName)) return children;
+    const href = child.getAttribute('href');
+    if (child.tagName === 'A' && !isSafeUrl(href)) return children;
+    const el = document.createElement(child.tagName.toLowerCase());
+    if (child.tagName === 'A') el.setAttribute('href', href);
+    el.append(...children);
+    return [el];
+  });
+  // runs of inline nodes between paragraphs and lists become paragraphs
+  const nodes = [];
+  let run = null;
+  clean(body).forEach((node) => {
+    if (DESCRIPTION_BLOCKS.includes(node.tagName)) {
+      run = null;
+      nodes.push(node);
+      return;
+    }
+    if (!run) {
+      run = document.createElement('p');
+      nodes.push(run);
+    }
+    run.append(node);
+  });
+  return nodes.filter((node) => node.textContent.trim());
+}
+
+/**
+ * The header above the slides: the Title (as the Heading type) and Description on the left, the
+ * CTA (CTA style) on the right; only what is authored (gen-carousel-intro.js readIntro).
+ * @param {Element} block
+ * @param {Function} t placeholders
+ * @param {string} id the carousel id
+ * @returns {Element | null}
+ */
+function buildIntro(block, t, id) {
+  const intro = readIntro(block.dataset, { author: isAuthor(), ctaFallback: t('viewAll', 'View all') });
+  INTRO_KEYS.forEach((key) => delete block.dataset[key]);
+  if (!intro) return null;
+  const header = document.createElement('div');
+  header.className = 'gen-carousel-intro';
+  const text = document.createElement('div');
+  text.className = 'gen-carousel-intro-text';
+  if (intro.title) {
+    const heading = document.createElement(intro.level);
+    heading.className = 'gen-carousel-title';
+    heading.id = `${id}-title`;
+    heading.textContent = intro.title;
+    text.append(heading);
+  }
+  const description = intro.description ? descriptionNodes(intro.description) : [];
+  if (description.length) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'gen-carousel-description';
+    wrapper.append(...description);
+    text.append(wrapper);
+  }
+  if (text.children.length) header.append(text);
+  if (intro.cta) {
+    const cta = document.createElement('div');
+    cta.className = 'gen-carousel-intro-cta';
+    const { href, text: label, style } = intro.cta;
+    cta.append(createButton({ href, text: label, ...CTA_STYLES[style] }));
+    header.append(cta);
+  }
+  return header.children.length ? header : null;
+}
+
 /** @returns {number} the autoplay interval in milliseconds */
 function readInterval(block) {
   const seconds = Number(block.dataset.interval) || DEFAULT_INTERVAL;
@@ -55,7 +145,14 @@ export default async function decorate(block) {
 
   block.setAttribute('role', 'region');
   block.setAttribute('aria-roledescription', t('carouselRole', 'carousel'));
-  if (!block.hasAttribute('aria-label')) block.setAttribute('aria-label', t('carousel', 'Carousel'));
+  // the header (Title, Description, CTA) above the slides; not a slide
+  const intro = buildIntro(block, t, id);
+  // the region's name: the Accessible name, else the Title, else "Carousel"
+  const title = intro?.querySelector('.gen-carousel-title');
+  if (!block.hasAttribute('aria-label')) {
+    if (title) block.setAttribute('aria-labelledby', title.id);
+    else block.setAttribute('aria-label', t('carousel', 'Carousel'));
+  }
 
   // slides are groups (WAI-ARIA carousel pattern), so the track isn't a list
   const track = document.createElement('div');
@@ -82,7 +179,7 @@ export default async function decorate(block) {
   const stage = document.createElement('div');
   stage.className = 'gen-carousel-stage';
   stage.append(track);
-  block.replaceChildren(stage);
+  block.replaceChildren(...[intro, stage].filter(Boolean));
 
   if (slides.length < 2) {
     slides[0]?.classList.add('gen-carousel-slide-active');

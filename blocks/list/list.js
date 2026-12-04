@@ -56,9 +56,14 @@ ITEM_MATCHERS.hoverEffect = (cell) => /^(none|reveal)$/i.test(textOf(cell));
 const PROPERTIES = new Set([...PRESENTATION_PROPERTIES, 'source', 'pageitems', 'pages', 'parentpath',
   'parentusecurrentpage', 'directchildrenonly', 'childdepth', 'rootpath', 'tagsusecurrentpage',
   'tags', 'tagmatch', 'includedescendants', 'maxdepth', 'orderby', 'sortorder', 'maxitems',
-  'featureshowauthor', 'showcontentlabel']);
+  'featureshowauthor', 'showcontentlabel', 'linkslayout']);
 const PATH_PROPERTIES = ['parentpath', 'rootpath'];
 const LIST_PROPERTIES = ['tags', 'classes'];
+/** the list's variant in the data layer: its Card style, else links (rows) or links-cards */
+const linkVariant = (config) => {
+  if (config.displayAsTeaser) return config.cardStyle;
+  return config.linksLayout === 'cards' ? 'links-cards' : 'links';
+};
 const debug = (...args) => {
   if (/[?&]debug=list\b/.test(window.location.search)) console.debug('[list]', ...args); // eslint-disable-line no-console
 };
@@ -292,7 +297,7 @@ export default async function decorate(block) {
           cards,
           state: {
             'xdm:listSource': config.source,
-            'xdm:variant': config.displayAsTeaser ? config.cardStyle : 'links',
+            'xdm:variant': linkVariant(config),
           },
         });
       } else {

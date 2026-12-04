@@ -13037,6 +13037,88 @@
         "label": "Content"
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title",
+        "description": "The heading of the carousel, e.g. Feature card carousel."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headingLevel",
+        "label": "Heading type",
+        "value": "h2",
+        "options": [
+          {
+            "name": "H1",
+            "value": "h1"
+          },
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          },
+          {
+            "name": "H5",
+            "value": "h5"
+          },
+          {
+            "name": "H6",
+            "value": "h6"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "description",
+        "label": "Description",
+        "description": "Shown below the title."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "ctaLink",
+        "label": "CTA link",
+        "description": "The page or URL the call to action opens."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctaLabel",
+        "label": "CTA text",
+        "description": "The label of the call to action, e.g. View all."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaStyle",
+        "label": "CTA style",
+        "value": "text-link",
+        "options": [
+          {
+            "name": "Text link",
+            "value": "text-link"
+          },
+          {
+            "name": "Primary button",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary button",
+            "value": "secondary"
+          }
+        ]
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "style",
@@ -13914,6 +13996,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         }
@@ -13941,6 +14031,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         }
@@ -13967,11 +14065,23 @@
         ],
         "description": "Default: the Hero Media Path is an image. Lotto: it is a Lottie animation file (.json), played as the hero background. Video: it is a video file (MP4 or WebM), played muted and looping as the hero background.",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -13983,11 +14093,23 @@
         "description": "Default: an image. Lotto: a Lottie animation file (.json). Video: a video file (MP4 or WebM, published with the page).",
         "multi": false,
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -13998,11 +14120,23 @@
         "label": "Hero Image alt text",
         "description": "Leave empty if the image, animation or video is decorative.",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14024,11 +14158,23 @@
         ],
         "description": "Default: the image fills the hero behind the content. Contained image: the image (e.g. an illustration) is shown whole, centered behind the content.",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14054,6 +14200,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         }
@@ -14063,13 +14217,25 @@
         "valueType": "string",
         "name": "content_contentLabel",
         "label": "Content type",
-        "description": "The meta row's content type (e.g. Case study). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
+        "description": "The content type (e.g. Case study, Careers): in the meta row (Article and case study) or above the title (Minimal text). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
         "condition": {
-          "===": [
+          "or": [
             {
-              "var": "classes_variation"
+              "===": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "===": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14116,6 +14282,14 @@
         "label": "Title heading level",
         "description": "Use H1 for the first hero of a page, H2 for the others.",
         "value": "h1",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
         "options": [
           {
             "name": "H1",
@@ -14128,17 +14302,79 @@
         ]
       },
       {
-        "component": "richtext",
+        "component": "select",
         "valueType": "string",
-        "name": "content_description",
-        "label": "Description",
+        "name": "classes_titlesize",
+        "label": "Title size",
+        "description": "The title's size from the site's type styles (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
         "value": "",
         "condition": {
           "!==": [
             {
               "var": "classes_variation"
             },
-            "variation-image-strip"
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "Display 1",
+            "value": "title-size-display-1"
+          },
+          {
+            "name": "Display 2 (default)",
+            "value": ""
+          },
+          {
+            "name": "Display 3",
+            "value": "title-size-display-3"
+          },
+          {
+            "name": "H1",
+            "value": "title-size-heading-1"
+          },
+          {
+            "name": "H2",
+            "value": "title-size-heading-2"
+          },
+          {
+            "name": "H3",
+            "value": "title-size-heading-3"
+          },
+          {
+            "name": "H4",
+            "value": "title-size-heading-4"
+          },
+          {
+            "name": "H5",
+            "value": "title-size-heading-5"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "content_description",
+        "label": "Description",
+        "value": "",
+        "condition": {
+          "and": [
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14148,11 +14384,23 @@
         "label": "CTA List",
         "multi": true,
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
             },
-            "variation-image-strip"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         },
         "fields": [
@@ -14372,6 +14620,10 @@
           {
             "name": "Article and case study",
             "value": "variation-article-case-study"
+          },
+          {
+            "name": "Minimal text",
+            "value": "variation-minimal-text"
           }
         ],
         "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: the Page Header's layouts and styles with this hero's Title, Description and CTAs; the eyebrow, tags, date, reading time, author and featured image come from the page's metadata, as in the Page Header."
@@ -14863,6 +15115,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         },
@@ -14912,6 +15172,14 @@
                   "var": "classes_variation"
                 },
                 "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
               ]
             }
           ]
@@ -14984,6 +15252,14 @@
                   "var": "classes_variation"
                 },
                 "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
               ]
             }
           ]
@@ -20066,6 +20342,32 @@
                 true
               ]
             }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "linksLayout",
+        "label": "Links layout",
+        "value": "",
+        "options": [
+          {
+            "name": "Rows",
+            "value": ""
+          },
+          {
+            "name": "Cards",
+            "value": "cards"
+          }
+        ],
+        "description": "Rows (default): one link per line, as before. Cards: link cards (eyebrow, tag and date at the top, the title below, the arrow at the bottom right) in the List's columns per breakpoint.",
+        "condition": {
+          "===": [
+            {
+              "var": "displayAsTeaser"
+            },
+            false
           ]
         }
       },

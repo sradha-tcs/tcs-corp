@@ -168,7 +168,7 @@ Pages consist of sections holding default content and blocks; page and bulk meta
 | Additional tab | Anchor ID, Hide block, spacing, animation | `classes_*` fields as block classes; `decorators/block-options-decorator.js`, `decorators/motion-decorator.js`, `styles/styles.css` |
 | Shared modules | 28 decorators, 26 utils | [decorators/README.md](../../../decorators/README.md), [utils/README.md](../../../utils/README.md) |
 
-Shared events (AGENTS.md "Shared events and helpers"): `tabs:reveal` (opens the tab holding its target), `header:menu` (header menu state for the Canvas journey), `form-variations:submit` (with `detail.respondWith(promise)`), `conversation-canvas:search` (cancelable search hand-off).
+Shared events (AGENTS.md "Shared events and helpers"): `tabs:reveal` (opens the tab holding its target), `header:menu` (header menu state for the Canvas journey), `form-variations:submit` (with `detail.respondWith(promise)`), `conversation-canvas:search` (cancelable search hand-off), `conversation-canvas:busy` / `:stop` (an answer pending on the answers page), `conversation-canvas:answer` (an AI model answers with `detail.respondWith(promise)`; else the dummy model, KB-D-095).
 
 ## Integration architecture
 
@@ -185,7 +185,7 @@ Shared events (AGENTS.md "Shared events and helpers"): `tabs:reveal` (opens the 
 | Adobe Analytics, CJA, Target, AJO | — | No integration exists in the repository |
 | Consent | — | No consent mechanism is implemented |
 | Form back end | `form-variations:submit` event; no endpoint in code | No verified back end was identified |
-| Search service | `conversation-canvas:search` event, else the authored Search page with `?q=` | No verified search service was identified |
+| Search service | `conversation-canvas:search` event, else the authored Search page with `?q=`, else the Canvas answers page (`canvas.html`, dummy model until an AI model answers `conversation-canvas:answer`, KB-D-095) | No verified search or AI service was identified |
 | Third-party media | YouTube (incl. `youtube-nocookie.com`), Vimeo, X widgets, only for authored embeds | Active |
 | Operational telemetry | `sampleRUM` in `scripts/aem.js`; `404.html` sends a `404` checkpoint | Active |
 

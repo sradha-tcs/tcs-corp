@@ -180,7 +180,7 @@
       "category": "container",
       "status": "Active",
       "purpose": "A section whose Heroes or Teasers rotate as slides",
-      "variations": "Navigation (dots, arrows), automatic interval",
+      "variations": "Navigation (dots, arrows), automatic interval; header (Title, Description, CTA)",
       "handover": "6.24 Gen Carousel Block",
       "screenshotPrefix": [
         "gen"
