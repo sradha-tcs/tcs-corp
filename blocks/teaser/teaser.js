@@ -8,12 +8,12 @@ import {
 import { decorateButton } from '../../decorators/button-decorator.js';
 import { fromCell } from '../../decorators/content-decorator.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
-import { HEADINGS, buildHeading } from '../../decorators/heading-decorator.js';
+import { buildHeading } from '../../decorators/heading-decorator.js';
 import { pictureOf } from '../../decorators/image-decorator.js';
 import { announceNewTab, setLinkTarget } from '../../decorators/link-decorator.js';
 import { buildStats } from '../../decorators/stats-decorator.js';
 import { buildTagList } from '../../decorators/tag-decorator.js';
-import { KEY_VALUE_ITEM, itemRows, withoutTabCells } from '../../utils/cells.js';
+import { KEY_VALUE_ITEM, itemRows } from '../../utils/cells.js';
 import {
   NEW_WINDOW, linkOf, readLinkItems, readLinkRows,
 } from '../../utils/links.js';
@@ -40,13 +40,19 @@ let newTabHint = '';
  * - Background image: the image behind centered text, under an overlay
  * - Card: a rounded card with the image behind its text, links at the bottom
  * Links are Link items (teaser-link) and stats Stat items (teaser-stat), added with Add; the Links
- * and Stats multifields hold the ones authored before them. The Image type Lotto plays a Lottie
- * animation (.json) instead of a picture. Title Type sets the title's heading level and its size
- * (teaser.css). The Style options (alignment, title weight, description size, eyebrow style, image
- * ratio and corners, link arrow, top spacing, buttons side by side) become block classes.
+ * and Stats multifields hold the ones authored before them. The Image collage layout was retired
+ * (KB-D-092: the Image Collage block replaces it): a Teaser authored with it shows as Image & Text
+ * and its Collage image items aren't shown (placeholders in the editor). The Image type Lotto
+ * plays a Lottie animation (.json) instead of a picture. Title Type sets the title's heading level
+ * and its size, Description size the description's, both from the site type scale (styles.css
+ * tokens, the same option at every width; weights come from the type styles, KB-D-093). The Style
+ * options (alignment, description size, eyebrow style, image ratio and corners, link arrow, top
+ * spacing, buttons side by side) become block classes.
  */
 
-const LAYOUTS = ['no-image', 'background', 'card', 'image-collage'];
+const LAYOUTS = ['no-image', 'background', 'card'];
+// layouts no longer offered: their class is removed, the Teaser shows as Image & Text
+const RETIRED_LAYOUTS = ['image-collage'];
 const BG_COLORS = ['grey', 'dark', 'dark-green', 'navy'];
 // Image position (Image & Text): beside the text (left, right) or above / below it
 const IMAGE_POSITIONS = ['left', 'right', 'top', 'bottom'];
@@ -74,10 +80,8 @@ const BUTTON_SHADOWS = [
   'secondary-button-shadow',
 ];
 
-const COLLAGE_IMAGE_LIMIT = 9;
-// the cells of a Collage image item: a dialog tab, the image (its alt text collapsed into it),
-// the Image treatment
-const COLLAGE_LAYOUT = [null, 'image', 'imageTreatment'];
+// the Image treatment values of the retired Collage image items (a dialog tab, the image, the
+// Image treatment), to tell them from Stat items
 const COLLAGE_TREATMENTS = ['black-white', 'normal'];
 // Style and Image options: property (normalized name) and its values, also block classes
 const OPTIONS = {
@@ -96,15 +100,6 @@ const OPTIONS = {
     'mobile-image-top',
     'mobile-image-bottom',
   ],
-  // Title weight, Description size and Description weight (styles at the end of teaser.css);
-  // the sizes with a decimal (description-2.5rem) arrive as class names without the dot
-  titleweight: [
-    'title-light',
-    'title-regular',
-    'title-medium',
-    'title-semibold',
-    'title-bold',
-  ],
   titlecolor: [
     'title-dark',
     'title-white',
@@ -112,6 +107,9 @@ const OPTIONS = {
     'title-royal-blue',
     'title-soft-gray',
   ],
+  // Description size: the site type scale (styles.css tokens, teaser.css); the sizes with a decimal
+  // (description-2.5rem) arrive as class names without the dot. 0.875rem, 2.25rem and 2rem are no
+  // longer offered (KB-D-093): 0.875rem is Body (text-regular), 2.25rem and 2rem take Heading 2
   descriptionsize: [
     'text-regular',
     'text-large',
@@ -125,13 +123,6 @@ const OPTIONS = {
     'description-1-75rem',
     'description-1-25rem',
   ],
-  descriptionweight: [
-    'description-light',
-    'description-regular',
-    'description-medium',
-    'description-semibold',
-    'description-bold',
-  ],
   descriptioncolor: [
     'description-black',
     'description-white',
@@ -143,7 +134,7 @@ const OPTIONS = {
     'eyebrow-rich-black',
     'eyebrow-medium-light-gray',
   ],
-  // Eyebrow Font size (Desktop): 12px or 14px (teaser.css), else the Eyebrow Style's
+  // Eyebrow Font size: 12px or 14px at every width (teaser.css), else the Eyebrow Style's
   eyebrowfontsize: [
     'eyebrow-size-12',
     'eyebrow-size-14',
@@ -171,15 +162,9 @@ const OPTIONS = {
 // Primary / Secondary CTA Label Font and Label Color: classes of that CTA's link (teaser.css)
 const CTA_LABEL_FONTS = { 'font-14': 'teaser-cta-font-14' };
 const CTA_LABEL_COLORS = { 'label-soft-gray': 'teaser-cta-label-soft-gray' };
-// Title Type's size without a heading level (2.25rem, 36px): the title stays the authored
-// heading, else an H2 (classes title-2-25rem, title-tablet-2-25rem, title-mobile-2-25rem)
+// Title Type sizes without a heading level, no longer offered (KB-D-093): the title stays the
+// authored heading, else an H2, in the nearest size of the type scale (teaser.css)
 const TITLE_SIZES = ['title-2-25rem', 'title-3-125rem'];
-// Title weight and CTA Label Font weight values (title-light ... title-bold): the weight's name
-const WEIGHTS = ['light', 'regular', 'medium', 'semibold', 'bold'];
-const weightOf = (cell) => {
-  const value = toClassName(textOf(cell)).replace(/^title-/, '');
-  return WEIGHTS.includes(value) ? value : '';
-};
 // Primary / Secondary CTA Border color: a class of that CTA's button (teaser.css)
 const CTA_BORDERS = {
   'primary-border-light-gray': 'teaser-cta-border-light-gray',
@@ -495,41 +480,12 @@ function buildMedia(block, props, layout) {
 }
 
 /**
- * The Image collage images: up to nine Collage image items (a cell per field, not key-value
- * rows: the image, with its alt text collapsed into it, and the Image treatment), decorative.
- * @returns {{ collage: Element|null, rendered: Set<Element> }} and the item rows it shows
- */
-function buildCollageImages(rows) {
-  const collage = document.createElement('div');
-  collage.className = 'teaser-collage';
-  collage.setAttribute('aria-hidden', 'true');
-  const rendered = new Set();
-  rows.forEach((row) => {
-    if (collage.children.length >= COLLAGE_IMAGE_LIMIT) return;
-    const cells = withoutTabCells([...row.children], COLLAGE_LAYOUT);
-    const imageCell = cells.find((cell) => cell.querySelector('picture'));
-    const picture = pictureOf(imageCell);
-    if (!picture) return;
-    const treatmentCell = cells[cells.length - 1];
-    const treatment = treatmentCell !== imageCell ? toClassName(textOf(treatmentCell)) : '';
-    const item = document.createElement('div');
-    item.className = `teaser-collage-item teaser-collage-item-${collage.children.length + 1}`;
-    item.classList.add(treatment === 'normal' ? 'image-normal' : 'image-black-white');
-    moveInstrumentation(row, item);
-    item.append(picture);
-    collage.append(item);
-    rendered.add(row);
-  });
-  return { collage: collage.children.length ? collage : null, rendered };
-}
-
-/**
  * loads and decorates the block
  * @param {Element} block The block element
  */
 export default async function decorate(block) {
   const props = readProperties(block);
-  // Link, Stat and Collage image items: a Link item has a link
+  // Link and Stat items, and the retired Collage image items (not shown): a Link item has a link
   // (in its first cell: a Stat item starts with an empty tab cell, its label may hold a link),
   // a Collage image item a picture, or (without an image yet) only its Image treatment
   const hasLink = (row) => !!row.firstElementChild?.querySelector('a[href]');
@@ -611,9 +567,7 @@ export default async function decorate(block) {
   if (isOnByDefault(props.showdescription) && textOf(props.description)) {
     body.append(fromCell(props.description, 'div', 'teaser-description'));
   }
-  const media = layout === 'image-collage'
-    ? null
-    : buildMedia(block, props, layout);
+  const media = buildMedia(block, props, layout);
 
   if (media && layout === 'no-image') body.append(media);
   const stats = buildStats(props.stats, 'teaser', statRows, hint);
@@ -627,13 +581,11 @@ export default async function decorate(block) {
     body.append(fromCell(props.shortdescription, 'div', 'teaser-short-description'));
   }
 
-  // in the editor, the Collage image items not shown (no image yet, more than nine, or another
-  // Layout) are placeholders below the text, so Add visibly adds them
-  const { collage, rendered } = layout === 'image-collage'
-    ? buildCollageImages(collageRows) : { collage: null, rendered: new Set() };
+  // in the editor, the retired Collage image items are placeholders below the text, so authors
+  // can find and delete them (on the page they aren't shown)
   const pendingCollage = buildEditorItems(
-    collageRows.filter((row) => !rendered.has(row)),
-    layout === 'image-collage' ? hint : t('collageEditorHint', 'Shown with Layout Image collage.'),
+    collageRows,
+    t('collageEditorHint', 'Not shown: the Image collage layout was removed. Use the Image Collage block.'),
   );
   if (pendingCollage.length) {
     const list = document.createElement('div');
@@ -651,6 +603,7 @@ export default async function decorate(block) {
 
   block.classList.remove(
     ...LAYOUTS,
+    ...RETIRED_LAYOUTS,
     ...BG_COLORS.map((color) => `bg-${color}`),
     ...optionClasses,
   );
@@ -668,75 +621,18 @@ export default async function decorate(block) {
   // Teaser Content Fixed Width: the content at 824px (teaser.css .teaser-fixed-width)
   const fixedWidth = textOf(props.teaserfixedwidth).toLowerCase() === 'teaser-fixed-width';
   block.classList.toggle('teaser-fixed-width', fixedWidth);
-  // Title Type (Tablet) and (Mobile): the title's size on those widths (teaser.css), else the
-  // Title Type (Desktop)'s (Teasers authored before); the heading level stays the Desktop one
-  const level = title?.tagName.toLowerCase() || 'h2';
-  const titleSize = (value) => (TITLE_SIZES.includes(value) ? value.replace(/^title-/, '') : '');
-  const desktopTitleSize = titleSize(toClassName(textOf(props.titletype)));
-  const sizeOf = (cell) => {
-    const value = toClassName(textOf(cell));
-    if (HEADINGS.includes(value)) return value;
-    return titleSize(value) || level;
-  };
-  const titleClasses = [...HEADINGS, ...TITLE_SIZES.map(titleSize)];
-  block.classList.remove(
-    ...TITLE_SIZES,
-    ...titleClasses.flatMap((h) => [`title-tablet-${h}`, `title-mobile-${h}`]),
-  );
-  if (desktopTitleSize) block.classList.add(`title-${desktopTitleSize}`);
-  block.classList.add(`title-tablet-${sizeOf(props.titletypetablet)}`, `title-mobile-${sizeOf(props.titletypemobile)}`);
-  // Title weight (Tablet) / (Mobile) and CTA Label Font weight (Desktop / Tablet / Mobile): the
-  // weight on that width (teaser.css title-weight-tablet-bold, cta-weight-bold,
-  // cta-weight-mobile-light ...); Tablet and Mobile else the Desktop one
-  const desktopTitleWeight = weightOf(props.titleweight);
-  const desktopCtaWeight = weightOf(props.ctalabelfontweightdesktop);
-  block.classList.remove(...WEIGHTS.flatMap((w) => [
-    `title-weight-tablet-${w}`, `title-weight-mobile-${w}`,
-    `cta-weight-${w}`, `cta-weight-tablet-${w}`, `cta-weight-mobile-${w}`,
-  ]));
-  const addWeight = (prefix, weight) => { if (weight) block.classList.add(`${prefix}-${weight}`); };
-  addWeight('title-weight-tablet', weightOf(props.titleweighttablet) || desktopTitleWeight);
-  addWeight('title-weight-mobile', weightOf(props.titleweightmobile) || desktopTitleWeight);
-  addWeight('cta-weight', desktopCtaWeight);
-  addWeight('cta-weight-tablet', weightOf(props.ctalabelfontweighttablet) || desktopCtaWeight);
-  addWeight('cta-weight-mobile', weightOf(props.ctalabelfontweightmobile) || desktopCtaWeight);
-  // Description size (Tablet) and (Mobile): the description's size on those widths (teaser.css
-  // description-tablet-* / description-mobile-*, e.g. description-tablet-text-large or
-  // description-mobile-2-5rem), else the Description size (Desktop)'s (Teasers authored before)
-  const descriptionSizes = OPTIONS.descriptionsize;
-  const desktopSize = descriptionSizes.find((size) => block.classList.contains(size));
-  const descriptionSizeOf = (cell) => {
-    const value = toClassName(textOf(cell));
-    return descriptionSizes.includes(value) ? value : desktopSize;
-  };
-  const sizeClass = (width, size) => `description-${width}-${size.replace(/^description-/, '')}`;
-  block.classList.remove(...['tablet', 'mobile'].flatMap((width) => descriptionSizes
-    .map((size) => sizeClass(width, size))));
-  [['tablet', props.descriptionsizetablet], ['mobile', props.descriptionsizemobile]]
-    .forEach(([width, cell]) => {
-      const size = descriptionSizeOf(cell);
-      if (size) block.classList.add(sizeClass(width, size));
-    });
-  // Eyebrow Font size (Tablet) and (Mobile): the eyebrow's size on those widths (teaser.css
-  // eyebrow-tablet-size-12 / eyebrow-mobile-size-14 ...), else the Eyebrow Font size (Desktop)'s
-  const eyebrowSizes = OPTIONS.eyebrowfontsize;
-  const desktopEyebrowSize = eyebrowSizes.find((size) => block.classList.contains(size));
-  const eyebrowClass = (width, size) => size.replace(/^eyebrow-/, `eyebrow-${width}-`);
-  block.classList.remove(...['tablet', 'mobile'].flatMap((width) => eyebrowSizes
-    .map((size) => eyebrowClass(width, size))));
-  [['tablet', props.eyebrowfontsizetablet], ['mobile', props.eyebrowfontsizemobile]]
-    .forEach(([width, cell]) => {
-      const value = toClassName(textOf(cell));
-      const size = eyebrowSizes.includes(value) ? value : desktopEyebrowSize;
-      if (size) block.classList.add(eyebrowClass(width, size));
-    });
+  // Title Type 2.25rem / 3.125rem (Teasers authored before): the nearest type scale size
+  const titleSize = toClassName(textOf(props.titletype));
+  block.classList.remove(...TITLE_SIZES);
+  if (TITLE_SIZES.includes(titleSize)) block.classList.add(titleSize);
+  // Theme Dark (classes_theme): light text only, no background of its own (KB-D-093); not on
+  // BG Color Grey, where light text wouldn't be readable
+  if (bgColor === 'grey') block.classList.remove('theme-dark');
   // the image beside, above or below the text (Image & Text) or behind it (Background image, Card)
-  const beside = media
-    && layout !== 'no-image'
-    && layout !== 'image-collage';
+  const beside = media && layout !== 'no-image';
   const imageText = !!beside && !layout;
   IMAGE_POSITIONS.forEach((name) => block.classList.toggle(`image-${name}`, imageText && position === name && name !== 'left'));
   block.classList.toggle('teaser-has-media', imageText);
 
-  block.replaceChildren(...[beside ? media : null, collage, content].filter(Boolean));
+  block.replaceChildren(...[beside ? media : null, content].filter(Boolean));
 }
