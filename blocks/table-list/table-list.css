@@ -246,7 +246,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 }
 
 .table-list.products:is(.background-black, .background-dark-green, .background-navy),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .table-list.products:not(.background-white, .background-grey) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .table-list.products:not(.background-white, .background-grey) {
   --table-list-number-color: var(--slate-500);
 }
 

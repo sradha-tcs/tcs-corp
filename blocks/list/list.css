@@ -56,7 +56,7 @@
 }
 
 /* on the dark backgrounds of the theme contract: their resting colours (styles/styles.css) */
-:is(.section.dark, :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green)) .list.style-image .list-cta-slot a.button.secondary:hover:not(:focus-visible, :is(.teaser, .block.columns-container).bg-grey *) {
+:is(.section.dark, :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color)) .list.style-image .list-cta-slot a.button.secondary:hover:not(:focus-visible, :is(.teaser, .block.columns-container).bg-grey *) {
   border-color: var(--color-border-neutral-tertiary);
   color: var(--color-text-on-neutral);
 }

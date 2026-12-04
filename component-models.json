@@ -367,9 +367,13 @@
           {
             "name": "Dark Green",
             "value": "bg-dark-green"
+          },
+          {
+            "name": "Navy",
+            "value": "bg-navy-color"
           }
         ],
-        "description": "The background colour of the section, as the Teaser's BG Color: only the colour (the section keeps its own spacing, inside the colour); text, links and buttons turn light on Dark and Dark Green."
+        "description": "The background colour of the section, as the Teaser's BG Color: only the colour (the section keeps its own spacing, inside the colour); text, links and buttons turn light on Dark, Dark Green and Navy."
       },
       {
         "component": "select",

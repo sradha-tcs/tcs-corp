@@ -20,7 +20,7 @@
 }
 
 /* on the dark backgrounds of the theme contract the block takes the section's colour */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .history-timeline {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .history-timeline {
   --history-timeline-bg: transparent;
 }
 

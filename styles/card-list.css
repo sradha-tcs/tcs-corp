@@ -889,7 +889,7 @@
 }
 
 /* on the dark backgrounds of the theme contract: the light text colour (styles/styles.css) */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-row:is(:hover, :focus-within) .list-row-arrow {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-row:is(:hover, :focus-within) .list-row-arrow {
   background-color: var(--color-text-default);
 }
 
@@ -1597,20 +1597,20 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * Dark / Dark Green, styles/styles.css): image cards, which have no Card colour of their own,
  * turn light; panel, report and statistic cards keep their Card colour.
  */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image {
   color: var(--color-text-on-neutral);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
   color: rgb(255 255 255 / 70%);
 }
 
 /* on the dark backgrounds of the theme contract: the white card keeps its dark text */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list.impact-cards .list-card-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list.impact-cards .list-card-image {
   color: var(--color-text-neutral);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list.impact-cards .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list.impact-cards .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
   color: var(--color-text-secondary);
 }
 
@@ -1663,6 +1663,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   color: var(--list-card-description-color);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card:is(.description-color-white, .description-color-cdcdcd) .list-card-description {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card:is(.description-color-white, .description-color-cdcdcd) .list-card-description {
   color: var(--list-card-description-color);
 }

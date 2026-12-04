@@ -121,7 +121,7 @@
  * Dark section backgrounds: white titles and icons (the theme contract), softer lines and body;
  * not inside a Columns Container with BG Color Grey, which sets the light tokens back
  */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *) {
   --accordion-divider: rgb(255 255 255 / 24%);
   --accordion-body-divider: rgb(255 255 255 / 24%);
   --accordion-body-color: #cdcdcd;
