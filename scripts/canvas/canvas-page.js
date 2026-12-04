@@ -97,6 +97,7 @@ function restore() {
  */
 function announceBusy(busy) {
   document.documentElement.toggleAttribute('data-canvas-busy', busy);
+  document.body.classList.toggle('canvas-page-generating', busy);
   document.dispatchEvent(new CustomEvent('conversation-canvas:busy', { detail: { busy } }));
 }
 
@@ -139,19 +140,19 @@ const statusText = (turn) => {
 
 /** the related website content: the list the related items button opens */
 function buildRelatedList(turn, level) {
-  const section = el('section', 'canvas-related');
-  section.id = `canvas-related-${turn.id}`;
+  const section = el('section', 'canvas-sources');
+  section.id = `canvas-sources-${turn.id}`;
   section.hidden = true;
-  const title = el(`h${level}`, 'canvas-related-title', state.t('canvasRelatedTitle', 'Related website content'));
+  const title = el(`h${level}`, 'canvas-sources-title', state.t('canvasRelatedTitle', 'Related website content'));
   title.id = `${section.id}-title`;
   section.setAttribute('aria-labelledby', title.id);
-  const list = el('ul', 'canvas-related-list');
+  const list = el('ul', 'canvas-sources-list');
   turn.related.forEach((page) => {
-    const li = el('li', 'canvas-related-item');
-    const link = el('a', 'canvas-related-link');
+    const li = el('li', 'canvas-sources-row');
+    const link = el('a', 'canvas-sources-item');
     link.href = pageLink(page.path);
     link.dataset.cmpInteraction = 'canvas-related';
-    link.append(el('span', 'canvas-related-text', page.title), icon('arrow-right'));
+    link.append(el('span', 'canvas-sources-text', page.title), icon('arrow-right'));
     li.append(link);
     list.append(li);
   });
@@ -161,11 +162,11 @@ function buildRelatedList(turn, level) {
 
 /** More from TCS: the related pages as cards (an image card, or a text card without an image) */
 function buildCards(turn, level) {
-  const section = el('section', 'canvas-cards');
-  const title = el(`h${level}`, 'canvas-cards-title', state.t('canvasMoreFrom', 'More from TCS'));
-  title.id = `canvas-cards-${turn.id}`;
+  const section = el('section', 'canvas-support');
+  const title = el(`h${level}`, 'canvas-section-label', state.t('canvasMoreFrom', 'More from TCS'));
+  title.id = `canvas-support-${turn.id}`;
   section.setAttribute('aria-labelledby', title.id);
-  const list = el('ul', 'canvas-cards-list');
+  const list = el('ul', 'canvas-support-rail');
   turn.related.forEach((page) => {
     const li = el('li', `canvas-card ${page.image ? 'canvas-card-image' : 'canvas-card-text'}`);
     const link = el('a', 'canvas-card-link');
@@ -177,7 +178,8 @@ function buildCards(turn, level) {
     const cardTitle = el('span', 'canvas-card-title', page.title);
     if (page.image) {
       const media = el('span', 'canvas-card-media');
-      media.append(createOptimizedPicture(page.image, page.imageAlt, false, [{ media: '(min-width: 641px)', width: '750' }, { width: '600' }]), icon('arrow-right'));
+      const sizes = [{ media: '(min-width: 641px)', width: '750' }, { width: '600' }];
+      media.append(createOptimizedPicture(page.image, page.imageAlt, false, sizes), icon('arrow-right'));
       link.append(media);
       if (meta.childElementCount) link.append(meta);
       link.append(cardTitle);
@@ -190,15 +192,24 @@ function buildCards(turn, level) {
     list.append(li);
   });
   section.append(title, list);
+  // the rail rises in once it comes into view (at once without IntersectionObserver)
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      section.classList.add('canvas-support-visible');
+    }, { threshold: 0.12 });
+    observer.observe(section);
+  } else section.classList.add('canvas-support-visible');
   return section;
 }
 
 /** the actions of an answer: related items, feedback, copy, regenerate */
 function buildActions(turn, index, body, related, live) {
   const { t } = state;
-  const actions = el('div', 'canvas-actions');
+  const actions = el('div', 'canvas-answer-actions');
   if (related) {
-    const toggle = el('button', 'canvas-action canvas-related-toggle');
+    const toggle = el('button', 'canvas-related-toggle');
     toggle.type = 'button';
     toggle.append(icon('book-open'), el('span', '', t('canvasRelatedCount', '{count} related items', { count: turn.related.length })));
     toggle.setAttribute('aria-expanded', 'false');
@@ -211,7 +222,7 @@ function buildActions(turn, index, body, related, live) {
     });
     actions.append(toggle);
   }
-  const feedback = el('div', 'canvas-action canvas-feedback');
+  const feedback = el('div', 'canvas-feedback');
   feedback.setAttribute('role', 'group');
   feedback.setAttribute('aria-label', t('canvasFeedback', 'Was this helpful?'));
   [['up', 'thumbs-up', t('canvasHelpful', 'Helpful')], ['down', 'thumbs-down', t('canvasNotHelpful', 'Not helpful')]]
@@ -220,7 +231,7 @@ function buildActions(turn, index, body, related, live) {
         label,
         icon: iconName,
         type: 'tertiary',
-        className: 'canvas-icon-button',
+        className: 'canvas-feedback-button',
         onClick: () => {
           turn.feedback = turn.feedback === value ? '' : value;
           feedback.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === turn.feedback)));
@@ -238,7 +249,7 @@ function buildActions(turn, index, body, related, live) {
     label: t('canvasCopy', 'Copy response'),
     icon: 'copy',
     type: 'tertiary',
-    className: 'canvas-action canvas-icon-button canvas-copy',
+    className: 'canvas-icon-button canvas-copy',
     onClick: async () => {
       try {
         await navigator.clipboard.writeText(body.innerText.trim());
@@ -255,7 +266,7 @@ function buildActions(turn, index, body, related, live) {
     label: t('canvasRegenerate', 'Regenerate response'),
     icon: 'refresh',
     type: 'tertiary',
-    className: 'canvas-action canvas-icon-button canvas-regenerate',
+    className: 'canvas-icon-button canvas-regenerate',
     onClick: () => on.regenerate(index),
   });
   regenerate.dataset.cmpInteraction = 'canvas-regenerate';
@@ -266,10 +277,11 @@ function buildActions(turn, index, body, related, live) {
 
 /** pills that each ask a question (Where next? and the starters) */
 function buildPills(questions, className) {
-  const list = el('ul', `canvas-pills ${className || ''}`.trim());
+  const list = el('ul', className);
   questions.forEach((question) => {
     const li = el('li');
-    const pill = el('button', 'canvas-pill', question);
+    const pill = el('button', 'tag tag-filter canvas-pill');
+    pill.append(el('span', 'canvas-pill-label', question));
     pill.type = 'button';
     pill.disabled = !!state.pending;
     pill.dataset.cmpInteraction = className === 'canvas-starters' ? 'canvas-starter' : 'canvas-refinement';
@@ -283,10 +295,10 @@ function buildPills(questions, className) {
 /** "Where next?": the follow-up questions of an answer */
 function buildWhereNext(turn, level) {
   const section = el('section', 'canvas-where-next');
-  const title = el(`h${level}`, 'canvas-where-next-title', state.t('canvasWhereNext', 'Where next?'));
+  const title = el(`h${level}`, 'canvas-section-label', state.t('canvasWhereNext', 'Where next?'));
   title.id = `canvas-where-next-${turn.id}`;
   section.setAttribute('aria-labelledby', title.id);
-  section.append(title, buildPills(turn.refinements));
+  section.append(title, buildPills(turn.refinements, 'canvas-refinements'));
   return section;
 }
 
@@ -296,34 +308,36 @@ function buildTurn(turn, index) {
   article.dataset.turn = turn.id;
   // the first question is the page's h1, the later ones h2; the answer's headings one below
   const level = index === 0 ? 2 : 3;
-  const question = el(index === 0 ? 'h1' : 'h2', 'canvas-turn-question', turn.prompt);
-  const source = el('p', 'canvas-turn-source');
-  source.append(icon('database'), el('span', '', state.t('canvasSource', 'Local preview')));
+  const question = el(index === 0 ? 'h1' : 'h2', 'canvas-question', turn.prompt);
+  // the source of the answer; while it is generating its icon twinkles (sparkles)
+  const generating = turn.status === 'loading' || turn.status === 'typing';
+  const source = el('p', 'canvas-answer-status');
+  const sourceIcon = icon(generating ? 'sparkles' : 'database');
+  if (generating) sourceIcon.classList.add('canvas-answer-status-activity');
+  source.append(sourceIcon, el('span', '', state.t('canvasSource', 'Local preview')));
   // the turn's state for screen readers (the visible parts don't say it)
   const live = el('p', 'canvas-turn-status', statusText(turn));
   live.setAttribute('role', 'status');
   hideVisually(live);
   article.append(question, source, live);
-  if (turn.status === 'loading') {
-    const thinking = el('div', 'canvas-thinking');
-    thinking.setAttribute('aria-hidden', 'true');
-    thinking.append(el('span'), el('span'), el('span'));
-    article.append(thinking);
-    return article;
-  }
-  // failed, or stopped before an answer came: Retry
+  if (turn.status === 'loading') return article;
+  // failed, or stopped before an answer came: what happened, and Retry
   if (turn.status === 'error' || (turn.status === 'stopped' && !turn.answer)) {
-    const retry = el('button', 'canvas-pill canvas-retry', state.t('canvasRetry', 'Retry'));
+    const message = turn.status === 'error'
+      ? el('p', 'canvas-error', state.t('canvasError', 'Something went wrong. Please try again.'))
+      : el('p', 'canvas-stopped', state.t('canvasStopped', 'Response stopped'));
+    const retry = el('button', 'tag tag-filter canvas-pill canvas-retry', state.t('canvasRetry', 'Retry'));
     retry.type = 'button';
     retry.disabled = !!state.pending;
     retry.addEventListener('click', () => on.regenerate(index));
-    article.append(retry);
+    article.append(message, retry);
     return article;
   }
-  const body = el('div', 'canvas-turn-answer');
+  const body = el('div', 'canvas-prose');
   body.append(renderMarkdown(turn.answer || '', level, state.t('opensInNewTab', '(opens in a new tab)')));
   article.append(body);
   if (turn.status === 'typing') return article;
+  if (turn.status === 'stopped') article.append(el('p', 'canvas-stopped', state.t('canvasStopped', 'Response stopped')));
   const related = turn.related?.length ? buildRelatedList(turn, level + 1) : null;
   article.append(buildActions(turn, index, body, related, live));
   if (related) article.append(related);
@@ -374,13 +388,13 @@ function setPendingControls(pending) {
 
 /** streams an answer in word by word (resolves when done or stopped) */
 async function reveal(turn, signal) {
-  const node = state.root.querySelector(`[data-turn="${turn.id}"] .canvas-turn-answer`);
+  const node = state.root.querySelector(`[data-turn="${turn.id}"] .canvas-prose`);
   if (!node || prefersReducedMotion()) return;
   const words = wrapWords(node);
   const { interval } = revealTiming(turn.answer);
   // the words due in a frame (16ms) show together: at most one style change per frame
   const batch = Math.max(1, Math.ceil(16 / interval));
-  node.classList.add('canvas-revealing');
+  node.classList.add('canvas-prose-typing');
   for (let i = 0; i < words.length && !signal.aborted; i += batch) {
     words.slice(i, i + batch).forEach((word) => word.classList.add('canvas-word-shown'));
     // eslint-disable-next-line no-await-in-loop
@@ -388,7 +402,7 @@ async function reveal(turn, signal) {
   }
   // stopped: the rest shows at once
   words.forEach((word) => word.classList.add('canvas-word-shown'));
-  node.classList.remove('canvas-revealing');
+  node.classList.remove('canvas-prose-typing');
 }
 
 async function ask(prompt) {
@@ -462,9 +476,9 @@ function newConversation() {
  * of the conversation)
  */
 function addNewConversation() {
-  const button = el('button', 'canvas-new-conversation');
+  const button = el('button', 'canvas-new');
   button.type = 'button';
-  button.append(icon('plus'), el('span', 'canvas-new-conversation-label', state.t('canvasNewConversation', 'New conversation')));
+  button.append(icon('plus'), el('span', 'canvas-new-label', state.t('canvasNewConversation', 'New conversation')));
   button.dataset.cmpInteraction = 'canvas-new-conversation';
   button.addEventListener('click', newConversation);
   const header = document.querySelector('header');

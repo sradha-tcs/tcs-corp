@@ -552,7 +552,9 @@
   height: 1rem;
 }
 
-.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop[hidden] {
+/* busy: Stop shows instead of the submit button (both carry their own display) */
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop[hidden],
+.conversation-canvas .conversation-canvas-search-form button[type='submit'][hidden] {
   display: none;
 }
 
