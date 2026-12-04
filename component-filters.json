@@ -12,9 +12,12 @@
     "id": "section",
     "components": [
       "text",
+      "text-block",
       "image",
+      "image-block",
       "button-block",
       "title",
+      "title-block",
       "page-header",
       "hero",
       "teaser",
@@ -66,9 +69,12 @@
     "components": [
       "column-break",
       "text",
+      "text-block",
       "image",
+      "image-block",
       "button-block",
       "title",
+      "title-block",
       "hero",
       "teaser",
       "image-collage",
@@ -145,7 +151,9 @@
     "id": "gen-carousel",
     "components": [
       "hero",
-      "teaser"
+      "teaser",
+      "video",
+      "cards"
     ]
   },
   {
@@ -250,9 +258,12 @@
       "tab",
       "column-break",
       "text",
+      "text-block",
       "image",
+      "image-block",
       "button-block",
       "title",
+      "title-block",
       "hero",
       "teaser",
       "image-collage",

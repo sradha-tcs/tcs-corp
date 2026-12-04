@@ -7,7 +7,7 @@
 import { createOptimizedPicture } from '../scripts/aem.js';
 import { deliveryAsset, deliveryImageUrl } from '../utils/media.js';
 
-const BREAKPOINTS = [{ media: '(min-width: 600px)', width: '2000' }, { width: '750' }];
+const BREAKPOINTS = [{ media: '(min-width: 641px)', width: '2000' }, { width: '750' }];
 
 /**
  * A responsive picture of a Dynamic Media with OpenAPI delivery image, in the structure of

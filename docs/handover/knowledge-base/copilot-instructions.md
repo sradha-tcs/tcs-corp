@@ -28,7 +28,7 @@ docs/handover/knowledge-base/decision-log.md. Code wins over documentation.
   children; sections use container* fields; don't end a field name that must be read with Text,
   Title, Type, Alt or MimeType; no sample content in templates; no multi on aem-content fields.
 - Imports include the .js extension; Airbnb ESLint; Unix line endings.
-- CSS: rem units (px only in media queries), mobile first with min-width 600 / 900 / 1200px,
+- CSS: rem units (px only in media queries), mobile first with min-width 641 / 768 / 1024px,
   selectors scoped to the block, semantic tokens from styles/styles.css.
 - UI text from placeholders: const t = await getPlaceholders(); t('key', 'English fallback').
 - Accessibility WCAG 2.2 AA: real buttons, aria-expanded / aria-controls, Escape closes popups,

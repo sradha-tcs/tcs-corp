@@ -50,10 +50,10 @@ export function watchVisibility(el, callback, options = {}) {
 }
 
 /**
- * The current breakpoint (the project's: mobile < 600px, tablet 600-1199px, desktop >= 1200px).
+ * The current breakpoint (the project's: mobile <= 640px, tablet 641-1023px, desktop >= 1024px).
  * @returns {'desktop'|'tablet'|'mobile'}
  */
 export function currentBreakpoint() {
-  if (window.matchMedia('(min-width: 1200px)').matches) return 'desktop';
-  return window.matchMedia('(min-width: 600px)').matches ? 'tablet' : 'mobile';
+  if (window.matchMedia('(min-width: 1024px)').matches) return 'desktop';
+  return window.matchMedia('(min-width: 641px)').matches ? 'tablet' : 'mobile';
 }

@@ -172,7 +172,7 @@ File name:
 testimonial-grey-background-mobile.png
 
 Purpose:
-BG Color Grey at 375px: the grey panel with 2.5rem / 1.5rem padding and the stats stacked.
+BG Color Grey at 375px: the grey panel with 2.5rem / 0.875rem padding and the stats stacked.
 
 Annotations:
 A = Grey panel
@@ -298,7 +298,7 @@ Notes on the significant fields:
 - **Description:** the quote, rendered as a `<blockquote>` in a `<figure>`. **Show Description** is on unless it is explicitly off: a missing value shows the description (`isOnByDefault`).
 - **Author, Author Image, Designation & Location:** rendered in the `<figcaption>`. The image is a 3rem round photo; Author Image Alt Text replaces its alt, else `alt=""`. Leave the alt text empty when the name is next to the photo. **Hide Author Details** leaves out the whole caption.
 - **Hide Eyebrow:** leaves out the eyebrow.
-- **BG Color:** Grey adds `bg-grey`: a grey panel with its own padding (see Responsive Behavior).
+- **BG Color:** Grey adds `bg-grey`: the block's row turns grey (`--color-bg-secondary`) edge to edge; the padding is the same as on white (see Responsive Behavior). A `navy` class (`bg-navy`, read by the code) gives the design's dark brand background (`--color-bg-brand-hover`) with light text, the quote and eyebrow in brand 300, and a brand 300 focus ring (KB-D-087).
 - **Stat items:** in each Stat, Stats Value is the large value and Stats Title the label above it. A Stat without a value isn't rendered (in the editor it is a placeholder).
 - **Legacy mapping:** the **Stats** multifield (stats authored before Stat items) is still read: each item is a run of elements between `<hr>`s, or a list item. The last element is the value, the ones before it the title. These stats render before the Stat items. The BG Color value is also read from a `grey` block class (`optionOf`). The Style field was removed in handover 2.27.
 - **Additional tab:** see AGENTS.md "Additional tab". Background animation is shown only when BG Color is Grey (the default block has no background of its own).
@@ -444,7 +444,7 @@ Author action: set the options, preview, publish. Expected result: as configured
 ### Default
 
 - **Purpose:** a client testimonial. **Fields:** Description (recommended), Author, Designation & Location; Title, Eyebrow and Author Image are optional. **Dialog:** defaults.
-- **Rendering:** title, then the centred figure; no stats without Stat items. Desktop and mobile share the layout; the type and gaps are larger from 900px.
+- **Rendering:** title, then the centred figure; no stats without Stat items. Desktop and mobile share the layout; the type, padding and gaps follow the global tokens, which grow at 641px and 1024px (the quote is the design's Heading 4 on mobile and Heading 2 from 641px, KB-D-087).
 - **Accessibility:** `<figure>` / `<blockquote>` / `<figcaption>`. **Data layer:** the block entry only. **Personalization and fallback:** none.
 
 ```text
@@ -465,7 +465,7 @@ C = Author
 ### Grey background
 
 - **Purpose:** set the testimonial apart. **Configuration:** BG Color Grey (`bg-grey`).
-- **Rendering:** a grey panel (`--color-bg-secondary`), with padding 2.5rem / 1.5rem, and 7.5rem / 5rem from 900px. Background animation becomes available.
+- **Rendering:** a grey panel (`--color-bg-secondary`) edge to edge, with the same padding as on white (the page block padding and gutter, see Responsive Behavior). Background animation becomes available.
 - **Accessibility, data layer, personalization:** as Default.
 
 ```text
@@ -587,7 +587,7 @@ Pre-publish checklist: the quote is approved; the name appears once; the stats h
 - **Keyboard and focus:** no interactive elements of its own; links in rich text keep the site's focus styles.
 - **Alt text:** Author Image Alt Text, else `alt=""`.
 - **Reduced motion:** the Additional tab's animations don't run for reduced motion or in the editor.
-- **Contrast:** text uses the default, secondary and brand text tokens.
+- **Contrast:** text uses the default, secondary and brand text tokens, so it follows a dark Section; a Grey Testimonial in a dark Section is a light island (`styles/styles.css` sets its tokens back to dark). With `bg-navy` the block sets the light tokens itself (text white, quote, eyebrow and focus ring brand 300).
 - **Empty states:** parts without content are left out. Stat items without a value are left out on the page and shown as placeholders in the editor.
 - **Reflow:** the stats grid wraps; the author row wraps.
 
@@ -618,10 +618,11 @@ This block does not currently expose verified personalization behavior. The repo
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 900px | Column with 2.5rem gaps; Grey padding 2.5rem / 1.5rem; smaller type tokens (title 2rem, quote 1.75rem); stats in as many 10rem columns as fit | 3rem round author photo | None |
-| 900px and wider | 5rem gaps; Grey padding 7.5rem / 5rem; title 3rem, quote 2.5rem; stats up to 70rem wide | 3rem round author photo | None |
+| Up to 640px | Column with 1.25rem (20px) gaps (`--section-header-content-gap`); padding 2.5rem / 0.875rem (40 / 14px, the page block padding and gutter, every background); title 1.75rem (28px), quote 1.25rem (20px) medium, eyebrow and author 0.875rem (14px); stats in as many 10rem columns as fit | 3rem round author photo | None |
+| 641px to 1023px | 2.5rem (40px) gaps; padding 5rem / 4rem (80 / 64px); title and quote 2rem (32px), 2.25rem (36px) from 768px | 3rem round author photo | None |
+| 1024px and wider | 2.5rem gaps; padding 7.5rem (120px) / the page gutter (at least 6.25rem (100px), lined up with a centred 1728px page); title and quote 2.5rem (40px); title and stats up to 68rem wide | 3rem round author photo | None |
 
-The type sizes come from the global tokens in `styles/styles.css`, which change at 900px.
+The sizes come from the global tokens in `styles/styles.css` (KB-D-087): the title is the design's section heading (Heading 2, regular), the quote the design's testimonial quote (Heading 4 on mobile, Heading 2 from 641px, medium), the eyebrow and author Body small. In a fixed-width section the section's gutter replaces the block's.
 
 ## For Developers
 
@@ -649,7 +650,7 @@ blocks/testimonial/
 <!-- END GENERATED: files -->
 
 - **JavaScript (`testimonial.js`):** an async `decorate(block)`. It reads the properties (`readProperties`) and the Stat item rows (`itemRows(block, ['testimonial-stat'], KEY_VALUE_ITEM)`: by `data-aue-model` in the editor, else rows with other than two cells). It builds the title, the figure and the stats, then replaces the children.
-- **CSS (`testimonial.css`):** the column layout, the centred figure, the author row, the stats grid with its divider, the Grey panel, and the 900px changes.
+- **CSS (`testimonial.css`):** the column layout with the page block padding and gutter, the centred figure, the quote marks (scoped to `.testimonial-description`), the author row, the stats grid with its divider, the Grey and Navy row colours (Navy also sets the light text, brand and focus tokens), and the 641 / 768 / 1024px changes (type tokens, KB-D-087).
 - **Input DOM:** key-value rows (`eyebrow`, `title`, `titleType`, `description`, `authorName`, `authorImage`, `authorImageAlt`, `designationLocation`, `stats`, `bgColor`, `hideEyebrow`, `titleHidden`, `showDescription`, `hideAuthor`), then Stat item rows of three cells: an empty cell for the item's Stat tab, Stats Title, Stats Value (`test/items/item-rows.test.mjs`).
 - **Rendered DOM:**
 
@@ -742,7 +743,7 @@ graph LR
 | Test ID | Scenario | Configuration | Expected result |
 | ------- | -------- | ------------- | --------------- |
 | TESTIMONIAL-QA-01 | Default | Title, Eyebrow, Description, Author, Designation & Location | Title, then the centred figure; no stats |
-| TESTIMONIAL-QA-02 | Grey | BG Color Grey | Grey panel with 2.5rem / 1.5rem padding, 7.5rem / 5rem from 900px; Background animation offered |
+| TESTIMONIAL-QA-02 | Grey | BG Color Grey | Grey panel edge to edge with the same padding as on white (2.5rem / 0.875rem, 5rem / 4rem from 641px, 7.5rem / the page gutter from 1024px); Background animation offered |
 | TESTIMONIAL-QA-03 | Author photo | Author Image, no alt | 3rem round photo with `alt=""` |
 | TESTIMONIAL-QA-04 | Stat items | Three Stat items | `dl.testimonial-stats` with three stats in order |
 | TESTIMONIAL-QA-05 | Stat without value | A Stat with only Stats Title | Not shown on the page; placeholder in the editor |
@@ -752,10 +753,10 @@ graph LR
 | TESTIMONIAL-QA-09 | Show Description | Off; and a block without the row | Off: no quote; missing row: quote shown |
 | TESTIMONIAL-QA-10 | Hide Author Details | On | No figcaption |
 | TESTIMONIAL-QA-11 | Empty figure | No eyebrow, description or author | No figure; title and stats only |
-| TESTIMONIAL-QA-12 | Viewports | 375 / 768 / 1440px | Stats wrap; gaps and type larger from 900px |
+| TESTIMONIAL-QA-12 | Viewports | 375 / 768 / 1440px | Stats wrap; padding, gaps and type larger from 641px and 1024px |
 | TESTIMONIAL-QA-13 | Data layer | Load the page | `component.{id}` with `@type` `tcs-corp/components/testimonial` |
 | TESTIMONIAL-QA-14 | Multiple instances | Two Testimonials | Independent; ids `testimonial-1`, `testimonial-2` or Anchor IDs |
-| TESTIMONIAL-QA-15 | Dark Section | Testimonial with BG Color Grey in a Section with Style Dark | Check the text contrast on the grey panel |
+| TESTIMONIAL-QA-15 | Dark Section | Testimonial with BG Color Grey in a Section with Style Dark | Dark text on the grey panel (light island) |
 
 ## Troubleshooting
 
@@ -815,9 +816,11 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Type aligned with the design's styles (KB-D-087 type follow-up): the attribution is Body small regular | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.8 | Dialog reduced to Content / Style / Additional tabs (F-84) | docs/handover revision history | 17 October 2026 |
 | Handover 2.10 | Stats authored as Stat items (`testimonial-stat`); the multifield is still read (F-87) | docs/handover revision history | 17 October 2026 |
 | Handover 2.18 | Content and Background animation on the Additional tab | docs/handover revision history | 18 October 2026 |
 | Handover 2.27 | Block ecosystem audit: the Quote / Testimonial Style field removed | docs/handover revision history | 19 October 2026 |
 | — | The quote is rendered as text between the two quote-mark images (it was parsed as HTML) | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
+| Not recorded | Design system alignment (KB-D-087): the page block padding and gutter (one padding instead of the row's and the block's), the section header gap between title, quote and stats, the title in Heading 2 regular, the quote in Heading 4 on mobile and Heading 2 from 641px (medium), eyebrow and author in Body small; Navy sets the light tokens (stats and focus legible); the quote marks scoped to the block, in rem; a Grey Testimonial in a dark Section is a light island (`styles/styles.css`) | feature/design-system-v4 | 1 December 2026 |

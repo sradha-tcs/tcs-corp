@@ -778,8 +778,8 @@ publish.
 **Expected output:** a 2-column table with a 2px rule above the first row, semibold labels and
 regular values, light separators.
 
-**Responsive:** fits at every width; text `--body-font-size-s` below 900px, `--body-font-size-m`
-from 900px.
+**Responsive:** fits at every width; text body 14px (`--body-font-size-m`, line height 1.4) at
+every width (KB-D-087).
 
 **Accessibility:** labels are `th scope="row"`; the table is labelled "Key facts".
 
@@ -857,8 +857,9 @@ or Journey Optimizer integration in the repository; every visitor sees the autho
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 900px | Full width; text `--body-font-size-s` (0.75rem in `styles/styles.css` below 900px) | No images by design | A table wider than the block scrolls inside it (focusable region) |
-| 900px and wider | Full width; text `--body-font-size-m` (1.125rem from 900px) | — | Scroll region only if the table still overflows |
+| Every width | Full width; text body 14px / 1.4 (`--body-font-size-m`; the design's body size is the same at every width, KB-D-087) | No images by design | A table wider than the block scrolls inside it (focusable region, 2px focus outline 3px outside, `--focus-ring-offset`) |
+
+In a full-width section the table keeps the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page), as the text around it; in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
 
 ## For Developers
 
@@ -890,7 +891,8 @@ id. The block's children are replaced with the table; a ResizeObserver toggles `
 and `aria-label` on the block. The module exports only `decorate`.
 
 **CSS (`table.css`).** Scoped to `.table.block`; `overflow-x: auto`; header rule, body separators,
-`no-header`, `striped`, `bordered`, row header styles; one media query at 900px.
+`no-header`, `striped`, `bordered`, row header styles; the page gutter in a full-width section; no
+media query (the type is the same at every width).
 
 **Input DOM.** Not key-value: empty rows for the Content and Additional tabs, then one row per Row
 item with one cell per column field. Options and the Additional tab arrive as block classes.
@@ -1044,3 +1046,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.18 | Additional tab content animation (Animation Type, Motion Speed, Animation Trigger) | docs/handover revision history | 18 October 2026 |
 | Handover 2.27 | Block audit: the Table header taken from the tab rows corrected (tab rows skipped); ragged rows padded (D-D-14) | docs/handover revision history; docs/audit/BLOCK-ECOSYSTEM-AUDIT.md | 19 October 2026 |
 | Handover 2.29 | Re-audit: Row templates no longer store "Column1" … (R-D-9); sample content removed from templates | docs/handover revision history; docs/audit/REAUDIT-2026-10-20.md | 20 October 2026 |
+| — | Body 14px / 1.4 at every width (the 768px step removed), page gutter in full-width sections, focus offset token | KB-D-087 | 1 December 2026 |

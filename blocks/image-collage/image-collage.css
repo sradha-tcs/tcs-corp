@@ -293,10 +293,10 @@
     border-radius: var(--radius-full);
     background-color: var(--image-collage-button-bg);
     color: var(--image-collage-button-color);
-    font-size: var(--label-font-size); /* 14px at every width, as the card lists' buttons */
+    font-size: var(--button-font-size); /* 14px at every width (the global button text) */
     font-weight: var(--font-weight-medium);
     line-height: 1;
-    letter-spacing: calc(0.01 * var(--label-font-size));
+    letter-spacing: calc(0.01 * var(--button-font-size));
     text-align: center;
     text-decoration: none;
     white-space: nowrap;
@@ -331,7 +331,7 @@
 .image-collage .image-collage-item {
     position: absolute;
     overflow: hidden;
-    border-radius: var(--radius-xl);
+    border-radius: 1.5rem; /* the design's photo corners (no global 1.5rem radius token) */
 }
 
 .image-collage .image-collage-item[data-aue-resource] {
@@ -341,7 +341,7 @@
 .image-collage .image-collage-item :is(picture, img) {
     display: block;
     width: 100%;
-    border-radius: var(--radius-xl);
+    border-radius: 1.5rem; /* the design's photo corners (no global 1.5rem radius token) */
 }
 
 .image-collage .image-collage-item img {
@@ -1363,8 +1363,8 @@
 }
 
 .image-collage .image-collage-links .image-collage-cta.button-bg-white:is(:hover, :focus-visible) {
-    border-color: var(--color-bg-default-hover);
-    background-color: var(--color-bg-default-hover);
+    border-color: var(--color-bg-secondary);
+    background-color: var(--color-bg-secondary);
     color: var(--color-text-neutral);
 }
 

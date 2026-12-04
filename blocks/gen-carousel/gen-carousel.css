@@ -42,21 +42,34 @@
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
+  width: 100%;
   margin: 0;
 }
 
 .gen-carousel .gen-carousel-slide > * > .block {
   flex: 1 0 auto;
+  width: 100%;
 }
 
-/* controls: pause / play, previous, dots, next */
+/* steps are scroll markers only; outside the scroll-driven mode they take no space */
+.gen-carousel .gen-carousel-step {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/*
+ * controls: pause / play, previous, dots, next (design: CarouselNavigation, 16px below the
+ * track, the arrows 8px apart)
+ */
 .gen-carousel .gen-carousel-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-400);
-  margin-top: var(--space-600);
+  gap: var(--space-200);
+  margin-top: var(--space-400);
 }
 
 .gen-carousel .gen-carousel-dots {
@@ -87,7 +100,7 @@
   width: var(--space-200);
   height: var(--space-200);
   border-radius: var(--radius-full);
-  background-color: var(--color-border-neutral-tertiary);
+  background-color: var(--color-border-neutral-secondary); /* 4.5:1 on white (WCAG 1.4.11) */
   transition: width 0.2s ease, background-color 0.2s ease;
 }
 
@@ -106,8 +119,215 @@
   }
 }
 
-@media (width >= 900px) {
-  .gen-carousel .gen-carousel-controls {
-    margin-top: var(--space-800);
+/* the arrows on or beside the slides are positioned on the frame around the slides */
+.gen-carousel .gen-carousel-frame {
+  position: relative;
+}
+
+/*
+ * Navigation arrow style (arrows-*). Inline with Dots (and carousels authored before the
+ * field): in the bar, as above. Default, Overlay Circle Chevrons and Minimal Outline Triangles:
+ * on the left and right edges of the slides. Outside Edge Bold Chevrons: in gutters outside the
+ * slides. Top-Right Header Arrows: above the slides, on the right.
+ */
+.gen-carousel .gen-carousel-arrows {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-300);
+  pointer-events: none;
+}
+
+.gen-carousel .gen-carousel-arrows > .button {
+  pointer-events: auto;
+}
+
+/*
+ * Arrows on the slides. Default and Minimal Outline Triangles have a white backing so they read
+ * over any image (non-text contrast, WCAG 1.4.11): Default as circles with a brand border and
+ * chevrons, Triangles without a border. Overlay Circle Chevrons (Arrow navigation style): royal
+ * blue circles with white chevrons, centred on the left and right edges of the slides; at the
+ * first / last slide the arrow is disabled (aria-disabled): a light, semi-transparent circle
+ * with a dark chevron.
+ */
+.gen-carousel.arrows-overlay-circle {
+  --gen-carousel-arrow-disabled-bg: rgb(255 255 255 / 75%);
+}
+
+.gen-carousel:is(.arrows-default, .arrows-triangle) .gen-carousel-arrows > .button.icon-button {
+  background-color: var(--color-bg-default);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border-color: transparent;
+  background-color: var(--color-bg-brand);
+  color: var(--color-icon-on-brand);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-prev {
+  left: var(--space-300);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-next {
+  right: var(--space-300);
+}
+
+.gen-carousel:is(.arrows-default, .arrows-triangle) .gen-carousel-arrows > .button.icon-button:is(:hover, :focus-visible) {
+  background-color: var(--color-bg-default);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button:is(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--color-bg-brand-hover);
+  color: var(--color-icon-on-brand);
+}
+
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button[aria-disabled='true'],
+.gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .button.icon-button[aria-disabled='true']:is(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--gen-carousel-arrow-disabled-bg);
+  color: var(--color-icon-default);
+  cursor: default;
+}
+
+/* Outside Edge Bold Chevrons: the slides leave room for the arrows on both sides */
+.gen-carousel .gen-carousel-arrows-outside {
+  padding: 0;
+}
+
+.gen-carousel.arrows-outside .gen-carousel-frame {
+  padding: 0 var(--icon-button-size);
+}
+
+.gen-carousel.arrows-outside .gen-carousel-arrows > .button.icon-button::after {
+  width: var(--space-600);
+  height: var(--space-600);
+}
+
+/* Top-Right Header Arrows: long-tail arrows above the slides */
+.gen-carousel .gen-carousel-header {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-200);
+  margin-bottom: var(--space-400);
+}
+
+.gen-carousel.arrows-top-right .gen-carousel-header > .button.icon-button::after {
+  width: var(--space-600);
+  height: var(--space-600);
+}
+
+@media (width > 640px) {
+  .gen-carousel .gen-carousel-arrows {
+    padding: 0 var(--space-600);
+  }
+
+  .gen-carousel .gen-carousel-arrows-outside {
+    padding: 0;
+  }
+
+  .gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-prev {
+    left: var(--space-600);
+  }
+
+  .gen-carousel.arrows-overlay-circle .gen-carousel-arrows > .gen-carousel-next {
+    right: var(--space-600);
+  }
+
+  .gen-carousel.arrows-outside .gen-carousel-frame {
+    padding: 0 calc(var(--icon-button-size) + var(--space-400));
+  }
+}
+
+/*
+ * Style Sticky Scroll Teaser (sticky-scroll), desktop only: gen-carousel.js adds
+ * gen-carousel-scroll-driven when the scroll drives the slides (not for reduced motion, in
+ * Universal Editor or when hidden). The runway is the stage plus one step per slide; the stage
+ * (slides and controls) is pinned below the header while the page scrolls through the steps.
+ * The steps are invisible scroll markers: the one crossing the middle of the viewport is the
+ * current slide. Below 1024px it is the standard carousel above.
+ */
+@media (width >= 1024px) {
+  .gen-carousel.sticky-scroll.gen-carousel-scroll-driven {
+    --gen-carousel-top: var(--nav-height, 0rem);
+    --gen-carousel-stage-height: calc(100vh - var(--gen-carousel-top));
+    --gen-carousel-step: 60vh;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-runway {
+    position: relative;
+    height: calc(var(--gen-carousel-stage-height) + var(--gen-carousel-slides, 1) * var(--gen-carousel-step));
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-stage {
+    position: sticky;
+    top: var(--gen-carousel-top);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: var(--gen-carousel-stage-height);
+    padding-bottom: var(--space-600);
+    box-sizing: border-box;
+  }
+
+  /* the slides fill the stage above the controls; the scroll moves them, not a swipe */
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-slides {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-slide > * {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-controls {
+    flex: 0 0 auto;
+    margin-top: var(--space-600);
+  }
+
+  /* the frame (arrows on or beside the slides) takes the slides' place in the stage */
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-frame {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-header {
+    flex: 0 0 auto;
+  }
+
+  /* the scroll replaces autoplay while it drives the slides */
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-toggle {
+    display: none;
+  }
+
+  /* step n covers the scroll distance of slide n; the first one also the way in, the last one
+     the way out, so the middle of the viewport always crosses a step inside the runway */
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-step {
+    position: absolute;
+    top: calc(50vh - var(--gen-carousel-top) + var(--gen-carousel-step-index) * var(--gen-carousel-step));
+    left: 0;
+    width: 100%;
+    height: var(--gen-carousel-step);
+    pointer-events: none;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-stage + .gen-carousel-step {
+    top: 0;
+    height: calc(50vh - var(--gen-carousel-top) + var(--gen-carousel-step));
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-step:last-child {
+    height: auto;
+    bottom: 0;
   }
 }

@@ -1,0 +1,84 @@
+/*
+ * Image Block: the optimized picture at the full width of its container, as the built-in Image;
+ * Aspect ratio, Fit and Corners are block classes (Style tab). The caption is a figcaption.
+ */
+.image-block .image-block-figure {
+  margin: 0;
+}
+
+.image-block .image-block-figure :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* a linked image: the link is the image's box, the focus ring around it */
+.image-block a.image-block-link:any-link {
+  display: block;
+}
+
+/* Aspect ratio: the picture is cropped to it (Cover) or shows the whole image (Contain) */
+.image-block[class*='ratio-'] .image-block-figure picture {
+  overflow: hidden;
+}
+
+.image-block[class*='ratio-'] .image-block-figure img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-block.ratio-16-9 .image-block-figure picture {
+  aspect-ratio: 16 / 9;
+}
+
+.image-block.ratio-4-3 .image-block-figure picture {
+  aspect-ratio: 4 / 3;
+}
+
+.image-block.ratio-3-2 .image-block-figure picture {
+  aspect-ratio: 3 / 2;
+}
+
+.image-block.ratio-1-1 .image-block-figure picture {
+  aspect-ratio: 1;
+}
+
+.image-block.fit-contain .image-block-figure img {
+  object-fit: contain;
+}
+
+/* Corners: the site's large radius */
+.image-block.corners-rounded .image-block-figure picture {
+  overflow: hidden;
+  border-radius: var(--radius-l);
+}
+
+.image-block .image-block-caption {
+  margin-top: var(--space-300);
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-s);
+  line-height: var(--label-line-height);
+}
+
+/* Universal Editor: an Image Block without an image, and an image without alt text */
+.image-block .image-block-empty {
+  margin: 0;
+  padding: var(--space-300) var(--space-400);
+  border: var(--border-width-100) dashed var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-s);
+}
+
+.image-block .image-block-hint {
+  margin: var(--space-200) 0 0;
+  padding: var(--space-300) var(--space-400);
+  border: var(--border-width-100) dashed var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-s);
+}
+
+/* in a Full Width section: the page gutter, as the default content this block proxies (KB-D-087);
+   :where() keeps the Additional tab padding classes winning */
+:where(main > .section:not(.fixed-width) > div) > .image-block {
+  padding-inline: var(--page-gutter);
+}

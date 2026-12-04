@@ -4,6 +4,7 @@
  */
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
+import { uniqueId } from '../../utils/ids.js';
 
 /**
  * loads and decorates the block
@@ -20,6 +21,9 @@ export default async function decorate(block) {
     if (placeholder) row.replaceWith(placeholder);
     else row.remove();
   });
+  // one item open at a time: the items share a <details name> (exclusive accordion), one group
+  // per block, so opening an item closes the others of this block only
+  const group = uniqueId('accordion');
   rows.filter((row) => !unnamed.includes(row)).forEach((row) => {
     const [label, body] = row.children;
     const summary = document.createElement('summary');
@@ -32,6 +36,7 @@ export default async function decorate(block) {
     const details = document.createElement('details');
     moveInstrumentation(row, details);
     details.className = 'accordion-item';
+    details.name = group;
     details.append(summary, panel);
     row.replaceWith(details);
   });

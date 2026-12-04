@@ -27,12 +27,13 @@ module.exports = {
       section: 9,
       // container sections: their Additional tab is container* section fields (data attributes)
       tabs: 21,
-      'gen-carousel': 18,
+      'gen-carousel': 20,
       'columns-container': 22,
       'table-list': 10,
       'table-list-card': 6,
-      // List Item: CTA style, Title size, Title colour, Description colour
-      'list-item': 23,
+      // List Item: CTA style, Title size, Title colour, Description colour and the Card hover
+      // effect (KB-D-081)
+      'list-item': 24,
       // Card: CTA 1 / CTA 2 (link, style, new tab) and Title size
       card: 23,
       'table-col-5': 5,
