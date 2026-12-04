@@ -18,7 +18,7 @@
     --image-collage-button-color: var(--slate-100); /* #f3f3f3 */
     --image-collage-button-bg: rgb(12 12 13 / 90%);
     --image-collage-button-border: var(--color-border-on-neutral); /* #f3f3f3 */
-    --image-collage-parallax-max: 4rem; /* each way, for a parallax depth of 1 */
+    --image-collage-parallax-range: 4rem; /* the prototype's --parallax-range */
 
     /* Description size: the design's Body Large and Body styles (this block only) */
     --image-collage-body-large-size: 1.125rem; /* 18px */
@@ -386,24 +386,25 @@
 }
 
 /*
- * Image animation (image-collage.js imageanimation; still by default):
- * - images-float (Enable animation): the zig-zag float, odd images up while even ones go down
+ * Image animation (image-collage.js imageanimation; still by default), as the prototype:
+ * - images-float (Enable animation): the float, every image up and down by
+ *   0.25rem + 0.5rem x depth (4px + 8px x depth), its own duration and delay, alternate
  * - images-zigzag-parallax: the float, and the parallax on scroll
  * - images-parallax: only the parallax on scroll
- * The float moves `transform`, the parallax `translate`, so the two add up. The parallax is a
- * scroll-driven animation on the block's view timeline (no script): from the block entering the
- * viewport to it leaving, each image moves from its depth below its Figma position to its depth
- * above it, at its Figma position when the block is centred. Its depth is a share (0 to 1) of
- * --image-collage-parallax-max (4rem each way): 0.9 moves 3.6rem, 0.1 moves 0.4rem. Without
- * scroll-driven animations (Firefox) there is no parallax: decorative, so no fallback.
+ * The parallax: image-collage.js writes the block's progress through the viewport as
+ * --parallax-progress (-1 entering from the bottom, 0 centred, 1 leaving through the top) and
+ * each image moves by progress x --image-collage-parallax-range x (1 - 2 x depth): images
+ * deeper than 0.5 one way, shallower ones the other way, depth 0.5 not at all.
+ * Individual transform properties, so the effects add up: the float on `transform`, the parallax
+ * on `translate`, the depth look on `scale`.
  * Defined for no motion preference only: reduced motion moves nothing. Universal Editor edit
  * mode moves nothing either (end of file); images-paused (the pause / play button) stops both.
  */
 
 /*
  * Per image (the design's image inventory and animation settings; the image of the design in
- * the comment, authored as the Collage image items in this order): the parallax depth (share of
- * --image-collage-parallax-max), the float's duration and its start in its cycle, and the image's
+ * the comment, authored as the Collage image items in this order): the depth (0 to 1: the float's
+ * distance, the parallax's direction and distance, the depth look), the float's duration and its start in its cycle, and the image's
  * position in Zig-zag animation + parallax movement (% of the whole block: left, top, width,
  * height; the other modes keep the slot positions below)
  */
@@ -507,12 +508,12 @@
     /* career-09.png */
     --image-collage-depth: 0.85;
     --image-collage-duration: 12.6s;
-    --image-collage-delay: -4.4s;
+    --image-collage-delay: 0s;
     --image-collage-layer: 9;
     --image-collage-left: 77%;
     --image-collage-top: 68%;
     --image-collage-width: 18%;
-    --image-collage-height: 28%;
+    --image-collage-height: 17.625rem; /* 282px */
 }
 
 /*
@@ -627,79 +628,36 @@
     filter: blur(calc((1 - var(--image-collage-depth)) * 0.25rem));
 }
 
-@keyframes image-collage-zig {
-    0%,
-    100% {
-        transform: translate3d(0, -0.5rem, 0);
-    }
-
-    50% {
-        transform: translate3d(0, 0.5rem, 0);
-    }
-}
-
-@keyframes image-collage-zag {
-    0%,
-    100% {
-        transform: translate3d(0, 0.5rem, 0);
-    }
-
-    50% {
-        transform: translate3d(0, -0.5rem, 0);
-    }
-}
-
-@keyframes image-collage-parallax {
+/* the prototype's career-float (4px + 8px x depth, in rem) */
+@keyframes image-collage-float {
     from {
-        translate: 0 calc(var(--image-collage-depth) * var(--image-collage-parallax-max));
+        transform: translateY(calc(-0.25rem - 0.5rem * var(--image-collage-depth, 0.5)));
     }
 
     to {
-        translate: 0 calc(-1 * var(--image-collage-depth) * var(--image-collage-parallax-max));
+        transform: translateY(calc(0.25rem + 0.5rem * var(--image-collage-depth, 0.5)));
     }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    /* Enable animation, and the float of Zig-zag + parallax where there is no parallax */
+    /* the float: Enable animation and Zig-zag + parallax */
     .image-collage:is(.images-float, .images-zigzag-parallax) .image-collage-item {
         will-change: transform;
+        animation:
+            image-collage-float var(--image-collage-duration, 11s) ease-in-out
+            var(--image-collage-delay, 0s) infinite alternate;
     }
 
-    .image-collage:is(.images-float, .images-zigzag-parallax) .image-collage-item:nth-child(odd) {
-        animation: image-collage-zig var(--image-collage-duration) ease-in-out var(--image-collage-delay) infinite;
+    /* the parallax: Parallax movement and Zig-zag + parallax (--parallax-progress: image-collage.js) */
+    .image-collage:is(.images-parallax, .images-zigzag-parallax) .image-collage-item {
+        translate: 0 calc(
+            var(--parallax-progress, 0)
+            * var(--image-collage-parallax-range)
+            * (1 - 2 * var(--image-collage-depth, 0.5))
+        );
     }
 
-    .image-collage:is(.images-float, .images-zigzag-parallax) .image-collage-item:nth-child(even) {
-        animation: image-collage-zag var(--image-collage-duration) ease-in-out var(--image-collage-delay) infinite;
-    }
-
-    /* the parallax: animation-timeline after the shorthand, which would reset it */
-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
-        .image-collage:is(.images-parallax, .images-zigzag-parallax) {
-            view-timeline: --image-collage;
-        }
-
-        .image-collage.images-parallax .image-collage-item {
-            animation: image-collage-parallax linear both;
-            animation-timeline: --image-collage;
-        }
-
-        .image-collage.images-zigzag-parallax .image-collage-item:nth-child(odd) {
-            animation:
-                image-collage-zig var(--image-collage-duration) ease-in-out var(--image-collage-delay) infinite,
-                image-collage-parallax linear both;
-            animation-timeline: auto, --image-collage;
-        }
-
-        .image-collage.images-zigzag-parallax .image-collage-item:nth-child(even) {
-            animation:
-                image-collage-zag var(--image-collage-duration) ease-in-out var(--image-collage-delay) infinite,
-                image-collage-parallax linear both;
-            animation-timeline: auto, --image-collage;
-        }
-    }
-
-    /* the pause / play button: everything stops where it is (more specific than the shorthands) */
+    /* the pause / play button: the float stops where it is (image-collage.js stops the parallax) */
     .image-collage.images-paused:is(.images-float, .images-zigzag-parallax) .image-collage-item:nth-child(n) {
         animation-play-state: paused;
     }
@@ -1406,6 +1364,7 @@
  * Image animation rules and after them
  */
 .adobe-ue-edit .image-collage .image-collage-item:nth-child(n) {
+    translate: none;
     animation: none;
     will-change: auto;
 }

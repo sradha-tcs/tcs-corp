@@ -272,11 +272,11 @@ Image animation (Style tab, `imageAnimation`) sets how the collage images move, 
 | Option | Value / class | The images |
 | --- | --- | --- |
 | Disable animation (default) | `""` | Stay at their positions (blocks authored before the option was added too) |
-| Enable animation | `images-float` | Float up and down in a zig-zag (odd images up while even ones go down, each image at its own duration and delay, see below), with a pause / play button |
+| Enable animation | `images-float` | Float up and down (the prototype's career-float): each image by ±(0.25rem + 0.5rem × depth), 4.8px to 11.2px, at its own duration and delay (see below), `alternate` (one duration each way), ease-in-out, for ever; with a pause / play button |
 | Zig-zag animation + parallax movement | `images-zigzag-parallax` | The float, and the parallax; with a pause / play button |
-| Parallax movement | `images-parallax` | Move at different speeds as the page scrolls past the block: from their depth (a share of 4rem, see below) below their position to it above, at their Figma position when the block is centred in the viewport; no button |
+| Parallax movement | `images-parallax` | Move with the scroll around depth 0.5: `translate: 0 calc(progress × 4rem × (1 − 2 × depth))`, so images shallower than 0.5 move one way, deeper ones the other way, depth 0.5 not at all (up to ±3.2rem for depth 0.1 / 0.9); at their positions when the block is centred in the viewport; no button |
 
-The timing of each image follows the design's image inventory (`image-collage.css`, the `:nth-child(1)` to `(9)` rules: `--image-collage-depth`, `--image-collage-duration`, `--image-collage-delay`). The settings belong to the slot, not to the file: the first Collage image item gets slot 1's, whatever image it shows. The parallax depth is a share of `--image-collage-parallax-max` (4rem each way, on the block): 0.90 moves 3.6rem (57.6px) up and down, 0.10 moves 0.4rem (6.4px). Author the Collage image items in this order to match the design:
+The timing of each image follows the design's image inventory (`image-collage.css`, the `:nth-child(1)` to `(9)` rules: `--image-collage-depth`, `--image-collage-duration`, `--image-collage-delay`). The settings belong to the slot, not to the file: the first Collage image item gets slot 1's, whatever image it shows. The depth sets the float's distance, the parallax's direction and distance and the depth look. Author the Collage image items in this order to match the design:
 
 | Slot | Image of the design | Parallax depth | Float duration | Delay |
 | --- | --- | --- | --- | --- |
@@ -288,9 +288,9 @@ The timing of each image follows the design's image inventory (`image-collage.cs
 | 6 | career-02.png | 0.35 | 12.5s | -4.5s |
 | 7 | career-03.png | 0.60 | 9.2s | -6.8s |
 | 8 | career-08.png | 0.15 | 10.9s | -2.1s |
-| 9 | career-09.png | 0.85 | 12.6s | -4.4s |
+| 9 | career-09.png | 0.85 | 12.6s | 0s |
 
-The parallax needs CSS scroll-driven animations (Chrome, Edge, Safari 26+): Firefox shows the images still (Parallax) or floating only (Zig-zag + parallax). Unknown values are ignored (still).
+**The parallax (the prototype's).** `image-collage.js` writes the block's progress through the viewport as `--parallax-progress` on the block (`sectionProgress`, `utils/viewport.js`: -1 when it enters from the bottom, 0 when its centre and the viewport's align, 1 when it leaves through the top, 4 decimals); `image-collage.css` moves each image by `progress × --image-collage-parallax-range (4rem) × (1 − 2 × depth)`. The script listens to scroll and resize only while the block is on screen (`watchVisibility`), reads the block's box once per animation frame (never while decorating) and writes only a changed value; it doesn't run for reduced motion and stops while paused. It works in every browser. The effects use the individual transform properties so they add up: the float `transform`, the parallax `translate`, the depth look `scale`. Unknown values are ignored (still).
 
 **Positions (Zig-zag animation + parallax movement only).** In this mode the 9 images are placed at the design's positions, in % of the whole block at every width (the image layer covers the block; the other modes keep the slot positions of their 64rem composition), each image filling and cropping its box (`object-fit: cover`); the float, the parallax and the depth look move and scale them from there:
 
@@ -377,7 +377,7 @@ Expected result: a dark block with the H2 and the description centred, the two C
 - The title is a real heading of the authored level; Title hidden keeps it for screen readers.
 - CTAs opening a new tab announce it (`opensInNewTab` placeholder, `announceNewTab` through `decorateButton`).
 - CTAs show the same state on hover and on keyboard focus (`:is(:hover, :focus-visible)`), with the site focus outline (`--color-border-brand`, 4.1:1 on the navy block): a default CTA turns white with dark text (`--color-bg-default`, `--color-text-neutral`: 13.2:1), Background White light grey (`--color-bg-default-hover`: 12.1:1), Background Blue a navy fill with its blue border (`--color-bg-brand-hover`: 18.3:1), Background Translucent brighter (25% white: 8.3:1 on navy). The colours fade with the site's button transition.
-- Image animation Enable and Zig-zag + parallax float the images on their own for ever, so the block has a pause / play button (WCAG 2.2.2; `createAnimationToggle` of `decorators/animation-decorator.js`, the site's secondary icon button, 2.75rem, labels `pauseAnimation` / `playAnimation`) after the CTAs in the tab order, in the bottom right corner on the block's colour; it stops the float and the parallax where they are. Parallax alone moves only while the visitor scrolls (no button).
+- Image animation Enable and Zig-zag + parallax float the images on their own for ever, so the block has a pause / play button (WCAG 2.2.2; `createAnimationToggle` of `decorators/animation-decorator.js`, the site's secondary icon button, 2.75rem, labels `pauseAnimation` / `playAnimation`) after the CTAs in the tab order, in the bottom right corner on the block's colour; it stops the float and the parallax where they are (the parallax catches up with the scroll when they play again). Parallax alone moves only while the visitor scrolls (no button).
 - A Background image lies under a dark overlay with light description text: calculated over a white image, the worst case, the title is 8.5:1 and the description 7.0:1 or more (WCAG 1.4.3). It is decorative without alt text (`aria-hidden`, `alt=""`) and announced with it.
 - The depth look (Zig-zag + parallax) blurs and dims only the decorative collage images, never the text.
 - The Texture image is decorative (`aria-hidden`, `alt=""`) and at 6% opacity doesn't lower the text contrast noticeably. The eyebrow is a paragraph above the heading (not a heading itself), in the description's colour (7.4:1 on Dark, 6.9:1 on Navy).
@@ -428,6 +428,8 @@ blocks/image-collage/
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `image-collage.js`: { NEW_WINDOW, linkOf } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `image-collage.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `image-collage.js`: { isOn, isOnByDefault, normalizeKey, optionOf as option, readProperties, textOf, } |
+| [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `image-collage.js`: { prefersReducedMotion } |
+| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop), `sectionProgress` (a section's progress through the viewport: -1 entering from the bottom, 0 centred, 1 leaving th | `image-collage.js`: { sectionProgress, watchVisibility } |
 
 <!-- END GENERATED: files -->
 
@@ -501,7 +503,7 @@ blocks/image-collage/
 | IC-QA-07 | Long CTA label | A 30-character label | The button grows; the label isn't cut off |
 | IC-QA-08 | Viewports | 375 / 768 / 1024 / 1440px | Layouts as in Responsive Behavior |
 | IC-QA-09 | Reduced motion | `prefers-reduced-motion: reduce`, any Image animation | The images don't move; no pause / play button |
-| IC-QA-10 | Image animation | Disable / Enable / Zig-zag + parallax / Parallax | Still / zig-zag float with the button / float and parallax with the button / parallax only (Chrome, Edge, Safari 26+; still in Firefox), the images at their Figma positions when the block is centred |
+| IC-QA-10 | Image animation | Disable / Enable / Zig-zag + parallax / Parallax | Still / float with the button / float and parallax with the button / parallax only, the images at their positions when the block is centred; depth 0.5 (image 4) doesn't move with the scroll, images 5 (0.1) and 3 (0.9) move in opposite directions |
 | IC-QA-11 | Pause / play | Enable, click the button or Tab to it and press Enter | The images stop where they are, the label becomes Play animation; again: they move, Pause animation |
 
 ## Troubleshooting
@@ -516,7 +518,7 @@ blocks/image-collage/
 - A Background image is one more large image: it loads first only when the block opens the page (it is then the LCP candidate), else lazily. The depth look's blur is drawn once per image layer; the float and the parallax move the layers without redrawing it.
 - Up to nine images per block: keep them small (they are shown at most a few hundred pixels wide) and use AEM Assets renditions.
 - In the first section the block can hold the Largest Contentful Paint; prefer it below the fold.
-- The float runs on `transform` and the parallax on `translate` (compositor-only properties); the parallax is a CSS scroll-driven animation on the block's view timeline (`view-timeline: --image-collage`), with no scroll listener or script. `will-change` is set only while the images float. The pause / play button adds `decorators/animation-decorator.js` and `icon-button-decorator.js` to the block's modules (the Lottie player itself loads only for Lottie animations).
+- The float runs on `transform` and the parallax on `translate` (compositor-only properties); the parallax's progress comes from a small script (`sectionProgress`): passive scroll and resize listeners only while the block is on screen, one `getBoundingClientRect()` per animation frame, the custom property written only when it changes (measured: no reads while the block is off screen). `will-change` is set only while the images float. The pause / play button adds `decorators/animation-decorator.js` and `icon-button-decorator.js` to the block's modules (the Lottie player itself loads only for Lottie animations).
 
 ## Security and Privacy
 
@@ -532,7 +534,7 @@ Authored content only. No external HTML is injected, no personal data is read or
 - The Teaser's Layout Image collage offers the same design (KB-D-063, Proposed).
 - The block's colours, spacing, button padding / border / radius and line heights use the global tokens (`--color-*`, `--slate-*`, `--space-*`, `--border-width-100`, `--radius-full`, `--radius-xl`, `--body-line-height`); constant tokens only, none that the dark Section theme changes, so the block keeps its own dark look in any section. Still block-specific: the description grey `#9e9fa3` (no global token), the title and description font sizes (the global type tokens switch at 900px, the block at 641 / 1024px), the 14px CTA text and 3rem CTA height (the global button is 16px / 3.125rem), the title line height 1.2, the rectangle CTA corner and the breakpoints (KB-D-080).
 - The block's breakpoints (640 / 1024px, KB-D-080, Proposed) differ from the site's (600 / 900 / 1200px): from 1024px to 1199px the block is in its desktop layout while the header and other blocks are in their tablet layout. The desktop photo sizes are those of the 1440px frame: from 1024px to about 1175px slots 3 and 7 are moved further left than in Figma (more of them is cropped at the block's edge) so they don't reach behind the text.
-- Image animation's parallax needs CSS scroll-driven animations: no parallax in Firefox (decorative, so no script fallback). The pause / play button stops the parallax too (it stays where it was until the images play again).
+- The pause / play button stops the parallax too (it stays where it was and catches up with the scroll when the images play again). The parallax range (4rem) isn't given by the prototype: it was chosen with the user.
 - Since the Image animation option, Image Collages without a value (all those authored before) are still: authors choose Enable animation to keep the float they had.
 
 ## Related Documentation
@@ -568,3 +570,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | CTA text 14px (0.875rem) at every width (was 12px on mobile, 14px on tablet, 16px on desktop); eyebrow 12px (0.75rem) at every width (was 16px, 18px from 900px); letter-spacing from the new sizes | feature/image-collage | 3 December 2026 |
 | Not recorded | Synced with the global styles, no visual change (375 computed values per width identical at 390, 641, 1024, 1280 and 1440px, 8 variations): colours, spacing, CTA padding / border / radius, photo radius and description line height from the global tokens; title and description letter-spacing in rem from their font size (was em) | feature/image-collage | 3 December 2026 |
 | Not recorded | Depth look of Zig-zag animation + parallax movement as the design's career photos: opacity 0.35 + 0.55 x depth (instead of the slot's Figma opacity) and blur 4px x (1 - depth) (was blur 2px x (1 - depth) with a brightness filter); measured equal to the design's 9 values at 1440px | feature/image-collage | 4 December 2026 |
+| Not recorded | Image animation as the prototype: the float (career-float) moves every image by ±(4px + 8px × depth), alternate (was ±0.5rem, odd and even images opposite, one cycle per duration); the parallax from the block's progress through the viewport (`sectionProgress` in `utils/viewport.js`, `--parallax-progress`) × 4rem × (1 − 2 × depth), opposing around depth 0.5, in every browser (was a CSS scroll-driven animation, depth × 4rem in one direction, not in Firefox); image 9: 282px high and delay 0s | feature/image-collage | 4 December 2026 |

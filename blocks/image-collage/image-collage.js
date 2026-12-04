@@ -21,6 +21,8 @@ import {
   readProperties,
   textOf,
 } from '../../utils/properties.js';
+import { prefersReducedMotion } from '../../utils/environment.js';
+import { sectionProgress, watchVisibility } from '../../utils/viewport.js';
 
 const COLLAGE_IMAGE_LIMIT = 9;
 
@@ -84,6 +86,62 @@ const FLOATING = [
   'images-float',
   'images-zigzag-parallax',
 ];
+
+/** the Image animation values with the scroll parallax */
+const PARALLAX = [
+  'images-parallax',
+  'images-zigzag-parallax',
+];
+
+/**
+ * The scroll parallax: the block's progress through the viewport (sectionProgress: -1 entering
+ * from the bottom, 0 centred, 1 leaving through the top) as --parallax-progress on the block,
+ * which image-collage.css turns into each image's translate. Only while the block is on screen,
+ * one read of its box per animation frame after a scroll or resize (no layout read while
+ * decorating), written only when it changes; not while paused, not for reduced motion.
+ *
+ * @param {Element} block Block element
+ * @returns {Function|null} schedules an update (after the images play again)
+ */
+function followParallax(block) {
+  if (prefersReducedMotion()) return null;
+
+  let frame = 0;
+  let last = '';
+
+  const update = () => {
+    frame = 0;
+
+    if (block.classList.contains('images-paused')) return;
+
+    const progress = sectionProgress(
+      block.getBoundingClientRect(),
+      window.innerHeight,
+    ).toFixed(4);
+
+    if (progress !== last) {
+      last = progress;
+      block.style.setProperty('--parallax-progress', progress);
+    }
+  };
+
+  const schedule = () => {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  };
+
+  watchVisibility(block, (visible) => {
+    if (visible) {
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      schedule();
+    } else {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    }
+  });
+
+  return schedule;
+}
 
 /**
  * Returns an authored CSS class when the value is allowed.
@@ -583,9 +641,14 @@ export default async function decorate(block) {
   // aria-hidden image layer; image-collage.css hides it where nothing moves (reduced motion,
   // Universal Editor edit mode)
   block.classList.remove('images-paused');
+  const parallax = collage && PARALLAX.some((name) => block.classList.contains(name))
+    ? followParallax(block)
+    : null;
   const toggle = collage && FLOATING.some((name) => block.classList.contains(name))
     ? createAnimationToggle({ paused: false }, (paused) => {
       block.classList.toggle('images-paused', paused);
+      // the parallax catches up with the scroll position when the images play again
+      if (!paused) parallax?.();
     })
     : null;
   toggle?.classList.add('image-collage-toggle');
