@@ -1,6 +1,6 @@
 # Canvas answers page
 
-The search capability of the Conversation Canvas (blocks/conversation-canvas): a question asked in any Canvas bar opens the answers page, which answers it as a conversation. There is **no AI model yet**: a dummy model answers from `data/canvas-answers.json`, and the related content is the site's own pages (the query index). A code page, `canvas.html` at the root of the code (like `404.html`), outside the content tree. Proposed in KB-D-094 (docs/handover/knowledge-base/decision-log.md).
+The search capability of the Conversation Canvas (blocks/conversation-canvas): a question asked in any Canvas bar opens the answers page, which answers it as a conversation. There is **no AI model yet**: a dummy model answers from `data/canvas-answers.json`, and the related content is the site's own pages (the query index). A code page, `canvas.html` at the root of the code (like `404.html`), outside the content tree. Proposed in KB-D-095 (docs/handover/knowledge-base/decision-log.md).
 
 ## How it works
 

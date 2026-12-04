@@ -298,8 +298,7 @@
     "id": "teaser",
     "components": [
       "teaser-link",
-      "teaser-stat",
-      "teaser-collage-image"
+      "teaser-stat"
     ]
   },
   {

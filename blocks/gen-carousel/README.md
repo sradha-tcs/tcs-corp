@@ -17,6 +17,8 @@ The Gen Carousel shows a sequence of slides one at a time, with previous / next 
 
 **User experience.** One slide is visible at a time. With two or more slides, controls appear below the slides: a pause / play button (Auto modes), previous and next arrows (Manual modes) and one dot per slide (the current one a wide brand pill). Slides can be swiped or scrolled (except in Auto-only mode). Autoplay pauses while the pointer is over the slides, while keyboard focus is inside the carousel, when it is mostly off screen and when the browser tab is hidden.
 
+**Header.** Optional **Title** (with its **Heading type**, H2 by default), **Description** (rich text) and a **CTA** (CTA link, CTA text, CTA style: Text link with an arrow, Primary or Secondary button) at the top of the Content tab render a header above the slides: the title and description on the left, the CTA on the right in line with the title (stacked below 900px). Nothing is shown when none of them is authored. The title also names the carousel region when no Accessible name is set.
+
 **Arrows.** **Navigation arrow style** places the previous / next arrows: Default (white circles with chevrons on the left and right edges of the slides), None (dots only), Inline with Dots (in the bar, as carousels authored before the field), Top-Right Header Arrows (long-tail arrows above the slides), Outside Edge Bold Chevrons (outside the slide track) or Minimal Outline Triangles (on the slide edges). The bar with the pause / play button (Auto modes) and the dots is below the slides. **Arrow navigation style** (below it) sets the arrows instead when it isn't Default: Overlay Circle Chevrons (royal blue circles on the slide edges, greyed out at the first and last slide), Inline with Dots, Top-Right Header Arrows or Outside Edge Bold Chevrons; the dots and the pause button stay.
 
 **Style Sticky Scroll Teaser.** An optional Style (`gen-carousel-sticky-scroll`). On desktop (1024px and wider) the carousel is pinned below the header while the page scrolls through it: each slide takes 60% of the viewport height of scrolling, scrolling up goes back through the slides, and after the last slide the page scrolls on to the next block. The dots and the Manual previous / next buttons stay in step with the scroll (they scroll the page to the slide). On tablet and mobile, for reduced motion, in Universal Editor (edit and preview) and when hidden it is the standard carousel. Style Default is unchanged: it never pins.
@@ -99,12 +101,16 @@ Purpose:
 The Content tab of the Gen Carousel properties in Universal Editor, with the fields of the table "Content tab — Gen Carousel" in Authorable Fields below.
 
 Annotations:
-A = Style
-B = Navigation
-C = Navigation arrow style
-D = Arrow navigation style
-E = Accessible name
-F = Autoplay interval (seconds)
+A = Title
+B = Heading type
+C = Description
+D = CTA link
+E = CTA text
+F = CTA style
+G = Style
+H = Navigation
+I = Navigation arrow style
+J = Arrow navigation style
 ```
 
 ```text
@@ -209,7 +215,7 @@ B = Slide 2 shown
 ## For Content Authors
 
 1. **Add the section.** In Universal Editor select the page (main) in the content tree, choose **Add (+)** and pick **Gen Carousel**. It is offered only at the page level, like a Section. A new carousel stores Style Default, Navigation Manual and Autoplay interval 5.
-2. **Open its properties.** Select the Gen Carousel; the panel shows **Content** and **Additional**.
+2. **Open its properties.** Select the Gen Carousel; the panel shows **Content** and **Additional**. Optionally fill in the header at the top of the Content tab: **Title**, **Heading type**, **Description**, **CTA link**, **CTA text** and **CTA style**.
 3. **Choose the navigation (Content tab).** **Navigation**: Manual (arrows, dots, swipe), Auto (autoplay with a pause button and dots) or Manual and Auto (both). Below it, **Navigation arrow style** and **Arrow navigation style** (both shown unless Navigation is Auto; the second wins when it isn't Default). With Auto or Manual and Auto, set **Autoplay interval (seconds)** (2 to 30). Enter an **Accessible name** that describes the slides, e.g. "Customer stories" (default "Carousel").
 4. **Add slides.** Select the Gen Carousel, choose **Add (+)** and pick **Hero** or **Teaser**; author each one as usual (see their documentation). Every block becomes one slide, in content tree order; drag to reorder.
 5. **Style (Content tab).** Default is the standard carousel. **Sticky Scroll Teaser** pins the carousel on desktop while scrolling moves through the slides (see Variations); it doesn't play in the editor, so check it on aem.page at desktop width.
@@ -234,6 +240,12 @@ Stored on a new component (definition template): `style` = `"gen-carousel-sectio
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Title | `title` | text | No | — | — | The heading of the carousel, e.g. Feature card carousel. | — |
+| Heading type | `headingLevel` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | — | — |
+| Description | `description` | richtext | No | — | — | Shown below the title. | — |
+| CTA link | `ctaLink` | aem-content | No | — | — | The page or URL the call to action opens. | — |
+| CTA text | `ctaLabel` | text | No | — | — | The label of the call to action, e.g. View all. | — |
+| CTA style | `ctaStyle` | select | No | `text-link` | Text link (`text-link`), Primary button (`primary`), Secondary button (`secondary`) | — | — |
 | Style | `style` | select | No | `gen-carousel-section` | Default (`gen-carousel-section`), Sticky Scroll Teaser (`gen-carousel-sticky-scroll`) | Default: the standard carousel. Sticky Scroll Teaser: on desktop the carousel stays pinned below the header while scrolling moves through its slides (back when scrolling up), then the page scrolls on; on tablet and mobile, in the editor and for reduced motion it is the standard carousel. | gen-carousel-section |
 | Navigation | `carouselNavigation` | select | No | `manual` | Manual (`manual`), Auto (`auto`), Manual and Auto (`manual-auto`) | Manual: previous / next buttons, dots and swipe. Auto: slides advance on their own, with a pause button. Manual and Auto: both. | manual-auto |
 | Navigation arrow style | `arrowStyle` | select | No | `default` | ‹ › Default (Overlay Circle Chevrons) (`default`), • • • None (Dots Only) (`arrows-none`), ‹ • • • › Inline with Dots (`arrows-inline-dots`), ← → Top-Right Header Arrows (`arrows-top-right`), ❮ ❯ Outside Edge Bold Chevrons (`arrows-outside`), ◁ ▷ Minimal Outline Triangles (`arrows-triangle`) | How the previous / next arrows look and where they sit (Manual and Manual and Auto). Carousels authored before this field keep their arrows inline with the dots. Shown when `carouselNavigation` is not `auto`. | — |
@@ -267,6 +279,7 @@ Notes on the significant fields:
 - **Navigation.** Delivered as the section's `data-carouselnavigation` and put on the carousel block as a class (`manual`, `auto`, `manual-auto`); anything else is read as Manual. Accessibility: Manual modes add the arrows and the ArrowLeft / ArrowRight keys; Auto modes add the pause / play button (WCAG 2.2.2). Data layer: the controls carry `data-cmp-interaction`.
 - **Navigation arrow style.** Delivered as `data-arrowstyle`; `buildCarouselSections` puts it on the block as a class (`default` becomes `arrows-default`; `arrows-none`, `arrows-inline-dots`, `arrows-top-right`, `arrows-outside`, `arrows-triangle` as they are). Read by `readArrowStyle` (`gen-carousel-controls.js`); without a value (carousels authored before the field) or with an unknown one the arrows stay inline with the dots, as before. Shown only when Navigation isn't Auto (Auto has no arrows). A new carousel stores Default (definition template); carousels authored before keep no value, so the dialog may show Default while the carousel keeps its inline arrows until a style is chosen.
 - **Arrow navigation style.** Delivered as `data-arrownavigationstyle`; when it isn't Default, `buildCarouselSections` puts its value on the block as the modifier class (`arrows-overlay-circle`, `arrows-inline-dots`, `arrows-top-right`, `arrows-outside`) instead of the Navigation arrow style's; Default (and no value) leaves the Navigation arrow style. Overlay Circle Chevrons is `ARROW_STYLES['arrows-overlay-circle']`: placed like Default, primary (royal blue `--color-bg-brand`, white chevron), `top: 50%` with `translateY(-50%)`, no wrap-around (`loop: false`): at the first / last slide the arrow is `aria-disabled` (still focusable), `rgb(255 255 255 / 75%)` with a dark chevron (`--color-icon-default`); the dots and pause / play stay. A new carousel stores Default.
+- **Header fields.** Title (`title`), Heading type (`headingLevel`), Description (`description`, rich text), CTA link (`ctaLink`), CTA text (`ctaLabel`) and CTA style (`ctaStyle`) are delivered as the section's `data-title`, `data-headinglevel`, `data-description`, `data-ctalink`, `data-ctalabel`, `data-ctastyle`; `buildCarouselSections` copies them to the block and `gen-carousel.js` builds `.gen-carousel-intro` from them (`readIntro`, `gen-carousel-intro.js`) and removes the attributes. Heading type and CTA text use `headingLevel` and `ctaLabel` because names ending in Type / Text fold into another field (AEM delivery rules, lint rule `xwalk/no-orphan-collapsible-fields`; KB-D-094). Heading type: H1 to H6, H2 when missing or unknown. The Description's HTML is parsed in an inert document and rebuilt with the formatting tags only (paragraphs, lists, bold, italic, underline, sub / superscript, line breaks, links with a safe href); script and style content is dropped. CTA link: a safe URL; an AEM path becomes its published path outside AEM author; the CTA needs a link, and without CTA text it reads "View all" (placeholder `viewAll`). CTA style: Text link (`link-button`, chevron), Primary or Secondary button (`createButton`); Text link when missing or unknown. The region is labelled by the title (`aria-labelledby`) when no Accessible name is authored; an authored Accessible name still wins.
 - **Accessible name.** Delivered as `data-carouselarialabel`; becomes the region's `aria-label` (else the placeholder `carousel`, "Carousel").
 - **Autoplay interval (seconds).** The model limits it to 2–30; the code reads `data-interval`, uses 5 when missing or invalid and at least 2 seconds.
 - **Legacy mapping.** None for the carousel fields.
@@ -579,6 +592,7 @@ blocks/gen-carousel/
 ├── README.md
 ├── _gen-carousel.json
 ├── gen-carousel-controls.js
+├── gen-carousel-intro.js
 ├── gen-carousel-scroll.js
 ├── gen-carousel.css
 └── gen-carousel.js
@@ -586,12 +600,15 @@ blocks/gen-carousel/
 
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
-| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `gen-carousel.js`: { decorateButton } |
+| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `gen-carousel-intro.js`: { isSafeUrl } |
+| [`utils/site.js`](../../utils/site.js) | `LOCALES`, `DEFAULT_LOCALE`, `getLocale`, `indexRoot`, `REVIEW_ROOTS` and `REVIEW_SHEETS` (the three review roots, KB-D-068: /language-master/en for testing, /language-masters/en the language master, /design-block-master | `gen-carousel-intro.js`: { toPublishedPath } |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `gen-carousel.js`: { createButton, decorateButton } |
 | [`decorators/icon-button-decorator.js`](../../decorators/icon-button-decorator.js) | `createIconButton` | `gen-carousel.js`: { createIconButton } |
 | [`utils/analytics.js`](../../utils/analytics.js) | `pushToDataLayer`, `pushComponents`, `pushComponentEvent` (Adobe Client Data Layer, Core Components schema; never throws); since KB-D-074 `pushDataLayerEvent`, `createDataLayerEvent`, `generateEventId`, `sanitizeDataLaye | `gen-carousel.js`: { pushComponentEvent } |
-| [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `gen-carousel.js`: { isEditing, isInEditor, prefersReducedMotion, scrollBehavior, } |
+| [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `gen-carousel.js`: { isAuthor, isEditing, isInEditor, prefersReducedMotion, scrollBehavior, } |
+| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `gen-carousel.js`: { isSafeUrl } |
 | [`utils/media.js`](../../utils/media.js) | `isYoutube`, `isVimeo`, `isAnimation`, `isVideoFile` (a video file URL: .mp4, .webm, .ogv, .mov, .m4v), `youtubeEmbedUrl`, `vimeoEmbedUrl`, `videoType`, `deliveryAsset` (reads a Dynamic Media with OpenAPI delivery URL of | `gen-carousel.js`: { pauseMedia } |
-| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop) | `gen-carousel.js`: { watchVisibility } |
+| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop), `sectionProgress` (a section's progress through the viewport: -1 entering from the bottom, 0 centred, 1 leaving th | `gen-carousel.js`: { watchVisibility } |
 | [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `gen-carousel.js`: { uniqueId } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `gen-carousel.js`: { getPlaceholders } |
 
@@ -710,6 +727,8 @@ graph LR
 | GEN-CAROUSEL-QA-20 | Sticky Scroll Teaser, Auto | Navigation Auto at 1440px, then 900px | No autoplay and no pause button while pinned; autoplay and the button at 900px |
 | GEN-CAROUSEL-QA-22 | Arrow styles | Manual, each Navigation arrow style | Arrows where the style says; previous / next change the slide and wrap; None shows dots only |
 | GEN-CAROUSEL-QA-27 | Arrow navigation style | Navigation arrow style Outside; Arrow navigation style Default, then Overlay Circle Chevrons | Default: outside chevrons; Overlay Circle Chevrons: blue circles on the edges, previous greyed out on slide 1, next on the last slide; clicks there do nothing; dots and pause stay |
+| GEN-CAROUSEL-QA-28 | Header | Title "Feature card carousel" (H2), Description, CTA link + CTA text "View all", CTA style Text link; then Primary, Secondary | Title and description on the left, CTA on the right in line with the title; stacked at 375px; the region is named by the title |
+| GEN-CAROUSEL-QA-29 | No header | None of the header fields | No header; the carousel renders as before |
 | GEN-CAROUSEL-QA-23 | Removed bar position | A carousel authored with Pagination & pause bar position Top | Bar below the slides (the value is ignored) |
 | GEN-CAROUSEL-QA-25 | Existing carousels | A carousel authored before the two fields | Arrows inline with the dots, bar below: unchanged |
 | GEN-CAROUSEL-QA-26 | Arrows on images | Default and Triangles over a dark image | Arrows readable (white backing) |
@@ -786,6 +805,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Style Sticky Scroll Teaser (`gen-carousel-sticky-scroll`): desktop scroll-driven slides in a pinned stage, opt-in; the scroll lock of 3 December 2026 (every carousel) now applies only to this Style; Default unchanged | sradha-tcs PR #305 | 3 December 2026 |
 | Not recorded | Ported from sradha-tcs PR #305 onto the design system: the arrow styles from 641px and the Sticky Scroll Teaser from 1024px (were 600 / 1200px); the controls stay 1rem below the slides | feature/block-changes | 4 December 2026 |
 | Not recorded | Navigation arrow style (`arrowStyle`, six styles) and Pagination & pause bar position (`controlsPosition`, four positions) below Navigation; carousels authored before keep inline arrows and the bar below | Branch Priya | 3 December 2026 |
-| Not recorded | Pagination & pause bar position removed (the bar is below the slides again); Arrow navigation style (`arrowNavigationStyle`: Default, Overlay Circle Chevrons, Inline with Dots, Top-Right Header Arrows, Outside Edge Bold Chevrons) below Navigation arrow style | Branch Priya (local, not committed) | 3 December 2026 |
+| Not recorded | Header above the slides: Title, Heading type (`headingLevel`), Description, CTA link, CTA text (`ctaLabel`), CTA style at the top of the Content tab (KB-D-094) | Branch Priya | 4 December 2026 |
+| Not recorded | Pagination & pause bar position removed (the bar is below the slides again); Arrow navigation style (`arrowNavigationStyle`: Default, Overlay Circle Chevrons, Inline with Dots, Top-Right Header Arrows, Outside Edge Bold Chevrons) below Navigation arrow style | Branch Priya | 3 December 2026 |
 | Not recorded | Style Sticky Scroll Teaser (`gen-carousel-sticky-scroll`): desktop scroll-driven slides in a pinned stage, opt-in; the scroll lock of 3 December 2026 (every carousel) now applies only to this Style; Default unchanged | Branch Priya (local, not committed) | 3 December 2026 |
 | Not recorded | Fix: Style Sticky Scroll Teaser had no effect: `scripts.js` `buildCarouselSections` turned only `gen-carousel-section` sections into carousels and never gave the block `sticky-scroll`. It now accepts both Style classes and adds `sticky-scroll` for Sticky Scroll Teaser; Default unchanged. Unit tests for the scroll rules and the Style wiring (`test/gen-carousel/gen-carousel-scroll.test.mjs`) | Branch feature/sravan | 4 December 2026 |

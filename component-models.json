@@ -13037,6 +13037,88 @@
         "label": "Content"
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title",
+        "description": "The heading of the carousel, e.g. Feature card carousel."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headingLevel",
+        "label": "Heading type",
+        "value": "h2",
+        "options": [
+          {
+            "name": "H1",
+            "value": "h1"
+          },
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          },
+          {
+            "name": "H5",
+            "value": "h5"
+          },
+          {
+            "name": "H6",
+            "value": "h6"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "description",
+        "label": "Description",
+        "description": "Shown below the title."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "ctaLink",
+        "label": "CTA link",
+        "description": "The page or URL the call to action opens."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctaLabel",
+        "label": "CTA text",
+        "description": "The label of the call to action, e.g. View all."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaStyle",
+        "label": "CTA style",
+        "value": "text-link",
+        "options": [
+          {
+            "name": "Text link",
+            "value": "text-link"
+          },
+          {
+            "name": "Primary button",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary button",
+            "value": "secondary"
+          }
+        ]
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "style",
@@ -13914,6 +13996,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         }
@@ -13941,6 +14031,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         }
@@ -13967,11 +14065,23 @@
         ],
         "description": "Default: the Hero Media Path is an image. Lotto: it is a Lottie animation file (.json), played as the hero background. Video: it is a video file (MP4 or WebM), played muted and looping as the hero background.",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -13983,11 +14093,23 @@
         "description": "Default: an image. Lotto: a Lottie animation file (.json). Video: a video file (MP4 or WebM, published with the page).",
         "multi": false,
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -13998,11 +14120,23 @@
         "label": "Hero Image alt text",
         "description": "Leave empty if the image, animation or video is decorative.",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14024,11 +14158,23 @@
         ],
         "description": "Default: the image fills the hero behind the content. Contained image: the image (e.g. an illustration) is shown whole, centered behind the content.",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14054,6 +14200,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         }
@@ -14063,13 +14217,25 @@
         "valueType": "string",
         "name": "content_contentLabel",
         "label": "Content type",
-        "description": "The meta row's content type (e.g. Case study). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
+        "description": "The content type (e.g. Case study, Careers): in the meta row (Article and case study) or above the title (Minimal text). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
         "condition": {
-          "===": [
+          "or": [
             {
-              "var": "classes_variation"
+              "===": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "===": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14116,6 +14282,14 @@
         "label": "Title heading level",
         "description": "Use H1 for the first hero of a page, H2 for the others.",
         "value": "h1",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
         "options": [
           {
             "name": "H1",
@@ -14128,17 +14302,79 @@
         ]
       },
       {
-        "component": "richtext",
+        "component": "select",
         "valueType": "string",
-        "name": "content_description",
-        "label": "Description",
+        "name": "classes_titlesize",
+        "label": "Title size",
+        "description": "The title's size from the site's type styles (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
         "value": "",
         "condition": {
           "!==": [
             {
               "var": "classes_variation"
             },
-            "variation-image-strip"
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "Display 1",
+            "value": "title-size-display-1"
+          },
+          {
+            "name": "Display 2 (default)",
+            "value": ""
+          },
+          {
+            "name": "Display 3",
+            "value": "title-size-display-3"
+          },
+          {
+            "name": "H1",
+            "value": "title-size-heading-1"
+          },
+          {
+            "name": "H2",
+            "value": "title-size-heading-2"
+          },
+          {
+            "name": "H3",
+            "value": "title-size-heading-3"
+          },
+          {
+            "name": "H4",
+            "value": "title-size-heading-4"
+          },
+          {
+            "name": "H5",
+            "value": "title-size-heading-5"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "content_description",
+        "label": "Description",
+        "value": "",
+        "condition": {
+          "and": [
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14148,11 +14384,23 @@
         "label": "CTA List",
         "multi": true,
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
             },
-            "variation-image-strip"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         },
         "fields": [
@@ -14372,6 +14620,10 @@
           {
             "name": "Article and case study",
             "value": "variation-article-case-study"
+          },
+          {
+            "name": "Minimal text",
+            "value": "variation-minimal-text"
           }
         ],
         "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: the Page Header's layouts and styles with this hero's Title, Description and CTAs; the eyebrow, tags, date, reading time, author and featured image come from the page's metadata, as in the Page Header."
@@ -14863,6 +15115,14 @@
                 },
                 "variation-article-case-study"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
             }
           ]
         },
@@ -14912,6 +15172,14 @@
                   "var": "classes_variation"
                 },
                 "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
               ]
             }
           ]
@@ -14984,6 +15252,14 @@
                   "var": "classes_variation"
                 },
                 "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
               ]
             }
           ]
@@ -17542,6 +17818,13 @@
       {
         "component": "text",
         "valueType": "string",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "description": "Optional short label above the title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
         "name": "title",
         "label": "Title"
       },
@@ -17577,7 +17860,7 @@
             "value": "h6"
           }
         ],
-        "description": "Select the semantic heading level. The visual title treatment is controlled by the Image Collage design. The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page."
+        "description": "The heading level of the title. From 1024px it also sets the title's style (the design's headings): H1 48px, H2 40px, H3 28px, H4 24px, H5 and H6 14px; below 1024px the title is 40px (tablet) and 32px (mobile). Use one H1 per page."
       },
       {
         "component": "boolean",
@@ -17827,59 +18110,23 @@
         "component": "select",
         "valueType": "string",
         "name": "descriptionSize",
-        "label": "Description size (Desktop)",
+        "label": "Description size",
         "value": "",
         "options": [
           {
-            "name": "Layout default",
+            "name": "Default (16px)",
             "value": ""
           },
           {
-            "name": "Regular (18px)",
-            "value": "text-regular"
+            "name": "Body Large (18px)",
+            "value": "title-18"
           },
           {
-            "name": "Large (24px)",
-            "value": "text-large"
+            "name": "Body Standard (14px)",
+            "value": "title-14"
           }
         ],
-        "description": "The description's size from 1024px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionSizeTablet",
-        "label": "Description size (Tablet)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "Regular (18px)",
-            "value": "text-regular"
-          }
-        ],
-        "description": "The description's size from 641 to 1023px. Same as Desktop: the Description size (Desktop)."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionSizeMobile",
-        "label": "Description size (Mobile)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "Regular (18px)",
-            "value": "text-regular"
-          }
-        ],
-        "description": "The description's size up to 640px. Same as Desktop: the Description size (Desktop)."
+        "description": "The description text at every width: Default 16px; Body Large 18px (line height 25.2px); Body Standard 14px (line height 19.6px)."
       },
       {
         "component": "select",
@@ -17898,6 +18145,55 @@
           }
         ],
         "description": "Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39)."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "backgroundImage",
+        "label": "Background image",
+        "multi": false,
+        "description": "Optional. Fills the block behind the collage images, under a dark overlay that keeps the text readable; the background colour shows while it loads. It doesn't move."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "backgroundImageAlt",
+        "label": "Background image alt text",
+        "description": "Describe the image for screen readers. Leave empty if the image is decorative."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "textureImage",
+        "label": "Texture image",
+        "multi": false,
+        "description": "Optional. A texture (e.g. a grain or pattern) over the background colour and Background image at 6% opacity, under the collage images. Decorative."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "imageAnimation",
+        "label": "Image animation",
+        "value": "",
+        "options": [
+          {
+            "name": "Disable animation",
+            "value": ""
+          },
+          {
+            "name": "Enable animation",
+            "value": "images-float"
+          },
+          {
+            "name": "Zig-zag animation + parallax movement",
+            "value": "images-zigzag-parallax"
+          },
+          {
+            "name": "Parallax movement",
+            "value": "images-parallax"
+          }
+        ],
+        "description": "How the collage images move. Disable: still. Enable: they float up and down in a zig-zag, with a pause / play button. Zig-zag + parallax: the float, and the images move at different speeds as the page scrolls. Parallax: only the scroll movement (not in Firefox). Nothing moves in the editor or when the visitor prefers reduced motion."
       },
       {
         "component": "tab",
@@ -20046,6 +20342,32 @@
                 true
               ]
             }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "linksLayout",
+        "label": "Links layout",
+        "value": "",
+        "options": [
+          {
+            "name": "Rows",
+            "value": ""
+          },
+          {
+            "name": "Cards",
+            "value": "cards"
+          }
+        ],
+        "description": "Rows (default): one link per line, as before. Cards: link cards (eyebrow, tag and date at the top, the title below, the arrow at the bottom right) in the List's columns per breakpoint.",
+        "condition": {
+          "===": [
+            {
+              "var": "displayAsTeaser"
+            },
+            false
           ]
         }
       },
@@ -31783,127 +32105,35 @@
         "component": "select",
         "valueType": "string",
         "name": "titleType",
-        "label": "Title Type (Desktop)",
+        "label": "Title Type",
         "value": "h2",
         "options": [
           {
-            "name": "H1 (64px)",
+            "name": "H1 (64px, 43px on mobile)",
             "value": "h1"
           },
           {
-            "name": "H2 (48px)",
+            "name": "H2 (48px, 32px on mobile)",
             "value": "h2"
           },
           {
-            "name": "H3 (40px)",
+            "name": "H3 (40px, 28px on mobile)",
             "value": "h3"
           },
           {
-            "name": "H4 (28px)",
+            "name": "H4 (28px, 24px on mobile)",
             "value": "h4"
           },
           {
-            "name": "H5 (24px)",
+            "name": "H5 (24px, 20px on mobile)",
             "value": "h5"
           },
           {
-            "name": "H6 (20px)",
+            "name": "H6 (20px, 18px on mobile)",
             "value": "h6"
-          },
-          {
-            "name": "2.25rem (36px)",
-            "value": "title-2.25rem"
-          },
-          {
-            "name": "3.125rem (50px)",
-            "value": "title-3.125rem"
           }
         ],
-        "description": "The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "titleTypeTablet",
-        "label": "Title Type (Tablet)",
-        "value": "h2",
-        "options": [
-          {
-            "name": "H1 (40px)",
-            "value": "h1"
-          },
-          {
-            "name": "H2 (32px)",
-            "value": "h2"
-          },
-          {
-            "name": "H3 (28px)",
-            "value": "h3"
-          },
-          {
-            "name": "H4 (24px)",
-            "value": "h4"
-          },
-          {
-            "name": "H5 (18px)",
-            "value": "h5"
-          },
-          {
-            "name": "H6 (16px)",
-            "value": "h6"
-          },
-          {
-            "name": "2.25rem (36px)",
-            "value": "title-2.25rem"
-          },
-          {
-            "name": "3.125rem (50px)",
-            "value": "title-3.125rem"
-          }
-        ],
-        "description": "The title's size from 641 to 1023px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "titleTypeMobile",
-        "label": "Title Type (Mobile)",
-        "value": "h2",
-        "options": [
-          {
-            "name": "H1 (40px)",
-            "value": "h1"
-          },
-          {
-            "name": "H2 (32px)",
-            "value": "h2"
-          },
-          {
-            "name": "H3 (28px)",
-            "value": "h3"
-          },
-          {
-            "name": "H4 (24px)",
-            "value": "h4"
-          },
-          {
-            "name": "H5 (18px)",
-            "value": "h5"
-          },
-          {
-            "name": "H6 (16px)",
-            "value": "h6"
-          },
-          {
-            "name": "2.25rem (36px)",
-            "value": "title-2.25rem"
-          },
-          {
-            "name": "3.125rem (50px)",
-            "value": "title-3.125rem"
-          }
-        ],
-        "description": "The title's size up to 640px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
+        "description": "The heading level of the title, which also sets its size from the site type scale (styles.css): the desktop size, smaller on tablet and mobile. Use one H1 per page."
       },
       {
         "component": "boolean",
@@ -32969,10 +33199,6 @@
           {
             "name": "Card",
             "value": "card"
-          },
-          {
-            "name": "Image collage",
-            "value": "image-collage"
           }
         ],
         "description": "Image & Text: image and text side by side. Text split: title left, text, links and stats right. Background image: the image behind centered text. Card: a rounded card with the image behind its text."
@@ -33023,7 +33249,7 @@
             "value": "theme-dark"
           }
         ],
-        "description": "Dark: the black background (an image under an 80% black overlay) with light text, links and buttons, as BG Color Dark. Light: as BG Color sets it."
+        "description": "The text colours only; the background is BG Color. Light (default): the colours of the background, dark text on light ones. Dark: light text, links and buttons, for a Teaser on a dark background such as a dark section image; no effect with BG Color Grey."
       },
       {
         "component": "select",
@@ -33084,105 +33310,6 @@
       {
         "component": "select",
         "valueType": "string",
-        "name": "titleWeight",
-        "label": "Title weight (Desktop)",
-        "value": "",
-        "options": [
-          {
-            "name": "Layout default",
-            "value": ""
-          },
-          {
-            "name": "Light (300)",
-            "value": "title-light"
-          },
-          {
-            "name": "Regular (400)",
-            "value": "title-regular"
-          },
-          {
-            "name": "Medium (500)",
-            "value": "title-medium"
-          },
-          {
-            "name": "Semibold (600)",
-            "value": "title-semibold"
-          },
-          {
-            "name": "Bold (700)",
-            "value": "title-bold"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "titleWeightTablet",
-        "label": "Title weight (Tablet)",
-        "value": "",
-        "options": [
-          {
-            "name": "Layout default",
-            "value": ""
-          },
-          {
-            "name": "Light (300)",
-            "value": "title-light"
-          },
-          {
-            "name": "Regular (400)",
-            "value": "title-regular"
-          },
-          {
-            "name": "Medium (500)",
-            "value": "title-medium"
-          },
-          {
-            "name": "Semibold (600)",
-            "value": "title-semibold"
-          },
-          {
-            "name": "Bold (700)",
-            "value": "title-bold"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "titleWeightMobile",
-        "label": "Title weight (Mobile)",
-        "value": "",
-        "options": [
-          {
-            "name": "Layout default",
-            "value": ""
-          },
-          {
-            "name": "Light (300)",
-            "value": "title-light"
-          },
-          {
-            "name": "Regular (400)",
-            "value": "title-regular"
-          },
-          {
-            "name": "Medium (500)",
-            "value": "title-medium"
-          },
-          {
-            "name": "Semibold (600)",
-            "value": "title-semibold"
-          },
-          {
-            "name": "Bold (700)",
-            "value": "title-bold"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
         "name": "titleColor",
         "label": "Title color",
         "value": "",
@@ -33217,110 +33344,8 @@
       {
         "component": "select",
         "valueType": "string",
-        "name": "CtaLabelFontWeightDesktop",
-        "label": "CTA Label Font weight (Desktop)",
-        "value": "",
-        "options": [
-          {
-            "name": "Default",
-            "value": ""
-          },
-          {
-            "name": "Light (300)",
-            "value": "title-light"
-          },
-          {
-            "name": "Regular (400)",
-            "value": "title-regular"
-          },
-          {
-            "name": "Medium (500)",
-            "value": "title-medium"
-          },
-          {
-            "name": "Semibold (600)",
-            "value": "title-semibold"
-          },
-          {
-            "name": "Bold (700)",
-            "value": "title-bold"
-          }
-        ],
-        "description": "CTA Label Font weight for Desktop"
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "CtaLabelFontWeightTablet",
-        "label": "CTA Label Font weight (Tablet)",
-        "value": "",
-        "options": [
-          {
-            "name": "Default",
-            "value": ""
-          },
-          {
-            "name": "Light (300)",
-            "value": "title-light"
-          },
-          {
-            "name": "Regular (400)",
-            "value": "title-regular"
-          },
-          {
-            "name": "Medium (500)",
-            "value": "title-medium"
-          },
-          {
-            "name": "Semibold (600)",
-            "value": "title-semibold"
-          },
-          {
-            "name": "Bold (700)",
-            "value": "title-bold"
-          }
-        ],
-        "description": "CTA Label Font weight for Tablet"
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "CtaLabelFontWeightMobile",
-        "label": "CTA Label Font weight (Mobile)",
-        "value": "",
-        "options": [
-          {
-            "name": "Default",
-            "value": ""
-          },
-          {
-            "name": "Light (300)",
-            "value": "title-light"
-          },
-          {
-            "name": "Regular (400)",
-            "value": "title-regular"
-          },
-          {
-            "name": "Medium (500)",
-            "value": "title-medium"
-          },
-          {
-            "name": "Semibold (600)",
-            "value": "title-semibold"
-          },
-          {
-            "name": "Bold (700)",
-            "value": "title-bold"
-          }
-        ],
-        "description": "CTA Label Font weight for Mobile"
-      },
-      {
-        "component": "select",
-        "valueType": "string",
         "name": "descriptionSize",
-        "label": "Description size (Desktop)",
+        "label": "Description size",
         "value": "",
         "options": [
           {
@@ -33328,200 +33353,39 @@
             "value": ""
           },
           {
-            "name": "4rem (64px)",
+            "name": "Display 2 (64px, 43px on mobile)",
             "value": "description-4rem"
           },
           {
-            "name": "3rem (48px)",
+            "name": "Heading 1 (48px, 32px on mobile)",
             "value": "description-3rem"
           },
           {
-            "name": "2.5rem (40px)",
+            "name": "Heading 2 (40px, 28px on mobile)",
             "value": "description-2.5rem"
           },
           {
-            "name": "2rem (32px)",
-            "value": "description-2rem"
-          },
-          {
-            "name": "1.75rem (28px)",
+            "name": "Heading 3 (28px, 24px on mobile)",
             "value": "description-1.75rem"
           },
           {
-            "name": "1.25rem (20px)",
+            "name": "Heading 5 (20px, 18px on mobile)",
             "value": "description-1.25rem"
           },
           {
-            "name": "1rem (16px)",
+            "name": "16px (14px on mobile)",
             "value": "text-normal"
           },
           {
-            "name": "0.875rem (14px)",
-            "value": "description-0-875rem"
-          },
-          {
-            "name": "Regular (18px)",
-            "value": "text-regular"
-          },
-          {
-            "name": "Large (24px)",
+            "name": "Body large (18px)",
             "value": "text-large"
           },
           {
-            "name": "2.25rem (36px)",
-            "value": "description-2.25rem"
-          }
-        ],
-        "description": "The description's size from 1024px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionSizeTablet",
-        "label": "Description size (Tablet)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "4rem (64px)",
-            "value": "description-4rem"
-          },
-          {
-            "name": "3rem (48px)",
-            "value": "description-3rem"
-          },
-          {
-            "name": "2.5rem (40px)",
-            "value": "description-2.5rem"
-          },
-          {
-            "name": "2rem (32px)",
-            "value": "description-2rem"
-          },
-          {
-            "name": "1.75rem (28px)",
-            "value": "description-1.75rem"
-          },
-          {
-            "name": "1.25rem (20px)",
-            "value": "description-1.25rem"
-          },
-          {
-            "name": "1rem (16px)",
-            "value": "text-normal"
-          },
-          {
-            "name": "0.875rem (14px)",
-            "value": "description-0.875rem"
-          },
-          {
-            "name": "Regular (18px)",
+            "name": "Body (14px)",
             "value": "text-regular"
-          },
-          {
-            "name": "Large (24px)",
-            "value": "text-large"
-          },
-          {
-            "name": "2.25rem (36px)",
-            "value": "description-2.25rem"
           }
         ],
-        "description": "The description's size from 641 to 1023px. Same as Desktop: the Description size (Desktop)."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionSizeMobile",
-        "label": "Description size (Mobile)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "4rem (64px)",
-            "value": "description-4rem"
-          },
-          {
-            "name": "3rem (48px)",
-            "value": "description-3rem"
-          },
-          {
-            "name": "2.5rem (40px)",
-            "value": "description-2.5rem"
-          },
-          {
-            "name": "2rem (32px)",
-            "value": "description-2rem"
-          },
-          {
-            "name": "1.75rem (28px)",
-            "value": "description-1.75rem"
-          },
-          {
-            "name": "1.25rem (20px)",
-            "value": "description-1.25rem"
-          },
-          {
-            "name": "1rem (16px)",
-            "value": "text-normal"
-          },
-          {
-            "name": "0.875rem (14px)",
-            "value": "description-0.875rem"
-          },
-          {
-            "name": "Regular (18px)",
-            "value": "text-regular"
-          },
-          {
-            "name": "Large (24px)",
-            "value": "text-large"
-          },
-          {
-            "name": "2.25rem (36px)",
-            "value": "description-2.25rem"
-          }
-        ],
-        "description": "The description's size up to 640px. Same as Desktop: the Description size (Desktop)."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionWeight",
-        "label": "Description weight",
-        "value": "",
-        "options": [
-          {
-            "name": "Layout default",
-            "value": ""
-          },
-          {
-            "name": "Light (300)",
-            "value": "description-light"
-          },
-          {
-            "name": "Regular (400)",
-            "value": "description-regular"
-          },
-          {
-            "name": "Medium (500)",
-            "value": "description-medium"
-          },
-          {
-            "name": "Semibold (600)",
-            "value": "description-semibold"
-          },
-          {
-            "name": "Bold (700)",
-            "value": "description-bold"
-          }
-        ]
+        "description": "The description size from the site type scale (styles.css): the desktop size, smaller on tablet and mobile. Layout default: the layout's body size."
       },
       {
         "component": "select",
@@ -33582,7 +33446,7 @@
         "component": "select",
         "valueType": "string",
         "name": "eyebrowFontSize",
-        "label": "Eyebrow Font size (Desktop)",
+        "label": "Eyebrow Font size",
         "value": "",
         "options": [
           {
@@ -33598,51 +33462,7 @@
             "value": "eyebrow-size-14"
           }
         ],
-        "description": "From 1024px, and on tablet and mobile unless Eyebrow Font size (Tablet) / (Mobile) say otherwise. Default: the size of the Eyebrow Style."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "eyebrowFontSizeTablet",
-        "label": "Eyebrow Font size (Tablet)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "0.75rem (12px)",
-            "value": "eyebrow-size-12"
-          },
-          {
-            "name": "0.875rem (14px)",
-            "value": "eyebrow-size-14"
-          }
-        ],
-        "description": "From 641 to 1023px. Same as Desktop: the Eyebrow Font size (Desktop)."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "eyebrowFontSizeMobile",
-        "label": "Eyebrow Font size (Mobile)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "0.75rem (12px)",
-            "value": "eyebrow-size-12"
-          },
-          {
-            "name": "0.875rem (14px)",
-            "value": "eyebrow-size-14"
-          }
-        ],
-        "description": "Up to 640px. Same as Desktop: the Eyebrow Font size (Desktop)."
+        "description": "The same at every width. Default: the size of the Eyebrow Style."
       },
       {
         "component": "select",
