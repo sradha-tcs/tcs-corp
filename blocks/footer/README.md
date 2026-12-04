@@ -534,7 +534,7 @@ Pre-publish checklist:
 - **Keyboard and focus.** Plain links in DOM order (Canvas, copyright links, footer links, social links); hover and focus underline the bar links.
 - **Accessible names.** Social: "Follow us on {platform}" (visually hidden behind an icon; the URL when the platform is empty).
 - **New tabs.** Announced with the hidden hint "(opens in a new tab)" (`opensInNewTab`) on Footer Links set to New tab and on external social links.
-- **Contrast.** Text in `--footer-text-color` (`--color-text-default`) on `--color-bg-default`.
+- **Contrast.** Text in `--footer-text-color` (`--black-1000`, #0c0c0d) on `--color-bg-default`.
 - **Reflow.** The bar and the links wrap; buttons stack below 600px.
 
 Author responsibilities: unique link texts, a `platform` on every social row, new tabs only for external sites, `{year}` instead of a typed year.
@@ -784,3 +784,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | Device ranges by the page gutter, as the Conversation Canvas: mobile up to 640px, tablet 641–1023px, desktop from 1024px (they were below 600px, 600–1199px, from 1200px); the footer Canvas shows its menu button from 1024px | Design request, KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
 | — | Mobile footer fluid: the footer Canvas and the bottom bar span the footer (they were 22.125rem wide: on phones narrower than 382px the page scrolled sideways and Privacy & Terms was cut off, on wider phones it sat next to the copyright); the bar wraps only where needed | Design request (screenshots), branch Praneeth, not committed | 3 December 2026 |
 | — | The footer keeps its look on the design system stylesheet (main, KB-D-086 / KB-D-088): its own base text (16px, 18px from 900px, `--footer-text-size`; the global body text is 14px); PR #307's rewrite of this stylesheet not taken (KB-D-090, Proposed) | Design request, branch Praneeth, not committed | 4 December 2026 |
+| — | Stylesheet cleaned up, same look (computed styles compared before and after at 390–1440px): 530 to 423 lines in 4 sections with a contents list; the glow is one background with its positions per device (`--footer-glow-blue-x`, `--footer-glow-yellow-x`), the per-device rules keep only what differs, the rules that only repeated the Conversation Canvas's own (the quick actions' layout, the menu button, the bar's padding) removed; `--footer-text-color` defined (`--black-1000`, #0c0c0d, as before), the token fallbacks and commented-out rules removed | Design request, branch Praneeth, not committed | 4 December 2026 |
