@@ -41,6 +41,13 @@
   --conversation-canvas-surface: rgb(255 255 255 / 60%);
   --conversation-canvas-text: #0c0c0d;
   --conversation-canvas-border: rgb(12 12 13 / 80%);
+
+  /* the open site menu's light glass (the dark one: [data-background='dark'], The open site menu) */
+  --conversation-canvas-menu-backdrop: rgb(255 255 255 / 40%);
+  --conversation-canvas-pill-surface: rgb(255 255 255 / 30%);
+  --conversation-canvas-pill-line: var(--conversation-canvas-border);
+  --conversation-canvas-pill-hover: var(--grey-200);
+  --conversation-canvas-pill-ink: #0c0c0d;
   --conversation-canvas-outline: #494c4d;
   --conversation-canvas-active: #4e84ff;
   --conversation-canvas-float-offset: calc(var(--space-600) + env(safe-area-inset-bottom, 0rem));
@@ -2421,4 +2428,43 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
    menu's pills don't lie over them; the floating bar has nothing below it */
 .conversation-canvas:has(.conversation-canvas-search > .conversation-canvas-menu:not([hidden])) .conversation-canvas-buttons {
   visibility: hidden;
+}
+
+/* ==========================================================================
+   The open site menu (desktop): transparent glass, by the bar's tone (data-background, Bar glass
+   and tone). Behind it the page shows through a light blur, tinted light or dark (it was a grey
+   fade); the pills (and Home) are glass with the bar's border and dark text, light grey on hover
+   (light), or lighter glass without a border, light on hover (dark: white at 50%, so the dark text
+   keeps 4.5:1). The sub-page panel keeps its frosted white
+   ========================================================================== */
+
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark']:not(.conversation-canvas-dock) {
+  --conversation-canvas-menu-backdrop: rgb(12 12 13 / 40%);
+  --conversation-canvas-pill-surface: rgb(255 255 255 / 50%);
+  --conversation-canvas-pill-line: transparent;
+  --conversation-canvas-pill-hover: var(--conversation-canvas-control-surface);
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock):has(> .conversation-canvas-menu:not([hidden]))::before {
+  background: var(--conversation-canvas-menu-backdrop);
+  backdrop-filter: blur(0.5rem);
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-menu-levels :is(.conversation-canvas-nav-item, .conversation-canvas-nav-group, .conversation-canvas-nav-home) {
+  border-color: var(--conversation-canvas-pill-line);
+  background-color: var(--conversation-canvas-pill-surface);
+  color: var(--conversation-canvas-pill-ink);
+  backdrop-filter: blur(0.5rem);
+}
+
+/* a pill inside a group (a pill with sub-pages) is the group's text: the group is the glass */
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-menu-levels .conversation-canvas-nav-group > .conversation-canvas-nav-item {
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+.conversation-canvas:not(.primary) .conversation-canvas-search:not(.conversation-canvas-dock) .conversation-canvas-menu-levels :is(li:not(.conversation-canvas-nav-group) > .conversation-canvas-nav-item, .conversation-canvas-nav-group, .conversation-canvas-nav-home):is(:hover, :focus-within, :focus-visible) {
+  border-color: var(--conversation-canvas-pill-line);
+  background-color: var(--conversation-canvas-pill-hover);
+  color: var(--conversation-canvas-pill-ink);
 }
