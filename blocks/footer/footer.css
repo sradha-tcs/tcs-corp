@@ -1,40 +1,72 @@
 /* ==========================================================================
-   1. BASE & SHARED STYLES (mobile first; design: Footer, src/styles.css .footer)
+   Footer (see README.md): the footer Canvas (a Conversation Canvas page) above the bottom bar
+   (copyright, Privacy & Terms, social links), on the blue and yellow glow of the Figma frames
+
+   Contents
+   1. Base: the footer, its page gutter and its layout
+   2. The footer Canvas (on top of the Conversation Canvas stylesheet)
+   3. The bottom bar
+   4. Devices (KB-D-077, as the Conversation Canvas): mobile up to 640px (Figma 399 x 800),
+      tablet 641px to 1023px (1024 x 800), desktop from 1024px (1440 x 1000)
+
+   The footer keeps its own look on the design system stylesheet (KB-D-093): its text size and
+   the Figma sizes below.
    ========================================================================== */
+
+/* ==========================================================================
+   1. Base: the footer, its page gutter and its layout
+   ========================================================================== */
+
 footer *,
 footer *::before,
 footer *::after {
   box-sizing: border-box;
 }
 
-/* the background (white with the glows) edge to edge */
 footer {
-  --footer-text-color: var(--color-text-default);
-  --footer-canvas-min-height: 56.875rem;
+  /* the footer's own text size (16px, 18px from 900px): it doesn't follow the global body text of
+     the design system stylesheet (14px, styles/styles.css) */
+  --footer-text-size: 1rem;
+  --footer-text-color: var(--black-1000);
+
+  /* the glow: where the blue and the yellow sit (per device below) */
+  --footer-glow-blue-x: 25%;
+  --footer-glow-yellow-x: 88%;
 
   width: 100%;
   background-color: var(--color-bg-default);
   background-image:
-    radial-gradient(ellipse 45rem 31.25rem at 6% calc(100% + 13.75rem), color-mix(in srgb, var(--color-bg-brand) 30%, transparent), transparent),
-    radial-gradient(ellipse 42.5rem 28.75rem at 130% calc(100% + 9.8125rem), color-mix(in srgb, var(--color-bg-warning) 30%, transparent), transparent);
+    radial-gradient(ellipse 45rem 31.25rem at var(--footer-glow-blue-x) calc(100% + 13.75rem), color-mix(in srgb, var(--color-bg-brand) 30%, transparent), transparent),
+    radial-gradient(ellipse 42.5rem 28.75rem at var(--footer-glow-yellow-x) calc(100% + 9.8125rem), color-mix(in srgb, var(--color-bg-warning) 30%, transparent), transparent);
   background-repeat: no-repeat;
   color: var(--footer-text-color);
-  overflow-x: clip; /* Eliminates the horizontal scrollbar */
+  font-size: var(--footer-text-size);
+  line-height: 1.6;
+  letter-spacing: calc(-0.005 * var(--footer-text-size));
+
+  /* no horizontal scrollbar from the glow */
+  overflow-x: clip;
 }
 
-/*
- * the content: at most the page width (1728px), centred, the page gutter inside; the footer title
- * top padding (56 / 80 / 120px) above, 28px (design: Footer mobile) / 40px below
- */
+@media (width >= 900px) {
+  footer {
+    --footer-text-size: 1.125rem;
+  }
+}
+
+/* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from
+   641px, 100px from 1024px; the side padding of the footer's content (and of its Canvas) */
+footer > .footer {
+  --footer-gutter: 0.875rem;
+}
+
+/* the content and the bottom bar, the bar pinned to the bottom */
 footer > .footer > div {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-1600);
   width: 100%;
-  max-width: var(--page-max-width);
   margin-inline: auto;
-  padding: var(--footer-title-top-padding) var(--page-gutter) 1.75rem;
 }
 
 footer .section > div {
@@ -43,6 +75,11 @@ footer .section > div {
   padding: 0;
 }
 
+footer .footer p {
+  margin: 0;
+}
+
+/* the wrappers around the footer Canvas grow, so the Canvas fills the footer's height */
 footer > .footer > div:has(.footer-canvas) {
   min-height: var(--footer-canvas-min-height);
 }
@@ -61,13 +98,15 @@ footer .footer-wrapper > .footer:has(.footer-canvas) {
   height: 54.375rem;
 }
 
-/* Vertically expands the canvas so content and bottom bar separate cleanly */
+/* ==========================================================================
+   2. The footer Canvas: no box of its own, centred in the footer (the Conversation Canvas
+      stylesheet styles the rest)
+   ========================================================================== */
+
 footer .footer-canvas {
   display: flex;
   flex: 1;
   flex-direction: column;
-  width: 100%;
-  height: 50.625rem;
 }
 
 footer .footer-canvas .conversation-canvas {
@@ -89,22 +128,14 @@ footer .footer-canvas .conversation-canvas .conversation-canvas-content {
   flex-direction: column;
   align-items: center;
   gap: var(--space-1600);
-  padding-block-start: 0;
 }
 
-/* the footer title: Display 1 (52 / 64 / 80 / 96px), regular, 1.1, -0.04em; two lines kept */
 footer .footer-canvas .conversation-canvas .conversation-canvas-title {
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  max-height: none;
-  min-height: calc(2 * var(--display-line-height) * var(--display-font-size-1));
   margin-inline: auto;
-  color: var(--footer-text-color);
-  font-size: var(--display-font-size-1);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--display-line-height);
-  letter-spacing: calc(var(--display-letter-spacing-1) * var(--display-font-size-1));
+  color: var(--palette-neutral-100);
+  font-weight: var(--font-weight-medium);
+  line-height: 120%;
+  letter-spacing: -3%;
   text-wrap: balance;
   text-align: center;
 }
@@ -112,88 +143,48 @@ footer .footer-canvas .conversation-canvas .conversation-canvas-title {
 footer .footer-canvas .conversation-canvas .conversation-canvas-search {
   gap: 1.0625rem;
   width: min(100%, 38.0625rem);
-  min-width: 0;
-  max-width: 100%;
   margin-inline: auto;
-}
-
-footer .footer-canvas .conversation-canvas .conversation-canvas-menu-toggle {
-  display: none;
-}
-
-/* the quick link pills (design: Footer pills, gap 9px on mobile, 12px from 641px) */
-footer .footer-canvas .conversation-canvas .conversation-canvas-buttons {
-  display: flex;
-  flex-flow: row wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5625rem;
-  width: 100%;
 }
 
 footer .footer-canvas .conversation-canvas .conversation-canvas-search-form {
   flex: 1;
-  padding: var(--space-300);
 }
 
-/* keeps 16px: smaller text makes iOS zoom into the field */
-footer .footer-canvas .conversation-canvas .conversation-canvas-search-form input {
-  font-size: 1rem;
-}
-
-/* the design's filter pill (Pill; the site's .tag-filter values): 44px high, 10 / 20px on mobile */
+/* the quick actions as buttons (pills keep the Canvas's own border, surface and text colour) */
 footer .footer-canvas .conversation-canvas a.button.secondary {
-  min-height: 2.75rem;
-  border: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  border: 0.125rem solid #494c4e;
   border-radius: var(--radius-full);
-  padding: 0.625rem var(--space-500);
-  background-color: var(--color-bg-translucent);
+  padding: calc(var(--space-300) - 0.0625rem) var(--space-600);
+  background-color: var(--color-bg-default);
   color: var(--footer-text-color);
-  font-size: var(--body-font-size-m);
+  font-size: 1rem;
   font-weight: var(--font-weight-medium);
-  line-height: var(--body-line-height);
-  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
-  text-align: center;
   text-decoration: none;
 }
 
-footer .footer-canvas .conversation-canvas a.button.secondary:is(:hover, :focus-visible) {
-  border-color: var(--color-border-neutral-secondary);
-  background-color: var(--color-bg-secondary-hover);
-  color: var(--footer-text-color);
-}
+/* ==========================================================================
+   3. The bottom bar: the copyright at the left, Privacy & Terms and the social links at the right
+   ========================================================================== */
 
-footer .footer p {
-  margin: 0;
-}
-
-/*
- * the bottom bar (design: Footer meta): copyright at the left, links at the right, medium; label
- * size on mobile, body small from 641px; always pinned to the bottom
- */
 footer .footer-bar {
   display: flex;
-  flex-flow: row wrap;
+  flex-direction: row;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-300) var(--space-500);
-  width: 100%;
-  margin-top: auto; /* Pushes the bottom bar away from the buttons */
+  align-items: center;
+  margin-top: auto;
   color: var(--footer-text-color);
-  font-size: var(--label-font-size);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--label-line-height);
 }
 
 footer .footer-copyright {
   flex: none;
+  min-height: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 140%;
 }
 
 footer .footer-links ul {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-400);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -201,7 +192,11 @@ footer .footer-links ul {
 
 footer .footer-links a:any-link {
   display: block;
+  min-width: 6.75rem;
+  min-height: 1.25rem;
   color: var(--footer-text-color);
+  font-size: 0.875rem;
+  line-height: 140%;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -215,9 +210,9 @@ footer .footer .footer-social {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-400);
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 footer .footer .footer-social a {
@@ -229,75 +224,168 @@ footer .footer .footer-social a {
 
 footer .footer .footer-social .icon,
 footer .footer .footer-social img {
-  width: var(--icon-size-s);
-  height: var(--icon-size-s);
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 /* ==========================================================================
-   2. TABLET AND DESKTOP (> 640px | Figma: 1024 × 800, 1440 × 1000)
+   4. Devices (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px
+       The ranges meet without a gap, as in styles/styles.css (`width <= 640px`, `width > 640px`,
+       `640px < width < 1024px`, `width >= 1024px`): a width between 640 and 641px (display scaling,
+       browser zoom, some tablets) gets the tablet rules, not neither
    ========================================================================== */
-@media (width > 640px) {
-  footer {
-    --footer-canvas-min-height: 50rem;
 
-    background-image:
-      radial-gradient(ellipse 45rem 31.25rem at 25% calc(100% + 13.75rem), color-mix(in srgb, var(--color-bg-brand) 30%, transparent), transparent),
-      radial-gradient(ellipse 42.5rem 28.75rem at 88% calc(100% + 9.8125rem), color-mix(in srgb, var(--color-bg-warning) 30%, transparent), transparent);
+/* mobile (Figma 399 x 800), fluid on every phone: the Canvas content keeps its 22.125rem at most,
+   centred; the bar spans the footer inside the page gutter, the copyright at the left and
+   Privacy & Terms at the right, on a line of their own only where both don't fit */
+@media (width <= 640px) {
+  footer {
+    --footer-canvas-min-height: 56.875rem;
+    --footer-glow-blue-x: 6%;
+    --footer-glow-yellow-x: 130%;
+  }
+
+  footer > .footer > div {
+    gap: var(--space-1600);
+    padding: 3.5rem var(--footer-gutter) var(--space-600);
+  }
+
+  footer .footer-canvas {
+    width: 100%;
+    height: 50.625rem;
+  }
+
+  footer .footer-canvas .conversation-canvas .conversation-canvas-title {
+    width: 100%;
+    max-width: 22.125rem;
+    height: auto;
+    min-height: 6.625rem;
+    font-size: 2.75rem;
+  }
+
+  footer .footer-canvas .conversation-canvas .conversation-canvas-buttons {
+    flex-direction: column;
+    max-width: 22.125rem;
+  }
+
+  footer .footer-canvas .conversation-canvas a.button.secondary {
+    line-height: 160%;
+    letter-spacing: -0.5%;
+  }
+
+  footer .footer-bar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  footer .footer-copyright {
+    min-width: 0;
+    letter-spacing: 0%;
+  }
+
+  footer .footer-links ul {
+    flex-wrap: wrap;
+    gap: 1rem;
+    min-width: 6.75rem;
+    min-height: 1.25rem;
+  }
+
+  footer .footer-links a:any-link {
+    letter-spacing: 0%;
+  }
+}
+
+/* tablet and desktop: the Canvas row and the bar of the Figma frames */
+@media (width > 640px) {
+  footer > .footer {
+    --footer-gutter: 4rem;
   }
 
   footer > .footer > div {
     gap: var(--space-2000);
-    padding-block-end: var(--space-1000);
   }
 
-  footer .footer-canvas {
-    height: auto;
+  footer .footer-canvas .conversation-canvas .conversation-canvas-search {
+    width: 42.1875rem;
+  }
+
+  footer .footer-bar {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
+
+/* tablet (Figma 1024 x 800): four quick actions on the first row, the fifth centred below */
+@media (640px < width < 1024px) {
+  footer {
+    --footer-canvas-min-height: 50rem;
+  }
+
+  footer > .footer > div {
+    padding: 5rem var(--footer-gutter) 2.5rem;
   }
 
   footer .footer-canvas .conversation-canvas {
     justify-content: flex-start;
-    padding-top: var(--space-400);
+    padding-top: 1rem;
+  }
+
+  footer .footer-canvas .conversation-canvas .conversation-canvas-title {
+    max-width: 32rem;
+    font-size: 4rem;
   }
 
   footer .footer-canvas .conversation-canvas .conversation-canvas-search {
-    gap: var(--space-400);
-    width: min(100%, 42.1875rem); /* design: Footer prompt 675px */
-    height: 4.5rem;
+    gap: 1rem;
   }
 
-  footer .footer-canvas .conversation-canvas .conversation-canvas-menu-toggle {
-    display: grid;
-  }
-
-  /* 4 buttons on row 1, 1 button centered on row 2 */
   footer .footer-canvas .conversation-canvas .conversation-canvas-buttons {
-    gap: var(--space-300);
-    max-width: 56.25rem; /* design: Footer pills 900px */
+    gap: 0.75rem 0.5rem;
   }
 
-  /* the design's filter pill from 641px: 50px high, 12 / 32px */
   footer .footer-canvas .conversation-canvas a.button.secondary {
-    min-height: var(--button-height);
-    padding: var(--space-300) var(--space-800);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
   }
 
+  /* the bar: 61rem x 1.25rem; the copyright 14.625rem, Privacy & Terms 6.75rem wide */
   footer .footer-bar {
-    align-items: center;
-    font-size: var(--body-font-size-s);
-    line-height: var(--body-line-height);
+    width: 61rem;
+    height: 1.25rem;
+  }
+
+  footer .footer-copyright {
+    width: 14.625rem;
+    height: 1.25rem;
+    line-height: 1.25rem;
   }
 
   footer .footer-links ul {
-    gap: var(--space-600);
+    height: 1.25rem;
+    gap: 1.5rem;
+  }
+
+  footer .footer-links a:any-link {
+    width: 6.75rem;
+    height: 1.25rem;
+    line-height: 1.25rem;
   }
 }
 
-/* ==========================================================================
-   3. DESKTOP VIEW (>= 1024px | Figma: 1440 × 1000)
-   ========================================================================== */
+/* desktop (Figma 1440 x 1000) */
 @media (width >= 1024px) {
   footer {
     --footer-canvas-min-height: 62.5rem;
+  }
+
+  footer > .footer {
+    --footer-gutter: 6.25rem;
+  }
+
+  footer > .footer > div {
+    padding: 7.5rem var(--footer-gutter) 2.5rem;
   }
 
   footer .footer-canvas .conversation-canvas .conversation-canvas-content {
@@ -305,22 +393,34 @@ footer .footer .footer-social img {
   }
 
   footer .footer-canvas .conversation-canvas .conversation-canvas-title {
-    max-width: 61.5rem; /* design: Footer title 984px */
-  }
-
-  footer .footer-canvas .conversation-canvas .conversation-canvas-buttons {
-    min-height: 7rem;
+    width: 100%;
+    max-width: 61.5rem;
+    min-height: 14.375rem;
+    font-size: 6rem;
+    line-height: 7.5rem;
+    letter-spacing: -0.1875rem;
   }
 
   footer .footer-canvas .conversation-canvas .conversation-canvas-search-form {
-    gap: var(--space-400);
+    gap: 1rem;
   }
 
+  footer .footer-canvas .conversation-canvas a.button.secondary {
+    line-height: 1.125rem;
+  }
+
+  /* the bar: 80rem wide, 2.5rem between its parts */
   footer .footer-bar {
-    gap: var(--space-1000);
+    gap: 2.5rem;
+    width: 80rem;
+    min-height: 1.25rem;
+  }
+
+  footer .footer-copyright {
+    min-width: 14.625rem;
   }
 
   footer .footer-links ul {
-    gap: var(--space-1000);
+    gap: 2.5rem;
   }
 }

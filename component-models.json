@@ -13037,6 +13037,88 @@
         "label": "Content"
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title",
+        "description": "The heading of the carousel, e.g. Feature card carousel."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headingLevel",
+        "label": "Heading type",
+        "value": "h2",
+        "options": [
+          {
+            "name": "H1",
+            "value": "h1"
+          },
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          },
+          {
+            "name": "H5",
+            "value": "h5"
+          },
+          {
+            "name": "H6",
+            "value": "h6"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "description",
+        "label": "Description",
+        "description": "Shown below the title."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "ctaLink",
+        "label": "CTA link",
+        "description": "The page or URL the call to action opens."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctaLabel",
+        "label": "CTA text",
+        "description": "The label of the call to action, e.g. View all."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaStyle",
+        "label": "CTA style",
+        "value": "text-link",
+        "options": [
+          {
+            "name": "Text link",
+            "value": "text-link"
+          },
+          {
+            "name": "Primary button",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary button",
+            "value": "secondary"
+          }
+        ]
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "style",
@@ -13898,11 +13980,31 @@
         "label": "Icon",
         "multi": false,
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
             },
-            "variation-image-strip"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -13913,11 +14015,31 @@
         "label": "Icon Image Alt Text",
         "description": "Leave empty if the icon is decorative.",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
             },
-            "variation-image-strip"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -13941,7 +14063,27 @@
             "value": "media-video"
           }
         ],
-        "description": "Default: the Hero Media Path is an image. Lotto: it is a Lottie animation file (.json), played as the hero background. Video: it is a video file (MP4 or WebM), played muted and looping as the hero background."
+        "description": "Default: the Hero Media Path is an image. Lotto: it is a Lottie animation file (.json), played as the hero background. Video: it is a video file (MP4 or WebM), played muted and looping as the hero background.",
+        "condition": {
+          "and": [
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
+          ]
+        }
       },
       {
         "component": "reference",
@@ -13949,14 +14091,54 @@
         "name": "image",
         "label": "Hero Media Path",
         "description": "Default: an image. Lotto: a Lottie animation file (.json). Video: a video file (MP4 or WebM, published with the page).",
-        "multi": false
+        "multi": false,
+        "condition": {
+          "and": [
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
+          ]
+        }
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "imageAlt",
         "label": "Hero Image alt text",
-        "description": "Leave empty if the image, animation or video is decorative."
+        "description": "Leave empty if the image, animation or video is decorative.",
+        "condition": {
+          "and": [
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
+          ]
+        }
       },
       {
         "component": "select",
@@ -13974,7 +14156,27 @@
             "value": "media-contained"
           }
         ],
-        "description": "Default: the image fills the hero behind the content. Contained image: the image (e.g. an illustration) is shown whole, centered behind the content."
+        "description": "Default: the image fills the hero behind the content. Contained image: the image (e.g. an illustration) is shown whole, centered behind the content.",
+        "condition": {
+          "and": [
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
+          ]
+        }
       },
       {
         "component": "text",
@@ -13982,11 +14184,88 @@
         "name": "content_eyebrow",
         "label": "Eyebrow",
         "condition": {
-          "!==": [
+          "and": [
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_contentLabel",
+        "label": "Content type",
+        "description": "The content type (e.g. Case study, Careers): in the meta row (Article and case study) or above the title (Minimal text). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
+        "condition": {
+          "or": [
+            {
+              "===": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "===": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "date-time",
+        "valueType": "date",
+        "name": "content_publishDate",
+        "label": "Published date",
+        "description": "Used only when the page's metadata has no publish date (the publish-date column of the metadata sheet).",
+        "condition": {
+          "===": [
             {
               "var": "classes_variation"
             },
-            "variation-image-strip"
+            "variation-article-case-study"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_readingTime",
+        "label": "Reading time (minutes)",
+        "description": "A number of minutes, e.g. 15. Used only when the page's metadata has no reading time (the reading-time column of the metadata sheet).",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
           ]
         }
       },
@@ -14003,6 +14282,14 @@
         "label": "Title heading level",
         "description": "Use H1 for the first hero of a page, H2 for the others.",
         "value": "h1",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
         "options": [
           {
             "name": "H1",
@@ -14015,17 +14302,79 @@
         ]
       },
       {
-        "component": "richtext",
+        "component": "select",
         "valueType": "string",
-        "name": "content_description",
-        "label": "Description",
+        "name": "classes_titlesize",
+        "label": "Title size",
+        "description": "The title's size from the site's type styles (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
         "value": "",
         "condition": {
           "!==": [
             {
               "var": "classes_variation"
             },
-            "variation-image-strip"
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "Display 1",
+            "value": "title-size-display-1"
+          },
+          {
+            "name": "Display 2 (default)",
+            "value": ""
+          },
+          {
+            "name": "Display 3",
+            "value": "title-size-display-3"
+          },
+          {
+            "name": "H1",
+            "value": "title-size-heading-1"
+          },
+          {
+            "name": "H2",
+            "value": "title-size-heading-2"
+          },
+          {
+            "name": "H3",
+            "value": "title-size-heading-3"
+          },
+          {
+            "name": "H4",
+            "value": "title-size-heading-4"
+          },
+          {
+            "name": "H5",
+            "value": "title-size-heading-5"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "content_description",
+        "label": "Description",
+        "value": "",
+        "condition": {
+          "and": [
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         }
       },
@@ -14035,11 +14384,23 @@
         "label": "CTA List",
         "multi": true,
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
             },
-            "variation-image-strip"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         },
         "fields": [
@@ -14255,15 +14616,352 @@
           {
             "name": "Image strip",
             "value": "variation-image-strip"
+          },
+          {
+            "name": "Article and case study",
+            "value": "variation-article-case-study"
+          },
+          {
+            "name": "Minimal text",
+            "value": "variation-minimal-text"
           }
         ],
-        "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available."
+        "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: the Page Header's layouts and styles with this hero's Title, Description and CTAs; the eyebrow, tags, date, reading time, author and featured image come from the page's metadata, as in the Page Header."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_layout",
+        "label": "Layout",
+        "value": "",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "Default (from the Page Type)",
+            "value": ""
+          },
+          {
+            "name": "Landing (with the featured image)",
+            "value": "layout-landing"
+          },
+          {
+            "name": "Secondary (title left, text right)",
+            "value": "layout-secondary"
+          },
+          {
+            "name": "Article (meta row, author)",
+            "value": "layout-article"
+          },
+          {
+            "name": "Display (large title)",
+            "value": "layout-display"
+          },
+          {
+            "name": "Default (Only CTA Alignment Left)",
+            "value": "layout-cta-alignment-left"
+          }
+        ],
+        "description": "The Page Header layout. The title, description and CTAs are this hero's (Content tab); the eyebrow, tags, date, reading time, author and featured image come from the page's metadata."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_timingalignment",
+        "label": "Timing Alignment",
+        "value": "timing-right",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "Left",
+            "value": "timing-left"
+          },
+          {
+            "name": "Right",
+            "value": "timing-right"
+          }
+        ],
+        "description": "Place the published date and reading time next to the tags (Left) or next to the action buttons (Right) in layouts with an article metadata row."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_titlefontdesktop",
+        "label": "Title Font (Desktop)",
+        "value": "title-desktop-h2",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "H1 (64px)",
+            "value": "title-desktop-h1"
+          },
+          {
+            "name": "H2 (48px)",
+            "value": "title-desktop-h2"
+          },
+          {
+            "name": "H3 (40px)",
+            "value": "title-desktop-h3"
+          },
+          {
+            "name": "H4 (28px)",
+            "value": "title-desktop-h4"
+          },
+          {
+            "name": "H5 (24px)",
+            "value": "title-desktop-h5"
+          },
+          {
+            "name": "H6 (20px)",
+            "value": "title-desktop-h6"
+          }
+        ],
+        "description": "The title's size on desktop, as a heading of that level; the title keeps its Title heading level."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_titlefonttablet",
+        "label": "Title Font (Tablet)",
+        "value": "title-tablet-h2",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "H1 (40px)",
+            "value": "title-tablet-h1"
+          },
+          {
+            "name": "H2 (32px)",
+            "value": "title-tablet-h2"
+          },
+          {
+            "name": "H3 (28px)",
+            "value": "title-tablet-h3"
+          },
+          {
+            "name": "H4 (24px)",
+            "value": "title-tablet-h4"
+          },
+          {
+            "name": "H5 (18px)",
+            "value": "title-tablet-h5"
+          },
+          {
+            "name": "H6 (16px)",
+            "value": "title-tablet-h6"
+          }
+        ],
+        "description": "The title's size on tablet, as a heading of that level; the title keeps its Title heading level."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_titlefontmobile",
+        "label": "Title Font (Mobile)",
+        "value": "title-mobile-h2",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "H1 (40px)",
+            "value": "title-mobile-h1"
+          },
+          {
+            "name": "H2 (32px)",
+            "value": "title-mobile-h2"
+          },
+          {
+            "name": "H3 (28px)",
+            "value": "title-mobile-h3"
+          },
+          {
+            "name": "H4 (24px)",
+            "value": "title-mobile-h4"
+          },
+          {
+            "name": "H5 (18px)",
+            "value": "title-mobile-h5"
+          },
+          {
+            "name": "H6 (16px)",
+            "value": "title-mobile-h6"
+          }
+        ],
+        "description": "The title's size on mobile, as a heading of that level; the title keeps its Title heading level."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_titleweight",
+        "label": "Title weight",
+        "value": "",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "Layout default",
+            "value": ""
+          },
+          {
+            "name": "Light (300)",
+            "value": "pageheader-title-light"
+          },
+          {
+            "name": "Regular (400)",
+            "value": "pageheader-title-regular"
+          },
+          {
+            "name": "Medium (500)",
+            "value": "pageheader-title-medium"
+          },
+          {
+            "name": "Semibold (600)",
+            "value": "pageheader-title-semibold"
+          },
+          {
+            "name": "Bold (700)",
+            "value": "pageheader-title-bold"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_descriptionfont",
+        "label": "Description Font",
+        "value": "",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "Default Font",
+            "value": ""
+          },
+          {
+            "name": "1rem (16px)",
+            "value": "text-16px"
+          },
+          {
+            "name": "1.125rem (18px)",
+            "value": "text-18px"
+          },
+          {
+            "name": "1.25rem (20px)",
+            "value": "text-20px"
+          },
+          {
+            "name": "1.5rem (24px)",
+            "value": "text-24px"
+          },
+          {
+            "name": "2rem (32px)",
+            "value": "text-32px"
+          },
+          {
+            "name": "2.5rem (40px)",
+            "value": "text-40px"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_descriptionweight",
+        "label": "Description Font weight",
+        "value": "",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "Layout default",
+            "value": ""
+          },
+          {
+            "name": "Light (300)",
+            "value": "pageheader-description-light"
+          },
+          {
+            "name": "Regular (400)",
+            "value": "pageheader-description-regular"
+          },
+          {
+            "name": "Medium (500)",
+            "value": "pageheader-description-medium"
+          },
+          {
+            "name": "Semibold (600)",
+            "value": "pageheader-description-semibold"
+          },
+          {
+            "name": "Bold (700)",
+            "value": "pageheader-description-bold"
+          }
+        ]
       },
       {
         "component": "select",
         "valueType": "string",
         "name": "classes_alignment",
         "label": "Vertical Alignment",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
         "value": "align-middle",
         "options": [
           {
@@ -14286,6 +14984,14 @@
         "valueType": "string",
         "name": "classes_horizontal",
         "label": "Horizontal Alignment",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
         "value": "align-center",
         "options": [
           {
@@ -14308,6 +15014,14 @@
         "valueType": "string",
         "name": "classes_textAlignment",
         "label": "Text Alignment",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
         "description": "Alignment of the icon, text and CTAs inside the content block.",
         "value": "text-center",
         "options": [
@@ -14330,6 +15044,14 @@
         "valueType": "string",
         "name": "classes_background",
         "label": "BG Color",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
         "value": "",
         "options": [
           {
@@ -14376,15 +15098,35 @@
         "valueType": "string",
         "name": "classes_iconcolor",
         "label": "Icon color",
-        "value": "",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
             },
-            "variation-image-strip"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         },
+        "value": "",
         "options": [
           {
             "name": "Default (as authored)",
@@ -14414,15 +15156,35 @@
         "valueType": "string",
         "name": "classes_eyebrowcolor",
         "label": "Eyebrow color",
-        "value": "",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
             },
-            "variation-image-strip"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         },
+        "value": "",
         "options": [
           {
             "name": "Default (white)",
@@ -14444,6 +15206,14 @@
         "valueType": "string",
         "name": "classes_titlecolor",
         "label": "Title color",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
         "value": "",
         "options": [
           {
@@ -14466,15 +15236,35 @@
         "valueType": "string",
         "name": "classes_descriptioncolor",
         "label": "Description color",
-        "value": "",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
             },
-            "variation-image-strip"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
           ]
         },
+        "value": "",
         "options": [
           {
             "name": "Default",
@@ -14682,6 +15472,14 @@
         "valueType": "string",
         "name": "classes_bganimation",
         "label": "Background animation",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
         "value": "",
         "description": "How the block's background (its colour, image or overlay as set in the block) appears. It doesn't animate the content: see Animation Type. Motion Speed and Animation Trigger apply to it too. Not played in the editor or when the visitor prefers reduced motion.",
         "options": [
@@ -17020,6 +17818,13 @@
       {
         "component": "text",
         "valueType": "string",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "description": "Optional short label above the title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
         "name": "title",
         "label": "Title"
       },
@@ -17055,7 +17860,7 @@
             "value": "h6"
           }
         ],
-        "description": "Select the semantic heading level. The visual title treatment is controlled by the Image Collage design. The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page."
+        "description": "The heading level of the title. From 1024px it also sets the title's style (the design's headings): H1 48px, H2 40px, H3 28px, H4 24px, H5 and H6 14px; below 1024px the title is 40px (tablet) and 32px (mobile). Use one H1 per page."
       },
       {
         "component": "boolean",
@@ -17305,59 +18110,23 @@
         "component": "select",
         "valueType": "string",
         "name": "descriptionSize",
-        "label": "Description size (Desktop)",
+        "label": "Description size",
         "value": "",
         "options": [
           {
-            "name": "Layout default",
+            "name": "Default (16px)",
             "value": ""
           },
           {
-            "name": "Regular (18px)",
-            "value": "text-regular"
+            "name": "Body Large (18px)",
+            "value": "title-18"
           },
           {
-            "name": "Large (24px)",
-            "value": "text-large"
+            "name": "Body Standard (14px)",
+            "value": "title-14"
           }
         ],
-        "description": "The description's size from 1024px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionSizeTablet",
-        "label": "Description size (Tablet)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "Regular (18px)",
-            "value": "text-regular"
-          }
-        ],
-        "description": "The description's size from 641 to 1023px. Same as Desktop: the Description size (Desktop)."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionSizeMobile",
-        "label": "Description size (Mobile)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "Regular (18px)",
-            "value": "text-regular"
-          }
-        ],
-        "description": "The description's size up to 640px. Same as Desktop: the Description size (Desktop)."
+        "description": "The description text at every width: Default 16px; Body Large 18px (line height 25.2px); Body Standard 14px (line height 19.6px)."
       },
       {
         "component": "select",
@@ -17376,6 +18145,55 @@
           }
         ],
         "description": "Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39)."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "backgroundImage",
+        "label": "Background image",
+        "multi": false,
+        "description": "Optional. Fills the block behind the collage images, under a dark overlay that keeps the text readable; the background colour shows while it loads. It doesn't move."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "backgroundImageAlt",
+        "label": "Background image alt text",
+        "description": "Describe the image for screen readers. Leave empty if the image is decorative."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "textureImage",
+        "label": "Texture image",
+        "multi": false,
+        "description": "Optional. A texture (e.g. a grain or pattern) over the background colour and Background image at 6% opacity, under the collage images. Decorative."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "imageAnimation",
+        "label": "Image animation",
+        "value": "",
+        "options": [
+          {
+            "name": "Disable animation",
+            "value": ""
+          },
+          {
+            "name": "Enable animation",
+            "value": "images-float"
+          },
+          {
+            "name": "Zig-zag animation + parallax movement",
+            "value": "images-zigzag-parallax"
+          },
+          {
+            "name": "Parallax movement",
+            "value": "images-parallax"
+          }
+        ],
+        "description": "How the collage images move. Disable: still. Enable: they float up and down in a zig-zag, with a pause / play button. Zig-zag + parallax: the float, and the images move at different speeds as the page scrolls. Parallax: only the scroll movement (not in Firefox). Nothing moves in the editor or when the visitor prefers reduced motion."
       },
       {
         "component": "tab",
@@ -19524,6 +20342,32 @@
                 true
               ]
             }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "linksLayout",
+        "label": "Links layout",
+        "value": "",
+        "options": [
+          {
+            "name": "Rows",
+            "value": ""
+          },
+          {
+            "name": "Cards",
+            "value": "cards"
+          }
+        ],
+        "description": "Rows (default): one link per line, as before. Cards: link cards (eyebrow, tag and date at the top, the title below, the arrow at the bottom right) in the List's columns per breakpoint.",
+        "condition": {
+          "===": [
+            {
+              "var": "displayAsTeaser"
+            },
+            false
           ]
         }
       },

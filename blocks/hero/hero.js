@@ -1,3 +1,4 @@
+import { loadCSS } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { createAnimation } from '../../decorators/animation-decorator.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
@@ -7,9 +8,12 @@ import { readButtonOptions } from '../../utils/buttons.js';
 import { FIELD_ROW_ITEM, itemRows } from '../../utils/cells.js';
 import { isEditing, prefersReducedMotion } from '../../utils/environment.js';
 import { NEW_WINDOW, readLinkItems, readLinkRows } from '../../utils/links.js';
+import { getPageMetadata } from '../../utils/metadata.js';
 import { addLegacyMotion } from '../../utils/motion.js';
 import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
+import { onVisible } from '../../utils/viewport.js';
+import { META_PROPS, mergeMeta, readAuthoredMeta } from './hero-meta.js';
 
 // the new-tab hint of the links (placeholder opensInNewTab), set per decoration
 let newTabHint = '';
@@ -43,8 +47,21 @@ let newTabHint = '';
  * variation-image-strip (Hero Variation Image strip): a shorter hero (heights in hero.css) with the
  * image and the title only; the icon, eyebrow, description and CTAs are left out, even when
  * authored before the variation was chosen.
- * The title of every hero clears from a blur, left to right, once, when the hero is in the opening
- * viewport (the first section; blurTitle, classes in hero.css).
+ * variation-minimal-text (Hero Variation Minimal text): the Image strip's box and title without
+ * media (only the BG Color): the content type above the title (the page metadata's content-type,
+ * else the authored Content type) and the title; the media, icon, eyebrow, description and CTAs
+ * are left out, even when authored before the variation was chosen.
+ * The title of every hero, in every variation, clears from a blur, left to right, once, when it
+ * first comes into view: on page load in the opening viewport, else when scrolled to (blurTitle,
+ * classes in hero.css).
+ * variation-article-case-study (Hero Variation Article and case study): the Page Header's layouts
+ * and styles (blocks/page-header: renderPageHeader, page-header.css, loaded only for this
+ * variation) with the Hero's authored title, description and CTAs instead of the page's title
+ * and description; the eyebrow, tags, meta row, author and featured image come from the page
+ * metadata, as in the Page Header. Its Style options are classes_* fields: Layout (layout-landing,
+ * layout-secondary, layout-article, layout-display, layout-cta-alignment-left; none: from the Page
+ * Type), Timing Alignment, Title Font per width, Title weight, Description Font and Description
+ * Font weight (the Page Header's classes, STYLE_CLASSES), passed on to its .page-header element.
  */
 
 // Motion Type, authored before the Additional tab's animations: its values as those animations
@@ -83,6 +100,16 @@ const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 // Hero Variation Image strip: the block class, and what the variation leaves out
 const IMAGE_STRIP = 'variation-image-strip';
 const IMAGE_STRIP_HIDDEN = '.hero-icon, .hero-eyebrow, .hero-description';
+// Hero Variation Minimal text: the block class (the Image strip's box, no media)
+const MINIMAL_TEXT = 'variation-minimal-text';
+// Hero Variation Article and case study: the block class, and the Page Header layouts of its Layout
+// (classes layout-landing ... layout-cta-alignment-left)
+const ARTICLE_CASE_STUDY = 'variation-article-case-study';
+const PAGE_HEADER_LAYOUTS = ['landing', 'secondary', 'article', 'display', 'cta-alignment-left'];
+// Title size (classes_titlesize): a block class title-size-<style>, a type style of
+// styles/styles.css (display-1 ... display-3, heading-1 ... heading-5) with its --<style>-size and
+// --<style>-line-height
+const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
 // Icon color values (the colours are in hero.css)
 const ICON_COLORS = ['icon-black', 'icon-white', 'icon-blue', 'icon-pale-blue'];
 
@@ -226,15 +253,51 @@ function tintIcon(block, content) {
 }
 
 /**
- * Reveals the opening Hero title word by word.
- * The animation does not run in edit mode, with reduced motion,
- * or when the Hero is outside the first section.
+ * Title size: the title takes the size and line height of the chosen type style of
+ * styles/styles.css (title-size-display-1 -> --display-1-size, --display-1-line-height; read by
+ * hero.css as --hero-title-font-size / --hero-title-line-height), so any style there can be
+ * offered with just a dialog option; without one it is Display 2 (hero.css). The heading element
+ * follows the size: a Display style or Heading 1 makes the title an h1, Heading 2 to 6 an h2 to
+ * h6; without a size it keeps the element AEM delivers (Title heading level: h1 for new heroes).
+ * One h1 per page: an h1 earlier in main makes it an h2. Call it once the title is in the page.
  *
  * @param {Element} block The Hero block
- * @param {Element} content The Hero content
+ * @param {Element|null} title The Hero title
+ * @returns {Element|null} The title (a new element when its tag changed)
  */
-function blurTitle(block, content) {
-  const title = content.querySelector('.hero-title');
+function sizeTitle(block, title) {
+  if (!title) return title;
+  const size = [...block.classList].map((name) => name.match(TITLE_SIZE)).find(Boolean);
+  let level = title.localName;
+  if (size) {
+    const [, kind, step] = size;
+    block.style.setProperty('--hero-title-font-size', `var(--${kind}-${step}-size)`);
+    block.style.setProperty('--hero-title-line-height', `var(--${kind}-${step}-line-height)`);
+    level = kind === 'display' ? 'h1' : `h${step}`;
+  }
+  const earlierH1 = [...(block.closest('main') || document).querySelectorAll('h1')]
+    // eslint-disable-next-line no-bitwise
+    .some((h1) => h1.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING);
+  if (level === 'h1' && earlierH1) level = 'h2';
+  if (level === title.localName) return title;
+  const heading = document.createElement(level);
+  [...title.attributes].forEach(({ name, value }) => heading.setAttribute(name, value));
+  heading.replaceChildren(...title.childNodes);
+  title.replaceWith(heading);
+  return heading;
+}
+
+/**
+ * Reveals a Hero title word by word, in every variation (the title of Default and Image strip,
+ * the Page Header title of Article and case study): the words wait hidden (hero-title-blur) and
+ * clear from a blur once, when the title first comes into view (hero-title-blur-play): on page
+ * load for a hero in the opening viewport, when it is scrolled to for a hero further down. Call it
+ * once the title is in the page. Not in edit mode, for reduced motion, without title text, or for
+ * a title with formatting (child elements).
+ *
+ * @param {Element|null} title The Hero title
+ */
+function blurTitle(title) {
   const text = title?.textContent.replace(/\s+/g, ' ').trim();
 
   if (
@@ -242,7 +305,6 @@ function blurTitle(block, content) {
     || title.children.length
     || isEditing()
     || prefersReducedMotion()
-    || !block.closest('main > .section:first-of-type')
   ) return;
 
   const fragment = document.createDocumentFragment();
@@ -269,6 +331,10 @@ function blurTitle(block, content) {
 
   title.setAttribute('aria-label', text);
   title.replaceChildren(fragment);
+  title.classList.add('hero-title-blur');
+  // once, when a quarter of the title is in view (at once if it is in view on load); a hero in
+  // a section still loading (hidden) plays when its section is shown
+  onVisible(title, () => title.classList.add('hero-title-blur-play'), { threshold: 0.25 });
 }
 
 /** the CTAs: the CTA List multifield's, then the CTA items (with their instrumentation) */
@@ -305,29 +371,145 @@ function buildCtas(cell, rows, hint) {
 }
 
 /**
+ * Hero Variation Article and case study: a Page Header layout (blocks/page-header) in a
+ * .page-header element, with the Hero's authored title (its heading level kept), description and
+ * CTAs; the rest from the page data, as in the Page Header. The Page Header's code and styles load
+ * only here, so other heroes don't wait for them.
+ * @param {Element} block
+ * @param {{ content: Element|null, ctas: Element|null }} cells the hero's authored cells
+ * @param {Element[]} ctaRows the CTA items
+ * @param {string} hint the editor's placeholder text for empty CTA items
+ */
+/**
+ * The meta parts of an Article and case study content cell (Content type, Published date,
+ * Reading time: the fields before the Title), taken out of the cell so they don't
+ * become description, as { prop, text, href } for readAuthoredMeta. In Universal Editor only the
+ * parts of these fields (data-aue-prop); on the page every text or link part before the title
+ * (the icon's picture is left).
+ * @param {Element|null} cell
+ * @returns {Array<{ prop: string, text: string, href: string, el: Element }>}
+ */
+function takeMetaParts(cell) {
+  if (!cell) return [];
+  let elements = [...cell.children];
+  // a cell whose content was wrapped in one paragraph by aem.js (wrapTextNodes), as in buildContent
+  if (elements.length === 1 && elements[0].matches('p') && elements[0].children.length > 1) {
+    elements = [...elements[0].children];
+  }
+  const propOf = (el) => (el.dataset.aueProp || el.querySelector('[data-aue-prop]')?.dataset.aueProp || '');
+  const headingIndex = elements.findIndex((el) => el.matches(HEADINGS));
+  const parts = [];
+  elements.forEach((el, i) => {
+    const prop = propOf(el);
+    const metaField = prop in META_PROPS;
+    const beforeTitle = headingIndex >= 0 && i < headingIndex;
+    const iconOnly = el.querySelector('picture') && !el.textContent.trim();
+    if (!(metaField || (beforeTitle && !prop && !iconOnly))) return;
+    const link = el.matches('a[href]') ? el : el.querySelector('a[href]');
+    parts.push({
+      prop, text: el.textContent, href: link?.getAttribute('href') || '', el,
+    });
+    el.remove();
+  });
+  return parts;
+}
+
+/**
+ * Hero Variation Minimal text: the content type above the title, p.hero-content-type: the page
+ * metadata's content-type (the metadata sheet) wins, the authored Content type is the fallback
+ * (e.g. the author view, where the sheet doesn't apply). Takes the meta parts out of the content
+ * cell (takeMetaParts), so call it before buildContent.
+ * @param {Element|null} cell the hero's content cell
+ * @returns {Element|null}
+ */
+function buildContentType(cell) {
+  const parts = takeMetaParts(cell);
+  const authored = readAuthoredMeta(parts).contentType || '';
+  const text = String(getPageMetadata().contentType || '').trim() || authored;
+  if (!text) return null;
+  const label = document.createElement('p');
+  label.className = 'hero-content-type';
+  label.textContent = text;
+  // in Universal Editor the authored field stays selectable on the label
+  const field = parts.find(({ prop }) => prop === 'content_contentLabel')?.el;
+  const instrumented = field?.matches('[data-aue-prop]') ? field : field?.querySelector('[data-aue-prop]');
+  if (instrumented && text === authored) moveInstrumentation(instrumented, label);
+  return label;
+}
+
+async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
+  const [pageHeader] = await Promise.all([
+    import('../page-header/page-header.js'),
+    loadCSS(`${window.hlx.codeBasePath}/blocks/page-header/page-header.css`),
+  ]);
+  const loaded = await pageHeader.loadPageHeaderData();
+  // the authored Content type, Published date and Reading time: only where the page
+  // metadata (the metadata sheet) has no value
+  const authoredMeta = readAuthoredMeta(takeMetaParts(cells.content));
+  const data = { ...loaded, metadata: mergeMeta(loaded.metadata, authoredMeta) };
+  const content = buildContent(cells.content);
+  const title = content.querySelector('.hero-title');
+  title?.classList.replace('hero-title', 'page-header-title');
+  const description = content.querySelector('.hero-description');
+  description?.classList.replace('hero-description', 'page-header-description');
+  const ctas = buildCtas(cells.ctas, ctaRows, hint);
+  ctas?.classList.add('page-header-ctas');
+
+  const header = document.createElement('div');
+  header.className = 'page-header';
+  const styleClasses = pageHeader.STYLE_CLASSES.filter((name) => block.classList.contains(name));
+  header.classList.add(...styleClasses);
+  pageHeader.renderPageHeader(header, {
+    layout: PAGE_HEADER_LAYOUTS.find((name) => block.classList.contains(`layout-${name}`))
+      || pageHeader.pageTypeLayout(data.metadata.pageType),
+    timingLeft: block.classList.contains('timing-left'),
+    title,
+    description,
+    ctas,
+    data,
+  });
+  // keep Universal Editor instrumentation of the authored cells
+  if (cells.content) moveInstrumentation(cells.content, header);
+  if (ctas && cells.ctas) moveInstrumentation(cells.ctas, ctas);
+  block.classList.remove('hero-has-media');
+  block.replaceChildren(header);
+  blurTitle(title);
+}
+
+/**
  * loads and decorates the block
  * @param {Element} block The block element
  */
 
 export default async function decorate(block) {
   const imageStrip = block.classList.contains(IMAGE_STRIP);
+  const minimalText = block.classList.contains(MINIMAL_TEXT);
+  // Image strip and Minimal text: the title only (Minimal text with its content type), no CTAs
+  const titleOnly = imageStrip || minimalText;
   const ctaRows = itemRows(block, ['hero-cta'], FIELD_ROW_ITEM);
   const cells = readCells([...block.children].filter((row) => !ctaRows.includes(row)));
   // the editor's placeholder text; on the page the hero doesn't wait for anything
-  const hint = imageStrip ? '' : await editorItemHint(ctaRows);
+  const hint = titleOnly ? '' : await editorItemHint(ctaRows);
   // placeholders only when a CTA opens a new tab (the hero is often the LCP); read from the
-  // parsed CTAs (decorateBlock has wrapped the cell text in paragraphs); the Image strip has no
-  // CTAs
-  const opensNewTab = !imageStrip
+  // parsed CTAs (decorateBlock has wrapped the cell text in paragraphs); Image strip and Minimal
+  // text have no CTAs
+  const opensNewTab = !titleOnly
     && [...readLinkItems(cells.ctas), ...readLinkRows(ctaRows)].some(({ newWindow }) => newWindow);
   newTabHint = opensNewTab ? (await getPlaceholders())('opensInNewTab', '(opens in a new tab)') : '';
-  const media = buildMedia(block, cells.media);
+  if (block.classList.contains(ARTICLE_CASE_STUDY)) {
+    await decorateArticleCaseStudy(block, cells, ctaRows, hint);
+    mapLegacyMotion(block);
+    return;
+  }
+  // Minimal text: no media (only the BG Color), the content type above the title
+  const media = minimalText ? null : buildMedia(block, cells.media);
+  const contentType = minimalText ? buildContentType(cells.content) : null;
   const content = buildContent(cells.content);
-  if (imageStrip) {
+  if (titleOnly) {
     content.querySelectorAll(IMAGE_STRIP_HIDDEN).forEach((el) => el.remove());
   }
-  blurTitle(block, content);
-  const ctas = imageStrip ? null : buildCtas(cells.ctas, ctaRows, hint);
+  if (contentType) content.prepend(contentType);
+  const ctas = titleOnly ? null : buildCtas(cells.ctas, ctaRows, hint);
   if (ctas) content.append(ctas);
   tintIcon(block, content);
   // keep Universal Editor instrumentation of the authored cells
@@ -337,5 +519,6 @@ export default async function decorate(block) {
 
   block.classList.toggle('hero-has-media', !!media);
   block.replaceChildren(...[media, content, media?.animationToggle].filter(Boolean));
+  blurTitle(sizeTitle(block, content.querySelector('.hero-title')));
   mapLegacyMotion(block);
 }
