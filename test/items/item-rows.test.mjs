@@ -16,7 +16,7 @@ const ITEMS = [
   ['page-header', 'page-header-cta', KEY_VALUE_ITEM, ['link', 'linkTarget', 'linkStyle', 'buttonBackground', 'buttonShape']],
   ['teaser', 'teaser-link', KEY_VALUE_ITEM, ['link', 'linkTarget', 'linkStyle', 'buttonBackground', 'buttonShape']],
   ['teaser', 'teaser-stat', KEY_VALUE_ITEM, [null, 'statLabel', 'statValue']],
-  // the retired Teaser layout (KB-D-092): teaser.js still recognises these rows
+  // the retired Teaser layout (KB-D-094): teaser.js still recognises these rows
   ['teaser', 'teaser-collage-image', KEY_VALUE_ITEM, [null, 'image', 'imageTreatment']],
   // the Image alt text collapses into the image (image-collage.js COLLAGE_LAYOUT)
   ['image-collage', 'image-collage-item', KEY_VALUE_ITEM, [null, 'image', 'imageTreatment']],

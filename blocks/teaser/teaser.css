@@ -43,7 +43,7 @@
   }
 
   /*
-   * Theme Dark (classes_theme, KB-D-093) only switches the text colours below: the background is
+   * Theme Dark (classes_theme, KB-D-095) only switches the text colours below: the background is
    * BG Color's (teaser.js drops Theme Dark with BG Color Grey).
    * the dark layouts: light text (design --color-inverse-secondary for the secondary text), the
    * light brand (design --palette-blue-light) for eyebrow, stats, links and the focus ring (the
@@ -1156,7 +1156,7 @@
    * Description size (teaser.js OPTIONS descriptionsize): the site type scale (styles.css tokens:
    * size, line height and tracking of the style), so the size follows the breakpoints as the
    * headings do; last in the file, so the chosen option wins over every layout's own; Layout
-   * default keeps it. 2.25rem and 2rem (no longer offered, KB-D-093) take Heading 2, 0.875rem Body
+   * default keeps it. 2.25rem and 2rem (no longer offered, KB-D-095) take Heading 2, 0.875rem Body
    */
   .teaser.description-4rem :is(.teaser-description, .teaser-short-description) {
     font-size: var(--display-font-size-2);
@@ -1213,7 +1213,7 @@
   }
 
   /*
-   * Title Type 2.25rem and 3.125rem (Teasers authored before, no longer offered, KB-D-093): the
+   * Title Type 2.25rem and 3.125rem (Teasers authored before, no longer offered, KB-D-095): the
    * nearest size of the type scale, Heading 2 and Heading 1, at every width
    */
   .teaser.title-2-25rem .teaser-content .teaser-title {
