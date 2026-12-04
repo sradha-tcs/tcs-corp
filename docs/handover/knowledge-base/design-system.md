@@ -11,7 +11,7 @@ This page summarises how the TCS.com Design System (Figma) is implemented in the
 
 ## Summary
 
-- The tokens in `styles/styles.css` are, by the file's own comment, "extracted from the TCS.com Design System (Figma)". Mobile values are declared first; the type tokens step up at 768px, the section gutter at 641px and 1024px, the section spacing at 641px and 1024px.
+- The tokens in `styles/styles.css` are, by the file's own comment, "extracted from the TCS.com Design System (Figma)". Mobile values are declared first; the type tokens step up at 641px and 1024px (KB-D-094), the section gutter at 641px and 1024px, the section spacing at 641px and 1024px.
 - Three token layers: a **primitive palette** (`--brand-*`, `--grey-*`, `--slate-*`, `--black-*`, `--white-*`, `--warning-500`), **semantic tokens** (`--color-bg-*`, `--color-text-*`, `--color-icon-*`, `--color-border-*`, type, spacing, size, effects) and a few **legacy aliases** used by boilerplate code (`--link-color`, `--text-color`, ...).
 - Blocks use the semantic tokens, so dark backgrounds can re-theme everything inside them by overriding a handful of tokens (the [theme contract](#theme-contract-of-the-dark-backgrounds)).
 - All sizes are in `rem` (1rem = 16px); only media query breakpoints are in px (600 / 900 / 1200). CSS is mobile first with `min-width` (range syntax `width >= …`) queries.
@@ -94,24 +94,24 @@ The lists are complete (KB-D-088 removed 47 tokens no file used, none of them in
 
 ## Typography
 
-| Token | Mobile (default) | From 641px | From 768px | From 1024px |
-| --- | --- | --- | --- | --- |
-| `--body-font-family` | `inter, inter-fallback, inter-fallback-roboto, inter-fallback-dejavu, sans-serif` | — | — | — |
-| `--heading-font-family` | `var(--body-font-family)` | — | — | — |
-| `--code-font-family` | `'Roboto Mono', ui-monospace, menlo, consolas, monospace` | — | — | — |
-| `--font-weight-light` / `-regular` / `-medium` / `-semibold` / `-bold` | 300 / 400 / 500 / 600 / 700 | — | — | — |
-| `--display-font-size-1` / `-2` / `-3` | 3.25 / 2.6875 / 2.25rem | 4 / 3 / 2.5rem | 5 / 3.5 / 2.75rem | 6 / 4 / 3rem |
-| `--display-line-height` / `--display-line-height-3` | 1.1 / 1.15 | — | — | — |
-| `--heading-font-size-xxl` / `-xl` / `-l` | 2 / 1.75 / 1.5rem | 2.25 / 2 / 1.75rem | 2.5 / 2.25 / 1.75rem | 3 / 2.5 / 1.75rem |
-| `--heading-font-size-m` / `-s` / `-xs` | 1.25 / 1.125 / 0.875rem | 1.375 / 1.25 / 0.875rem | 1.375 / 1.25 / 1rem | 1.5 / 1.25 / 1rem |
-| `--heading-line-height-xxl` … `-xs` | 1.15 / 1.2 / 1.25 / 1.3 / 1.35 / 1.4 | — | — | — |
-| `--body-font-size-l` / `-m` / `-s` / `-xs` (body large / body / body small / label size) | 1.125 / 0.875 / 0.875 / 0.75rem | — | — | — |
-| `--body-line-height` / `--body-small-line-height` | 1.4 / 1.4 | — / 1.6 | — | — |
-| `--label-font-size` / `--label-line-height` | 0.75rem / 1.4 | — | — | — |
-| `--statistic-font-size` / `--statistic-line-height` | 2.75rem / 1.1 | 4rem | — | 6rem |
-| `--button-font-size` / `--button-line-height` / `--button-height` / `--icon-button-size` | 0.875rem / 1.6 / 3.125rem / 2.75rem | — | — | — |
+| Token | Mobile (up to 640px) | Tablet (641 to 1023px) | Desktop (from 1024px) |
+| --- | --- | --- | --- |
+| `--body-font-family` | `inter, inter-fallback, inter-fallback-roboto, inter-fallback-dejavu, sans-serif` | — | — |
+| `--heading-font-family` | `var(--body-font-family)` | — | — |
+| `--code-font-family` | `'Roboto Mono', ui-monospace, menlo, consolas, monospace` | — | — |
+| `--font-weight-light` / `-regular` / `-medium` / `-semibold` / `-bold` | 300 / 400 / 500 / 600 / 700 | — | — |
+| `--display-font-size-1` / `-2` / `-3` | 3.25 / 2.6875 / 2.25rem | 5 / 3.5 / 2.75rem | 6 / 4 / 3rem |
+| `--display-line-height` / `--display-line-height-3` | 1.1 / 1.15 | — | — |
+| `--heading-font-size-xxl` / `-xl` / `-l` | 2 / 1.75 / 1.5rem | 2.5 / 2.25 / 1.75rem | 3 / 2.5 / 1.75rem |
+| `--heading-font-size-m` / `-s` / `-xs` | 1.25 / 1.125 / 0.875rem | 1.375 / 1.25 / 1rem | 1.5 / 1.25 / 1rem |
+| `--heading-line-height-xxl` … `-xs` | 1.15 / 1.2 / 1.25 / 1.3 / 1.35 / 1.4 | — | — |
+| `--body-font-size-l` / `-m` / `-s` / `-xs` (body large / body / body small / label size) | 1.125 / 0.875 / 0.875 / 0.75rem | — | — |
+| `--body-line-height` / `--body-small-line-height` | 1.4 / 1.4 | — / 1.6 | — |
+| `--label-font-size` / `--label-line-height` | 0.75rem / 1.4 | — | — |
+| `--statistic-font-size` / `--statistic-line-height` | 2.75rem / 1.1 | 4rem | 6rem |
+| `--button-font-size` / `--button-line-height` / `--button-height` / `--icon-button-size` | 0.875rem / 1.6 / 3.125rem / 2.75rem | — | — |
 
-The values are the design system's Figma export (sradha-tcs/tcs-corp-design V4, KB-D-086), at the same breakpoints (KB-D-088): its 641-767px values from 641px, its 768-1023px values from 768px, its desktop values from 1024px. Where the Word style guide differs (Heading 5 14px on desktop, 18px mobile body, three breakpoints, `normal` Display 2 line height) the Figma values apply.
+The values are the design system's Figma export (sradha-tcs/tcs-corp-design V4, KB-D-086), at the site's three breakpoints (KB-D-088, KB-D-094): its mobile values up to 640px, its 768-1023px values for the whole tablet range from 641px (its 641-767px step was dropped, KB-D-094), its desktop values from 1024px. Where the Word style guide differs (Heading 5 14px on desktop, 18px mobile body, three breakpoints, `normal` Display 2 line height) the Figma values apply.
 
 Element defaults (`styles/styles.css`): `h1` … `h6` use `--heading-font-size-xxl` … `-xs` in order with the line height of their level (`--heading-line-height-*`), regular weight except `h3` medium and `h5` / `h6` semibold (the design's weights), margins derived from the font size (`0.8 ×` above, `0.25 ×` below) and a negative letter-spacing derived from the size (`h1` `-0.03 ×`, `h2` `-0.025 ×`, `h3` `-0.02 ×`, `h4` `-0.015 ×`, `h5` `-0.01 ×`). The body is `--body-font-size-m` at regular weight with `letter-spacing: calc(-0.005 * var(--body-font-size-m))`; `strong` / `b` are semibold. AGENTS.md requires letter-spacing to be derived from the rule's font size and re-set wherever a rule resizes a heading, button or tag.
 
@@ -223,19 +223,20 @@ There is no global column grid token. Grids are per block:
 | Breakpoint | Query | Used for |
 | --- | --- | --- |
 | Mobile | default (up to 640px) | Base styles (design: `max-width: 640px`; Word guide: Mobile <= 640px) |
-| Tablet | `@media (width > 640px)` | Section gutter and spacing, the design's 641-767px type, side-by-side layouts (design / Word guide: Tablet 641-1023px) |
-| Large tablet | `@media (width >= 768px)` | The design's 768-1023px type steps (design repository `max-width: 1023px` / `767px`) |
+| Tablet | `@media (width > 640px)` | Section gutter and spacing, the tablet type (the design's 768-1023px values, KB-D-094), side-by-side layouts (design / Word guide: Tablet 641-1023px) |
 | Desktop | `@media (width >= 1024px)` | Desktop type, gutter 100px and spacing, desktop header (logo bar, `--nav-height: 7.75rem`) (design / Word guide: Desktop >= 1024px) |
 
 The breakpoints are the design system's (KB-D-088, before 600 / 900 / 1200px): CSS `@media (width > 640px)`, `(width >= 768px)`, `(width >= 1024px)` and the ranges `(width <= 640px)`, `(640px < width < 1024px)`, `(width < 768px)`, `(width < 1024px)`; JS and `<picture>` sources `(min-width: 641px)`, `(min-width: 768px)`, `(min-width: 1024px)`. Component exceptions of the design are kept in their block: the List / Cards panel cards of a grid with four or more columns are two per row from 1024px to 1151px (the design's theme grid).
 
 `utils/viewport.js` `currentBreakpoint()` reports mobile (<= 640px), tablet (641–1023px) and desktop (>= 1024px); the header switches to its desktop logo bar at 1024px (`matchMedia('(min-width: 1024px)')` in `blocks/header/header.js`). A few block rules use ranges (`width <= 640px`, `640px < width < 1024px`).
 
+Exception: the [Image Collage](../../../blocks/image-collage/README.md) block switches at its own breakpoints, mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (`width <= 640px`, `641px <= width < 1024px`, `width >= 1024px` in `blocks/image-collage/image-collage.css`; KB-D-097, Proposed); from 1024px to 1199px it shows its desktop layout next to blocks in their tablet layout.
+
 ## Responsive strategy
 
 - **Mobile first**: base rules are the mobile design; `min-width` range queries (`width > 640px` / `width >= 768px` / `width >= 1024px`) add tablet and desktop rules (AGENTS.md "CSS").
 - **rem everywhere** (at most four decimals); px only in breakpoints. Pixel values from Figma are kept in comments next to the rem value (for example `--nav-height: 7.75rem` "Figma: 124px").
-- **Tokens carry most responsive change**: type sizes step up at 768px, section gutter and spacing at 641 / 768 / 1024px, so blocks using the tokens follow without their own queries.
+- **Tokens carry most responsive change**: type sizes step up at 641px and 1024px (KB-D-094), section gutter and spacing at 641 / 768 / 1024px, so blocks using the tokens follow without their own queries.
 - **Per-breakpoint dialog values** exist where a design differs by device: Teaser Image position (mobile), Columns Container "Side by side from", List / Cards layout per breakpoint (columns, grid or scroll), Separator widths per breakpoint.
 - Each block README has a "Responsive Behavior" section with the verified widths.
 
@@ -364,6 +365,7 @@ Mapping checklist for a new Figma variation (practice from AGENTS.md "Blocks" an
 | 4 December 2026 | KB-D-091, KB-D-081 (sradha-tcs PRs #305, #306, #303, #300 on feature/block-changes) | Gen Carousel arrow styles and Sticky Scroll Teaser, Hero Image strip and title blur-in, Teaser Theme Dark and 14px description, Conversation Canvas glass bar, Glow variants and tone (replacing the glow outline), List / Cards Half image, Card hover effect, image and row hover, Filter List date line, Clear filters and pagination, taken onto the design system: the PRs' 600 / 900 / 1200px queries on 641 / 768 / 1024px (KB-D-088), their own gutters on `--page-gutter` (KB-D-087), literal colours on tokens, the shared filter pill kept, `--shadow-400` restored for the Canvas bar's shade; the PRs' breakpoint and gutter exceptions (their KB-D-077 and KB-D-080) not added | gen-carousel, hero, teaser, conversation-canvas, header, list, cards, filter-list, tabs; `styles/card-list.css`, `styles/styles.css`, `utils/media.js`, `utils/dates.js`, `utils/card-list-config.js`, `decorators/card-list-decorator.js` |
 | 3 December 2026 | KB-D-089 (block level) | Block properties that only renamed a global size or spacing token and never changed removed, their reads on the global token: `--hero-padding-inline`, `--hero-title-size`, `--history-timeline-gutter`, `--filter-list-gap`, `--quote-text-size`, `--quote-author-size`, `--table-list-item-padding`, `--list-panel-title-size`, `--list-panel-text-size`, `--list-stat-number-size`, `--list-kicker-size`, `--list-meta-size`, `--list-feature-title-size`; renamed to their owner's prefix: `--tcs-nav-open-bg` to `--tcs-header-nav-open-bg`, `--bg-motion-name` to `--motion-bg-name`; computed styles of every element of the affected blocks identical before and after (390 / 1440px); unused tokens kept | hero, history-timeline, filter-list, quote, table-list, tcs-header CSS, `styles/card-list.css`, `styles/motion.css`, `styles/README.md`, tcs-header README |
 | 3 December 2026 | KB-D-089 (aliases restored) | At the user's request the Word style guide and design repository names are back in `styles.css` (the three sections of 3 December: 13 `--ds-*` and 3 `--palette-*` names with the two on-brand colours, the 47 type tokens and `--statistic-small-size`, the 25 semantic colour names declared where the theme changes), each reading its site token (`--ds-neutral-100`, `--color-on-brand-secondary`, `--color-outline-on-brand`, `--statistic-small-size` and the glass / translucent surfaces read the renamed site tokens, so no value is defined twice); all 95 names resolve at 390 / 800 / 1440px and follow the dark theme; computed styles of 3,394 elements identical with and without them; block-level cleanup and `--section-spacing` stay removed | `styles/styles.css`, `styles/README.md` |
+| 4 December 2026 | KB-D-094 | Type tokens at the site's three breakpoints: the 768px step removed, its 768-1023px sizes apply from 641px (Display 1 / 2 / 3 5 / 3.5 / 2.75rem, Heading XXL / XL 2.5 / 2.25rem, Heading XS 1rem on tablet) | `styles/styles.css` (every block using the display and heading size tokens) |
 
 Impacted files of KB-D-087 (CSS unless noted; each block README's Responsive Behavior and Change History updated):
 
