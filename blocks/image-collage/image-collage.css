@@ -517,9 +517,10 @@
 
 /*
  * Depth look (Zig-zag animation + parallax movement only): each image's parallax depth also sets
- * how near it looks: far images (depth 0.1) smaller, softer and dimmer and behind, near ones
- * (0.9) almost full size, sharp and in front. Scale and filter add to the float (transform) and
- * the parallax (translate); a look, not motion, so also with reduced motion and in the editor.
+ * how near it looks: far images (depth 0.1) smaller, more transparent, blurred and behind, near
+ * ones (0.9) almost full size, more opaque, sharp and in front. Scale, opacity and blur add to the
+ * float (transform) and the parallax (translate); a look, not motion, so also with reduced motion
+ * and in the editor.
  *
  * Zig-zag animation + parallax movement also places the 9 images at the design's positions
  * (the per-image --image-collage-left / -top / -width / -height above), in % of the whole block
@@ -616,9 +617,14 @@
     height: var(--image-collage-height);
     z-index: var(--image-collage-layer);
     scale: calc(0.9 + 0.1 * var(--image-collage-depth));
-    filter:
-        blur(calc((1 - var(--image-collage-depth)) * 0.125rem))
-        brightness(calc(0.7 + 0.3 * var(--image-collage-depth)));
+
+    /*
+     * the design's depth of each image (its career-photo values): opacity 0.35 + 0.55 x depth
+     * (0.405 for depth 0.1 to 0.845 for 0.9; instead of the slot's Figma opacity) and blur
+     * 4px x (1 - depth) (3.6px to 0.4px)
+     */
+    opacity: calc(0.35 + 0.55 * var(--image-collage-depth));
+    filter: blur(calc((1 - var(--image-collage-depth)) * 0.25rem));
 }
 
 @keyframes image-collage-zig {
