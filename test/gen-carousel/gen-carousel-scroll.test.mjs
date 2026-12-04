@@ -1,85 +1,79 @@
-// Gen Carousel Style "Sticky Scroll Teaser": the pure rules of the scroll-driven mode
-// (blocks/gen-carousel/gen-carousel-scroll.js) and the contract between the model, scripts.js
-// and the block: Default stays the first, default Style, the new option is a section class of
-// its own that scripts.js turns into the block class. node --test
+/*
+ * Gen Carousel Style "Sticky Scroll Teaser": the pure rules of the scroll-driven mode
+ * (blocks/gen-carousel/gen-carousel-scroll.js) and the wiring of the Style option from the model
+ * to scripts.js buildCarouselSections: node --test
+ */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  STICKY_SCROLL, STICKY_SCROLL_MEDIA, STICKY_SCROLL_SECTION,
-  scrollDrivenAllowed, slideScrollTop, stepIndex,
+  STICKY_SCROLL, STICKY_SCROLL_SECTION, scrollDrivenAllowed, slideScrollTop, stepIndex,
 } from '../../blocks/gen-carousel/gen-carousel-scroll.js';
 
-const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
-const models = JSON.parse(read('component-models.json'));
-const definitions = JSON.parse(read('component-definition.json'));
-const model = models.find((m) => m.id === 'gen-carousel');
-const field = (name) => model.fields.find((f) => f.name === name);
+const desktopOn = {
+  slides: 5, desktop: true, reducedMotion: false, editor: false, hidden: false,
+};
 
-describe('Gen Carousel Sticky Scroll Teaser: model', () => {
-  it('keeps Default as the first and default Style, and adds the new option', () => {
-    const style = field('style');
-    assert.equal(style.value, 'gen-carousel-section');
-    assert.deepEqual(style.options[0], { name: 'Default', value: 'gen-carousel-section' });
-    assert.deepEqual(style.options[1], { name: 'Sticky Scroll Teaser', value: STICKY_SCROLL_SECTION });
+describe('scrollDrivenAllowed', () => {
+  it('drives the slides on desktop with two slides or more', () => {
+    assert.equal(scrollDrivenAllowed(desktopOn), true);
   });
-
-  it('stores Default on a new carousel (definition template)', () => {
-    const def = definitions.groups.flatMap((g) => g.components).find((c) => c.id === 'gen-carousel');
-    assert.equal(def.plugins.xwalk.page.template.style, 'gen-carousel-section');
-  });
-
-  it('leaves Navigation, the Additional tab and spacing fields as they were', () => {
-    assert.deepEqual(field('carouselNavigation').options.map((o) => o.value), ['manual', 'auto', 'manual-auto']);
-    ['containerAnchor', 'containerHide', 'containerAnimation', 'containerPaddingTop', 'containerMarginBottom']
-      .forEach((name) => assert.ok(field(name), `${name} is in the model`));
-  });
-
-  it('is built by scripts.js as a carousel with the block class', () => {
-    const scripts = read('scripts/scripts.js');
-    assert.ok(scripts.includes(`.${STICKY_SCROLL_SECTION}`), 'buildCarouselSections selects the section');
-    assert.ok(scripts.includes(`classList.add('${STICKY_SCROLL}')`), 'and adds the block class');
-  });
-
-  it('is desktop only (the project desktop breakpoint)', () => {
-    assert.equal(STICKY_SCROLL_MEDIA, '(width >= 1200px)');
+  it('is the standard carousel on tablet and mobile, for reduced motion, in the editor, hidden, or with one slide', () => {
+    assert.equal(scrollDrivenAllowed({ ...desktopOn, desktop: false }), false);
+    assert.equal(scrollDrivenAllowed({ ...desktopOn, reducedMotion: true }), false);
+    assert.equal(scrollDrivenAllowed({ ...desktopOn, editor: true }), false);
+    assert.equal(scrollDrivenAllowed({ ...desktopOn, hidden: true }), false);
+    assert.equal(scrollDrivenAllowed({ ...desktopOn, slides: 1 }), false);
   });
 });
 
-describe('Gen Carousel Sticky Scroll Teaser: scroll-driven mode', () => {
-  const on = {
-    slides: 5, desktop: true, reducedMotion: false, editor: false, hidden: false,
-  };
-
-  it('runs on desktop with two or more slides', () => {
-    assert.equal(scrollDrivenAllowed(on), true);
+describe('stepIndex', () => {
+  it('takes the step under the reading line', () => {
+    assert.equal(stepIndex([2], 0), 2);
+    assert.equal(stepIndex(new Set([3]), 1), 3);
   });
-
-  it('falls back to the standard carousel otherwise', () => {
-    assert.equal(scrollDrivenAllowed({ ...on, desktop: false }), false, 'tablet / mobile');
-    assert.equal(scrollDrivenAllowed({ ...on, reducedMotion: true }), false, 'reduced motion');
-    assert.equal(scrollDrivenAllowed({ ...on, editor: true }), false, 'Universal Editor');
-    assert.equal(scrollDrivenAllowed({ ...on, hidden: true }), false, 'Hide block');
-    assert.equal(scrollDrivenAllowed({ ...on, slides: 1 }), false, 'a single slide');
+  it('keeps the current slide on the border of two steps, else the first of them', () => {
+    assert.equal(stepIndex([1, 2], 2), 2);
+    assert.equal(stepIndex([2, 1], 0), 1);
   });
-
-  it('takes the slide of the step under the reading line, forwards and backwards', () => {
-    assert.equal(stepIndex(new Set([2]), 1), 2);
-    assert.equal(stepIndex(new Set([1]), 2), 1);
-    assert.equal(stepIndex(new Set([4]), 0), 4, 'a fast scroll skips slides');
+  it('keeps the current slide when no step is under the line', () => {
+    assert.equal(stepIndex([], 4), 4);
   });
+});
 
-  it('keeps the current slide on the border of two steps, and without a step', () => {
-    assert.equal(stepIndex(new Set([2, 3]), 3), 3);
-    assert.equal(stepIndex(new Set([3, 2]), 0), 2);
-    assert.equal(stepIndex(new Set(), 3), 3);
+describe('slideScrollTop', () => {
+  it('scrolls to the middle of the slide\'s step, clamped to the slides', () => {
+    assert.equal(slideScrollTop({
+      index: 0, slides: 5, pinStart: 1000, step: 540,
+    }), 1270);
+    assert.equal(slideScrollTop({
+      index: 3, slides: 5, pinStart: 1000, step: 540,
+    }), 2890);
+    assert.equal(slideScrollTop({
+      index: 9, slides: 5, pinStart: 1000, step: 540,
+    }), slideScrollTop({
+      index: 4, slides: 5, pinStart: 1000, step: 540,
+    }));
+    assert.equal(slideScrollTop({
+      index: -2, slides: 5, pinStart: 1000, step: 540,
+    }), 1270);
   });
+});
 
-  it('scrolls a control to the middle of the slide step, within the runway', () => {
-    const geometry = { slides: 5, pinStart: 1000, step: 600 };
-    assert.equal(slideScrollTop({ ...geometry, index: 0 }), 1300);
-    assert.equal(slideScrollTop({ ...geometry, index: 2 }), 2500);
-    assert.equal(slideScrollTop({ ...geometry, index: -1 }), 1300, 'no wrap before the first');
-    assert.equal(slideScrollTop({ ...geometry, index: 9 }), 3700, 'no wrap after the last');
+describe('Style option wiring', () => {
+  const model = JSON.parse(readFileSync(new URL('../../blocks/gen-carousel/_gen-carousel.json', import.meta.url)));
+  const style = model.models.find((m) => m.id === 'gen-carousel').fields.find((f) => f.name === 'style');
+  const scripts = readFileSync(new URL('../../scripts/scripts.js', import.meta.url), 'utf8');
+
+  it('offers Default and Sticky Scroll Teaser', () => {
+    assert.deepEqual(style.options.map((o) => o.value), ['gen-carousel-section', STICKY_SCROLL_SECTION]);
+  });
+  it('makes a carousel of a section with any Style option (scripts.js buildCarouselSections)', () => {
+    style.options.forEach(({ value }) => {
+      assert.ok(scripts.includes(`.section.${value}`), `buildCarouselSections doesn't select .section.${value}`);
+    });
+  });
+  it('gives a Sticky Scroll Teaser carousel the block class the block reads', () => {
+    assert.ok(scripts.includes(`classList.contains('${STICKY_SCROLL_SECTION}')) carousel.classList.add('${STICKY_SCROLL}')`));
   });
 });

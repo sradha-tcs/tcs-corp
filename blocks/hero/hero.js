@@ -1,3 +1,4 @@
+import { loadCSS } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { createAnimation } from '../../decorators/animation-decorator.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
@@ -10,6 +11,8 @@ import { NEW_WINDOW, readLinkItems, readLinkRows } from '../../utils/links.js';
 import { addLegacyMotion } from '../../utils/motion.js';
 import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
+import { onVisible } from '../../utils/viewport.js';
+import { META_PROPS, mergeMeta, readAuthoredMeta } from './hero-meta.js';
 
 // the new-tab hint of the links (placeholder opensInNewTab), set per decoration
 let newTabHint = '';
@@ -43,8 +46,17 @@ let newTabHint = '';
  * variation-image-strip (Hero Variation Image strip): a shorter hero (heights in hero.css) with the
  * image and the title only; the icon, eyebrow, description and CTAs are left out, even when
  * authored before the variation was chosen.
- * The title of every hero clears from a blur, left to right, once, when the hero is in the opening
- * viewport (the first section; blurTitle, classes in hero.css).
+ * The title of every hero, in every variation, clears from a blur, left to right, once, when it
+ * first comes into view: on page load in the opening viewport, else when scrolled to (blurTitle,
+ * classes in hero.css).
+ * variation-article-case-study (Hero Variation Article and case study): the Page Header's layouts
+ * and styles (blocks/page-header: renderPageHeader, page-header.css, loaded only for this
+ * variation) with the Hero's authored title, description and CTAs instead of the page's title
+ * and description; the eyebrow, tags, meta row, author and featured image come from the page
+ * metadata, as in the Page Header. Its Style options are classes_* fields: Layout (layout-landing,
+ * layout-secondary, layout-article, layout-display, layout-cta-alignment-left; none: from the Page
+ * Type), Timing Alignment, Title Font per width, Title weight, Description Font and Description
+ * Font weight (the Page Header's classes, STYLE_CLASSES), passed on to its .page-header element.
  */
 
 // Motion Type, authored before the Additional tab's animations: its values as those animations
@@ -83,6 +95,10 @@ const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 // Hero Variation Image strip: the block class, and what the variation leaves out
 const IMAGE_STRIP = 'variation-image-strip';
 const IMAGE_STRIP_HIDDEN = '.hero-icon, .hero-eyebrow, .hero-description';
+// Hero Variation Article and case study: the block class, and the Page Header layouts of its Layout
+// (classes layout-landing ... layout-cta-alignment-left)
+const ARTICLE_CASE_STUDY = 'variation-article-case-study';
+const PAGE_HEADER_LAYOUTS = ['landing', 'secondary', 'article', 'display', 'cta-alignment-left'];
 // Icon color values (the colours are in hero.css)
 const ICON_COLORS = ['icon-black', 'icon-white', 'icon-blue', 'icon-pale-blue'];
 
@@ -226,15 +242,16 @@ function tintIcon(block, content) {
 }
 
 /**
- * Reveals the opening Hero title word by word.
- * The animation does not run in edit mode, with reduced motion,
- * or when the Hero is outside the first section.
+ * Reveals a Hero title word by word, in every variation (the title of Default and Image strip,
+ * the Page Header title of Article and case study): the words wait hidden (hero-title-blur) and
+ * clear from a blur once, when the title first comes into view (hero-title-blur-play): on page
+ * load for a hero in the opening viewport, when it is scrolled to for a hero further down. Call it
+ * once the title is in the page. Not in edit mode, for reduced motion, without title text, or for
+ * a title with formatting (child elements).
  *
- * @param {Element} block The Hero block
- * @param {Element} content The Hero content
+ * @param {Element|null} title The Hero title
  */
-function blurTitle(block, content) {
-  const title = content.querySelector('.hero-title');
+function blurTitle(title) {
   const text = title?.textContent.replace(/\s+/g, ' ').trim();
 
   if (
@@ -242,7 +259,6 @@ function blurTitle(block, content) {
     || title.children.length
     || isEditing()
     || prefersReducedMotion()
-    || !block.closest('main > .section:first-of-type')
   ) return;
 
   const fragment = document.createDocumentFragment();
@@ -269,6 +285,10 @@ function blurTitle(block, content) {
 
   title.setAttribute('aria-label', text);
   title.replaceChildren(fragment);
+  title.classList.add('hero-title-blur');
+  // once, when a quarter of the title is in view (at once if it is in view on load); a hero in
+  // a section still loading (hidden) plays when its section is shown
+  onVisible(title, () => title.classList.add('hero-title-blur-play'), { threshold: 0.25 });
 }
 
 /** the CTAs: the CTA List multifield's, then the CTA items (with their instrumentation) */
@@ -305,6 +325,87 @@ function buildCtas(cell, rows, hint) {
 }
 
 /**
+ * Hero Variation Article and case study: a Page Header layout (blocks/page-header) in a
+ * .page-header element, with the Hero's authored title (its heading level kept), description and
+ * CTAs; the rest from the page data, as in the Page Header. The Page Header's code and styles load
+ * only here, so other heroes don't wait for them.
+ * @param {Element} block
+ * @param {{ content: Element|null, ctas: Element|null }} cells the hero's authored cells
+ * @param {Element[]} ctaRows the CTA items
+ * @param {string} hint the editor's placeholder text for empty CTA items
+ */
+/**
+ * The meta parts of an Article and case study content cell (Content type, Published date,
+ * Reading time: the fields before the Title), taken out of the cell so they don't
+ * become description, as { prop, text, href } for readAuthoredMeta. In Universal Editor only the
+ * parts of these fields (data-aue-prop); on the page every text or link part before the title
+ * (the icon's picture is left).
+ * @param {Element|null} cell
+ * @returns {Array<{ prop: string, text: string, href: string }>}
+ */
+function takeMetaParts(cell) {
+  if (!cell) return [];
+  let elements = [...cell.children];
+  // a cell whose content was wrapped in one paragraph by aem.js (wrapTextNodes), as in buildContent
+  if (elements.length === 1 && elements[0].matches('p') && elements[0].children.length > 1) {
+    elements = [...elements[0].children];
+  }
+  const propOf = (el) => (el.dataset.aueProp || el.querySelector('[data-aue-prop]')?.dataset.aueProp || '');
+  const headingIndex = elements.findIndex((el) => el.matches(HEADINGS));
+  const parts = [];
+  elements.forEach((el, i) => {
+    const prop = propOf(el);
+    const metaField = prop in META_PROPS;
+    const beforeTitle = headingIndex >= 0 && i < headingIndex;
+    const iconOnly = el.querySelector('picture') && !el.textContent.trim();
+    if (!(metaField || (beforeTitle && !prop && !iconOnly))) return;
+    const link = el.matches('a[href]') ? el : el.querySelector('a[href]');
+    parts.push({ prop, text: el.textContent, href: link?.getAttribute('href') || '' });
+    el.remove();
+  });
+  return parts;
+}
+
+async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
+  const [pageHeader] = await Promise.all([
+    import('../page-header/page-header.js'),
+    loadCSS(`${window.hlx.codeBasePath}/blocks/page-header/page-header.css`),
+  ]);
+  const loaded = await pageHeader.loadPageHeaderData();
+  // the authored Content type, Published date and Reading time: only where the page
+  // metadata (the metadata sheet) has no value
+  const authoredMeta = readAuthoredMeta(takeMetaParts(cells.content));
+  const data = { ...loaded, metadata: mergeMeta(loaded.metadata, authoredMeta) };
+  const content = buildContent(cells.content);
+  const title = content.querySelector('.hero-title');
+  title?.classList.replace('hero-title', 'page-header-title');
+  const description = content.querySelector('.hero-description');
+  description?.classList.replace('hero-description', 'page-header-description');
+  const ctas = buildCtas(cells.ctas, ctaRows, hint);
+  ctas?.classList.add('page-header-ctas');
+
+  const header = document.createElement('div');
+  header.className = 'page-header';
+  const styleClasses = pageHeader.STYLE_CLASSES.filter((name) => block.classList.contains(name));
+  header.classList.add(...styleClasses);
+  pageHeader.renderPageHeader(header, {
+    layout: PAGE_HEADER_LAYOUTS.find((name) => block.classList.contains(`layout-${name}`))
+      || pageHeader.pageTypeLayout(data.metadata.pageType),
+    timingLeft: block.classList.contains('timing-left'),
+    title,
+    description,
+    ctas,
+    data,
+  });
+  // keep Universal Editor instrumentation of the authored cells
+  if (cells.content) moveInstrumentation(cells.content, header);
+  if (ctas && cells.ctas) moveInstrumentation(cells.ctas, ctas);
+  block.classList.remove('hero-has-media');
+  block.replaceChildren(header);
+  blurTitle(title);
+}
+
+/**
  * loads and decorates the block
  * @param {Element} block The block element
  */
@@ -321,12 +422,16 @@ export default async function decorate(block) {
   const opensNewTab = !imageStrip
     && [...readLinkItems(cells.ctas), ...readLinkRows(ctaRows)].some(({ newWindow }) => newWindow);
   newTabHint = opensNewTab ? (await getPlaceholders())('opensInNewTab', '(opens in a new tab)') : '';
+  if (block.classList.contains(ARTICLE_CASE_STUDY)) {
+    await decorateArticleCaseStudy(block, cells, ctaRows, hint);
+    mapLegacyMotion(block);
+    return;
+  }
   const media = buildMedia(block, cells.media);
   const content = buildContent(cells.content);
   if (imageStrip) {
     content.querySelectorAll(IMAGE_STRIP_HIDDEN).forEach((el) => el.remove());
   }
-  blurTitle(block, content);
   const ctas = imageStrip ? null : buildCtas(cells.ctas, ctaRows, hint);
   if (ctas) content.append(ctas);
   tintIcon(block, content);
@@ -337,5 +442,6 @@ export default async function decorate(block) {
 
   block.classList.toggle('hero-has-media', !!media);
   block.replaceChildren(...[media, content, media?.animationToggle].filter(Boolean));
+  blurTitle(content.querySelector('.hero-title'));
   mapLegacyMotion(block);
 }

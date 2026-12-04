@@ -150,7 +150,7 @@ Monthly spot checks (keyboard on header, carousel, tabs, accordion, modal, forms
 
 ## Responsive Testing
 
-Breakpoints: mobile < 600px, tablet 600–1199px, desktop ≥ 1200px (header desktop from 1200px; some type tokens step at 900px). The harness checks 1440, 1024, 768, 600 and 390px for overflow, broken images and errors; the dialog option work also checked 700 and 375px manually. The handover release checklist asks the product owner to review feature previews at 1440, 1024 and 402px. Universal Editor's canvas is often narrower than the browser window, so layouts that switch at 900px may look like tablet in the editor.
+Breakpoints: mobile <= 640px, tablet 641–1023px, desktop ≥ 1024px (header desktop from 1024px; some type tokens step at 768px). The harness checks 1440, 1024, 768, 600 and 390px for overflow, broken images and errors; the dialog option work also checked 700 and 375px manually. The handover release checklist asks the product owner to review feature previews at 1440, 1024 and 402px. Universal Editor's canvas is often narrower than the browser window, so layouts that switch at 768px may look like tablet in the editor.
 
 ## Cross-Browser Testing
 

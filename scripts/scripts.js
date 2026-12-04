@@ -40,7 +40,7 @@ const SECTION_OPTIONS = [
 // Text width per device (% of the row; empty: full), as text-width-{device}-{value} classes
 const TEXT_WIDTH_DEVICES = ['mobile', 'tablet', 'desktop'];
 const TEXT_WIDTHS = ['75', '66', '50', '33'];
-const BACKGROUND_BREAKPOINTS = [{ media: '(min-width: 600px)', width: '2000' }, { width: '750' }];
+const BACKGROUND_BREAKPOINTS = [{ media: '(min-width: 641px)', width: '2000' }, { width: '750' }];
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -175,32 +175,21 @@ function applySectionBlockOptions(section, block) {
 /**
  * Gen Carousel sections (blocks/gen-carousel/_gen-carousel.json): the section's content is
  * wrapped in a synthetic gen-carousel block that turns each piece of content into a slide;
- * the carousel options move from the section to the carousel block. The Style is the section
- * class: Default `gen-carousel-section`, Sticky Scroll Teaser `gen-carousel-sticky-scroll`
- * (the block class `sticky-scroll`).
+ * the carousel options move from the section to the carousel block.
  * @param {Element} container The main element, or the parent of re-rendered sections
  */
 function buildCarouselSections(container) {
-  container.querySelectorAll(':scope > .section:is(.gen-carousel-section, .gen-carousel-sticky-scroll)').forEach((section) => {
+  container.querySelectorAll(':scope > .section.gen-carousel-section, :scope > .section.gen-carousel-sticky-scroll').forEach((section) => {
     if (section.querySelector(':scope > .gen-carousel-wrapper')) return;
     const carousel = document.createElement('div');
     carousel.className = 'gen-carousel';
     if (section.classList.contains('gen-carousel-sticky-scroll')) carousel.classList.add('sticky-scroll');
     const {
       carouselnavigation: navigation, carouselinterval: interval, carouselarialabel: label,
-      arrowstyle: arrowStyle, arrownavigationstyle: arrowNavigationStyle,
     } = section.dataset;
     if (navigation) carousel.classList.add(toClassName(navigation));
-    // the arrows: Arrow navigation style when it isn't Default (its value is the modifier class),
-    // else Navigation arrow style ("default" is arrows-default); without either the carousel
-    // keeps the layout authored before (blocks/gen-carousel/gen-carousel-controls.js)
-    const navStyle = toClassName(arrowNavigationStyle || '');
-    const arrows = toClassName(arrowStyle || '');
-    if (navStyle && navStyle !== 'default') carousel.classList.add(navStyle);
-    else if (arrows) carousel.classList.add(arrows === 'default' ? 'arrows-default' : arrows);
     // the header above the slides (Title, Heading type = headingLevel, Description, CTA link,
-    // CTA text = ctaLabel, CTA style):
-    // read by blocks/gen-carousel/gen-carousel.js
+    // CTA text = ctaLabel, CTA style): read by blocks/gen-carousel/gen-carousel.js
     ['title', 'headinglevel', 'description', 'ctalink', 'ctalabel', 'ctastyle'].forEach((key) => {
       const value = section.dataset[key]?.trim();
       if (value) carousel.dataset[key] = value;
@@ -634,7 +623,7 @@ async function loadEager(doc) {
 
   try {
     /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
-    if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
+    if (window.innerWidth >= 768 || sessionStorage.getItem('fonts-loaded')) {
       loadFonts();
     }
   } catch (e) {

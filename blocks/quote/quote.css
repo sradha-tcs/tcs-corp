@@ -3,30 +3,31 @@
  * 559-53276): a white quote card with brand-blue quote marks overlapping a portrait.
  * - mobile: the image edge to edge (402 : 390), the card 0.75rem in from the edges over its
  *   lower 12.75rem (204px)
- * - tablet (600px): the image at the left, up to 43.875rem (702px) wide (702 : 440), the card
+ * - tablet (641px): the image at the left, up to 43.875rem (702px) wide (702 : 440), the card
  *   across the width over its lower 11.25rem (180px)
- * - desktop (1200px): two columns, 578 : 204 : 498 of 80rem, the 4:5 portrait on the right (or
+ * - desktop (1024px): two columns, 578 : 204 : 498 of 80rem, the 4:5 portrait on the right (or
  *   left) and the card overlapping it
- * Image Position (Mobile) Bottom puts the image below the card below 1200px.
+ * Image Position (Mobile) Bottom puts the image below the card below 1024px.
  * The block sets the Figma side gutters itself (--quote-gutter: 0 on mobile, 1.5rem on tablet,
- * 5rem on desktop) and cancels the section's (--section-padding-inline, e.g. a Fixed width
- * section's 1.5 / 2.5 / 5rem), so it measures the same in every section.
+ * 5rem on desktop: the --text-image-overlap-* tokens of styles/styles.css, with the top / bottom
+ * and card paddings) and cancels the section's (--section-padding-inline, e.g. a Fixed width section's
+ * gutter), so it measures the same in every section. Type: the design's Heading 3 quote (24px up
+ * to 640px, 28px from 641px, design who-we-are quote card) and Heading 4 author (20 / 22 / 24px),
+ * regular.
  */
 .quote {
   --quote-bg: var(--color-bg-default);
   --quote-card-bg: var(--color-bg-default);
   --quote-mark-width: 1.5625rem;
   --quote-mark-height: 3.0625rem;
-  --quote-text-size: 1.5rem;
-  --quote-author-size: 1.25rem;
   --quote-overlap: 12.75rem;
   --quote-close-offset: 5rem;
   --quote-card-inset: var(--space-300);
-  --quote-gutter: 0rem;
+  --quote-gutter: var(--text-image-overlap-inline-padding);
 
   margin-inline: calc(-1 * var(--section-padding-inline, 0rem));
   background-color: var(--quote-bg);
-  padding: 0 var(--quote-gutter) var(--space-300);
+  padding: var(--text-image-overlap-top-padding) var(--quote-gutter) var(--text-image-overlap-bottom-padding);
 }
 
 /* BG Color Grey: a light grey section; the card stays white */
@@ -48,16 +49,16 @@
   color: var(--color-text-secondary);
   font-size: var(--body-font-size-l);
   font-weight: var(--font-weight-semibold);
-  line-height: 1.625;
+  line-height: var(--body-line-height);
 }
 
 .quote .quote-title {
   margin: 0;
   color: var(--color-text-brand);
   font-size: var(--heading-font-size-xxl);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.2;
-  letter-spacing: calc(-0.03 * var(--heading-font-size-xxl));
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-xxl);
+  letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
 }
 
 /* the image first, then the card over its lower part */
@@ -76,10 +77,11 @@
   width: 100%;
 }
 
-/* cropped to the layout's proportions, never stretched */
+/* cropped to the layout's proportions, never stretched; the design's image corners */
 .quote .quote-media img {
   height: auto;
   aspect-ratio: 402 / 390;
+  border-radius: var(--radius-image);
   object-fit: cover;
 }
 
@@ -90,7 +92,7 @@
   grid-template-columns: var(--quote-mark-width) minmax(0, 1fr) var(--quote-mark-width);
   gap: var(--space-300);
   margin: 0 var(--quote-card-inset);
-  padding: var(--space-400);
+  padding: var(--text-image-overlap-card-block-padding) var(--text-image-overlap-card-inline-padding);
   background-color: var(--quote-card-bg);
 }
 
@@ -129,10 +131,19 @@
   background-image: url('/icons/quote-close.svg');
 }
 
+.quote .quote-card.no-quote-marks::before,
+.quote .quote-card.no-quote-marks::after {
+  content: none;
+}
+
+.quote .quote-card.no-quote-marks {
+  grid-template-columns: 1fr;
+}
+
 .quote .quote-card-text {
   display: flex;
   flex-direction: column;
-  gap: 2.3125rem;
+  gap: 2.3125rem; /* design: Text & Image Overlap 37px */
   min-width: 0;
   margin: 0;
 }
@@ -140,18 +151,18 @@
 .quote .quote-text {
   margin: 0;
   color: var(--color-text-default);
-  font-size: var(--quote-text-size);
-  line-height: 1.417;
-  letter-spacing: calc(-0.02 * var(--quote-text-size));
+  font-size: var(--heading-font-size-l);
+  line-height: var(--heading-line-height-l);
+  letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
 }
 
-/* the author's name and designation (Figma: semibold) */
+/* the author's name and designation (design quote footer: Heading 4, regular) */
 .quote .quote-author {
   color: var(--color-text-default);
-  font-size: var(--quote-author-size);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.4;
-  letter-spacing: calc(-0.015 * var(--quote-author-size));
+  font-size: var(--heading-font-size-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-m);
+  letter-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
 }
 
 /* the rich text's paragraphs or headings (e.g. a quote written as an H4) take the block's type */
@@ -164,15 +175,15 @@
 }
 
 /* tablet (Figma 1024): the image at the left, the card across the width over its lower part */
-@media (width >= 600px) {
+@media (width > 640px) {
   .quote {
     --quote-mark-width: 1.75rem;
     --quote-mark-height: 3.875rem;
     --quote-overlap: 11.25rem;
     --quote-card-inset: 0;
-    --quote-gutter: var(--space-600);
+    --quote-gutter: var(--text-image-overlap-inline-padding);
 
-    padding: var(--space-1000) var(--quote-gutter) var(--space-600);
+    padding: var(--text-image-overlap-top-padding) var(--quote-gutter) var(--text-image-overlap-bottom-padding);
   }
 
   .quote .quote-header {
@@ -188,21 +199,19 @@
   }
 
   .quote .quote-card {
-    padding: var(--space-600);
+    padding: var(--text-image-overlap-card-block-padding) var(--text-image-overlap-card-inline-padding);
   }
 }
 
 /* desktop (Figma 1440): two columns, 578 : 204 : 498 of 80rem, the card centred on the image */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .quote {
     --quote-mark-width: 2.875rem;
     --quote-mark-height: 5.75rem;
-    --quote-text-size: 2rem;
-    --quote-author-size: 1.5rem;
     --quote-close-offset: 5.625rem;
-    --quote-gutter: var(--space-2000);
+    --quote-gutter: var(--text-image-overlap-inline-padding);
 
-    padding: var(--space-3000) var(--quote-gutter);
+    padding: var(--text-image-overlap-top-padding) var(--quote-gutter) var(--text-image-overlap-bottom-padding);
   }
 
   .quote .quote-header {
@@ -225,15 +234,7 @@
 
   .quote .quote-card {
     grid-template-columns: 4.125rem minmax(0, 1fr) var(--quote-mark-width);
-    padding: var(--space-600) var(--space-1000);
-  }
-
-  .quote .quote-text {
-    line-height: 1.406;
-  }
-
-  .quote .quote-author {
-    line-height: 1.417;
+    padding: var(--text-image-overlap-card-block-padding) var(--text-image-overlap-card-inline-padding);
   }
 
   .quote.quote-has-media .quote-body {
@@ -252,7 +253,7 @@
     grid-area: 1 / 2 / 2 / 4;
   }
 
-  /* Image Position (Mobile) Bottom applies below 1200px only */
+  /* Image Position (Mobile) Bottom applies below 1024px only */
   .quote.image-bottom:where(.quote-has-media) .quote-card {
     margin: 2.1875rem 0 0;
   }

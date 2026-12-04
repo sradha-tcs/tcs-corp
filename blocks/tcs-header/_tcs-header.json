@@ -118,7 +118,7 @@
           "name": "headerDesktopPosition",
           "label": "Desktop behavior",
           "value": "float",
-          "description": "From 1200px. Float scrolls away with the page; Sticky stays at the top.",
+          "description": "From 1024px. Float scrolls away with the page; Sticky stays at the top.",
           "options": [
             { "name": "Float (scrolls with the page)", "value": "float" },
             { "name": "Sticky (stays at the top)", "value": "sticky" }
@@ -130,7 +130,7 @@
           "name": "headerTabletPosition",
           "label": "Tablet behavior",
           "value": "sticky",
-          "description": "From 600px to 1199px. Sticky stays at the top; Float scrolls away with the page.",
+          "description": "From 641px to 1023px. Sticky stays at the top; Float scrolls away with the page.",
           "options": [
             { "name": "Sticky (stays at the top)", "value": "sticky" },
             { "name": "Float (scrolls with the page)", "value": "float" }
@@ -142,7 +142,7 @@
           "name": "headerMobilePosition",
           "label": "Mobile behavior",
           "value": "sticky",
-          "description": "Below 600px. Sticky stays at the top; Float scrolls away with the page.",
+          "description": "Up to 640px. Sticky stays at the top; Float scrolls away with the page.",
           "options": [
             { "name": "Sticky (stays at the top)", "value": "sticky" },
             { "name": "Float (scrolls with the page)", "value": "float" }

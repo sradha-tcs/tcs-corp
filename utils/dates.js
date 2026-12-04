@@ -13,13 +13,28 @@ const ordinal = (day) => {
 };
 
 /**
+ * A query index date as YYYY-MM-DD: the index delivers ISO dates as they are and spreadsheet
+ * style dates as M/D/YYYY or M/D/YY (10/14/2026, 7/16/24); anything else stays as it is.
+ * @param {string} value
+ * @returns {string}
+ */
+export function indexDate(value) {
+  const text = String(value || '').trim();
+  const match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+  if (!match) return text;
+  const [, month, day, year] = match;
+  if (Number(month) < 1 || Number(month) > 12 || Number(day) < 1 || Number(day) > 31) return text;
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${year.length === 2 ? `20${year}` : year}-${pad(month)}-${pad(day)}`;
+}
+
+/**
  * Formats a date (YYYY-MM-DD, possibly with a time) using its calendar date as authored.
  * @param {string} value
  * @param {string} format dd-mm-yyyy (default) | mm-dd-yyyy | mmm-d-yyyy | dd/mm/yy | dd-mmm-yy
- *   (04 Sep 26) | do-mmmm-yyyy (4th September 2026)
+ *   (04 Sep 26) | dd-mmm-yyyy (04 Sep 2026) | do-mmmm-yyyy (4th September 2026)
  * @returns {{ iso: string, text: string }} iso is YYYY-MM-DD, or '' when the value isn't a date
  */
-// eslint-disable-next-line import/prefer-default-export
 export function formatDate(value, format) {
   const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return { iso: '', text: value || '' };
@@ -36,5 +51,6 @@ export function formatDate(value, format) {
   if (format === 'dd-mmm-yy') {
     return { iso, text: `${day} ${MONTHS[Number(month) - 1]} ${year.slice(2)}` };
   }
+  if (format === 'dd-mmm-yyyy') return { iso, text: `${day} ${MONTHS[Number(month) - 1]} ${year}` };
   return { iso, text: `${day}-${month}-${year}` };
 }

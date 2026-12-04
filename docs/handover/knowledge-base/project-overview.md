@@ -224,7 +224,7 @@ Verified constraints the code and content work under (rules in [AGENTS.md](../..
 - **AEM delivery rules**: empty rows per dialog tab, item first cells, collapsed field suffixes, no grouped fields in key-value blocks, no `classes_*` on sections (container sections use `container*` fields), template values stored on new components, item names in class-name form, non-image DAM files served only once published.
 - **Universal Editor**: at most three short dialog tabs (the last one Additional); `multi: true` on `aem-content` fields isn't saved; author has no query index (List and Filter List show an author message).
 - **Platform**: only a root `/redirects.json` is applied; bulk metadata needs the site configuration's `metadata.source`; only `404.html` is served as an error page.
-- **CSS**: sizes in rem, mobile-first `min-width` breakpoints at 600 / 900 / 1200 px, selectors scoped to the block.
+- **CSS**: sizes in rem, mobile-first `min-width` breakpoints at 641 / 768 / 1024 px, selectors scoped to the block.
 - **Tooling**: ESLint pinned to v8 until airbnb-base supports v9 ([.renovaterc.json](../../../.renovaterc.json)).
 - **Typography**: the Inter font covers Latin only; Chinese, Japanese and Korean text uses the system sans-serif font.
 

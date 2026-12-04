@@ -11,33 +11,44 @@
  */
 
 /*
- * Design tokens extracted from the TCS.com Design System (Figma).
- * Mobile values are declared first; desktop values override at 900px.
+ * Design tokens of the TCS.com Design System: the Figma file, as exported to the design system
+ * repository (sradha-tcs/tcs-corp-design, V4), which wins where the Word style guide differs
+ * (KB-D-086). Mobile first, at the design's breakpoints (KB-D-088): mobile up to 640px, tablet
+ * from 641px (the design's type steps up again from 768px), desktop from 1024px. The design's
+ * light / dark site theme is not implemented.
  */
 :root {
   /* ---------- primitive palette ---------- */
 
   /* brand */
+  --brand-100: #edf3fa; /* design --color-brand-subtle */
   --brand-200: #cedff4;
   --brand-300: #a7c8f1;
   --brand-400: #216ac3;
   --brand-500: #4673db;
   --brand-600: #011627;
 
-  /* warning */
+  /* warning and error (design --palette-error / --palette-error-light) */
   --warning-500: #e8b931;
+  --error-500: #a32121;
+  --error-200: #ff9a9a;
+
+  /* design palette: dark fills of cards, heroes and image placeholders, and the design's neutral 100 */
+  --palette-black: #000;
+  --palette-blue-muted: #20293c;
+  --palette-blue-deep: #001747;
+  --palette-teal-deep: #00303e;
+  --palette-hero: #202126;
+  --palette-image-placeholder: #1a2841;
+  --palette-neutral-100: #1e2222;
 
   /* grey */
   --grey-100: #f5f5f5;
   --grey-200: #e6e6e6;
   --grey-300: #d9d9d9;
   --grey-400: #999;
-  --grey-500: #525252;
-  --grey-600: #444;
-  --grey-700: #383838;
   --grey-800: #2c2c2c;
   --grey-900: #1e1e1e;
-  --grey-1000: #111;
 
   /* slate */
   --slate-100: #f3f3f3;
@@ -49,18 +60,12 @@
   --slate-700: #5a5a5a;
   --slate-800: #434343;
   --slate-900: #303030;
-  --slate-1000: #242424;
 
-  /* black (#0c0c0d) and white alpha scales */
-  --black-100: #0c0c0d0d;
-  --black-200: #0c0c0d1a;
-  --black-300: #0c0c0d33;
+  /* black (#0c0c0d) and white alpha scales (only the steps in use) */
   --black-400: #0c0c0d66;
   --black-500: #0c0c0db2;
   --black-600: #0c0c0dcc;
-  --black-700: #0c0c0dd9;
   --black-800: #0c0c0de5;
-  --black-900: #0c0c0df2;
   --black-1000: #0c0c0d;
   --white-100: #ffffff0d;
   --white-200: #ffffff1a;
@@ -68,7 +73,6 @@
   --white-400: #fff6;
   --white-500: #ffffffb2;
   --white-600: #fffc;
-  --white-700: #ffffffd9;
   --white-800: #ffffffe5;
   --white-900: #fffffff2;
   --white-1000: #fff;
@@ -77,59 +81,48 @@
 
   /* background */
   --color-bg-default: var(--white-1000);
-  --color-bg-default-hover: var(--grey-100);
   --color-bg-secondary: var(--grey-100);
   --color-bg-secondary-hover: var(--grey-200);
-  --color-bg-tertiary: var(--grey-300);
-  --color-bg-tertiary-hover: var(--grey-400);
+  --color-bg-tertiary: var(--grey-200); /* design --color-surface-tertiary #e6e6e6 */
+  --color-bg-hover-subtle: #f7f7f7; /* design --color-surface-hover-subtle */
   --color-bg-opacity: var(--white-400);
-  --color-bg-disabled: var(--grey-200);
   --color-bg-brand: var(--brand-400); /* white text 5.4:1 (WCAG 1.4.3; --brand-500: 4.43:1) */
   --color-bg-brand-hover: var(--brand-600);
   --color-bg-brand-secondary: var(--brand-300);
   --color-bg-brand-secondary-hover: var(--brand-200);
-  --color-bg-brand-tertiary: var(--brand-400);
-  --color-bg-brand-tertiary-hover: var(--brand-600);
+  --color-bg-brand-subtle: var(--brand-100);
   --color-bg-neutral: var(--black-1000);
   --color-bg-neutral-hover: var(--black-800);
-  --color-bg-neutral-secondary: var(--black-700);
-  --color-bg-neutral-secondary-hover: var(--black-600);
-  --color-bg-neutral-tertiary: var(--black-500);
   --color-bg-neutral-tertiary-hover: var(--black-400);
   --color-bg-dark-green: #003b39; /* Figma "Dark green" (Section Style, Teaser and Columns Container BG Color) */
   --color-bg-warning: var(--warning-500);
+  --color-bg-error: var(--error-500);
 
   /* text */
   --color-text-default: var(--black-1000);
   --color-text-secondary: var(--slate-700); /* 6.9:1 on white (WCAG 1.4.3; --grey-400: 2.84:1) */
-  --color-text-tertiary: var(--grey-300);
   --color-text-disabled: var(--slate-400);
   --color-text-brand: var(--brand-400); /* 5.4:1 on white (WCAG 1.4.3; --brand-500: 4.43:1) */
-  --color-text-brand-secondary: var(--brand-600);
   --color-text-on-brand: var(--white-1000);
   --color-text-neutral: var(--slate-900);
   --color-text-neutral-secondary: var(--slate-700);
   --color-text-neutral-tertiary: var(--slate-600);
   --color-text-on-neutral: var(--white-1000);
-  --color-text-overlay: var(--black-400);
   --color-text-light-overlay: var(--white-600);
+  --color-text-error: var(--error-500); /* 7.5:1 on white; --error-200 on the dark backgrounds */
+  --color-text-inverse-secondary: var(--slate-300); /* design --color-inverse-secondary */
 
   /* icon */
   --color-icon-default: var(--grey-900);
-  --color-icon-secondary: var(--grey-400);
-  --color-icon-tertiary: var(--grey-300);
   --color-icon-disabled: var(--slate-500);
   --color-icon-brand: var(--brand-500);
   --color-icon-brand-secondary: var(--brand-200);
   --color-icon-on-brand: var(--white-1000);
   --color-icon-on-disabled: var(--slate-400);
-  --color-icon-neutral: var(--slate-900);
-  --color-icon-on-neutral: var(--slate-100);
 
   /* border */
   --color-border-default: var(--grey-200);
   --color-border-secondary: var(--grey-400);
-  --color-border-tertiary: var(--grey-500);
   --color-border-disabled: var(--slate-200);
   --color-border-brand: var(--brand-500);
   --color-border-brand-secondary: var(--brand-400);
@@ -140,14 +133,74 @@
 
   /* a light border on the dark (neutral) backgrounds, e.g. the Teaser's Very Light Gray CTA border */
   --color-border-on-neutral: var(--slate-100);
+  --color-border-error: var(--error-500);
 
-  /* legacy aliases used by boilerplate blocks */
+  /* focus ring (design --color-focus: brand 400, 5.4:1 on white; brand 300 on the dark backgrounds) */
+  --color-focus: var(--brand-400);
+  --focus-ring-width: var(--border-width-200);
+  --focus-ring-offset: 0.1875rem;
+
+  /* overlays over images and media (design --overlay-*) */
+  --overlay-image-strong: rgb(0 0 0 / 60%);
+  --overlay-image-medium: rgb(0 0 0 / 50%);
+  --overlay-image-subtle: rgb(12 12 13 / 10%);
+  --overlay-hero: rgb(25 26 31 / 76%);
+  --overlay-hero-brand: rgb(1 18 31 / 60%);
+  --overlay-button: rgb(15 17 22 / 45%);
+
+  /*
+   * the Edge Delivery boilerplate's global colour names (adobe/aem-boilerplate styles.css): blocks
+   * from the Block Collection and the boilerplate read them; the link colours are also used by the
+   * blocks and the dark theme contract. Kept as aliases of the semantic tokens (KB-D-088).
+   */
   --background-color: var(--color-bg-default);
   --light-color: var(--color-bg-secondary);
   --dark-color: var(--color-text-neutral);
   --text-color: var(--color-text-default);
   --link-color: var(--color-text-brand);
   --link-hover-color: var(--brand-600);
+
+  /*
+   * The Word style guide's and the design repository's names (sradha-tcs/tcs-corp-design
+   * tokens.css), as aliases of the site tokens above: one value per colour, so both naming schemes
+   * stay in step. The semantic colour names follow the dark theme contract (rule after it).
+   */
+  --ds-brand-accessible: var(--brand-400);
+  --ds-brand-default: var(--brand-500);
+  --ds-brand-hover: var(--brand-600);
+  --ds-neutral-white: var(--white-1000);
+  --ds-neutral-default: var(--black-1000);
+  --ds-neutral-100: var(--palette-neutral-100);
+  --ds-neutral-text: var(--slate-900);
+  --ds-neutral-muted: var(--slate-700);
+  --ds-neutral-secondary: var(--slate-300);
+  --ds-controls-border: var(--slate-600);
+  --ds-controls-surface: var(--grey-100);
+  --ds-border-default: var(--grey-200);
+  --ds-warning-default: var(--warning-500);
+  --palette-blue-light: var(--brand-300);
+  --palette-error: var(--error-500);
+  --palette-error-light: var(--error-200);
+
+  /* the design's names of the text and outline colours on the brand and media (below) */
+  --color-on-brand-secondary: var(--color-text-on-brand-secondary);
+  --color-outline-on-brand: var(--color-border-on-brand);
+
+  /*
+   * text and outline on the brand and on media (design --color-on-brand-secondary,
+   * --color-outline-on-brand), shadows, and the design's glass and translucent surfaces (design
+   * --color-surface-glass, --color-prompt-glass, --color-surface-translucent)
+   */
+  --color-text-on-brand-secondary: rgb(255 255 255 / 86%);
+  --color-border-on-brand: rgb(255 255 255 / 92%);
+  --color-shadow: rgb(0 0 0 / 12%);
+
+  /* elevation (the design system's Shadow 400, restored for the Conversation Canvas bar's shade,
+     KB-D-091): a tight edge and a soft 2rem drop */
+  --shadow-400: 0 0.25rem 0.25rem -0.25rem rgb(12 12 13 / 5%), 0 1rem 2rem -0.25rem rgb(12 12 13 / 10%);
+  --color-bg-glass: color-mix(in srgb, var(--color-bg-default) 72%, transparent);
+  --color-bg-prompt-glass: color-mix(in srgb, var(--color-bg-default) 50%, transparent);
+  --color-bg-translucent: color-mix(in srgb, var(--color-bg-default) 40%, transparent);
 
   /* ---------- typography ---------- */
 
@@ -163,38 +216,131 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* display sizes */
-  --display-font-size-1: 2.75rem;
-  --display-font-size-2: 2.5rem;
+  /* display sizes (design Display 1-3: 52 / 43 / 36px on mobile, 96 / 64 / 48px on desktop) */
+  --display-font-size-1: 3.25rem;
+  --display-font-size-2: 2.6875rem;
   --display-font-size-3: 2.25rem;
-  --display-line-height: 1.2;
+  --display-line-height: 1.1;
+  --display-line-height-3: 1.15;
 
-  /* heading sizes (h1–h6) */
+  /*
+   * letter spacing per style (design --type-*-tracking), unitless factors of the style's size:
+   * letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl))
+   */
+  --display-letter-spacing-1: -0.04;
+  --display-letter-spacing-2: -0.035;
+  --display-letter-spacing-3: -0.03;
+
+  /* heading sizes (h1-h6; design Heading 1-5) and line heights per level */
   --heading-font-size-xxl: 2rem;
   --heading-font-size-xl: 1.75rem;
   --heading-font-size-l: 1.5rem;
-  --heading-font-size-m: 1.125rem;
-  --heading-font-size-s: 1rem;
+  --heading-font-size-m: 1.25rem;
+  --heading-font-size-s: 1.125rem;
   --heading-font-size-xs: 0.875rem;
+  --heading-line-height-xxl: 1.15;
+  --heading-line-height-xl: 1.2;
+  --heading-line-height-l: 1.25;
+  --heading-line-height-m: 1.3;
+  --heading-line-height-s: 1.35;
+  --heading-line-height-xs: 1.4;
+  --heading-letter-spacing-xxl: -0.03;
+  --heading-letter-spacing-xl: -0.025;
+  --heading-letter-spacing-l: -0.02;
+  --heading-letter-spacing-m: -0.015;
+  --heading-letter-spacing-s: -0.01;
+  --heading-letter-spacing-xs: -0.01;
 
-  /* body sizes (l = Body 1, m = Body 2, s = Body 3) */
-  --body-font-size-l: 1rem;
-  --body-font-size-m: 1rem;
-  --body-font-size-s: 0.75rem;
+  /*
+   * body sizes, the same at every width (design Body large 18px, Body 14px, Body small 14px,
+   * Label 12px): l = body large, m = body (running text), s = body small, xs = label size
+   */
+  --body-font-size-l: 1.125rem;
+  --body-font-size-m: 0.875rem;
+  --body-font-size-s: 0.875rem;
   --body-font-size-xs: 0.75rem;
-  --body-line-height: 1.6;
+  --body-line-height: 1.4;
+  --body-small-line-height: 1.4; /* design Body small: 1.4 on mobile, 1.6 from 641px */
+  --body-letter-spacing: -0.005;
+  --body-small-letter-spacing: 0.01;
 
-  /* label */
-  --label-font-size: 0.875rem;
+  /* label (design Label: 12px / 1.4, +0.01em) */
+  --label-font-size: 0.75rem;
   --label-line-height: 1.4;
+  --label-letter-spacing: 0.01;
 
-  /* buttons */
-  --button-font-size: 1rem;
+  /* statistic (design Statistic: 44px on mobile, 64px tablet, 96px desktop; medium, 1.1) */
+  --statistic-font-size: 2.75rem;
+  --statistic-line-height: 1.1;
+
+  /* buttons (design Button: medium 14px / 1.6) */
+  --button-font-size: 0.875rem;
+  --button-line-height: 1.6;
   --button-height: 3.125rem;
   --icon-button-size: 2.75rem;
 
+  /*
+   * the Word style guide's type tokens (--{style}-size / -weight / -spacing / -line-height), as
+   * lengths like its px values, computed from the site's type tokens: they follow every breakpoint
+   * (the design repository's values where the two sources differ: Heading 5 20px semibold, Body
+   * 14px on mobile, Display 2 line height 1.1). --body-line-height, --body-small-line-height,
+   * --label-line-height and --statistic-line-height are the site's own tokens (unitless ratios,
+   * the same result in line-height as the guide's px)
+   */
+  --display-1-size: var(--display-font-size-1);
+  --display-1-weight: var(--font-weight-regular);
+  --display-1-spacing: calc(var(--display-letter-spacing-1) * var(--display-font-size-1));
+  --display-1-line-height: calc(var(--display-line-height) * var(--display-font-size-1));
+  --display-2-size: var(--display-font-size-2);
+  --display-2-weight: var(--font-weight-regular);
+  --display-2-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
+  --display-2-line-height: calc(var(--display-line-height) * var(--display-font-size-2));
+  --display-3-size: var(--display-font-size-3);
+  --display-3-weight: var(--font-weight-regular);
+  --display-3-spacing: calc(var(--display-letter-spacing-3) * var(--display-font-size-3));
+  --display-3-line-height: calc(var(--display-line-height-3) * var(--display-font-size-3));
+  --heading-1-size: var(--heading-font-size-xxl);
+  --heading-1-weight: var(--font-weight-regular);
+  --heading-1-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
+  --heading-1-line-height: calc(var(--heading-line-height-xxl) * var(--heading-font-size-xxl));
+  --heading-2-size: var(--heading-font-size-xl);
+  --heading-2-weight: var(--font-weight-regular);
+  --heading-2-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
+  --heading-2-line-height: calc(var(--heading-line-height-xl) * var(--heading-font-size-xl));
+  --heading-3-size: var(--heading-font-size-l);
+  --heading-3-weight: var(--font-weight-medium);
+  --heading-3-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
+  --heading-3-line-height: calc(var(--heading-line-height-l) * var(--heading-font-size-l));
+  --heading-4-size: var(--heading-font-size-m);
+  --heading-4-weight: var(--font-weight-regular);
+  --heading-4-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
+  --heading-4-line-height: calc(var(--heading-line-height-m) * var(--heading-font-size-m));
+  --heading-5-size: var(--heading-font-size-s);
+  --heading-5-weight: var(--font-weight-semibold);
+  --heading-5-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
+  --heading-5-line-height: calc(var(--heading-line-height-s) * var(--heading-font-size-s));
+  --body-large-size: var(--body-font-size-l);
+  --body-large-weight: var(--font-weight-regular);
+  --body-large-spacing: normal;
+  --body-large-line-height: calc(var(--body-line-height) * var(--body-font-size-l));
+  --body-size: var(--body-font-size-m);
+  --body-weight: var(--font-weight-regular);
+  --body-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
+  --body-small-size: var(--body-font-size-s);
+  --body-small-weight: var(--font-weight-regular);
+  --body-small-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-s));
+  --label-size: var(--label-font-size);
+  --label-weight: var(--font-weight-regular);
+  --label-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
+  --statistic-size: var(--statistic-font-size);
+  --statistic-weight: var(--font-weight-medium);
+  --statistic-small-size: var(--statistic-font-size-small);
+
+  /* the small statistic card (design --type-statistic-small-card: 44px) */
+  --statistic-font-size-small: 2.75rem;
+
   /* ---------- spacing ---------- */
-  --space-0: 0;
+  --space-0: 0rem; /* a length, so it also works in calc() */
   --space-100: 0.25rem;
   --space-200: 0.5rem;
   --space-300: 0.75rem;
@@ -210,19 +356,46 @@
   --space-3000: 7.5rem;
   --space-4000: 10rem;
   --space-5000: 12.5rem;
-  --space-6000: 15rem;
-  --spacing-xs: var(--space-300);
-  --spacing-s: var(--space-600);
-  --spacing-m: var(--space-1000);
-  --spacing-l: var(--space-2000);
-  --spacing-xl: var(--space-5000);
 
-  /* layout: full-width sections fill the screen; fixed-width ones cap at the content width, inside
-     the section gutter (--section-padding-inline); the footer caps at the page max width */
-  --page-max-width: 120rem;
+  /*
+   * layout (KB-D-087): the page is at most 1728px wide (--page-max-width, the design's widest
+   * layout): full-width sections keep their backgrounds and media edge to edge; their text
+   * content takes the page gutter, which grows above 1728px so the text lines up with a centred
+   * 1728px page. The header and footer centre their content at that width.
+   * Fixed-width sections cap at the content width (1440px, the design frame), inside the gutter.
+   */
+  --page-max-width: 108rem;
   --content-max-width: 90rem;
-  --section-padding-inline: var(--space-400);
-  --section-spacing: var(--spacing-m);
+  --section-padding-inline: var(--page-gutter);
+
+  /*
+   * design spacing and layout (desktop / tablet / mobile): page gutter 100 / 64 / 14px, full-width
+   * block padding 120 / 80 / 40px, collection sections 120 / 80 / 64px, section heading to content
+   * 40 / 40 / 20px, cards and columns 24 / 24 / 16px, footer title 120 / 80 / 56px
+   */
+  --page-gutter: 0.875rem;
+  --page-block-padding: var(--space-1000);
+  --collection-section-block-padding: var(--space-1600);
+  --section-header-content-gap: var(--space-500);
+  --collection-section-item-gap: var(--space-400);
+  --footer-title-top-padding: 3.5rem;
+
+  /*
+   * text and image overlap (design --text-image-overlap-*, the Quote block): inline, top and
+   * bottom padding of the section, inline and block padding of the card: 0 / 0 / 12 / 16 / 16px,
+   * 24 / 40 / 24 / 24 / 24px from 641px, 80 / 120 / 120 / 40 / 24px from 1024px
+   */
+  --text-image-overlap-inline-padding: 0rem;
+  --text-image-overlap-top-padding: 0rem;
+  --text-image-overlap-bottom-padding: var(--space-300);
+  --text-image-overlap-card-inline-padding: var(--space-400);
+  --text-image-overlap-card-block-padding: var(--space-400);
+
+  /* inline padding inside full-width content (design --page-inline-padding: 16 / 24 / 80px) */
+  --page-inline-padding: var(--space-400);
+
+  /* image and card corners (design --radius-image: 8px on small screens, 16px from 1440px) */
+  --radius-image: clamp(0.5rem, 1.11vw, 1rem);
 
   /* ---------- size ---------- */
 
@@ -230,14 +403,12 @@
   --radius-s: 0.25rem;
   --radius-m: 0.5rem;
   --radius-l: 1rem;
-  --radius-xl: 1.5rem;
   --radius-full: 624.9375rem;
 
   /* border width */
   --border-width-100: 0.0625rem;
   --border-width-200: 0.125rem;
   --border-width-300: 0.1875rem;
-  --border-width-500: 0.3125rem;
 
   /* icon sizes */
   --icon-size-s: 1.5rem;
@@ -245,21 +416,9 @@
   --icon-size-l: 2.5rem;
 
   /* ---------- effects ---------- */
-  --shadow-100: 0 0.0625rem 0.25rem 0 rgb(12 12 13 / 5%);
-  --shadow-200: 0 0.25rem 0.5rem -0.0625rem rgb(12 12 13 / 5%), 0 0.0625rem 0.25rem 0 rgb(12 12 13 / 5%);
-  --shadow-300: 0 0.25rem 1rem -0.25rem rgb(12 12 13 / 5%), 0 0 1rem -0.25rem rgb(12 12 13 / 20%);
-  --shadow-400: 0 0.25rem 0.25rem -0.25rem rgb(12 12 13 / 5%), 0 1rem 2rem -0.25rem rgb(12 12 13 / 10%);
-  --shadow-500: 0 1rem 2rem -0.25rem rgb(12 12 13 / 5%), 0 0 1rem -0.0625rem rgb(12 12 13 / 40%);
-  --shadow-600: 0 1rem 2rem -0.5rem rgb(12 12 13 / 40%);
-  --shadow-inner-100: inset 0 0.0625rem 0.25rem rgb(12 12 13 / 5%);
-  --shadow-inner-200: inset 0 0.0625rem 0.25rem rgb(12 12 13 / 5%);
-  --shadow-inner-300: inset 0 0.25rem 0.25rem rgb(12 12 13 / 5%);
-  --shadow-inner-400: inset 0 1rem 2rem rgb(12 12 13 / 10%);
-  --shadow-inner-500: inset 0 1rem 1rem rgb(12 12 13 / 10%);
-  --shadow-inner-600: inset 0 1rem 2rem rgb(12 12 13 / 40%);
   --blur-100: 0.25rem;
 
-  /* nav height: 90px on mobile and tablet (below 1200px), 124px on desktop (below) */
+  /* nav height: 90px on mobile and tablet (below 1024px), 124px on desktop (below) */
   --nav-height: 5.625rem;
 
   /*
@@ -303,42 +462,64 @@
   src: local('DejaVu Sans'), local('DejaVuSans');
 }
 
-@media (width >= 600px) {
+/* the design's tablet steps: its 641-767px values from 641px, its 768-1023px values from 768px */
+@media (width > 640px) {
   :root {
-    --section-padding-inline: var(--spacing-s);
+    --display-font-size-1: 4rem;
+    --display-font-size-2: 3rem;
+    --display-font-size-3: 2.5rem;
+    --heading-font-size-xxl: 2.25rem;
+    --heading-font-size-xl: 2rem;
+    --heading-font-size-l: 1.75rem;
+    --heading-font-size-m: 1.375rem;
+    --heading-font-size-s: 1.25rem;
+    --body-small-line-height: 1.6;
+    --statistic-font-size: 4rem;
+    --page-gutter: var(--space-1600);
+    --page-block-padding: var(--space-2000);
+    --collection-section-block-padding: var(--space-2000);
+    --section-header-content-gap: var(--space-1000);
+    --collection-section-item-gap: var(--space-600);
+    --footer-title-top-padding: var(--space-2000);
+    --text-image-overlap-inline-padding: var(--space-600);
+    --text-image-overlap-top-padding: var(--space-1000);
+    --text-image-overlap-bottom-padding: var(--space-600);
+    --text-image-overlap-card-inline-padding: var(--space-600);
+    --text-image-overlap-card-block-padding: var(--space-600);
+    --page-inline-padding: var(--space-600);
   }
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   :root {
-    /* display sizes */
     --display-font-size-1: 5rem;
-    --display-font-size-2: 4rem;
-    --display-font-size-3: 2.5rem;
+    --display-font-size-2: 3.5rem;
+    --display-font-size-3: 2.75rem;
+    --heading-font-size-xxl: 2.5rem;
+    --heading-font-size-xl: 2.25rem;
+    --heading-font-size-xs: 1rem;
+  }
+}
 
-    /* heading sizes */
+/* the design's desktop values */
+@media (width >= 1024px) {
+  :root {
+    --display-font-size-1: 6rem;
+    --display-font-size-2: 4rem;
+    --display-font-size-3: 3rem;
     --heading-font-size-xxl: 3rem;
     --heading-font-size-xl: 2.5rem;
-    --heading-font-size-l: 1.75rem;
     --heading-font-size-m: 1.5rem;
-    --heading-font-size-s: 1.25rem;
-    --heading-font-size-xs: 1rem;
-
-    /* body sizes */
-    --body-font-size-l: 1.5rem;
-    --body-font-size-m: 1.125rem;
-    --body-font-size-s: 1rem;
-    --body-font-size-xs: 0.875rem;
-
-    /* layout */
-    --section-spacing: var(--spacing-l);
-  }
-}
-
-@media (width >= 1200px) {
-  :root {
-    --section-padding-inline: var(--spacing-l);
-    --section-spacing: var(--space-3000);
+    --statistic-font-size: 6rem;
+    --page-gutter: 6.25rem;
+    --page-block-padding: var(--space-3000);
+    --collection-section-block-padding: var(--space-3000);
+    --footer-title-top-padding: var(--space-3000);
+    --text-image-overlap-inline-padding: var(--space-2000);
+    --text-image-overlap-top-padding: var(--space-3000);
+    --text-image-overlap-bottom-padding: var(--space-3000);
+    --text-image-overlap-card-inline-padding: var(--space-1000);
+    --page-inline-padding: var(--space-2000);
 
     /* the desktop header is the TCS logo bar (Figma: 124px) */
     --nav-height: 7.75rem;
@@ -348,13 +529,16 @@
 body {
   display: none;
   margin: 0;
-  background-color: var(--background-color);
-  color: var(--text-color);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-default);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
   font-weight: var(--font-weight-regular);
   line-height: var(--body-line-height);
-  letter-spacing: calc(-0.005 * var(--body-font-size-m));
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
+
+  /* no faux bold (Inter loads 300-700); italics are still synthesized (no italic face) */
+  font-synthesis: style;
 }
 
 body.appear {
@@ -405,7 +589,7 @@ html[data-header-overlay='always'] body {
   --header-overlay-space: var(--header-height, var(--header-reserved));
 }
 
-html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) {
+html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.variation-article-case-study, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) {
   --header-overlay-space: var(--header-height, var(--header-reserved));
 }
 
@@ -415,7 +599,7 @@ html[data-header-overlay='always'] header {
   z-index: 20;
 }
 
-html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) header {
+html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.variation-article-case-study, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) header {
   position: absolute;
   inset: 0 0 auto;
   z-index: 20;
@@ -439,45 +623,50 @@ h5,
 h6 {
   font-family: var(--heading-font-family);
   font-weight: var(--font-weight-regular);
-  line-height: 1.4;
   scroll-margin: 2.5rem;
 }
 
+/* weights and line heights per level as in the design: h3 medium, h5 and h6 semibold */
 h1 {
   margin-top: calc(0.8 * var(--heading-font-size-xxl));
   margin-bottom: calc(0.25 * var(--heading-font-size-xxl));
   font-size: var(--heading-font-size-xxl);
-  line-height: 1.2;
-  letter-spacing: calc(-0.03 * var(--heading-font-size-xxl));
+  line-height: var(--heading-line-height-xxl);
+  letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
 }
 
 h2 {
   margin-top: calc(0.8 * var(--heading-font-size-xl));
   margin-bottom: calc(0.25 * var(--heading-font-size-xl));
   font-size: var(--heading-font-size-xl);
-  letter-spacing: calc(-0.025 * var(--heading-font-size-xl));
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
 
 h3 {
   margin-top: calc(0.8 * var(--heading-font-size-l));
   margin-bottom: calc(0.25 * var(--heading-font-size-l));
   font-size: var(--heading-font-size-l);
-  letter-spacing: calc(-0.02 * var(--heading-font-size-l));
+  font-weight: var(--font-weight-medium);
+  line-height: var(--heading-line-height-l);
+  letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
 }
 
 h4 {
   margin-top: calc(0.8 * var(--heading-font-size-m));
   margin-bottom: calc(0.25 * var(--heading-font-size-m));
   font-size: var(--heading-font-size-m);
-  letter-spacing: calc(-0.015 * var(--heading-font-size-m));
+  line-height: var(--heading-line-height-m);
+  letter-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
 }
 
 h5 {
   margin-top: calc(0.8 * var(--heading-font-size-s));
   margin-bottom: calc(0.25 * var(--heading-font-size-s));
   font-size: var(--heading-font-size-s);
-  font-weight: var(--font-weight-light);
-  letter-spacing: calc(-0.01 * var(--heading-font-size-s));
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--heading-line-height-s);
+  letter-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
 }
 
 h6 {
@@ -485,6 +674,7 @@ h6 {
   margin-bottom: calc(0.25 * var(--heading-font-size-xs));
   font-size: var(--heading-font-size-xs);
   font-weight: var(--font-weight-semibold);
+  line-height: var(--heading-line-height-xs);
   letter-spacing: 0;
 }
 
@@ -512,7 +702,7 @@ pre {
 pre {
   padding: var(--space-400);
   border-radius: var(--radius-m);
-  background-color: var(--light-color);
+  background-color: var(--color-bg-secondary);
   overflow-x: auto;
   white-space: pre;
 }
@@ -542,8 +732,8 @@ a:hover {
 
 a:focus-visible,
 button:focus-visible {
-  outline: var(--border-width-200) solid var(--color-border-brand);
-  outline-offset: 0.125rem;
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* buttons: views, types and states are set by decorators/button-decorator.js */
@@ -564,6 +754,11 @@ p.button-wrapper {
   text-align: end;
 }
 
+/*
+ * buttons (the design's Button: KB-D-086): pill, 3.125rem high, medium 0.875rem / 1.6. Primary is
+ * the brand fill (white on #216ac3, 5.4:1; hover #011627), Secondary a light grey fill with a
+ * #767676 outline, Tertiary text and arrow. Disabled buttons keep their colours at 48% opacity.
+ */
 a.button:any-link,
 button.button {
   box-sizing: border-box;
@@ -580,14 +775,14 @@ button.button {
   background-color: transparent;
   font-family: var(--body-font-family);
   font-size: var(--button-font-size);
-  font-weight: var(--font-weight-regular);
-  line-height: 1;
-  letter-spacing: calc(0.01 * var(--button-font-size));
+  font-weight: var(--font-weight-medium);
+  line-height: var(--button-line-height);
+  letter-spacing: 0;
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
   white-space: nowrap;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s, gap 0.2s;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, gap 0.2s ease;
 }
 
 /* trailing arrow icon, tinted with the current text color */
@@ -604,70 +799,52 @@ button.button::after {
 a.button[aria-disabled="true"],
 button.button[aria-disabled="true"],
 button.button:disabled {
+  opacity: 0.48;
   cursor: not-allowed;
   pointer-events: none;
 }
 
-/* primary */
+/* primary: the brand fill */
 a.button.primary,
 button.button.primary {
-  border-color: var(--color-border-neutral);
-  background-color: var(--color-bg-neutral);
-  color: var(--color-text-tertiary);
-  font-weight: var(--font-weight-medium);
+  border-color: var(--color-bg-brand);
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  color: var(--color-text-disabled);
+  border-color: var(--color-bg-brand-hover);
+  background-color: var(--color-bg-brand-hover);
+  color: var(--color-text-on-brand);
 }
 
-a.button.primary[aria-disabled="true"],
-button.button.primary:disabled {
-  border-color: transparent;
-  background-color: var(--color-bg-disabled);
-  padding-inline: var(--space-600);
-  color: var(--color-text-disabled);
-  font-weight: var(--font-weight-regular);
-}
-
-a.button.primary[aria-disabled="true"]::after,
-button.button.primary:disabled::after {
-  display: none;
-}
-
-/* secondary */
+/* secondary: light grey fill, grey outline */
 a.button.secondary,
 button.button.secondary {
-  border-color: var(--color-border-neutral);
-  color: var(--color-text-neutral);
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--color-bg-secondary);
+  color: var(--black-1000);
 }
 
 a.button.secondary:hover,
 a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--color-border-brand);
-  background-color: var(--color-bg-default);
-  color: var(--color-text-brand);
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--color-bg-secondary-hover);
+  color: var(--black-1000);
 }
 
-a.button.secondary[aria-disabled="true"],
-button.button.secondary:disabled {
-  border-color: var(--color-border-disabled);
-  background-color: var(--color-bg-disabled);
-  padding-inline: var(--space-600);
-  color: var(--color-text-neutral-tertiary);
-}
-
-/* tertiary: text + arrow, no container */
+/* tertiary: text + arrow, no container; the arrow moves in on hover (not for reduced motion) */
 a.button.tertiary,
 button.button.tertiary {
   border: 0;
   border-radius: 0;
   padding: 0;
+  background-color: transparent;
   color: var(--color-text-default);
 }
 
@@ -679,13 +856,20 @@ button.button.tertiary:focus-visible {
   color: var(--color-text-brand);
 }
 
-a.button.tertiary[aria-disabled="true"],
-button.button.tertiary:disabled {
-  gap: 0;
-  color: var(--color-text-neutral-tertiary);
+@media (prefers-reduced-motion: reduce) {
+  a.button.tertiary:hover,
+  a.button.tertiary:focus-visible,
+  button.button.tertiary:hover,
+  button.button.tertiary:focus-visible {
+    gap: var(--space-200);
+  }
 }
 
-/* icon buttons: icon-only links, icon rendered as a mask so it follows the text color */
+/*
+ * icon buttons: icon-only, the icon a mask that follows the text colour. Secondary is the design's
+ * carousel arrow: a white circle with a brand outline and icon (fixed brand 400, so it reads the
+ * same inside the dark backgrounds), the subtle brand tint on hover; disabled at 35% opacity.
+ */
 :is(a:any-link, button).button.icon-button {
   width: var(--icon-button-size);
   height: var(--icon-button-size);
@@ -719,46 +903,45 @@ button.button.tertiary:disabled {
 }
 
 :is(a, button).button.icon-button.secondary {
-  border-color: var(--color-border-brand);
-  background-color: transparent;
-  color: var(--color-icon-brand);
+  border-color: var(--brand-400);
+  background-color: var(--white-1000);
+  color: var(--brand-400);
 }
 
 :is(a, button).button.icon-button.secondary:hover,
 :is(a, button).button.icon-button.secondary:focus-visible {
-  border-color: var(--color-border-brand-secondary);
-  background-color: transparent;
-  color: var(--color-icon-brand-secondary);
+  border-color: var(--brand-400);
+  background-color: var(--color-bg-brand-subtle);
+  color: var(--brand-400);
 }
 
 :is(a, button).button.icon-button.tertiary {
+  background-color: transparent;
   color: var(--color-icon-brand);
 }
 
 :is(a, button).button.icon-button.tertiary:hover,
 :is(a, button).button.icon-button.tertiary:focus-visible {
-  color: var(--color-icon-brand-secondary);
+  color: var(--color-text-brand);
 }
 
+/* blue: the brand fill, hover the design's brand hover (Page Header CTA Background Blue) */
 .button.blue {
-  background-color: #216ac3;
-  color: #fff;
-  border-color: #216ac3;
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+  border-color: var(--color-bg-brand);
 }
 
 .button.blue:hover,
 .button.blue:focus-visible {
-  background-color: #1b5ea3;
-  border-color: #1b5ea3;
-  color: #fff;
+  background-color: var(--color-bg-brand-hover);
+  border-color: var(--color-bg-brand-hover);
+  color: var(--color-text-on-brand);
 }
 
 :is(a, button).button.icon-button[aria-disabled="true"],
 button.button.icon-button:disabled {
-  border-color: transparent;
-  background-color: var(--color-bg-disabled);
-  padding: var(--space-300);
-  color: var(--color-icon-on-disabled);
+  opacity: 0.35;
 }
 
 /* link button: standalone text link with trailing chevron */
@@ -805,10 +988,17 @@ main .section.dark a.link-button:any-link:focus-visible {
 }
 
 /* buttons on dark sections */
-main .section.dark a.button.secondary:not(:hover, :focus-visible) {
-  border-color: var(--color-border-neutral-tertiary);
+main .section.dark a.button.secondary:not([class*='bg-'], [class*='cta-text-']) {
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--grey-900);
   color: var(--color-text-on-neutral);
 }
+
+main .section.dark a.button.secondary:is(:hover, :focus-visible):not([class*='bg-'], [class*='cta-text-']) {
+  background-color: var(--slate-900);
+  color: var(--color-text-on-neutral);
+}
+
 
 main .section.dark a.button.tertiary:not(:hover, :focus-visible) {
   color: var(--color-text-on-neutral);
@@ -851,7 +1041,7 @@ main img {
 
 .skip-link:focus {
   transform: none;
-  outline: 0.125rem solid var(--color-border-brand);
+  outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: -0.125rem;
 }
 
@@ -903,28 +1093,55 @@ a.tag:any-link {
 }
 
 a.tag:hover,
-a.tag:focus-visible {
+a.tag:focus-visible,
+button.tag:hover,
+button.tag:focus-visible {
   border-color: var(--tag-hover-border);
   background-color: var(--tag-hover-bg);
   color: var(--tag-hover-color);
   text-decoration: none;
 }
 
+/*
+ * filter pill (the design's Pill): 3.125rem high (2.75rem on small screens), #767676 outline on a
+ * translucent surface, medium 0.875rem; hover the grey surface; active / current the subtle brand
+ * tint with brand text and outline (#216ac3 on #edf3fa, 4.9:1)
+ */
 .tag-filter {
   --tag-color: var(--color-text-default);
+  --tag-bg: var(--color-bg-translucent);
+  --tag-border: var(--color-border-neutral-secondary);
+  --tag-hover-color: var(--color-text-default);
+  --tag-hover-bg: var(--color-bg-secondary-hover);
+  --tag-hover-border: var(--color-border-neutral-secondary);
 
+  justify-content: center;
+  min-height: 2.75rem;
   border-radius: var(--radius-full);
-  padding: var(--space-300) var(--space-800);
+  padding: 0.625rem var(--space-500);
+  font-size: var(--body-font-size-m);
   font-weight: var(--font-weight-medium);
-  line-height: 1.8125rem;
-  letter-spacing: -0.0056rem;
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
+  white-space: nowrap;
+}
+
+@media (width > 640px) {
+  .tag-filter {
+    min-height: var(--button-height);
+    padding: var(--space-300) var(--space-800);
+  }
 }
 
 .tag-filter.active,
-.tag-filter[aria-current] {
-  --tag-color: var(--color-text-on-brand);
-  --tag-bg: var(--color-bg-brand);
-  --tag-border: var(--color-border-brand);
+.tag-filter[aria-current],
+.tag-filter[aria-pressed='true'] {
+  --tag-color: var(--brand-400);
+  --tag-bg: var(--color-bg-brand-subtle);
+  --tag-border: var(--brand-400);
+  --tag-hover-color: var(--brand-400);
+  --tag-hover-bg: var(--color-bg-brand-subtle);
+  --tag-hover-border: var(--brand-400);
 }
 
 .tag-card,
@@ -945,7 +1162,7 @@ a.tag:focus-visible {
   --tag-color: var(--color-text-secondary);
 
   font-size: var(--label-font-size);
-  letter-spacing: calc(0.01 * var(--label-font-size));
+  letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   text-transform: uppercase;
 }
 
@@ -1064,8 +1281,10 @@ a.tag:focus-visible {
   margin-inline-start: var(--space-200);
 }
 
-/* sections (Width Type): full width (default) fills the screen edge to edge, without a gutter;
-   fixed width is centered at the content width, inside the section gutter */
+/* sections (Width Type): full width (default) fills the screen edge to edge, without a section
+   gutter: the default content takes the page gutter, as the design's section header and content
+   wrappers, and blocks take it where the design does (text, collections; media stays edge to
+   edge); fixed width is centered at the content width, inside the section gutter */
 main > .section {
   --section-max-width: none;
 
@@ -1075,6 +1294,21 @@ main > .section {
 main > .section:not(.fixed-width) {
   /* a length (0rem, not 0): blocks use it in calc() with other lengths (card widths, bleeds) */
   --section-padding-inline: 0rem;
+}
+
+/*
+ * above 1728px (--page-max-width) the page gutter grows, so the text content lines up with a
+ * centred 1728px page while backgrounds and media stay edge to edge (100vw includes a classic
+ * scrollbar: at most half its width off centre)
+ */
+@media (width >= 1024px) {
+  main > .section:not(.fixed-width) {
+    --page-gutter: max(6.25rem, calc((100vw - var(--page-max-width)) / 2 + 6.25rem));
+  }
+}
+
+main > .section:not(.fixed-width) > .default-content-wrapper {
+  padding-inline: var(--page-gutter);
 }
 
 main > .section.fixed-width {
@@ -1111,13 +1345,13 @@ main > .section[class*='text-width-'] > .default-content-wrapper > * {
   max-width: var(--section-text-width-mobile, none);
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   main > .section[class*='text-width-'] > .default-content-wrapper > * {
     max-width: var(--section-text-width-tablet, none);
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   main > .section[class*='text-width-'] > .default-content-wrapper > * {
     max-width: var(--section-text-width-desktop, none);
   }
@@ -1132,14 +1366,14 @@ main .section.light,
 main .section.highlight {
   background-color: var(--color-bg-secondary);
   margin: 0;
-  padding: var(--section-spacing) 0;
+  padding: var(--page-block-padding) 0;
 }
 
 main .section.dark {
   background-color: var(--color-bg-neutral);
   color: var(--color-text-on-neutral);
   margin: 0;
-  padding: var(--section-spacing) 0;
+  padding: var(--page-block-padding) 0;
 }
 
 /*
@@ -1149,7 +1383,7 @@ main .section.dark {
  */
 main .section:is(.bg-grey, .bg-dark, .bg-dark-green) {
   margin: 0;
-  padding: var(--section-spacing) 0;
+  padding: var(--page-block-padding) 0;
 }
 
 main .section.bg-grey {
@@ -1167,7 +1401,7 @@ main .section.bg-dark-green {
 main .section.brand {
   background-color: var(--color-bg-brand-secondary-hover);
   margin: 0;
-  padding: var(--section-spacing) 0;
+  padding: var(--page-block-padding) 0;
 }
 
 main .section.dark a:any-link:not(.button) {
@@ -1187,24 +1421,95 @@ main .section.dark a:hover:not(.button) {
  */
 main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) {
   --color-text-default: var(--color-text-on-neutral);
-  --color-text-secondary: rgb(255 255 255 / 70%);
+  --color-text-secondary: var(--color-text-inverse-secondary);
   --color-text-brand: var(--brand-300);
-  --color-border-brand: var(--brand-300); /* the focus ring */
+  --color-text-error: var(--error-200);
+  --color-border-error: var(--error-200);
+  --color-border-brand: var(--brand-300);
+  --color-focus: var(--brand-300); /* the focus ring: 11.3:1 on Dark, 7.2:1 on Dark green */
   --link-color: var(--brand-300);
   --link-hover-color: var(--color-text-on-neutral);
 
   color: var(--color-text-on-neutral);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) :is(.teaser, .block.columns-container).bg-grey {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) :is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) {
   --color-text-default: var(--black-1000);
   --color-text-secondary: var(--slate-700);
   --color-text-brand: var(--brand-400);
+  --color-text-error: var(--error-500);
+  --color-border-error: var(--error-500);
   --color-border-brand: var(--brand-500);
+  --color-focus: var(--brand-400);
   --link-color: var(--brand-400);
   --link-hover-color: var(--brand-600);
 
   color: var(--color-text-default);
+}
+
+/*
+ * The Word style guide's and the design repository's semantic colour names, as aliases of the
+ * site's semantic tokens. Declared on the root and again where the theme contract changes those
+ * tokens (an alias takes the value where it is declared), so --color-text and the others turn
+ * light inside the dark backgrounds and dark again in their light islands, as the site's tokens.
+ */
+:root,
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green),
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) :is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote),
+main .block.columns-container.bg-navy {
+  --color-surface: var(--color-bg-default);
+  --color-surface-secondary: var(--color-bg-secondary);
+  --color-surface-tertiary: var(--color-bg-tertiary);
+  --color-surface-hover: var(--color-bg-secondary-hover);
+  --color-surface-hover-subtle: var(--color-bg-hover-subtle);
+  --color-surface-glass: var(--color-bg-glass);
+  --color-prompt-glass: var(--color-bg-prompt-glass);
+  --color-surface-translucent: var(--color-bg-translucent);
+  --color-text: var(--color-text-default);
+  --color-text-muted: var(--color-text-neutral-tertiary);
+  --color-text-muted-on-light: var(--slate-600);
+  --color-text-muted-on-dark: var(--slate-600);
+  --color-border: var(--color-border-default);
+  --color-border-strong: var(--color-border-neutral-secondary);
+  --color-control-surface: var(--color-bg-secondary);
+  --color-control-text: var(--color-text-default);
+  --color-brand: var(--color-bg-brand);
+  --color-brand-hover: var(--color-bg-brand-hover);
+  --color-brand-subtle: var(--color-bg-brand-subtle);
+  --color-link: var(--link-color);
+  --color-error: var(--color-text-error);
+  --color-on-brand: var(--color-text-on-brand);
+  --color-inverse-surface: var(--color-bg-neutral);
+  --color-inverse-text: var(--color-text-on-neutral);
+  --color-inverse-secondary: var(--color-text-inverse-secondary);
+}
+
+/* Columns Container BG Color Navy (#011627): the same light text, link and focus tokens */
+main .block.columns-container.bg-navy {
+  --color-text-default: var(--color-text-on-neutral);
+  --color-text-secondary: var(--color-text-inverse-secondary);
+  --color-text-brand: var(--brand-300);
+  --color-text-error: var(--error-200);
+  --color-border-error: var(--error-200);
+  --color-border-brand: var(--brand-300);
+  --color-focus: var(--brand-300);
+  --link-color: var(--brand-300);
+  --link-hover-color: var(--color-text-on-neutral);
+
+  color: var(--color-text-on-neutral);
+}
+
+/*
+ * filter pills on the dark colours: a 10% white surface with a #b2b2b2 outline and white text
+ * (white on Dark green + 10% white 6.4:1; outline 5.9:1); a selected pill keeps its light brand chip
+ */
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .tag-filter:not(.active, [aria-current], [aria-pressed='true']) {
+  --tag-color: var(--color-text-on-neutral);
+  --tag-bg: var(--white-200);
+  --tag-border: var(--slate-400);
+  --tag-hover-color: var(--color-text-on-neutral);
+  --tag-hover-bg: var(--white-300);
+  --tag-hover-border: var(--white-1000);
 }
 
 /* links in running text: underlined on the dark colours (not told apart by colour alone) */
@@ -1212,26 +1517,26 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) p a:an
   text-decoration: underline;
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.secondary:not(:hover, :focus-visible, :is(.teaser, .block.columns-container).bg-grey *) {
-  border-color: var(--color-border-neutral-tertiary);
+/*
+ * Secondary: the design's dark theme (dark grey fill #1e1e1e, #767676 outline, white text; hover
+ * #303030). Primary keeps the brand fill (white on #216ac3, 5.4:1), as in the design's dark theme.
+ * Buttons with an authored background or text colour option (button-bg-*, secondary-bg-*,
+ * cta-text-*: Teaser, Page Header, Hero, Image Collage) keep the authored colours.
+ */
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.secondary:not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *, [class*='bg-'], [class*='cta-text-']) {
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--grey-900);
   color: var(--color-text-on-neutral);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.tertiary:not(:hover, :focus-visible, :is(.teaser, .block.columns-container).bg-grey *) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.secondary:is(:hover, :focus-visible):not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *, [class*='bg-'], [class*='cta-text-']) {
+  background-color: var(--slate-900);
   color: var(--color-text-on-neutral);
 }
 
-/* Primary: inverted (white), the black fill would disappear on the dark colour */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.primary:not(:is(.teaser, .block.columns-container).bg-grey *) {
-  border-color: var(--white-1000);
-  background-color: var(--white-1000);
-  color: var(--black-1000);
-}
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.primary:is(:hover, :focus-visible):not(:is(.teaser, .block.columns-container).bg-grey *) {
-  border-color: var(--grey-300);
-  background-color: var(--grey-300);
-  color: var(--black-1000);
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.tertiary:not(:hover, :focus-visible, :is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *) {
+  color: var(--color-text-on-neutral);
 }
 
 /* section options: width type, background image and rounded edge */
@@ -1239,7 +1544,7 @@ main .section.has-background {
   position: relative;
   isolation: isolate;
   margin: 0;
-  padding: var(--section-spacing) 0;
+  padding: var(--page-block-padding) 0;
 }
 
 /* a fixed-width section box (and its background) is centered at the content width;
@@ -1583,116 +1888,189 @@ main .section :is(.block, .columns-container-column).pb-3000 {
   padding-bottom: var(--space-3000);
 }
 
+/*
+ * the authored side margins as properties of the block itself (not inherited, so a nested block
+ * never subtracts its parent's): blocks that fill their row with width: 100% subtract them, so a
+ * Margin Left / Right never pushes them past the page edge
+ */
+@property --block-margin-left {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --block-margin-right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
 main .section :is(.block, .columns-container-column).ml-0 {
-  margin-left: var(--space-0);
+  --block-margin-left: var(--space-0);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-100 {
-  margin-left: var(--space-100);
+  --block-margin-left: var(--space-100);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-200 {
-  margin-left: var(--space-200);
+  --block-margin-left: var(--space-200);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-300 {
-  margin-left: var(--space-300);
+  --block-margin-left: var(--space-300);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-400 {
-  margin-left: var(--space-400);
+  --block-margin-left: var(--space-400);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-500 {
-  margin-left: var(--space-500);
+  --block-margin-left: var(--space-500);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-600 {
-  margin-left: var(--space-600);
+  --block-margin-left: var(--space-600);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-800 {
-  margin-left: var(--space-800);
+  --block-margin-left: var(--space-800);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-1000 {
-  margin-left: var(--space-1000);
+  --block-margin-left: var(--space-1000);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-1200 {
-  margin-left: var(--space-1200);
+  --block-margin-left: var(--space-1200);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-1600 {
-  margin-left: var(--space-1600);
+  --block-margin-left: var(--space-1600);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-2000 {
-  margin-left: var(--space-2000);
+  --block-margin-left: var(--space-2000);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-2400 {
-  margin-left: var(--space-2400);
+  --block-margin-left: var(--space-2400);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-3000 {
-  margin-left: var(--space-3000);
+  --block-margin-left: var(--space-3000);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).mr-0 {
-  margin-right: var(--space-0);
+  --block-margin-right: var(--space-0);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-100 {
-  margin-right: var(--space-100);
+  --block-margin-right: var(--space-100);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-200 {
-  margin-right: var(--space-200);
+  --block-margin-right: var(--space-200);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-300 {
-  margin-right: var(--space-300);
+  --block-margin-right: var(--space-300);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-400 {
-  margin-right: var(--space-400);
+  --block-margin-right: var(--space-400);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-500 {
-  margin-right: var(--space-500);
+  --block-margin-right: var(--space-500);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-600 {
-  margin-right: var(--space-600);
+  --block-margin-right: var(--space-600);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-800 {
-  margin-right: var(--space-800);
+  --block-margin-right: var(--space-800);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-1000 {
-  margin-right: var(--space-1000);
+  --block-margin-right: var(--space-1000);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-1200 {
-  margin-right: var(--space-1200);
+  --block-margin-right: var(--space-1200);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-1600 {
-  margin-right: var(--space-1600);
+  --block-margin-right: var(--space-1600);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-2000 {
-  margin-right: var(--space-2000);
+  --block-margin-right: var(--space-2000);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-2400 {
-  margin-right: var(--space-2400);
+  --block-margin-right: var(--space-2400);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-3000 {
-  margin-right: var(--space-3000);
+  --block-margin-right: var(--space-3000);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mt-0 {
