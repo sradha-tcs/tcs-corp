@@ -15,6 +15,8 @@ A key-value block with the TCS and TATA logos, their alt texts and their links (
 
 **Business purpose.** Lets authors maintain the corporate logos of the header (image, alt text, link) on the Navigation page, so every page inherits them and an area can override them with its own Navigation page.
 
+**Device ranges, 3 December 2026 (KB-D-077, Proposed).** The header follows the page gutter's devices, as the Conversation Canvas and the footer: mobile up to 640px, tablet 641px to 1023px, desktop from 1024px. The desktop logo bar without the menu button (124px, `--nav-height: 7.75rem` in `styles/styles.css`), the tablet and mobile menu (below 1024px; `tcs-header.js` closes it when the window becomes desktop), the logo sizes and paddings and the Desktop / Tablet / Mobile behavior switch there; `utils/header-space.js` remembers the header height by the same devices (`gutterBreakpoint`, key `header-height-v4-*`). Where this README says 1200px read 1024px, and 600px read 641px (below 600px: up to 640px).
+
 **User experience.** In the site header: the TCS logo at the left and the TATA logo (desktop: at the right; tablet / mobile: next to it) of the logo bar. Standalone: the same logos together on mobile and tablet, TCS left and TATA right from 1200px.
 
 **Templates / page types.** Navigation pages in the locale's `references/` (block library: `block-library/header/nav-default`, `block-library/header/nav-careers`); technically any page section.
@@ -475,7 +477,7 @@ Pre-publish checklist:
 
 - **Logos.** One asset per logo for every breakpoint (Figma uses the same vector at every size); upload SVGs to `/content/dam/tcs-corp/header/` (`tcs-logo.svg`, `tata-logo.svg`, F-77). The width follows the aspect ratio, except the TCS logo has a fixed 9.125rem (146px) desktop width:
 
-| Logo | Mobile | Tablet (>= 600px) | Desktop (>= 1200px) |
+| Logo | Mobile | Tablet (>= 641px) | Desktop (>= 1024px) |
 | ---- | ------ | ----------------- | ------------------- |
 | TCS logo | 1.2104rem (19.4px) | 1.9165rem (30.7px) | 2.175rem (34.8px) |
 | TATA logo | 1.5rem (24px) | 2.375rem (38px) | 2.75rem (44px) |
@@ -525,9 +527,9 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Mobile (< 600px) | Logos side by side at the left; 1rem gutter in a Full Width section | TCS 1.2104rem, TATA 1.5rem high | Links |
-| Tablet (600–1199px) | As mobile; 1.5rem gutter | TCS 1.9165rem, TATA 2.375rem | Links |
-| Desktop (>= 1200px) | TCS left, TATA right; 5rem gutter | TCS 2.175rem, TATA 2.75rem | Links |
+| Mobile (<= 640px) | Logos side by side at the left; 1rem gutter in a Full Width section | TCS 1.2104rem, TATA 1.5rem high | Links |
+| Tablet (641–1023px) | As mobile; 1.5rem gutter | TCS 1.9165rem, TATA 2.375rem | Links |
+| Desktop (>= 1024px) | TCS left, TATA right; 5rem gutter | TCS 2.175rem, TATA 2.75rem | Links |
 
 In the site header the header's CSS applies (same heights). At every width, **Header over the first block** decides whether the bar lies transparent over the page's first block (Auto: an opening light Hero; Always: any first block, which starts at the top of the page; Never: the page starts below the bar).
 
@@ -730,3 +732,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | PR #141 | Header over the first block (Auto / Always / Never; every width from the sticky bar fix) | KB-D-052 (Proposed) | 22 October 2026 |
 | KB-D-071 (Approved), PR #228 | Page property Hide Header: `scripts.js` doesn't load the header on that page and keeps no header space (`utils/page-visibility.js`, `styles/styles.css`) | branch feature/header-footer-canvas-toggle | 16 November 2026 |
 | — | The open tablet / mobile menu makes the page behind it inert and closes when focus leaves the header (WCAG 2.4.3, 2.4.11); the search field has a label and a focus outline, its texts come from placeholders (headerSearchPlaceholder, headerSearchLabel, searchByVoice, submitSearch), the voice button is aria-disabled until voice search exists | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
+| — | Device ranges by the page gutter: the menu button and drawer below 1024px (they were below 1200px), the logo sizes from 641px and 1024px; crossing 1024px closes the menu | Design request (screenshot), KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |

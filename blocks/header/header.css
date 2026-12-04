@@ -1,7 +1,9 @@
 /*
  * TCS Header: Navigation Bar
- * Desktop & Tablet (>= 600px): TCS Logo on the left (nav-brand), TATA Logo on the right (nav-tools).
- * Mobile (< 600px): TCS & TATA logos grouped on the left, circular hamburger toggle on the right.
+ * The page gutter's devices (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px.
+ * Desktop & Tablet (>= 641px): TCS Logo on the left (nav-brand), TATA Logo on the right (nav-tools).
+ * Mobile (<= 640px): TCS & TATA logos grouped on the left, circular hamburger toggle on the right.
+ * Desktop (>= 1024px): the logo bar without the hamburger (blocks/tcs-header).
  */
 
 /* header and nav layout */
@@ -21,7 +23,7 @@ header .nav-wrapper {
   position: absolute;
 }
 
-@media (width < 600px) {
+@media (width <= 640px) {
   :where(html[data-header-position-mobile='sticky']) header .nav-wrapper {
     --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -35,7 +37,7 @@ header .nav-wrapper {
   }
 }
 
-@media (600px <= width < 1200px) {
+@media (641px <= width < 1024px) {
   :where(html[data-header-position-tablet='sticky']) header .nav-wrapper {
     --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -49,7 +51,7 @@ header .nav-wrapper {
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   :where(html[data-header-position-desktop='sticky']) header .nav-wrapper {
     --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -76,7 +78,7 @@ header nav {
   font-family: var(--body-font-family);
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   header nav {
     padding-inline: var(--space-2000);
   }
@@ -121,7 +123,7 @@ header nav .nav-tools img {
   height: var(--icon-size-s);
 }
 
-@media (width >= 600px) {
+@media (width >= 641px) {
   header nav .nav-brand img {
     height: 1.9165rem;
   }
@@ -131,7 +133,7 @@ header nav .nav-tools img {
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   header nav .nav-brand img {
     width: 9.125rem;
     height: 2.175rem;
@@ -143,10 +145,10 @@ header nav .nav-tools img {
 }
 
 /* ==========================================================================
-   Mobile Header Specifics (< 600px)
+   Mobile and Tablet Header Specifics (< 1024px)
    ========================================================================== */
 
-@media (width < 1200px) {
+@media (width < 1024px) {
   header nav {
     --header-brand-width: 7.0512rem;
 
@@ -199,13 +201,18 @@ header .nav-canvas {
   flex-direction: column;
   justify-content: flex-end;
   box-sizing: border-box;
+
+  /* the header Canvas row rests on the bottom of the opening section, but never below the bottom
+     of the window (a hero taller than the window, on every page and template, Home too): the
+     visitor sees the bar from the start, and it floats as soon as the page scrolls */
   height: min(var(--conversation-canvas-first-section-bottom, 100dvh), 100dvh);
-  padding-inline: var(--space-600);
   pointer-events: none;
 }
 
-body.home header .nav-canvas {
-  height: var(--conversation-canvas-first-section-bottom, 100dvh);
+header[data-canvas-opener-pending] .nav-canvas {
+  /* not shown until its place is known: the page's opening section (the first one that shows
+     something, canvas-controller.js) has loaded */
+  visibility: hidden;
 }
 
 html:not([data-canvas-journey-state]) header .nav-canvas {
@@ -216,9 +223,11 @@ header:has(.tcs-header-menu-toggle[aria-expanded='true']) .nav-canvas {
   visibility: hidden;
 }
 
+/* the Canvas's page gutter (--conversation-canvas-gutter, conversation-canvas.css) as its side
+   padding, as a Canvas in the page and the footer's */
 header .nav-canvas .conversation-canvas {
   border-radius: 0;
-  padding: 0 0 var(--conversation-canvas-float-offset);
+  padding: 0 var(--conversation-canvas-gutter) var(--conversation-canvas-float-offset);
   background-color: transparent;
 }
 
@@ -242,15 +251,12 @@ header .nav-canvas .conversation-canvas::before {
   display: none;
 }
 
-@media (width >= 600px) {
+/* the header Canvas row is as wide as its bar (the docked and floating widths: conversation-canvas.css;
+   tablet and desktop from 641px, the page gutter's devices, KB-D-077) */
+@media (width >= 641px) {
   header .nav-canvas .conversation-canvas-search {
-    width: min(100%, 28.9375rem);
-  }
-}
-
-@media (width >= 1200px) {
-  header .nav-canvas .conversation-canvas-search {
-    width: min(100%, 37.9375rem);
+    width: auto;
+    max-width: 100%;
   }
 }
 

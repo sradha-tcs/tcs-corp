@@ -17,6 +17,7 @@ const MODULES = [
   'blocks/conf-med-cont/conf-med-cont.js',
   'blocks/conversation-canvas/canvas-controller.js',
   'blocks/conversation-canvas/canvas-journey.js',
+  'blocks/conversation-canvas/canvas-tone.js',
   'blocks/conversation-canvas/conversation-canvas.js',
   'blocks/embed/embed.js',
   'blocks/filter-list/filter-list.js',
