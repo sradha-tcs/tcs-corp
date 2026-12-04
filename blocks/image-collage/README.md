@@ -255,7 +255,7 @@ Image treatment Normal on some or all items shows them in colour.
 
 Title weight (Regular, Semibold), Description size and Background color (Dark, Navy) set block classes (`title-regular` / `title-semibold`, `title-18` / `title-14`, `bg-navy`).
 
-From 1024px the title takes the design's heading style of its Title Type (block tokens `--image-collage-heading-1-*` to `-5-*` in rem; letter-spacing from the size); below 1024px it keeps 40px (tablet) and 32px (mobile), semibold, whatever the Title Type. An authored Title weight (Regular, Semibold) still wins over the heading's weight:
+From 1024px the title takes the design's heading style of its Title Type (H1 to H4 the global `--heading-1-*` to `--heading-4-*` of `styles/styles.css`; H5 and H6 the block's `--image-collage-heading-5-*`, 14px, as the global Heading 5 is 20px); below 1024px it keeps 40px (tablet) and 32px (mobile), semibold, whatever the Title Type. An authored Title weight (Regular, Semibold) still wins over the heading's weight:
 
 | Title Type | Size | Weight | Letter-spacing | Line height |
 | --- | --- | --- | --- | --- |
@@ -270,8 +270,8 @@ Description size applies at every width (the former Description size (Tablet) an
 | Option | Class | The description |
 | --- | --- | --- |
 | Default (16px) | `""` | 16px, the layout's line height, in the layout's fixed text box |
-| Body Large (18px) | `title-18` | 18px, weight 400, letter-spacing normal, line height 25.2px (`--image-collage-body-large-*`) |
-| Body Standard (14px) | `title-14` | 14px, weight 400, letter-spacing -0.07px, line height 19.6px (`--image-collage-body-*`) |
+| Body Large (18px) | `title-18` | 18px, weight 400, letter-spacing normal, line height 25.2px (the global `--body-large-*`) |
+| Body Standard (14px) | `title-14` | 14px, weight 400, letter-spacing -0.07px, line height 19.6px (the global `--body-*`) |
 
 The Body Large and Body values are the design's, kept on the block in rem (`image-collage.css`), not the site's `--body-*` tokens (`--body-line-height` is the site's body text line height). With Body Large or Body Standard the text box grows with the text instead of cutting it at the layout's fixed height; the block keeps its height and the content stays centred. Blocks authored with the former Regular (`text-regular`, 18px) or Large (`text-large`, 24px) keep those sizes; they are no longer offered.
 
@@ -584,3 +584,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | CTA text from the global `--label-font-size` (14px at every width, the token of the card lists' buttons) instead of a fixed 0.875rem; no visual change; the other font sizes stay block-level (no global token has them at every width: the global type tokens switch at 900px) | feature/image-collage | 4 December 2026 |
 | Not recorded | Title from 1024px in the design's heading style of its Title Type (H1 48px / 400 / -1.44px / 55.2px, H2 40px / 400 / -1px / 48px, H3 28px / 500 / -0.56px / 35px, H4 24px / 400 / -0.36px / 31.2px, H5 and H6 14px / 400 / normal / 19.6px; block tokens); was 48px semibold for every Title Type; tablet and mobile unchanged; an authored Title weight still wins | feature/image-collage | 4 December 2026 |
 | Not recorded | Merged main (PR #300, #307: the new style guide) except the Image Collage block, which keeps this branch's version; adapted to main's tokens: CTA text `--button-font-size` (14px; `--label-font-size` is now 12px), white CTA hover `--color-bg-secondary` (`--color-bg-default-hover` removed), photo corners 1.5rem (`--radius-xl` removed); the description line height follows main's `--body-line-height` (1.4, was 1.6) | feature/image-collage | 4 December 2026 |
+| Not recorded | Global typography tokens where they match at every width: description Body Large `--body-large-*`, Body Standard `--body-*`, title H1 to H4 from 1024px `--heading-1-*` to `--heading-4-*`, eyebrow size and letter-spacing `--label-size` / `--label-spacing` (the block's copies removed); no visual change (152 values identical at 390, 640, 641, 1023, 1024 and 1280px); still block-level: the title below 1024px, H5 / H6 (14px), the 16px default description, the eyebrow's weight and line height | feature/image-collage | 4 December 2026 |
