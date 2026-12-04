@@ -534,8 +534,8 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Stop: while an answer is pending on the answers page it replaces the submit button, a white
-   square on the blue control (canvas-page.js, conversation-canvas:busy) */
+/* Stop: on the answers page only, while an answer is pending it takes the submit button's place
+   in the bar (conversation-canvas.js swaps them), a white square on the blue control */
 .conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop.button.icon-button {
   flex: 0 0 2.25rem;
   width: 2.25rem;
@@ -550,12 +550,6 @@
 .conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop.button.icon-button::after {
   width: 1rem;
   height: 1rem;
-}
-
-/* busy: Stop shows instead of the submit button (both carry their own display) */
-.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop[hidden],
-.conversation-canvas .conversation-canvas-search-form button[type='submit'][hidden] {
-  display: none;
 }
 
 /* the arrow (the global icon button's ::after) */

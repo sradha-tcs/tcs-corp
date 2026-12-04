@@ -547,16 +547,17 @@ function buildSearchForm(config, id) {
   }
   submit.disabled = true;
 
-  // Stop: while an answer is pending on the answers page (conversation-canvas:busy) it replaces
-  // the submit button and stops the answer (conversation-canvas:stop)
-  const stopButton = createIconButton({
+  // Stop: only on the answers page (canvas.html), only while an answer is pending
+  // (conversation-canvas:busy): it takes the submit button's place in the bar and stops the answer
+  // (conversation-canvas:stop). Swapped in and out of the bar (not hidden with an attribute), so
+  // no page shows it, whatever stylesheet it has
+  const stopButton = onAnswersPage ? createIconButton({
     label: t('canvasStop', 'Stop response'),
     icon: 'stop',
     type: 'primary',
     className: 'conversation-canvas-search-stop',
     onClick: () => document.dispatchEvent(new CustomEvent('conversation-canvas:stop')),
-  });
-  stopButton.hidden = true;
+  }) : null;
 
   const updateSearchState = () => {
     // active (blue, enabled) once something is typed; in the field but empty it stays light grey
@@ -565,17 +566,19 @@ function buildSearchForm(config, id) {
     submit.disabled = !value || value.length > MAX_PROMPT_LENGTH || form.classList.contains('is-busy');
   };
 
-  // busy: an answer is pending; the visitor can type the next question, Stop replaces Submit
-  // (also for a bar built while one is pending: <html data-canvas-busy>)
+  // busy (the answers page only): an answer is pending; the visitor can type the next question,
+  // Stop replaces Submit (also for a bar built while one is pending: <html data-canvas-busy>)
   const setBusy = (busy) => {
+    if (!stopButton) return;
     const focused = document.activeElement === submit || document.activeElement === stopButton;
     form.classList.toggle('is-busy', busy);
-    submit.hidden = busy;
-    stopButton.hidden = !busy;
+    // in the form (also before the bar is on the page: a bar built while an answer is pending)
+    if (busy && form.contains(submit)) submit.replaceWith(stopButton);
+    else if (!busy && form.contains(stopButton)) stopButton.replaceWith(submit);
     updateSearchState();
     if (focused) (busy ? stopButton : input).focus();
   };
-  document.addEventListener('conversation-canvas:busy', (e) => setBusy(!!e.detail?.busy));
+  if (stopButton) document.addEventListener('conversation-canvas:busy', (e) => setBusy(!!e.detail?.busy));
 
   input.addEventListener('input', updateSearchState);
   input.addEventListener('focus', updateSearchState);
@@ -674,7 +677,7 @@ function buildSearchForm(config, id) {
     window.location.href = url.href;
   });
 
-  form.append(label, input, audio, submit, stopButton, status);
+  form.append(label, input, audio, submit, status);
   if (document.documentElement.hasAttribute('data-canvas-busy')) setBusy(true);
 
   form.setSearchValue = (val) => {
