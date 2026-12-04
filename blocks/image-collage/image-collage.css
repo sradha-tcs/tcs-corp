@@ -271,10 +271,10 @@
     border-radius: var(--radius-full);
     background-color: var(--image-collage-button-bg);
     color: var(--image-collage-button-color);
-    font-size: 0.875rem; /* 14px at every width */
+    font-size: var(--label-font-size); /* 14px at every width, as the card lists' buttons */
     font-weight: var(--font-weight-medium);
     line-height: 1;
-    letter-spacing: calc(0.01 * 0.875rem);
+    letter-spacing: calc(0.01 * var(--label-font-size));
     text-align: center;
     text-decoration: none;
     white-space: nowrap;
