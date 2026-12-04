@@ -17542,6 +17542,13 @@
       {
         "component": "text",
         "valueType": "string",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "description": "Optional short label above the title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
         "name": "title",
         "label": "Title"
       },
@@ -17577,7 +17584,7 @@
             "value": "h6"
           }
         ],
-        "description": "Select the semantic heading level. The visual title treatment is controlled by the Image Collage design. The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page."
+        "description": "The heading level of the title. From 1024px it also sets the title's style (the design's headings): H1 48px, H2 40px, H3 28px, H4 24px, H5 and H6 14px; below 1024px the title is 40px (tablet) and 32px (mobile). Use one H1 per page."
       },
       {
         "component": "boolean",
@@ -17827,59 +17834,23 @@
         "component": "select",
         "valueType": "string",
         "name": "descriptionSize",
-        "label": "Description size (Desktop)",
+        "label": "Description size",
         "value": "",
         "options": [
           {
-            "name": "Layout default",
+            "name": "Default (16px)",
             "value": ""
           },
           {
-            "name": "Regular (18px)",
-            "value": "text-regular"
+            "name": "Body Large (18px)",
+            "value": "title-18"
           },
           {
-            "name": "Large (24px)",
-            "value": "text-large"
+            "name": "Body Standard (14px)",
+            "value": "title-14"
           }
         ],
-        "description": "The description's size from 1024px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionSizeTablet",
-        "label": "Description size (Tablet)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "Regular (18px)",
-            "value": "text-regular"
-          }
-        ],
-        "description": "The description's size from 641 to 1023px. Same as Desktop: the Description size (Desktop)."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "descriptionSizeMobile",
-        "label": "Description size (Mobile)",
-        "value": "",
-        "options": [
-          {
-            "name": "Same as Desktop",
-            "value": ""
-          },
-          {
-            "name": "Regular (18px)",
-            "value": "text-regular"
-          }
-        ],
-        "description": "The description's size up to 640px. Same as Desktop: the Description size (Desktop)."
+        "description": "The description text at every width: Default 16px; Body Large 18px (line height 25.2px); Body Standard 14px (line height 19.6px)."
       },
       {
         "component": "select",
@@ -17898,6 +17869,55 @@
           }
         ],
         "description": "Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39)."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "backgroundImage",
+        "label": "Background image",
+        "multi": false,
+        "description": "Optional. Fills the block behind the collage images, under a dark overlay that keeps the text readable; the background colour shows while it loads. It doesn't move."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "backgroundImageAlt",
+        "label": "Background image alt text",
+        "description": "Describe the image for screen readers. Leave empty if the image is decorative."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "textureImage",
+        "label": "Texture image",
+        "multi": false,
+        "description": "Optional. A texture (e.g. a grain or pattern) over the background colour and Background image at 6% opacity, under the collage images. Decorative."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "imageAnimation",
+        "label": "Image animation",
+        "value": "",
+        "options": [
+          {
+            "name": "Disable animation",
+            "value": ""
+          },
+          {
+            "name": "Enable animation",
+            "value": "images-float"
+          },
+          {
+            "name": "Zig-zag animation + parallax movement",
+            "value": "images-zigzag-parallax"
+          },
+          {
+            "name": "Parallax movement",
+            "value": "images-parallax"
+          }
+        ],
+        "description": "How the collage images move. Disable: still. Enable: they float up and down in a zig-zag, with a pause / play button. Zig-zag + parallax: the float, and the images move at different speeds as the page scrolls. Parallax: only the scroll movement (not in Firefox). Nothing moves in the editor or when the visitor prefers reduced motion."
       },
       {
         "component": "tab",

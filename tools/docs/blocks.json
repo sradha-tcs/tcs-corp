@@ -417,8 +417,8 @@
       "type": "Container",
       "category": "content",
       "status": "Active (Proposed, KB-D-063)",
-      "purpose": "Centred eyebrow, title, description and CTAs on a dark background framed by up to nine floating decorative images",
-      "variations": "Title weight, description size, eyebrow style, CTA styles, backgrounds and shapes, image treatment",
+      "purpose": "Centred eyebrow, title, description and CTAs on a dark background framed by up to nine decorative images",
+      "variations": "Title weight, description size, CTA styles, backgrounds and shapes, background image, texture image, image treatment, image animation (still, zig-zag float, float and parallax with the depth look, parallax)",
       "children": [
         "image-collage-item (Collage image item)"
       ],

@@ -230,6 +230,8 @@ The breakpoints are the design system's (KB-D-088, before 600 / 900 / 1200px): C
 
 `utils/viewport.js` `currentBreakpoint()` reports mobile (<= 640px), tablet (641–1023px) and desktop (>= 1024px); the header switches to its desktop logo bar at 1024px (`matchMedia('(min-width: 1024px)')` in `blocks/header/header.js`). A few block rules use ranges (`width <= 640px`, `640px < width < 1024px`).
 
+Exception: the [Image Collage](../../../blocks/image-collage/README.md) block switches at its own breakpoints, mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (`width <= 640px`, `641px <= width < 1024px`, `width >= 1024px` in `blocks/image-collage/image-collage.css`; KB-D-097, Proposed); from 1024px to 1199px it shows its desktop layout next to blocks in their tablet layout.
+
 ## Responsive strategy
 
 - **Mobile first**: base rules are the mobile design; `min-width` range queries (`width > 640px` / `width >= 768px` / `width >= 1024px`) add tablet and desktop rules (AGENTS.md "CSS").
