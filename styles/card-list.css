@@ -391,6 +391,15 @@
 }
 
 /*
+ * image cards (Figma React article card): the title's colour fades in 200ms ease, its underline
+ * (3px below the text) appears at once; half-image cards keep the fade above
+ */
+.card-list .list-card-image .list-card-title {
+  text-underline-offset: 0.1875rem;
+  transition: color 200ms ease;
+}
+
+/*
  * design article-card: body 14px / 1.4, #5a5a5a; panel, report and statistic cards use their Card
  * colour's muted text
  */
@@ -399,6 +408,14 @@
   color: var(--color-text-secondary);
   font-size: var(--body-font-size-m);
   line-height: var(--body-line-height);
+}
+
+/* image cards: the description at most three lines, the rest cut with an ellipsis */
+.card-list .list-card-image .list-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 /* rich text descriptions (Cards): paragraphs and lists keep the description's type */
