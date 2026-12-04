@@ -12,6 +12,7 @@ import { addLegacyMotion } from '../../utils/motion.js';
 import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { onVisible } from '../../utils/viewport.js';
+import { META_PROPS, mergeMeta, readAuthoredMeta } from './hero-meta.js';
 
 // the new-tab hint of the links (placeholder opensInNewTab), set per decoration
 let newTabHint = '';
@@ -333,12 +334,48 @@ function buildCtas(cell, rows, hint) {
  * @param {Element[]} ctaRows the CTA items
  * @param {string} hint the editor's placeholder text for empty CTA items
  */
+/**
+ * The meta parts of an Article and case study content cell (Content type, Published date,
+ * Reading time, Listen link: the fields before the Title), taken out of the cell so they don't
+ * become description, as { prop, text, href } for readAuthoredMeta. In Universal Editor only the
+ * parts of these fields (data-aue-prop); on the page every text or link part before the title
+ * (the icon's picture is left).
+ * @param {Element|null} cell
+ * @returns {Array<{ prop: string, text: string, href: string }>}
+ */
+function takeMetaParts(cell) {
+  if (!cell) return [];
+  let elements = [...cell.children];
+  // a cell whose content was wrapped in one paragraph by aem.js (wrapTextNodes), as in buildContent
+  if (elements.length === 1 && elements[0].matches('p') && elements[0].children.length > 1) {
+    elements = [...elements[0].children];
+  }
+  const propOf = (el) => (el.dataset.aueProp || el.querySelector('[data-aue-prop]')?.dataset.aueProp || '');
+  const headingIndex = elements.findIndex((el) => el.matches(HEADINGS));
+  const parts = [];
+  elements.forEach((el, i) => {
+    const prop = propOf(el);
+    const metaField = prop in META_PROPS;
+    const beforeTitle = headingIndex >= 0 && i < headingIndex;
+    const iconOnly = el.querySelector('picture') && !el.textContent.trim();
+    if (!(metaField || (beforeTitle && !prop && !iconOnly))) return;
+    const link = el.matches('a[href]') ? el : el.querySelector('a[href]');
+    parts.push({ prop, text: el.textContent, href: link?.getAttribute('href') || '' });
+    el.remove();
+  });
+  return parts;
+}
+
 async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
   const [pageHeader] = await Promise.all([
     import('../page-header/page-header.js'),
     loadCSS(`${window.hlx.codeBasePath}/blocks/page-header/page-header.css`),
   ]);
-  const data = await pageHeader.loadPageHeaderData();
+  const loaded = await pageHeader.loadPageHeaderData();
+  // the authored Content type, Published date, Reading time and Listen link: only where the page
+  // metadata (the metadata sheet) has no value
+  const authoredMeta = readAuthoredMeta(takeMetaParts(cells.content));
+  const data = { ...loaded, metadata: mergeMeta(loaded.metadata, authoredMeta) };
   const content = buildContent(cells.content);
   const title = content.querySelector('.hero-title');
   title?.classList.replace('hero-title', 'page-header-title');

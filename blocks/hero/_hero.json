@@ -130,6 +130,38 @@
         {
           "component": "text",
           "valueType": "string",
+          "name": "content_contentLabel",
+          "label": "Content type",
+          "description": "The meta row's content type (e.g. Case study). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
+          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }
+        },
+        {
+          "component": "date-time",
+          "valueType": "date",
+          "name": "content_publishDate",
+          "label": "Published date",
+          "description": "Used only when the page's metadata has no publish date (the publish-date column of the metadata sheet).",
+          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_readingTime",
+          "label": "Reading time (minutes)",
+          "description": "A number of minutes, e.g. 15. Used only when the page's metadata has no reading time (the reading-time column of the metadata sheet).",
+          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "content_listenLink",
+          "label": "Listen (audio file)",
+          "description": "The audio version of the page, played by the Listen button. Used only when the page's metadata has none (the audio-file-path column of the metadata sheet). Publish the audio file too.",
+          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
           "name": "content_title",
           "label": "Title"
         },
