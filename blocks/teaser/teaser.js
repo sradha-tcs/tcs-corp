@@ -41,11 +41,11 @@ let newTabHint = '';
  * - Card: a rounded card with the image behind its text, links at the bottom
  * Links are Link items (teaser-link) and stats Stat items (teaser-stat), added with Add; the Links
  * and Stats multifields hold the ones authored before them. The Image collage layout was retired
- * (KB-D-094: the Image Collage block replaces it): a Teaser authored with it shows as Image & Text
+ * (KB-D-102: the Image Collage block replaces it): a Teaser authored with it shows as Image & Text
  * and its Collage image items aren't shown (placeholders in the editor). The Image type Lotto
  * plays a Lottie animation (.json) instead of a picture. Title Type sets the title's heading level
  * and its size, Description size the description's, both from the site type scale (styles.css
- * tokens, the same option at every width; weights come from the type styles, KB-D-095). The Style
+ * tokens, the same option at every width; weights come from the type styles, KB-D-103). The Style
  * options (alignment, description size, eyebrow style, image ratio and corners, link arrow, top
  * spacing, buttons side by side) become block classes.
  */
@@ -109,7 +109,7 @@ const OPTIONS = {
   ],
   // Description size: the site type scale (styles.css tokens, teaser.css); the sizes with a decimal
   // (description-2.5rem) arrive as class names without the dot. 0.875rem, 2.25rem and 2rem are no
-  // longer offered (KB-D-095): 0.875rem is Body (text-regular), 2.25rem and 2rem take Heading 2
+  // longer offered (KB-D-103): 0.875rem is Body (text-regular), 2.25rem and 2rem take Heading 2
   descriptionsize: [
     'text-regular',
     'text-large',
@@ -162,7 +162,7 @@ const OPTIONS = {
 // Primary / Secondary CTA Label Font and Label Color: classes of that CTA's link (teaser.css)
 const CTA_LABEL_FONTS = { 'font-14': 'teaser-cta-font-14' };
 const CTA_LABEL_COLORS = { 'label-soft-gray': 'teaser-cta-label-soft-gray' };
-// Title Type sizes without a heading level, no longer offered (KB-D-095): the title stays the
+// Title Type sizes without a heading level, no longer offered (KB-D-103): the title stays the
 // authored heading, else an H2, in the nearest size of the type scale (teaser.css)
 const TITLE_SIZES = ['title-2-25rem', 'title-3-125rem'];
 // Primary / Secondary CTA Border color: a class of that CTA's button (teaser.css)
@@ -625,7 +625,7 @@ export default async function decorate(block) {
   const titleSize = toClassName(textOf(props.titletype));
   block.classList.remove(...TITLE_SIZES);
   if (TITLE_SIZES.includes(titleSize)) block.classList.add(titleSize);
-  // Theme Dark (classes_theme): light text only, no background of its own (KB-D-095); not on
+  // Theme Dark (classes_theme): light text only, no background of its own (KB-D-103); not on
   // BG Color Grey, where light text wouldn't be readable
   if (bgColor === 'grey') block.classList.remove('theme-dark');
   // the image beside, above or below the text (Image & Text) or behind it (Background image, Card)
