@@ -134,7 +134,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Eyebrow | `eyebrow` | text | No | — | — | Optional short label above the title. | — |
 | Title | `title` | text | No | — | — | — | — |
-| Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | The heading level of the title. From 1024px it also sets the title's style (the design's headings): H1 48px, H2 40px, H3 28px, H4 24px, H5 and H6 14px; below 1024px the title is 40px (tablet) and 32px (mobile). Use one H1 per page. Delivered with `title` (field collapse). | — |
+| Title Type | `titleType` | select | No | `h2` | H1 (48px, 32px on mobile) (`h1`), H2 (40px, 28px on mobile) (`h2`), H3 (28px, 24px on mobile) (`h3`), H4 (24px, 20px on mobile) (`h4`), H5 (20px, 18px on mobile) (`h5`), H6 (as H5) (`h6`) | The heading level of the title, which also sets its size and weight from the site heading styles (styles.css): the desktop size, smaller on tablet and mobile. Use one H1 per page. Delivered with `title` (field collapse). | — |
 | Hide Title | `titleHidden` | boolean | No | `false` | on / off | The title stays available to screen readers. | — |
 | Description | `description` | richtext | No | "" | — | — | — |
 | Show Description | `showDescription` | boolean | No | `true` | on / off | — | — |
@@ -255,15 +255,17 @@ Image treatment Normal on some or all items shows them in colour.
 
 Title weight (Regular, Semibold), Description size and Background color (Dark, Navy) set block classes (`title-regular` / `title-semibold`, `title-18` / `title-14`, `bg-navy`).
 
-From 1024px the title takes the design's heading style of its Title Type (H1 to H4 the global `--heading-1-*` to `--heading-4-*` of `styles/styles.css`; H5 and H6 the block's `--image-collage-heading-5-*`, 14px, as the global Heading 5 is 20px); below 1024px it keeps 40px (tablet) and 32px (mobile), semibold, whatever the Title Type. An authored Title weight (Regular, Semibold) still wins over the heading's weight:
+The title takes the site's heading style of its Title Type at every width (`styles/styles.css` tokens `--heading-font-size-*`, `--heading-line-height-*`, `--heading-letter-spacing-*` and the h1 to h5 weights; 4 December 2026). An authored Title weight (Regular, Semibold) still wins over the heading's weight:
 
-| Title Type | Size | Weight | Letter-spacing | Line height |
+| Title Type | Desktop (1024px+) | Tablet (641-1023px) | Mobile (up to 640px) | Weight |
 | --- | --- | --- | --- | --- |
-| H1 | 48px (3rem) | 400 | -1.44px | 55.2px |
-| H2 (default) | 40px (2.5rem) | 400 | -1px | 48px |
-| H3 | 28px (1.75rem) | 500 | -0.56px | 35px |
-| H4 | 24px (1.5rem) | 400 | -0.36px | 31.2px |
-| H5, H6 | 14px (0.875rem) | 400 | normal | 19.6px |
+| H1 | 48px | 36-40px | 32px | 400 |
+| H2 (default) | 40px | 32-36px | 28px | 400 |
+| H3 | 28px | 28px | 24px | 500 |
+| H4 | 24px | 22px | 20px | 400 |
+| H5, H6 | 20px | 20px | 18px | 600 |
+
+The tablet sizes follow the site tokens (on this branch they still step at 768px; with KB-D-096 one size for the whole tablet range).
 
 Description size applies at every width (the former Description size (Tablet) and (Mobile) fields are removed):
 
@@ -386,7 +388,7 @@ Expected result: a dark block with the H2 and the description centred, the two C
 - The images are in an `aria-hidden` layer: only the text and the CTAs are announced.
 - The title is a real heading of the authored level; Title hidden keeps it for screen readers.
 - CTAs opening a new tab announce it (`opensInNewTab` placeholder, `announceNewTab` through `decorateButton`).
-- CTAs show the same state on hover and on keyboard focus (`:is(:hover, :focus-visible)`), with the site focus outline (`--color-border-brand`, 4.1:1 on the navy block): a default CTA turns white with dark text (`--color-bg-default`, `--color-text-neutral`: 13.2:1), Background White light grey (`--color-bg-default-hover`: 12.1:1), Background Blue a navy fill with its blue border (`--color-bg-brand-hover`: 18.3:1), Background Translucent brighter (25% white: 8.3:1 on navy). The colours fade with the site's button transition.
+- CTAs show the same state on hover and on keyboard focus (`:is(:hover, :focus-visible)`), with the site focus outline (`--color-border-brand`). Primary and Secondary are the site's buttons on its dark backgrounds (`styles/styles.css` theme contract): Primary the brand fill (`--color-bg-brand`, white text 5.4:1), on hover navy (`--color-bg-brand-hover`, on the Navy background with its blue border kept); Secondary the dark grey fill (`--grey-900`) with a grey outline (`--color-border-neutral-secondary`) and white text (16.4:1), on hover `--slate-900` (12.6:1). The authored Backgrounds keep their colours: White light grey on hover, Blue a navy fill with its blue border, Translucent brighter (25% white). The colours fade with the site's button transition.
 - Image animation Enable and Zig-zag + parallax float the images on their own for ever, so the block has a pause / play button (WCAG 2.2.2; `createAnimationToggle` of `decorators/animation-decorator.js`, the site's secondary icon button, 2.75rem, labels `pauseAnimation` / `playAnimation`) after the CTAs in the tab order, in the bottom right corner on the block's colour; it stops the float and the parallax where they are (the parallax catches up with the scroll when they play again). Parallax alone moves only while the visitor scrolls (no button).
 - A Background image lies under a dark overlay with light description text: calculated over a white image, the worst case, the title is 8.5:1 and the description 7.0:1 or more (WCAG 1.4.3). It is decorative without alt text (`aria-hidden`, `alt=""`) and announced with it.
 - The depth look (Zig-zag + parallax) blurs and dims only the decorative collage images, never the text.
@@ -409,7 +411,7 @@ The block has its own breakpoints, not the site's 600 / 900 / 1200px (KB-D-097, 
 
 - **Mobile (640px and below):** the block is 50rem high; the images keep their positions in a fixed 64rem wide composition, centred and cropped at the sides; title 2rem; CTAs 3rem high with 0.875rem (14px) text.
 - **Tablet (641px to 1023px):** the block is 46.875rem high (50rem with Navy); the content column is 37.5rem wide; title 2.5rem; CTAs 3rem high with 0.875rem (14px) text; the photos at the tablet sizes.
-- **Desktop (1024px and above):** the block is 64rem high; the images are placed in percentages of the block at the desktop sizes (designed for the 1440px frame); the title in the heading style of its Title Type (see Style options); CTAs 3rem high with 0.875rem (14px) text. From 1024px to about 1175px, where they would reach behind the text column, slots 3 and 7 move further left so they end 1rem (`--space-400`) before it (`min()` of their Figma left edge and the column's); from about 1176px, and at 1440px, they are at their Figma positions.
+- **Desktop (1024px and above):** the block is 64rem high; the images are placed in percentages of the block at the desktop sizes (designed for the 1440px frame); the title in the heading style of its Title Type (at every width, see Style options); CTAs 3rem high with 0.875rem (14px) text. From 1024px to about 1175px, where they would reach behind the text column, slots 3 and 7 move further left so they end 1rem (`--space-400`) before it (`min()` of their Figma left edge and the column's); from about 1176px, and at 1440px, they are at their Figma positions.
 
 ## For Developers
 
@@ -566,6 +568,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Title in the site's h1 to h5 heading styles at every width (H1 48px on desktop; before: from 1024px only, H5 14px, and 40 / 32px semibold below 1024px whatever the level); Primary and Secondary CTAs as the site's buttons on dark backgrounds (Primary brand fill, navy on hover; Secondary dark grey #1e1e1e, #303030 on hover; before both a dark outline pill turning white) | User request (feature/image-collage) | 4 December 2026 |
 | Not recorded | New block (model, code and README) | Repository | 29 October 2026 |
 | Not recorded | Description 1rem (16px) instead of 1.125rem on mobile, tablet and desktop (`.image-collage .image-collage-description`); Description size Regular (`text-regular`) and the Navy background on desktop (`bg-navy`) still set 1.125rem, Large 1.5rem | fix/imagecollage-font-fix | 12 November 2026 |
 | Not recorded | Block breakpoints mobile <= 640px, tablet 641-1023px, desktop >= 1024px instead of < 600 / 600-1199 / >= 1200px (KB-D-097, Proposed); CTA hover and keyboard focus states (default: white with dark text; Background White, Blue, Translucent: their own), which the CTA rules had overridden; from 1024px to about 1175px the desktop slots 3 and 7 end 1rem before the text column instead of reaching behind it (1440px unchanged) | feature/image-collage | 3 December 2026 |
