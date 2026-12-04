@@ -96,7 +96,7 @@ Default content (Text, Title, Image) is authored with AEM's built-in components,
 | [Filter List](./filter-list/README.md) (`filter-list`) | `filter-list` | Filter Tag (`filter-list-tag`), Filter Category (`filter-list-category`), Filter Page (`filter-list-page`) |
 | [Footer](./footer/README.md) (`footer`) | `footer` | Footer Link (`footer-link`) |
 | [Form Variations](./form-variations/README.md) (`form-variations`) | `form-variations` | Text Input Field (`field-text`), Dropdown / Select Field (`field-select`), Combined Input Field (`field-combined`), Textarea Field (`field-textarea`), Consent Checkbox Field (`field-checkbox`), Rich Text Field (`field-richtext`), Contact Card Output (`contact-card`), Submit Button (`field-submit`) |
-| [Gen Carousel](./gen-carousel/README.md) (`gen-carousel`) | `gen-carousel` | [Hero](./hero/README.md) (`hero`), [Teaser](./teaser/README.md) (`teaser`) |
+| [Gen Carousel](./gen-carousel/README.md) (`gen-carousel`) | `gen-carousel` | [Hero](./hero/README.md) (`hero`), [Teaser](./teaser/README.md) (`teaser`), [Video](./video/README.md) (`video`), [Cards](./cards/README.md) (`cards`) |
 | [Hero](./hero/README.md) (`hero`) | `hero` | CTA (`hero-cta`) |
 | [History Timeline](./history-timeline/README.md) (`history-timeline`) | `history-timeline` | Milestone (`history-timeline-item`) |
 | [Image Collage](./image-collage/README.md) (`image-collage`) | `image-collage` | Collage image item (`image-collage-item`) |

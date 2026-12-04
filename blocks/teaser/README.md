@@ -370,15 +370,15 @@ The Additional tab of the Teaser properties in Universal Editor, with the fields
 
 Annotations:
 A = Anchor ID
-B = Hide block
-C = Animation Type
-D = Motion Speed
-E = Animation Trigger
-F = Background animation
-G = Column gap
-H = Padding left
-I = Padding right
-J = Padding top
+B = Theme
+C = Hide block
+D = Animation Type
+E = Motion Speed
+F = Animation Trigger
+G = Background animation
+H = Column gap
+I = Padding left
+J = Padding right
 ```
 
 ```text
@@ -688,9 +688,9 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | CTA Label Font weight (Desktop) | `CtaLabelFontWeightDesktop` | select | No | "" | Default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | CTA Label Font weight for Desktop | — |
 | CTA Label Font weight (Tablet) | `CtaLabelFontWeightTablet` | select | No | "" | Default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | CTA Label Font weight for Tablet | — |
 | CTA Label Font weight (Mobile) | `CtaLabelFontWeightMobile` | select | No | "" | Default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | CTA Label Font weight for Mobile | — |
-| Description size (Desktop) | `descriptionSize` | select | No | "" | Layout default (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise. | text-regular |
-| Description size (Tablet) | `descriptionSizeTablet` | select | No | "" | Same as Desktop (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop). | — |
-| Description size (Mobile) | `descriptionSizeMobile` | select | No | "" | Same as Desktop (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size below 600px. Same as Desktop: the Description size (Desktop). | — |
+| Description size (Desktop) | `descriptionSize` | select | No | "" | Layout default (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), 0.875rem (14px) (`description-0-875rem`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise. | text-regular |
+| Description size (Tablet) | `descriptionSizeTablet` | select | No | "" | Same as Desktop (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), 14px (`description-0.875rem`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop). | — |
+| Description size (Mobile) | `descriptionSizeMobile` | select | No | "" | Same as Desktop (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), 14px (`description-0.875rem`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size below 600px. Same as Desktop: the Description size (Desktop). | — |
 | Description weight | `descriptionWeight` | select | No | "" | Layout default (""), Light (300) (`description-light`), Regular (400) (`description-regular`), Medium (500) (`description-medium`), Semibold (600) (`description-semibold`), Bold (700) (`description-bold`) | — | — |
 | Description Color | `descriptionColor` | select | No | "" | Default (""), Black (`description-black`), White (`description-white`) | — | — |
 | Eyebrow Style | `eyebrowStyle` | select | No | "" | Brand (""), Label (uppercase, grey) (`eyebrow-label`), Grey (`eyebrow-grey`), White (`eyebrow-white`), Rich Black (`eyebrow-rich-black`), Medium Light Gray (`eyebrow-medium-light-gray`) | Controls the eyebrow appearance and colour. Grey uses rgb(90 90 90). White is intended for dark or image backgrounds. | eyebrow-label |
@@ -706,6 +706,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Anchor ID | `classes_anchor` | text | No | — | regExp: ^anchor-[a-z0-9][a-z0-9-]*$; customErrorMsg: Start with anchor-, then lower-case letters, digits and hyphens. | A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services. Delivered as a block class. | — |
+| Theme | `classes_theme` | select | No | "" | Light (""), Dark (`theme-dark`) | Delivered as a block class. | — |
 | Hide block | `classes_hideblock` | boolean | No | `false` | on / off | Hides the whole block on the page until it is turned off (shown faded in the editor). Delivered as a block class. | — |
 | Animation Type | `classes_animation` | select | No | "" | None (""), Fade in (`motion-fade-in`), Fade up (`motion-fade-up`), Fade down (`motion-fade-down`), Fade left (`motion-fade-left`), Fade right (`motion-fade-right`), Slide up (`motion-slide-up`), Slide down (`motion-slide-down`), Slide left (`motion-slide-left`), Slide right (`motion-slide-right`), Scale in (`motion-scale-in`) | How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion. Delivered as a block class. | motion-fade-in |
 | Motion Speed | `classes_animationspeed` | select | No | "" | Medium (""), Fast (`motion-fast`), Slow (`motion-slow`) | How fast the block's animations run (Animation Type 0.3 / 0.6 / 0.9 s; the Background animation takes 1.5 times as long). Shown when (`classes_animation` is set and `classes_animation` is not empty) or (`classes_bganimation` is set and `classes_bganimation` is not empty). Delivered as a block class. | motion-fast |
@@ -1289,26 +1290,26 @@ blocks/teaser/
 
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
-| [`scripts\aem.js`](../../scripts\aem.js) | — | `teaser.js`: { toClassName } |
-| [`scripts\scripts.js`](../../scripts\scripts.js) | — | `teaser.js`: { moveInstrumentation } |
-| [`decorators\a11y-decorator.js`](../../decorators\a11y-decorator.js) | — | `teaser.js`: { hideVisually } |
-| [`decorators\animation-decorator.js`](../../decorators\animation-decorator.js) | — | `teaser.js`: { createAnimation } |
-| [`decorators\article-meta-decorator.js`](../../decorators\article-meta-decorator.js) | — | `teaser.js`: { buildAuthorLockup, buildPageActions, buildPublished, buildReadingTime, } |
-| [`decorators\button-decorator.js`](../../decorators\button-decorator.js) | — | `teaser.js`: { decorateButton } |
-| [`decorators\content-decorator.js`](../../decorators\content-decorator.js) | — | `teaser.js`: { fromCell } |
-| [`decorators\editor-item-decorator.js`](../../decorators\editor-item-decorator.js) | — | `teaser.js`: { buildEditorItems, editorItemHint } |
-| [`decorators\heading-decorator.js`](../../decorators\heading-decorator.js) | — | `teaser.js`: { HEADINGS, buildHeading } |
-| [`decorators\image-decorator.js`](../../decorators\image-decorator.js) | — | `teaser.js`: { pictureOf } |
-| [`decorators\link-decorator.js`](../../decorators\link-decorator.js) | — | `teaser.js`: { announceNewTab, setLinkTarget } |
-| [`decorators\stats-decorator.js`](../../decorators\stats-decorator.js) | — | `teaser.js`: { buildStats } |
-| [`decorators\tag-decorator.js`](../../decorators\tag-decorator.js) | — | `teaser.js`: { buildTagList } |
-| [`utils\cells.js`](../../utils\cells.js) | — | `teaser.js`: { KEY_VALUE_ITEM, itemRows, withoutTabCells } |
-| [`utils\links.js`](../../utils\links.js) | — | `teaser.js`: { NEW_WINDOW, linkOf, readLinkItems, readLinkRows, } |
-| [`utils\media.js`](../../utils\media.js) | — | `teaser.js`: { animationLabel, isAnimation } |
-| [`utils\placeholders.js`](../../utils\placeholders.js) | — | `teaser.js`: { getPlaceholders } |
-| [`utils\properties.js`](../../utils\properties.js) | — | `teaser.js`: { isOn, isOnByDefault, optionOf as option, readProperties, textOf, } |
-| [`utils\tags.js`](../../utils\tags.js) | — | `teaser.js`: { readTagValues } |
-| [`utils\taxonomy.js`](../../utils\taxonomy.js) | — | `teaser.js`: { resolveTags } |
+| [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `teaser.js`: { toClassName } |
+| [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `teaser.js`: { moveInstrumentation } |
+| [`decorators/a11y-decorator.js`](../../decorators/a11y-decorator.js) | `hideVisually`, `createHiddenText` (with `.visually-hidden` in `styles/styles.css`); `addSkipLink` (the "Skip to main content" link, WCAG 2.4.1) | `teaser.js`: { hideVisually } |
+| [`decorators/animation-decorator.js`](../../decorators/animation-decorator.js) | `createAnimation`, `playAnimation` (Lottie animations of the Lotto image type, loaded when near the viewport; a pause / play button as `element.animationToggle`, WCAG 2.2.2; paused for reduced motion) | `teaser.js`: { createAnimation } |
+| [`decorators/article-meta-decorator.js`](../../decorators/article-meta-decorator.js) | `buildPublished`, `buildReadingTime`, `buildPageActions` (listen / download / share), `buildAuthorLockup` | `teaser.js`: { buildAuthorLockup, buildPageActions, buildPublished, buildReadingTime, } |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `teaser.js`: { decorateButton } |
+| [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `teaser.js`: { fromCell } |
+| [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `teaser.js`: { buildEditorItems, editorItemHint } |
+| [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `teaser.js`: { HEADINGS, buildHeading } |
+| [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `teaser.js`: { pictureOf } |
+| [`decorators/link-decorator.js`](../../decorators/link-decorator.js) | `setLinkTarget` (open in a new window), `announceNewTab` (tells screen reader users a link opens in a new tab: hidden text, or added to its aria-label) | `teaser.js`: { announceNewTab, setLinkTarget } |
+| [`decorators/stats-decorator.js`](../../decorators/stats-decorator.js) | `buildStats` (Stat items, and the Stats composite multifield authored before them, as a description list) | `teaser.js`: { buildStats } |
+| [`decorators/tag-decorator.js`](../../decorators/tag-decorator.js) | `buildTagList` | `teaser.js`: { buildTagList } |
+| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `teaser.js`: { KEY_VALUE_ITEM, itemRows, withoutTabCells } |
+| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `teaser.js`: { NEW_WINDOW, linkOf, readLinkItems, readLinkRows, } |
+| [`utils/media.js`](../../utils/media.js) | `isYoutube`, `isVimeo`, `isAnimation`, `isVideoFile` (a video file URL: .mp4, .webm, .ogv, .mov, .m4v), `youtubeEmbedUrl`, `vimeoEmbedUrl`, `videoType`, `deliveryAsset` (reads a Dynamic Media with OpenAPI delivery URL of | `teaser.js`: { animationLabel, isAnimation } |
+| [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `teaser.js`: { getPlaceholders } |
+| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `teaser.js`: { isOn, isOnByDefault, optionOf as option, readProperties, textOf, } |
+| [`utils/tags.js`](../../utils/tags.js) | `readTagValues`, `parseTag`, `readTags` (tag IDs; ID-derived labels as the taxonomy fallback) | `teaser.js`: { readTagValues } |
+| [`utils/taxonomy.js`](../../utils/taxonomy.js) | `loadTaxonomy`, `resolveTags` (tag labels from the locale's taxonomy) | `teaser.js`: { resolveTags } |
 
 <!-- END GENERATED: files -->
 
