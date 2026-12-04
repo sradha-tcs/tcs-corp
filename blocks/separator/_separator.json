@@ -542,7 +542,7 @@
               "value": "full-bleed"
             }
           ],
-          "description": "1200px and wider"
+          "description": "1024px and wider"
         },
         {
           "component": "select",
@@ -630,7 +630,7 @@
               "value": "full-bleed"
             }
           ],
-          "description": "600 to 1199px"
+          "description": "641 to 1023px"
         },
         {
           "component": "select",
@@ -718,7 +718,7 @@
               "value": "full-bleed"
             }
           ],
-          "description": "up to 599px"
+          "description": "up to 640px"
         },
         {
           "component": "select",

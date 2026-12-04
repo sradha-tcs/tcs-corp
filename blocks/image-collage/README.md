@@ -14,7 +14,7 @@ The Image Collage block centres a title, a description and up to two calls to ac
 ## Overview
 
 - **Business purpose:** a visual statement section, for example to introduce a portfolio, a story or a brand theme, where many small images set the mood around one message.
-- **User experience:** a dark block at least 64rem high (46.875rem on tablets) with a soft overlay over the images. The text column is centred and at most 37.5rem wide. The images float slowly (not with reduced motion) and are decorative (`aria-hidden`), so screen readers read only the text and the CTAs.
+- **User experience:** a dark block (Dark `--color-bg-neutral` #0c0c0d, Navy `--color-bg-brand-hover` #011627) at least 64rem (1024px) high, 50rem (800px) on tablets and 46.875rem (750px) on mobile, as the design's Careers section (KB-D-087), edge to edge in a full-width section. The text column is centred, at most 37.5rem wide, inside the page gutter. The images float slowly (not with reduced motion) and are decorative (`aria-hidden`), so screen readers read only the text and the CTAs.
 - **Templates / page types:** any page. No template adds the block.
 - **Data source:** authored fields and the Collage image items only. Placeholders: `opensInNewTab` (CTAs opening a new tab) and `itemEditorHint` (empty items in Universal Editor).
 - **Related blocks:** Teaser (`blocks/teaser`), whose Layout Image collage has the same purpose (see KB-D-063); Hero (`blocks/hero`) for the opening banner of a page.
@@ -153,9 +153,9 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Title weight | `titleWeight` | select | No | "" | Layout default (""), Regular (`title-regular`), Semibold (`title-semibold`) | — | — |
-| Description size (Desktop) | `descriptionSize` | select | No | "" | Layout default (""), Regular (18px) (`text-regular`), Large (24px) (`text-large`) | The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise. | — |
-| Description size (Tablet) | `descriptionSizeTablet` | select | No | "" | Same as Desktop (""), Regular (18px) (`text-regular`) | The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop). | — |
-| Description size (Mobile) | `descriptionSizeMobile` | select | No | "" | Same as Desktop (""), Regular (18px) (`text-regular`) | The description's size below 600px. Same as Desktop: the Description size (Desktop). | — |
+| Description size (Desktop) | `descriptionSize` | select | No | "" | Layout default (""), Regular (18px) (`text-regular`), Large (24px) (`text-large`) | The description's size from 1024px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise. | — |
+| Description size (Tablet) | `descriptionSizeTablet` | select | No | "" | Same as Desktop (""), Regular (18px) (`text-regular`) | The description's size from 641 to 1023px. Same as Desktop: the Description size (Desktop). | — |
+| Description size (Mobile) | `descriptionSizeMobile` | select | No | "" | Same as Desktop (""), Regular (18px) (`text-regular`) | The description's size up to 640px. Same as Desktop: the Description size (Desktop). | — |
 | Background color | `backgroundColor` | select | No | "" | Dark (""), Navy (`bg-navy`) | Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39). | — |
 
 #### Additional tab — Image Collage
@@ -240,7 +240,7 @@ Select the block and choose Add > Collage image item, up to nine times. Pick an 
 
 ### Default
 
-Dark background, black and white images, regular title, regular description, Primary and Secondary CTAs side by side.
+Dark background (#0c0c0d), black and white images, semibold title, the design's Body description, Primary and Secondary CTAs side by side (stacked up to 640px).
 
 ### Colour images
 
@@ -248,7 +248,7 @@ Image treatment Normal on some or all items shows them in colour.
 
 ### Style options
 
-Title weight (Regular, Semibold), Description size (Regular, Large) and Background color (Dark, Navy) set block classes (`title-*`, `text-*`, `bg-navy`).
+Title weight (Regular, Semibold), Description size (Regular, Large) and Background color (Dark #0c0c0d, Navy #011627) set block classes (`title-*`, `text-*`, `bg-navy`). Layout default for the title weight is semibold (the design's Display 3 is regular: choose Regular to match it). Description size: Layout default 0.875rem (14px, design Body), Regular 1.125rem (18px, `--body-font-size-l`), Large 1.5rem (24px), line height 1.4.
 
 ### CTA styles
 
@@ -264,13 +264,14 @@ Primary or Secondary, with or without the arrow (`image-collage-cta-no-arrow`), 
 | Secondary CTA | /en/contact-us, "Contact us", Secondary |
 | Collage image items | Nine images, Black and white |
 
-Expected result: a dark block with the H2 and the description centred, the two CTAs in one row below them, and nine black and white images floating around the text.
+Expected result: a dark block with the H2 and the description centred, the two CTAs in one row below them (one under the other up to 640px), and nine black and white images floating around the text.
 
 ## Content and Asset Guidelines
 
 - Use nine images of similar weight; the positions are fixed per slot (`image-collage-item-1` to `-9`).
 - Keep the title short (one or two lines) and the description to two or three lines.
-- Use short CTA labels; buttons keep their Figma width as a minimum and grow for longer labels.
+- Use short CTA labels; the buttons are as wide as their label and grow for longer labels.
+- The block grows with its content (no fixed heights clip the title or the description any more), but the images keep the block's design height: keep the text short so it stays inside the composition.
 - The images are decorative; don't put text or information in them.
 
 ## Accessibility
@@ -278,8 +279,9 @@ Expected result: a dark block with the H2 and the description centred, the two C
 - The images are in an `aria-hidden` layer: only the text and the CTAs are announced.
 - The title is a real heading of the authored level; Title hidden keeps it for screen readers.
 - CTAs opening a new tab announce it (`opensInNewTab` placeholder, `announceNewTab` through `decorateButton`).
-- The floating motion stops with `prefers-reduced-motion: reduce`.
-- Check the contrast of the description (`#9e9fa3`-like grey on the dark background) and of any colour images behind the text.
+- The floating motion stops with `prefers-reduced-motion: reduce`; there is no pause button for the endless float (WCAG 2.2.2, see Known Limitations).
+- Colours (KB-D-087): the title is `--color-text-on-neutral` (white), the description `--color-text-inverse-secondary` (#cdcdcd: 12.3:1 on Dark, 11.5:1 on Navy). Check colour images behind the text.
+- The focus ring is the design's light blue on the dark surfaces (`--color-bg-brand-secondary`, #a7c8f1: 11.3:1 on Dark, 10.6:1 on Navy). The CTAs are 3.125rem (50px) high, touch targets above 24px.
 
 ## Data Layer and Analytics
 
@@ -291,9 +293,11 @@ None. No Target, AJO or consent integration exists.
 
 ## Responsive Behavior
 
-- **Mobile (< 600px):** the images keep their positions in a fixed 64rem square composition, centred and cropped at the sides; title 2rem; CTAs 3.125rem high with 0.75rem text.
-- **Tablet (600px to 1199px):** the block is at least 46.875rem high; title 2.5rem; CTAs 3rem high with 0.875rem text.
-- **Desktop (1200px and above):** the images are placed in percentages of the block; title 3rem; CTAs 3rem high with 1rem text.
+The sizes follow the design's Careers section and type tokens (KB-D-087). The image layer is at least 64rem (1024px) wide and as high as the block's design height, centred and cropped at the sides on narrower screens; the block's padding is 3.75rem (60px) top and bottom and `--page-gutter` at the sides (from 1024px at least 6.25rem, more beside a page wider than 1728px). Title: Display 3 (`--display-font-size-3`), line height 1.15, -0.03em. Description: 0.875rem / 1.4 by default. CTAs: 3.125rem (`--button-height`) high, 0.875rem medium text, a 1.5rem arrow.
+
+- **Mobile (<= 640px):** the block is at least 46.875rem (750px) high; the images are placed in percentages of the 64rem-wide layer; title 2.25rem (36px); the CTAs one under the other, centred, 0.625rem apart.
+- **Tablet (641px to 1023px):** at least 50rem (800px) high; the images at the Figma tablet sizes; title 2.5rem (40px), 2.75rem (44px) from 768px; the CTAs side by side, 1rem apart, wrapping when they don't fit.
+- **Desktop (1024px and above):** at least 64rem (1024px) high; the images at the Figma desktop sizes; title 3rem (48px).
 
 ## For Developers
 
@@ -325,7 +329,7 @@ blocks/image-collage/
 <!-- END GENERATED: files -->
 
 - **JavaScript (`image-collage.js`):** an async `decorate(block)`. It reads the rows with `readProperties`, finds the Collage image items with `itemRows(block, ['image-collage-item'], KEY_VALUE_ITEM)` (by model in Universal Editor, by their cells on the page), loads the placeholders, then builds the media layer, the content and the editor placeholders and replaces the block's children.
-- **CSS (`image-collage.css`):** the dark block and its overlay (`::before`), the content column, the nine image slots and their float animation, the CTA styles, and the three breakpoints.
+- **CSS (`image-collage.css`):** the dark block (no overlay: the former `::before` overlay never rendered and was removed), the block tokens (`--image-collage-height`, `--image-collage-bg`, ...), the content column, the nine image slots and their float animation, the CTA styles, and the three breakpoints.
 - **Input DOM:** key-value rows `<div><div>name</div><div>value</div></div>`, then one row per Collage image item with three cells (the dialog tab, the image with its alt text, the treatment).
 - **Rendered DOM:**
 
@@ -417,7 +421,9 @@ Authored content only. No external HTML is injected, no personal data is read or
 - At most nine images; the slot positions are fixed by the design.
 - The images are decorative only (`aria-hidden`); their alt text isn't announced.
 - The Teaser's Layout Image collage offers the same design (KB-D-063, Proposed).
-- The colours are fixed values of the design (`--image-collage-*` custom properties), not the site's semantic tokens, so a dark Section's theme contract doesn't change them.
+- The colours are `--image-collage-*` custom properties set to semantic tokens that the dark Section theme contract doesn't change (`--color-bg-neutral`, `--color-bg-brand-hover`, `--color-text-on-neutral`, `--color-text-inverse-secondary`), so the block looks the same in any section.
+- The images float endlessly without a pause button (WCAG 2.2.2 asks for one for motion longer than 5 seconds); only reduced motion stops them. Adding one needs JavaScript.
+- Title weight Layout default stays semibold, while the design's Display 3 is regular.
 
 ## Related Documentation
 
@@ -438,5 +444,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Type aligned with the design's styles (KB-D-087 type follow-up): the title is regular by default (Title weight Semibold still applies) | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | Not recorded | New block (model, code and README) | Repository | 29 October 2026 |
 | Not recorded | Description 1rem (16px) instead of 1.125rem on mobile, tablet and desktop (`.image-collage .image-collage-description`); Description size Regular (`text-regular`) and the Navy background on desktop (`bg-navy`) still set 1.125rem, Large 1.5rem | fix/imagecollage-font-fix | 12 November 2026 |
+| — | Aligned with the design system (Careers section, KB-D-087): Dark background #0c0c0d (was #011627, the same as Navy), heights 750 / 800 / 1024px as minimums (no fixed heights clipping the text), page gutter, title Display 3, description Body 14px in `--color-text-inverse-secondary`, CTAs 50px with 14px text and stacked up to 640px, `--radius-image` corners, light focus ring, tokens instead of hex colours; the unused overlay removed | KB-D-087 | 1 December 2026 |

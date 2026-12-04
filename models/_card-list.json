@@ -109,6 +109,10 @@
             "value": "image"
           },
           {
+            "name": "Half image",
+            "value": "half-image"
+          },
+          {
             "name": "Panel",
             "value": "panel"
           },
@@ -243,6 +247,32 @@
           }
         ],
         "description": "Panel, report and statistic cards.",
+        "condition": {
+          "===": [
+            {
+              "var": "displayAsTeaser"
+            },
+            true
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "hoverEffect",
+        "label": "Card hover effect",
+        "value": "none",
+        "options": [
+          {
+            "name": "None",
+            "value": "none"
+          },
+          {
+            "name": "Reveal on hover",
+            "value": "reveal"
+          }
+        ],
+        "description": "Panel cards only. Reveal on hover: the call to action (and on an Image background Card colour the description) appears when a visitor points at or tabs to the card; on touch screens and in the editor everything stays visible. A List Item can set its own.",
         "condition": {
           "===": [
             {
@@ -412,7 +442,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on desktop (1200px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on desktop (1024px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -539,7 +569,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on tablet (600 to 1199px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on tablet (641 to 1023px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -666,7 +696,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on mobile (up to 599px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on mobile (up to 640px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",

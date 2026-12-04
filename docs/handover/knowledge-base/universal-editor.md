@@ -44,6 +44,7 @@ Definitions are grouped in `component-definition.json`: Default Content (Text, T
 | Section container | `core/franklin/components/section/v1/section` | `name`, `model`, `filter`, `style` (e.g. `columns-container-section`), default values |
 | Built-in | `core/franklin/components/{text,title,image,button,columns}/v1/...` | Fixed fields only |
 
+- **Proxy blocks keep the built-in's fields** (KB-D-084): the Title Block's `title` and `titleType`, the Text Block's rich text `text` (its template names the Text component's `richtext` filter, so the same RTE toolbar applies to the block's rich text field) and the Image Block's `image` and `imageAlt` are the built-in components' fields, so they edit in place as before; Title Type and Alt Text collapse into the title and the image as in the built-ins.
 - **The template name is the block class**: AEM renders a block with the class-name form of its template name, not the component id ("Button Block" gives `button-block`; "Column Break" gives `column-break`). `test/models/block-names.test.mjs` checks that every block component's template name names a block folder.
 - **Key-value blocks** (17: Anchor List, Button, Cards, Column Break, Conversation Canvas, Filter List, List, Page Header, Quote, Separator, Tab, Table List, Tabs block, TCS Header, Teaser, Testimonial, Video) render one `name | value` row per field, read with `readProperties` (`utils/properties.js`). The other blocks render a row per field (or group) in model order.
 - **Only standard resource types** are allowed (`xwalk/no-custom-resource-types`).

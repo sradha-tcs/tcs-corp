@@ -1,48 +1,9 @@
 /*
  * List: the card list presentation shared with the Cards block (TCS.com DS Figma "List"
- * variations 1-14), in styles/card-list.css.
+ * variations 1-14), in styles/card-list.css (its header-to-content and item gaps, the page
+ * gutter in full-width sections and the type follow the design tokens).
  */
 @import url('../../styles/card-list.css');
-
-/* Adjust only header-to-content spacing, not the feature-to-grid or navigation gaps. */
-.list.card-list > .list-header + :is(.list-feature, .list-scroller, .list-stage) {
-  margin-block-start: calc(var(--space-500) - var(--space-1000));
-}
-
-/* Only reduce the feature-to-cards gap; keep the shared header and navigation gaps. */
-@media (width >= 600px) {
-  .list.card-list > .list-header + :is(.list-feature, .list-scroller, .list-stage) {
-    margin-block-start: calc(var(--space-1000) - var(--space-2000));
-  }
-
-  .list.card-list.feature-first > .list-feature + :is(.list-scroller, .list-stage) {
-    margin-block-start: calc(var(--space-600) - var(--space-2000));
-  }
-}
-
-/* Panel card CTA (e.g. Explore) on mobile: : the mobile Figma scale is smaller than the global button size. */
-@media (width < 600px) {
-  .list.card-list .list-card-panel .list-card-action .button {
-    --button-font-size: 0.75rem;
-  }
-}
-
-/*
- * The global H2 token steps up at 900px, before the List's tablet range ends at 1200px.
- * Keep the List section heading on the 1024px Figma size through the tablet range; the
- * global H2 rule uses this scoped token for font-size and letter-spacing.
- */
-@media (width >= 600px) and (width < 1200px) {
-  .list.card-list h2.list-title {
-    --heading-font-size-xl: 2rem;
-
-    line-height: 1.4063;
-  }
-
-  .list.card-list .list-card-panel .list-card-action .button {
-    --button-font-size: 0.875rem;
-  }
-}
 
 /*
  * Image card lists: the header's Secondary call to action (e.g. View All) has no hover; under
@@ -50,13 +11,14 @@
  * styles/styles.css). Keyboard focus (:focus-visible) keeps the global brand colours and ring.
  */
 .list.style-image .list-cta-slot a.button.secondary:hover:not(:focus-visible) {
-  border-color: var(--color-border-neutral);
-  background-color: transparent;
-  color: var(--color-text-neutral);
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--color-bg-secondary);
+  color: var(--black-1000);
 }
 
 /* on the dark backgrounds of the theme contract: their resting colours (styles/styles.css) */
 :is(.section.dark, :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green)) .list.style-image .list-cta-slot a.button.secondary:hover:not(:focus-visible, :is(.teaser, .block.columns-container).bg-grey *) {
-  border-color: var(--color-border-neutral-tertiary);
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--grey-900);
   color: var(--color-text-on-neutral);
 }

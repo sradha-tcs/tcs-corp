@@ -3,37 +3,35 @@
  * title and description, the filters (outline pills and the advanced filter button and panel),
  * the result count, the hero spotlight, the cards in the layout (masonry, grid, list) and card
  * style (default, compact, featured, mixed), the featured spotlights; Load more below.
+ * Spacing follows the design's collection section (MixedGrid / FilteredGrid): the section's
+ * header-to-content gap above the filters, the collection item gap between the filters, the
+ * results and the cards, the page gutter in a full-width section.
  */
 .filter-list {
   --filter-list-dark: var(--brand-600);
   --filter-list-report: linear-gradient(160deg, var(--brand-200) 0%, var(--color-bg-default) 70%);
-  --filter-list-gap: var(--space-1000);
   --filter-list-columns: 1;
-  --filter-list-width: 25.125rem;
-  --filter-list-pill-selected: #edf3fa;
 
   display: flex;
   flex-direction: column;
-  gap: var(--space-1000);
+  gap: var(--collection-section-item-gap);
   box-sizing: border-box;
-  width: 100%;
-  max-width: var(--filter-list-width);
-  margin-inline: auto;
-
-  /* the left and right gap (Figma): 16px mobile, 24px tablet, 80px desktop; the Additional
-     tab's Padding Left / Right classes override it */
-  padding-inline: var(--space-400);
+  width: calc(100% - var(--block-margin-left, 0rem) - var(--block-margin-right, 0rem)); /* the authored side margins (styles.css) */
 }
 
-main > .section > div:has(> .filter-list) {
-  padding-inline: 0;
+/*
+ * in a full-width section (no section gutter, styles/styles.css): the page gutter; :where() keeps
+ * the Additional tab's Padding classes in front
+ */
+:where(main > .section:not(.fixed-width) > div) > .filter-list {
+  padding-inline: var(--page-gutter);
 }
 
 /* header: title, description, filters, panel and count */
 .filter-list .filter-list-header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-800);
+  gap: var(--space-300);
 }
 
 .filter-list .filter-list-title {
@@ -42,14 +40,14 @@ main > .section > div:has(> .filter-list) {
   font-size: var(--display-font-size-2);
   font-weight: var(--font-weight-semibold);
   line-height: var(--display-line-height);
-  letter-spacing: calc(-0.02 * var(--display-font-size-2));
+  letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
 }
 
 .filter-list .filter-list-description {
   max-width: 50rem;
   color: var(--color-text-neutral-secondary);
   font-size: var(--body-font-size-l);
-  line-height: 1.5;
+  line-height: var(--body-line-height);
 }
 
 .filter-list .filter-list-description > * {
@@ -60,19 +58,26 @@ main > .section > div:has(> .filter-list) {
   margin-top: var(--space-400);
 }
 
+/* the filters row (design MixedGrid filters: 0.75rem apart; the label body semibold) */
 .filter-list .filter-list-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-400) var(--space-600);
+  gap: var(--space-300);
+}
+
+/* the filters: the design's header-to-content gap below the title and description */
+.filter-list .filter-list-header > .filter-list-toolbar:not(:first-child) {
+  margin-top: calc(var(--section-header-content-gap) - var(--space-300));
 }
 
 .filter-list .filter-list-label {
   margin: 0;
   color: var(--color-text-default);
-  font-size: var(--label-font-size);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--label-line-height);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
 }
 
 .filter-list .filter-list-filters {
@@ -83,38 +88,10 @@ main > .section > div:has(> .filter-list) {
   order: 1;
 }
 
-/* pills: outline, light blue when selected */
+/* pills: the shared filter pill (.tag.tag-filter, styles/styles.css; selected: aria-pressed) */
 .filter-list .filter-list-filter {
-  min-height: var(--icon-button-size);
   margin: 0;
-  padding: var(--space-200) var(--space-500);
-  border: var(--border-width-100) solid var(--color-border-secondary);
-  border-radius: var(--radius-full);
-  background: var(--color-bg-default);
-  color: var(--color-text-default);
-  font: inherit;
-  font-size: var(--label-font-size);
-  line-height: var(--label-line-height);
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-}
-
-.filter-list .filter-list-filter:focus-visible {
-  outline: var(--border-width-200) solid var(--color-border-brand);
-  outline-offset: var(--border-width-200);
-}
-
-/* selected: light blue with brand text; hover (not on the selected pill): grey with default text */
-.filter-list .filter-list-filter[aria-pressed='true'] {
-  border-color: var(--color-border-brand-tertiary);
-  background: var(--filter-list-pill-selected);
-  color: var(--color-text-brand);
-}
-
-.filter-list .filter-list-filter:not([aria-pressed='true']):hover {
-  border-color: var(--color-border-secondary);
-  background: var(--color-bg-secondary-hover);
-  color: var(--color-text-default);
 }
 
 /* Clear filters: a brand text button with a reset icon, shown while a filter is selected */
@@ -231,7 +208,7 @@ main > .section > div:has(> .filter-list) {
   font-size: var(--label-font-size);
   font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: calc(0.01 * var(--label-font-size));
+  letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
 }
 
 .filter-list .filter-list-options {
@@ -261,15 +238,17 @@ main > .section > div:has(> .filter-list) {
   cursor: pointer;
 }
 
+/* the result count (design MixedGrid count: body small) */
 .filter-list .filter-list-count {
   margin: 0;
-  color: var(--color-text-neutral-secondary);
-  font-size: var(--label-font-size);
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-small-line-height);
 }
 
 /*
  * in the filters' row, at its right end: on mobile on the label's line (the pills below it),
- * from 600px one row of the label, the pills (wrapping inside their group), Clear filters, the
+ * from 641px one row of the label, the pills (wrapping inside their group), Clear filters, the
  * filter button and the count
  */
 .filter-list .filter-list-toolbar .filter-list-count {
@@ -281,13 +260,13 @@ main > .section > div:has(> .filter-list) {
 .filter-list .filter-list-results {
   display: flex;
   flex-direction: column;
-  gap: var(--filter-list-gap);
+  gap: var(--collection-section-item-gap);
 }
 
 .filter-list .filter-list-grid {
   display: grid;
   grid-template-columns: repeat(var(--filter-list-columns), minmax(0, 1fr));
-  gap: var(--filter-list-gap) var(--space-600);
+  gap: var(--collection-section-item-gap);
 }
 
 /* masonry: items span rows by their height (decorators/masonry-decorator.js), or native */
@@ -298,7 +277,7 @@ main > .section > div:has(> .filter-list) {
 }
 
 .filter-list .filter-list-grid.masonry-spans > * {
-  margin-block-end: var(--filter-list-gap);
+  margin-block-end: var(--collection-section-item-gap);
 }
 
 @supports (grid-template-rows: masonry) {
@@ -319,8 +298,7 @@ main > .section > div:has(> .filter-list) {
 
 .filter-list .filter-list-card-media {
   overflow: hidden;
-  margin-bottom: var(--space-300);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-image);
   background: var(--color-bg-secondary);
   aspect-ratio: 4 / 3;
 }
@@ -340,13 +318,13 @@ main > .section > div:has(> .filter-list) {
   gap: var(--space-100) var(--space-200);
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: var(--body-font-size-xs);
+  font-size: var(--label-font-size);
   font-weight: var(--font-weight-medium);
-  line-height: 1.57;
+  line-height: var(--label-line-height);
 }
 
 .filter-list .filter-list-card-tags {
-  letter-spacing: calc(0.01 * var(--body-font-size-xs));
+  letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   text-transform: uppercase;
 }
 
@@ -370,8 +348,8 @@ main > .section > div:has(> .filter-list) {
   color: var(--color-text-default);
   font-size: var(--heading-font-size-l);
   font-weight: var(--font-weight-regular);
-  line-height: 1.33;
-  letter-spacing: calc(-0.02 * var(--heading-font-size-l));
+  line-height: var(--heading-line-height-l);
+  letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
 }
 
 .filter-list .filter-list-card-description {
@@ -380,7 +358,7 @@ main > .section > div:has(> .filter-list) {
   margin: 0;
   color: var(--color-text-neutral-secondary);
   font-size: var(--body-font-size-m);
-  line-height: 1.5;
+  line-height: var(--body-line-height);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
@@ -403,9 +381,9 @@ main > .section > div:has(> .filter-list) {
 }
 
 .filter-list .filter-list-card-link:focus-visible::before {
-  border-radius: var(--radius-l);
-  outline: var(--border-width-200) solid var(--color-border-brand);
-  outline-offset: var(--space-100);
+  border-radius: var(--radius-image);
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .filter-list .filter-list-card-action {
@@ -418,7 +396,7 @@ main > .section > div:has(> .filter-list) {
   gap: var(--space-400);
   min-height: 22.5rem;
   padding: var(--space-800) var(--space-600);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-image);
 }
 
 .filter-list .filter-list-card-report {
@@ -454,20 +432,23 @@ main > .section > div:has(> .filter-list) {
 .filter-list .filter-list-card-compact {
   padding: var(--space-600);
   border: var(--border-width-100) solid var(--color-border-default);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-image);
 }
 
 .filter-list .filter-list-card-compact .filter-list-card-title {
   font-size: var(--heading-font-size-m);
-  letter-spacing: calc(-0.015 * var(--heading-font-size-m));
+  letter-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
 }
 
-/* spotlight (hero and featured): full width, the image behind a light overlay */
+/*
+ * spotlight (hero and featured, design featured-insight): full width, the image behind a light
+ * overlay, 1.25rem padding on mobile and 2.5rem from 641px; the title Display 3
+ */
 .filter-list .filter-list-card-spotlight {
   grid-column: 1 / -1;
   overflow: hidden;
   min-height: 30rem;
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-image);
   background: var(--color-bg-secondary);
 }
 
@@ -496,7 +477,7 @@ main > .section > div:has(> .filter-list) {
   flex: 1;
   flex-direction: column;
   gap: var(--space-400);
-  padding: var(--space-800) var(--space-600);
+  padding: var(--space-500);
 }
 
 .filter-list .filter-list-card-spotlight .filter-list-card-tags {
@@ -508,7 +489,7 @@ main > .section > div:has(> .filter-list) {
   font-size: var(--display-font-size-3);
   font-weight: var(--font-weight-semibold);
   line-height: var(--display-line-height);
-  letter-spacing: calc(-0.02 * var(--display-font-size-3));
+  letter-spacing: calc(var(--display-letter-spacing-3) * var(--display-font-size-3));
 }
 
 .filter-list .filter-list-card-spotlight .filter-list-card-description {
@@ -568,7 +549,7 @@ main > .section > div:has(> .filter-list) {
 
 /* list layout: one card per row, the image beside the text */
 .filter-list .filter-list-grid.layout-list .filter-list-card:not(.filter-list-card-spotlight) {
-  padding-bottom: var(--filter-list-gap);
+  padding-bottom: var(--collection-section-item-gap);
   border-bottom: var(--border-width-100) solid var(--color-border-default);
 }
 
@@ -579,7 +560,7 @@ main > .section > div:has(> .filter-list) {
   align-items: center;
   gap: var(--space-300);
   padding: var(--space-1000);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-image);
   background: var(--color-bg-secondary);
   text-align: center;
 }
@@ -665,7 +646,7 @@ main > .section > div:has(> .filter-list) {
 
 .filter-list .filter-list-pagination .filter-list-page[aria-current='page'] {
   border-color: var(--color-border-brand);
-  background: var(--filter-list-pill-selected);
+  background: var(--color-bg-brand-subtle);
   color: var(--color-text-brand);
 }
 
@@ -675,7 +656,7 @@ main > .section > div:has(> .filter-list) {
   color: var(--color-text-brand);
 }
 
-/* mobile: the arrows only, the labels kept for screen readers (shown from 600px) */
+/* mobile: the arrows only, the labels kept for screen readers (shown from 641px) */
 .filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) span {
   position: absolute;
   width: 0.0625rem;
@@ -731,13 +712,7 @@ main > .section > div:has(> .filter-list) {
   margin-top: var(--space-800);
 }
 
-@media (width >= 600px) {
-  .filter-list {
-    --filter-list-width: 64rem;
-
-    padding-inline: var(--space-600);
-  }
-
+@media (width > 640px) {
   .filter-list .filter-list-toolbar {
     flex-wrap: nowrap;
     column-gap: var(--space-400);
@@ -792,30 +767,19 @@ main > .section > div:has(> .filter-list) {
     --filter-list-columns: 2;
   }
 
-  /* tablet (Figma): 4 cards a row for Default, Compact and Mixed, with a smaller title and
-     panel padding for the narrow cards (the desktop sizes from 1200px) */
-  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
-    --filter-list-columns: 4;
-  }
-
-  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-standard, .filter-list-card-compact, .filter-list-card-report, .filter-list-card-dark) .filter-list-card-title {
-    font-size: var(--heading-font-size-s);
-    letter-spacing: calc(-0.015 * var(--heading-font-size-s));
-  }
-
-  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-report, .filter-list-card-dark, .filter-list-card-compact) {
-    padding: var(--space-600) var(--space-400);
-  }
-
   .filter-list .filter-list-panel {
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+
+  .filter-list .filter-list-card-content {
+    padding: var(--space-1000);
   }
 
   .filter-list .filter-list-grid.layout-list .filter-list-card:not(.filter-list-card-spotlight):has(.filter-list-card-media) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     align-content: start;
-    column-gap: var(--space-600);
+    column-gap: var(--collection-section-item-gap);
   }
 
   .filter-list .filter-list-grid.layout-list .filter-list-card:has(.filter-list-card-media) > * {
@@ -829,9 +793,25 @@ main > .section > div:has(> .filter-list) {
   }
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   .filter-list:not(.layout-list) {
     --filter-list-columns: 3;
+  }
+
+  /* tablet (Figma, from 768px; two a row below, where four would be too narrow): 4 cards a row
+     for Default, Compact and Mixed, with a smaller title and panel padding for the narrow cards
+     (the desktop sizes from 1024px) */
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
+    --filter-list-columns: 4;
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-standard, .filter-list-card-compact, .filter-list-card-report, .filter-list-card-dark) .filter-list-card-title {
+    font-size: var(--heading-font-size-s);
+    letter-spacing: calc(-0.015 * var(--heading-font-size-s));
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-report, .filter-list-card-dark, .filter-list-card-compact) {
+    padding: var(--space-600) var(--space-400);
   }
 
   .filter-list.card-featured:not(.layout-list) {
@@ -840,24 +820,17 @@ main > .section > div:has(> .filter-list) {
 
   .filter-list .filter-list-title {
     font-size: var(--display-font-size-1);
-    letter-spacing: calc(-0.02 * var(--display-font-size-1));
+    letter-spacing: calc(var(--display-letter-spacing-1) * var(--display-font-size-1));
   }
 
-  .filter-list .filter-list-card-content {
-    padding: var(--space-1200);
-  }
-
-  .filter-list .filter-list-card-spotlight .filter-list-card-title {
-    font-size: 3rem;
-    letter-spacing: -0.06rem;
+  .filter-list .filter-list-toggle.button.icon-button {
+    margin-left: 0;
   }
 }
 
-@media (width >= 1200px) {
-  .filter-list {
-    --filter-list-width: 90rem;
-
-    padding-inline: var(--space-2000);
+@media (width >= 1024px) {
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
+    --filter-list-columns: 4;
   }
 
   .filter-list.card-featured:not(.layout-list) {

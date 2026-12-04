@@ -15,7 +15,7 @@ The site footer, with two roles under one block name (`blocks/footer/footer.js`)
 
 **Business purpose.** Close every page of every locale with the legal copyright, the policy links, the social channels and, in the TCS design, the Conversation Canvas ("Let's shape what's next, together"), maintained per locale (or per area) by authors.
 
-**User experience.** On a white background with soft blue and yellow glows at the bottom: the footer Canvas (title, search row, buttons) when the footer page has one, then the bar with the copyright at the left and the links at the right (stacked on narrow screens), then the social icons (Figma "Footer - Desktop / Tablet / Mobile").
+**User experience.** On a white background with soft blue and yellow glows at the bottom: the footer Canvas (title, search row, buttons) when the footer page has one, then the bar with the copyright at the left and the links at the right (wrapping on narrow screens), then the social icons (Figma "Footer - Desktop / Tablet / Mobile"; the design's Footer, KB-D-087). The white background and its glows run edge to edge; the content is at most 1728px wide (`--page-max-width`), centred, with the page gutter (`--page-gutter`) inside.
 
 **Templates / page types.** All pages and templates, including the 404 page.
 
@@ -162,12 +162,12 @@ File name:
 footer-canvas-mobile.png
 
 Purpose:
-The footer with its Canvas at 390px: 3.25rem title, no menu button, buttons stacked, links below the copyright.
+The footer with its Canvas at 390px: 3.25rem title (Display 1), no menu button, the pills wrapping in centred rows, links next to or below the copyright.
 
 Annotations:
 A = Canvas title
-B = Search field (no menu button below 600px)
-C = Stacked buttons
+B = Search field (no menu button up to 640px)
+C = Pills in rows
 D = Copyright
 E = Footer links
 F = Social icons
@@ -223,7 +223,7 @@ Model `footer-link`; template name "Footer Link" (the block class AEM renders).
 
 Notes on the significant fields:
 
-- **Conversation Canvas Page.** Loaded as a fragment (`loadFragment`) into `div.footer-canvas` above the bar; a value that can't be loaded or has no sections is skipped. Inside the footer the Canvas loses its own surface, glow and padding; its menu button shows from 600px.
+- **Conversation Canvas Page.** Loaded as a fragment (`loadFragment`) into `div.footer-canvas` above the bar; a value that can't be loaded or has no sections is skipped. Inside the footer the Canvas loses its own surface, glow and padding; its menu button shows from 641px.
 - **Copyright Text.** Rich text kept with its editor instrumentation (`fromCell`); every `{year}` becomes the current four-digit year from the visitor's clock; empty text renders no copyright element.
 - **Footer Link (item).** Link Path with its Link text collapsed into one link (AEM delivery rule); Open in New tab sets `target="_blank"` and `rel="noopener noreferrer"` and adds the hidden hint "(opens in a new tab)" (placeholder `opensInNewTab`). Links are plain links (button decoration removed). An item without a link isn't rendered; in Universal Editor it shows as a dashed placeholder (placeholder `itemEditorHint`).
 - **Link List (legacy multifield).** Still read: its items render before the Footer Link items. Add links as Footer Link items instead (composite multifields didn't render from content packages, AGENTS.md "Item children").
@@ -432,7 +432,7 @@ B = Links
 
 - **Purpose:** the design's footer: the Canvas above the bar.
 - **Fields:** Conversation Canvas Page.
-- **Rendering:** `div.footer-canvas` with the Canvas page's sections; the footer gets a minimum height (50rem, 59.75rem from 600px, 50.125rem from 1200px) and the bar sits at its bottom; title 3.25rem (6rem from 600px), buttons stacked below 600px, the Canvas menu button from 600px.
+- **Rendering:** `div.footer-canvas` with the Canvas page's sections; the footer gets a minimum height (50rem, 59.75rem from 641px, 50.125rem from 1024px) and the bar sits at its bottom; title 3.25rem (6rem from 641px), buttons stacked up to 640px, the Canvas menu button from 641px.
 - **Data layer:** the Canvas is its own component; it is the footer stop of the floating journey.
 
 ```text
@@ -519,7 +519,7 @@ Pre-publish checklist:
 
 - **Copyright.** One line; the copyright column is at least 19.375rem wide (links go below it on narrow screens).
 - **Links.** Navigational nouns ("Privacy & Terms", "Cookie policy"), short and unique.
-- **Canvas.** See the Conversation Canvas README; its title shows at 6rem from 600px.
+- **Canvas.** See the Conversation Canvas README; its title shows at 6rem from 641px.
 - **Icons.** `/icons` names need no upload; image icons display at 1.5rem × 1.5rem (square SVG / PNG).
 - **Alt text.** Social images are decorative (`alt=""`); the link name comes from the platform.
 - **Tags and metadata.** No tags; the `footer` metadata chooses the footer page.
@@ -531,11 +531,12 @@ Pre-publish checklist:
 
 - **Semantics.** `<footer>` (contentinfo landmark); the bar's links in `nav.footer-links` named "Footer links"; social links in a list named "Follow us".
 - **Headings.** None in the bar; the Canvas brings its own title.
-- **Keyboard and focus.** Plain links in DOM order (Canvas, copyright links, footer links, social links); hover and focus underline the bar links.
+- **Keyboard and focus.** Plain links in DOM order (Canvas, copyright links, footer links, social links); hover and focus underline the bar links; the Canvas pills take the grey hover fill (`--color-bg-secondary-hover`) on hover and focus, with the site's focus ring (`--color-focus`, `--focus-ring-width`, `--focus-ring-offset`).
+- **Target size.** The Canvas pills are at least 44px high (50px from 641px), the design's filter pill (KB-D-087).
 - **Accessible names.** Social: "Follow us on {platform}" (visually hidden behind an icon; the URL when the platform is empty).
 - **New tabs.** Announced with the hidden hint "(opens in a new tab)" (`opensInNewTab`) on Footer Links set to New tab and on external social links.
-- **Contrast.** Text in `--footer-text-color` (`--color-text-default`) on `--color-bg-default`.
-- **Reflow.** The bar and the links wrap; buttons stack below 600px.
+- **Contrast.** Text in `--footer-text-color` (`--color-text-default`) on `--color-bg-default`; pill outlines `--color-border-neutral-secondary` (#767676, 4.5:1).
+- **Reflow.** The bar, the links and the pills wrap; the search row and the pills never exceed the content width.
 
 Author responsibilities: unique link texts, a `platform` on every social row, new tabs only for external sites, `{year}` instead of a typed year.
 
@@ -567,11 +568,9 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Mobile (<= 640px) | Fluid on every phone (320px and up): the Canvas content at most 22.125rem, centred; the bottom bar spans the footer, copyright at the left, Privacy & Terms at the right, Privacy & Terms on its own line where both don't fit (below about 380px); padding 3.5rem / gutter / 1.5rem; text 0.75rem; links below the copyright; with Canvas: min height 50rem, title 3.25rem (max 20rem wide), buttons stacked, no Canvas menu button | Social icons 1.5rem; glows: blue at the left, yellow mostly beyond the right edge | Links |
-| Tablet (641–1023px) | Padding 5rem / gutter / 2.5rem; text 1rem; with Canvas: min height 59.75rem, title 6rem, buttons in a row, Canvas menu button shown | As mobile, glows repositioned | Links, Canvas menu |
-| Desktop (>= 1024px) | Padding 7.5rem / gutter / 2.5rem; content up to `--page-max-width`; with Canvas: min height 50.125rem, title up to 61.5rem wide | As tablet | As tablet |
-
-Side padding: the page gutter (KB-D-077, Proposed): 14px (0.875rem) up to 640px, 64px (4rem) from 641px, 100px (6.25rem) from 1024px (`--footer-gutter` on `footer > .footer`, its own breakpoints), the side padding of the footer's content and of its Conversation Canvas (the same gutter as the Canvas's, `--conversation-canvas-gutter`, so the search bar keeps its width when it lands in the footer); before: 1.25rem, 1.5rem and 5rem.
+| Mobile (<= 640px) | Background edge to edge; content padding `--footer-title-top-padding` (3.5rem) / `--page-gutter` (0.875rem) / 1.75rem (design 28px); bar text label size (0.75rem), medium, links wrapping next to or below the copyright; with Canvas: min height 56.875rem, title Display 1 (`--display-font-size-1`, 3.25rem, regular, 1.1, -0.04em, two lines reserved), pills in centred rows (gap 9px, 44px high), no Canvas menu button | Social icons `--icon-size-s` (1.5rem); glows: blue at the left, yellow mostly beyond the right edge | Links, pills |
+| Tablet (641–1023px) | Padding `--footer-title-top-padding` (5rem) / `--page-gutter` (4rem) / 2.5rem; bar text body small (0.875rem); with Canvas: min height 50rem, title 4rem (641px) / 5rem (768px), search up to 675px, pills up to 900px wide (gap 0.75rem, 50px high), Canvas menu button shown | As mobile, glows repositioned | Links, pills, Canvas menu |
+| Desktop (>= 1024px) | Padding 7.5rem / `--page-gutter` (6.25rem) / 2.5rem; content up to `--page-max-width` (1728px), centred; with Canvas: min height 62.5rem, title 6rem up to 61.5rem wide (design 984px) (KB-D-087) | As tablet | As tablet |
 
 ## For Developers
 
@@ -639,7 +638,7 @@ footer
 ## Extending the Block
 
 - **A field or value.** Edit `blocks/footer/_footer.json` (the `footer` or `footer-link` model), run `npm run build:json` and `npm run lint`. The authored block reads rows by position: append new block fields at the end and update `decorateFooterBar`; a new item field changes the item's cells: update `test/items/item-rows.test.mjs` (layout `['link', 'linkTarget']`). Fields ending in Text, Title, Type or Alt collapse into their base field.
-- **Rendering / responsive.** Styles are scoped to `footer`; use the component tokens at the top of `footer.css` and the 600 / 1200px media queries.
+- **Rendering / responsive.** Styles are scoped to `footer`; use the component tokens at the top of `footer.css` and the 641 / 1024px media queries.
 - **Accessibility.** New links go through `setLinkTarget` / `announceNewTab`; names from placeholders.
 - **Data layer.** Captured centrally; add `data-cmp-interaction` for non-link controls.
 - **Backward compatibility.** Keep reading the Link List multifield.
@@ -748,6 +747,8 @@ Evidence to collect: page URL, the `footer` meta values, network status of the f
 | Offered in every section; styles only inside `<footer>` | Unstyled on content pages | Use it only on footer pages | Not recorded |
 | A link title equal to its text is kept (audit, docs/audit/blocks/group-d-forms-media-chrome.md) | Redundant tooltip | — | Not recorded |
 | Link List multifield still in the dialog | Two ways to add links | Use Footer Link items | Not recorded (audit: deprecate) |
+| The Canvas pills keep the button arrow unless the footer Canvas uses Action pills; the design's pills have none, and its glow outline on hover isn't implemented in the footer | Pills differ slightly from the design | Set the footer Canvas to Action pills | Not recorded |
+| Fixed heights of the footer with Canvas (54.375rem; the Canvas 50.625rem on mobile) | A very long title or many pills can crowd the bar | Keep the title to two lines and at most five pills | Not recorded |
 
 ## Related Documentation
 
@@ -780,6 +781,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.29 | Re-audit: Footer Link labels (Link text, Open in) and the social list named (R-D-13) | docs/handover revision history; docs/audit/REAUDIT-2026-10-20.md | 20 October 2026 |
 | Handover 2.36 | Footer blocks' modules and stylesheets preloaded (F-106) | docs/handover revision history | 20 October 2026 |
 | KB-D-071 (Approved), PR #228 | Page property Hide Footer: `scripts.js` doesn't load the footer on that page (`utils/page-visibility.js`) | branch feature/header-footer-canvas-toggle | 16 November 2026 |
-| — | Page gutter: the footer content's side padding is 14px up to 640px, 64px from 641px, 100px from 1024px (`--footer-gutter`; it was 1.25rem / 1.5rem / 5rem) | Design request (screenshot), KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
-| — | Device ranges by the page gutter, as the Conversation Canvas: mobile up to 640px, tablet 641–1023px, desktop from 1024px (they were below 600px, 600–1199px, from 1200px); the footer Canvas shows its menu button from 1024px | Design request, KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
-| — | Mobile footer fluid: the footer Canvas and the bottom bar span the footer (they were 22.125rem wide: on phones narrower than 382px the page scrolled sideways and Privacy & Terms was cut off, on wider phones it sat next to the copyright); the bar wraps only where needed | Design request (screenshots), branch Praneeth, not committed | 3 December 2026 |
+| KB-D-078 (Approved), branch fix/header-footer-root-page | Inherited Footer read from the root page in both URL forms; a configured footer page that can't load falls back to `references/footer` (as the header) | Debug of the live ultimatix site | 25 November 2026 |
+| KB-D-078 (Approved), branch fix/header-footer-root-page | Footer pages at any path and depth (e.g. `references/footer-collection/tcsfooter`); relative values in the page's own site root; an empty page (folder page) counts as missing | Review of the header / footer page locations | 25 November 2026 |
+| KB-D-087 | Design system alignment: content up to 1728px with the page gutter inside (background edge to edge), footer title top padding token, Display 1 title (regular, -0.04em), the design's filter pills (wrapping rows, 44 / 50px, hover fill), bar in label / body small medium at full width, fixed widths replaced by fluid ones | Design system Footer (sradha-tcs/tcs-corp-design) | 1 December 2026 |
+| KB-D-091 | sradha-tcs PR #306, ported onto main (feature/block-changes): the footer's rules were already on the page gutter and 641 / 1024px (KB-D-087 / KB-D-088), fluid on every phone; no footer CSS change | Port review | 4 December 2026 |
