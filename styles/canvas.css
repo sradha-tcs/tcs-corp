@@ -653,7 +653,7 @@
   }
 }
 
-@media (width >= 641px) {
+@media (width > 640px) {
   .canvas-conversation .canvas-support-rail {
     grid-auto-columns: minmax(15rem, 42%);
   }
