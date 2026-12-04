@@ -373,8 +373,8 @@ E = Panel height
 F = Card hover effect
 G = First card as feature
 H = Show author on feature card
-I = Link items
-J = Open links in a new tab
+I = Links layout
+J = Link items
 ```
 
 ```text
@@ -549,7 +549,7 @@ B = Message naming the problem (tags-missing, items-missing, parent-missing, roo
    - **Tagged pages:** pick the **Search root** (or use the current page), the **Tags** and **Match** (Any / All); optionally limit **Include descendant pages** and **Maximum search depth**.
    Fields that don't apply to the chosen source or option are hidden.
 5. **Order and limit (Content):** **Order by** (Manual, Title, Last modified), **Sort order**, **Maximum items** (0: all).
-6. **Choose the presentation (Display):** Display as teaser (cards) or rows of links, Card style, Card colour, Image ratio, Panel height, First card as feature (then Show author on feature card), the Show options, Date format, Image loading (Eager only for a list on the first screen).
+6. **Choose the presentation (Display):** Display as teaser (cards) or rows of links (off; Links layout Rows or Cards), Card style, Card colour, Image ratio, Panel height, First card as feature (then Show author on feature card), the Show options, Date format, Image loading (Eager only for a list on the first screen).
 7. **Set the layout per breakpoint (Display):** Desktop, Tablet and Mobile display (Grid, Horizontal scroll or Carousel: whole cards with previous / next on the cards), columns or items visible, gap, previous / next buttons and scroll indicator; then the scroll options and **When there are no items**.
 8. **Change one card (List Item):** fill only the fields to override (Title, Description, Image, Eyebrow, Tags, Label, Call to action label) and, in its Display tab, Card style, Card colour (including Blue, #4673DB), the Display toggles, **Title size** (H1 to H6), **Title colour** (Black, White) and **Description colour** (White, #CDCDCD); in its Link tab **CTA style** (As the card style, Text link, Primary button, Secondary button).
 9. **Preview:** switch Universal Editor to Preview, or open the page preview. Child pages and Tagged pages lists show their pages only on the published page (AEM author has no query index).
@@ -610,6 +610,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `source` 
 | Card hover effect | `hoverEffect` | select | No | `none` | None (`none`), Reveal on hover (`reveal`) | Panel cards only. Reveal on hover: the call to action (and on an Image background Card colour the description) appears when a visitor points at or tabs to the card; on touch screens and in the editor everything stays visible. A List Item can set its own. Shown when `displayAsTeaser` is `true`. | — |
 | First card as feature | `featureFirst` | boolean | No | `false` | on / off | The first card as a large spotlight above the others. Shown when `displayAsTeaser` is `true`. | true |
 | Show author on feature card | `featureShowAuthor` | boolean | No | `true` | on / off | The author of the feature card's page (photo, name and designation from the Authors sheet). Off: the feature card without its author; the other cards don't change. Shown when `displayAsTeaser` is `true` and `featureFirst` is `true`. | — |
+| Links layout | `linksLayout` | select | No | "" | Rows (""), Cards (`cards`) | Rows (default): one link per line, as before. Cards: link cards (eyebrow, tag and date at the top, the title below, the arrow at the bottom right) in the List's columns per breakpoint. Shown when `displayAsTeaser` is `false`. | — |
 | Link items | `linkItems` | boolean | No | `true` | on / off | — | false |
 | Open links in a new tab | `openInNewTab` | boolean | No | `false` | on / off | The default for the items. | — |
 | Show image | `showImage` | boolean | No | `true` | on / off | — | false |
@@ -744,7 +745,7 @@ Notes on what the tables above don't show:
 - **List Item Display toggles** (added 20 October 2026, handover 2.34): they apply to that item's card only, on top of the List's Show options (a List with Show image off shows no images, whatever its items say). Hide Title keeps the title for screen readers and the heading outline and names the card's link; a linked card keeps one visible link (with Show Action Label off too, the action label stays; without an action label the title stays visible). Show Description off hides the description on every card style, also panel, report and statistic cards. Show Eyebrow off: image cards show the tags in its place. Items authored before (without the toggles) show everything. Examples: block-library/list/list-item-display.
 - **Show options of the List:** Show description applies to image cards and link rows (panel, report and statistic cards always show theirs); Show tags also shows the reading time; on image cards an eyebrow takes the place of the tags; at most three tags are shown. Image cards show the date after the content type label (the taxonomy label of the content-type tag, e.g. Blog). **Show content type** (`showContentLabel`, on by default; shown in the dialog only while Display as teaser is on and Card style is Image card or Mixed) off removes the content type from every image card of the List, also a List Item set to Image card in a List of another style: the label before the date and the content type tag in the kicker below the image (`…:content-type/…` tags; the next tags take its place, still at most three); the date and the other tags stay, and the page's `content-type` metadata, the report cards (content type over the title), the link rows (content type in place of the eyebrow) and the Cards block (its own Content label per card) don't change. No List Item toggle controls it: the List Item's Show Label is for its Label (statistic cards) only. Lists authored before have no value and show the label, as before.
 - **Validation in code:** every value is validated again and invalid values fall back to the default: Child depth 1–10, Maximum search depth 0–10, Maximum items 0 or more (0, empty or invalid: all), columns 1–6, gap 0–120 (px, rendered in rem), items visible 1–8, card width 0 or 120–1200, Initial item index 0–200.
-- **Display as teaser** adds the block class `display-teaser` (not `teaser`, which the Teaser styles select: F-83), off adds `links`.
+- **Display as teaser** adds the block class `display-teaser` (not `teaser`, which the Teaser styles select: F-83), off adds `links`; with Links layout Cards also `links-cards` (KB-D-092).
 - **Open in a new tab** links get `target="_blank" rel="noopener noreferrer"` and the "(opens in a new tab)" text (placeholder `opensInNewTab`). A List Item's Open in a new tab (As the list / Yes / No) overrides the List's.
 - **Analytics label / Accessibility label** (List Item): `data-analytics-label` and the data layer `dc:title`; the link's `aria-label`.
 - **Legacy fields still read** (no longer in the dialog): `componentId` (Component ID: block id, analytics id and card ids; a duplicate gets a suffix), `touchSwipe` (off: `no-swipe`, `touch-action: pan-y`) and `reducedMotion` (ignored: reduced motion is always honoured). Lists made before the key-value model (a title and a CTA, positional rows) render as `list-legacy`.
@@ -993,6 +994,12 @@ C = Remaining cards
 ### Rows of links (Display as teaser off)
 
 Rows with eyebrow or content type and a tag, a large title, the description, the date and a circle arrow (`aria-hidden`, `icons/circle-arrow.svg`: a 36px box on mobile, 48px from 641px, at the right, #767676 as the design's ListShowcase arrow, KB-D-087), class `links`; rows are 20px / 24px above / below on mobile and 24px / 32px from 641px; the title takes the H2 size (28 / 32 / 36 / 40px); hover or focus anywhere on a linked row (design system News List) tints it `--color-bg-secondary` (#f5f5f5; not visible on Grey sections), slides its kicker, title and date 0.625rem to the right and turns the arrow -45deg (320ms, the design's reveal easing) while the circle and arrow take the text colour (200ms; light on Dark backgrounds, where the row isn't tinted); the title isn't underlined; background and transform only, no slide or turn for reduced motion; Style option `dividers` adds lines between rows (Figma 5 News). Use for news and press lists; not for visual teasers.
+
+### Link cards (Display as teaser off, Links layout Cards)
+
+- **Fields:** Display as teaser off, **Links layout** Cards (List only, shown only while Display as teaser is off; Rows is the default, so Lists authored before stay rows); the List's Columns / Gap / Scroll per breakpoint lay the cards out (e.g. Desktop columns 3 for the design Three-column article list); Show eyebrow, Show tags, Show date and Show description as for rows.
+- **Rendering:** class `links-cards` (with `links`); each link is an `article.list-row`: the kicker (eyebrow or content type \| tag \| date: the date moves from below the title into the kicker, without a label), the title (the link) and, with Show description, the description stacked at the top, 1rem apart, at most 18.75rem (300px) wide; the circle arrow at the bottom right (36px on mobile, 48px from 641px). At least 15rem (240px) high with 1.25rem 0.625rem 1rem 0 inside on mobile, 18.5rem (296px) with 1.5rem 0.625rem 1.25rem 0 from 641px; a 1px `--color-border-default` (#e6e6e6) line below at every width. Kicker: the label type (0.75rem, 400, 1.4, +0.01em), `--color-text-secondary` (#5a5a5a), as authored (not upper case), `|` between its parts. Title: 1.25rem on mobile, 1.5rem from 641px, line height 1.3, -0.01em, 500, `--color-text-default`.
+- **Hover and focus:** the rows' (tint `--color-bg-secondary`, kicker and title slide 0.625rem, the arrow turns -45deg and darkens; no tint on Dark backgrounds, no motion for reduced motion). Data layer variant `links-cards`; the skeleton is card-shaped (KB-D-092, Proposed).
 
 ### Grid and horizontal scroll per breakpoint
 

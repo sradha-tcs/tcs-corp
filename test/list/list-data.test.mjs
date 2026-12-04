@@ -95,6 +95,33 @@ describe('feature card author (Show author on feature card)', () => {
   });
 });
 
+describe('links layout (Display as teaser off: Rows or Cards)', () => {
+  const links = { displayasteaser: 'false' };
+  it('lists authored before stay rows', () => {
+    assert.equal(config().linksLayout, 'rows');
+    assert.equal(config(links).linksLayout, 'rows');
+    assert.equal(config({ ...links, linkslayout: '' }).linksLayout, 'rows');
+    assert.equal(config({ ...links, linkslayout: 'unknown' }).linksLayout, 'rows');
+  });
+  it('Cards: link cards, only while Display as teaser is off', () => {
+    assert.equal(config({ ...links, linkslayout: 'cards' }).linksLayout, 'cards');
+    assert.equal(config({ ...links, linkslayout: 'Cards' }).linksLayout, 'cards');
+    // a value saved before the teaser was turned on isn't read
+    assert.equal(config({ displayasteaser: 'true', linkslayout: 'cards' }).linksLayout, 'rows');
+    assert.equal(config({ linkslayout: 'cards' }).linksLayout, 'rows');
+  });
+  it('the dialog field: List only, shown only with Display as teaser off, Rows by default', async () => {
+    const models = JSON.parse(await readFile(new URL('../../component-models.json', import.meta.url), 'utf8'));
+    const fields = (id) => models.find((m) => m.id === id).fields;
+    const field = fields('list').find((f) => f.name === 'linksLayout');
+    assert.equal(field.value, '');
+    assert.deepEqual(field.options.map((o) => o.value), ['', 'cards']);
+    assert.deepEqual(field.condition, { '===': [{ var: 'displayAsTeaser' }, false] });
+    // the Cards block's dialog is unchanged
+    assert.ok(!fields('cards').some((f) => f.name === 'linksLayout'));
+  });
+});
+
 describe('content type on image cards (Show content type)', () => {
   it('lists authored before show the content type: on by default', () => {
     assert.equal(config().showContentLabel, true);

@@ -19528,6 +19528,32 @@
         }
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "linksLayout",
+        "label": "Links layout",
+        "value": "",
+        "options": [
+          {
+            "name": "Rows",
+            "value": ""
+          },
+          {
+            "name": "Cards",
+            "value": "cards"
+          }
+        ],
+        "description": "Rows (default): one link per line, as before. Cards: link cards (eyebrow, tag and date at the top, the title below, the arrow at the bottom right) in the List's columns per breakpoint.",
+        "condition": {
+          "===": [
+            {
+              "var": "displayAsTeaser"
+            },
+            false
+          ]
+        }
+      },
+      {
         "component": "boolean",
         "valueType": "boolean",
         "name": "linkItems",
