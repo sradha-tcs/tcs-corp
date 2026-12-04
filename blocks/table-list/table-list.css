@@ -5,23 +5,20 @@
  * Variation 3 (products): description | number and large title | diagonal arrow.
  * Variation 4 (segments, prototypes Figma "List Item - Industry"): wide title | narrow grey
  * description | arrow, stacked on mobile; the linked row is highlighted on hover and focus.
- * Mobile first; tablet from 641px, desktop from 1024px (the design's breakpoints, decision log
- * KB-D-080; the site's are 600 / 900 / 1200px). Spacing follows the design's collection section:
- * the block padding, the header-to-content gap, the item gap and, in a full-width section, the
- * page gutter (a Background colour still fills the section's width).
+ * Mobile first; global Heading 3, body and label tokens cover mobile (<=640px), tablet (641-1023px)
+ * and desktop (>=1024px). Heading position Beside applies at desktop width only. Spacing
+ * follows the design's collection section: block padding, header-to-content gap, item gap and,
+ * in a full-width section, the page gutter (a Background colour still fills the section's width).
  */
 .table-list {
-  --table-list-header-spacing: var(--space-1000);
-  --table-list-item-gap: var(--space-400);
+  --table-list-header-spacing: var(--section-header-content-gap);
+  --table-list-item-gap: var(--collection-section-item-gap);
   --table-list-item-padding: var(--space-1000);
   --table-list-divider: var(--border-width-100) solid var(--color-border-neutral-tertiary);
   --table-list-arrow-size: 3rem;
 
-  /* the site's section gutter (styles/styles.css --section-padding-inline) */
-  --table-list-page-gutter: var(--space-400);
-
   box-sizing: border-box;
-  padding-block: var(--space-1000);
+  padding-block: var(--page-block-padding);
   color: var(--color-text-default);
 }
 
@@ -30,20 +27,7 @@
  * the Additional tab's Padding classes in front
  */
 :where(main > .section:not(.fixed-width) > div) > .table-list {
-  padding-inline: var(--table-list-page-gutter);
-}
-
-/* the gutter follows the site's section gutter (its breakpoints), so the list lines up with the page */
-@media (width >= 600px) {
-  .table-list {
-    --table-list-page-gutter: var(--spacing-s);
-  }
-}
-
-@media (width >= 1200px) {
-  .table-list {
-    --table-list-page-gutter: var(--spacing-l);
-  }
+  padding-inline: var(--page-gutter);
 }
 
 /* header: heading and call to action, which goes below the heading when they don't fit */
@@ -56,15 +40,16 @@
   margin-bottom: var(--table-list-header-spacing);
 }
 
-/* Shared heading: 20px mobile, 22px tablet, 28px desktop */
+/* Global Heading 3: 24px on mobile, 28px from tablet through desktop */
 .table-list .table-list-heading {
   flex: 1 1 50%;
   min-width: 0;
   max-width: 37.5rem;
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: var(--font-weight-regular);
-  letter-spacing: normal;
+  font-size: var(--heading-3-size);
+  font-weight: var(--heading-3-weight);
+  line-height: var(--heading-3-line-height);
+  letter-spacing: var(--heading-3-spacing);
 }
 
 .table-list .table-list-cta {
@@ -77,10 +62,10 @@
   flex-basis: 100%;
   margin: 0 0 1rem;
   color: var(--color-text-secondary);
-  font-size: 0.75rem;
-  font-weight: var(--font-weight-regular);
-  line-height: 1.4;
-  letter-spacing: normal;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--label-line-height);
+  letter-spacing: var(--label-spacing);
 }
 
 /* items */
@@ -109,17 +94,19 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   align-items: baseline;
   gap: 0.3rem;
   min-width: 0;
-  font-size: 1.125rem;
-  font-weight: var(--font-weight-medium);
+  font-size: var(--heading-3-size);
+  font-weight: var(--heading-3-weight);
+  line-height: var(--heading-3-line-height);
+  letter-spacing: var(--heading-3-spacing);
 }
 
 .table-list .table-list-number,
 .table-list .table-list-title {
   margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
+  font-size: var(--heading-3-size);
+  font-weight: var(--heading-3-weight);
+  line-height: var(--heading-3-line-height);
+  letter-spacing: var(--heading-3-spacing);
 }
 
 .table-list .table-list-title {
@@ -139,10 +126,6 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   max-width: 38ch;
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: var(--body-font-size-m);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--body-line-height);
-  letter-spacing: calc(-0.005 * var(--body-font-size-m));
 }
 
 .table-list .table-list-main,
@@ -150,11 +133,13 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   transition: transform 0.2s ease;
 }
 
-/* rich text: the description's paragraphs and lists keep its size */
+/* Rich text children use the shared description typography explicitly. */
 .table-list .table-list-description > * {
   margin: 0;
-  font-size: inherit;
-  line-height: inherit;
+  font-size: var(--body-size);
+  font-weight: var(--body-weight);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-spacing);
 }
 
 .table-list .table-list-description > * + * {
@@ -198,8 +183,8 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 }
 
 .table-list a.table-list-arrow:focus-visible {
-  outline: var(--border-width-200) solid var(--color-border-brand);
-  outline-offset: 0.25rem;
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* the arrow turns diagonal on hover and focus (the diagonal and circled arrows only change colour) */
@@ -252,9 +237,9 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 }
 
 /*
- * the numbers take the title's size: below 1024px (under 24px) they need 4.5:1, so #767676 on
- * white (#949494 gives 3:1) and #5a5a5a on the grey background; from 1024px (24px, large text)
- * #949494 is enough on white; dark backgrounds keep #949494
+ * below 1024px the numbers need 4.5:1 unless they are 24px or larger: #767676 on white (#949494
+ * gives 3:1) and #5a5a5a on the grey background; from 1024px #949494 (3:1 for large text) on
+ * white; dark backgrounds keep #949494
  */
 .table-list.products.background-grey {
   --table-list-number-color: var(--slate-700);
@@ -286,6 +271,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .table
   --color-text-secondary: var(--slate-700);
   --color-text-brand: var(--brand-400);
   --color-border-brand: var(--brand-500);
+  --color-focus: var(--brand-400);
   --link-color: var(--brand-400);
   --link-hover-color: var(--brand-600);
 
@@ -306,15 +292,16 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .table
 
 /* Navy: the prototypes Figma "Models & Data" background (#011627) */
 .table-list.background-navy {
-  background-color: var(--brand-600);
+  background-color: var(--ds-brand-hover);
 }
 
 .table-list:is(.background-black, .background-dark-green, .background-navy) {
   --color-text-default: var(--color-text-on-neutral);
-  --color-text-secondary: rgb(255 255 255 / 70%);
+  --color-text-secondary: var(--ds-neutral-secondary);
   --color-text-brand: var(--brand-300);
   --color-border-brand: var(--brand-300);
-  --link-color: var(--brand-300);
+  --color-focus: var(--palette-blue-light);
+  --link-color: var(--palette-blue-light);
   --link-hover-color: var(--color-text-on-neutral);
 
   color: var(--color-text-on-neutral);
@@ -539,7 +526,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .table
   align-content: start;
 }
 
-/* the H2 size (28 / 32 / 36 / 40px), medium, -0.03em (Figma What we do "Models & Data") */
+/* Heading position Beside keeps the shared Heading 3 typography. */
 .table-list.header-beside .table-list-heading {
   flex-basis: 100%;
 }
@@ -605,10 +592,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .table
     justify-content: space-between;
   }
 
-  .table-list.products .table-list-trademark {
-    margin-inline-start: 0.525rem;
-  }
-
   .table-list.segments .table-list-heading {
     flex-basis: 50%;
   }
@@ -634,7 +617,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .table
 
 }
 
-@media (width >= 768px) {
+@media (width >= 1024px) {
   /* Heading position Beside: two equal columns, 24px apart (Figma 628 + 24 + 628px) */
   .table-list.header-beside:has(> .table-list-header) {
     display: grid;
@@ -668,7 +651,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .table
     gap: 1.2rem;
   }
 
-  /* the numbers are 24px (large text) from here: the design's #949494 on white (3:1) */
+  /* the numbers are large text from here: the design's #949494 on white (3:1) */
   .table-list.products {
     --table-list-item-gap: var(--space-1000);
     --table-list-arrow-size: var(--icon-size-l);
@@ -688,24 +671,4 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .table
     min-height: 5.6rem;
   }
 
-}
-
-@media (width > 640px) {
-  .table-list .table-list-heading {
-    font-size: 1.375rem;
-  }
-
-  .table-list .table-list-main {
-    font-size: 1.375rem;
-  }
-}
-
-@media (width >= 1024px) {
-  .table-list .table-list-heading {
-    font-size: 1.75rem;
-  }
-
-  .table-list .table-list-main {
-    font-size: 1.5rem;
-  }
 }

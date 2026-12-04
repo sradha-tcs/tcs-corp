@@ -311,7 +311,7 @@ Stored on a new component (definition template): `variations` = `"industries"`, 
 | Heading | `listHeading` | text | No | "" | — | — | Industries we serve |
 | Heading Type | `listHeadingType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`) | Delivered with `listHeading` (field collapse). | h2 |
 | Eyebrow | `listEyebrow` | text | No | "" | — | Optional. A short label above the heading, e.g. Models & Data. | — |
-| Heading position | `headerPosition` | select | No | "" | Above the list (""), Beside the list (`beside`) | Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 768px wide (above it on smaller screens), with a larger statement-style heading. | — |
+| Heading position | `headerPosition` | select | No | "" | Above the list (""), Beside the list (`beside`) | Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 1024px wide; above the list on tablet and mobile. | — |
 | Maximum items | `maxCards` | number | No | `4` | numberMin: 1; numberMax: 20; customErrorMsg: Maximum items must be between 1 and 20. | Display between 1 and 20 items. | 3 |
 | Text | `viewAllLabel` | text | No | "" | — | Text of the link next to the heading, e.g. Industries or All Products & Platforms. | View all |
 | Link | `viewAllLink` | aem-content | No | — | — | Destination of the link next to the heading. The link is shown only when set. | /design-block-master/en/dummy-pages/industries |
@@ -549,7 +549,7 @@ Personalization and fallback are the same for all: no personalization; the autho
 - **Fields:** Title, Description, Link per item; Heading and call to action.
 - **Dialog:** Variation 1; defaults: Style filled button, Numbers on mobile only, Item link Arrow.
 - **Rendering:** rows `main | description | action`; no divider below the last row.
-- **Responsive:** to 640px number and title above the description; from 641px three columns; titles 1.125rem, 1.375rem from 641px, 1.5rem from 1024px (medium).
+- **Responsive:** to 640px number and title above the description; from 641px three columns; titles in the global Heading 3 (`--heading-3-*`: 1.5rem, 1.75rem from 641px, medium).
 - **Accessibility:** arrow link "Explore {title}" covers the row.
 - **Data layer:** clicks `interaction: link`.
 
@@ -574,7 +574,7 @@ C = Arrow
 - **Fields:** Title (up to about 25 characters recommended), Description, Link; Button text optional.
 - **Dialog:** Variation 2; defaults: Style outline button, Numbers hidden, Item link Button.
 - **Rendering:** `description | main | action`; title right-aligned from 641px; outline button `secondary`.
-- **Responsive:** stacked to 640px; titles 1.125rem, 1.375rem from 641px, 1.5rem from 1024px.
+- **Responsive:** stacked to 640px; titles in the global Heading 3 (`--heading-3-*`: 1.5rem, 1.75rem from 641px, medium).
 - **Accessibility:** button named "{text}: {title}".
 - **Data layer:** button clicks `interaction: link`, `dc:title` the accessible name.
 
@@ -599,7 +599,7 @@ C = Explore button
 - **Fields:** Title (up to about 15 characters recommended), Trademark, Description, Link; Number optional.
 - **Dialog:** Variation 3; defaults: Style text link, Numbers shown, Item link Diagonal arrow.
 - **Rendering:** `description | main | action` with 2px light grey dividers; the number in `--slate-600` (#767676, 4.5:1) below 1024px and `--slate-500` (#949494, 3:1 for its 24px large text) from 1024px; `--slate-700` on the grey background, `--slate-500` on dark ones.
-- **Responsive:** titles 1.125rem, 1.375rem from 641px, 1.5rem from 1024px; columns 2 : 3 : auto from 641px, 476 : 695 : auto from 1024px.
+- **Responsive:** titles in the global Heading 3 (`--heading-3-*`: 1.5rem, 1.75rem from 641px, medium); columns 2 : 3 : auto from 641px, 476 : 695 : auto from 1024px.
 - **Accessibility:** diagonal arrow link "Explore {title}" (the trademark sign isn't part of the name).
 - **Data layer:** clicks `interaction: link`.
 
@@ -710,9 +710,9 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Mobile (640px and below) | Heading 1.25rem regular, eyebrow 0.75rem grey; row titles 1.125rem medium; call to action wraps below the heading when it doesn't fit; Variation 1: number and title above the description, arrow on the right; Variation 2: description, title and button stacked; Variation 3: description above number and title, arrow on the right | No images; SVG arrow masks | Numbers shown with Show and Show on mobile only |
-| Tablet (641–1023px) | Heading 1.375rem, row titles 1.375rem; rows side by side: `main description action` (Variation 1) or `description main action` (Variations 2 and 3, title right-aligned) | — | Show on mobile only hides the numbers |
-| Desktop (1024px and wider) | Heading 1.75rem, row titles 1.5rem in every variation; Variation 3 in 476 : 695 : auto columns | — | Hover on a row (any width) moves its title and description in by 0.5rem and turns the plain arrow diagonal (-45 degrees); the variations keep their own arrow colour on hover, keyboard focus turns it brand coloured |
+| Mobile (640px and below) | Heading and row titles in the global Heading 3 (1.5rem medium), eyebrow in the label style (0.75rem grey), descriptions in the body style; spacing from the global collection-section tokens (`--page-block-padding`, `--section-header-content-gap`, `--collection-section-item-gap`, `--page-gutter`); call to action wraps below the heading when it doesn't fit; Variation 1: number and title above the description, arrow on the right; Variation 2: description, title and button stacked; Variation 3: description above number and title, arrow on the right | No images; SVG arrow masks | Numbers shown with Show and Show on mobile only |
+| Tablet (641–1023px) | Heading and row titles 1.75rem (Heading 3); the heading stays above the list with Heading position Beside; rows side by side: `main description action` (Variation 1) or `description main action` (Variations 2 and 3, title right-aligned) | — | Show on mobile only hides the numbers |
+| Desktop (1024px and wider) | Heading and row titles 1.75rem (Heading 3) in every variation; Heading position Beside puts the header in a column next to the list; Variation 3 in 476 : 695 : auto columns | — | Hover on a row (any width) moves its title and description in by 0.5rem and turns the plain arrow diagonal (-45 degrees); the variations keep their own arrow colour on hover, keyboard focus turns it brand coloured |
 
 ## For Developers
 

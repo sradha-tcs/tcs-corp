@@ -26529,7 +26529,7 @@
         "valueType": "string",
         "name": "headerPosition",
         "label": "Heading position",
-        "description": "Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 768px wide (above it on smaller screens), with a larger statement-style heading.",
+        "description": "Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 1024px wide; above the list on tablet and mobile.",
         "value": "",
         "options": [
           {
