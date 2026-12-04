@@ -30,8 +30,9 @@ export const MAX_PROMPT_LENGTH = 2000;
 export const MAX_CONVERSATION_TURNS = 20;
 export const CONTEXT_WINDOW_TURNS = 7;
 
-/** the site pages an answer shows: in the related list and as More from TCS cards */
+/** the site pages an answer shows: in the related list, and in the More from TCS carousel */
 export const RELATED_LIMIT = 4;
+export const CARDS_LIMIT = 8;
 
 /** ms the Copy button shows Copied */
 export const COPIED_DURATION = 1800;

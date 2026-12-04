@@ -9,7 +9,7 @@
     2. New conversation (in the header) and the note above the bar
     3. A turn: the question, the answer status, the answer (prose)
     4. The actions: related items, thumbs up / down, copy, regenerate
-    5. Related website content (sources): the arrow shows on hover and focus
+    5. Related website content (sources): the arrow turns diagonal on hover and focus
     6. More from TCS (the support rail of cards)
     7. Where next? (refinements), the starters, error and stopped
     8. Phones (up to 640px)
@@ -83,15 +83,21 @@
   margin: 0 auto;
 }
 
-/* the answer fades out behind the floating bar (below the header, 20, and its Canvas row) */
+/* the answer fades out behind the bar: white from the bar down, the text above it softly
+   faded (below the header, 20, and its Canvas row) */
 .canvas-page main::after {
   content: '';
   position: fixed;
   inset: auto 0 0;
   z-index: 10;
-  height: 9rem;
-  background: linear-gradient(0deg, var(--color-bg-default) 35%, rgb(255 255 255 / 0%));
+  height: 14rem;
+  background: linear-gradient(0deg, var(--color-bg-default) 30%, rgb(255 255 255 / 85%) 55%, rgb(255 255 255 / 0%));
   pointer-events: none;
+}
+
+/* the bar is opaque white here (its glass would show the answer through it) */
+.canvas-page .conversation-canvas {
+  --conversation-canvas-surface: var(--white-1000);
 }
 
 /* the icons: a mask in the text colour (canvas-page.js icon) */
@@ -388,23 +394,23 @@
 }
 
 /* ==========================================================================
-   5. Related website content (sources): links between two lines; on hover and keyboard focus a
-      row turns grey and its arrow in a circle shows, turned up right
+   5. Related website content (sources): links between two lines, each with an arrow in a
+      circle; on hover and keyboard focus the row turns grey and its arrow turns diagonal
    ========================================================================== */
 
 .canvas-conversation .canvas-sources {
-  margin-top: var(--space-400);
+  margin-top: var(--space-600);
   border-block: var(--border-width-100) solid var(--color-border-default);
-  padding: var(--space-400) 0;
-  font-size: var(--body-font-size-s);
-  line-height: var(--body-small-line-height);
+  padding: var(--space-800) 0 var(--space-1000);
+  font-size: var(--canvas-body-size);
+  line-height: 1.5;
 }
 
 .canvas-conversation .canvas-sources-title {
-  margin: 0 0 var(--space-200);
-  font-size: var(--body-font-size-s);
+  margin: 0 0 var(--space-300);
+  font-size: var(--canvas-body-size);
   font-weight: var(--font-weight-medium);
-  line-height: var(--body-small-line-height);
+  line-height: 1.5;
 }
 
 .canvas-conversation .canvas-sources-list {
@@ -413,7 +419,6 @@
 }
 
 .canvas-conversation .canvas-sources-row {
-  margin: var(--space-200) 0;
   border-bottom: var(--border-width-100) solid var(--color-border-default);
 }
 
@@ -422,26 +427,26 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-400);
-  min-height: 0;
-  padding: var(--space-100) 0.625rem var(--space-100) 0;
+  min-height: 3.75rem;
+  padding: var(--space-300) var(--space-400) var(--space-300) var(--space-200);
   color: var(--color-text-default);
-  font-size: var(--body-font-size-s);
+  font-size: var(--canvas-body-size);
   font-weight: var(--font-weight-regular);
-  line-height: var(--body-small-line-height);
+  line-height: 1.5;
   text-decoration: none;
   transition: background-color 0.2s;
 }
 
 .canvas-conversation .canvas-sources-item .canvas-icon {
   box-sizing: border-box;
-  width: 1.75rem;
-  height: 1.75rem;
-  border: var(--border-width-200) solid currentcolor;
+  width: 2rem;
+  height: 2rem;
+  border: 0.0938rem solid currentcolor;
   border-radius: var(--radius-full);
   background-color: transparent;
-  opacity: 0;
+  color: var(--color-text-secondary);
   mask: none;
-  transition: opacity 0.2s, rotate 0.2s;
+  transition: color 0.2s, rotate 0.2s;
 }
 
 .canvas-conversation .canvas-sources-item .canvas-icon::before {
@@ -450,7 +455,7 @@
   width: 100%;
   height: 100%;
   background-color: currentcolor;
-  mask: var(--canvas-icon) center / 0.875rem no-repeat;
+  mask: var(--canvas-icon) center / 1rem no-repeat;
 }
 
 .canvas-conversation .canvas-sources-item:is(:hover, :focus-visible) {
@@ -458,7 +463,8 @@
 }
 
 .canvas-conversation .canvas-sources-item:is(:hover, :focus-visible) .canvas-icon {
-  opacity: 1;
+  border-width: var(--border-width-200);
+  color: var(--color-text-default);
   rotate: -45deg;
 }
 
@@ -483,7 +489,12 @@
   text-align: left;
 }
 
-/* a row that scrolls sideways below 1024px, four columns (wider than the column) from 1024px */
+/* the carousel: a row of cards scrolling sideways (snapping to the cards), four in view from
+   1024px (wider than the column); Previous and Next on the row, on hover and focus */
+.canvas-conversation .canvas-carousel {
+  position: relative;
+}
+
 .canvas-conversation .canvas-support-rail {
   display: grid;
   grid-auto-columns: minmax(15rem, 78%);
@@ -494,6 +505,7 @@
   overflow-x: auto;
   list-style: none;
   scroll-snap-type: x mandatory;
+  scrollbar-width: none;
   opacity: 0;
   transform: translateY(1rem);
   transition: opacity 0.6s ease, transform 0.6s ease;
@@ -531,29 +543,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-/* the arrow button on the image: shows on hover and focus */
-.canvas-conversation .canvas-card .canvas-card-media .canvas-icon {
-  position: absolute;
-  right: var(--space-400);
-  bottom: var(--space-400);
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: var(--radius-full);
-  background-color: var(--white-1000);
-  opacity: 0;
-  mask: none;
-  transition: opacity 0.2s;
-}
-
-.canvas-conversation .canvas-card .canvas-card-media .canvas-icon::before {
-  content: '';
-  display: block;
-  width: 100%;
-  height: 100%;
-  background-color: var(--black-1000);
-  mask: var(--canvas-icon) center / 1.5rem no-repeat;
 }
 
 .canvas-conversation .canvas-card-meta {
@@ -606,14 +595,62 @@
   -webkit-line-clamp: 4;
 }
 
-.canvas-conversation .canvas-card-link:is(:hover, :focus-visible) .canvas-card-media .canvas-icon {
-  opacity: 1;
-}
-
 .canvas-conversation .canvas-card-link:is(:hover, :focus-visible) .canvas-card-title {
   color: var(--link-color);
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.canvas-conversation .canvas-support-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Previous (white) and Next (blue): round 3.5rem buttons over the row, shown on hover and focus
+   (always on touch screens); each hidden where there is nothing more to see */
+.canvas-conversation .canvas-carousel-button.button.icon-button {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 3.5rem;
+  height: 3.5rem;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  box-shadow: var(--shadow-400);
+  opacity: 0;
+  translate: 0 -50%;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.canvas-conversation .canvas-carousel-button.button.icon-button::after {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.canvas-conversation .canvas-carousel-previous.button.icon-button {
+  left: var(--space-400);
+  background-color: var(--white-1000);
+  color: var(--black-1000);
+}
+
+.canvas-conversation .canvas-carousel-next.button.icon-button {
+  right: var(--space-400);
+  background-color: var(--brand-400);
+  color: var(--white-1000);
+}
+
+.canvas-conversation .canvas-carousel-button[hidden] {
+  display: none;
+}
+
+.canvas-conversation .canvas-carousel:is(:hover, :focus-within) .canvas-carousel-button {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .canvas-conversation .canvas-carousel-button.button.icon-button {
+    opacity: 1;
+  }
 }
 
 @media (width >= 641px) {
@@ -623,13 +660,13 @@
 }
 
 @media (width >= 1024px) {
-  .canvas-conversation .canvas-support-rail {
-    grid-auto-columns: auto;
-    grid-auto-flow: row;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    overflow: visible;
+  .canvas-conversation .canvas-carousel {
     width: min(100vw - 2 * var(--page-gutter), 98rem);
     margin-inline: calc(50% - min(50vw - var(--page-gutter), 49rem));
+  }
+
+  .canvas-conversation .canvas-support-rail {
+    grid-auto-columns: calc((100% - 3 * var(--space-800)) / 4);
   }
 }
 
@@ -658,12 +695,45 @@
   list-style: none;
 }
 
+/* the pill's own surface is a layer (::after) above its glow (::before), both inside the pill
+   (isolation), so the glow shows round it and not through it */
 .canvas-conversation .canvas-pill.tag-filter {
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   max-width: 100%;
+  background: transparent;
   white-space: normal;
   text-align: left;
   cursor: pointer;
+}
+
+.canvas-conversation .canvas-pill.tag-filter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--white-1000);
+}
+
+/* hover and keyboard focus: the Canvas glow, blue and yellow comets turning round the pill */
+.canvas-conversation .canvas-pill.tag-filter::before {
+  content: '';
+  position: absolute;
+  inset: -1rem;
+  z-index: -2;
+  border-radius: inherit;
+  background: conic-gradient(from var(--canvas-glow-angle), transparent 0deg, rgb(245 166 35 / 35%) 60deg, rgb(0 118 223 / 35%) 115deg, transparent 125deg, transparent 180deg, rgb(245 166 35 / 35%) 240deg, rgb(0 118 223 / 35%) 295deg, transparent 305deg);
+  filter: blur(1.25rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.canvas-conversation .canvas-pill.tag-filter:is(:hover, :focus-visible):not(:disabled)::before {
+  opacity: 1;
+  animation: canvas-glow-cycle 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .canvas-conversation .canvas-pill-label {
@@ -811,7 +881,12 @@
   }
 
   .canvas-conversation .canvas-sources-item .canvas-icon,
-  .canvas-conversation .canvas-card .canvas-card-media .canvas-icon {
+  .canvas-conversation .canvas-carousel-button,
+  .canvas-conversation .canvas-pill.tag-filter::before {
     transition: none;
+  }
+
+  .canvas-conversation .canvas-pill.tag-filter:is(:hover, :focus-visible)::before {
+    animation: none;
   }
 }

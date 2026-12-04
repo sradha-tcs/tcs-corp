@@ -21,7 +21,8 @@ import { getPlaceholders } from '../../utils/placeholders.js';
 import { getPages } from '../../utils/query-index.js';
 import { indexRoot, pageLink } from '../../utils/site.js';
 import {
-  CANVAS_PAGE_CLASS, COPIED_DURATION, MAX_CONVERSATION_TURNS, PROMPT_PARAM, STORAGE_KEY,
+  CANVAS_PAGE_CLASS, CARDS_LIMIT, COPIED_DURATION, MAX_CONVERSATION_TURNS, PROMPT_PARAM,
+  RELATED_LIMIT, STORAGE_KEY,
 } from './canvas-config.js';
 import {
   contextMessages, pageImage, relatedPages, revealTiming, validatePrompt,
@@ -117,7 +118,8 @@ const pageSummary = (page) => ({
 async function findRelated(question, keywords) {
   try {
     const pages = await getPages();
-    return relatedPages(question, pages, { keywords, root: indexRoot() }).map(pageSummary);
+    return relatedPages(question, pages, { keywords, root: indexRoot(), limit: CARDS_LIMIT })
+      .map(pageSummary);
   } catch {
     return [];
   }
@@ -147,7 +149,7 @@ function buildRelatedList(turn, level) {
   title.id = `${section.id}-title`;
   section.setAttribute('aria-labelledby', title.id);
   const list = el('ul', 'canvas-sources-list');
-  turn.related.forEach((page) => {
+  turn.related.slice(0, RELATED_LIMIT).forEach((page) => {
     const li = el('li', 'canvas-sources-row');
     const link = el('a', 'canvas-sources-item');
     link.href = pageLink(page.path);
@@ -158,6 +160,48 @@ function buildRelatedList(turn, level) {
   });
   section.append(title, list);
   return section;
+}
+
+/**
+ * The More from TCS carousel: the rail scrolls sideways (snapping to the cards); Previous and
+ * Next show on hover and focus (always on touch screens), one card at a time, each only where
+ * there is more to see.
+ */
+function buildCarousel(rail) {
+  const carousel = el('div', 'canvas-carousel');
+  const step = (direction) => {
+    const card = rail.querySelector('.canvas-card');
+    const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+    rail.scrollBy({
+      left: direction * ((card?.offsetWidth || rail.clientWidth) + gap),
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
+  };
+  const button = (direction, label, iconName, type) => {
+    const control = createIconButton({
+      label, icon: iconName, type, className: `canvas-carousel-button canvas-carousel-${direction < 0 ? 'previous' : 'next'}`, onClick: () => step(direction),
+    });
+    control.setAttribute('aria-controls', rail.id);
+    return control;
+  };
+  const previous = button(-1, state.t('canvasPrevious', 'Previous'), 'arrow-left', 'secondary');
+  const next = button(1, state.t('canvasNext', 'Next'), 'arrow-right', 'primary');
+  // where the rail is: at its start no Previous, at its end no Next (read in a frame, on scroll)
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const end = rail.scrollWidth - rail.clientWidth;
+    previous.hidden = rail.scrollLeft <= 1;
+    next.hidden = rail.scrollLeft >= end - 1;
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  rail.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  // the cards' images change the rail's width as they load
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(rail);
+  schedule();
+  carousel.append(rail, previous, next);
+  return carousel;
 }
 
 /** More from TCS: the related pages as cards (an image card, or a text card without an image) */
@@ -179,7 +223,7 @@ function buildCards(turn, level) {
     if (page.image) {
       const media = el('span', 'canvas-card-media');
       const sizes = [{ media: '(min-width: 641px)', width: '750' }, { width: '600' }];
-      media.append(createOptimizedPicture(page.image, page.imageAlt, false, sizes), icon('arrow-right'));
+      media.append(createOptimizedPicture(page.image, page.imageAlt, false, sizes));
       link.append(media);
       if (meta.childElementCount) link.append(meta);
       link.append(cardTitle);
@@ -191,7 +235,8 @@ function buildCards(turn, level) {
     li.append(link);
     list.append(li);
   });
-  section.append(title, list);
+  list.id = `canvas-support-rail-${turn.id}`;
+  section.append(title, buildCarousel(list));
   // the rail rises in once it comes into view (at once without IntersectionObserver)
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
@@ -211,7 +256,8 @@ function buildActions(turn, index, body, related, live) {
   if (related) {
     const toggle = el('button', 'canvas-related-toggle');
     toggle.type = 'button';
-    toggle.append(icon('book-open'), el('span', '', t('canvasRelatedCount', '{count} related items', { count: turn.related.length })));
+    const count = Math.min(turn.related.length, RELATED_LIMIT);
+    toggle.append(icon('book-open'), el('span', '', t('canvasRelatedCount', '{count} related items', { count })));
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', related.id);
     toggle.dataset.cmpInteraction = 'canvas-related-toggle';

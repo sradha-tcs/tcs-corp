@@ -28,7 +28,7 @@ document.addEventListener('conversation-canvas:answer', (event) => {
 
 | File | Purpose |
 | --- | --- |
-| `/canvas.html` | The page: head (CSP, robots noindex, the context script), header, `main` with one section holding `#canvas-conversation`, footer |
+| `/canvas.html` | The page: head (CSP, robots noindex, `hide-footer`: no footer, the context script), header, `main` with one section holding `#canvas-conversation` |
 | `canvas-page.js` | The conversation: turns, thinking, streaming, actions, related list, More from TCS cards, Where next?, New conversation, storage, the bars' events |
 | `canvas-model.js` | `askModel` (a connected model through `conversation-canvas:answer`, else the dummy), `loadAnswers` |
 | `canvas-response.js` | Pure, unit tested: `validatePrompt`, `contextMessages`, `detectTopic`, `refinementsFor`, `answerFor` (the dummy model), `relatedPages`, `pageImage`, `wordsOf`, `revealTiming` |
@@ -45,15 +45,15 @@ document.addEventListener('conversation-canvas:answer', (event) => {
 - **Generating:** while an answer is pending a blue and yellow glow turns round the window's edges (`body.canvas-page-generating`, 12s; still for reduced motion).
 - **Layout** (after the Canvas reference stylesheet, on the site tokens): a 700px column inside the page gutter (the More from TCS cards wider, four columns from 1024px), turns 7rem apart (4.5rem on phones), 40px action controls on the light grey surface, the design's Pill (`.tag.tag-filter`) for Where next? and the starters.
 - **Actions:** *N related items* (book icon; a disclosure, `aria-expanded` / `aria-controls`, opening the related list), Helpful / Not helpful (one pill, `aria-pressed`; nothing is sent; a thumbs down makes the next answer offer "Speak to an expert" first), Copy response, Regenerate response. A status for screen readers announces generating, ready, stopped, copied and feedback.
-- **Related website content:** the pages as a list between two lines; on hover and keyboard focus a row turns grey and its arrow in a circle appears, turned up right.
-- **More from TCS:** the same pages as cards, rising in when the rail comes into view: image (16:9), meta (eyebrow / category / content type | reading time), title (3 lines), description (3 lines); a page without an image of its own is a text card (meta and title on a soft blue panel). Hover and focus: the title underlined in blue, an arrow button on the image. Four columns from 1024px (wider than the text column), a sideways row below.
-- **Where next?:** up to 4 follow-up questions as outlined pills at the right; disabled while an answer is pending.
+- **Related website content:** the first 4 pages as a list between two lines, each with an arrow in a circle; on hover and keyboard focus the row turns grey and its arrow turns diagonal (up right).
+- **More from TCS:** a carousel of up to 8 pages (the list's and more), rising in when it comes into view; it scrolls sideways (snapping to the cards, four in view from 1024px), and Previous (white) and Next (blue) show on hover and keyboard focus (always on touch screens), one card at a time, each hidden where there is nothing more to see. The cards: image (16:9), meta (eyebrow / category / content type | reading time), title (3 lines), description (3 lines); a page without an image of its own is a text card (meta and title on a soft blue panel). Hover and focus: the title underlined in blue.
+- **Where next?:** up to 4 follow-up questions as outlined pills at the right; on hover and keyboard focus the Canvas glow (blue and yellow comets) turns round the pill; disabled while an answer is pending.
 - **New conversation** sits in the header between the logos (its label hidden below 641px, the plus icon keeps the name); it stops an answer and empties the conversation.
-- **The bar:** "Ask a follow-up" (no rotating prompts), the note "AI responses may be incomplete." above the floating bar, Stop while an answer is pending; the answer fades out behind the floating bar.
+- **The bar:** "Ask a follow-up" (no rotating prompts), opaque white here, the note "AI responses may be incomplete." above it, Stop while an answer is pending; the answer fades out behind it (white from the bar down). No footer: the conversation ends with the bar.
 
 ## Placeholders (optional, English fallbacks in the code)
 
-`canvasEmptyTitle`, `canvasStarter1`–`canvasStarter4`, `canvasSource`, `canvasGenerating`, `canvasAnswered`, `canvasError`, `canvasStopped`, `canvasRetry`, `canvasRelatedCount` (`{count} related items`), `canvasRelatedTitle`, `canvasMoreFrom`, `canvasWhereNext`, `canvasFeedback`, `canvasHelpful`, `canvasNotHelpful`, `canvasThanks`, `canvasCopy`, `canvasCopied`, `canvasCopyFailed`, `canvasRegenerate`, `canvasNewConversation`; in the bar: `canvasFollowUp`, `canvasDisclaimer`, `canvasStop`.
+`canvasEmptyTitle`, `canvasStarter1`–`canvasStarter4`, `canvasSource`, `canvasGenerating`, `canvasAnswered`, `canvasError`, `canvasStopped`, `canvasRetry`, `canvasRelatedCount` (`{count} related items`), `canvasRelatedTitle`, `canvasMoreFrom`, `canvasPrevious`, `canvasNext`, `canvasWhereNext`, `canvasFeedback`, `canvasHelpful`, `canvasNotHelpful`, `canvasThanks`, `canvasCopy`, `canvasCopied`, `canvasCopyFailed`, `canvasRegenerate`, `canvasNewConversation`; in the bar: `canvasFollowUp`, `canvasDisclaimer`, `canvasStop`.
 
 ## Data layer
 
