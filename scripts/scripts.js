@@ -179,8 +179,6 @@ function applySectionBlockOptions(section, block) {
  * @param {Element} container The main element, or the parent of re-rendered sections
  */
 function buildCarouselSections(container) {
-  // Style: Default (gen-carousel-section) or Sticky Scroll Teaser (gen-carousel-sticky-scroll,
-  // the block class sticky-scroll)
   container.querySelectorAll(':scope > .section.gen-carousel-section, :scope > .section.gen-carousel-sticky-scroll').forEach((section) => {
     if (section.querySelector(':scope > .gen-carousel-wrapper')) return;
     const carousel = document.createElement('div');
