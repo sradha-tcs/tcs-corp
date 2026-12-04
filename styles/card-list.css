@@ -1867,7 +1867,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * - solid Card colours: the call to action is hidden until hover or keyboard focus, then fades in
  *   and slides up 0.75rem (12px, 300ms ease); eyebrow, title and description don't change
  * - Image background (Card colour Image): the description and the call to action are hidden until
- *   hover or focus; the image zooms in (1.04) under a 10% dark scrim
+ *   hover or focus (the description then at 0.78 opacity, below); the image zooms in 2.5%
+ *   (1.025, 400ms ease, as image cards) under a 10% dark scrim
  * Only on devices that hover (a mouse or trackpad; touch screens show everything), never in
  * Universal Editor edit mode (authors see and edit every part), no slide or zoom for reduced
  * motion; opacity and transform only, so the layout doesn't move and screen readers read it all.
@@ -1896,13 +1897,15 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
     transition: opacity var(--list-hover-duration) ease, transform var(--list-hover-duration) ease;
   }
 
+  /* shown: fully, apart from the description of Image background panels (0.78, below) */
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal:is(:hover, :focus-within) :is(.list-card-action, .list-card-description) {
-    opacity: 1;
+    opacity: var(--list-description-opacity, 1);
     transform: none;
   }
 
+  /* the image zoom as image cards': 400ms ease (the scale below) */
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media img {
-    transition: transform var(--list-hover-duration) ease;
+    transition: transform 400ms ease;
   }
 
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media::after {
@@ -1922,7 +1925,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 /* the image zoom only without reduced motion */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image:is(:hover, :focus-within) > .list-card-media img {
-    transform: scale(1.04);
+    transform: scale(1.025);
   }
 }
 
@@ -1938,10 +1941,15 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * Image background panel cards (Card colour Image): the description and the Explore call to
  * action (its text and arrow) are #0c0c0d (--black-1000) at rest and on hover, with or without
  * the Card hover effect; the title keeps the card's text colour; a List Item's Description colour
- * wins (the author colours below)
+ * wins (the author colours below). The description is shown at 0.78 opacity (Figma: 78% black),
+ * whenever it is visible: always without the Card hover effect, on hover or focus with Reveal on
+ * hover; an author's Description colour (White, #CDCDCD) too
  */
 .card-list .list-card-panel.theme-image .list-card-description {
+  --list-description-opacity: 0.78;
+
   color: var(--black-1000);
+  opacity: var(--list-description-opacity);
 }
 
 .card-list .list-card-panel.theme-image .list-card-action .button.tertiary {
