@@ -52,7 +52,7 @@ const LEGACY_ROUND = 'round';
 // a Round CTA's label must fit the 6rem circle (no word broken): a longer one stays a pill
 const ROUND_MAX_WORD = 12;
 const ROUND_MAX_LABEL = 24;
-const IMAGE_BREAKPOINTS = [{ media: '(min-width: 900px)', width: '1200' }, { width: '750' }];
+const IMAGE_BREAKPOINTS = [{ media: '(min-width: 768px)', width: '1200' }, { width: '750' }];
 // Title Font (Desktop / Tablet / Mobile): the title's size per width, as a heading of that
 // level (classes title-desktop-h1 ... title-mobile-h6); the title stays the page's H1
 const TITLE_FONT_WIDTHS = {

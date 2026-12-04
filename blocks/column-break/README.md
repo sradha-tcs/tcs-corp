@@ -239,7 +239,7 @@ B = Its components
 | A | Column name | Contact details | Second column | Label "Contact details" |
 | B | Components | Title, Text | Its content | Shown in column 2 |
 
-Author action: add a Column Break after the first column's content, then its components. Expected preview and published result: two columns (side by side from the container's breakpoint, 900px by default). Common mistake: a component dragged above the second Column Break ends in the first column; resolution: check the tree order.
+Author action: add a Column Break after the first column's content, then its components. Expected preview and published result: two columns (side by side from the container's breakpoint, 768px by default). Common mistake: a component dragged above the second Column Break ends in the first column; resolution: check the tree order.
 
 ### Authoring Step 4: Column options
 
@@ -279,7 +279,7 @@ The Columns Container's Layout (Columns per row, Gap, Vertical alignment, Side b
 
 ### In a tab of a Tabs Container
 
-After a [Tab](../tab/README.md), Column Breaks lay the tab's content out in columns with the Tab's Columns per row; content between the Tab and the first Column Break stays above the columns. Gap medium, top alignment, side by side from 900px.
+After a [Tab](../tab/README.md), Column Breaks lay the tab's content out in columns with the Tab's Columns per row; content between the Tab and the first Column Break stays above the columns. Gap medium, top alignment, side by side from 768px.
 
 ```text
 [Screenshot Placeholder]

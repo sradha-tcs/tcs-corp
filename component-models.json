@@ -398,7 +398,7 @@
         "name": "textWidthMobile",
         "label": "Text width (mobile)",
         "value": "",
-        "description": "Below 600px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
+        "description": "Up to 640px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
         "options": [
           {
             "name": "Full (100%)",
@@ -428,7 +428,7 @@
         "name": "textWidthTablet",
         "label": "Text width (tablet)",
         "value": "",
-        "description": "From 600px to 1199px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
+        "description": "From 641px to 1023px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
         "options": [
           {
             "name": "Full (100%)",
@@ -458,7 +458,7 @@
         "name": "textWidthDesktop",
         "label": "Text width (desktop)",
         "value": "",
-        "description": "From 1200px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
+        "description": "From 1024px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
         "options": [
           {
             "name": "Full (100%)",
@@ -539,14 +539,15 @@
     "fields": [
       {
         "component": "tab",
-        "name": "styleTab",
-        "label": "Style"
+        "name": "displayTab",
+        "label": "Display"
       },
       {
         "component": "select",
         "valueType": "string",
-        "name": "classes_accordionicon",
+        "name": "classes_icontype",
         "label": "Accordion Icon",
+        "description": "The icon at the end of each item's label: a chevron, or a circled plus that turns into a minus when the item is open.",
         "value": "",
         "options": [
           {
@@ -557,8 +558,7 @@
             "name": "Plus / Minus",
             "value": "icon-plus-minus"
           }
-        ],
-        "description": "The icon at the right of each summary: a chevron that turns when the item opens, or a circled plus that becomes a minus."
+        ]
       },
       {
         "component": "tab",
@@ -2914,6 +2914,10 @@
             "value": "image"
           },
           {
+            "name": "Half image",
+            "value": "half-image"
+          },
+          {
             "name": "Panel",
             "value": "panel"
           },
@@ -3048,6 +3052,32 @@
           }
         ],
         "description": "Panel, report and statistic cards.",
+        "condition": {
+          "===": [
+            {
+              "var": "displayAsTeaser"
+            },
+            true
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "hoverEffect",
+        "label": "Card hover effect",
+        "value": "none",
+        "options": [
+          {
+            "name": "None",
+            "value": "none"
+          },
+          {
+            "name": "Reveal on hover",
+            "value": "reveal"
+          }
+        ],
+        "description": "Panel cards only. Reveal on hover: the call to action (and on an Image background Card colour the description) appears when a visitor points at or tabs to the card; on touch screens and in the editor everything stays visible. A List Item can set its own.",
         "condition": {
           "===": [
             {
@@ -3209,7 +3239,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on desktop (1200px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on desktop (1024px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -3336,7 +3366,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on tablet (600 to 1199px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on tablet (641 to 1023px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -3463,7 +3493,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on mobile (up to 599px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on mobile (up to 640px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -5215,6 +5245,10 @@
             "value": "image"
           },
           {
+            "name": "Half image",
+            "value": "half-image"
+          },
+          {
             "name": "Panel",
             "value": "panel"
           },
@@ -6084,15 +6118,15 @@
         "value": "desktop",
         "options": [
           {
-            "name": "Tablet (600px)",
+            "name": "Tablet (641px)",
             "value": "tablet"
           },
           {
-            "name": "Desktop (900px)",
+            "name": "Large tablet (768px)",
             "value": "desktop"
           },
           {
-            "name": "Large desktop (1200px)",
+            "name": "Desktop (1024px)",
             "value": "large"
           }
         ],
@@ -11114,7 +11148,7 @@
         "component": "aem-content",
         "name": "bgImage",
         "label": "Background Image",
-        "description": "The image beside the form from 992px (the section's background). Empty: uses ambient gradient glow."
+        "description": "The image beside the form from 768px (the section's background). Empty: uses ambient gradient glow."
       },
       {
         "component": "aem-content",
@@ -14333,6 +14367,10 @@
           {
             "name": "Charcoal Black 40 (deep charcoal)",
             "value": "bg-charcoal-40"
+          },
+          {
+            "name": "Brand blue (#216AC3)",
+            "value": "bg-brand"
           }
         ],
         "description": "Default: light, the image under a white overlay. Light, no overlay: the image as is (e.g. a light gradient) with dark text. The dark options put white text over a navy, black or charcoal overlay."
@@ -16145,6 +16183,837 @@
     ]
   },
   {
+    "id": "image-block",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "reference",
+        "name": "image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "name": "imageAlt",
+        "label": "Alt Text",
+        "description": "Describe the image; leave empty only for decorative images."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "decorative",
+        "label": "Decorative image",
+        "value": false,
+        "description": "The image adds nothing to the text around it: screen readers skip it (empty alt text) and it isn't linked, as the core Image component's decorative option."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "caption",
+        "label": "Caption",
+        "description": "Shown below the image and tied to it for screen readers (optional)."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "Link",
+        "description": "Makes the image a link, as the core Image component's Link (optional; not with a decorative image)."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "openInNewTab",
+        "label": "Open in a new tab",
+        "value": false,
+        "description": "Opens the link in a new tab; screen readers are told so."
+      },
+      {
+        "component": "tab",
+        "name": "styleTab",
+        "label": "Style"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_imageratio",
+        "label": "Aspect ratio",
+        "value": "",
+        "description": "Crops the image to a ratio; Original keeps the image's own.",
+        "options": [
+          {
+            "name": "Original",
+            "value": ""
+          },
+          {
+            "name": "16:9",
+            "value": "ratio-16-9"
+          },
+          {
+            "name": "4:3",
+            "value": "ratio-4-3"
+          },
+          {
+            "name": "3:2",
+            "value": "ratio-3-2"
+          },
+          {
+            "name": "1:1",
+            "value": "ratio-1-1"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_imagefit",
+        "label": "Fit",
+        "value": "",
+        "description": "With an aspect ratio: crop to fill it, or show the whole image inside it.",
+        "options": [
+          {
+            "name": "Cover (crop)",
+            "value": ""
+          },
+          {
+            "name": "Contain (whole image)",
+            "value": "fit-contain"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_imagecorners",
+        "label": "Corners",
+        "value": "",
+        "description": "Rounded uses the site's image radius.",
+        "options": [
+          {
+            "name": "Square",
+            "value": ""
+          },
+          {
+            "name": "Rounded",
+            "value": "corners-rounded"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "loadFirst",
+        "label": "Load first",
+        "value": false,
+        "description": "For an image on the first screen that isn't the first image of the page: loaded at once with high priority (the core Image component's lazy loading, turned off). Leave off for other images."
+      },
+      {
+        "component": "tab",
+        "name": "additionalTab",
+        "label": "Additional"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "classes_anchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
+          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+        }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_hideblock",
+        "label": "Hide block",
+        "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animation",
+        "label": "Animation Type",
+        "value": "",
+        "description": "How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Fade in",
+            "value": "motion-fade-in"
+          },
+          {
+            "name": "Fade up",
+            "value": "motion-fade-up"
+          },
+          {
+            "name": "Fade down",
+            "value": "motion-fade-down"
+          },
+          {
+            "name": "Fade left",
+            "value": "motion-fade-left"
+          },
+          {
+            "name": "Fade right",
+            "value": "motion-fade-right"
+          },
+          {
+            "name": "Slide up",
+            "value": "motion-slide-up"
+          },
+          {
+            "name": "Slide down",
+            "value": "motion-slide-down"
+          },
+          {
+            "name": "Slide left",
+            "value": "motion-slide-left"
+          },
+          {
+            "name": "Slide right",
+            "value": "motion-slide-right"
+          },
+          {
+            "name": "Scale in",
+            "value": "motion-scale-in"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationspeed",
+        "label": "Motion Speed",
+        "value": "",
+        "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+        "options": [
+          {
+            "name": "Medium",
+            "value": ""
+          },
+          {
+            "name": "Fast",
+            "value": "motion-fast"
+          },
+          {
+            "name": "Slow",
+            "value": "motion-slow"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationtrigger",
+        "label": "Animation Trigger",
+        "value": "",
+        "description": "When the block's animations run. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+        "options": [
+          {
+            "name": "On Scroll / Viewport Entry",
+            "value": ""
+          },
+          {
+            "name": "On Page Load",
+            "value": "motion-on-load"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingleft",
+        "label": "Padding left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pl-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pl-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pl-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pl-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pl-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pl-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pl-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pl-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pl-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pl-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pl-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pl-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pl-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pl-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingright",
+        "label": "Padding right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingtop",
+        "label": "Padding top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingbottom",
+        "label": "Padding bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pb-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginleft",
+        "label": "Margin left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "ml-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "ml-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "ml-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "ml-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "ml-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "ml-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "ml-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "ml-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "ml-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "ml-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "ml-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "ml-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "ml-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "ml-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginright",
+        "label": "Margin right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_margintop",
+        "label": "Margin top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginbottom",
+        "label": "Margin bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mb-3000"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "image-collage",
     "fields": [
       {
@@ -16456,7 +17325,7 @@
             "value": "text-large"
           }
         ],
-        "description": "The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
+        "description": "The description's size from 1024px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
       },
       {
         "component": "select",
@@ -16474,7 +17343,7 @@
             "value": "text-regular"
           }
         ],
-        "description": "The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop)."
+        "description": "The description's size from 641 to 1023px. Same as Desktop: the Description size (Desktop)."
       },
       {
         "component": "select",
@@ -16492,7 +17361,7 @@
             "value": "text-regular"
           }
         ],
-        "description": "The description's size below 600px. Same as Desktop: the Description size (Desktop)."
+        "description": "The description's size up to 640px. Same as Desktop: the Description size (Desktop)."
       },
       {
         "component": "select",
@@ -18445,6 +19314,10 @@
             "value": "image"
           },
           {
+            "name": "Half image",
+            "value": "half-image"
+          },
+          {
             "name": "Panel",
             "value": "panel"
           },
@@ -18579,6 +19452,32 @@
           }
         ],
         "description": "Panel, report and statistic cards.",
+        "condition": {
+          "===": [
+            {
+              "var": "displayAsTeaser"
+            },
+            true
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "hoverEffect",
+        "label": "Card hover effect",
+        "value": "none",
+        "options": [
+          {
+            "name": "None",
+            "value": "none"
+          },
+          {
+            "name": "Reveal on hover",
+            "value": "reveal"
+          }
+        ],
+        "description": "Panel cards only. Reveal on hover: the call to action (and on an Image background Card colour the description) appears when a visitor points at or tabs to the card; on touch screens and in the editor everything stays visible. A List Item can set its own.",
         "condition": {
           "===": [
             {
@@ -18837,7 +19736,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on desktop (1200px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on desktop (1024px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -18964,7 +19863,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on tablet (600 to 1199px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on tablet (641 to 1023px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -19091,7 +19990,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on mobile (up to 599px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on mobile (up to 640px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -20690,6 +21589,10 @@
             "value": "image"
           },
           {
+            "name": "Half image",
+            "value": "half-image"
+          },
+          {
             "name": "Panel",
             "value": "panel"
           },
@@ -20896,6 +21799,28 @@
         ],
         "value": "",
         "description": "For dark card colours. Default: the card style's colour."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "hoverEffect",
+        "label": "Card hover effect",
+        "value": "",
+        "options": [
+          {
+            "name": "Use the list's setting",
+            "value": ""
+          },
+          {
+            "name": "None",
+            "value": "none"
+          },
+          {
+            "name": "Reveal on hover",
+            "value": "reveal"
+          }
+        ],
+        "description": "Panel cards only. Empty (default): the List's Card hover effect. None or Reveal on hover: this card only, whatever the List's."
       }
     ]
   },
@@ -21027,7 +21952,7 @@
             "value": "3"
           }
         ],
-        "description": "Choose the number of columns from desktop width. The entries stack into one column below 900px."
+        "description": "Choose the number of columns from desktop width. The entries stack into one column below 768px."
       },
       {
         "component": "select",
@@ -23800,7 +24725,7 @@
         "valueType": "string",
         "name": "imagePosition",
         "label": "Image Position (Desktop)",
-        "description": "Side of the image on desktop (1200px and wider); the quote overlaps it.",
+        "description": "Side of the image on desktop (1024px and wider); the quote overlaps it.",
         "value": "right",
         "options": [
           {
@@ -23818,7 +24743,7 @@
         "valueType": "string",
         "name": "imagePositionMobile",
         "label": "Image Position (Mobile)",
-        "description": "Image above or below the quote on mobile and tablet (narrower than 1200px).",
+        "description": "Image above or below the quote on mobile and tablet (narrower than 1024px).",
         "value": "top",
         "options": [
           {
@@ -25138,7 +26063,7 @@
             "value": "full-bleed"
           }
         ],
-        "description": "1200px and wider"
+        "description": "1024px and wider"
       },
       {
         "component": "select",
@@ -25226,7 +26151,7 @@
             "value": "full-bleed"
           }
         ],
-        "description": "600 to 1199px"
+        "description": "641 to 1023px"
       },
       {
         "component": "select",
@@ -25314,7 +26239,7 @@
             "value": "full-bleed"
           }
         ],
-        "description": "up to 599px"
+        "description": "up to 640px"
       },
       {
         "component": "select",
@@ -30236,7 +31161,7 @@
         "name": "headerDesktopPosition",
         "label": "Desktop behavior",
         "value": "float",
-        "description": "From 1200px. Float scrolls away with the page; Sticky stays at the top.",
+        "description": "From 1024px. Float scrolls away with the page; Sticky stays at the top.",
         "options": [
           {
             "name": "Float (scrolls with the page)",
@@ -30254,7 +31179,7 @@
         "name": "headerTabletPosition",
         "label": "Tablet behavior",
         "value": "sticky",
-        "description": "From 600px to 1199px. Sticky stays at the top; Float scrolls away with the page.",
+        "description": "From 641px to 1023px. Sticky stays at the top; Float scrolls away with the page.",
         "options": [
           {
             "name": "Sticky (stays at the top)",
@@ -30272,7 +31197,7 @@
         "name": "headerMobilePosition",
         "label": "Mobile behavior",
         "value": "sticky",
-        "description": "Below 600px. Sticky stays at the top; Float scrolls away with the page.",
+        "description": "Up to 640px. Sticky stays at the top; Float scrolls away with the page.",
         "options": [
           {
             "name": "Sticky (stays at the top)",
@@ -30418,7 +31343,7 @@
             "value": "title-3.125rem"
           }
         ],
-        "description": "The title's size from 600 to 1199px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
+        "description": "The title's size from 641 to 1023px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
       },
       {
         "component": "select",
@@ -30460,7 +31385,7 @@
             "value": "title-3.125rem"
           }
         ],
-        "description": "The title's size below 600px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
+        "description": "The title's size up to 640px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
       },
       {
         "component": "boolean",
@@ -30725,7 +31650,7 @@
             "value": "bottom"
           }
         ],
-        "description": "Image & Text: the image left or right of the text (from 600px wide; above it on smaller screens), or above or below the text on every screen."
+        "description": "Image & Text: the image left or right of the text (from 641px wide; above it on smaller screens), or above or below the text on every screen."
       },
       {
         "component": "select",
@@ -30747,7 +31672,7 @@
             "value": "mobile-image-bottom"
           }
         ],
-        "description": "Image above or below the text on mobile (narrower than 600px for Image & Text, 900px for Text split). Default: as the Image position (Left and Right: above), or in the text order for Text split.",
+        "description": "Image above or below the text on mobile (up to 640px for Image & Text, narrower than 768px for Text split). Default: as the Image position (Left and Right: above), or in the text order for Text split.",
         "condition": {
           "or": [
             {
@@ -31567,6 +32492,24 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "classes_theme",
+        "label": "Theme",
+        "value": "",
+        "options": [
+          {
+            "name": "Light",
+            "value": ""
+          },
+          {
+            "name": "Dark",
+            "value": "theme-dark"
+          }
+        ],
+        "description": "Dark: the black background (an image under an 80% black overlay) with light text, links and buttons, as BG Color Dark. Light: as BG Color sets it."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "textAlignment",
         "label": "Text alignment",
         "value": "",
@@ -31911,7 +32854,7 @@
             "value": "description-2.25rem"
           }
         ],
-        "description": "The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
+        "description": "The description's size from 1024px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
       },
       {
         "component": "select",
@@ -31953,7 +32896,7 @@
             "value": "text-normal"
           },
           {
-            "name": "14px",
+            "name": "0.875rem (14px)",
             "value": "description-0.875rem"
           },
           {
@@ -31969,7 +32912,7 @@
             "value": "description-2.25rem"
           }
         ],
-        "description": "The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop)."
+        "description": "The description's size from 641 to 1023px. Same as Desktop: the Description size (Desktop)."
       },
       {
         "component": "select",
@@ -32011,7 +32954,7 @@
             "value": "text-normal"
           },
           {
-            "name": "14px",
+            "name": "0.875rem (14px)",
             "value": "description-0.875rem"
           },
           {
@@ -32027,7 +32970,7 @@
             "value": "description-2.25rem"
           }
         ],
-        "description": "The description's size below 600px. Same as Desktop: the Description size (Desktop)."
+        "description": "The description's size up to 640px. Same as Desktop: the Description size (Desktop)."
       },
       {
         "component": "select",
@@ -32137,7 +33080,7 @@
             "value": "eyebrow-size-14"
           }
         ],
-        "description": "From 1200px, and on tablet and mobile unless Eyebrow Font size (Tablet) / (Mobile) say otherwise. Default: the size of the Eyebrow Style."
+        "description": "From 1024px, and on tablet and mobile unless Eyebrow Font size (Tablet) / (Mobile) say otherwise. Default: the size of the Eyebrow Style."
       },
       {
         "component": "select",
@@ -32159,7 +33102,7 @@
             "value": "eyebrow-size-14"
           }
         ],
-        "description": "From 600 to 1199px. Same as Desktop: the Eyebrow Font size (Desktop)."
+        "description": "From 641 to 1023px. Same as Desktop: the Eyebrow Font size (Desktop)."
       },
       {
         "component": "select",
@@ -32181,7 +33124,7 @@
             "value": "eyebrow-size-14"
           }
         ],
-        "description": "Below 600px. Same as Desktop: the Eyebrow Font size (Desktop)."
+        "description": "Up to 640px. Same as Desktop: the Eyebrow Font size (Desktop)."
       },
       {
         "component": "select",
@@ -32252,23 +33195,6 @@
           "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
           "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
         }
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_theme",
-        "label": "Theme",
-        "value": "",
-        "options": [
-          {
-            "name": "Light",
-            "value": ""
-          },
-          {
-            "name": "Dark",
-            "value": "theme-dark"
-          }
-        ]
       },
       {
         "component": "boolean",
@@ -34231,6 +35157,1685 @@
         "label": "Stats Value",
         "description": "A single line, e.g. 40%.",
         "value": ""
+      }
+    ]
+  },
+  {
+    "id": "text-block",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Text",
+        "value": ""
+      },
+      {
+        "component": "tab",
+        "name": "styleTab",
+        "label": "Style"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_textsize",
+        "label": "Text size",
+        "value": "",
+        "description": "Large: the lead text size; Small: the small body size.",
+        "options": [
+          {
+            "name": "Regular",
+            "value": ""
+          },
+          {
+            "name": "Large",
+            "value": "size-large"
+          },
+          {
+            "name": "Small",
+            "value": "size-small"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_textalign",
+        "label": "Alignment",
+        "value": "",
+        "description": "Alignment of the text.",
+        "options": [
+          {
+            "name": "Left",
+            "value": ""
+          },
+          {
+            "name": "Center",
+            "value": "align-center"
+          },
+          {
+            "name": "Right",
+            "value": "align-right"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_textwidth",
+        "label": "Maximum width",
+        "value": "",
+        "description": "Limits the line length (from 768px; full width on smaller screens).",
+        "options": [
+          {
+            "name": "Full width",
+            "value": ""
+          },
+          {
+            "name": "75%",
+            "value": "width-75"
+          },
+          {
+            "name": "66%",
+            "value": "width-66"
+          },
+          {
+            "name": "50%",
+            "value": "width-50"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_textcolumns",
+        "label": "Columns",
+        "value": "",
+        "description": "Flows the text into two columns from 768px.",
+        "options": [
+          {
+            "name": "One column",
+            "value": ""
+          },
+          {
+            "name": "Two columns",
+            "value": "columns-2"
+          }
+        ]
+      },
+      {
+        "component": "tab",
+        "name": "additionalTab",
+        "label": "Additional"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "classes_anchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
+          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+        }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_hideblock",
+        "label": "Hide block",
+        "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animation",
+        "label": "Animation Type",
+        "value": "",
+        "description": "How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Fade in",
+            "value": "motion-fade-in"
+          },
+          {
+            "name": "Fade up",
+            "value": "motion-fade-up"
+          },
+          {
+            "name": "Fade down",
+            "value": "motion-fade-down"
+          },
+          {
+            "name": "Fade left",
+            "value": "motion-fade-left"
+          },
+          {
+            "name": "Fade right",
+            "value": "motion-fade-right"
+          },
+          {
+            "name": "Slide up",
+            "value": "motion-slide-up"
+          },
+          {
+            "name": "Slide down",
+            "value": "motion-slide-down"
+          },
+          {
+            "name": "Slide left",
+            "value": "motion-slide-left"
+          },
+          {
+            "name": "Slide right",
+            "value": "motion-slide-right"
+          },
+          {
+            "name": "Scale in",
+            "value": "motion-scale-in"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationspeed",
+        "label": "Motion Speed",
+        "value": "",
+        "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+        "options": [
+          {
+            "name": "Medium",
+            "value": ""
+          },
+          {
+            "name": "Fast",
+            "value": "motion-fast"
+          },
+          {
+            "name": "Slow",
+            "value": "motion-slow"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationtrigger",
+        "label": "Animation Trigger",
+        "value": "",
+        "description": "When the block's animations run. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+        "options": [
+          {
+            "name": "On Scroll / Viewport Entry",
+            "value": ""
+          },
+          {
+            "name": "On Page Load",
+            "value": "motion-on-load"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingleft",
+        "label": "Padding left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pl-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pl-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pl-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pl-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pl-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pl-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pl-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pl-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pl-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pl-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pl-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pl-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pl-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pl-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingright",
+        "label": "Padding right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingtop",
+        "label": "Padding top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingbottom",
+        "label": "Padding bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pb-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginleft",
+        "label": "Margin left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "ml-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "ml-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "ml-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "ml-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "ml-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "ml-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "ml-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "ml-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "ml-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "ml-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "ml-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "ml-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "ml-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "ml-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginright",
+        "label": "Margin right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_margintop",
+        "label": "Margin top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginbottom",
+        "label": "Margin bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mb-3000"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "title-block",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "select",
+        "name": "titleType",
+        "label": "Title Type",
+        "options": [
+          {
+            "name": "h1",
+            "value": "h1"
+          },
+          {
+            "name": "h2",
+            "value": "h2"
+          },
+          {
+            "name": "h3",
+            "value": "h3"
+          },
+          {
+            "name": "h4",
+            "value": "h4"
+          },
+          {
+            "name": "h5",
+            "value": "h5"
+          },
+          {
+            "name": "h6",
+            "value": "h6"
+          }
+        ],
+        "value": "h2",
+        "description": "One H1 per page (usually the Page Header); keep the levels in order."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "description": "A short line above the title, e.g. a category (optional)."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "Link",
+        "description": "Makes the whole title a link, as the core Title component's Link (optional)."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "openInNewTab",
+        "label": "Open in a new tab",
+        "value": false,
+        "description": "Opens the link in a new tab; screen readers are told so."
+      },
+      {
+        "component": "tab",
+        "name": "styleTab",
+        "label": "Style"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_titlesize",
+        "label": "Size",
+        "value": "",
+        "description": "How large the title looks, independent of its level (Title Type keeps the heading order for screen readers).",
+        "options": [
+          {
+            "name": "Same as Title Type",
+            "value": ""
+          },
+          {
+            "name": "Display 1",
+            "value": "size-display-1"
+          },
+          {
+            "name": "Display 2",
+            "value": "size-display-2"
+          },
+          {
+            "name": "Display 3",
+            "value": "size-display-3"
+          },
+          {
+            "name": "H1 size",
+            "value": "size-h1"
+          },
+          {
+            "name": "H2 size",
+            "value": "size-h2"
+          },
+          {
+            "name": "H3 size",
+            "value": "size-h3"
+          },
+          {
+            "name": "H4 size",
+            "value": "size-h4"
+          },
+          {
+            "name": "H5 size",
+            "value": "size-h5"
+          },
+          {
+            "name": "H6 size",
+            "value": "size-h6"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_titlealign",
+        "label": "Alignment",
+        "value": "",
+        "description": "Alignment of the eyebrow and title.",
+        "options": [
+          {
+            "name": "Left",
+            "value": ""
+          },
+          {
+            "name": "Center",
+            "value": "align-center"
+          },
+          {
+            "name": "Right",
+            "value": "align-right"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_titlecolor",
+        "label": "Colour",
+        "value": "",
+        "description": "The title colour from the site tokens; it turns light on the dark backgrounds.",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Secondary",
+            "value": "color-secondary"
+          },
+          {
+            "name": "Brand",
+            "value": "color-brand"
+          }
+        ]
+      },
+      {
+        "component": "tab",
+        "name": "additionalTab",
+        "label": "Additional"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "classes_anchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
+          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+        }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_hideblock",
+        "label": "Hide block",
+        "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animation",
+        "label": "Animation Type",
+        "value": "",
+        "description": "How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Fade in",
+            "value": "motion-fade-in"
+          },
+          {
+            "name": "Fade up",
+            "value": "motion-fade-up"
+          },
+          {
+            "name": "Fade down",
+            "value": "motion-fade-down"
+          },
+          {
+            "name": "Fade left",
+            "value": "motion-fade-left"
+          },
+          {
+            "name": "Fade right",
+            "value": "motion-fade-right"
+          },
+          {
+            "name": "Slide up",
+            "value": "motion-slide-up"
+          },
+          {
+            "name": "Slide down",
+            "value": "motion-slide-down"
+          },
+          {
+            "name": "Slide left",
+            "value": "motion-slide-left"
+          },
+          {
+            "name": "Slide right",
+            "value": "motion-slide-right"
+          },
+          {
+            "name": "Scale in",
+            "value": "motion-scale-in"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationspeed",
+        "label": "Motion Speed",
+        "value": "",
+        "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+        "options": [
+          {
+            "name": "Medium",
+            "value": ""
+          },
+          {
+            "name": "Fast",
+            "value": "motion-fast"
+          },
+          {
+            "name": "Slow",
+            "value": "motion-slow"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationtrigger",
+        "label": "Animation Trigger",
+        "value": "",
+        "description": "When the block's animations run. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+        "options": [
+          {
+            "name": "On Scroll / Viewport Entry",
+            "value": ""
+          },
+          {
+            "name": "On Page Load",
+            "value": "motion-on-load"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingleft",
+        "label": "Padding left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pl-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pl-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pl-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pl-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pl-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pl-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pl-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pl-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pl-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pl-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pl-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pl-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pl-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pl-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingright",
+        "label": "Padding right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingtop",
+        "label": "Padding top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingbottom",
+        "label": "Padding bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pb-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginleft",
+        "label": "Margin left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "ml-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "ml-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "ml-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "ml-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "ml-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "ml-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "ml-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "ml-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "ml-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "ml-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "ml-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "ml-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "ml-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "ml-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginright",
+        "label": "Margin right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_margintop",
+        "label": "Margin top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginbottom",
+        "label": "Margin bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mb-3000"
+          }
+        ]
       }
     ]
   },

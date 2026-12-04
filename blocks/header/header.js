@@ -2,7 +2,7 @@ import { hasContent, loadFragment } from '../fragment/fragment.js';
 import { prepareMotion } from '../../decorators/motion-decorator.js';
 import { removeButtonDecoration } from '../../decorators/button-decorator.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
-import { rememberHeaderSpace } from '../../utils/header-space.js';
+import { rememberHeaderSpace, settleHeaderOverlay } from '../../utils/header-space.js';
 import { getInheritedMetadata } from '../../utils/inherited-metadata.js';
 import { resolvePagePath } from '../../utils/site.js';
 
@@ -85,6 +85,9 @@ export default async function decorate(block) {
   });
 
   const [t, fragment] = await Promise.all([getPlaceholders(), navFragment]);
+  // the nav's TCS Header has set its Header over the first block by now; without one, the
+  // first-visit guess goes back to the automatic layout (utils/header-space.js)
+  settleHeaderOverlay();
 
   block.textContent = '';
   if (!fragment) return;

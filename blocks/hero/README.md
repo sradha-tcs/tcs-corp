@@ -15,7 +15,7 @@ The Hero is the large, full-width opening banner of a page: an image or a Lottie
 
 **Business purpose.** Give key landing pages a brand-consistent first impression: one headline, supporting imagery or motion, and one or more CTAs that route visitors to the next step. As the first block of a page the Hero image is usually the Largest Contentful Paint (LCP) element, so `hero.js` loads it first.
 
-**User experience.** Visitors see a banner 46.875rem (750px) high on mobile (up to 640px) and tablet (641px to 1023px) and 56.25rem (900px) high on desktop (from 1024px), with the media behind an overlay and the content block on top. In the opening viewport (the first section) the title clears from a blur word by word, left to right, once. A Lottie animation loops behind the content with a pause / play button in the bottom-right corner. CTAs are pill buttons (Primary, Secondary) or text links with an arrow (Default).
+**User experience.** Visitors see a banner 46.875rem (750px) high, 56.25rem (900px) from 1024px (KB-D-087), with the media behind an overlay and the content block on top. A Lottie animation loops behind the content with a pause / play button in the bottom-right corner. CTAs are pill buttons (Primary, Secondary) or text links with an arrow (Default). With Hero Variation **Image strip** the banner is 17.5rem (280px) high on mobile and 22.5rem (360px) from 641px, with the media and the title only.
 
 **Templates / page types.** Any page. On Page Type `home` the Home template (`templates/home/home.css`) makes the opening Hero fill the first screen and keeps its content clear of the header Conversation Canvas row. On `article`, `blog` and `press-release` pages the template adds a [Page Header](../page-header/README.md), which holds the page's H1.
 
@@ -360,7 +360,7 @@ File name:
 hero-align-left-mobile.png
 
 Purpose:
-Horizontal Alignment Left below 900px: the content block takes the full width (the 47.5rem limit applies from 900px).
+Horizontal Alignment Left on a narrow screen: the content block takes the full width inside the page gutter (it is at most 47.5rem wide).
 
 Annotations:
 A = Content block at full width
@@ -425,7 +425,7 @@ Stored on a new component (definition template): `classes_alignment` = `"align-m
 | Vertical Alignment | `classes_alignment` | select | No | `align-middle` | Top (`align-top`), Middle (`align-middle`), Bottom (`align-bottom`) | Position of the content block: top, middle or bottom of the hero. Delivered as a block class. | align-top |
 | Horizontal Alignment | `classes_horizontal` | select | No | `align-center` | Left (`align-left`), Center (`align-center`), Right (`align-right`) | Position of the content block: left, center or right of the hero (on desktop). Delivered as a block class. | align-left |
 | Text Alignment | `classes_textAlignment` | select | No | `text-center` | Left align (`text-left`), Center align (`text-center`), Right align (`text-right`) | Alignment of the icon, text and CTAs inside the content block. Delivered as a block class. | text-left |
-| BG Color | `classes_background` | select | No | "" | Default (""), Light, no overlay (`bg-light`), Dark blue (`bg-dark`), Dark blue (subtle) (`bg-dark-subtle`), Black (`bg-black`), Charcoal Black 80 (cool charcoal) (`bg-charcoal-80`), Midnight Navy 60 (`bg-navy-60`), Charcoal Black 40 (deep charcoal) (`bg-charcoal-40`) | Default: light, the image under a white overlay. Light, no overlay: the image as is (e.g. a light gradient) with dark text. The dark options put white text over a navy, black or charcoal overlay. Delivered as a block class. | bg-dark |
+| BG Color | `classes_background` | select | No | "" | Default (""), Light, no overlay (`bg-light`), Dark blue (`bg-dark`), Dark blue (subtle) (`bg-dark-subtle`), Black (`bg-black`), Charcoal Black 80 (cool charcoal) (`bg-charcoal-80`), Midnight Navy 60 (`bg-navy-60`), Charcoal Black 40 (deep charcoal) (`bg-charcoal-40`), Brand blue (#216AC3) (`bg-brand`) | Default: light, the image under a white overlay. Light, no overlay: the image as is (e.g. a light gradient) with dark text. The dark options put white text over a navy, black or charcoal overlay. Delivered as a block class. | bg-dark |
 | Icon color | `classes_iconcolor` | select | No | "" | Default (as authored) (""), Black (`icon-black`), White (`icon-white`), Blue (`icon-blue`), Pale blue (`icon-pale-blue`) | Colour of the icon above the title, for a single-colour SVG icon. Default keeps the icon as authored. Shown when `classes_variation` is not `variation-image-strip`. Delivered as a block class. | — |
 | Eyebrow color | `classes_eyebrowcolor` | select | No | "" | Default (white) (""), Royal blue (`eyebrow-royal-blue`), Soft sky blue (`eyebrow-sky-blue`) | Colour of the eyebrow above the title. Shown when `classes_variation` is not `variation-image-strip`. Delivered as a block class. | — |
 | Title color | `classes_titlecolor` | select | No | "" | Default (""), Black (`title-black`), White (`title-white`) | Colour of the title. Default: as the BG Color sets it (black on Default and Light, white on the dark options). Delivered as a block class. | — |
@@ -471,12 +471,12 @@ Notes on the significant fields (the tables above list every field, default and 
 - **Hero Variation.** Default is the hero as described below. Image strip (`variation-image-strip`) keeps the full width and every other behaviour (media, Hero View, Title, alignments, BG Color, Title color, Additional tab) and changes only the height (360px / 22.5rem on desktop and tablet, 280px / 17.5rem on mobile, with smaller block padding) and the fields: Icon, Icon Image Alt Text, Eyebrow, Description, CTA List, Icon color, Eyebrow color and Description color are hidden by a model `condition` and ignored by `hero.js` (also CTA items added with Add, and values authored before the variation was chosen: they stay in the content and show again with Default). The filter can't depend on the variation, so Add (CTA) is still offered, but its CTAs aren't rendered.
 - **Hero Media Path / Hero Image type.** With Default the reference renders as a `<picture>` covering the banner (`object-fit: cover`). With Lotto and a `.json` link the Lottie player renders an SVG animation instead (`createAnimation`, class `hero-animation`). With Video and a video file link (`.mp4`, `.webm`, `.ogv`, `.mov`, `.m4v`; `isVideoFile`) a muted, looping background `<video class="hero-video">` renders instead (`createBackgroundVideo`). With Lotto or Video and an image, the image is shown; with Default and a `.json` or video link, no media is rendered.
 - **Hero Image alt text.** Becomes the image's `alt`. For a Lottie file AEM delivers the alt as the link text; `animationLabel` (`utils/media.js`) reads it and the animation gets `role="img"` and `aria-label`; without an alt it is `aria-hidden="true"`.
-- **Icon / Icon Image Alt Text.** The first stand-alone picture before the title becomes `div.hero-icon` (`--icon-size-l`, 3rem from 900px); further pictures go to the description.
+- **Icon / Icon Image Alt Text.** The first stand-alone picture before the title becomes `div.hero-icon` (`--icon-size-l`, 2.5rem; 3rem from 641px, KB-D-087); further pictures go to the description.
 - **Eyebrow.** Rendered as `p.hero-eyebrow` only when there is a Title; without a Title every text element goes to the description.
 - **Title / Title heading level.** The heading level collapses into the title (AEM delivers an `h1` or `h2`); it becomes `.hero-title`. Accessibility and SEO: one H1 per page.
 - **Description.** Rich text in `div.hero-description` (omitted when empty).
 - **CTA (item) fields.** CTA view Primary / Secondary render `a.button.primary` / `a.button.secondary`; Default renders `a.button.tertiary` (text with an arrow). CTA Arrow Down, or Auto with a link starting with `#`, adds `hero-cta-down` (down arrow). Open in New Window sets `target="_blank"`, `rel="noopener noreferrer"` and appends the visually hidden placeholder text `opensInNewTab` ("(opens in a new tab)"). A CTA without a link isn't rendered (in Universal Editor it is a dashed placeholder).
-- **BG Color.** Default: white overlay at 80 %. Light, no overlay: the image as is. Dark blue: navy overlay at 80 %; Dark blue (subtle): 60 %; Black: black at 80 %; the dark options switch the title to white, the description to 50 % white (85 % on Dark blue (subtle)), the eyebrow to `--brand-300` (white on Dark blue (subtle)) and Secondary / Default CTAs to white. Without media no overlay is drawn.
+- **BG Color.** Default: white overlay at 80 %. Light, no overlay: the image as is. Dark blue: navy overlay at 80 %; Dark blue (subtle): 60 %; Black: black at 80 %; the dark options switch the title to white, the description to 86 % white (`--color-text-on-brand-secondary`, the design's `--color-on-brand-secondary`, KB-D-087) and Secondary / Default CTAs to white; the eyebrow is white on every BG Color unless an Eyebrow color is chosen. Without media no overlay is drawn.
 - **Alignments.** Vertical and Horizontal Alignment position the content block (nine positions); Text Alignment aligns the icon, text and CTAs inside it. Heroes authored before Text Alignment existed follow their Horizontal Alignment.
 - **Data-layer impact.** None of the fields changes the data-layer entry except the Title (its text is the component's `dc:title`) and Anchor ID (the component id).
 - **Legacy mapping.** CTAs authored in the former **CTA List** composite multifield (`ctas`: CTA Title, CTA Link, CTA Link Type, CTA view as bold / italic, CTA Arrow) are still read and shown before the CTA items. A Primary one can have a **Primary CTA BG Color** (Blue-cyan (azure), `#216AC3` `--color-bg-brand` with white text, also in dark sections), a Secondary one a **Secondary CTA BG Color** (Light grey, Black 40%) and **Secondary CTA Border color** (Black, White), labelled "(Primary only)" / "(Secondary only)" and always shown in the dialog (Universal Editor doesn't support conditions inside multifields), applied only for their CTA view; any CTA can also have a **CTA Text color** (Default (Black) or White, the field's default Default (Black) for new CTAs: the chosen colour of the text and arrow whatever the CTA view and background, also on Blue-cyan (azure) and in dark sections; choose the one that reads on the background: White on a black button, Black on azure or a light background; CTAs authored before without a value keep their colour): their values (`primary-bg-azure`, `secondary-bg-*`, `secondary-border-*`, `CTA_OPTIONS`, and `cta-text-black`, `cta-text-white`, `CTA_TEXT_COLORS` in `hero.js`) become classes of that CTA's button, which `hero.css` styles (hover and focus keep the button's own style); CTA items don't have them (KB-D-062). The former **Motion Type** values (`motion-fade`, `motion-slide`, `motion-zoom`) are mapped by `mapLegacyMotion` to Fade in, Fade up and Background Scale reveal, played Slow unless a Motion Speed is set, and only when the block has no Animation Type / Background animation of its own.
@@ -598,7 +598,7 @@ D = BG Color
 | Callout | Field | Value | Reason | Expected result |
 | ------- | ----- | ----- | ------ | --------------- |
 | A | Vertical Alignment | Middle | Content in the vertical centre | Centred vertically |
-| B | Horizontal Alignment | Left | Keep the image subject on the right free | Content block on the left, at most 47.5rem wide from 900px |
+| B | Horizontal Alignment | Left | Keep the image subject on the right free | Content block on the left, at most 47.5rem wide |
 | C | Text Alignment | Left align | Text follows the block's position | Text and CTAs start at the left |
 | D | BG Color | Dark blue | Brand statement with white text | Navy overlay, white title, light eyebrow |
 
@@ -644,7 +644,7 @@ File name:
 hero-default-image-mobile.png
 
 Purpose:
-The Default image Hero at 375px: the image cropped to the centre of the 35rem banner.
+The Default image Hero at 375px: the image cropped to the centre of the 46.875rem banner.
 
 Annotations:
 A = Cropped cover image
@@ -701,7 +701,7 @@ Purpose: a plain banner without image. Rendering: no `hero-media`, no `hero-has-
 
 ### BG Color: Default, Light no overlay (`bg-light`), Dark blue (`bg-dark`), Dark blue subtle (`bg-dark-subtle`), Black (`bg-black`), Charcoal Black 80 (`bg-charcoal-80`), Midnight Navy 60 (`bg-navy-60`), Charcoal Black 40 (`bg-charcoal-40`)
 
-Purpose: readability of the text over the media. Rendering and colours as in [Authorable Fields](#authorable-fields); Charcoal Black 80 is a `rgba(34, 35, 41, 0.8)` overlay, Midnight Navy 60 `rgba(1, 18, 31, 0.6)` (the Dark blue subtle overlay with the 50 % white description of the other dark options), Charcoal Black 40 `rgba(12, 12, 13, 0.4)`; all three are dark options (white text, the header keeps its band). Use a dark option for white text on photographs; Light, no overlay only with light, calm images. Accessibility: the dark colours were adjusted for WCAG 1.4.3 (re-audit R-B-4); the Default overlay's eyebrow contrast awaits design sign-off.
+Purpose: readability of the text over the media. Rendering and colours as in [Authorable Fields](#authorable-fields); Charcoal Black 80 is a `rgba(34, 35, 41, 0.8)` overlay, Midnight Navy 60 `rgba(1, 18, 31, 0.6)` (the Dark blue subtle overlay, `--overlay-hero-brand`), Charcoal Black 40 `rgba(12, 12, 13, 0.4)` (`--black-400`); every dark option has the 86 % white description; all three are dark options (white text, the header keeps its band). Use a dark option for white text on photographs; Light, no overlay only with light, calm images. Accessibility: the dark colours were adjusted for WCAG 1.4.3 (re-audit R-B-4); the Default overlay's eyebrow contrast awaits design sign-off.
 
 ```text
 [Screenshot Placeholder]
@@ -710,11 +710,11 @@ File name:
 hero-bg-dark-subtle-mobile.png
 
 Purpose:
-BG Color Dark blue (subtle) at 375px: white eyebrow, white title and 85 % white description over the 60 % navy overlay.
+BG Color Dark blue (subtle) at 375px: white eyebrow, white title and 86 % white description over the 60 % navy overlay.
 
 Annotations:
 A = White eyebrow
-B = Description at 85 % white
+B = Description at 86 % white
 C = White Secondary CTA
 ```
 
@@ -724,7 +724,7 @@ Positions the content block in the banner's height (`justify-content`). Middle i
 
 ### Horizontal Alignment: Left, Center, Right (`align-left`, `align-center`, `align-right`)
 
-Positions the content block across the banner. From 900px Left and Right limit the content block to 47.5rem; below 900px it is full width.
+Positions the content block across the banner. Left and Right limit the content block to 47.5rem (Center: 62.5rem, the design's 1000px); on narrower screens it takes the width inside the page gutter.
 
 ### Text Alignment: Left, Center, Right align (`text-left`, `text-center`, `text-right`)
 
@@ -760,7 +760,7 @@ Steps: add the Hero to the first Section (Authoring Step 1), fill the Content ta
 
 Expected output: a centred banner with the brand-blue eyebrow, the dark H1, the grey description and a filled and an outline button side by side over the softened photograph.
 
-Responsive: 35rem high on phones, 40rem from 600px, 53.125rem from 900px (at most the first screen below the header in the first section); CTAs wrap when they don't fit.
+Responsive: 46.875rem high on phones and tablets, 56.25rem from 1024px; CTAs wrap when they don't fit.
 
 Accessibility: one H1, image alt text, CTAs with meaningful text, keyboard reachable.
 
@@ -781,11 +781,11 @@ Pre-publish checklist:
 ## Content and Asset Guidelines
 
 - **Titles.** One message; use H1 only for the page's main Hero.
-- **Descriptions.** One or two sentences; the description is limited to 53.125rem wide, the title to 72.5rem.
+- **Descriptions.** One or two sentences; the description is limited to 42.5rem (680px) wide, the title to 61.875rem (990px), as in the design's Hero Header (KB-D-087).
 - **Eyebrows.** A short topic label; shown only with a title.
 - **CTAs and links.** Action-oriented labels that make sense out of context; use Down arrows only for in-page anchors (`#anchor-...`). No verified technical limit on the number of CTAs was identified; the row wraps.
 - **Images and alt text.** Wide images with the subject in the centre (the cover crop keeps the centre); describe informative images, leave the alt empty only for decorative ones. No verified aspect ratio or minimum size is enforced by the code.
-- **Icons.** A small square image or SVG; shown at the `--icon-size-l` token size, 3rem from 900px.
+- **Icons.** A small square image or SVG; shown at the `--icon-size-l` token size (2.5rem), 3rem from 641px.
 - **Lottie.** A Lottie JSON for the SVG renderer from AEM Assets; it must be published separately (non-image DAM files aren't delivered with the page).
 - **Tags and metadata.** None: the Hero has no tag field and reads no metadata.
 - **Min / max items.** No verified technical limit was identified (CTAs, description length).
@@ -803,7 +803,7 @@ Pre-publish checklist:
 - **Link purpose.** New-tab CTAs append visually hidden "(opens in a new tab)" (placeholder `opensInNewTab`).
 - **Reduced motion.** The Lottie starts paused on its first frame; Additional tab animations and the title effect don't play (the title is left as authored).
 - **Title effect.** While the title is animated its words are `aria-hidden` and the heading carries the full text as `aria-label`, so screen readers announce the title once.
-- **Contrast.** Dark BG Colors switch text and CTA colours (eyebrow `--brand-300` or white); Light, no overlay depends on the image.
+- **Contrast.** Dark BG Colors switch the title, the description (86 % white) and the CTAs to light colours; the eyebrow is white unless an Eyebrow color is chosen (white over the Default white overlay doesn't meet WCAG 1.4.3: choose Royal blue); Light, no overlay depends on the image.
 - **Error / loading / empty states.** A failed Lottie is hidden with its control; no loading state (the Hero doesn't wait for data).
 - **Reflow.** The content block is fluid; CTAs wrap.
 
@@ -841,9 +841,9 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| <= 640px (mobile) | Fixed height 46.875rem (Image strip 17.5rem); padding `--space-1600` block, `--space-600` inline; content full width | Cover crop around the centre; Contained image padded `--space-600` | CTAs wrap; toggle bottom right |
-| 641px to 1023px (tablet) | Fixed height 46.875rem (Image strip 22.5rem); padding 7.625rem block, `--space-800` inline; content up to 60rem | As above | As above |
-| >= 1024px (desktop) | Fixed height 56.25rem (Image strip 22.5rem); 12.5rem below middle-aligned content; eyebrow `--body-font-size-xs`; CTAs 50px high | Icon 3rem | As above |
+| <= 640px | Height 46.875rem (Image strip 17.5rem); padding `--space-1600` block, `--page-gutter` inline; content at most 62.5rem (Left / Right 47.5rem); title `--display-font-size-2` (regular, no tracking), eyebrow the Label (12px, `--label-font-size`), description `--body-font-size-l` / `--body-line-height`; gaps 22 / 16 / 10 / 30px (icon, eyebrow, title to description, CTAs; KB-D-087) | Cover crop around the centre; Contained image padded `--space-600`; icon 2.5rem | CTAs wrap; toggle bottom right |
+| > 640px | Padding `--space-3000` block (Image strip none, 22.5rem high); gaps 30 / 22 / 20 / 30px (the design's desktop values); CTAs 2.5rem apart | Icon 3rem | As above |
+| >= 1024px | Height 56.25rem; middle-aligned content with 12.5rem below it (Figma Hero Header 4644:82345) | As above | As above |
 | Title effect (all widths) | Each word of the title is wrapped in a `span.hero-title-word` and clears from a 4px blur and a 16px shift from the right, 1800ms, 120ms between words; only for a Hero in the first section | — | Not played in Universal Editor or for reduced motion |
 | First section (all widths) | Min height at most the screen below the header bar (`100dvh - --nav-height`); taller content grows the hero | Eager, high-priority image | — |
 | First section, under the header (all widths) | A light Hero (not Dark blue, subtle or Black) lies under the header: its min height and top padding grow by the header height (at most the screen); with the TCS Header's Header over the first block Always any Hero does, with Never none | As above | As above |
@@ -915,7 +915,7 @@ The toggle exists only for Lotto (Video has none for now, KB-D-072). `hero-has-m
 
 1. **Add a value or field** in `blocks/hero/_hero.json` (a `classes_*` select for a new variation: it arrives as a block class and doesn't shift rows), then run `npm run build:json` and `npm run lint`.
 2. **Map it to rendering** in `hero.css` (preferably by setting `--hero-*` custom properties under `.hero.<class>`) or in `hero.js` if the DOM changes; keep the content cell recognition in `readCells` working (a new non-class field adds a row).
-3. **Responsive and accessibility.** The Hero's own queries are mobile up to 640px, tablet 641px to 1023px and desktop from 1024px; rem sizes; check contrast for any new overlay colour and keep keyboard access.
+3. **Responsive and accessibility.** Mobile-first rules with the 641 / 768 / 1024px queries, rem sizes; check contrast for any new overlay colour and keep keyboard access.
 4. **Data layer.** Describe new interactive elements with `data-cmp-interaction` instead of pushing events.
 5. **Tests.** Item layout changes must keep `test/items/item-rows.test.mjs` passing (the `hero-cta` cells `link`, `linkTarget`, `linkStyle`, `linkArrow`); animation fields are checked by `test/motion/motion.test.mjs`. Run `npm test`.
 6. **Backward compatibility.** Don't name fields ending in Text, Title, Type, Alt or MimeType unless they should collapse into their base field; the Hero gets an empty row per dialog tab (handled by `readCells`); keep reading the legacy `ctas` multifield and Motion Type classes.
@@ -982,7 +982,7 @@ graph LR
 | HERO-QA-05 | Contained image | Hero View Contained image, Light no overlay | Whole image visible, centred |
 | HERO-QA-06 | Text only | No image | No overlay, no `hero-has-media` |
 | HERO-QA-07 | BG Colors | Each of Default, Light, Dark blue, Dark blue (subtle), Black | Overlay and text colours as specified; text readable |
-| HERO-QA-08 | Nine positions | Each Vertical × Horizontal Alignment | Content block placed accordingly; 47.5rem limit from 900px for Left / Right |
+| HERO-QA-08 | Nine positions | Each Vertical × Horizontal Alignment | Content block placed accordingly, inside the page gutter; 47.5rem limit for Left / Right |
 | HERO-QA-09 | Text Alignment | Left, Center, Right align | Icon, text and CTAs aligned inside the block |
 | HERO-QA-10 | CTA views and arrows | Default, Primary, Secondary; Arrow Auto with `#anchor-...`, Down, Right | Tertiary text link, filled, outline; down arrow for in-page links |
 | HERO-QA-11 | New window CTA | CTA Link Type Open in New Window | `target="_blank"`, `rel="noopener noreferrer"`, hidden "(opens in a new tab)" |
@@ -1037,7 +1037,7 @@ Evidence to collect (no secrets): page URL, viewport, the block's classes and re
 | DAM video files served only once published | Empty background on preview / live if not published | Publish the video | Operations |
 | Lottie JSON served only once published (R-B-2) | Empty background on preview / live if not published | Publish the asset | Operations |
 | Motion Type authored before can't be changed in the dialog (R-B-6) | Legacy animation stays | Migrate to Animation Type | Content migration |
-| Default overlay eyebrow contrast (R-B-4) | Brand eyebrow over the white overlay | — | Design sign-off pending |
+| Default overlay eyebrow contrast (R-B-4) | The default white eyebrow over the white overlay is unreadable | Choose Eyebrow color Royal blue | Design sign-off pending |
 | Background animation delays LCP on the first Hero (F-94) | Slower LCP | Use it below the fold | Not planned |
 | Legacy CTA List items keep their stored CTA Arrow "right" (F-55) | No automatic down arrow for `#` links in those items | Choose Down, or re-create as CTA items (Auto) | Not planned |
 | Hero Variation Image strip can't hide the Add (CTA) button | A CTA can still be added to an Image strip hero but isn't rendered | Don't add CTAs to an Image strip hero | Not planned (filters can't depend on a field) |
@@ -1073,10 +1073,9 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.18 | Additional tab Content animation and Background animation | docs/handover revision history | 18 October 2026 |
 | Handover 2.27 | Motion Type removed from the dialog (block ecosystem audit) | docs/handover revision history | 19 October 2026 |
 | Handover 2.29 | Re-audit: new-tab hint, Lottie alt text and failed files, dark Hero eyebrow contrast | docs/handover revision history | 20 October 2026 |
-| Not recorded | Desktop min height 56.25rem (900px), tablet 46.875rem (750px) with 7.625rem block padding; the opening hero no longer grows by the header height. Desktop (from 1200px) to Figma "Hero" 57:16843 (What we do) and "Hero Header" 3670:14111 (Home): middle-aligned content with 12.5rem (200px) below it; icon to eyebrow 0.5rem; eyebrow 0.875rem / 22px; CTAs 50px high with 0.875rem text; the opening hero under the header (not on Home, which has its own template rule) has as much space below as above. Mobile unchanged | fix/hero-content | 11 November 2026 |
+| Not recorded | Desktop min height 56.25rem (900px), tablet 46.875rem (750px) with 7.625rem block padding; the opening hero no longer grows by the header height. Desktop (from 1024px) to Figma "Hero" 57:16843 (What we do) and "Hero Header" 3670:14111 (Home): middle-aligned content with 12.5rem (200px) below it; icon to eyebrow 0.5rem; eyebrow 0.875rem / 22px; CTAs 50px high with 0.875rem text; the opening hero under the header (not on Home, which has its own template rule) has as much space below as above. Mobile unchanged | fix/hero-content | 11 November 2026 |
 | Not recorded | Title color (`classes_titlecolor`: Default, Black `title-black`, White `title-white`) and Description color (`classes_descriptioncolor`: Default, Black `description-black`, White `description-white`) in the Style tab; Default keeps the colour the BG Color sets (black and dark grey on Default and Light, white and 50 % / 85 % white on the dark options), Black and White apply whatever the BG Color | fix/hero-content | 11 November 2026 |
 | Not recorded | Hero Image type Video (`media-video`): a DAM video file (MP4 / WebM) as a muted, looping background without a pause / play button for now (KB-D-072), loaded near the viewport in idle time, paused off screen and for reduced motion (`createBackgroundVideo`, `isVideoFile`) | feature/hero-block-video | 18 November 2026 |
-| Not recorded | BG Color: Dark blue (`bg-dark`) background `#011627` (was `#01121F`, overlay `rgb(1 22 39 / 80%)`); the Brand blue option (`bg-brand`) removed | Hero block | 2 December 2026 |
+| Not recorded | Design system alignment (KB-D-087, the design's Hero Header 4644:82345): mobile first; inline padding `--page-gutter`; height 46.875rem below 1024px (tablet block padding `--space-3000`); title `--display-font-size-2` at every width, regular, no tracking, at most 61.875rem; eyebrow the Label (12px / 1.4, regular, +0.01em); description `--body-line-height`, no tracking, at most 42.5rem, paragraphs 1.5rem apart, 86 % white on the dark BG Colors (regular); icon 2.5rem, 3rem from 641px; gaps 22 / 16 / 10 / 30px, 30 / 22 / 20 / 30px from 641px; CTAs are the shared buttons (Tertiary 12px above and below); overlays `--overlay-hero-brand`, `--black-400` | feature/design-system-v4 | 1 December 2026 |
 | Not recorded | Hero Variation (`classes_variation`: Default, Image strip `variation-image-strip`) in the Style tab: Image strip is 360px high (280px on mobile), shows only the media and the title, and hides Icon, Icon Image Alt Text, Eyebrow, Description, CTA List and the Icon, Eyebrow and Description colors (model conditions; `hero.js` ignores them, CTA items too) | Hero block | 2 December 2026 |
-| Not recorded | Hero breakpoints changed to mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (were 600 / 1200px). Image strip: no block padding, full-width content, with Vertical Alignment Bottom the title is 40px (24px on mobile) above the bottom edge. Title effect (`blurTitle`): in the first section the title clears from a blur word by word, once (not in Universal Editor or for reduced motion) | Hero block | 3 December 2026 |
-| Not recorded | Image strip: the desktop styles on tablet (641px to 1023px) too: title 4rem (64px, was 3.125rem / 50px) with the desktop max width (62.5rem, was 60rem) and box sizing; as the first block middle-aligned under the header, the header height below the title as on desktop. Mobile unchanged. Lint: the Image strip tablet / mobile Vertical Alignment Bottom rules moved after `.hero .hero-content` (no-descending-specificity) | feature/sravan | 3 December 2026 |
+| Not recorded | Ported from sradha-tcs PR #305 onto the design system: Image strip 280px up to 640px, 360px from 641px, in the page gutter, the title at the site's display size; the title blur-in with the design's reveal easing; Dark blue (`#01121F`) and Brand blue (`bg-brand`) kept | feature/block-changes | 4 December 2026 |

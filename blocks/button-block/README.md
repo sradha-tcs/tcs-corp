@@ -214,7 +214,7 @@ File name:
 button-block-dark-section-desktop.png
 
 Purpose:
-Primary, secondary and tertiary Buttons in a Dark section: the inverted button colours of the theme contract.
+Primary, secondary and tertiary Buttons in a Dark section: the button colours of the theme contract (screenshot before KB-D-086: Primary is now the brand fill, Secondary a dark grey fill).
 
 Annotations:
 A = Primary (white)
@@ -532,7 +532,8 @@ publish.
   the icon name with spaces).
 - **Link purpose:** the label should describe the destination.
 - **Contrast:** the button types and the dark-section theme contract (`styles/styles.css`: on Dark
-  and Dark green sections buttons are inverted, Primary white).
+  and Dark green sections Primary keeps the brand fill and Secondary takes a dark grey fill with
+  white text, KB-D-086).
 - **Reduced motion:** the Additional tab animation doesn't play.
 - **Reflow:** labels don't wrap; long labels are clipped at narrow widths (see Known Limitations).
 - **Empty state:** editor-only hint; nothing on the page.

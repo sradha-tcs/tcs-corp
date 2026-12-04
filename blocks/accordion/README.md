@@ -1,6 +1,6 @@
 # Accordion
 
-The Accordion shows a list of collapsible items, each with an always-visible summary and a rich text body that opens below it. It is the Block Collection accordion on native `details` / `summary` elements, styled for the TCS site with dividers and a chevron or, with Accordion Icon Plus / Minus, a circled plus that becomes a minus; every item renders closed and only one item of a block is open at a time.
+The Accordion shows a list of collapsible items, each with an always-visible summary and a rich text body that opens below it. It is the Block Collection accordion on native `details` / `summary` elements, styled for the TCS site with dividers and a chevron (or, with Accordion Icon Plus / Minus, a circled plus that turns into a minus); every item renders closed and one item of a block is open at a time (opening an item closes the other open item of the same Accordion).
 
 | Attribute | Value |
 | --------- | ----- |
@@ -14,7 +14,7 @@ The Accordion shows a list of collapsible items, each with an always-visible sum
 ## Overview
 
 - **Business purpose:** present secondary or reference information (answers, process details, terms) compactly, so visitors scan the summaries and open only what they need while the full text stays in the page HTML.
-- **User experience:** a stack of rows between thin dividers; each summary has a chevron on the right that turns when the item opens (or a circled plus / minus, Accordion Icon in the Style tab); hovering or focusing a summary gives it a light grey background and moves its text in slightly. Opening an item closes the one open before in the same block (other Accordions on the page keep theirs); nothing is open when the page loads.
+- **User experience:** a stack of rows between thin dividers; each summary has a chevron on the right that turns when the item opens (Plus / Minus: a circled plus, a minus once open), a thin divider between the summary and the open text, and a subtle fill with the label moving in by 8px on hover and focus. One item of an Accordion is open at a time: opening an item closes the one open before (other Accordions on the page are not affected); nothing is open when the page loads.
 - **Templates / page types:** any page; the block is offered in every Section, in Columns Container columns and in Tabs Container tabs.
 - **Data source:** authored content only (Summary and Text of each item). No sheet, query index, taxonomy or placeholder is read for rendering.
 - **Related blocks:** Tabs Container (content compared or switched in place), Text (content that must always be visible), Fragment (to reuse one Accordion on several pages).
@@ -58,10 +58,10 @@ Universal Editor dialogs (no screenshot exists yet; to be captured on AEM author
 [Screenshot Placeholder]
 
 File name:
-accordion-dialog-style-desktop.png
+accordion-dialog-display-desktop.png
 
 Purpose:
-The Style tab of the Accordion properties in Universal Editor, with the fields of the table "Style tab — Accordion" in Authorable Fields below.
+The Display tab of the Accordion properties in Universal Editor, with the fields of the table "Display tab — Accordion" in Authorable Fields below.
 
 Annotations:
 A = Accordion Icon
@@ -129,7 +129,7 @@ File name:
 accordion-focus-desktop.png
 
 Purpose:
-Keyboard focus on a summary: the 2px brand outline with its 0.125rem offset, at the time of the screenshot the summary text and chevron in the brand colour (now the light grey hover background, the text moved in slightly).
+Keyboard focus on a summary: the 2px brand outline with its 3px offset (`--focus-ring-offset`), the summary text and chevron in the brand colour.
 
 Annotations:
 A = Focused summary with the focus outline
@@ -154,18 +154,18 @@ C = Divider
 ## For Content Authors
 
 1. **Add the block.** In the content tree select a Section, a Columns Container column or a Tabs Container tab, choose Add (+) and pick **Accordion**.
-2. **Open its properties.** Select the Accordion in the content tree; its properties panel has only the **Additional** tab (Anchor ID, Hide block, animation and spacing).
+2. **Open its properties.** Select the Accordion in the content tree; its properties panel has the **Display** tab (Accordion Icon: Chevron or Plus / Minus) and the **Additional** tab (Anchor ID, Hide block, animation and spacing).
 3. **Add the items.** With the Accordion selected, choose Add (+) and pick **Accordion Item**, once per question or entry. A new item has no content and shows as a dashed placeholder until it has a Summary.
 4. **Enter content.** Select each Accordion Item and fill **Summary** (the always-visible label, e.g. "How do I apply for a role at TCS?") and **Text** (the answer: paragraphs, lists, links).
 5. **Reorder items.** Drag the Accordion Items in the content tree; they render in that order.
-6. **Options.** In the Accordion's Additional tab set an Anchor ID (e.g. `anchor-careers-faq`) to link to the FAQ, an Animation Type if the items should appear one after another, or spacing.
+6. **Options.** In the Display tab choose the **Accordion Icon** (Chevron by default, or Plus / Minus). In the Additional tab set an Anchor ID (e.g. `anchor-careers-faq`) to link to the FAQ, an Animation Type if the items should appear one after another, or spacing.
 7. **Preview.** Switch Universal Editor to Preview, open and close every item, and check the page at mobile, tablet and desktop widths.
 8. **Publish** the page (and the fragment page, if the Accordion is on a fragment).
 9. **Validate the published output:** on the live page every item is closed on load, opens and closes with mouse and keyboard, and every link in the answers works.
 
 - **Minimum required:** one Accordion Item with a Summary. An item without a Summary is not shown on the page.
 - **Recommended:** a Text for every item; a Title (default content) above the Accordion to introduce the topic, because summaries are not headings.
-- **Optional:** Anchor ID, Hide block, Animation Type / Motion Speed / Animation Trigger, padding and margin.
+- **Optional:** Accordion Icon, Anchor ID, Hide block, Animation Type / Motion Speed / Animation Trigger, padding and margin.
 
 ## Authorable Fields
 
@@ -175,11 +175,11 @@ C = Divider
 
 Model `accordion`; template name "Accordion" (the block class AEM renders); children: `accordion-item`.
 
-#### Style tab — Accordion
+#### Display tab — Accordion
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Accordion Icon | `classes_accordionicon` | select | No | "" | Chevron (""), Plus / Minus (`icon-plus-minus`) | The icon at the right of each summary: a chevron that turns when the item opens, or a circled plus that becomes a minus. Delivered as a block class. | — |
+| Accordion Icon | `classes_icontype` | select | No | "" | Chevron (""), Plus / Minus (`icon-plus-minus`) | The icon at the end of each item's label: a chevron, or a circled plus that turns into a minus when the item is open. Delivered as a block class. | — |
 
 #### Additional tab — Accordion
 
@@ -350,18 +350,18 @@ C = Margin bottom select
 
 ### Default Accordion
 
-The Accordion has no style, layout or variant field (its model has only the Additional tab), so there is one presentation. Additional tab options (Anchor ID, Hide block, animation, spacing) are block options, not variations.
+The Accordion has one option, **Accordion Icon** in the Display tab (`classes_icontype`): Chevron (default, no class) or Plus / Minus (`icon-plus-minus`). Additional tab options (Anchor ID, Hide block, animation, spacing) are block options, not variations.
 
 | Aspect | Detail |
 | ------ | ------ |
-| Purpose | Question / answer or label / detail pairs, compact, all closed on load |
-| When to use | Several items of which visitors read one at a time (opening one closes the other) |
+| Purpose | Question / answer or label / detail pairs, compact, all closed on load, one open at a time |
+| When to use | Several independent items of which visitors read one or a few |
 | When not to use | Content every visitor must see; alternative views to compare (Tabs Container) |
 | Required fields | One Accordion Item with a Summary |
 | Optional fields | Text (recommended), Additional tab |
-| Dialog configuration | Style (Accordion Icon, `classes_accordionicon`: Chevron, Plus / Minus `icon-plus-minus`) and Additional; each tab adds an empty row, which the block removes |
-| Rendering | `details.accordion-item` per item with `summary.accordion-item-label` and `div.accordion-item-body`; native marker hidden, chevron drawn by `summary::after` and rotated 180 degrees when open (Plus / Minus: a circle with a plus, a minus when open); a captured `toggle` listener closes the block's other open items |
-| Desktop / tablet / mobile | Same layout at every width; summary and body sizes come from the typography tokens, which switch at 900px |
+| Dialog configuration | Accordion Icon Chevron (empty value) |
+| Rendering | `details.accordion-item` per item with `summary.accordion-item-label` and `div.accordion-item-body`; native marker hidden, chevron drawn by `summary::after` and rotated 180 degrees when open; the items share a `name` (exclusive) |
+| Desktop / tablet / mobile | Same layout at every width; the summary is the H5 size up to 640px and the H4 size from 641px (semibold), the body body large; the token sizes step at 641 / 768 / 1024px |
 | Accessibility | Native disclosure semantics and keyboard support; visible focus outline; decorative chevron |
 | Data layer | `cmp:show` / `cmp:hide` per toggle, `dc:title` = summary |
 | Personalization and fallback | None; the authored items render |
@@ -380,6 +380,16 @@ A = Closed item with downward chevron
 B = Open item with rotated chevron
 C = Body text
 ```
+
+### Plus / Minus
+
+| Aspect | Detail |
+| ------ | ------ |
+| Purpose | The same accordion with a circled plus / minus instead of the chevron |
+| Dialog configuration | Display tab, Accordion Icon **Plus / Minus** (block class `icon-plus-minus`); the field is `classes_icontype`: a `classes_*` value is delivered as a block class, so the Type suffix doesn't collapse it (verified on aem.page, design-block-master block-library/accordion/accordion); the name is kept for the Accordions already authored with it |
+| Rendering | `summary::after` is a 24px circle (1.5px stroke, `--color-border-neutral-secondary`, the text colour on hover and focus) with a plus drawn by two 8px strokes; once the item is open only the horizontal stroke remains (minus); no rotation |
+| Dark backgrounds | Section Style or Columns Container BG Color Dark / Dark green: the circle and strokes are white; dividers 20% white, hover fill 10% white; label and body follow the theme contract tokens |
+| Accessibility | The icon is decorative (pseudo-element); open / closed is announced by the native `details` |
 
 ## Complete Authoring Example
 
@@ -400,8 +410,8 @@ Scenario: a careers FAQ on a careers page, below a Title "Frequently asked quest
 
 Steps: add a Title above the block, add the Accordion, add four Accordion Items, fill Summary and Text of each, set the Anchor ID, preview, publish.
 
-- **Expected output:** four closed rows between 1px dividers with chevrons; each opens to its answer; several can be open at once.
-- **Responsive:** the same stack at every width; summaries at 1.125rem below 900px and 1.5rem from 900px, bodies at 1rem / 1.125rem.
+- **Expected output:** four closed rows with a 1px divider below each and chevrons; each opens to its answer; several can be open at once.
+- **Responsive:** the same stack at every width; summaries 18px up to 640px, 22px from 641px and 24px from 1024px; bodies 18px.
 - **Accessibility:** each summary is a keyboard-operable disclosure named by its text; the Title gives the FAQ a heading.
 - **Analytics / data layer:** the block is `component.anchor-careers-faq` (`@type` `tcs-corp/components/accordion`); opening item 1 pushes `cmp:show` with `dc:title` "How do I apply for a role at TCS?"; the "Graduate careers" link pushes `cmp:click`.
 - **Personalization fallback:** none; the authored items render for every visitor.
@@ -421,11 +431,12 @@ Steps: add a Title above the block, add the Accordion, add four Accordion Items,
 
 - **Semantic HTML:** each item is a native `details` element with a `summary`; screen readers announce it as expandable / collapsed without extra ARIA.
 - **Headings:** summaries are not headings and don't appear in the heading outline; introduce the Accordion with a heading above it.
-- **Keyboard and focus:** Tab reaches each summary; Enter or Space toggles it (native behaviour). Focus shows a 2px brand outline offset by 0.125rem; hover and focus turn the summary brand-coloured.
+- **Keyboard and focus:** Tab reaches each summary; Enter or Space toggles it (native behaviour). Focus shows a 2px brand outline offset by 3px (`--focus-ring-offset`); hover and focus give the summary a subtle fill (`--color-bg-hover-subtle`, 10% white on dark backgrounds) and move its label in by 8px.
 - **Accessible names:** the summary text. Items without a summary are removed on the page, so no nameless control is rendered (audit D-C-20, corrected).
-- **Decorative elements:** the chevron is a CSS mask on a pseudo-element and is not announced.
-- **Reduced motion:** the colour and chevron transitions are disabled with `prefers-reduced-motion: reduce`; the content animation doesn't play for reduced motion (AGENTS.md "Animation and skeletons").
-- **Contrast:** colours come from tokens (`--color-text-default`, `--color-text-brand`, `--color-text-neutral-secondary`, `--color-border-default`); see Known Limitations for dark sections.
+- **Decorative elements:** the chevron (a CSS mask) and the Plus / Minus icon (gradients) are pseudo-elements and are not announced.
+- **One open at a time:** the items of a block share a `details` `name` (native exclusive accordion); a screen reader announces each item's own expanded / collapsed state as before.
+- **Reduced motion:** the fill, label shift and icon transitions are disabled and the label doesn't move on hover with `prefers-reduced-motion: reduce`; the content animation doesn't play for reduced motion (AGENTS.md "Animation and skeletons").
+- **Contrast:** colours come from tokens (`--color-text-default`, `--color-text-secondary`, `--color-border-default`, `--color-border-neutral-secondary` for the Plus / Minus icon, 4.5:1 on white); on dark backgrounds the theme contract turns the text light and the block sets white dividers, fill and icon (`--accordion-*` properties).
 - **Error / loading / empty states:** none; the content is in the page HTML.
 - **Reflow:** single column at every width; long summaries wrap.
 
@@ -468,12 +479,15 @@ This block does not currently expose verified personalization behavior. There is
 
 ## Responsive Behavior
 
-The block CSS has no media queries; the sizes come from tokens in `styles/styles.css` that change at 900px.
+The rows follow the design's ListShowcase accordion (KB-D-087): a 1px divider below each row (none above the first), summaries at least 58px high with 8px above and below and 10px between the chevron and the edge, semibold; the body in body large (`--body-font-size-l`, 18px / 1.4) in `--color-text-secondary`, 30px from the end and 12px below. The block CSS has one media query (641px); the sizes come from tokens in `styles/styles.css`.
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 900px (mobile, tablet portrait) | Full-width rows; summary 1.125rem (`--heading-font-size-m`), body 1rem (`--body-font-size-m`); long summaries wrap | No images | Tap or keyboard toggles an item |
-| 900px and wider | Same rows; summary 1.5rem, body 1.125rem | No images | Hover and focus colour the summary brand blue |
+| Up to 640px | Full-width rows; summary 18px (`--heading-font-size-s`, -0.01em), body 18px; long summaries wrap | No images | Tap or keyboard toggles an item |
+| 641px to 1023px | Same rows; summary 22px (`--heading-font-size-m`, -0.015em) | No images | Hover and focus colour the summary brand blue |
+| 1024px and wider | Same rows; summary 24px | No images | As above |
+
+In a full-width section the Accordion keeps the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page), as the text around it; in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
 
 ## For Developers
 
@@ -491,12 +505,13 @@ blocks/accordion/
 | ----------------- | ------- | ----------------------------- |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `accordion.js`: { moveInstrumentation } |
 | [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `accordion.js`: { buildEditorItems, editorItemHint } |
+| [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `accordion.js`: { uniqueId } |
 
 <!-- END GENERATED: files -->
 
 - **JavaScript (`accordion.js`):** `decorate(block)` turns each item row into `details.accordion-item` > `summary.accordion-item-label` + `div.accordion-item-body`, moving the cells' child nodes and the editor instrumentation (`moveInstrumentation` on the row and on the summary cell).
-- **CSS (`accordion.css`):** dividers, chevron (`mask: url('../../icons/chevron-down.svg')`), typography tokens, hover / focus states, reduced-motion rules. All selectors are scoped to `.accordion`.
-- **Input DOM (what AEM delivers):** the block isn't key-value, so it starts with an **empty row for its Additional dialog tab**, then one row per Accordion Item with two cells (Summary, Text). In Universal Editor item rows carry `data-aue-resource` / `data-aue-model="accordion-item"`.
+- **CSS (`accordion.css`):** dividers, chevron (`mask: url('../../icons/chevron-down.svg')`), the Plus / Minus icon (`.accordion.icon-plus-minus`), typography tokens, hover / focus states, the dark-background values (block properties `--accordion-divider-color`, `--accordion-hover-bg`, `--accordion-icon-color`, `--accordion-icon-stroke`, set again inside `bg-dark` / `bg-dark-green` and back inside a Columns Container BG Color Grey), reduced-motion rules. All selectors are scoped to `.accordion`.
+- **Input DOM (what AEM delivers):** the block isn't key-value, so it starts with an **empty row for each dialog tab** (Display, Additional), then one row per Accordion Item with two cells (Summary, Text). In Universal Editor item rows carry `data-aue-resource` / `data-aue-model="accordion-item"`.
 
 ```html
 <div class="accordion anchor-careers-faq">
@@ -509,7 +524,7 @@ blocks/accordion/
 
 ```html
 <div class="accordion anchor-careers-faq block" id="anchor-careers-faq">
-  <details class="accordion-item">
+  <details class="accordion-item" name="accordion-1">
     <summary class="accordion-item-label">How do I apply for a role at TCS?</summary>
     <div class="accordion-item-body"><p>Search the open roles …</p></div>
   </details>
@@ -517,7 +532,7 @@ blocks/accordion/
 ```
 
 - **Decoration flow:** rows whose first cell is empty (no text and no `img`, `picture` or `a`) are "unnamed": the tab row and items without a Summary. In Universal Editor (rows with `data-aue-resource`) they are replaced by `buildEditorItems` placeholders with the `itemEditorHint` text (loaded only then, `editorItemHint`); otherwise they are removed. The remaining rows become `details`; a row without a second cell gets an empty body.
-- **Events and async behavior:** no listeners of its own; toggling is native. `decorate` awaits `editorItemHint`, which only fetches placeholders in the editor.
+- **Events and async behavior:** no listeners of its own; toggling is native, and the items of a block share a `name` (`uniqueId('accordion')`, `utils/ids.js`), so the browser closes the open item when another opens (exclusive accordion; browsers without `details name` support open items independently). `decorate` awaits `editorItemHint`, which only fetches placeholders in the editor.
 - **Error handling:** none needed; if the script fails, the rows stay as plain text (aem.js logs the failure).
 - **Exported functions:** the default `decorate` only.
 - **Parent / child contracts:** filter `accordion` allows only `accordion-item`; `decorators/motion-decorator.js` animates `:scope > .accordion-item` (staggered), so keep that class on the item elements.
@@ -577,20 +592,23 @@ graph LR
 | Test ID | Scenario | Configuration | Expected result |
 | ------- | -------- | ------------- | --------------- |
 | ACCORDION-QA-01 | Default rendering | Four items with Summary and Text | Four closed rows with chevrons between dividers; no row for the dialog tab |
-| ACCORDION-QA-02 | Open / close | Click a summary twice | Opens (chevron up), then closes; other items unchanged |
-| ACCORDION-QA-03 | Several open | Open items 1 and 3 | Both stay open |
+| ACCORDION-QA-02 | Open / close | Click a summary twice | Opens (chevron up), then closes |
+| ACCORDION-QA-03 | One open at a time | Open item 1, then item 3 | Item 1 closes when item 3 opens (`cmp:hide` for item 1, `cmp:show` for item 3); an item of another Accordion on the page stays open |
 | ACCORDION-QA-04 | Missing Summary | One item without Summary | Item absent on the page; dashed placeholder in Universal Editor |
 | ACCORDION-QA-05 | Missing Text | One item without Text | Item renders; opens to an empty body |
 | ACCORDION-QA-06 | Anchor ID | `anchor-careers-faq` | Block has `id="anchor-careers-faq"`; `#anchor-careers-faq` scrolls to it |
 | ACCORDION-QA-07 | Hide block | Hide block on | Hidden on the page; faded and outlined in edit mode |
 | ACCORDION-QA-08 | Animation | Animation Type Fade left | Items appear one after another on scroll; nothing plays in edit mode or with reduced motion |
 | ACCORDION-QA-09 | Multiple instances | Two Accordions on one page | Independent; data-layer ids `accordion-1`, `accordion-2` (without Anchor IDs) |
-| ACCORDION-QA-10 | Viewports | 375px, 768px, 1440px | Same layout; summary 1.125rem below 900px, 1.5rem from 900px |
+| ACCORDION-QA-10 | Viewports | 375px, 768px, 1440px | Same layout; summary 18px up to 640px, 22px from 641px, 24px from 1024px; page gutter in a full-width section |
 | ACCORDION-QA-11 | Keyboard | Tab, Enter, Space | Focus outline visible; Enter and Space toggle |
 | ACCORDION-QA-12 | Data layer | Open, then close item 1 | `cmp:show` then `cmp:hide` with `dc:title` = summary; no `cmp:click` for the summary |
 | ACCORDION-QA-13 | Link in an answer | Click a link in an open body | `cmp:click` with `xdm:linkURL` |
 | ACCORDION-QA-14 | Regression | Existing library page `block-library/accordion/accordion` | All items render; no empty item from the tab row |
-| ACCORDION-QA-15 | Reduced motion | OS reduced motion on | No colour or chevron transition |
+| ACCORDION-QA-15 | Reduced motion | OS reduced motion on | No fill, label shift or icon transition |
+| ACCORDION-QA-16 | Plus / Minus | Display tab, Accordion Icon Plus / Minus | Circled plus on closed items, minus on the open item; no rotation |
+| ACCORDION-QA-17 | Hover and focus | Hover, then Tab to a summary | Subtle grey fill, label moves 8px to the right; focus outline visible |
+| ACCORDION-QA-18 | Dark background | Section Style Dark, both icons | White label and icon, light grey body text, 20% white dividers, 10% white hover fill; axe without contrast issues |
 
 ## Troubleshooting
 
@@ -623,11 +641,11 @@ Evidence to collect (no secrets): page URL, browser and viewport, a screenshot, 
 
 | Limitation | Impact | Workaround | Planned correction |
 | ---------- | ------ | ---------- | ------------------ |
-| No "open by default", "one open at a time" or expand / collapse all option | All items start closed and open independently | Put essential content outside the Accordion | Not recorded |
+| No "open by default" or expand / collapse all option; one open at a time is always on | All items start closed; opening one closes the other open item of the block | Put essential content outside the Accordion; use two Accordions for items that must be open together | Not recorded |
 | No FAQ structured data (JSON-LD) | No FAQ rich results | None | Not recorded |
 | Summaries are not headings; no heading level option | Not in the heading outline | Add a Title above the block | Not recorded |
 | Bodies are rich text only; no nested blocks or image styling | No media in items | Use other blocks outside the Accordion | Not recorded |
-| The body text token (`--color-text-neutral-secondary`) and the divider token are not redefined by the dark-background theme contract in `styles/styles.css` | Body text contrast on Dark / Dark green sections may be insufficient | Check on `block-library/foundations/section-colours-with-blocks` before using it on dark sections | Not recorded |
+| The divider token (`--color-border-default`) is not redefined by the dark-background theme contract in `styles/styles.css` (the body now uses `--color-text-secondary`, which is) | Light dividers on Dark / Dark green sections | Check on `block-library/foundations/section-colours-with-blocks` before using it on dark sections | Not recorded |
 
 ## Related Documentation
 
@@ -656,3 +674,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.18 | Additional tab Content animation (19 blocks, repeated items staggered), including the Accordion | docs/handover revision history | 18 October 2026 |
 | Handover 2.27 | Block ecosystem audit: the Accordion no longer renders an empty item from the dialog tab row | docs/handover revision history | 19 October 2026 |
 | Handover 2.31 | Re-audit fixes checked on the live pages, including the Accordion items | docs/handover revision history | 20 October 2026 |
+| — | Design system alignment: the ListShowcase accordion row (58px, H5 / H4 semibold summary, body large secondary body, no top divider), page gutter in full-width sections, focus offset token | KB-D-087 | 1 December 2026 |

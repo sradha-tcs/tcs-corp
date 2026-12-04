@@ -87,6 +87,15 @@ describe('card items', () => {
     assert.equal(card.theme, '');
   });
 
+  it('reads the Card style Half image, as a Card and as the block style', () => {
+    const card = itemToCard({ title: 'A', image: '/en/media/a.jpg', kind: 'Half-Image' }, config(), context);
+    assert.equal(card.kind, 'half-image');
+    assert.equal(kindOf(card, 'panel'), 'half-image');
+    const settings = config({ cardstyle: 'half-image' });
+    assert.equal(settings.cardStyle, 'half-image');
+    assert.equal(kindOf({ kind: '', contentType: '', image: '' }, settings.cardStyle), 'half-image');
+  });
+
   it('numbers the shown cards in the authored order', () => {
     const cards = buildManualCards([
       { title: 'One' }, { title: '' }, { title: 'Two', href: UNSAFE }, { title: 'Three' },

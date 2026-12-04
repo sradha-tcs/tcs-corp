@@ -2,8 +2,10 @@
  * Separator: one rule (.separator-rule, a native <hr>) in .separator-line, styled by the block
  * classes of separator.js (variant-*, theme-*, line-*, thickness-*, color-*, opacity-*, width-*,
  * max-*, align-*, spacing and {desktop,tablet,mobile}-* overrides, hide-*). All layout and
- * responsive behaviour is CSS: mobile < 600px, tablet 600-1199px, desktop >= 1200px (the
- * project's breakpoints). Colours, widths, spacing and thicknesses are site tokens.
+ * responsive behaviour is CSS: mobile <= 640px, tablet 641-1023px, desktop >= 1024px (the
+ * project's breakpoints). Colours, widths, spacing and thicknesses are site tokens. In full-width
+ * sections (no section gutter) the line takes the page gutter, as the design's rules between text
+ * content; Full bleed runs edge to edge.
  */
 .separator {
   /* palette of the line colours on light backgrounds (theme light, or auto) */
@@ -31,9 +33,13 @@
   --separator-space-top: var(--space-600);
   --separator-space-bottom: var(--space-600);
 
+  /* the page gutter the section doesn't give already (full-width sections have none) */
+  --separator-gutter: max(0rem, calc(var(--page-gutter) - var(--section-padding-inline)));
+
   display: flex;
   justify-content: var(--separator-justify);
   padding-block: var(--separator-space-top) var(--separator-space-bottom);
+  padding-inline: calc(var(--separator-gutter) * (1 - var(--separator-bleed)));
 }
 
 .separator .separator-line {
@@ -54,8 +60,12 @@
   border-block-start: var(--separator-thickness) var(--separator-style) var(--separator-color);
 }
 
-/* themes: auto follows dark and brand sections */
+/*
+ * themes: auto follows dark and brand sections (and the dark backgrounds of the theme contract);
+ * no semantic border tokens exist for the dark backgrounds, so the dark palette uses primitives
+ */
 .separator.theme-dark,
+:where(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .separator.theme-auto,
 .section.dark .separator.theme-auto {
   --separator-default: var(--slate-600);
   --separator-subtle: var(--slate-800);
@@ -179,7 +189,8 @@
 .separator .separator-editor-note {
   margin: var(--space-200) 0 0;
   color: var(--color-text-neutral-secondary);
-  font-size: var(--body-font-size-xs);
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
   text-align: center;
 }
 
@@ -194,7 +205,10 @@
 
 /* animation on view (only once the script has prepared it, so a failure never hides it) */
 .separator[class*='animate-'] .separator-line {
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  /* the design's motion (styles/motion.css values, which load only for the Animation Type) */
+  --separator-motion: var(--motion-duration, 560ms) var(--motion-ease, cubic-bezier(0.22, 0.72, 0.2, 1));
+
+  transition: opacity var(--separator-motion), transform var(--separator-motion);
 }
 
 .separator.animate-draw-from-start .separator-line {
@@ -216,7 +230,7 @@
 }
 
 /* mobile only (Figma 402 frames) */
-@media (width < 600px) {
+@media (width <= 640px) {
   .separator.hide-mobile {
     display: none;
   }
@@ -344,7 +358,7 @@
 }
 
 /* tablet only (Figma 1024 frames) */
-@media (600px <= width < 1200px) {
+@media (640px < width < 1024px) {
   .separator.hide-tablet {
     display: none;
   }
@@ -472,7 +486,7 @@
 }
 
 /* desktop (Figma 1440 frames) */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .separator.hide-desktop {
     display: none;
   }

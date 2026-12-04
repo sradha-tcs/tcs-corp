@@ -5,9 +5,8 @@
  * Variation 3 (products): description | number and large title | diagonal arrow.
  * Variation 4 (segments, prototypes Figma "List Item - Industry"): wide title | narrow grey
  * description | arrow, stacked on mobile; the linked row is highlighted on hover and focus.
- * Mobile first; global Heading 3, body and label tokens cover mobile (<=640px), tablet (641-1023px)
- * and desktop (>=1024px). Heading position Beside applies at desktop width only. Spacing
- * follows the design's collection section: block padding, header-to-content gap, item gap and,
+ * Mobile first; tablet from 641px, desktop from 1024px. Spacing follows the design's collection
+ * section: the block padding (--page-block-padding), the header-to-content gap, the item gap and,
  * in a full-width section, the page gutter (a Background colour still fills the section's width).
  */
 .table-list {
@@ -15,7 +14,10 @@
   --table-list-item-gap: var(--collection-section-item-gap);
   --table-list-item-padding: var(--space-1000);
   --table-list-divider: var(--border-width-100) solid var(--color-border-neutral-tertiary);
-  --table-list-arrow-size: 3rem;
+  --table-list-arrow-size: var(--space-1200);
+  --table-list-heading-size: var(--heading-font-size-m);
+  --table-list-heading-line-height: var(--heading-line-height-m);
+  --table-list-title-size: var(--heading-font-size-s);
 
   box-sizing: border-box;
   padding-block: var(--page-block-padding);
@@ -40,16 +42,19 @@
   margin-bottom: var(--table-list-header-spacing);
 }
 
-/* Global Heading 3: 24px on mobile, 28px from tablet through desktop */
+/*
+ * the heading, shared by all variations: 20px mobile, 22px tablet (--heading-font-size-m), 28px
+ * desktop (--heading-font-size-l), regular
+ */
 .table-list .table-list-heading {
   flex: 1 1 50%;
   min-width: 0;
   max-width: 37.5rem;
   margin: 0;
-  font-size: var(--heading-3-size);
-  font-weight: var(--heading-3-weight);
-  line-height: var(--heading-3-line-height);
-  letter-spacing: var(--heading-3-spacing);
+  font-size: var(--table-list-heading-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--table-list-heading-line-height);
+  letter-spacing: normal;
 }
 
 .table-list .table-list-cta {
@@ -60,12 +65,12 @@
 /* Eyebrow: a short label on its own line above the heading */
 .table-list .table-list-eyebrow {
   flex-basis: 100%;
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-400);
   color: var(--color-text-secondary);
-  font-size: var(--label-size);
-  font-weight: var(--label-weight);
-  line-height: var(--label-line-height);
-  letter-spacing: var(--label-spacing);
+  font-size: var(--body-font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.4;
+  letter-spacing: normal;
 }
 
 /* items */
@@ -94,19 +99,19 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   align-items: baseline;
   gap: 0.3rem;
   min-width: 0;
-  font-size: var(--heading-3-size);
-  font-weight: var(--heading-3-weight);
-  line-height: var(--heading-3-line-height);
-  letter-spacing: var(--heading-3-spacing);
+
+  /* the title, shared by all variations: 18px mobile, 22px tablet, 24px desktop, medium */
+  font-size: var(--table-list-title-size);
+  font-weight: var(--font-weight-medium);
 }
 
 .table-list .table-list-number,
 .table-list .table-list-title {
   margin: 0;
-  font-size: var(--heading-3-size);
-  font-weight: var(--heading-3-weight);
-  line-height: var(--heading-3-line-height);
-  letter-spacing: var(--heading-3-spacing);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 .table-list .table-list-title {
@@ -126,6 +131,12 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   max-width: 38ch;
   margin: 0;
   color: var(--color-text-secondary);
+
+  /* the description, shared by all variations: Body large (18px), regular, secondary */
+  font-size: var(--body-font-size-l);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-l));
 }
 
 .table-list .table-list-main,
@@ -133,13 +144,11 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   transition: transform 0.2s ease;
 }
 
-/* Rich text children use the shared description typography explicitly. */
+/* rich text: the description's paragraphs and lists keep its size */
 .table-list .table-list-description > * {
   margin: 0;
-  font-size: var(--body-size);
-  font-weight: var(--body-weight);
-  line-height: var(--body-line-height);
-  letter-spacing: var(--body-spacing);
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .table-list .table-list-description > * + * {
@@ -170,6 +179,11 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   mask-image: url('../../icons/arrow-right-circle.svg');
 }
 
+/* already diagonal / round: no turn on hover */
+.table-list .table-list-arrow:is(.arrow-up-right, .arrow-circle) {
+  --table-list-arrow-turn: 0deg;
+}
+
 .table-list a.table-list-arrow::after {
   content: '';
   position: absolute;
@@ -187,15 +201,11 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   outline-offset: var(--focus-ring-offset);
 }
 
-/* the arrow turns diagonal on hover and focus (the diagonal and circled arrows only change colour) */
+/* the plain arrow turns diagonal on hover and focus; the diagonal and circled arrows only change colour */
 .table-list a.table-list-arrow:focus-visible,
-.table-list :where(.table-list-item:hover .table-list-arrow) {
+.table-list .table-list-item:hover a.table-list-arrow {
   color: var(--color-text-brand);
-}
-
-.table-list a.table-list-arrow:not(.arrow-up-right, .arrow-circle):focus-visible,
-.table-list :where(.table-list-item:hover .table-list-arrow:not(.arrow-up-right, .arrow-circle)) {
-  transform: rotate(-45deg);
+  transform: rotate(var(--table-list-arrow-turn, -45deg));
 }
 
 /* Variation 1: number and title above the description on mobile */
@@ -209,7 +219,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 }
 
 .table-list.solutions .table-list-main {
-  gap: 0.75rem;
+  gap: var(--space-300);
 }
 
 /* Variation 3: description above the number and large title on mobile */
@@ -237,9 +247,9 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 }
 
 /*
- * below 1024px the numbers need 4.5:1 unless they are 24px or larger: #767676 on white (#949494
- * gives 3:1) and #5a5a5a on the grey background; from 1024px #949494 (3:1 for large text) on
- * white; dark backgrounds keep #949494
+ * the numbers take the title's size (18 / 22px below 1024px), which needs 4.5:1: #767676 on
+ * white (#949494 gives 3:1) and #5a5a5a on the grey background; from 1024px (24px, large text)
+ * the design's #949494 (3:1); dark backgrounds keep #949494
  */
 .table-list.products.background-grey {
   --table-list-number-color: var(--slate-700);
@@ -267,23 +277,23 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 .table-list.background-white {
-  --color-text-default: var(--black-1000);
-  --color-text-secondary: var(--slate-700);
-  --color-text-brand: var(--brand-400);
-  --color-border-brand: var(--brand-500);
-  --color-focus: var(--brand-400);
-  --link-color: var(--brand-400);
-  --link-hover-color: var(--brand-600);
+  --color-text-default: var(--ds-neutral-default);
+  --color-text-secondary: var(--ds-neutral-muted);
+  --color-text-brand: var(--ds-brand-accessible);
+  --color-border-brand: var(--ds-brand-default);
+  --color-focus: var(--ds-brand-accessible);
+  --link-color: var(--ds-brand-accessible);
+  --link-hover-color: var(--ds-brand-hover);
 
-  background-color: var(--color-bg-default);
+  background-color: var(--ds-neutral-white);
 }
 
 .table-list.background-grey {
-  background-color: var(--color-bg-secondary);
+  background-color: var(--ds-controls-surface);
 }
 
 .table-list.background-black {
-  background-color: var(--color-bg-neutral);
+  background-color: var(--ds-neutral-default);
 }
 
 .table-list.background-dark-green {
@@ -296,15 +306,15 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 .table-list:is(.background-black, .background-dark-green, .background-navy) {
-  --color-text-default: var(--color-text-on-neutral);
+  --color-text-default: var(--ds-neutral-white);
   --color-text-secondary: var(--ds-neutral-secondary);
-  --color-text-brand: var(--brand-300);
-  --color-border-brand: var(--brand-300);
+  --color-text-brand: var(--palette-blue-light);
+  --color-border-brand: var(--palette-blue-light);
   --color-focus: var(--palette-blue-light);
   --link-color: var(--palette-blue-light);
-  --link-hover-color: var(--color-text-on-neutral);
+  --link-hover-color: var(--ds-neutral-white);
 
-  color: var(--color-text-on-neutral);
+  color: var(--ds-neutral-white);
 }
 
 .table-list:is(.background-black, .background-dark-green, .background-navy) .table-list-title {
@@ -413,7 +423,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 /*
  * Heading position Beside (Figma What we do "Models & Data"): the eyebrow, a statement-style
- * heading and the call to action in a column next to the list from 768px, above it before;
+ * heading and the call to action in a column next to the list from 1024px, above it before;
  * dividers 24px below the rows, none below the last
  */
 .table-list.header-beside {
@@ -493,22 +503,24 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   color: var(--color-text-default);
 }
 
-.table-list .table-list-item:hover .table-list-main,
-.table-list .table-list-item:hover .table-list-description,
+/* a row linked by its arrow (the whole row is clickable): its title and description move in */
+.table-list .table-list-item:has(a.table-list-arrow):hover .table-list-main,
+.table-list .table-list-item:has(a.table-list-arrow):hover .table-list-description,
 .table-list .table-list-item:has(a.table-list-arrow:focus-visible) .table-list-main,
 .table-list .table-list-item:has(a.table-list-arrow:focus-visible) .table-list-description {
-  transform: translateX(0.5rem);
+  transform: translateX(var(--space-200));
 }
 
-/* Variation 4 on a dark background (Figma "Models & Data"): white titles and 40% white arrows
-* (3.8:1, white on hover and focus).
-*/
+/*
+ * Variation 4 on a dark background (Figma "Models & Data"): white titles and 40% white arrows
+ * (3.8:1, white on hover and focus)
+ */
 .table-list.segments:is(.background-black, .background-dark-green, .background-navy) .table-list-title {
   color: var(--color-text-default);
 }
 
 .table-list.segments:is(.background-black, .background-dark-green, .background-navy) .table-list-arrow {
-  color: color-mix(in srgb, var(--white-1000) 40%, transparent);
+  color: var(--white-400);
 }
 
 .table-list.segments .table-list-header {
@@ -526,7 +538,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   align-content: start;
 }
 
-/* Heading position Beside keeps the shared Heading 3 typography. */
+/* the H2 size (28 / 32 / 36 / 40px), medium, -0.03em (Figma What we do "Models & Data") */
 .table-list.header-beside .table-list-heading {
   flex-basis: 100%;
 }
@@ -539,16 +551,20 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
     transition: none;
   }
 
-  .table-list .table-list-item:hover .table-list-main,
-  .table-list .table-list-item:hover .table-list-description,
+  .table-list .table-list-item:has(a.table-list-arrow):hover .table-list-main,
+  .table-list .table-list-item:has(a.table-list-arrow):hover .table-list-description,
   .table-list .table-list-item:has(a.table-list-arrow:focus-visible) .table-list-main,
   .table-list .table-list-item:has(a.table-list-arrow:focus-visible) .table-list-description {
     transform: none;
   }
 }
 
-/* tablet: the parts side by side */
+/* tablet: the parts side by side; titles 22px */
 @media (width > 640px) {
+  .table-list {
+    --table-list-title-size: var(--heading-font-size-m);
+  }
+
   .table-list .table-list-item,
   .table-list.solutions .table-list-item,
   .table-list.products .table-list-item {
@@ -606,7 +622,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
     display: flex;
     align-items: center;
     align-self: start;
-    min-height: 3rem;
+    min-height: var(--space-1200);
     margin-inline-start: var(--space-400);
   }
 
@@ -632,8 +648,13 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 }
 
-/* desktop */
+/* desktop: heading 28px; titles 24px (--heading-font-size-m) */
 @media (width >= 1024px) {
+  .table-list {
+    --table-list-heading-size: var(--heading-font-size-l);
+    --table-list-heading-line-height: var(--heading-line-height-l);
+  }
+
   .table-list .table-list-item {
     column-gap: var(--space-600);
     align-items: center;
@@ -651,7 +672,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
     gap: 1.2rem;
   }
 
-  /* the numbers are large text from here: the design's #949494 on white (3:1) */
+  /* the numbers are 24px (large text) from here: the design's #949494 on white (3:1) */
   .table-list.products {
     --table-list-item-gap: var(--space-1000);
     --table-list-arrow-size: var(--icon-size-l);
@@ -670,5 +691,4 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   .table-list.solutions.platforms .table-list-action {
     min-height: 5.6rem;
   }
-
 }

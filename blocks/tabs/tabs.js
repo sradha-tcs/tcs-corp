@@ -6,6 +6,7 @@ import { pick } from '../../utils/buttons.js';
 import { withoutTabCells } from '../../utils/cells.js';
 import { isEditing } from '../../utils/environment.js';
 import { availableId, uniqueId } from '../../utils/ids.js';
+import { pauseMedia } from '../../utils/media.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { isOn, normalizeKey, textOf } from '../../utils/properties.js';
 import { loadFragment } from '../fragment/fragment.js';
@@ -59,16 +60,6 @@ function openPanelOfHash() {
   if (!target) return;
   target.dispatchEvent(new CustomEvent('tabs:reveal', { bubbles: true }));
   (target.matches('.tabs-panel') ? target.closest('.tabs') : target).scrollIntoView();
-}
-
-/** pauses the media of a panel that is no longer shown (WCAG 1.4.2): videos, YouTube, Vimeo */
-function pauseMedia(panel) {
-  panel.querySelectorAll('video').forEach((video) => video.pause());
-  panel.querySelectorAll('iframe').forEach((frame) => {
-    const message = /vimeo/.test(frame.src) ? '{"method":"pause"}'
-      : '{"event":"command","func":"pauseVideo","args":""}';
-    frame.contentWindow?.postMessage(message, '*');
-  });
 }
 
 function listenToHash() {

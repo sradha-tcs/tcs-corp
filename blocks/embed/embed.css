@@ -1,8 +1,16 @@
-/* Embed (Block Collection), site styles */
+/*
+ * Embed (Block Collection), site styles: at most 56.25rem wide, centred; directly in a full-width
+ * section inside the page gutter (a fixed-width section has its own); the design's image corners
+ * and video card play button (Cards: 72px, 56px on mobile, on a translucent image overlay)
+ */
 .embed {
   max-width: 56.25rem;
   margin: 0 auto;
   text-align: center;
+}
+
+:where(main > .section > div) > .embed {
+  padding-inline: max(0rem, calc(var(--page-gutter) - var(--section-padding-inline, 0rem)));
 }
 
 .embed:not(.embed-is-loaded, :has(.embed-placeholder)) {
@@ -18,7 +26,7 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-image);
 }
 
 .embed .embed-frame iframe {
@@ -35,7 +43,7 @@
   place-items: center;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-image);
 }
 
 .embed .embed-placeholder picture {
@@ -49,19 +57,34 @@
   object-fit: cover;
 }
 
-.embed .embed-placeholder .embed-placeholder-play {
+.embed .embed-placeholder button.embed-placeholder-play {
+  --icon-button-size: 3.5rem;
+
   position: relative;
-  transform: scale(1.4);
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--overlay-image-strong) 72%, transparent);
+  color: var(--color-icon-on-brand);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-@media (width < 600px) {
-  .embed-container {
-    padding-inline: 1.5rem;
+.embed .embed-placeholder button.embed-placeholder-play:is(:hover, :focus-visible) {
+  background-color: var(--overlay-image-strong);
+  color: var(--color-icon-on-brand);
+  transform: scale(1.06);
+}
+
+@media (width > 640px) {
+  .embed .embed-placeholder button.embed-placeholder-play {
+    --icon-button-size: 4.5rem;
   }
 }
 
-@media (width >= 600px) and (width < 1200px) {
-  .embed-container {
-    padding-inline: 2.5rem;
+@media (prefers-reduced-motion: reduce) {
+  .embed .embed-placeholder button.embed-placeholder-play {
+    transition: none;
+  }
+
+  .embed .embed-placeholder button.embed-placeholder-play:is(:hover, :focus-visible) {
+    transform: none;
   }
 }

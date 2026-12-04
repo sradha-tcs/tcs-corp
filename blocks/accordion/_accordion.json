@@ -57,14 +57,15 @@
       "fields": [
         {
           "component": "tab",
-          "name": "styleTab",
-          "label": "Style"
+          "name": "displayTab",
+          "label": "Display"
         },
         {
           "component": "select",
           "valueType": "string",
-          "name": "classes_accordionicon",
+          "name": "classes_icontype",
           "label": "Accordion Icon",
+          "description": "The icon at the end of each item's label: a chevron, or a circled plus that turns into a minus when the item is open.",
           "value": "",
           "options": [
             {
@@ -75,8 +76,7 @@
               "name": "Plus / Minus",
               "value": "icon-plus-minus"
             }
-          ],
-          "description": "The icon at the right of each summary: a chevron that turns when the item opens, or a circled plus that becomes a minus."
+          ]
         },
         {
           "component": "tab",
