@@ -14,7 +14,6 @@ import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { onVisible } from '../../utils/viewport.js';
 import { META_PROPS, mergeMeta, readAuthoredMeta } from './hero-meta.js';
-import { headingLevelFor, titleSizeOf } from './hero-title.js';
 
 // the new-tab hint of the links (placeholder opensInNewTab), set per decoration
 let newTabHint = '';
@@ -107,6 +106,10 @@ const MINIMAL_TEXT = 'variation-minimal-text';
 // (classes layout-landing ... layout-cta-alignment-left)
 const ARTICLE_CASE_STUDY = 'variation-article-case-study';
 const PAGE_HEADER_LAYOUTS = ['landing', 'secondary', 'article', 'display', 'cta-alignment-left'];
+// Title size (classes_titlesize): a block class title-size-<style>, a type style of
+// styles/styles.css (display-1 ... display-3, heading-1 ... heading-5) with its --<style>-size and
+// --<style>-line-height
+const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
 // Icon color values (the colours are in hero.css)
 const ICON_COLORS = ['icon-black', 'icon-white', 'icon-blue', 'icon-pale-blue'];
 
@@ -250,10 +253,13 @@ function tintIcon(block, content) {
 }
 
 /**
- * Gives the title the heading element of its Title size (hero-title.js): Display 1-3 and H1 an h1,
- * the page's only one (an h1 earlier in main makes it an h2), H2-H5 an h2-h5; without a size it
- * keeps the delivered element (one h1 too). The size's look is the title-size-* class (hero.css).
- * Call it once the title is in the page.
+ * Title size: the title takes the size and line height of the chosen type style of
+ * styles/styles.css (title-size-display-1 -> --display-1-size, --display-1-line-height; read by
+ * hero.css as --hero-title-font-size / --hero-title-line-height), so any style there can be
+ * offered with just a dialog option; without one it is Display 2 (hero.css). The heading element
+ * follows the size: a Display style or Heading 1 makes the title an h1, Heading 2 to 6 an h2 to
+ * h6; without a size it keeps the element AEM delivers (Title heading level: h1 for new heroes).
+ * One h1 per page: an h1 earlier in main makes it an h2. Call it once the title is in the page.
  *
  * @param {Element} block The Hero block
  * @param {Element|null} title The Hero title
@@ -261,12 +267,19 @@ function tintIcon(block, content) {
  */
 function sizeTitle(block, title) {
   if (!title) return title;
+  const size = [...block.classList].map((name) => name.match(TITLE_SIZE)).find(Boolean);
+  let level = title.localName;
+  if (size) {
+    const [, kind, step] = size;
+    block.style.setProperty('--hero-title-font-size', `var(--${kind}-${step}-size)`);
+    block.style.setProperty('--hero-title-line-height', `var(--${kind}-${step}-line-height)`);
+    level = kind === 'display' ? 'h1' : `h${step}`;
+  }
   const earlierH1 = [...(block.closest('main') || document).querySelectorAll('h1')]
     // eslint-disable-next-line no-bitwise
     .some((h1) => h1.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING);
-  const delivered = title.localName;
-  const level = headingLevelFor(titleSizeOf(block.classList), { delivered, earlierH1 });
-  if (level === delivered) return title;
+  if (level === 'h1' && earlierH1) level = 'h2';
+  if (level === title.localName) return title;
   const heading = document.createElement(level);
   [...title.attributes].forEach(({ name, value }) => heading.setAttribute(name, value));
   heading.replaceChildren(...title.childNodes);

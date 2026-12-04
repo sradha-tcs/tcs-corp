@@ -181,7 +181,7 @@
           "valueType": "string",
           "name": "classes_titlesize",
           "label": "Title size",
-          "description": "The title's size from the site's type scale (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
+          "description": "The title's size from the site's type styles (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
           "value": "",
           "condition": { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] },
           "options": [
@@ -199,23 +199,23 @@
             },
             {
               "name": "H1",
-              "value": "title-size-h1"
+              "value": "title-size-heading-1"
             },
             {
               "name": "H2",
-              "value": "title-size-h2"
+              "value": "title-size-heading-2"
             },
             {
               "name": "H3",
-              "value": "title-size-h3"
+              "value": "title-size-heading-3"
             },
             {
               "name": "H4",
-              "value": "title-size-h4"
+              "value": "title-size-heading-4"
             },
             {
               "name": "H5",
-              "value": "title-size-h5"
+              "value": "title-size-heading-5"
             }
           ]
         },

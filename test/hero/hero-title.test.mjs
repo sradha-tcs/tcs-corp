@@ -1,54 +1,40 @@
-/* Unit tests of the Hero Title size (blocks/hero/hero-title.js): npm test */
+/*
+ * Hero Title size: every option of the dialog (blocks/hero/_hero.json, classes_titlesize) names a
+ * type style of styles/styles.css that has the tokens hero.js sizeTitle points the title at
+ * (--<style>-size, --<style>-line-height). npm test
+ */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  DEFAULT_TITLE_SIZE, TITLE_SIZES, headingLevelFor, titleSizeOf,
-} from '../../blocks/hero/hero-title.js';
+import { readFileSync } from 'node:fs';
 
-describe('titleSizeOf', () => {
-  it('reads the Title size class', () => {
-    assert.equal(titleSizeOf(['hero', 'title-size-display-1', 'block']), 'display-1');
-    assert.equal(titleSizeOf(['hero', 'title-size-h4']), 'h4');
+const root = new URL('../../', import.meta.url);
+const model = JSON.parse(readFileSync(new URL('blocks/hero/_hero.json', root), 'utf8'))
+  .models.find(({ id }) => id === 'hero');
+const field = model.fields.find(({ name }) => name === 'classes_titlesize');
+const styles = readFileSync(new URL('styles/styles.css', root), 'utf8');
+const defined = (token) => new RegExp(`${token}\\s*:`).test(styles);
+// hero.js TITLE_SIZE
+const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
+
+describe('Hero Title size', () => {
+  it('offers Display 1 to 3 and H1 to H5, Display 2 as the default (no class)', () => {
+    assert.deepEqual(field.options.map(({ value }) => value), [
+      'title-size-display-1', '', 'title-size-display-3', 'title-size-heading-1',
+      'title-size-heading-2', 'title-size-heading-3', 'title-size-heading-4', 'title-size-heading-5',
+    ]);
+    assert.equal(field.value, '');
   });
 
-  it('is empty when no Title size is selected (Display 2 by the CSS default)', () => {
-    assert.equal(titleSizeOf(['hero', 'align-center', 'title-black']), '');
-    assert.equal(DEFAULT_TITLE_SIZE, 'display-2');
-  });
-
-  it('ignores unknown values', () => {
-    assert.equal(titleSizeOf(['title-size-display-9', 'title-size-h6']), '');
-  });
-
-  it('offers Display 1 to H5, in order', () => {
-    assert.deepEqual(TITLE_SIZES, ['display-1', 'display-2', 'display-3', 'h1', 'h2', 'h3', 'h4', 'h5']);
-  });
-});
-
-describe('headingLevelFor', () => {
-  it('makes Display 1-3 and H1 the h1', () => {
-    ['display-1', 'display-2', 'display-3', 'h1'].forEach((size) => {
-      assert.equal(headingLevelFor(size, { delivered: 'h2', earlierH1: false }), 'h1');
+  it('names a styles.css type style with a size and a line height for every option', () => {
+    field.options.filter(({ value }) => value).forEach(({ value }) => {
+      const [, kind, step] = value.match(TITLE_SIZE) || [];
+      assert.ok(kind, `${value} is title-size-<display|heading>-<n>`);
+      assert.ok(defined(`--${kind}-${step}-size`), `--${kind}-${step}-size in styles.css`);
+      assert.ok(defined(`--${kind}-${step}-line-height`), `--${kind}-${step}-line-height in styles.css`);
     });
   });
 
-  it('keeps one h1 per page: a later Display or H1 title is an h2', () => {
-    assert.equal(headingLevelFor('display-2', { delivered: 'h1', earlierH1: true }), 'h2');
-    assert.equal(headingLevelFor('h1', { delivered: 'h1', earlierH1: true }), 'h2');
-  });
-
-  it('makes H2-H5 a heading of that level, whatever the page has before', () => {
-    assert.equal(headingLevelFor('h2', { delivered: 'h1', earlierH1: false }), 'h2');
-    assert.equal(headingLevelFor('h3', { delivered: 'h1', earlierH1: true }), 'h3');
-    assert.equal(headingLevelFor('h5', { delivered: 'h2', earlierH1: false }), 'h5');
-  });
-
-  it('keeps the delivered element without a Title size (Display 2, heroes authored before)', () => {
-    assert.equal(headingLevelFor('', { delivered: 'h2', earlierH1: false }), 'h2');
-    assert.equal(headingLevelFor('', { delivered: 'h1', earlierH1: false }), 'h1');
-  });
-
-  it('keeps one h1 per page without a Title size too', () => {
-    assert.equal(headingLevelFor('', { delivered: 'h1', earlierH1: true }), 'h2');
+  it('is not offered for Article and case study (it keeps Title heading level)', () => {
+    assert.deepEqual(field.condition, { '!==': [{ var: 'classes_variation' }, 'variation-article-case-study'] });
   });
 });
