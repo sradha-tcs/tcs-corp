@@ -370,13 +370,16 @@ export function renderRow(card, listConfig, { t, level }) {
   } else if (title) title.textContent = card.title;
   // a row's title is its link: it stays visible when linked
   if (!linked) hiddenTitle(title, config);
+  // link cards (List: Links layout Cards): the date in the kicker, after the eyebrow and tag
+  const cardLayout = config.linksLayout === 'cards';
+  const date = config.showDate ? timeOf(card) : null;
   article.append(...[
     labelRow('list-card-kicker', [config.showEyebrow
       ? card.eyebrow || card.contentTypeLabel || card.contentType : '',
-    config.showTags ? card.tags[0] : '']),
+    config.showTags ? card.tags[0] : '', cardLayout ? date : '']),
     title,
     config.showDescription ? descriptionOf(card, 'list-row-description') : null,
-    config.showDate ? labelRow('list-card-meta', [timeOf(card)]) : null,
+    cardLayout ? null : labelRow('list-card-meta', [date]),
   ].filter(Boolean));
   if (linked && title) {
     const arrow = element('span', 'list-row-arrow');
@@ -455,6 +458,8 @@ export function applyCardListLayout(block, config) {
     `snap-${config.snapAlign}`,
     // not `teaser`: the Teaser block's styles select that class on any block of the page
     config.displayAsTeaser ? 'display-teaser' : 'links',
+    // List: Links layout Cards (link cards in the list's columns)
+    ...(!config.displayAsTeaser && config.linksLayout === 'cards' ? ['links-cards'] : []),
     `style-${config.cardStyle}`,
     `ratio-${config.imageRatio}`,
     `panel-${config.panelHeight}`,
@@ -572,6 +577,11 @@ export function buildCardListSkeleton(config, { title, count = Infinity }) {
   const total = Math.max(1, Math.min(shown, count, config.maxItems ?? Infinity));
   const shape = () => {
     const stack = skeletonElement('skeleton-stack');
+    // link cards: the kicker and a two-line title (the card's height: styles/card-list.css)
+    if (!config.displayAsTeaser && config.linksLayout === 'cards') {
+      stack.append(bone('line', 'short'), bone('title'), bone('line'));
+      return stack;
+    }
     if (!config.displayAsTeaser) {
       stack.append(bone('line'), bone('line', 'short'));
       return stack;
