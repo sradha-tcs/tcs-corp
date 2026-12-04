@@ -534,6 +534,28 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Stop: while an answer is pending on the answers page it replaces the submit button, a white
+   square on the blue control (canvas-page.js, conversation-canvas:busy) */
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop.button.icon-button {
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 0;
+  border: 0;
+  padding: 0.5rem;
+  background-color: var(--brand-400);
+  color: var(--white-1000);
+}
+
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop.button.icon-button::after {
+  width: 1rem;
+  height: 1rem;
+}
+
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop[hidden] {
+  display: none;
+}
+
 /* the arrow (the global icon button's ::after) */
 .conversation-canvas .conversation-canvas-search-form button[type='submit']::after {
   width: 1rem;

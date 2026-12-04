@@ -3,7 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import { buildImage } from '../../decorators/responsive-image-decorator.js';
 import { getPageTags } from '../../utils/metadata.js';
 import { getPages } from '../../utils/query-index.js';
-import { getLocale } from '../../utils/site.js';
+import { getLocale, pagePath } from '../../utils/site.js';
 import { resolveTags } from '../../utils/taxonomy.js';
 import { hideVisually } from '../../decorators/a11y-decorator.js';
 import { createButton } from '../../decorators/button-decorator.js';
@@ -13,6 +13,10 @@ import {
 } from '../../utils/buttons.js';
 import { normalizeKey as normalize, textOf } from '../../utils/properties.js';
 import { toSitePath } from '../../utils/urls.js';
+import { isSafeUrl, linkOf } from '../../utils/links.js';
+import {
+  CANVAS_PAGE, CANVAS_PAGE_CLASS, FROM_PARAM, MAX_PROMPT_LENGTH, PROMPT_PARAM,
+} from '../../scripts/canvas/canvas-config.js';
 import { uniqueId } from '../../utils/ids.js';
 import { isInEditor, prefersReducedMotion } from '../../utils/environment.js';
 import { pageHides } from '../../utils/page-visibility.js';
@@ -461,7 +465,9 @@ function buildSearchForm(config, id) {
   const form = document.createElement('form');
   form.className = 'conversation-canvas-search-form';
   form.setAttribute('role', 'search');
-  const placeholders = [
+  // on the answers page (canvas.html) the bar asks the follow-ups: one prompt, not rotating
+  const onAnswersPage = document.body.classList.contains(CANVAS_PAGE_CLASS);
+  const placeholders = onAnswersPage ? [t('canvasFollowUp', 'Ask a follow-up')] : [
     t('canvasPrompt1', 'Ask us about transformational AI'),
     t('canvasPrompt2', 'Ask us about our services'),
     t('canvasPrompt3', 'Ask for a session with our experts'),
@@ -485,7 +491,7 @@ function buildSearchForm(config, id) {
 
   // in the field (a click or tap) a single prompt replaces the rotating ones; leaving it brings
   // the rotating prompt back
-  const focusPrompt = t('canvasFocusPrompt', 'Type your question...');
+  const focusPrompt = onAnswersPage ? firstPlaceholder : t('canvasFocusPrompt', 'Type your question...');
   input.addEventListener('focus', () => { input.placeholder = focusPrompt; });
   // a click anywhere on the bar (its padding around the 30px field) puts the cursor in the field,
   // so the bar is in use at once (a floating bar takes its full width again); the field, the mic
@@ -501,7 +507,7 @@ function buildSearchForm(config, id) {
   // screen readers don't announce a new name every few seconds), every 2.8s as the design's
   // prompt bar, each new prompt fading and rising in; none for reduced motion (WCAG 2.2.2), in a
   // background tab, while the page scrolls or while the visitor uses the field
-  if (!prefersReducedMotion()) {
+  if (!prefersReducedMotion() && placeholders.length > 1) {
     watchScrolling();
     setInterval(() => {
       if (document.hidden || pageScrolling || input.value.trim()
@@ -541,12 +547,35 @@ function buildSearchForm(config, id) {
   }
   submit.disabled = true;
 
+  // Stop: while an answer is pending on the answers page (conversation-canvas:busy) it replaces
+  // the submit button and stops the answer (conversation-canvas:stop)
+  const stopButton = createIconButton({
+    label: t('canvasStop', 'Stop response'),
+    icon: 'stop',
+    type: 'primary',
+    className: 'conversation-canvas-search-stop',
+    onClick: () => document.dispatchEvent(new CustomEvent('conversation-canvas:stop')),
+  });
+  stopButton.hidden = true;
+
   const updateSearchState = () => {
     // active (blue, enabled) once something is typed; in the field but empty it stays light grey
-    const isActive = input.value.trim().length > 0;
-    form.classList.toggle('has-value', isActive);
-    submit.disabled = !isActive;
+    const value = input.value.trim();
+    form.classList.toggle('has-value', value.length > 0);
+    submit.disabled = !value || value.length > MAX_PROMPT_LENGTH || form.classList.contains('is-busy');
   };
+
+  // busy: an answer is pending; the visitor can type the next question, Stop replaces Submit
+  // (also for a bar built while one is pending: <html data-canvas-busy>)
+  const setBusy = (busy) => {
+    const focused = document.activeElement === submit || document.activeElement === stopButton;
+    form.classList.toggle('is-busy', busy);
+    submit.hidden = busy;
+    stopButton.hidden = !busy;
+    updateSearchState();
+    if (focused) (busy ? stopButton : input).focus();
+  };
+  document.addEventListener('conversation-canvas:busy', (e) => setBusy(!!e.detail?.busy));
 
   input.addEventListener('input', updateSearchState);
   input.addEventListener('focus', updateSearchState);
@@ -617,15 +646,36 @@ function buildSearchForm(config, id) {
   status.className = 'conversation-canvas-search-status visually-hidden';
   status.setAttribute('role', 'status');
 
+  // a question: announced (conversation-canvas:search, cancelable); the answers page (or a page
+  // integration) handles it in place, else the authored Search page opens with ?q=, else the
+  // answers page with the question and the page it was asked on (?prompt=, ?from=)
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const query = input.value.trim();
-    if (!query) return;
-
-    window.location.href = '#';
+    if (!query || query.length > MAX_PROMPT_LENGTH || form.classList.contains('is-busy')) return;
+    const handled = !form.dispatchEvent(new CustomEvent('conversation-canvas:search', {
+      bubbles: true, cancelable: true, detail: { query },
+    }));
+    if (handled) {
+      input.value = '';
+      updateSearchState();
+      return;
+    }
+    const searchPage = linkOf(config.searchpage)?.getAttribute('href') || textOf(config.searchpage);
+    if (searchPage && isSafeUrl(searchPage)) {
+      const url = new URL(searchPage, window.location.href);
+      url.searchParams.set('q', query);
+      window.location.href = url.href;
+      return;
+    }
+    const url = new URL(`${window.hlx?.codeBasePath || ''}${CANVAS_PAGE}`, window.location.href);
+    url.searchParams.set(PROMPT_PARAM, query);
+    url.searchParams.set(FROM_PARAM, pagePath());
+    window.location.href = url.href;
   });
 
-  form.append(label, input, audio, submit, status);
+  form.append(label, input, audio, submit, stopButton, status);
+  if (document.documentElement.hasAttribute('data-canvas-busy')) setBusy(true);
 
   form.setSearchValue = (val) => {
     input.value = val;
@@ -830,6 +880,13 @@ function buildSearch(config, id) {
   });
 
   row.append(menuToggle, menu, form);
+  // on the answers page: the note above the floating bar
+  if (document.body.classList.contains(CANVAS_PAGE_CLASS)) {
+    const note = document.createElement('p');
+    note.className = 'conversation-canvas-search-note';
+    note.textContent = t('canvasDisclaimer', 'AI responses may be incomplete.');
+    row.append(note);
+  }
   return row;
 }
 
