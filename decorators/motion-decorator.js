@@ -28,7 +28,8 @@ import { isEditing, prefersReducedMotion } from '../utils/environment.js';
 
 /** the foreground that moves (else the block itself); repeated items start one after another */
 const CONTENT_TARGETS = {
-  hero: { targets: ':scope > .hero-content' },
+  // the content; with the Article and case study variation its Page Header layout
+  hero: { targets: ':scope > :is(.hero-content, .page-header)' },
   'conversation-canvas': { targets: ':scope > .conversation-canvas-content' },
   list: { targets: ':scope > :is(.list-header, .list-feature, .list-empty), .list-item', stagger: true },
   cards: { targets: ':scope > :is(.list-header, .list-feature, .list-empty), .list-item', stagger: true },
@@ -61,7 +62,8 @@ const BACKGROUNDS = {
   quote: {},
   testimonial: {},
   'form-variations': {},
-  'image-collage': { layers: ':scope > .image-collage-media' },
+  // the Background image, the Texture image and the collage images
+  'image-collage': { layers: ':scope > :is(.image-collage-background, .image-collage-texture, .image-collage-media)' },
 };
 
 /** never content targets: background layers and the Lottie pause / play button */
