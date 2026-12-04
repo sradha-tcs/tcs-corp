@@ -179,14 +179,23 @@ function applySectionBlockOptions(section, block) {
  * @param {Element} container The main element, or the parent of re-rendered sections
  */
 function buildCarouselSections(container) {
-  container.querySelectorAll(':scope > .section.gen-carousel-section').forEach((section) => {
+  // Style: Default (gen-carousel-section) or Sticky Scroll Teaser (gen-carousel-sticky-scroll,
+  // the block class sticky-scroll)
+  container.querySelectorAll(':scope > .section.gen-carousel-section, :scope > .section.gen-carousel-sticky-scroll').forEach((section) => {
     if (section.querySelector(':scope > .gen-carousel-wrapper')) return;
     const carousel = document.createElement('div');
     carousel.className = 'gen-carousel';
+    if (section.classList.contains('gen-carousel-sticky-scroll')) carousel.classList.add('sticky-scroll');
     const {
       carouselnavigation: navigation, carouselinterval: interval, carouselarialabel: label,
     } = section.dataset;
     if (navigation) carousel.classList.add(toClassName(navigation));
+    // the header above the slides (Title, Heading type = headingLevel, Description, CTA link,
+    // CTA text = ctaLabel, CTA style): read by blocks/gen-carousel/gen-carousel.js
+    ['title', 'headinglevel', 'description', 'ctalink', 'ctalabel', 'ctastyle'].forEach((key) => {
+      const value = section.dataset[key]?.trim();
+      if (value) carousel.dataset[key] = value;
+    });
     if (interval) carousel.dataset.interval = interval;
     if (label?.trim()) carousel.setAttribute('aria-label', label.trim());
     applySectionBlockOptions(section, carousel);
