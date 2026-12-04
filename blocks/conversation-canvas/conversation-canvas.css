@@ -3,13 +3,15 @@
    ========================================================================== */
 
 .conversation-canvas {
-  /* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from
-     641px, 100px from 1024px; the Canvas's side padding and the search bars' screen margin */
-  --conversation-canvas-gutter: 0.875rem;
+  /*
+   * the Canvas's side padding and the search bars' screen margin: the page gutter (14 / 64 / 100px
+   * and wider with the 1728px page, KB-D-087)
+   */
+  --conversation-canvas-gutter: var(--page-gutter);
 
   /* the search bar's controls (floating prompt bar, light background) */
-  --conversation-canvas-secondary: #5a5a5a;
-  --conversation-canvas-control-surface: #e8e8e8;
+  --conversation-canvas-secondary: var(--color-text-secondary);
+  --conversation-canvas-control-surface: var(--color-bg-tertiary);
 
   /* the title's word reveal: each word's duration, the delay between words, how far it slides in
      and how blurred it starts */
@@ -37,23 +39,46 @@
     transparent 305deg;
   --conversation-canvas-glow-animation: conversation-canvas-glow-turn var(--conversation-canvas-glow-duration) var(--conversation-canvas-glow-ease) infinite;
 
-  /* the search bar's light glass (the dark one: [data-background='dark'], Bar glass and tone) */
-  --conversation-canvas-surface: rgb(255 255 255 / 60%);
-  --conversation-canvas-text: #0c0c0d;
-  --conversation-canvas-border: rgb(12 12 13 / 80%);
-  --conversation-canvas-outline: #494c4d;
-  --conversation-canvas-active: #4e84ff;
+  /* the search bar's light glass, 60% white (the dark one: [data-background='dark'], Bar glass and tone) */
+  --conversation-canvas-surface: color-mix(in srgb, var(--color-bg-default) 60%, transparent);
+  --conversation-canvas-text: var(--color-text-default);
+  --conversation-canvas-border: color-mix(in srgb, var(--color-text-default) 80%, transparent);
+
+  /* the active / hover blue: design --color-link and --color-brand (#216ac3: 5.4:1 as text on white
+     and under white text; #4e84ff was 3.6:1) */
+  --conversation-canvas-active: var(--color-bg-brand);
   --conversation-canvas-float-offset: calc(var(--space-600) + env(safe-area-inset-bottom, 0rem));
   --conversation-canvas-z-floating: 100;
 
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
+
+  /* the search glow (4.5rem around the bar) must not widen the page near the screen edges; clip
+     (not hidden) keeps the block out of scrolling, vertical overflow visible and the floating
+     (fixed) search unclipped; the menus stay inside the block */
+  overflow-x: clip;
   border-radius: 1.25rem;
-  padding: var(--space-1600) var(--conversation-canvas-gutter);
+  padding: var(--collection-section-block-padding) var(--page-gutter);
   background-color: var(--color-bg-default);
   color: var(--color-text-default);
   text-align: center;
+}
+
+/*
+ * a Canvas with its own light surface keeps the light text tokens inside the dark Section and
+ * Columns Container colours (as a Teaser with BG Color Grey, styles/styles.css theme contract)
+ */
+:where(main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green)) .conversation-canvas:not(.primary) {
+  --color-text-default: var(--black-1000);
+  --color-text-secondary: var(--slate-700);
+  --color-text-brand: var(--brand-400);
+  --color-border-brand: var(--brand-500);
+  --color-focus: var(--brand-400);
+  --link-color: var(--brand-400);
+  --link-hover-color: var(--brand-600);
+
+  color: var(--color-text-default);
 }
 
 .conversation-canvas:not(.primary) {
@@ -121,7 +146,8 @@ header .nav-toggle {
   flex-direction: column;
   align-items: center;
   width: 100%;
-  gap: var(--space-400);
+  max-width: 80rem;
+  gap: var(--space-1600);
 }
 
 .conversation-canvas.secondary .conversation-canvas-intro {
@@ -135,22 +161,30 @@ header .nav-toggle {
   object-fit: contain;
 }
 
-/* Typography Defaults (Fluid / Mobile-First Base) */
+/* Typography: the design's type tokens, which change per breakpoint */
+
+/* eyebrow: design Label (12px, 1.4, +0.01em); Body small (14px) from 1024px */
 .conversation-canvas .conversation-canvas-eyebrow {
   margin: 0;
   color: var(--color-text-brand);
-  font-size: 0.75rem;
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.1875rem;
+  font-size: var(--label-font-size);
+  font-weight: var(--font-weight-regular); /* design eyebrow: Label, regular */
+  line-height: var(--label-line-height);
+  letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
 }
 
+/*
+ * title (Default and Bigger Title): design Display 1 (52 / 64 / 80 / 96px), regular, 1.1, -0.04em,
+ * as the footer title; balanced so a two-line title breaks evenly
+ */
 .conversation-canvas .conversation-canvas-title {
   margin: 0;
   color: var(--color-text-default);
-  font-size: 2.25rem;
-  font-weight: var(--font-weight-medium);
-  line-height: 1.2;
-  letter-spacing: -0.05rem;
+  font-size: var(--display-font-size-1);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--display-line-height);
+  letter-spacing: calc(var(--display-letter-spacing-1) * var(--display-font-size-1));
+  text-wrap: balance;
 }
 
 .conversation-canvas .conversation-canvas-icon + .conversation-canvas-title,
@@ -158,23 +192,20 @@ header .nav-toggle {
   margin-top: var(--space-600);
 }
 
-.conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {
-  font-size: 3rem;
-  letter-spacing: -0.0825rem;
-}
-
+/* Medium Title: design Heading 2 (28 / 32 / 36 / 40px), 1.2, -0.025em */
 .conversation-canvas.conversation-canvas-title-medium .conversation-canvas-title {
-  font-size: 1.75rem;
-  line-height: 1.4;
-  letter-spacing: -0.0438rem;
+  font-size: var(--heading-font-size-xl);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
 
+/* text: design Body (14px, 1.4, -0.005em), medium */
 .conversation-canvas .conversation-canvas-text {
   max-width: 50.75rem;
-  font-size: var(--button-font-size);
+  font-size: var(--body-font-size-m);
   font-weight: var(--font-weight-medium);
-  line-height: 1.625rem;
-  letter-spacing: calc(-0.005 * var(--button-font-size));
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
 }
 
 .conversation-canvas .conversation-canvas-text > * {
@@ -262,7 +293,10 @@ header .nav-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-200); /* design: the menu button 8px beside the prompt bar */
+  width: min(22.125rem, calc(100vw - 2rem)); /* design: mobile 354px */
   max-width: 100%;
+  margin: 0 auto;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
 }
 
@@ -282,19 +316,30 @@ header .nav-toggle {
   opacity: 0.85;
 }
 
-/* Menu Toggle inside search cluster */
+/*
+ * Menu Toggle inside search cluster: the design's Circle Menu (59px, white icon on the brand
+ * blue), shown from 1024px (section 10)
+ */
 .conversation-canvas .conversation-canvas-menu-toggle {
-  display: grid;
+  display: none;
   flex: none;
   place-items: center;
+  width: 3.6875rem; /* design: FloatingPromptBar menu toggle 59px */
+  height: 3.6875rem;
   margin: 0;
+  border: 0;
+  border-radius: var(--radius-full);
   padding: 0;
+  background-color: var(--color-bg-brand);
+  color: var(--color-icon-on-brand);
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .conversation-canvas .conversation-canvas-menu-toggle::before {
   content: '';
+  width: var(--space-500); /* design: 21px icon */
+  height: var(--space-500);
   background-color: currentcolor;
   mask: url('../../icons/menu.svg') center / contain no-repeat;
 }
@@ -302,6 +347,7 @@ header .nav-toggle {
 .conversation-canvas .conversation-canvas-menu-toggle:hover,
 .conversation-canvas .conversation-canvas-menu-toggle[aria-expanded="true"] {
   background-color: var(--color-bg-default);
+  color: var(--color-text-brand);
 }
 
 /* Non-primary search menu toggle state */
@@ -321,13 +367,27 @@ header .nav-toggle {
   mask-image: url('../../icons/close.svg');
 }
 
-/* Search Form Wrapper */
+/*
+ * Search Form Wrapper: the design's prompt bar (FloatingPromptBar: 64px high, 2px outline, 58px
+ * corners, 10 / 15 / 10 / 20px padding, 24px on the left from 1024px); the full row width on
+ * mobile, 675px from 641px (599px beside the menu button from 1024px)
+ */
 .conversation-canvas .conversation-canvas-search-form {
-  position: relative;
   box-sizing: border-box;
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
+  gap: var(--space-200);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 4rem;
+  border: var(--border-width-200) solid var(--color-border-neutral);
+  border-radius: 3.625rem;
+  padding: 0.625rem 0.9375rem 0.625rem var(--space-500);
+  position: relative; /* the Glow (::before, at the end of this file) */
   background-color: var(--conversation-canvas-surface);
+  backdrop-filter: blur(2.5rem);
 
   /* the bar's soft shade below it, in place and floating, on every screen (not the Primary dock) */
   box-shadow: var(--shadow-400);
@@ -338,60 +398,52 @@ header .nav-toggle {
   border-color: var(--color-border-brand);
 }
 
+/*
+ * the field: design Body medium; 16px (not the design's 14px), as smaller text makes iOS zoom
+ * into the field
+ */
 .conversation-canvas .conversation-canvas-search-form input {
   box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 2.5rem; /* design: prompt field 40px */
   margin: 0;
   border: 0;
-  padding: 0;
+  padding: 0 0 0 0.3125rem; /* design: 5px */
+  overflow: hidden;
   background: none;
   color: var(--color-text-default);
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  line-height: var(--body-line-height);
+  letter-spacing: -0.005em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   outline: none;
 }
 
 .conversation-canvas .conversation-canvas-search-form input::placeholder {
   display: inline-block;
-  color: #0C0C0D;
+  color: var(--color-text-default);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-
-  /* 3s matches your JS setInterval(..., 3000) */
-  animation: placeholder-slide-up 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* Pause animation when the user focuses or types in the input */
-.conversation-canvas .conversation-canvas-search-form input:focus::placeholder,
-.conversation-canvas .conversation-canvas-search-form input:not(:placeholder-shown)::placeholder {
-  animation: none;
-  transform: translateY(0);
-  opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
-}
+/* each new prompt fades and rises in (design FloatingPromptBar prompt-copy: 8px, 0.35s, ease);
+   conversation-canvas.js runs it with the Web Animations API when the prompt changes */
 
-@keyframes placeholder-slide-up {
-  0% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-
-  15%, 85% {
-    transform: translateY(0);
-    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
-  }
-
-  100% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-}
-
-/* Microphone Trigger */
+/* Microphone Trigger (design: 40px, a 24px icon in the text colour) */
 .conversation-canvas .conversation-canvas-audio {
   display: grid;
   flex: none;
   place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
   margin: 0;
   border: 0;
   border-radius: var(--radius-full);
@@ -412,15 +464,22 @@ header .nav-toggle {
 
 .conversation-canvas .conversation-canvas-audio img {
   display: block;
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
 }
 
 .conversation-canvas .conversation-canvas-audio-default::before {
   content: '';
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
   background-color: currentcolor;
   mask: url('../../icons/mic.svg') center / contain no-repeat;
 }
 
-/* Default Submit Button (the search icon in --conversation-canvas-secondary on the control surface) */
+/*
+ * Inactive / Default Submit Button (design: 36px, a 16px arrow in the secondary text colour on
+ * the control surface; disabled until there is a value)
+ */
 .conversation-canvas .conversation-canvas-search-form button[type='submit'],
 .conversation-canvas .conversation-canvas-search-submit {
   display: grid;
@@ -430,21 +489,37 @@ header .nav-toggle {
   height: 2.25rem;
   min-width: 2.25rem;
   min-height: 2.25rem;
-  border-radius: var(--radius-full, 624.9375rem);
+  border-radius: var(--radius-full);
   border: 0;
-  background-color: var(--conversation-canvas-control-surface);
-  color: var(--conversation-canvas-secondary);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
   opacity: 1;
-  cursor: pointer;
-  padding: 0.5rem;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: default;
+  padding: var(--space-200);
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Active State (Triggered when user types text) */
+.conversation-canvas .conversation-canvas-search-form button.button.conversation-canvas-search-submit::after {
+  width: var(--space-400);
+  height: var(--space-400);
+}
+
+/* the submit button eases into its active colours when the visitor types (design: 0.2s) */
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-submit {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* disabled: no hover colours (the global primary icon button's hover) */
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-submit.primary:disabled {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+}
+
+/* Active State (Triggered when user types text): white on the brand blue */
 .conversation-canvas .conversation-canvas-search-form.has-value button[type='submit'],
 .conversation-canvas .conversation-canvas-search-form.has-value .conversation-canvas-search-submit {
-  background-color: #216AC3;
-  color: #E6E6E6;
+  background-color: var(--color-bg-brand);
+  color: var(--color-icon-on-brand);
   opacity: 1;
   cursor: pointer;
 }
@@ -544,7 +619,7 @@ header .nav-toggle {
   border: var(--border-width-200) solid var(--color-border-default);
   border-radius: 1.25rem;
   padding: var(--space-500);
-  background-color: var(--white-700);
+  background-color: color-mix(in srgb, var(--color-bg-default) 85%, transparent);
   backdrop-filter: blur(1.25rem);
   transform: translateX(-50%);
 }
@@ -557,8 +632,9 @@ header .nav-toggle {
   width: min(51.1875rem, calc(100vw - 2 * var(--space-600)));
 }
 
-/* the panel holds one flat list (conversation-canvas.js openPanel): a descendant selector, safe in the DA quick edit */
-.conversation-canvas .conversation-canvas-menu-panel ul {
+/* the panel's own list (not nested lists); the twin matches it inside the DA quick-edit canvas */
+.conversation-canvas .conversation-canvas-menu-panel > ul,
+.conversation-canvas .conversation-canvas-menu-panel .prosemirror-editor ul {
   display: grid;
   align-items: start;
   gap: var(--space-400) var(--space-1000);
@@ -574,11 +650,13 @@ header .nav-toggle {
   display: flex;
   align-items: center;
   gap: var(--space-200);
-  border-bottom: var(--border-width-100) solid var(--black-300);
+  border-bottom: var(--border-width-100) solid var(--color-border-default); /* design: destination divider --color-border */
   padding-bottom: var(--space-300);
 }
 
 .conversation-canvas .conversation-canvas-buttons > li {
+  display: inline-flex;
+  max-width: 100%;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -597,9 +675,9 @@ header .nav-toggle {
   gap: var(--space-200);
   min-width: 0;
   color: var(--color-text-default);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  letter-spacing: calc(-0.005 * 0.875rem);
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-s));
   text-decoration: none;
 }
 
@@ -677,10 +755,8 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
 }
 
 .conversation-canvas .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form {
-  background-color: rgb(255 255 255 / 90%);
+  background-color: color-mix(in srgb, var(--color-bg-default) 90%, transparent);
   backdrop-filter: blur(var(--blur-100));
-
-  /* box-shadow: var(--shadow-300); */
 }
 
 @keyframes conversation-canvas-float-in {
@@ -696,8 +772,7 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .conversation-canvas .conversation-canvas-search.conversation-canvas-floating,
-  .conversation-canvas .conversation-canvas-search-form input::placeholder {
+  .conversation-canvas .conversation-canvas-search.conversation-canvas-floating {
     animation: none;
   }
 }
@@ -715,11 +790,11 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
   width: 3rem;
   height: 3rem;
   margin: 0;
-  border: var(--border-width-100, 0.0625rem) solid var(--color-border-default, #ccc);
-  border-radius: var(--radius-full, 624.9375rem);
+  border: var(--border-width-100) solid var(--color-border-default);
+  border-radius: var(--radius-full);
   padding: 0;
-  background-color: var(--color-bg-default, #fff);
-  color: var(--color-text-default, #333);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-default);
   cursor: pointer;
   transition: border-color 0.2s, background-color 0.2s, color 0.2s;
 }
@@ -746,8 +821,8 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
 .conversation-canvas .conversation-canvas-nav-home:focus-visible,
 .conversation-canvas .conversation-canvas-nav-back:hover,
 .conversation-canvas .conversation-canvas-nav-back:focus-visible {
-  border-color: var(--conversation-canvas-active, #4e84ff);
-  color: var(--conversation-canvas-active, #4e84ff);
+  border-color: var(--conversation-canvas-active);
+  color: var(--conversation-canvas-active);
 }
 
 .conversation-canvas .conversation-canvas-nav-suggestion {
@@ -779,9 +854,19 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
   display: none;
 }
 
-/* Button & Action Pills Base Setup */
+/*
+ * Button & Action Pills Base Setup: centred rows 12px apart (design: footer pills), at most 354px
+ * wide on mobile, 976px from 641px (the 5th on a row of its own up to 1023px) and 900px from 1024px
+ */
 .conversation-canvas .conversation-canvas-buttons {
   box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-300);
+  width: 100%;
+  max-width: 22.125rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -797,46 +882,48 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
   display: none;
 }
 
-/* Pill appearance for non-action buttons & action-pills variant */
-:is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons {
-  gap: var(--space-300);
-
-  /* max-width: 56.25rem; */
-}
-
+/*
+ * Pill appearance for non-action buttons & action-pills variant: the design's filter pill (Pill:
+ * #767676 outline on a 40% white surface, medium 14px / 1.4; 44px high with 10 / 20px padding
+ * up to 640px, 50px with 12 / 32px from 641px; hover the grey surface). !important: the dark
+ * Section colours restyle secondary buttons (styles/styles.css), the pills keep their own.
+ */
 :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
   width: auto;
+  max-width: 100%;
 
   /* the glow paints around the pill (Glow) */
   overflow: visible;
   height: auto;
-  min-height: 0;
-  border: var(--border-width-100) solid var(--color-border-default);
+  min-height: 2.75rem;
+  border: var(--border-width-100) solid var(--color-border-neutral-secondary) !important;
   border-radius: var(--radius-full);
-  padding: var(--space-300) var(--space-800);
-  background-color: var(--color-bg-default);
-  color: var(--color-text-default);
-  font-size: 1.125rem;
+  padding: 0.625rem var(--space-500);
+  background: var(--color-bg-translucent) !important;
+  color: var(--color-text-default) !important;
+  font-size: var(--body-font-size-m);
   font-weight: var(--font-weight-medium);
-  line-height: 1.8125rem;
-  letter-spacing: -0.0056rem;
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
 }
 
 :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons .icon-button > span {
   display: inline;
 }
 
-.conversation-canvas .conversation-canvas-buttons :is(.button, .link-button):is(:hover, :focus-visible) {
-  border-color: var(--color-border-default);
-  background-color: #fff;
-  color: #000;
-}
-
 :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button):is(:hover, :focus-visible) {
-  border-color: var(--color-border-default);
-  background-color: #fff;
-  color: #000;
+  border-color: var(--color-border-neutral-secondary) !important;
+  background: var(--color-bg-default) !important; /* the quick actions turn white on hover */
+  color: var(--color-text-default) !important;
 }
 
 
@@ -873,7 +960,7 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
   flex-direction: column;
   align-items: center;
   padding: var(--space-400) var(--space-600) var(--conversation-canvas-float-offset);
-  background: linear-gradient(0deg, var(--color-bg-default) 55%, rgb(255 255 255 / 0%) 100%);
+  background: linear-gradient(0deg, var(--color-bg-default) 55%, transparent 100%);
   opacity: 0;
   pointer-events: none;
   transform: translateY(var(--space-600));
@@ -903,7 +990,7 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
 .conversation-canvas.primary .conversation-canvas-dock .conversation-canvas-search-form {
   border-color: var(--color-border-default);
   padding: var(--space-200) var(--space-300) var(--space-200) var(--space-500);
-  background-color: var(--color-bg-opacity, rgb(255 255 255 / 90%));
+  background-color: var(--color-bg-opacity);
   backdrop-filter: blur(var(--blur-100));
   box-shadow: none;
 }
@@ -957,10 +1044,10 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
   background-color: var(--color-bg-default);
   color: var(--color-text-default);
   font-family: var(--body-font-family);
-  font-size: 1.125rem;
+  font-size: var(--body-font-size-m); /* design: the menu's filter pills, 14px */
   font-weight: var(--font-weight-regular);
-  line-height: 1.8125rem;
-  letter-spacing: -0.0056rem;
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -968,6 +1055,7 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
 }
 
 .conversation-canvas :where(.conversation-canvas-nav[data-view='root']) .conversation-canvas-nav-item {
+  min-height: var(--button-height);
   padding: var(--space-300) var(--space-800);
   font-weight: var(--font-weight-medium);
 }
@@ -1010,7 +1098,7 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
   border: var(--border-width-200) solid var(--color-border-default);
   border-radius: 1.25rem;
   padding: var(--space-300) var(--space-800);
-  background-color: rgb(255 255 255 / 40%);
+  background-color: var(--color-bg-translucent);
   backdrop-filter: blur(1.25rem);
 }
 
@@ -1049,8 +1137,9 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
   border-bottom: var(--border-width-100) solid var(--color-border-neutral-tertiary);
   padding: var(--space-300) 0;
   color: var(--color-text-default);
-  font-size: var(--button-font-size);
-  line-height: 1.375rem;
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-s));
   text-decoration: none;
 }
 
@@ -1210,60 +1299,17 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 
 /* ==========================================================================
-   9. Mobile Viewport Layout (<= 640px)
+   9. Up to 640px: the floating row and the dock (journey behaviour unchanged)
    ========================================================================== */
 
-/* mobile: up to 640px (the page gutter's devices, KB-D-077) */
 @media (width <= 640px) {
   .conversation-canvas .conversation-canvas-content {
+    width: 22.125rem; /* design: mobile content 354px */
     max-width: 100%;
-    width: 22.125rem;
-    height: 46.875rem;
-    gap: 2.5rem;
+    height: 46.875rem; /* design: mobile canvas content 750px (the header Canvas sets auto) */
   }
 
-  /* at most the 22.125rem of the Figma frame (399px), narrower on smaller phones */
-  .conversation-canvas .conversation-canvas-intro {
-    min-width: min(22.125rem, 100%);
-    max-width: 100%;
-    height: auto;
-    min-height: 6.625rem;
-    gap: 4rem;
-  }
-
-  /* Mobile Title: 22.125rem x 6.625rem, 2.75rem Font */
-  .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) .conversation-canvas-title,
-  .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
-    box-sizing: border-box;
-    width: 22.125rem;
-    max-width: 100%;
-    height: 6.625rem;
-    max-height: 6.625rem;
-    margin: 0;
-    font-family: Inter, sans-serif;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 2.75rem;
-    line-height: 1.2; /* 3.3125rem */
-    letter-spacing: -0.03em;
-    text-align: center;
-    color: #1E2222;
-  }
-
-  /* Outer search cluster container */
-  .conversation-canvas .conversation-canvas-search {
-    display: inline-flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    width: min(22.125rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
-    min-width: 0;
-    max-width: 22.125rem;
-    height: 4.5rem;
-    margin: 0 auto;
-  }
-
+  /* the floating row: as wide as the row in place, so a hand-over moves it without resizing */
   .conversation-canvas .conversation-canvas-search.conversation-canvas-floating {
     display: flex;
     opacity: 1;
@@ -1275,153 +1321,12 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   .conversation-canvas .conversation-canvas-search-slot.conversation-canvas-approaching > .conversation-canvas-search.conversation-canvas-floating {
     opacity: 1;
   }
-
-  /* Circular Menu Toggle Button */
-  .conversation-canvas .conversation-canvas-menu-toggle {
-    display: none;
-    flex: none;
-    width: 3.6875rem;
-    height: 3.6875rem;
-    min-width: 3.6875rem;
-    min-height: 3.6875rem;
-    border-radius: 1.8438rem;
-    border: none;
-    background-color: #216AC3;
-    color: #FFF;
-    backdrop-filter: blur(0.8563rem);
-    padding: 0;
-  }
-
-  .conversation-canvas .conversation-canvas-menu-toggle::before {
-    width: 1.25rem;
-    height: 1.25rem;
-    background-color: #FFF;
-  }
-
-  /* Search Input Pill */
-  .conversation-canvas .conversation-canvas-search-form {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    width: 100%;
-    max-width: 18.6875rem;
-    height: 4.5rem;
-    padding: 0.75rem;
-    border: 0.125rem solid #303030;
-    border-radius: 3.625rem;
-    background-color: #FFF;
-
-    /* box-shadow: 0 0 0 0.25rem rgb(70 115 219 / 18%); */
-    backdrop-filter: blur(2.5rem);
-  }
-
- .conversation-canvas .conversation-canvas-search-form input {
-  flex: 1 1 auto;
-  min-width: 0; /* Required for flex items to shrink and trigger ellipsis */
-  width: 100%;
-  max-width: 10.4375rem;
-  height: 1.875rem;
-  border: 0;
-  padding-left: 0.5rem;
-  gap: 0.5rem;
-  font-family: Inter, sans-serif;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 140%;
-  letter-spacing: -0.5%;
-  color: #0C0C0D;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.conversation-canvas .conversation-canvas-search-form input::placeholder {
-  color: #0C0C0D;
-  font-size: 1rem;
-  font-weight: 500;
-  opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-  /* Audio / Mic Button */
-  .conversation-canvas .conversation-canvas-audio {
-    flex: none;
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0;
-    color: #5A5A5A;
-  }
-
-  .conversation-canvas .conversation-canvas-audio img,
-  .conversation-canvas .conversation-canvas-audio-default::before {
-    width: 1rem;
-    height: 1rem;
-    background-color: #5A5A5A;
-  }
-
-  /* Responsive Mobile Buttons / Suggestion Pills Container (state-5-pills: 22.125rem, gap: 0.75rem) */
-  .conversation-canvas .conversation-canvas-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  place-content: center center;
-  align-items: center;
-  gap: 0.75rem;
-
-  /* Figma: Width - Fill (22.125rem base), Height - Hug (18.625rem auto) */
-  width: 100%;
-  max-width: 22.125rem;
-  height: auto;
-  min-height: 18.625rem;
-  box-sizing: border-box;
-}
-
-  .conversation-canvas .conversation-canvas-buttons > li {
-    display: inline-flex;
-    width: auto;
-    max-width: 100%;
-  }
-
-  /* Content-Driven Dynamic Mobile Pills */
-  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button) {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    min-width: fit-content;
-    max-width: 100%;
-    height: 3.125rem;
-    min-height: 3.125rem;
-    padding: 0.75rem 2rem;
-    font-family: Inter, sans-serif;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 1rem;
-    line-height: 1.625rem; /* 160% */
-    letter-spacing: -0.005em;
-    border-radius: 624.9375rem;
-    border: 0.0625rem solid #767676 !important;
-    background: rgb(255 255 255 / 40%) !important;
-    color: #303030 !important;
-    text-decoration: none;
-    white-space: normal;
-    text-align: center;
-    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
-  }
-
-  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills)
-  .conversation-canvas-buttons
-  :is(.button, .link-button):is(:hover, :focus-visible) {
-    background-color: #fff !important;
-    color: #000 !important;
-  }
-
-  /* Dock and Navigation list (floating behaviors preserved) */
+/* the dock's navigation scrolls sideways below 768px */
+@media (width < 768px) {
   .conversation-canvas .conversation-canvas-dock {
-    gap: 1rem;
+    gap: var(--space-400);
     padding: var(--space-300) var(--space-300) var(--conversation-canvas-float-offset);
   }
 
@@ -1437,325 +1342,69 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   .conversation-canvas .conversation-canvas-nav-list::-webkit-scrollbar {
     display: none;
   }
-
-  /* Submit Action Button: Default (as the base rule) */
-  .conversation-canvas .conversation-canvas-search-form button[type='submit'],
-  .conversation-canvas .conversation-canvas-search-submit {
-    flex: 0 0 2.25rem;
-    width: 2.25rem;
-    height: 2.25rem;
-    min-width: 2.25rem;
-    min-height: 2.25rem;
-    border-radius: 624.9375rem;
-    border: 0;
-    background-color: var(--conversation-canvas-control-surface);
-    color: var(--conversation-canvas-secondary);
-    opacity: 1;
-    padding: 0.5rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  /* Submit Action Button: Active on Text Input */
-  .conversation-canvas .conversation-canvas-search-form.has-value button[type='submit'],
-  .conversation-canvas .conversation-canvas-search-form.has-value .conversation-canvas-search-submit {
-    background-color: #216AC3;
-    color: #E6E6E6;
-    opacity: 1;
-    cursor: pointer;
-  }
-
-  .conversation-canvas .conversation-canvas-search-form button[type='submit']::before,
-  .conversation-canvas .conversation-canvas-search-submit::before {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .conversation-canvas .conversation-canvas-search-form button[type='submit']::after,
-  .conversation-canvas .conversation-canvas-search-submit::after {
-    width: 1rem;
-    height: 1rem;
-  }
 }
 
 
 /* ==========================================================================
-   10. Tablet & Intermediate Screen Viewports (641px - 1023px)
+   10. From 641px (tablet) and from 768px
    ========================================================================== */
 
-/* ==========================================================================
-   10. Tablet & Intermediate Screen Viewports (641px - 1023px)
-   ========================================================================== */
+@media (width > 640px) {
+  .conversation-canvas .conversation-canvas-search-slot {
+    width: 42.1875rem; /* design: footer prompt 675px */
+    max-width: 100%;
+  }
 
-/* ==========================================================================
-   10. Tablet & Intermediate Screen Viewports (641px - 1023px)
-   ========================================================================== */
+  .conversation-canvas .conversation-canvas-search {
+    width: auto;
+    max-width: min(100%, 42.1875rem);
+  }
 
-/* tablet: 641px to 1023px (KB-D-077) */
-@media (width >= 641px) and (width < 1024px) {
-   .conversation-canvas .conversation-canvas-menu-toggle {
+  .conversation-canvas .conversation-canvas-search-form {
+    width: 42.1875rem;
+  }
+
+  .conversation-canvas .conversation-canvas-buttons {
+    max-width: 61rem;
+  }
+
+  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button) {
+    min-height: var(--button-height);
+    padding: var(--space-300) var(--space-800);
+    white-space: nowrap;
+  }
+}
+
+/* the menu button and its menu are desktop only: on tablet the header's menu is the navigation */
+@media (width > 640px) and (width < 1024px) {
+  .conversation-canvas .conversation-canvas-menu-toggle {
     display: none !important;
   }
-  
-  .conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {
-    font-size: 5rem;
-  }
 
-  /* Footer H2 Container: 61rem x 12.125rem (Figma Details gap: 4rem) */
-
-  .conversation-canvas-search {
-    width: 42.1875rem;
-    height: 4.5rem;
-  }
-
-  .conversation-canvas .conversation-canvas-intro {
-    width: 61rem;
-    max-width: 100%;
-    height: auto;
-    min-height: 9.625rem;
-    gap: 4rem;
-  }
-
-  /* Footer H2 Title: 2 lines ("Let's build the" / "future together") */
-  .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 36.25rem;       /* Constrains width to force "future together" to line 2 */
-    height: 9.625rem;
-    max-height: 9.625rem;
-    margin: 0 auto;         /* Keeps the 2-line title centered */
-    font-family: Inter, sans-serif;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 4rem;
-    line-height: 1.2;       /* ~4.8125rem per line: 4.8125rem * 2 lines = 9.625rem */
-    letter-spacing: -0.03em;
-    text-align: center;
-    color: #1E2222;
-  }
-
-  /* Conversational Search Slot / Container: 42.1875rem x 4.5rem */
-  .conversation-canvas .conversation-canvas-search-slot {
-    width: 42.1875rem;
-    max-width: 100%;
-    height: 4.5rem;
-  }
-
-  /* Outer Search Cluster Alignments & Menu Toggle */
-  .conversation-canvas .conversation-canvas-search {
-    gap: 1.0625rem;
-    height: 4.5rem;
-    max-width: 42.1875rem;
-  }
-
-  /* Circular Menu Toggle: 3.6875rem x 3.6875rem 
-  .conversation-canvas .conversation-canvas-menu-toggle {
-    flex: none;
-    width: 3.6875rem;
-    height: 3.6875rem;
-    min-width: 3.6875rem;
-    min-height: 3.6875rem;
-    border: none;
-    border-radius: 1.8438rem;
-    background-color: #216AC3;
-    color: #FFF;
-    backdrop-filter: blur(0.8563rem);
-    padding: 0;
-  } */
-
-  .conversation-canvas .conversation-canvas-menu-toggle::before {
-    width: 1.25rem;
-    height: 1.25rem;
-    background-color: #FFF;
-  }
-
-  /* Conversational Canvas Search Form: 37.4375rem x 4.5rem */
-  .conversation-canvas .conversation-canvas-search-form {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    width: 675px;
-    height: 72px;
-    border: 0.125rem solid #303030;
-    border-radius: 3.625rem;
-    padding: 0.75rem;
-    gap: 0.625rem;
-    background-color: #FFF;
-
-    /* box-shadow: 0 0 0 0.25rem rgb(70 115 219 / 18%); */
-    backdrop-filter: blur(2.5rem);
-  }
-
-  /* Canvas Input Field: 28.4375rem x 1.375rem */
-  .conversation-canvas .conversation-canvas-search-form input {
-    flex: 0 0 539px;
-    width: 539px !important;
-    height: 30px !important;
-    font-family: Inter, sans-serif;
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.375rem;
-    letter-spacing: -0.005em;
-    color: #0C0C0D;
-    padding-left: 12px;
-  }
-
-  .conversation-canvas .conversation-canvas-search-form input::placeholder {
-    color: #0C0C0D;
-    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
-  }
-
-  /* Footer Canvas Mic Button: 2.5rem x 2.5rem */
-  .conversation-canvas .conversation-canvas-audio {
-    flex: none;
-    width: 2.25rem;
-    height: 2.25rem;
-    min-width: 2.25rem;
-    min-height: 2.25rem;
-    color: #5A5A5A;
-  }
-
-  /* Footer Canvas Mic Button Icon: 1.5019rem x 1.5019rem */
-  .conversation-canvas .conversation-canvas-audio img,
-  .conversation-canvas .conversation-canvas-audio-default::before {
-    width: 1.5025rem;
-    height: 1.5025rem;
-    background-color: #5A5A5A;
-  }
-
-  /* Suggestion Pill Row (state-5-pills: 56.25rem, gap: 0.75rem) */
-  .conversation-canvas .conversation-canvas-buttons {
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.75rem;
-    width: 100%;
-    max-width: 61rem;
-    height: auto;
-    min-height: 6.5rem;
-  }
-
-  /* Start from here */
-  .conversation-canvas .conversation-canvas-buttons > li {
-    display: inline-flex;
-    width: auto;
-    height: auto;
-  }
-
-  /* Responsive Pills with 3.125rem height matching Figma */
-  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button) {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    min-width: fit-content;
-    height: 3.125rem;
-    min-height: 3.125rem;
-    padding: 0.75rem 2rem;
-    background: rgb(255 255 255 / 40%) !important;
-    border: 0.0625rem solid #767676 !important;
-    border-radius: 624.9375rem;
-    color: #303030 !important;
-    font-family: Inter, sans-serif;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 0.875rem;
-    line-height: 1.625rem;
-    letter-spacing: -0.005em;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
-  }
-
-  /* Force the 5th pill onto a new line and center it */
+  /* four pills on the first row, the 5th centred below */
   .conversation-canvas .conversation-canvas-buttons > li:nth-child(5) {
     flex-basis: 100%;
     justify-content: center;
   }
-
-  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills)
-  .conversation-canvas-buttons
-  :is(.button, .link-button):is(:hover, :focus-visible) {
-    background-color: #fff !important;
-    color: #000 !important;
-  }
-
-  /* Submit Action Button: Default (as the base rule) */
-  .conversation-canvas .conversation-canvas-search-form button[type='submit'],
-  .conversation-canvas .conversation-canvas-search-submit {
-    flex: 0 0 2.25rem;
-    width: 2.25rem;
-    height: 2.25rem;
-    min-width: 2.25rem;
-    min-height: 2.25rem;
-    border-radius: 624.9375rem;
-    border: 0;
-    background-color: var(--conversation-canvas-control-surface);
-    color: var(--conversation-canvas-secondary);
-    opacity: 1;
-    padding: 0.5rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  /* Submit Action Button: Active on Text Input */
-  .conversation-canvas .conversation-canvas-search-form.has-value button[type='submit'],
-  .conversation-canvas .conversation-canvas-search-form.has-value .conversation-canvas-search-submit {
-    background-color: #216AC3;
-    color: #E6E6E6;
-    opacity: 1;
-    cursor: pointer;
-  }
-
-  .conversation-canvas .conversation-canvas-search-form button[type='submit']::before,
-  .conversation-canvas .conversation-canvas-search-submit::before {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
 }
 
-/* Intermediate Dock rules for 641px - 899px */
-@media (width >= 641px) and (width < 900px) {
+@media (width >= 768px) {
   .conversation-canvas .conversation-canvas-dock {
-    gap: 1rem;
-    padding: var(--space-300) var(--space-300) var(--conversation-canvas-float-offset);
-  }
-
-  .conversation-canvas .conversation-canvas-nav-list {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    max-width: 100vw;
-    padding: 0 var(--space-400);
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .conversation-canvas .conversation-canvas-nav-list::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Intermediate Dock rules for >= 56.25rem */
-@media (width >= 900px) {
-  .conversation-canvas .conversation-canvas-dock {
-    gap: 2.3125rem;
+    gap: 2.3125rem; /* design: dock 37px */
     padding: var(--space-2000) var(--space-600) var(--conversation-canvas-float-offset);
   }
 
   .conversation-canvas .conversation-canvas-nav-list {
     flex-wrap: wrap;
-    gap: 0.75rem;
-    max-width: 80rem;
+    gap: var(--space-300);
     width: auto;
-    min-width: 58rem;
-    height: auto;
-    min-height: 3.125rem;
+    min-width: min(58rem, 100%);
+    max-width: 80rem;
+    min-height: var(--button-height);
   }
 
   .conversation-canvas.primary.conversation-canvas-bg-dark .conversation-canvas-dock {
-    background: linear-gradient(0deg, var(--black-1000) 55%, transparent 100%);
+    background: linear-gradient(0deg, var(--color-bg-neutral) 55%, transparent 100%);
   }
 
   .conversation-canvas.primary.conversation-canvas-bg-dark .conversation-canvas-dock .conversation-canvas-menu-toggle {
@@ -1771,272 +1420,42 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
    11. Desktop Viewport Layout (>= 1024px)
    ========================================================================== */
 
-/* desktop: from 1024px (KB-D-077) */
 @media (width >= 1024px) {
   .conversation-canvas {
-    padding: var(--space-3000) var(--conversation-canvas-gutter) var(--space-2000);
+    padding-bottom: var(--space-2000);
   }
 
   .conversation-canvas:not(.primary) {
     --conversation-canvas-float-offset: calc(3.25rem + env(safe-area-inset-bottom, 0rem));
   }
 
-  main .conversation-canvas:not(.primary) {
-    padding: var(--space-4000) var(--conversation-canvas-gutter);
-  }
-
+  main .conversation-canvas:not(.primary),
   .conversation-canvas.secondary {
-    padding: var(--space-4000) var(--conversation-canvas-gutter);
+    padding-block: var(--space-4000);
   }
 
-  .conversation-canvas .conversation-canvas-content {
-    gap: 5rem;
-    max-width: 80rem;
-    width: 100%;
-  }
-
-  /* Desktop Details & Intro Header Container */
+  .conversation-canvas .conversation-canvas-content,
   .conversation-canvas .conversation-canvas-intro {
-    width: 80rem;
-    max-width: 100%;
-    height: auto;
-    min-height: 14.375rem;
-    gap: 5rem;
+    gap: var(--space-2000);
   }
 
   .conversation-canvas .conversation-canvas-eyebrow {
-    font-size: var(--button-font-size);
-    line-height: 1.625rem;
+    font-size: var(--body-font-size-s);
+    line-height: var(--body-small-line-height);
+    letter-spacing: 0;
   }
 
-  /* Desktop Title: 2 lines ("Let's build the" / "future together") */
-  .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) .conversation-canvas-title,
-  .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 80rem;
-    height: auto;
-    min-height: 14.375rem;
-    margin: 0 auto;      
-    font-family: Inter, sans-serif;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 6rem;
-    line-height: 1.2;       /* 7.1875rem per line: 7.1875rem * 2 lines = 14.375rem */
-    letter-spacing: -0.03em;
-    text-align: center;
-    color: #1E2222;
-  }
-
-  .conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {
-    font-size: 6rem;
-    letter-spacing: -0.1875rem;
-    line-height: 120%;
-  }
-
-  .conversation-canvas.conversation-canvas-title-medium .conversation-canvas-title {
-    font-size: 2.5rem;
-    letter-spacing: -0.0625rem;
-  }
-
-  /* Desktop Search Slot */
-  .conversation-canvas .conversation-canvas-search-slot {
-    width: 42.1875rem;
-    max-width: 100%;
-    height: 4.5rem;
-  }
-
-  /* Desktop Outer Search Cluster: 42.1875rem x 4.5rem, gap 1.0625rem */
-  .conversation-canvas .conversation-canvas-search {
-    gap: 1.0625rem;
-    width: 42.1875rem;
-    max-width: 42.1875rem;
-    height: 4.5rem;
-  }
-
-  /* Circular Menu Toggle: 3.6875rem x 3.6875rem */
   .conversation-canvas .conversation-canvas-menu-toggle {
-    flex: none;
-    width: 3.6875rem;
-    height: 3.6875rem;
-    min-width: 3.6875rem;
-    min-height: 3.6875rem;
-    border: none;
-    border-radius: 1.8438rem;
-    background-color: #216AC3;
-    color: #FFF;
-    backdrop-filter: blur(0.8563rem);
-    padding: 0;
+    display: grid;
   }
 
-  .conversation-canvas .conversation-canvas-menu-toggle::before {
-    width: 1rem;
-    height: 1rem;
-    background-color: #FFF;
-  }
-
-  /* Desktop Search Input Pill: 37.4375rem x 4.5rem */
   .conversation-canvas .conversation-canvas-search-form {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    width: auto;
-    max-width: 37.4375rem;
-    height: auto;
-    min-height: 4.5rem;
-    border: 0.125rem solid #303030;
-    border-radius: 3.625rem;
-    padding: 0.75rem;
-    background-color: #FFF;
-
-    /* box-shadow: 0 0 0 0.25rem rgb(70 115 219 / 18%); */
-    backdrop-filter: blur(2.5rem);
+    width: 37.4375rem; /* design: 599px beside the menu button */
+    padding-left: var(--space-600);
   }
-
-  /* Desktop Input Field: 28.4375rem x 1.375rem */
-  .conversation-canvas .conversation-canvas-search-form input {
-    flex: 0 0 28.9375rem;
-    width: 100%;
-    max-width: 28.9375rem;
-    height: 1.875rem;
-    font-family: Inter, sans-serif;
-    font-size: 1rem;
-    font-weight: 300;
-    line-height: 140%;
-    letter-spacing: -0.5%;
-    color: #0C0C0D;
-    padding-left: 0.5rem;
-    gap: 0.5rem;
-    
-  }
-
-  .conversation-canvas .conversation-canvas-search-form input::placeholder {
-    color: #0C0C0D;
-    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
-  }
-
-  /* Desktop Audio / Mic Button: 2.5rem x 2.5rem */
-  .conversation-canvas .conversation-canvas-audio {
-    flex: none;
-    width: 2.25rem;
-    height: 2.25rem;
-    color: #5A5A5A;
-  }
-
-  .conversation-canvas .conversation-canvas-audio img,
-  .conversation-canvas .conversation-canvas-audio-default::before {
-    width: 1rem;
-    height: 1rem;
-    background-color: #5A5A5A;
-  }
-
-  /* Submit Action Button: Default (as the base rule) */
-  .conversation-canvas .conversation-canvas-search-form button[type='submit'],
-  .conversation-canvas .conversation-canvas-search-submit {
-    flex: 0 0 2.25rem;
-    width: 2.25rem;
-    min-width: 2.25rem;
-    height: 2.25rem;
-    min-height: 2.25rem;
-    border-radius: 624.9375rem;
-    border: 0;
-    background-color: var(--conversation-canvas-control-surface);
-    color: var(--conversation-canvas-secondary);
-    opacity: 1;
-    padding: 0.5rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  /* Submit Action Button: Active on Text Input */
-  .conversation-canvas .conversation-canvas-search-form.has-value button[type='submit'],
-  .conversation-canvas .conversation-canvas-search-form.has-value .conversation-canvas-search-submit {
-    background-color: #216AC3;
-    color: #E6E6E6;
-    opacity: 1;
-    cursor: pointer;
-  }
-
-
-  .conversation-canvas .conversation-canvas-search-form button[type='submit']::before,
-  .conversation-canvas .conversation-canvas-search-submit::before {
-    width: 1rem !important;
-    height: 1rem !important;
-  }
-
-  .conversation-canvas .conversation-canvas-search-form button[type='submit']::after,
-  .conversation-canvas .conversation-canvas-search-submit::after {
-    width: 1rem !important;
-    height: 1rem !important;
-  }
-
-  /* ==========================================================================
-     Desktop Suggestion Pills (state-5-pills: 56.25rem, 7rem, gap 0.75rem)
-     ========================================================================== */
 
   .conversation-canvas .conversation-canvas-buttons {
-    display: flex;
-    flex-flow: row wrap;
-    place-content: center center;
-    align-items: center;
-    gap: 0.75rem;
-    max-width: 56.25rem;
-    width: 100%;
-    height: auto;
-    min-height: 7rem;
-    padding: 0;
-  }
-
-  .conversation-canvas .conversation-canvas-buttons > li {
-    display: inline-flex;
-    width: auto;
-    height: auto;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* Responsive Pills (3.3125rem height matching Figma, dynamic content width) */
-  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button) {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    min-width: fit-content;
-    max-width: 100%;
-    height: 3.3125rem;
-    min-height: 3.3125rem;
-    max-height: 3.3125rem;
-    padding: 0.75rem 2rem;
-    background: rgb(255 255 255 / 40%) !important;
-    border: 0.0625rem solid #767676 !important;
-    border-radius: 624.9375rem;
-    color: #303030 !important;
-    font-family: Inter, sans-serif;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 1rem;
-    line-height: 1.8125rem; /* 160% */
-    letter-spacing: -0.005em;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
-  }
-
-  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button) span {
-    display: inline;
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    line-height: inherit;
-  }
-
-  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills)
-  .conversation-canvas-buttons
-  :is(.button, .link-button):is(:hover, :focus-visible) {
-    background-color: #fff !important;
-    color: #000 !important;
+    max-width: 56.25rem; /* design: footer pills 900px */
   }
 }
 
@@ -2247,13 +1666,13 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /*
- * The bar's width through the journey (not the Primary dock), by the page gutter's devices
- * (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px. Desktop: wide
+ * The bar's width through the journey (not the Primary dock), by the site's breakpoints
+ * (KB-D-088): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px. Desktop: wide
  * where it is docked (at the hero or page header and the footer), a bit narrower while it floats;
  * the width eases with the hand-over. Tablet: the same width docked and floating (no shrinking);
  * mobile: the mobile row (22.125rem at most, set with the other mobile rules).
  */
-@media (641px <= width < 1024px) {
+@media (640px < width < 1024px) {
   .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
     width: min(42.1875rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
     max-width: none;
@@ -2309,9 +1728,9 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
    ========================================================================== */
 
 .conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'] {
-  --conversation-canvas-surface: rgb(12 12 13 / 55%);
-  --conversation-canvas-text: #fff;
-  --conversation-canvas-border: rgb(255 255 255 / 80%);
+  --conversation-canvas-surface: color-mix(in srgb, var(--color-bg-neutral) 55%, transparent);
+  --conversation-canvas-text: var(--color-text-on-neutral);
+  --conversation-canvas-border: color-mix(in srgb, var(--color-text-on-neutral) 80%, transparent);
 
   /* the water mark in full white (the placeholder rules and their animation read it) */
   --conversation-canvas-placeholder-opacity: 1;
@@ -2403,18 +1822,6 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* the page gutter's breakpoints (KB-D-077: the Canvas's devices, mobile up to 640px, tablet 641px to 1023px, desktop from 1024px) */
-@media (width >= 641px) {
-  .conversation-canvas {
-    --conversation-canvas-gutter: 4rem;
-  }
-}
-
-@media (width >= 1024px) {
-  .conversation-canvas {
-    --conversation-canvas-gutter: 6.25rem;
-  }
-}
 
 /* the site menu opens below the bar, where a docked Canvas (the footer's, a section's) has its
    quick actions: they give way while the menu is open (their place is kept, nothing moves), so the

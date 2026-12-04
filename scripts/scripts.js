@@ -40,7 +40,7 @@ const SECTION_OPTIONS = [
 // Text width per device (% of the row; empty: full), as text-width-{device}-{value} classes
 const TEXT_WIDTH_DEVICES = ['mobile', 'tablet', 'desktop'];
 const TEXT_WIDTHS = ['75', '66', '50', '33'];
-const BACKGROUND_BREAKPOINTS = [{ media: '(min-width: 600px)', width: '2000' }, { width: '750' }];
+const BACKGROUND_BREAKPOINTS = [{ media: '(min-width: 641px)', width: '2000' }, { width: '750' }];
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -617,7 +617,7 @@ async function loadEager(doc) {
 
   try {
     /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
-    if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
+    if (window.innerWidth >= 768 || sessionStorage.getItem('fonts-loaded')) {
       loadFonts();
     }
   } catch (e) {

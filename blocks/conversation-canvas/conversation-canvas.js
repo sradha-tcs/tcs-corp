@@ -23,7 +23,7 @@ import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-d
 
 let t = (key, fallback, values) => fillPlaceholder(fallback, values);
 
-// desktop (the page gutter's devices, KB-D-077): the glow (conversation-canvas.css) on hover from
+// desktop (the site's breakpoints, KB-D-088): the glow (conversation-canvas.css) on hover from
 // this width, on click / tap below it
 const DESKTOP = '(min-width: 1024px)';
 const GLOW_TAPPED = 'conversation-canvas-glow-tapped';
@@ -438,6 +438,25 @@ function buildMenuToggle(controls, label = t('menu', 'Menu')) {
   return toggle;
 }
 
+// the rotating prompt (design FloatingPromptBar: a new prompt every 2.8s, rising 8px into place
+// in 0.35s); the rotation waits while the page scrolls (one listener for every Canvas)
+const PROMPT_INTERVAL = 2800;
+const PROMPT_IN = [{ opacity: 0, translate: '0 0.5rem' }, { opacity: 1, translate: '0 0' }];
+const PROMPT_IN_TIMING = { duration: 350, easing: 'ease' };
+let pageScrolling = false;
+let scrollWatched = false;
+let scrollTimer;
+
+function watchScrolling() {
+  if (scrollWatched) return;
+  scrollWatched = true;
+  window.addEventListener('scroll', () => {
+    pageScrolling = true;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => { pageScrolling = false; }, 250);
+  }, { passive: true });
+}
+
 function buildSearchForm(config, id) {
   const form = document.createElement('form');
   form.className = 'conversation-canvas-search-form';
@@ -479,14 +498,18 @@ function buildSearchForm(config, id) {
   input.addEventListener('blur', () => { input.placeholder = placeholders[placeholderIndex]; });
 
   // the prompt rotates in the placeholder only (the label, the field's name, stays the same so
-  // screen readers don't announce a new name every 3s); none for reduced motion (WCAG 2.2.2),
-  // in a background tab or while the visitor uses the field
+  // screen readers don't announce a new name every few seconds), every 2.8s as the design's
+  // prompt bar, each new prompt fading and rising in; none for reduced motion (WCAG 2.2.2), in a
+  // background tab, while the page scrolls or while the visitor uses the field
   if (!prefersReducedMotion()) {
+    watchScrolling();
     setInterval(() => {
-      if (document.hidden || input.value.trim() || document.activeElement === input) return;
+      if (document.hidden || pageScrolling || input.value.trim()
+        || document.activeElement === input) return;
       placeholderIndex = (placeholderIndex + 1) % placeholders.length;
       input.placeholder = placeholders[placeholderIndex];
-    }, 3000);
+      input.animate?.(PROMPT_IN, PROMPT_IN_TIMING);
+    }, PROMPT_INTERVAL);
   }
 
   const audio = document.createElement('button');

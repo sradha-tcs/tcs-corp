@@ -221,15 +221,15 @@
           "value": "desktop",
           "options": [
             {
-              "name": "Tablet (600px)",
+              "name": "Tablet (641px)",
               "value": "tablet"
             },
             {
-              "name": "Desktop (900px)",
+              "name": "Large tablet (768px)",
               "value": "desktop"
             },
             {
-              "name": "Large desktop (1200px)",
+              "name": "Desktop (1024px)",
               "value": "large"
             }
           ],
@@ -944,9 +944,12 @@
       "components": [
         "column-break",
         "text",
+        "text-block",
         "image",
+        "image-block",
         "button-block",
         "title",
+        "title-block",
         "hero",
         "teaser",
         "image-collage",

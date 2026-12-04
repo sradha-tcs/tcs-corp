@@ -1,16 +1,18 @@
 /*
  * TCS Header: Navigation Bar
- * The page gutter's devices (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px.
- * Desktop & Tablet (>= 641px): TCS Logo on the left (nav-brand), TATA Logo on the right (nav-tools).
+ * Desktop & Tablet (> 640px): TCS Logo on the left (nav-brand), TATA Logo on the right (nav-tools).
  * Mobile (<= 640px): TCS & TATA logos grouped on the left, circular hamburger toggle on the right.
- * Desktop (>= 1024px): the logo bar without the hamburger (blocks/tcs-header).
  */
 
-/* header and nav layout */
+/*
+ * header and nav layout: the bar's background edge to edge, its content at most the page width
+ * (1728px), centred; 16px at the sides below 1024px (design: FloatingPromptBar mobile header,
+ * 16px), the page gutter from 1024px (design: Brand bar, padding var(--page-gutter))
+ */
 header .nav-wrapper {
   --header-fade-progress: var(--header-scroll-progress, 0);
 
-  background-color: var(--background-color);
+  background-color: var(--color-bg-default);
   width: 100%;
   z-index: 20;
   position: fixed;
@@ -37,7 +39,7 @@ header .nav-wrapper {
   }
 }
 
-@media (641px <= width < 1024px) {
+@media (640px < width < 1024px) {
   :where(html[data-header-position-tablet='sticky']) header .nav-wrapper {
     --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -72,7 +74,7 @@ header nav {
   align-items: center;
   width: 100%;
   margin: auto;
-  max-width: var(--content-max-width);
+  max-width: var(--page-max-width);
   height: var(--nav-height);
   padding-inline: var(--space-400);
   font-family: var(--body-font-family);
@@ -80,7 +82,7 @@ header nav {
 
 @media (width >= 1024px) {
   header nav {
-    padding-inline: var(--space-2000);
+    padding-inline: var(--page-gutter);
   }
 }
 
@@ -111,23 +113,22 @@ header nav :is(.nav-brand, .nav-tools) :is(a, picture) {
   display: block;
 }
 
-/* Logo Sizing per breakpoint */
+/*
+ * logo sizes: below 1024px TCS 112.82 x 26.89px and TATA 29.55 x 26px (header README, logo size
+ * correction of 6 November 2026); desktop the design's Brand bar, TCS 146 x 35px, TATA 44px high
+ */
 header nav :is(.nav-brand, .nav-tools) img {
   display: block;
   width: auto;
-  height: 1.2104rem;
   filter: brightness(0) invert(var(--header-logo-invert, 0));
 }
 
+/* a tools image outside the logo bar's paragraph (a nav page without a TCS Header) */
 header nav .nav-tools img {
   height: var(--icon-size-s);
 }
 
-@media (width >= 641px) {
-  header nav .nav-brand img {
-    height: 1.9165rem;
-  }
-
+@media (width > 640px) {
   header nav .nav-tools img {
     height: 2.375rem;
   }
@@ -135,24 +136,23 @@ header nav .nav-tools img {
 
 @media (width >= 1024px) {
   header nav .nav-brand img {
-    width: 9.125rem;
-    height: 2.175rem;
+    width: 9.125rem; /* design: Brand bar logo 146px */
+    height: 2.1875rem; /* design: Brand bar logo 35px */
   }
 
   header nav .nav-tools img {
-    height: 2.75rem;
+    height: 2.75rem; /* design: Brand bar secondary logo 44px */
   }
 }
 
 /* ==========================================================================
-   Mobile and Tablet Header Specifics (< 1024px)
+   Mobile and tablet header (< 1024px): both logos at the left, the menu button at the right
    ========================================================================== */
 
 @media (width < 1024px) {
   header nav {
     --header-brand-width: 7.0512rem;
 
-    height: var(--nav-height);
     position: relative;
   }
 
@@ -169,11 +169,9 @@ header nav .nav-tools img {
 
   header nav .nav-tools {
     order: 1;
-    display: flex;
-    align-items: center;
   }
 
-  /* Pin TATA logo immediately next to TCS brand logo on mobile */
+  /* Pin the TATA logo next to the TCS logo, 16px after it */
   header nav .nav-tools p {
     position: absolute;
     left: calc(var(--space-400) + var(--header-brand-width) + var(--space-400));
@@ -252,8 +250,8 @@ header .nav-canvas .conversation-canvas::before {
 }
 
 /* the header Canvas row is as wide as its bar (the docked and floating widths: conversation-canvas.css;
-   tablet and desktop from 641px, the page gutter's devices, KB-D-077) */
-@media (width >= 641px) {
+   tablet and desktop from 641px, the site's breakpoints, KB-D-088) */
+@media (width > 640px) {
   header .nav-canvas .conversation-canvas-search {
     width: auto;
     max-width: 100%;
@@ -264,6 +262,7 @@ header .nav-canvas .conversation-canvas::before {
 :where(html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-light, .bg-white, .light, .variation-article-case-study))) header .nav-wrapper {
   --header-logo-invert: calc(1 - var(--header-fade-progress));
 
+  /* rgb(), not a token: tcs-header.js reads the bar's computed rgba() alpha (header-theme.js) */
   background-color: rgb(255 255 255 / var(--header-fade-progress));
 }
 

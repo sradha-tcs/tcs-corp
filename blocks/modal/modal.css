@@ -12,7 +12,7 @@ body.modal-open {
 }
 
 .modal dialog::backdrop {
-  background-color: rgb(12 12 13 / 75%);
+  background-color: rgb(12 12 13 / 75%); /* no site token: --black-600 is 80%, --black-500 70% */
 }
 
 .modal dialog {
@@ -34,7 +34,6 @@ body.modal-open {
   background-color: var(--color-bg-default);
   color: var(--color-text-default);
   transform: translateY(-50%);
-
 }
 
 .modal dialog[open] {
@@ -68,7 +67,7 @@ body.modal-open {
   padding: 0;
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   .modal dialog {
     --modal-gap: var(--space-1000);
 

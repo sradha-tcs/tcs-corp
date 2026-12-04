@@ -15,19 +15,19 @@ The site header of every page (the TCS Header of Figma *New Screens from New DS*
 
 **Business purpose.** One consistent, accessible header on every page of every locale site, maintained by authors on a Navigation page (no code change for a new menu or logo).
 
-**Device ranges, 3 December 2026 (KB-D-077, Proposed).** The header follows the page gutter's devices, as the Conversation Canvas and the footer: mobile up to 640px, tablet 641px to 1023px, desktop from 1024px. The desktop logo bar without the menu button (124px, `--nav-height: 7.75rem` in `styles/styles.css`), the tablet and mobile menu (below 1024px; `tcs-header.js` closes it when the window becomes desktop), the logo sizes and paddings and the Desktop / Tablet / Mobile behavior switch there; `utils/header-space.js` remembers the header height by the same devices (`gutterBreakpoint`, key `header-height-v4-*`). Where this README says 1200px read 1024px, and 600px read 641px (below 600px: up to 640px).
-
-**Position and transparency.** The nav page's TCS Header Display tab offers independent Desktop, Tablet and Mobile behavior controls: Float on desktop (>=1200px), Sticky on tablet (600-1199px) and mobile (<600px) by default. Each device supports Sticky, Float or Use shared behavior (the retained shared setting). Resizing switches behavior through CSS; device overrides are remembered before the header loads. Position is independent of **Header over the first block**. Never keeps a solid bar above the page, including pages opening with a light Hero. The setting affects the logo bar, not the Conversation Canvas floating journey.
+**Position and transparency.** The nav page's TCS Header Display tab offers independent Desktop, Tablet and Mobile behavior controls: Float on desktop (>= 1024px), Sticky on tablet (641-1023px) and mobile (<= 640px) by default. Each device supports Sticky, Float or Use shared behavior (the retained shared setting). Resizing switches behavior through CSS; device overrides are remembered before the header loads. Position is independent of **Header over the first block**. Never keeps a solid bar above the page, including pages opening with a light Hero. The setting affects the logo bar, not the Conversation Canvas floating journey.
 
 **Floating overlay correction, 6 November 2026.** When overlaying the Hero, Float remains fully transparent while scrolling away, with its initial theme-based logo colour unchanged. Only Sticky fades its white bar and logo colour with scroll progress. This applies to the selected behavior at every breakpoint, including Use shared behavior. Never stays solid, and opening the mobile/tablet menu still makes its bar solid.
 
-**Working-copy correction, 6 November 2026.** Always now overlays dark Heroes at every width. Transparent logo assets render white over an authored dark Hero and black over a light Hero; both the logo colour and white bar opacity follow scroll progress over one bar-height. ResizeObserver supplies that height without layout reads during scrolling. The mobile accordion drawer is also available on tablet (below 1200px), with both logos grouped left and the circular toggle right. Opening it makes the bar solid; Escape closes it and restores toggle focus; entering desktop closes it and unlocks scrolling. Contrast follows the Hero theme, not image-pixel sampling. Current published PNG logos remain raster assets; publish transparent SVG originals for vector sharpness.
+**Working-copy correction, 6 November 2026.** Always now overlays dark Heroes at every width. Transparent logo assets render white over an authored dark Hero and black over a light Hero; both the logo colour and white bar opacity follow scroll progress over one bar-height. ResizeObserver supplies that height without layout reads during scrolling. The mobile accordion drawer is also available on tablet (below 1024px), with both logos grouped left and the circular toggle right. Opening it makes the bar solid; Escape closes it and restores toggle focus; entering desktop closes it and unlocks scrolling. Contrast follows the Hero theme, not image-pixel sampling. Current published PNG logos remain raster assets; publish transparent SVG originals for vector sharpness.
 
 **User experience.**
 
-**Logo size and spacing correction, 6 November 2026.** Below 1200px, including 1024px tablet, the site header uses TCS 112.82 x 26.89px and TATA 29.55 x 26px (rem equivalents in CSS). Left and right padding are 16px, with a 16px gap between logos. Tablet header height and desktop sizes and spacing are unchanged.
+**Logo size and spacing correction, 6 November 2026.** Below 1024px, including 1024px tablet, the site header uses TCS 112.82 x 26.89px and TATA 29.55 x 26px (rem equivalents in CSS). Left and right padding are 16px, with a 16px gap between logos (as the design's open-menu header, FloatingPromptBar: 16px). Tablet header height is unchanged.
 
-- Desktop (>= 1024px; 1200px before 3 December 2026): the Figma logo bar only, TCS logo left and TATA logo right, 124px high. There is no navigation in the header (strict Figma, product decision of 16 October 2026, handover F-72): the site navigation is in the Conversation Canvas.
+**Design system alignment, 1 December 2026 (KB-D-087).** The bar's background (white, transparent over a hero) runs edge to edge; its content is at most 1728px wide (`--page-max-width`), centred. From 1024px the sides are the page gutter (`--page-gutter`, 100px, the design's Brand bar padding) instead of 80px, and the TCS logo is the design's 146 x 35px (was 34.8px high); the TATA logo stays 44px high.
+
+- Desktop (>= 1024px): the Figma logo bar only, TCS logo left and TATA logo right, 124px high. There is no navigation in the header (strict Figma, product decision of 16 October 2026, handover F-72): the site navigation is in the Conversation Canvas.
 - Tablet (641–1023px) and mobile (<= 640px): a 90px bar (`--nav-height: 5.625rem`; 124px until 20 November 2026 on tablet) with both logos at the left and a circular menu button at the right. The current drawer expands second-level links as accordions.
 - Desktop over a light hero: when the page's first section has a Hero that isn't `bg-dark`, `bg-dark-subtle` or `bg-black`, the header has no band and lies over the hero (Figma Logos 667:52520, Hero 4082:120388). With a TCS Header this applies at every width and its **Header over the first block** can change it (Always: over any first block; Never: never), and the logo bar stays fixed at the top on desktop too, see [TCS Header](../tcs-header/README.md).
 
@@ -111,7 +111,7 @@ Screenshots of the handover (6.1 Header Block), taken on the preview with sample
 
 <!-- END GENERATED: screenshots -->
 
-The handover screenshots above were taken before the TCS Header of handover 2.2: they show the earlier desktop dropdown navigation, a text "TCS" brand and a Contact us tools button. The current header has no navigation on desktop and opens the menu one level at a time below 1200px; the states below have no screenshot yet.
+The handover screenshots above were taken before the TCS Header of handover 2.2: they show the earlier desktop dropdown navigation, a text "TCS" brand and a Contact us tools button. The current header has no navigation on desktop and opens the menu one level at a time below 1024px; the states below have no screenshot yet.
 
 ```text
 [Screenshot Placeholder]
@@ -120,7 +120,7 @@ File name:
 header-logo-bar-desktop.png
 
 Purpose:
-The desktop header (1440px): the logo bar only, 124px high, 80px gutters, on a page without a light hero.
+The desktop header (1440px): the logo bar only, 124px high, 100px gutters (`--page-gutter`), on a page without a light hero.
 
 Annotations:
 A = TCS logo (brand), linked to the locale Home
@@ -149,7 +149,7 @@ File name:
 header-menu-closed-tablet.png
 
 Purpose:
-The tablet header (1024px) with the menu closed: fixed 64px bar, 24px gutters.
+The tablet header (1024px) with the menu closed: fixed 90px bar, 16px sides.
 
 Annotations:
 A = TCS logo
@@ -413,7 +413,7 @@ Author action: Page Properties › Navigation, save, publish the page. Expected 
 
 ## Variations
 
-### Desktop logo bar (>= 1200px)
+### Desktop logo bar (>= 1024px)
 
 - **Purpose:** the Figma desktop header: TCS logo left, TATA logo right, no navigation.
 - **When to use / not:** always on desktop; the menu isn't shown at this width (F-72), so pages need a Conversation Canvas for navigation.
@@ -437,11 +437,11 @@ A = TCS logo
 B = TATA logo
 ```
 
-### Tablet and mobile menu (< 1200px)
+### Tablet and mobile menu (< 1024px)
 
-- **Purpose:** the site navigation below 1200px: a full-screen menu, one level at a time.
+- **Purpose:** the site navigation below 1024px: a full-screen menu, one level at a time.
 - **Fields:** the menu list on the nav page.
-- **Rendering:** a fixed bar (`header .nav-wrapper`, `position: fixed`) with a grid of brand, tools and menu button; opening the menu sets `nav[data-expanded="true"]` (`min-height: 100dvh`, scrolling inside), locks page scrolling (`body` `overflow-y: hidden`), makes `main` and `footer` inert and dispatches `header:menu` (`detail.open`). Gutters 1rem (mobile), 1.5rem (from 600px).
+- **Rendering:** a fixed bar (`header .nav-wrapper`, `position: fixed`) with a grid of brand, tools and menu button; opening the menu sets `nav[data-expanded="true"]` (`min-height: 100dvh`, scrolling inside), locks page scrolling (`body` `overflow-y: hidden`), makes `main` and `footer` inert and dispatches `header:menu` (`detail.open`). Gutters 1rem (mobile), 1.5rem (from 641px).
 - **Accessibility:** menu button with `aria-controls="nav-sections"`, `aria-expanded`, name Open / Close navigation; Back and level title; Escape closes.
 - **Data layer:** menu, section, Back and link clicks are `cmp:click` on the header component.
 - **Personalization / fallback:** without a menu section no menu button is built (a nav page with only logos or a Canvas).
@@ -524,7 +524,7 @@ B = Canvas row
 ### Desktop header over a light hero
 
 - **Purpose:** Figma Logos 667:52520 / Hero 4082:120388: the logos over the hero image.
-- **Rendering:** `styles/styles.css` takes `<header>` out of the flow (`position: absolute`) from 1200px when `main > .section:first-child .hero` isn't `bg-dark`, `bg-dark-subtle` or `bg-black`; `header.css` makes `.nav-wrapper` transparent; `blocks/hero` adds `--header-height` (else `--header-reserved`) to its top padding and height, so the hero never moves when the header loads.
+- **Rendering:** `styles/styles.css` takes `<header>` out of the flow (`position: absolute`) from 1024px when `main > .section:first-child .hero` isn't `bg-dark`, `bg-dark-subtle` or `bg-black`; `header.css` makes `.nav-wrapper` transparent; `blocks/hero` adds `--header-height` (else `--header-reserved`) to its top padding and height, so the hero never moves when the header loads.
 - **Header over the first block (TCS Header):** with `<html data-header-overlay="always">` the header lies over any first block (transparent from `tcs-header.css`), with `never` it stays in the flow; this block's code is unchanged (see [TCS Header](../tcs-header/README.md)).
 - **Logo contrast:** in overlay modes, both logo images are black over an opening light Hero (default or `bg-light`), and start white over dark Heroes or other opening blocks in Always mode. White logos fade to black with the white header background over the first `--nav-height` of scrolling, at every width. Scrolling back restores the initial color. Contrast follows the authored Hero theme, not sampled image pixels. The `is-scrolled` fallback switches the background and logo colors together; non-overlay headers keep their authored logo colors.
 
@@ -576,7 +576,7 @@ Scenario: the careers area of `/en` gets its own header menu, with the corporate
 
 Steps: create the page from the default nav page, change the menu, publish it, set Navigation on the careers top page and publish that page.
 
-Expected output: on careers pages below 1200px the menu shows the careers rows; on desktop the same logo bar as everywhere. Responsive: as the Responsive Behavior table. Accessibility: the level of "Careers" is titled "Careers", Back returns focus to its arrow button. Analytics: clicks report the header component (`header-1`). Personalization fallback: none; any page without its own value shows the default `references/nav`.
+Expected output: on careers pages below 1024px the menu shows the careers rows; on desktop the same logo bar as everywhere. Responsive: as the Responsive Behavior table. Accessibility: the level of "Careers" is titled "Careers", Back returns focus to its arrow button. Analytics: clicks report the header component (`header-1`). Personalization fallback: none; any page without its own value shows the default `references/nav`.
 
 Pre-publish checklist:
 
@@ -592,7 +592,7 @@ Pre-publish checklist:
 - **Links.** Section labels may link to the section's landing page; menu links are plain rows with an arrow.
 - **Logos.** One asset per logo for all breakpoints, transparent SVG (`/content/dam/tcs-corp/header/tcs-logo.svg`, `tata-logo.svg`, F-77). The CSS sets the height and the width follows the aspect ratio, except the TCS logo has a fixed 9.125rem (146px) desktop width:
 
-| Logo | Mobile | Tablet (>= 641px) | Desktop (>= 1024px) |
+| Logo | Mobile | Tablet (> 640px) | Desktop (>= 1024px) |
 | ---- | ------ | ----------------- | ------------------- |
 | TCS logo | 1.2104rem (19.4px) | 1.9165rem (30.7px) | 2.175rem (34.8px) |
 | TATA logo | 1.5rem (24px) | 2.375rem (38px) | 2.75rem (44px) |
@@ -620,9 +620,9 @@ Developer responsibilities: keep the buttons, `aria-*` and focus moves; keep hid
 
 | Key | Expected behavior |
 | --- | ----------------- |
-| Tab / Shift+Tab | Moves through logos, menu button and the visible menu rows; leaving the nav closes the menu (below 1200px) |
+| Tab / Shift+Tab | Moves through logos, menu button and the visible menu rows; leaving the nav closes the menu (below 1024px) |
 | Enter / Space | On the menu button: opens / closes the menu; on a section button: opens its level (focus to Back) or closes it; on Back: returns one level |
-| Escape | Closes the open menu (below 1200px) and focuses the menu button |
+| Escape | Closes the open menu (below 1024px) and focuses the menu button |
 
 ## Data Layer and Analytics
 
@@ -647,9 +647,9 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Mobile (< 600px) | Fixed bar 5.625rem (90px), 1rem gutters: TCS logo, TATA logo, menu button | TCS logo 1.2104rem, TATA logo 1.5rem high | Menu button opens the full-screen menu, one level at a time |
-| Tablet (600–1199px) | 5.625rem (90px) bar, as mobile, with 1rem (16px) gutters; header Canvas search bar 42.1875rem | TCS 1.9165rem, TATA 2.375rem | As mobile |
-| Desktop (>= 1200px) | Logo bar 7.75rem (124px), 5rem (80px) gutters, not fixed (with a TCS Header: fixed at the top, `blocks/tcs-header`); no menu; over a light hero without a band; header Canvas search bar 37.5rem (33.75rem while floating) | TCS 2.175rem, TATA 2.75rem | No menu; crossing 1200px resets the menu state (`matchMedia` change) |
+| Mobile (<= 640px) | Fixed bar 5.625rem (90px), background edge to edge, 1rem (16px) sides: TCS logo, TATA logo 1rem after it, menu button | TCS logo 7.0512 x 1.6806rem (112.82 x 26.89px), TATA logo 1.8469 x 1.625rem (29.55 x 26px) | Menu button opens the full-screen menu, one level at a time |
+| Tablet (641–1023px) | 5.625rem (90px) bar, as mobile, with 1rem (16px) sides; header Canvas search row as wide as its bar | As mobile | As mobile |
+| Desktop (>= 1024px) | Logo bar 7.75rem (124px), background edge to edge, content up to `--page-max-width` (1728px), centred, with the page gutter (`--page-gutter`, 6.25rem / 100px) inside (KB-D-087), not fixed (with a TCS Header: fixed at the top, `blocks/tcs-header`); no menu; over a light hero without a band; header Canvas search row 37.9375rem | TCS 9.125 x 2.1875rem (146 x 35px, design Brand bar), TATA 2.75rem (44px) high | No menu; crossing 1024px resets the menu state (`matchMedia` change) |
 
 ## For Developers
 
@@ -668,7 +668,7 @@ blocks/header/
 | [`decorators/motion-decorator.js`](../../decorators/motion-decorator.js) | `prepareMotion` (the Content animation and Background animation of the blocks of a section, before it is shown, or of a fragment, footer page or header Canvas once in the page: first frame paused, run by one Intersection | `header.js`: { prepareMotion } |
 | [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `header.js`: { removeButtonDecoration } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `header.js`: { getPlaceholders } |
-| [`utils/header-space.js`](../../utils/header-space.js) | `reserveHeaderSpace`, `rememberHeaderSpace` (the loaded header's height, the logo bar, remembered per breakpoint (`header-height-v3-*`; minimum reserved: 5.625rem below 1200px, 7.75rem from 1200px) and reserved on the ne | `header.js`: { rememberHeaderSpace } |
+| [`utils/header-space.js`](../../utils/header-space.js) | `reserveHeaderSpace`, `rememberHeaderSpace` (the loaded header's height, the logo bar, remembered per breakpoint (`header-height-v3-*`; minimum reserved: 5.625rem below 1024px, 7.75rem from 1024px) and reserved on the ne | `header.js`: { rememberHeaderSpace, settleHeaderOverlay } |
 | [`utils/inherited-metadata.js`](../../utils/inherited-metadata.js) | `getInheritedMetadata`, `INHERITED_METADATA` (nav, footer and error-page of the page, else of the nearest parent page up to Home; parent heads loaded in parallel, read only up to `</head>`, and cached per session (`sessi | `header.js`: { getInheritedMetadata } |
 | [`utils/site.js`](../../utils/site.js) | `LOCALES`, `DEFAULT_LOCALE`, `getLocale`, `indexRoot`, `REVIEW_ROOTS` and `REVIEW_SHEETS` (the three review roots, KB-D-068: /language-master/en for testing, /language-masters/en the language master, /design-block-master | `header.js`: { resolvePagePath } |
 
@@ -686,7 +686,7 @@ blocks/header/
 4. `applyLogoBar`: a `.tcs-header` block supplies `nav-brand` / `nav-tools`; else sections 1–3 get `nav-brand`, `nav-sections`, `nav-tools`.
 5. `removeButtonDecoration` on the brand link; every `li` with a child `ul` in `.nav-sections .default-content-wrapper` becomes `.nav-drop` (`decorateDrop`, ids from `createIdFactory('nav-submenu')`); `buildLevel` prepends `.nav-level` (Back, `h2.nav-level-title`).
 6. `buildHamburger` only when there is a menu; tools are moved before it (DOM order = screen order).
-7. `toggleMenu(nav, navSections, isDesktop.matches)`, a `matchMedia('(min-width: 1200px)')` change listener, `keydown` (Escape) on `window`, `focusout` on the nav.
+7. `toggleMenu(nav, navSections, isDesktop.matches)`, a `matchMedia('(min-width: 1024px)')` change listener, `keydown` (Escape) on `window`, `focusout` on the nav.
 8. Appends `div.nav-wrapper > nav`, then `div.nav-canvas` with the Canvas sections and runs `prepareMotion(navCanvas)`.
 9. Sets `--header-height` (rem) on `<html>`, `rememberHeaderSpace(header)` (localStorage `header-height-v3-{breakpoint}`, read by `reserveHeaderSpace` in the eager phase of the next page) and a `ResizeObserver` updating `--header-height`.
 
@@ -710,14 +710,14 @@ header
 
 On desktop `nav[data-expanded]` is `"true"` (the boilerplate's desktop state) while CSS hides the menu; the menu button's `aria-expanded` is the real state.
 
-**Events.** `header:menu` (`CustomEvent` on `document`, `detail.open`) on every menu toggle, at load and at the 1200px change; the Canvas controller hides the floating journey while `open` is true (it also reads `header .nav-hamburger button[aria-expanded="true"]` at start).
+**Events.** `header:menu` (`CustomEvent` on `document`, `detail.open`) on every menu toggle, at load and at the 1024px change; the Canvas controller hides the floating journey while `open` is true (it also reads `header .nav-hamburger button[aria-expanded="true"]` at start).
 
 **Contracts kept for other code.**
 
 | Contract | Used by |
 | -------- | ------- |
-| `header .nav-wrapper` (fixed below 1200px) | `blocks/anchor-list` (offset below a fixed header) |
-| `--nav-height` (5.625rem below 1200px; 7.75rem from 1200px, `styles/styles.css`) | `styles/styles.css` (`header` height), `blocks/tabs` (scroll margin), `blocks/hero`, `templates/home`, `404.html` |
+| `header .nav-wrapper` (fixed below 1024px) | `blocks/anchor-list` (offset below a fixed header) |
+| `--nav-height` (5.625rem below 1024px; 7.75rem from 1024px, `styles/styles.css`) | `styles/styles.css` (`header` height), `blocks/tabs` (scroll margin), `blocks/hero`, `templates/home`, `404.html` |
 | `--header-height` (the header's height with its Canvas host, on `<html>`) | `blocks/hero`, `templates/home` (desktop header over a light hero) |
 | `--header-reserved` (the space kept until the header loads: `--nav-height`, or the height remembered by `utils/header-space.js`) | `styles/styles.css`, `blocks/hero`, `templates/home` |
 | `#nav`, `nav[data-expanded]`, `.nav-hamburger button[aria-expanded]`, `header:menu` | `header.js` itself (Escape), the Conversation Canvas controller |
@@ -739,7 +739,7 @@ Don't add Canvas logic to `header.js` (AGENTS.md "Floating Canvas"): header and 
 | Navigation source | Nav page fragment (`blocks/fragment` `loadFragment`), inherited Navigation | Reused; the source's query-index menu tree and hard-coded AEM path rejected |
 | Mobile menu | The header's menu (`nav[data-expanded]`, scroll lock, Escape, focus-out) | Extended with levels (Figma drill-down) on the authored list; the source's body overlay (cloned logos, `innerHTML`, `.hidden !important`, `z-index: 9999`) rejected |
 | Ids, placeholders, button decoration | `utils/ids.js`, `utils/placeholders.js`, `decorators/button-decorator.js` | Reused |
-| Tokens | `styles/styles.css` | Reused (spacing, icon sizes, colors, weights, border width, content max width); one token value added: `--nav-height` at 1200px |
+| Tokens | `styles/styles.css` | Reused (spacing, icon sizes, colors, weights, border width, content max width); one token value added: `--nav-height` at 1024px |
 | Icons | `icons/arrow-left.svg`, `icons/arrow-right.svg` (CSS masks) | Reused; the menu / close icon stays CSS-drawn |
 | Header variants (source: Standard, Compact, Dark, Centered) | — | Not implemented: not in Figma |
 
@@ -747,7 +747,7 @@ Don't add Canvas logic to `header.js` (AGENTS.md "Floating Canvas"): header and 
 
 - **New behaviour or variation.** The header has no model; a new option is either nav page content (a new section role, a class from the Section's Style) or a TCS Header field. A TCS Header field goes in `blocks/tcs-header/_tcs-header.json` (then `npm run build:json`, `npm run lint`); mind the delivery rules (AGENTS.md "AEM delivery rules"): fields ending in Alt / Text / Title / Type collapse into their base field, key-value blocks don't deliver grouped fields.
 - **Rendering.** Keep the contracts table above; read the nav page by section role, not by position, when a TCS Header block is present.
-- **Responsive.** The menu breakpoint is `isDesktop` (`min-width: 1200px`) in `header.js` and the 1200px media queries in `header.css`: change both together (F-72 suggests this to bring the menu to desktop).
+- **Responsive.** The menu breakpoint is `isDesktop` (`min-width: 1024px`) in `header.js` and the 1024px media queries in `header.css`: change both together (F-72 suggests this to bring the menu to desktop).
 - **Accessibility.** New controls are `<button>`s with `aria-expanded` / `aria-controls`, names from placeholders, focus moves as today.
 - **Data layer.** Clicks are captured centrally; describe new controls with `data-cmp-interaction` / `data-cmp-value` rather than pushing events.
 - **Tests.** The journey interplay is covered by `test/conversation-canvas/canvas-journey.test.mjs`, the locale reference paths by `test/site/index-root.test.mjs`; add unit tests for new pure logic.
@@ -823,6 +823,7 @@ graph LR
 | HEADER-QA-14 | Placeholders | `/de-de` page | Button names from the German placeholders |
 | HEADER-QA-15 | Data layer | Click a logo and the menu button | `cmp:click` on `component.header-1` with `link` / `button` |
 | HEADER-QA-16 | Layout shift | Load two pages in a row | No shift when the header arrives (remembered height) |
+| HEADER-QA-17 | Layout shift, first visit | A fresh browser (no storage), a page opening with a dark Hero, nav Header over the first block Always | The page starts with the header over the Hero; nothing moves when the header loads (Lighthouse CLS about 0) |
 
 ## Troubleshooting
 
@@ -861,6 +862,7 @@ Evidence to collect: page URL, viewport width, the `nav` meta value of the page 
 | Inherited Navigation cached per browser session (F-35) | A changed parent value shows in a new session | Test in a private window | Not recorded |
 | Nav pages hold boilerplate content (F-74) and the logos aren't in DAM yet (F-77) | Placeholder header content | Author the nav pages; upload the SVG logos | Not recorded (content tasks) |
 | Figma deviations for accessibility (F-75): darker arrows, inset rows | Visual difference from Figma | — | Design review |
+| Below 1024px the bar keeps 16px sides, not the page gutter (64px on tablet) of the design's Brand bar (KB-D-087: the open-menu header's 16px, the 6 November correction) | The logos aren't in line with page content gutters on tablet | — | Design review |
 | On desktop the nav landmark "Main navigation" holds only the two logo links (audit, docs/audit/blocks/group-d-forms-media-chrome.md) | Landmark name slightly inaccurate | — | Not planned |
 | No hover-to-open and no outside-click handler; closing relies on focus leaving the nav | A tap on the menu background keeps it open (by design, F-71) | Escape or the close button | Not planned |
 
@@ -888,7 +890,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
-| Handover 2.2 | TCS Header: desktop logo bar (124px, navigation in the Conversation Canvas), tablet / mobile menu one level at a time, linked labels keep their link, `--nav-height` 7.75rem from 1200px (F-70 to F-76) | docs/handover revision history | 16 October 2026 |
+| Handover 2.2 | TCS Header: desktop logo bar (124px, navigation in the Conversation Canvas), tablet / mobile menu one level at a time, linked labels keep their link, `--nav-height` 7.75rem from 1024px (F-70 to F-76) | docs/handover revision history | 16 October 2026 |
 | Handover 2.3 | Floating Canvas journey hidden while the header menu is open (`header:menu`) | docs/handover revision history | 16 October 2026 |
 | Handover 2.4 | Logo sizes per breakpoint, one DAM asset per logo (F-77) | docs/handover revision history | 16 October 2026 |
 | Handover 2.6 | Fallback to `references/nav` when the configured Navigation page can't load (F-80); desktop header over a light hero | docs/handover revision history | 16 October 2026 |
@@ -900,7 +902,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.29 | Re-audit: no menu button without a menu (R-D-14) | docs/handover revision history; docs/audit/REAUDIT-2026-10-20.md | 20 October 2026 |
 | Handover 2.36 | Header blocks' modules and stylesheets preloaded (load time, F-106) | docs/handover revision history | 20 October 2026 |
 | — | The nav's label comes from the placeholder mainNavigation (getPlaceholders returns a function); the scroll state is updated once per frame | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
-| — | The header Canvas host (`.nav-canvas`) no longer pads its sides (1.5rem); the Canvas inside it pads itself with the page gutter (`--conversation-canvas-gutter`: 14px / 64px from 641px / 100px from 1024px); the logo bar is unchanged | Design request, KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
-| — | The header Canvas row is as wide as its bar from 641px (it was from 600px), the Canvas's tablet and desktop devices; the logo bar and the header menu are unchanged (1200px) | Design request, KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
-| — | Device ranges by the page gutter: mobile up to 640px, tablet 641–1023px, desktop from 1024px (the desktop logo bar without the menu button and the 124px height from 1024px instead of 1200px); the header height remembered by the same devices (`header-height-v4-*`) | Design request (screenshot), KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
-| — | The header Canvas host is at most the window high on Home too (the Home-only rule made it as high as the hero): with a hero taller than the window the bar is at the bottom of the window from the start and floats as soon as the page scrolls, on every page and template | Design request, branch Praneeth, not committed | 3 December 2026 |
+| — | Inherited Navigation read from the root page in both URL forms (`/<root>/`, else `/<root>`; the live ultimatix header was empty), parent heads only; `references/nav` requested only without a value or when the configured page can't load | KB-D-078 (Approved), branch fix/header-footer-root-page | 25 November 2026 |
+| — | Navigation pages at any path and depth (e.g. `references/header-collection/tcsheader`); relative values in the page's own site root; an empty page (folder page) counts as missing | KB-D-078 (Approved), branch fix/header-footer-root-page | 25 November 2026 |
+| — | Design system alignment: content up to 1728px, centred, background edge to edge; page gutter (100px) from 1024px instead of 80px; desktop TCS logo 146 x 35px; dead logo size overrides removed | KB-D-087 | 1 December 2026 |
+| — | The header Canvas row rests on the page's opening section (the first that shows something), is hidden until that is known (`data-canvas-opener-pending`), takes the Canvas's page gutter as side padding and, from 641px, the bar's width; at most the window high on Home too | KB-D-076, KB-D-091, sradha-tcs PR #306, ported onto main (feature/block-changes) | 4 December 2026 |

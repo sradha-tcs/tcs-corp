@@ -1,19 +1,24 @@
-/* Media Contacts: independent territory or organization entries and their contact links. */
+/*
+ * Media Contacts: independent territory or organization entries and their contact links. The
+ * title in the H2 size (28 / 32 / 36 / 40px, -0.025em), the design's header-to-content gap below
+ * it; the colour options are the palette's (#000, #303030, the brand blues), the default colours
+ * the text tokens, so they follow the dark backgrounds' theme contract.
+ */
 .media-contacts .media-contacts-title {
-  margin: 0 0 2.5rem;
-  color: rgb(12 12 13);
-  font-size: 2.5rem;
-  font-weight: 400;
+  margin: 0 0 var(--section-header-content-gap);
+  color: var(--color-text-default);
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--font-weight-regular);
   line-height: 1.4;
-  letter-spacing: -0.0625rem;
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
 
 .media-contacts.title-black .media-contacts-title {
-  color: rgb(0 0 0);
+  color: var(--palette-black);
 }
 
 .media-contacts.title-dark .media-contacts-title {
-  color: rgb(48 48 48);
+  color: var(--color-text-neutral);
 }
 
 .media-contacts.title-white .media-contacts-title {
@@ -21,7 +26,7 @@
 }
 
 .media-contacts.title-light-blue .media-contacts-title {
-  color: rgb(167 200 241);
+  color: var(--brand-300);
 }
 
 .media-contacts .contact-list,
@@ -34,24 +39,25 @@
 .media-contacts .contact-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem 1.5rem;
+  gap: var(--space-1000) var(--collection-section-item-gap);
 }
 
+/* the region heading: H4 size (20 / 22 / 24px), light, -0.01em */
 .media-contacts .contact-list-heading {
-  margin: 0 0 1.5rem;
-  color: rgb(33 106 195);
-  font-size: 1.25rem;
-  font-weight: 300;
+  margin: 0 0 var(--space-600);
+  color: var(--color-text-brand);
+  font-size: var(--heading-font-size-m);
+  font-weight: var(--font-weight-light);
   line-height: 1.4;
-  letter-spacing: -0.0125rem;
+  letter-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
 }
 
 .media-contacts.region-color-black .contact-list-heading {
-  color: rgb(0 0 0);
+  color: var(--palette-black);
 }
 
 .media-contacts.region-color-dark .contact-list-heading {
-  color: rgb(48 48 48);
+  color: var(--color-text-neutral);
 }
 
 .media-contacts.region-color-brand .contact-list-heading {
@@ -59,7 +65,7 @@
 }
 
 .media-contacts.region-color-light-blue .contact-list-heading {
-  color: rgb(167 200 241);
+  color: var(--brand-300);
 }
 
 .media-contacts .contact-list-entries {
@@ -73,11 +79,11 @@
   gap: var(--space-400);
   align-items: center;
   max-width: 100%;
-  color: rgb(12 12 13);
-  font-size: 1rem;
-  font-weight: 400;
+  color: var(--color-text-default);
+  font-size: 1rem; /* design: media contacts 16px / 26px */
+  font-weight: var(--font-weight-regular);
   line-height: 1.6;
-  letter-spacing: -0.005rem;
+  letter-spacing: calc(-0.005 * 1rem);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -87,18 +93,18 @@
 }
 
 .media-contacts .contact-list-link:focus-visible {
-  outline: 0.125rem solid var(--color-border-brand);
-  outline-offset: 0.25rem;
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .media-contacts.email-color-black .contact-list-email .contact-list-link,
 .media-contacts.phone-color-black .contact-list-phone .contact-list-link {
-  color: rgb(0 0 0);
+  color: var(--palette-black);
 }
 
 .media-contacts.email-color-dark .contact-list-email .contact-list-link,
 .media-contacts.phone-color-dark .contact-list-phone .contact-list-link {
-  color: rgb(48 48 48);
+  color: var(--color-text-neutral);
 }
 
 .media-contacts.email-color-brand .contact-list-email .contact-list-link,
@@ -108,15 +114,15 @@
 
 .media-contacts.email-color-light-blue .contact-list-email .contact-list-link,
 .media-contacts.phone-color-light-blue .contact-list-phone .contact-list-link {
-  color: rgb(167 200 241);
+  color: var(--brand-300);
 }
 
 /* the icon (decorative: the link's text says what it is) */
 .media-contacts .contact-list-link::before {
   content: '';
   flex: 0 0 auto;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
   background-color: var(--color-text-brand);
   mask: url('../../icons/mail.svg') center / contain no-repeat;
 }
@@ -131,8 +137,8 @@
 
 .media-contacts .contact-list-icon {
   flex: 0 0 auto;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
   object-fit: contain;
 }
 
@@ -145,7 +151,7 @@
 .media-contacts .contact-list-text {
   min-width: 0;
   text-decoration: underline;
-  text-decoration-thickness: 0.0625rem;
+  text-decoration-thickness: var(--border-width-100);
   text-underline-offset: 0.3125rem;
 }
 
@@ -154,18 +160,12 @@
   color: var(--color-text-secondary);
 }
 
-@media (width >= 1200px) {
-  .media-contacts {
-    padding: 5rem;
-  }
-}
-
-@media (width >= 900px) {
+@media (width >= 768px) {
   /* CSS columns fill top to bottom, then the next column (column-wise order) */
   .media-contacts.contact-columns-2 .contact-list,
   .media-contacts.contact-columns-3 .contact-list {
     display: block;
-    column-gap: 1.5rem;
+    column-gap: var(--collection-section-item-gap);
   }
 
   .media-contacts.contact-columns-2 .contact-list {
@@ -178,7 +178,22 @@
 
   .media-contacts.contact-columns-2 .contact-list-contact,
   .media-contacts.contact-columns-3 .contact-list-contact {
-    margin-bottom: 2.5rem;
+    margin-bottom: var(--space-1000);
     break-inside: avoid;
   }
+}
+
+/* 5rem around the contacts on desktop */
+@media (width >= 1024px) {
+  .media-contacts {
+    padding: var(--space-2000);
+  }
+}
+
+/*
+ * in a full-width section (no section gutter, styles/styles.css): the page gutter at the sides
+ * (after the desktop padding); :where() keeps the Additional tab's Padding classes in front
+ */
+:where(main > .section:not(.fixed-width) > div) > .media-contacts {
+  padding-inline: var(--page-gutter);
 }

@@ -66,7 +66,7 @@ flowchart LR
 | [`blocks/tabs/tabs.js`](../../../blocks/tabs/tabs.js), [`blocks/gen-carousel/gen-carousel.js`](../../../blocks/gen-carousel/gen-carousel.js), [`blocks/modal/modal.js`](../../../blocks/modal/modal.js) | — | `cmp:show` for tab panels, slides and dialogs; Tabs also pushes its panels as components |
 | [`decorators/skeleton-decorator.js`](../../../decorators/skeleton-decorator.js) | `showSkeleton` | Marks a block `data-analytics="pending"` while its skeleton shows and tracks it once rendered |
 | [`utils/privacy.js`](../../../utils/privacy.js) | `redactSearchTerm(value)` | Data minimisation of search terms |
-| [`utils/viewport.js`](../../../utils/viewport.js) | `currentBreakpoint()` | `breakpoint` of clicks: `mobile` (< 600px), `tablet` (600–1199px), `desktop` (>= 1200px) |
+| [`utils/viewport.js`](../../../utils/viewport.js) | `currentBreakpoint()` | `breakpoint` of clicks: `mobile` (<= 640px), `tablet` (641–1023px), `desktop` (>= 1024px) |
 | [`utils/metadata.js`](../../../utils/metadata.js) | `getPageMetadata()`, `getPageLanguage()`, `getPageTags()` | Page entry values |
 
 ## When entries are pushed

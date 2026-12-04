@@ -1,13 +1,22 @@
-/* Table (Block Collection), site styles */
+/* Table (Block Collection), site styles: body type (14px at every width), design tokens */
 .table.block {
-  width: 100%;
+  box-sizing: border-box;
+  width: calc(100% - var(--block-margin-left, 0rem) - var(--block-margin-right, 0rem)); /* the authored side margins (styles.css) */
   overflow-x: auto;
+}
+
+/*
+ * in a full-width section (no section gutter, styles/styles.css): the page gutter, as the text
+ * around it; :where() keeps the Additional tab's Padding classes in front
+ */
+:where(main > .section:not(.fixed-width) > div) > .table.block {
+  padding-inline: var(--page-gutter);
 }
 
 /* a table wider than its container: a focusable region */
 .table.block:focus-visible {
-  outline: var(--border-width-200) solid var(--color-border-brand);
-  outline-offset: var(--space-100);
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .table.block table {
@@ -15,8 +24,8 @@
   max-width: 100%;
   border-collapse: collapse;
   color: var(--color-text-default);
-  font-size: var(--body-font-size-s);
-  line-height: 1.5;
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
 }
 
 .table.block table thead tr {
@@ -59,12 +68,6 @@
 /* Bordered */
 .table.block.bordered table :is(th, td) {
   border: var(--border-width-100) solid var(--color-border-default);
-}
-
-@media (width >= 900px) {
-  .table.block table {
-    font-size: var(--body-font-size-m);
-  }
 }
 
 /* First Column Header: row headers */

@@ -297,13 +297,14 @@ function handOver(row, from, sameRow = false) {
   // the width only when it changes (e.g. the docked row on a tablet hero is narrower than the
   // floating row): a width animation lays the row out on every frame; a row of the same width
   // (every hand-over on mobile) moves with transform alone, on the compositor. Not scale: it would
-  // stretch the row's text and icons (up to 46% on tablet)
-  // const size = (width) => (Math.abs(from.width - to.width) < 1 ? {} : { width: `${width}px` });
+  // stretch the row's text and icons (up to 46% on tablet). Never for the same row (sameRow): its
+  // bar eases its own width
+  const size = (width) => (sameRow || Math.abs(from.width - to.width) < 1 ? {} : { width: `${width}px` });
   const keyframes = still
     ? [{ opacity: 1 }, { opacity: 1 }]
     : [
-      { transform: at(Math.round(from.top - to.top)), opacity: 1, ...(sameRow ? {} : { width: `${from.width}px` }) },
-      { transform: at(0), opacity: 1, ...(sameRow ? {} : { width: `${to.width}px` }) },
+      { transform: at(Math.round(from.top - to.top)), opacity: 1, ...size(from.width) },
+      { transform: at(0), opacity: 1, ...size(to.width) },
     ];
   const animation = row.animate(keyframes, still ? { duration: 200 } : GLIDE_OPTIONS);
   glides.set(row, animation);
