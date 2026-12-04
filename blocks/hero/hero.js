@@ -336,7 +336,7 @@ function buildCtas(cell, rows, hint) {
  */
 /**
  * The meta parts of an Article and case study content cell (Content type, Published date,
- * Reading time, Listen link: the fields before the Title), taken out of the cell so they don't
+ * Reading time: the fields before the Title), taken out of the cell so they don't
  * become description, as { prop, text, href } for readAuthoredMeta. In Universal Editor only the
  * parts of these fields (data-aue-prop); on the page every text or link part before the title
  * (the icon's picture is left).
@@ -372,7 +372,7 @@ async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
     loadCSS(`${window.hlx.codeBasePath}/blocks/page-header/page-header.css`),
   ]);
   const loaded = await pageHeader.loadPageHeaderData();
-  // the authored Content type, Published date, Reading time and Listen link: only where the page
+  // the authored Content type, Published date and Reading time: only where the page
   // metadata (the metadata sheet) has no value
   const authoredMeta = readAuthoredMeta(takeMetaParts(cells.content));
   const data = { ...loaded, metadata: mergeMeta(loaded.metadata, authoredMeta) };

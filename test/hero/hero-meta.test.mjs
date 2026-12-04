@@ -4,15 +4,19 @@ import assert from 'node:assert/strict';
 import { META_PROPS, mergeMeta, readAuthoredMeta } from '../../blocks/hero/hero-meta.js';
 
 describe('readAuthoredMeta on the page (by kind)', () => {
-  it('reads the content type, date, reading time and listen link in any order', () => {
+  it('reads the content type, date and reading time in any order', () => {
     assert.deepEqual(readAuthoredMeta([
       { text: 'Case study' },
       { text: '2026-11-20' },
       { text: '15' },
+    ]), { contentType: 'Case study', publishDate: '2026-11-20', readingTime: '15' });
+  });
+
+  it('leaves a link out (there is no authored Listen link)', () => {
+    assert.deepEqual(readAuthoredMeta([
       { text: '/content/dam/tcs/audio.mp3', href: '/content/dam/tcs/audio.mp3' },
-    ]), {
-      contentType: 'Case study', publishDate: '2026-11-20', readingTime: '15', listenLink: '/content/dam/tcs/audio.mp3',
-    });
+      { text: 'Case study' },
+    ]), { contentType: 'Case study' });
   });
 
   it('reads a date with a time and a sheet-style date', () => {
@@ -42,25 +46,23 @@ describe('readAuthoredMeta in Universal Editor (by field)', () => {
       { prop: 'content_readingTime', text: '12' },
       { prop: 'content_contentLabel', text: '2026' },
       { prop: 'content_publishDate', text: '2026-12-01' },
+    ]), { readingTime: '12', contentType: '2026', publishDate: '2026-12-01' });
+  });
+
+  it('leaves out parts of other fields (e.g. an eyebrow or a Listen link authored before)', () => {
+    assert.deepEqual(readAuthoredMeta([
+      { prop: 'content_eyebrow', text: 'Old eyebrow' },
       { prop: 'content_listenLink', text: 'Listen', href: '/audio.mp3' },
-    ]), {
-      readingTime: '12', contentType: '2026', publishDate: '2026-12-01', listenLink: '/audio.mp3',
-    });
+    ]), {});
   });
 
-  it('leaves out parts of other fields (e.g. an eyebrow authored before the variation)', () => {
-    assert.deepEqual(readAuthoredMeta([{ prop: 'content_eyebrow', text: 'Old eyebrow' }]), {});
-  });
-
-  it('covers the four model fields', () => {
-    assert.deepEqual(Object.values(META_PROPS).sort(), ['contentType', 'listenLink', 'publishDate', 'readingTime']);
+  it('covers the three model fields', () => {
+    assert.deepEqual(Object.values(META_PROPS).sort(), ['contentType', 'publishDate', 'readingTime']);
   });
 });
 
 describe('mergeMeta: the page metadata (sheet) first, the authored value only as its fallback', () => {
-  const authored = {
-    contentType: 'Case study', publishDate: '2026-11-20', readingTime: '15', listenLink: '/audio.mp3',
-  };
+  const authored = { contentType: 'Case study', publishDate: '2026-11-20', readingTime: '15' };
 
   it('uses the authored values when the metadata has none (author view, no sheet value)', () => {
     const merged = mergeMeta({
@@ -69,11 +71,11 @@ describe('mergeMeta: the page metadata (sheet) first, the authored value only as
     assert.equal(merged.contentType, 'Case study');
     assert.equal(merged.publishDate, '2026-11-20');
     assert.equal(merged.readingTime, '15');
-    assert.equal(merged.listenLink, '/audio.mp3');
     assert.equal(merged.title, 'T');
+    assert.equal(merged.listenLink, '');
   });
 
-  it('keeps every metadata value over the authored one', () => {
+  it('keeps every metadata value over the authored one, the sheet Listen link too', () => {
     const merged = mergeMeta({
       contentType: 'Press Release', publishDate: '5/19/2009', readingTime: '3', listenLink: '/sheet.mp3',
     }, authored);
@@ -83,9 +85,7 @@ describe('mergeMeta: the page metadata (sheet) first, the authored value only as
   });
 
   it('fills only the empty ones, field by field', () => {
-    const merged = mergeMeta({
-      contentType: 'Press Release', publishDate: '', readingTime: '  ', listenLink: '',
-    }, { readingTime: '15' });
+    const merged = mergeMeta({ contentType: 'Press Release', publishDate: '', readingTime: '  ' }, { readingTime: '15' });
     assert.equal(merged.contentType, 'Press Release');
     assert.equal(merged.readingTime, '15');
     assert.equal(merged.publishDate, '');

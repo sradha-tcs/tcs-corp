@@ -14054,21 +14054,6 @@
         }
       },
       {
-        "component": "aem-content",
-        "valueType": "string",
-        "name": "content_listenLink",
-        "label": "Listen (audio file)",
-        "description": "The audio version of the page, played by the Listen button. Used only when the page's metadata has none (the audio-file-path column of the metadata sheet). Publish the audio file too.",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        }
-      },
-      {
         "component": "text",
         "valueType": "string",
         "name": "content_title",
