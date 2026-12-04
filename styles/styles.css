@@ -13,8 +13,8 @@
 /*
  * Design tokens of the TCS.com Design System: the Figma file, as exported to the design system
  * repository (sradha-tcs/tcs-corp-design, V4), which wins where the Word style guide differs
- * (KB-D-086). Mobile first, at the design's breakpoints (KB-D-088): mobile up to 640px, tablet
- * from 641px (the design's type steps up again from 768px), desktop from 1024px. The design's
+ * (KB-D-086). Mobile first, at the site's three breakpoints (KB-D-088, KB-D-094): mobile up to
+ * 640px, tablet 641 to 1023px, desktop from 1024px. The design's
  * light / dark site theme is not implemented.
  */
 :root {
@@ -462,17 +462,21 @@
   src: local('DejaVu Sans'), local('DejaVuSans');
 }
 
-/* the design's tablet steps: its 641-767px values from 641px, its 768-1023px values from 768px */
+/*
+ * tablet, 641 to 1023px: one step (KB-D-094); the type sizes are the design's 768-1023px values
+ * (its 641-767px step, 4 / 3 / 2.5 / 2.25 / 2rem and Heading XS 0.875rem, was dropped)
+ */
 @media (width > 640px) {
   :root {
-    --display-font-size-1: 4rem;
-    --display-font-size-2: 3rem;
-    --display-font-size-3: 2.5rem;
-    --heading-font-size-xxl: 2.25rem;
-    --heading-font-size-xl: 2rem;
+    --display-font-size-1: 5rem;
+    --display-font-size-2: 3.5rem;
+    --display-font-size-3: 2.75rem;
+    --heading-font-size-xxl: 2.5rem;
+    --heading-font-size-xl: 2.25rem;
     --heading-font-size-l: 1.75rem;
     --heading-font-size-m: 1.375rem;
     --heading-font-size-s: 1.25rem;
+    --heading-font-size-xs: 1rem;
     --body-small-line-height: 1.6;
     --statistic-font-size: 4rem;
     --page-gutter: var(--space-1600);
@@ -487,17 +491,6 @@
     --text-image-overlap-card-inline-padding: var(--space-600);
     --text-image-overlap-card-block-padding: var(--space-600);
     --page-inline-padding: var(--space-600);
-  }
-}
-
-@media (width >= 768px) {
-  :root {
-    --display-font-size-1: 5rem;
-    --display-font-size-2: 3.5rem;
-    --display-font-size-3: 2.75rem;
-    --heading-font-size-xxl: 2.5rem;
-    --heading-font-size-xl: 2.25rem;
-    --heading-font-size-xs: 1rem;
   }
 }
 
@@ -589,7 +582,7 @@ html[data-header-overlay='always'] body {
   --header-overlay-space: var(--header-height, var(--header-reserved));
 }
 
-html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) {
+html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.variation-article-case-study, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) {
   --header-overlay-space: var(--header-height, var(--header-reserved));
 }
 
@@ -599,7 +592,7 @@ html[data-header-overlay='always'] header {
   z-index: 20;
 }
 
-html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) header {
+html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.variation-article-case-study, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) header {
   position: absolute;
   inset: 0 0 auto;
   z-index: 20;

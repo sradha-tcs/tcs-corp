@@ -491,7 +491,7 @@
  * panel cards' kicker (Figma): #cdcdcd on the coloured fills (default, Dark, Navy, Brand), apart
  * from the description; the light Card colours and Image background set it back to their muted
  * text (below). On Brand, #cdcdcd is 3.4:1 for the 12px kicker, below WCAG 1.4.3 AA: an approved
- * exception to match Figma (decision log KB-D-070)
+ * exception to match Figma (decision log KB-D-098)
  */
 .card-list .list-card-panel {
   --list-card-kicker: var(--slate-300);
