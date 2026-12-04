@@ -13037,6 +13037,88 @@
         "label": "Content"
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title",
+        "description": "The heading of the carousel, e.g. Feature card carousel."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headingLevel",
+        "label": "Heading type",
+        "value": "h2",
+        "options": [
+          {
+            "name": "H1",
+            "value": "h1"
+          },
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          },
+          {
+            "name": "H5",
+            "value": "h5"
+          },
+          {
+            "name": "H6",
+            "value": "h6"
+          }
+        ]
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "description",
+        "label": "Description",
+        "description": "Shown below the title."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "ctaLink",
+        "label": "CTA link",
+        "description": "The page or URL the call to action opens."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctaLabel",
+        "label": "CTA text",
+        "description": "The label of the call to action, e.g. View all."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaStyle",
+        "label": "CTA style",
+        "value": "text-link",
+        "options": [
+          {
+            "name": "Text link",
+            "value": "text-link"
+          },
+          {
+            "name": "Primary button",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary button",
+            "value": "secondary"
+          }
+        ]
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "style",
