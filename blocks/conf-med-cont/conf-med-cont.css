@@ -1,24 +1,34 @@
 /* Configurable Media Contacts: the regions of a media-contacts-config row with their contacts
    (Figma "Media contacts", node 5834:16648; markup of decorators/contact-list-decorator.js). */
+
+/*
+ * in a full-width section (no section gutter, styles/styles.css): the page gutter, as the text
+ * around it; :where() keeps the Additional tab's Padding classes in front
+ */
+:where(main > .section:not(.fixed-width) > div) > .conf-med-cont {
+  padding-inline: var(--page-gutter);
+}
+
+/* the title, the design's header-to-content gap below it */
 .conf-med-cont .conf-med-cont-title {
-  margin: 0 0 var(--space-1000);
+  margin: 0 0 var(--section-header-content-gap);
   color: var(--color-text-default);
   font-size: var(--heading-font-size-xl);
   font-weight: var(--font-weight-regular);
   line-height: 1.4;
-  letter-spacing: calc(-0.025 * var(--heading-font-size-xl));
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
 
 /* Media contacts title type: the big and small title styles (an H2) */
 .conf-med-cont .conf-med-cont-title.media-contacts-big-title {
   font-size: var(--heading-font-size-xxl);
   line-height: 1.2;
-  letter-spacing: calc(-0.025 * var(--heading-font-size-xxl));
+  letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
 }
 
 .conf-med-cont .conf-med-cont-title.media-contacts-small-title {
   font-size: var(--heading-font-size-l);
-  letter-spacing: calc(-0.02 * var(--heading-font-size-l));
+  letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
 }
 
 .conf-med-cont .contact-list,
@@ -28,11 +38,11 @@
   list-style: none;
 }
 
-/* the regions: one column, two from 900px, filled column by column (conf-med-cont.js) */
+/* the regions: one column, two from 768px, filled column by column (conf-med-cont.js) */
 .conf-med-cont .contact-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-1000) var(--space-600);
+  gap: var(--space-1000) var(--collection-section-item-gap);
 }
 
 .conf-med-cont .contact-list-contact {
@@ -47,7 +57,7 @@
   font-size: var(--heading-font-size-s);
   font-weight: var(--font-weight-light);
   line-height: 1.4;
-  letter-spacing: calc(-0.01 * var(--heading-font-size-s));
+  letter-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
 }
 
 /* the lines of a region one below the other; people with a name or description apart */
@@ -88,7 +98,7 @@
 .conf-med-cont .contact-list-link {
   color: var(--color-text-default);
   text-decoration: underline;
-  text-decoration-thickness: 0.0625rem;
+  text-decoration-thickness: var(--border-width-100);
   text-underline-offset: 0.25rem;
   overflow-wrap: anywhere;
 }
@@ -98,8 +108,8 @@
 }
 
 .conf-med-cont .contact-list-link:focus-visible {
-  outline: 0.125rem solid var(--color-border-brand);
-  outline-offset: 0.25rem;
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .conf-med-cont .conf-med-cont-hint {
@@ -107,7 +117,7 @@
   color: var(--color-text-secondary);
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   .conf-med-cont .contact-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

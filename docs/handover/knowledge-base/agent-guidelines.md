@@ -111,7 +111,7 @@ Any personalization requires an architecture decision first: delivery path (Tags
 | Rule | Detail |
 | --- | --- |
 | Units | `rem` for every size (1rem = 16px, at most 4 decimals), never `px` or `em`; only media query breakpoints stay in px |
-| Breakpoints | Mobile first with `min-width` queries at 600px, 900px and 1200px (the header switches to the desktop logo bar at 1200px) |
+| Breakpoints | Mobile first with `min-width` queries at 641px, 768px and 1024px (the design's breakpoints, KB-D-088; the header switches to the desktop logo bar at 1024px) |
 | Scope | Every selector scoped to the block (`.teaser .item`), no `<block>-container` / `<block>-wrapper` classes (used by sections) |
 | Tokens | Use the semantic tokens of [styles/styles.css](../../../styles/styles.css) (`--color-text-default`, `--link-color`, `--color-border-brand`, `--space-*`), not primitives, so the dark Section and Columns Container theme contract applies |
 | Backgrounds | Teaser BG Color, Columns Container `containerBgColor` and Section Style share `bg-grey`, `bg-dark`, `bg-dark-green` and set only the colour; check on the block library page `block-library/foundations/section-colours-with-blocks` |

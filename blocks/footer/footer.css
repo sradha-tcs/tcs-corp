@@ -8,11 +8,24 @@ footer *::after {
 }
 
 footer {
+  /* the footer's own text size (16px, 18px from 900px): it doesn't follow the global body text of
+     the design system stylesheet (14px, styles/styles.css) */
+  --footer-text-size: 1rem;
+
   width: 100%;
   background-color: var(--color-bg-default, #fff);
   background-repeat: no-repeat;
   color: var(--footer-text-color, #0C0C0D);
+  font-size: var(--footer-text-size);
+  line-height: 1.6;
+  letter-spacing: calc(-0.005 * var(--footer-text-size));
   overflow-x: clip; /* Eliminates the horizontal scrollbar */
+}
+
+@media (width >= 900px) {
+  footer {
+    --footer-text-size: 1.125rem;
+  }
 }
 
 /* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from

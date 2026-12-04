@@ -46,6 +46,10 @@
   --conversation-canvas-float-offset: calc(var(--space-600) + env(safe-area-inset-bottom, 0rem));
   --conversation-canvas-z-floating: 100;
 
+  /* the Canvas's own text size (16px, 18px from 900px): it doesn't follow the global body text of
+     the design system stylesheet (14px, styles/styles.css) */
+  --conversation-canvas-text-size: 1rem;
+
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
@@ -53,7 +57,16 @@
   padding: var(--space-1600) var(--conversation-canvas-gutter);
   background-color: var(--color-bg-default);
   color: var(--color-text-default);
+  font-size: var(--conversation-canvas-text-size);
+  line-height: 1.6;
+  letter-spacing: calc(-0.005 * var(--conversation-canvas-text-size));
   text-align: center;
+}
+
+@media (width >= 900px) {
+  .conversation-canvas {
+    --conversation-canvas-text-size: 1.125rem;
+  }
 }
 
 .conversation-canvas:not(.primary) {
@@ -171,10 +184,10 @@ header .nav-toggle {
 
 .conversation-canvas .conversation-canvas-text {
   max-width: 50.75rem;
-  font-size: var(--button-font-size);
+  font-size: 1rem;
   font-weight: var(--font-weight-medium);
   line-height: 1.625rem;
-  letter-spacing: calc(-0.005 * var(--button-font-size));
+  letter-spacing: calc(-0.005 * 1rem);
 }
 
 .conversation-canvas .conversation-canvas-text > * {
@@ -437,6 +450,13 @@ header .nav-toggle {
   opacity: 1;
   cursor: pointer;
   padding: 0.5rem;
+
+  /* the icon button's text settings as before the design system stylesheet (its global buttons are
+     14px, weight 500 on a 22.4px line): the icon's box stays the same */
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1rem;
+  letter-spacing: 0.01rem;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -544,7 +564,7 @@ header .nav-toggle {
   border: var(--border-width-200) solid var(--color-border-default);
   border-radius: 1.25rem;
   padding: var(--space-500);
-  background-color: var(--white-700);
+  background-color: rgb(255 255 255 / 85%);
   backdrop-filter: blur(1.25rem);
   transform: translateX(-50%);
 }
@@ -574,7 +594,7 @@ header .nav-toggle {
   display: flex;
   align-items: center;
   gap: var(--space-200);
-  border-bottom: var(--border-width-100) solid var(--black-300);
+  border-bottom: var(--border-width-100) solid rgb(12 12 13 / 20%);
   padding-bottom: var(--space-300);
 }
 
@@ -680,7 +700,6 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
   background-color: rgb(255 255 255 / 90%);
   backdrop-filter: blur(var(--blur-100));
 
-  /* box-shadow: var(--shadow-300); */
 }
 
 @keyframes conversation-canvas-float-in {
@@ -802,6 +821,21 @@ header:has(.nav-hamburger button[aria-expanded='true']) .nav-canvas {
   gap: var(--space-300);
 
   /* max-width: 56.25rem; */
+}
+
+/* the quick actions shown as buttons (not pills) keep the text of the former global buttons (16px
+   on a 1rem line), not the design system stylesheet's 14px; the pills set their own (below) */
+.conversation-canvas .conversation-canvas-buttons :is(.button, .link-button) {
+  font-size: 1rem;
+  line-height: 1rem;
+}
+
+.conversation-canvas .conversation-canvas-buttons .button {
+  letter-spacing: 0.01rem;
+}
+
+.conversation-canvas .conversation-canvas-buttons .link-button {
+  letter-spacing: 0.0125rem;
 }
 
 :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button) {
@@ -1049,7 +1083,7 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
   border-bottom: var(--border-width-100) solid var(--color-border-neutral-tertiary);
   padding: var(--space-300) 0;
   color: var(--color-text-default);
-  font-size: var(--button-font-size);
+  font-size: 1rem;
   line-height: 1.375rem;
   text-decoration: none;
 }
@@ -1805,7 +1839,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 
   .conversation-canvas .conversation-canvas-eyebrow {
-    font-size: var(--button-font-size);
+    font-size: 1rem;
     line-height: 1.625rem;
   }
 

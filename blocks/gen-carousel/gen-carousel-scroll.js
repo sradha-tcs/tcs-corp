@@ -8,7 +8,7 @@ export const STICKY_SCROLL_SECTION = 'gen-carousel-sticky-scroll';
 /** the class scripts.js buildCarouselSections puts on the carousel block for it */
 export const STICKY_SCROLL = 'sticky-scroll';
 /** desktop only: on tablet and mobile the carousel is the standard swipe carousel */
-export const STICKY_SCROLL_MEDIA = '(width >= 1200px)';
+export const STICKY_SCROLL_MEDIA = '(width >= 1024px)';
 
 /**
  * Whether the page scroll drives the slides.

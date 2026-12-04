@@ -1,1011 +1,525 @@
 /*
- * Image Collage
+ * Image Collage (design: Careers section, src/styles.css .careers-section / .career-*):
+ * nine floating photographs behind centred text and CTAs on a dark or navy surface.
  *
- * Breakpoints:
- * - Mobile: less than 600px
- * - Tablet: 600px to 1199px
- * - Desktop: 1200px and above
+ * The colours are block tokens on the site's tokens that a dark Section's theme contract doesn't
+ * change (--color-bg-neutral, --color-bg-brand-hover, --color-text-on-neutral,
+ * --color-text-inverse-secondary), so the block looks the same in any section.
+ * Heights per breakpoint (design): 750px up to 640px, 800px from 641px, 1024px from 1024px.
  */
-
 .image-collage {
-    --image-collage-content-width: 37.5rem;
-    --image-collage-bg: #011627;
-    --image-collage-overlay-start: rgb(12 12 13 / 45%);
-    --image-collage-title-color: #fff;
-    --image-collage-text-color: #9e9fa3;
-    --image-collage-button-color: #f3f3f3;
-    --image-collage-button-bg: rgb(12 12 13 / 90%);
-    --image-collage-button-border: #f3f3f3;
+  --image-collage-height: 46.875rem; /* design: careers 750px (<= 640px) */
+  --image-collage-content-width: 37.5rem; /* design: career-content 600px */
+  --image-collage-bg: var(--color-bg-neutral);
+  --image-collage-title-color: var(--color-text-on-neutral);
+  --image-collage-text-color: var(--color-text-inverse-secondary);
+  --image-collage-button-color: var(--color-text-on-neutral);
+  --image-collage-button-bg: var(--color-bg-neutral-hover);
+  --image-collage-button-border: var(--color-border-on-neutral);
 
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: none;
-    min-height: 64rem;
-    overflow: hidden;
-    margin-inline: 0;
-    padding-inline: 0;
-    background-color: var(--image-collage-bg);
-    color: var(--image-collage-title-color);
+  /* the design's focus ring on the dark surfaces (palette blue light) */
+  --color-focus: var(--color-bg-brand-secondary);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(100% - var(--block-margin-left, 0rem) - var(--block-margin-right, 0rem)); /* the authored side margins (styles.css) */
+  max-width: none;
+  min-height: var(--image-collage-height);
+  overflow: hidden;
+  margin-inline: 0;
+  padding: 3.75rem var(--page-gutter); /* design: careers 60px block padding */
+  background-color: var(--image-collage-bg);
+  color: var(--image-collage-title-color);
 }
 
 .image-collage.bg-navy {
-    --image-collage-bg: #011627;
-    --image-collage-overlay-start: rgb(1 22 39 / 45%);
-    --image-collage-button-bg: #011627;
+  --image-collage-bg: var(--color-bg-brand-hover);
+  --image-collage-button-bg: var(--color-bg-brand-hover);
 }
 
 .image-collage :is(.image-collage-content,
-    .image-collage-intro,
-    .image-collage-heading-row,
-    .image-collage-title,
-    .image-collage-description,
-    .image-collage-links) {
-    box-sizing: border-box;
-}
-
-/*
- * Overlay above the photographs and below the content.
- */
-.image-collage::before {
-    content: '';
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    background:
-        radial-gradient(circle at center,
-            rgb(255 255 255 / 4%),
-            transparent 55%),
-        linear-gradient(var(--image-collage-overlay-start),
-            var(--image-collage-overlay-end));
-    pointer-events: none;
+  .image-collage-intro,
+  .image-collage-heading-row,
+  .image-collage-title,
+  .image-collage-description,
+  .image-collage-links) {
+  box-sizing: border-box;
 }
 
 /* Content */
 
 .image-collage .image-collage-content {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: min(100%, var(--image-collage-content-width));
-    margin-inline: auto;
-    gap: 1.5rem;
-    text-align: center;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, var(--image-collage-content-width));
+  margin-inline: auto;
+  gap: var(--space-600);
+  text-align: center;
 }
 
 .image-collage .image-collage-intro {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    padding-block: 0.625rem;
-    gap: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+  width: 100%;
+  padding-block: 0.625rem; /* design: Introduction 10px */
+  gap: var(--space-500);
 }
 
 .image-collage .image-collage-heading-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
-/* Title */
+/* Title: design Display 3 (36 / 40 / 44 / 48px), 1.15, -0.03em */
 
 .image-collage .image-collage-title {
-    width: 100%;
-    margin: 0;
-    color: var(--image-collage-title-color);
-    font-size: 2rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    text-align: center;
+  width: 100%;
+  margin: 0;
+  color: var(--image-collage-title-color);
+  font-size: var(--display-font-size-3);
+  font-weight: var(--font-weight-regular); /* design career-content h2: Display 3, regular; Title weight wins */
+  line-height: var(--display-line-height-3);
+  letter-spacing: calc(var(--display-letter-spacing-3) * var(--display-font-size-3));
+  text-align: center;
 }
 
 .image-collage.title-regular .image-collage-title {
-    font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-regular);
 }
 
 .image-collage.title-semibold .image-collage-title {
-    font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
 }
 
-/* Description */
+/* Description: design Body (14px, 1.4) in the inverse secondary text colour */
 
 .image-collage .image-collage-description {
-    width: 100%;
-    color: var(--image-collage-text-color);
-    font-size: 1.125rem;
-    font-weight: var(--font-weight-regular);
-    line-height: 1.6;
-    letter-spacing: -0.005em;
-    text-align: center;
+  width: 100%;
+  color: var(--image-collage-text-color);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
+  text-align: center;
 }
 
-.image-collage .image-collage-description>* {
-    margin: 0;
+.image-collage .image-collage-description > * {
+  margin: 0;
 }
 
-.image-collage .image-collage-description>*+* {
-    margin-top: 1rem;
-}
-
-/* CTA row */
-
-/* CTA row: width follows the authored button labels */
-
-.image-collage .image-collage-links {
-    display: flex;
-    flex: none;
-    flex-flow: row nowrap;
-    align-items: center;
-    justify-content: center;
-    width: max-content;
-    min-width: 0;
-    max-width: 100%;
-    height: 3rem;
-    padding: 0;
-    gap: 1rem;
-}
-
-/* Primary and secondary outlined-pill CTAs */
-
-.image-collage .image-collage-links
-    > :is(a, button).image-collage-cta {
-    box-sizing: border-box;
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    width: max-content;
-    min-width: 0;
-    max-width: none;
-    height: 3rem;
-    min-height: 3rem;
-    max-height: 3rem;
-    margin: 0;
-    padding: 0.75rem 1rem 0.75rem 1.5rem;
-    gap: 0.5rem;
-    border: 1px solid var(--image-collage-button-border);
-    border-radius: 9999px;
-    background-color: var(--image-collage-button-bg);
-    color: var(--image-collage-button-color);
-    font-size: 1rem;
-    font-weight: var(--font-weight-medium);
-    line-height: 1;
-    letter-spacing: 0.01em;
-    text-align: center;
-    text-decoration: none;
-    white-space: nowrap;
-    backdrop-filter: none;
-}
-
-.image-collage .image-collage-links> :is(a, button).image-collage-cta::after {
-    flex: 0 0 1.5rem;
-    width: 1.5rem;
-    height: 1.5rem;
-    background-color: currentcolor;
-}
-
-.image-collage .image-collage-links> :is(a, button).image-collage-cta-no-arrow::after {
-    display: none;
-}
-
-/* Photograph composition */
-
-.image-collage .image-collage-media {
-    position: absolute;
-    z-index: 0;
-    top: 0;
-    left: 50%;
-    width: 64rem;
-    min-width: 64rem;
-    height: 64rem;
-    transform: translateX(-50%);
-    pointer-events: none;
-}
-
-.image-collage .image-collage-item {
-    position: absolute;
-    overflow: hidden;
-    border-radius: 1.5rem;
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
-}
-
-.image-collage .image-collage-item[data-aue-resource] {
-    pointer-events: auto;
-}
-
-.image-collage .image-collage-item :is(picture, img) {
-    display: block;
-    width: 100%;
-    border-radius: 1.5rem;
-}
-
-.image-collage .image-collage-item img {
-    object-fit: cover;
-    object-position: center;
-}
-
-.image-collage .image-collage-item.image-black-white img {
-    filter: grayscale(1);
-}
-
-.image-collage .image-collage-item.image-normal img {
-    filter: none;
-}
-
-/* Slots and Figma opacity */
-
-.image-collage .image-collage-item-1 {
-    inset: -31.25% 17.43% 79.79% 52.15%;
-    opacity: 1;
-}
-
-.image-collage .image-collage-item-2 {
-    inset: -5.57% -23.06% 54.1% 92.64%;
-    opacity: 0.7;
-}
-
-.image-collage .image-collage-item-3 {
-    inset: 60.94% 84.58% 16.11% -16.11%;
-    opacity: 0.6;
-}
-
-.image-collage .image-collage-item-4 {
-    inset: 73.05% 53.54% -27.05% 18.89%;
-    opacity: 1;
-}
-
-.image-collage .image-collage-item-5 {
-    inset: -14.26% 53.4% 74.61% 22.01%;
-    opacity: 0.4;
-}
-
-.image-collage .image-collage-item-6 {
-    inset: 50% -23.06% 16.11% 88.06%;
-    opacity: 0.5;
-}
-
-.image-collage .image-collage-item-7 {
-    inset: 14.16% 82.15% 50% -11.88%;
-    opacity: 1;
-}
-
-.image-collage .image-collage-item-8 {
-    inset: 80.08% 33.33% -5.66% 49.93%;
-    opacity: 1;
-}
-
-.image-collage .image-collage-item-9 {
-    top: 69.71%;
-    right: 14.623rem;
-    bottom: 18.88%;
-    width: 12.3637rem;
-    opacity: 1;
-}
-
-@keyframes image-collage-zig {
-    0%,
-    100% {
-        transform: translate3d(0, -0.5rem, 0);
-    }
-
-    50% {
-        transform: translate3d(0, 0.5rem, 0);
-    }
-}
-
-@keyframes image-collage-zag {
-    0%,
-    100% {
-        transform: translate3d(0, 0.5rem, 0);
-    }
-
-    50% {
-        transform: translate3d(0, -0.5rem, 0);
-    }
-}
-
-.image-collage .image-collage-item:nth-child(odd) {
-    animation: image-collage-zig 7s ease-in-out infinite;
-}
-
-.image-collage .image-collage-item:nth-child(even) {
-    animation: image-collage-zag 8s ease-in-out infinite;
-}
-
-.image-collage .image-collage-item:nth-child(2) {
-    animation-delay: -1s;
-}
-
-.image-collage .image-collage-item:nth-child(3) {
-    animation-delay: -2.5s;
-}
-
-.image-collage .image-collage-item:nth-child(4) {
-    animation-delay: -4s;
-}
-
-.image-collage .image-collage-item:nth-child(5) {
-    animation-delay: -1.75s;
-}
-
-.image-collage .image-collage-item:nth-child(6) {
-    animation-delay: -3.25s;
-}
-
-.image-collage .image-collage-item:nth-child(7) {
-    animation-delay: -5s;
-}
-
-.image-collage .image-collage-item:nth-child(8) {
-    animation-delay: -2s;
-}
-
-.image-collage .image-collage-item:nth-child(9) {
-    animation-delay: -4.5s;
-}
-
-/* Universal Editor placeholders */
-
-.image-collage .image-collage-editor-items {
-    position: relative;
-    z-index: 3;
-    display: grid;
-    gap: var(--space-200);
-    width: 100%;
-    margin-top: var(--space-600);
-}
-
-@media (width < 600px) {
-    /*
-     * Shared mobile frame
-     *
-     * Figma reference viewport: 402px
-     * Horizontal padding: 32px
-     * Available content width: 402 - 32 - 32 = 338px
-     */
-
-    .image-collage {
-        width: 100%;
-        height: 50rem; /* 800px */
-        min-height: 50rem;
-        padding-inline: 2rem; /* 32px */
-    }
-
-    .image-collage .image-collage-media {
-        inset: 0 auto auto 50%;
-        width: 64rem; /* 1024px */
-        min-width: 64rem;
-        height: 50rem; /* 800px */
-        transform: translateX(-50%);
-    }
-
-    /*
-     * Default dark variation
-     *
-     * Content: 338 × 362
-     * Introduction: 338 × 290
-     */
-
-    .image-collage .image-collage-content {
-        flex: none;
-        width: 100%;
-        min-width: 0;
-        max-width: 37.5rem;
-        height: 22.625rem; /* 362px */
-        min-height: 22.625rem;
-        gap: 1.5rem; /* 24px */
-    }
-
-    .image-collage .image-collage-intro {
-        flex: none;
-        align-self: stretch;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        height: 18.125rem; /* 290px */
-        min-height: 18.125rem;
-        padding-block: 0.625rem; /* 10px */
-        gap: 1.25rem; /* 20px */
-    }
-
-    .image-collage .image-collage-heading-row {
-        flex: none;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        height: 4.75rem; /* 76px */
-    }
-
-    .image-collage .image-collage-title {
-        flex: none;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        height: 4.75rem; /* 76px */
-        margin: 0;
-        overflow: hidden;
-        font-size: 2rem; /* 32px */
-        line-height: 1.2;
-    }
-
-    .image-collage .image-collage-description {
-        flex: none;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        height: 10.875rem; /* 174px */
-        min-height: 10.875rem;
-        overflow: hidden;
-        font-size: 1rem; /* 16px */
-        line-height: 1.6;
-    }
-
-    .image-collage .image-collage-links {
-        width: max-content;
-        min-width: 0;
-        max-width: 100%;
-        height: 3rem;
-        gap: 1rem;
-    }
-
-.image-collage .image-collage-links
-    > :is(a, button).image-collage-cta {
-        flex: 0 0 auto;
-        width: max-content;
-        min-width: 0;
-        max-width: none;
-        height: 3rem;
-        min-height: 3rem;
-        max-height: 3rem;
-    font-size: 0.75rem; /* 12px */
-    }
-
-    /*
-     * Navy variation
-     *
-     * Content: 338 × 292
-     * Introduction: 338 × 220
-     * Title: 338 × 76
-     * Description: 338 × 104
-     */
-
-    .image-collage.bg-navy .image-collage-content {
-        height: 18.25rem; /* 292px */
-        min-height: 18.25rem;
-    }
-
-    .image-collage.bg-navy .image-collage-intro {
-        height: 13.75rem; /* 220px */
-        min-height: 13.75rem;
-    }
-
-    .image-collage.bg-navy .image-collage-heading-row {
-        height: 4.75rem; /* 76px */
-    }
-
-    .image-collage.bg-navy .image-collage-title {
-        height: 4.75rem; /* 76px */
-        font-size: 2rem; /* 32px */
-        line-height: 1.2;
-    }
-
-    .image-collage.bg-navy .image-collage-description {
-        height: 6.5rem; /* 104px */
-        min-height: 6.5rem;
-        font-size: 1rem; /* 16px */
-        line-height: 1.6;
-    }
-
-    /*
-     * Navy CTA row is 340px while content is 338px.
-     * Do not restrict this row with max-width: 100%.
-     */
-    .image-collage.bg-navy .image-collage-links {
-        width: max-content;
-        max-width: none;
-    }
-
-    .image-collage .image-collage-item-9 {
-        right: 14.623rem;
-        width: 12.3637rem;
-    }
-}
-
-@media (width >=600px) and (width < 1200px) {
-    .image-collage {
-        height: 46.875rem;
-        min-height: 46.875rem;
-        padding-inline: 0;
-    }
-
-    .image-collage .image-collage-media {
-        inset: 0 auto auto 50%;
-        width: max(100%, 64rem);
-        min-width: 64rem;
-        height: 46.875rem;
-        transform: translateX(-50%);
-    }
-
-    .image-collage .image-collage-content {
-        flex: none;
-        width: 37.5rem;
-        min-width: 37.5rem;
-        max-width: 37.5rem;
-        height: 15.4375rem;
-        min-height: 15.4375rem;
-        gap: 1.5rem;
-    }
-
-    .image-collage .image-collage-intro {
-        flex: none;
-        align-self: stretch;
-        width: 37.5rem;
-        min-width: 37.5rem;
-        max-width: 37.5rem;
-        height: 10.9375rem;
-        min-height: 10.9375rem;
-        padding-block: 0.625rem;
-        gap: 1.25rem;
-    }
-
-    .image-collage .image-collage-heading-row {
-        flex: none;
-        width: 37.5rem;
-        min-width: 37.5rem;
-        max-width: 37.5rem;
-        height: 3rem;
-    }
-
-    .image-collage .image-collage-title {
-        flex: none;
-        width: 37.5rem;
-        min-width: 37.5rem;
-        max-width: 37.5rem;
-        height: 3rem;
-        margin: 0;
-        font-size: 2.5rem;
-        line-height: 1.2;
-    }
-
-    .image-collage .image-collage-description {
-        flex: none;
-        width: 37.5rem;
-        min-width: 37.5rem;
-        max-width: 37.5rem;
-        height: 5.4375rem;
-        min-height: 5.4375rem;
-        overflow: hidden;
-        font-size: 1rem;
-        line-height: 1.6;
-    }
-
-    .image-collage .image-collage-links {
-        width: max-content;
-        min-width: 0;
-        max-width: 100%;
-        height: 3rem;
-        gap: 1rem;
-    }
-
-    .image-collage .image-collage-links> :is(a, button).image-collage-cta {
-        flex: 0 0 auto;
-        width: max-content;
-        min-width: 0;
-        max-width: none;
-        height: 3rem;
-        min-height: 3rem;
-        max-height: 3rem;
-        border-color: var(--image-collage-button-border);
-        background-color: var(--image-collage-button-bg);
-        color: var(--image-collage-button-color);
-        font-size: 0.875rem;
-        backdrop-filter: none;
-    }
-
-    /*
-     * Navy tablet variation
-     *
-     * Block: 1024 × 800
-     * Content: 600 × 212
-     * Introduction: 600 × 140
-     * Title: 600 × 48
-     * Description: 600 × 52
-     */
-
-    .image-collage.bg-navy {
-        height: 50rem; /* 800px */
-        min-height: 50rem;
-    }
-
-    .image-collage.bg-navy .image-collage-media {
-        height: 50rem; /* 800px */
-    }
-
-    .image-collage.bg-navy .image-collage-content {
-        height: 13.25rem; /* 212px */
-        min-height: 13.25rem;
-    }
-
-    .image-collage.bg-navy .image-collage-intro {
-        height: 8.75rem; /* 140px */
-        min-height: 8.75rem;
-    }
-
-    .image-collage.bg-navy .image-collage-heading-row {
-        height: 3rem; /* 48px */
-    }
-
-    .image-collage.bg-navy .image-collage-title {
-        height: 3rem; /* 48px */
-        font-size: 2.5rem; /* 40px */
-        line-height: 1.2;
-    }
-
-    .image-collage.bg-navy .image-collage-description {
-        height: 3.25rem; /* 52px */
-        min-height: 3.25rem;
-        font-size: 1rem; /* 16px */
-        line-height: 1.6;
-    }
-
-    .image-collage.bg-navy .image-collage-links {
-        width: max-content;
-        max-width: none;
-    }
-
-    /*
-     * Photos at fixed sizes
-     */
-    .image-collage .image-collage-item-1 {
-        inset: -31.25% 17.43% 79.79% 52.15%;
-        width: 19.4669rem; /* 311.47px */
-        height: 25.7325rem; /* 411.72px */
-    }
-
-    .image-collage .image-collage-item-2 {
-        inset: -5.57% -23.06% 54.1% 92.64%;
-        width: 19.4669rem; /* 311.47px */
-        height: 25.7325rem; /* 411.72px */
-    }
-
-    .image-collage .image-collage-item-3 {
-        inset: 60.94% 84.58% 16.11% -16.11%;
-        width: 20.1775rem; /* 322.84px */
-        height: 11.4744rem; /* 183.59px */
-    }
-
-    .image-collage .image-collage-item-4 {
-        inset: 73.05% 53.54% -27.05% 18.89%;
-        width: 17.6444rem; /* 282.31px */
-        height: 27.0019rem; /* 432.03px */
-    }
-
-    .image-collage .image-collage-item-5 {
-        inset: -14.26% 53.4% 74.61% 22.01%;
-        width: 15.7331rem; /* 251.73px */
-        height: 19.8244rem; /* 317.19px */
-    }
-
-    .image-collage .image-collage-item-6 {
-        inset: 50% -23.06% 16.11% 88.06%;
-        width: 22.4rem; /* 358.4px */
-        height: 16.9431rem; /* 271.09px */
-    }
-
-    .image-collage .image-collage-item-7 {
-        inset: 14.16% 82.15% 50% -11.88%;
-        width: 19.0225rem; /* 304.36px */
-        height: 17.92rem; /* 286.72px */
-    }
-
-    .image-collage .image-collage-item-8 {
-        inset: 80.08% 33.33% -5.66% 49.93%;
-        width: 10.7112rem; /* 171.38px */
-        height: 12.7931rem; /* 204.69px */
-    }
-
-    .image-collage .image-collage-item-9 {
-        right: 14.6231rem; /* 233.97px */
-        top: 69.71%;
-        bottom: 18.88%;
-        width: 12.3625rem; /* 197.8px */
-        height: 5.7031rem; /* 91.25px */
-    }
-
-}
-
-@media (width >=1200px) {
-    .image-collage {
-        height: 64rem;
-        min-height: 64rem;
-        padding-inline: 0;
-    }
-
-    .image-collage .image-collage-media {
-        inset: 0;
-        width: 100%;
-        min-width: 0;
-        height: 64rem;
-        transform: none;
-    }
-
-    .image-collage .image-collage-content {
-        flex: none;
-        width: 37.5rem;
-        min-width: 37.5rem;
-        max-width: 37.5rem;
-        height: 16.0625rem;
-        min-height: 16.0625rem;
-        gap: 1.5rem;
-    }
-
-    .image-collage .image-collage-intro {
-        flex: none;
-        align-self: stretch;
-        width: 37.5rem;
-        min-width: 37.5rem;
-        max-width: 37.5rem;
-        height: 11.5625rem;
-        min-height: 11.5625rem;
-        padding-block: 0.625rem;
-        gap: 1.25rem;
-    }
-
-    .image-collage .image-collage-heading-row {
-        flex: none;
-        width: 37.5rem;
-        min-width: 37.5rem;
-        max-width: 37.5rem;
-        height: 3.625rem;
-    }
-
-    .image-collage .image-collage-title {
-        flex: none;
-        width: 37.5rem;
-        min-width: 37.5rem;
-        max-width: 37.5rem;
-        height: 3.625rem;
-        margin: 0;
-        font-size: 3rem;
-        line-height: 1.2;
-    }
-
-    .image-collage .image-collage-description {
-        flex: none;
-        width: 37.5rem;
-        min-width: 37.5rem;
-        max-width: 37.5rem;
-        height: 5.4375rem;
-        min-height: 5.4375rem;
-        overflow: hidden;
-        font-size: 1rem;
-        line-height: 1.6;
-    }
-
-    .image-collage .image-collage-links {
-        width: max-content;
-        min-width: 0;
-        max-width: 100%;
-        height: 3rem;
-        gap: 1rem;
-    }
-
-    .image-collage .image-collage-links> :is(a, button).image-collage-cta {
-        flex: 0 0 auto;
-        width: max-content;
-        min-width: 0;
-        max-width: none;
-        height: 3rem;
-        min-height: 3rem;
-        max-height: 3rem;
-        border-color: var(--image-collage-button-border);
-        background-color: var(--image-collage-button-bg);
-        color: var(--image-collage-button-color);
-        font-size: 1rem;
-        backdrop-filter: none;
-    }
-
-    /*
-     * Navy desktop variation
-     *
-     * Block: 1440 × 1024
-     * Content: 600 × 286
-     * Introduction: 600 × 214
-     * Title: 600 × 116
-     * Description: 600 × 58
-     */
-
-    .image-collage.bg-navy .image-collage-content {
-        height: 17.875rem; /* 286px */
-        min-height: 17.875rem;
-    }
-
-    .image-collage.bg-navy .image-collage-intro {
-        height: 13.375rem; /* 214px */
-        min-height: 13.375rem;
-    }
-
-    .image-collage.bg-navy .image-collage-heading-row {
-        height: 7.25rem; /* 116px */
-    }
-
-    .image-collage.bg-navy .image-collage-title {
-        height: 7.25rem; /* 116px */
-        font-size: 3rem; /* 48px */
-        line-height: 1.2;
-    }
-
-    .image-collage.bg-navy .image-collage-description {
-        height: 3.625rem; /* 58px */
-        min-height: 3.625rem;
-        font-size: 1rem; /* 16px */
-        line-height: 1.6;
-    }
-
-    .image-collage.bg-navy .image-collage-links {
-        width: max-content;
-        max-width: none;
-    }
-
-    /*
-     * Photos at fixed sizes
-     */
-    .image-collage .image-collage-item-1 {
-        inset: -31.25% 17.43% 79.79% 52.15%;
-        width: 27.375rem; /* 438px */
-        height: 32.9375rem; /* 527px */
-    }
-
-    .image-collage .image-collage-item-2 {
-        inset: -5.57% -23.06% 54.1% 92.64%;
-        width: 27.375rem; /* 438px */
-        height: 32.9375rem; /* 527px */
-    }
-
-    .image-collage .image-collage-item-3 {
-        inset: 60.94% 84.58% 16.11% -16.11%;
-        width: 28.375rem; /* 454px */
-        height: 14.6875rem; /* 235px */
-    }
-
-    .image-collage .image-collage-item-4 {
-        inset: 73.05% 53.54% -27.05% 18.89%;
-        width: 24.8125rem; /* 397px */
-        height: 34.5625rem; /* 553px */
-    }
-
-    .image-collage .image-collage-item-5 {
-        inset: -14.26% 53.4% 74.61% 22.01%;
-        width: 22.125rem; /* 354px */
-        height: 25.375rem; /* 406px */
-    }
-
-    .image-collage .image-collage-item-6 {
-        inset: 50% -23.06% 16.11% 88.06%;
-        width: 31.5rem; /* 504px */
-        height: 21.6875rem; /* 347px */
-    }
-
-    .image-collage .image-collage-item-7 {
-        inset: 14.16% 82.15% 50% -11.88%;
-        width: 26.75rem; /* 428px */
-        height: 22.9375rem; /* 367px */
-    }
-
-    .image-collage .image-collage-item-8 {
-        inset: 80.08% 33.33% -5.66% 49.93%;
-        width: 15.0625rem; /* 241px */
-        height: 16.375rem; /* 262px */
-    }
-
-    .image-collage .image-collage-item-9 {
-        right: 14.6231rem; /* 233.97px */
-        top: 69.71%;
-        bottom: 18.88%;
-        width: 12.3625rem; /* 197.8px */
-        height: 7.3rem; /* 116.8px */
-    }
+.image-collage .image-collage-description > * + * {
+  margin-top: var(--space-400);
 }
 
 /*
- * Allow authored large descriptions and their parent containers
- * to expand without clipping.
+ * CTA row: the width follows the authored button labels; stacked and centred up to 640px
+ * (design: career-actions, a column 10px apart; a row 16px apart from 641px)
  */
 
-.image-collage.text-large {
-    height: auto;
+.image-collage .image-collage-links {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  gap: 0.625rem;
 }
 
-.image-collage.text-large .image-collage-content,
-.image-collage.text-large .image-collage-intro {
-    height: auto;
+/* Primary and secondary outlined-pill CTAs (the design's button size: 50px, medium 14px) */
+
+.image-collage .image-collage-links > :is(a, button).image-collage-cta {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--button-height);
+  margin: 0;
+  padding: var(--space-300) var(--space-400) var(--space-300) var(--space-600);
+  gap: var(--space-200);
+  border: var(--border-width-100) solid var(--image-collage-button-border);
+  border-radius: var(--radius-full);
+  background-color: var(--image-collage-button-bg);
+  color: var(--image-collage-button-color);
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--button-line-height);
+  letter-spacing: calc(0.01 * var(--button-font-size));
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  backdrop-filter: none;
 }
 
-.image-collage.text-large .image-collage-description {
-    height: auto;
-    min-height: 0;
-    overflow: visible;
-    font-size: 1.5rem;
-    line-height: 1.4;
+.image-collage .image-collage-links > :is(a, button).image-collage-cta::after {
+  flex: 0 0 var(--icon-size-s);
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
+  background-color: currentcolor;
+}
+
+.image-collage .image-collage-links > :is(a, button).image-collage-cta-no-arrow::after {
+  display: none;
 }
 
 /* Authored button options */
 
 .image-collage .image-collage-links .image-collage-cta.button-bg-white {
-    border-color: #e3e3e3;
-    background-color: #fff;
-    color: #303030;
+  border-color: var(--color-border-default);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-neutral);
 }
 
 .image-collage .image-collage-links .image-collage-cta.button-bg-blue {
-    border-color: #216ac3;
-    background-color: #216ac3;
-    color: #fff;
+  border-color: var(--color-bg-brand);
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
 }
 
 .image-collage .image-collage-links .image-collage-cta.button-bg-translucent {
-    border-color: rgb(255 255 255 / 30%);
-    background-color: rgb(255 255 255 / 15%);
-    color: #fff;
+  border-color: rgb(255 255 255 / 30%);
+  background-color: rgb(255 255 255 / 15%);
+  color: var(--color-text-on-neutral);
 }
 
 .image-collage .image-collage-links .image-collage-cta.button-rectangle {
-    border-radius: 0.3125rem;
+  border-radius: 0.3125rem;
+}
+
+/*
+ * Photograph composition: a layer at least 1024px wide (centred, cropped at the sides on
+ * narrower screens) and as high as the block's design height
+ */
+
+.image-collage .image-collage-media {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 50%;
+  width: max(100%, 64rem);
+  height: var(--image-collage-height);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.image-collage .image-collage-item {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--radius-image);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.image-collage .image-collage-item[data-aue-resource] {
+  pointer-events: auto;
+}
+
+.image-collage .image-collage-item :is(picture, img) {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-image);
+}
+
+.image-collage .image-collage-item img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.image-collage .image-collage-item.image-black-white img {
+  filter: grayscale(1);
+}
+
+.image-collage .image-collage-item.image-normal img {
+  filter: none;
+}
+
+/* Slots and Figma opacity (the sizes from 641px are set below) */
+
+.image-collage .image-collage-item-1 {
+  inset: -31.25% 17.43% 79.79% 52.15%;
+  opacity: 1;
+}
+
+.image-collage .image-collage-item-2 {
+  inset: -5.57% -23.06% 54.1% 92.64%;
+  opacity: 0.7;
+}
+
+.image-collage .image-collage-item-3 {
+  inset: 60.94% 84.58% 16.11% -16.11%;
+  opacity: 0.6;
+}
+
+.image-collage .image-collage-item-4 {
+  inset: 73.05% 53.54% -27.05% 18.89%;
+  opacity: 1;
+}
+
+.image-collage .image-collage-item-5 {
+  inset: -14.26% 53.4% 74.61% 22.01%;
+  opacity: 0.4;
+}
+
+.image-collage .image-collage-item-6 {
+  inset: 50% -23.06% 16.11% 88.06%;
+  opacity: 0.5;
+}
+
+.image-collage .image-collage-item-7 {
+  inset: 14.16% 82.15% 50% -11.88%;
+  opacity: 1;
+}
+
+.image-collage .image-collage-item-8 {
+  inset: 80.08% 33.33% -5.66% 49.93%;
+  opacity: 1;
+}
+
+.image-collage .image-collage-item-9 {
+  top: 69.71%;
+  right: 14.623rem;
+  bottom: 18.88%;
+  width: 12.3637rem;
+  opacity: 1;
+}
+
+@keyframes image-collage-zig {
+  0%,
+  100% {
+    transform: translate3d(0, -0.5rem, 0);
+  }
+
+  50% {
+    transform: translate3d(0, 0.5rem, 0);
+  }
+}
+
+@keyframes image-collage-zag {
+  0%,
+  100% {
+    transform: translate3d(0, 0.5rem, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -0.5rem, 0);
+  }
+}
+
+.image-collage .image-collage-item:nth-child(odd) {
+  animation: image-collage-zig 7s ease-in-out infinite;
+}
+
+.image-collage .image-collage-item:nth-child(even) {
+  animation: image-collage-zag 8s ease-in-out infinite;
+}
+
+.image-collage .image-collage-item:nth-child(2) {
+  animation-delay: -1s;
+}
+
+.image-collage .image-collage-item:nth-child(3) {
+  animation-delay: -2.5s;
+}
+
+.image-collage .image-collage-item:nth-child(4) {
+  animation-delay: -4s;
+}
+
+.image-collage .image-collage-item:nth-child(5) {
+  animation-delay: -1.75s;
+}
+
+.image-collage .image-collage-item:nth-child(6) {
+  animation-delay: -3.25s;
+}
+
+.image-collage .image-collage-item:nth-child(7) {
+  animation-delay: -5s;
+}
+
+.image-collage .image-collage-item:nth-child(8) {
+  animation-delay: -2s;
+}
+
+.image-collage .image-collage-item:nth-child(9) {
+  animation-delay: -4.5s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .image-collage .image-collage-item {
-        animation: none;
-        transform: none;
-        will-change: auto;
-    }
+  .image-collage .image-collage-item {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
 }
 
-/*
- * Description size (Desktop) Regular (18px): last in the file with Large above, so a chosen
- * size wins over the widths' and the navy style's own sizes
- */
+/* Universal Editor placeholders */
+
+.image-collage .image-collage-editor-items {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: var(--space-200);
+  width: 100%;
+  margin-top: var(--space-600);
+}
+
+/* Description size (Desktop): Regular (18px) and Large (24px), at every width unless below */
+
 .image-collage.text-regular .image-collage-description {
-    font-size: 1.125rem;
-    line-height: 1.6;
+  font-size: var(--body-font-size-l);
+  line-height: var(--body-line-height);
+  letter-spacing: 0;
 }
 
-/*
- * Description size (Tablet) from 600 to 1199px and (Mobile) below 600px (image-collage.js
- * description-tablet-* / description-mobile-*: Regular (18px), else the Desktop size): after
- * the Desktop sizes, so they win on those widths
- */
-@media (width >=600px) and (width < 1200px) {
-    .image-collage.description-tablet-text-regular .image-collage-description {
-        font-size: 1.125rem;
-        line-height: 1.6;
-    }
-
-    .image-collage.description-tablet-text-large .image-collage-description {
-        font-size: 1.5rem;
-        line-height: 1.4;
-    }
+.image-collage.text-large .image-collage-description {
+  font-size: 1.5rem; /* model option Large (24px) */
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 
-@media (width < 600px) {
-    .image-collage.description-mobile-text-regular .image-collage-description {
-        font-size: 1.125rem;
-        line-height: 1.6;
-    }
+/* Description size (Mobile) up to 640px (image-collage.js description-mobile-*) */
+@media (width <= 640px) {
+  .image-collage.description-mobile-text-regular .image-collage-description {
+    font-size: var(--body-font-size-l);
+    line-height: var(--body-line-height);
+  }
 
-    .image-collage.description-mobile-text-large .image-collage-description {
-        font-size: 1.5rem;
-        line-height: 1.4;
-    }
+  .image-collage.description-mobile-text-large .image-collage-description {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+}
+
+@media (width > 640px) {
+  .image-collage {
+    --image-collage-height: 50rem; /* design: careers 800px (<= 1023px) */
+  }
+
+  .image-collage .image-collage-links {
+    flex-flow: row wrap;
+    width: auto;
+    max-width: 100%;
+    gap: var(--space-400);
+  }
+
+  /* Photos at fixed sizes (Figma tablet frame) */
+  .image-collage .image-collage-item-1,
+  .image-collage .image-collage-item-2 {
+    width: 19.4669rem; /* 311.47px */
+    height: 25.7325rem; /* 411.72px */
+  }
+
+  .image-collage .image-collage-item-3 {
+    width: 20.1775rem; /* 322.84px */
+    height: 11.4744rem; /* 183.59px */
+  }
+
+  .image-collage .image-collage-item-4 {
+    width: 17.6444rem; /* 282.31px */
+    height: 27.0019rem; /* 432.03px */
+  }
+
+  .image-collage .image-collage-item-5 {
+    width: 15.7331rem; /* 251.73px */
+    height: 19.8244rem; /* 317.19px */
+  }
+
+  .image-collage .image-collage-item-6 {
+    width: 22.4rem; /* 358.4px */
+    height: 16.9431rem; /* 271.09px */
+  }
+
+  .image-collage .image-collage-item-7 {
+    width: 19.0225rem; /* 304.36px */
+    height: 17.92rem; /* 286.72px */
+  }
+
+  .image-collage .image-collage-item-8 {
+    width: 10.7112rem; /* 171.38px */
+    height: 12.7931rem; /* 204.69px */
+  }
+
+  .image-collage .image-collage-item-9 {
+    right: 14.6231rem; /* 233.97px */
+    width: 12.3625rem; /* 197.8px */
+    height: 5.7031rem; /* 91.25px */
+  }
+}
+
+/* Description size (Tablet) from 641 to 1023px (image-collage.js description-tablet-*) */
+@media (width > 640px) and (width < 1024px) {
+  .image-collage.description-tablet-text-regular .image-collage-description {
+    font-size: var(--body-font-size-l);
+    line-height: var(--body-line-height);
+  }
+
+  .image-collage.description-tablet-text-large .image-collage-description {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+}
+
+@media (width >= 1024px) {
+  .image-collage {
+    --image-collage-height: 64rem; /* design: careers 1024px */
+  }
+
+  /* Photos at fixed sizes (Figma desktop frame) */
+  .image-collage .image-collage-item-1,
+  .image-collage .image-collage-item-2 {
+    width: 27.375rem; /* 438px */
+    height: 32.9375rem; /* 527px */
+  }
+
+  .image-collage .image-collage-item-3 {
+    width: 28.375rem; /* 454px */
+    height: 14.6875rem; /* 235px */
+  }
+
+  .image-collage .image-collage-item-4 {
+    width: 24.8125rem; /* 397px */
+    height: 34.5625rem; /* 553px */
+  }
+
+  .image-collage .image-collage-item-5 {
+    width: 22.125rem; /* 354px */
+    height: 25.375rem; /* 406px */
+  }
+
+  .image-collage .image-collage-item-6 {
+    width: 31.5rem; /* 504px */
+    height: 21.6875rem; /* 347px */
+  }
+
+  .image-collage .image-collage-item-7 {
+    width: 26.75rem; /* 428px */
+    height: 22.9375rem; /* 367px */
+  }
+
+  .image-collage .image-collage-item-8 {
+    width: 15.0625rem; /* 241px */
+    height: 16.375rem; /* 262px */
+  }
+
+  .image-collage .image-collage-item-9 {
+    height: 7.3rem; /* 116.8px */
+  }
 }

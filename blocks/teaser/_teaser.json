@@ -182,7 +182,7 @@
               "value": "title-3.125rem"
             }
           ],
-          "description": "The title's size from 600 to 1199px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
+          "description": "The title's size from 641 to 1023px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
         },
         {
           "component": "select",
@@ -224,7 +224,7 @@
               "value": "title-3.125rem"
             }
           ],
-          "description": "The title's size below 600px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
+          "description": "The title's size up to 640px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
         },
         {
           "component": "boolean",
@@ -489,7 +489,7 @@
               "value": "bottom"
             }
           ],
-          "description": "Image & Text: the image left or right of the text (from 600px wide; above it on smaller screens), or above or below the text on every screen."
+          "description": "Image & Text: the image left or right of the text (from 641px wide; above it on smaller screens), or above or below the text on every screen."
         },
         {
           "component": "select",
@@ -511,7 +511,7 @@
               "value": "mobile-image-bottom"
             }
           ],
-          "description": "Image above or below the text on mobile (narrower than 600px for Image & Text, 900px for Text split). Default: as the Image position (Left and Right: above), or in the text order for Text split.",
+          "description": "Image above or below the text on mobile (up to 640px for Image & Text, narrower than 768px for Text split). Default: as the Image position (Left and Right: above), or in the text order for Text split.",
           "condition": {
             "or": [
               {
@@ -1331,6 +1331,24 @@
         {
           "component": "select",
           "valueType": "string",
+          "name": "classes_theme",
+          "label": "Theme",
+          "value": "",
+          "options": [
+            {
+              "name": "Light",
+              "value": ""
+            },
+            {
+              "name": "Dark",
+              "value": "theme-dark"
+            }
+          ],
+          "description": "Dark: the black background (an image under an 80% black overlay) with light text, links and buttons, as BG Color Dark. Light: as BG Color sets it."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
           "name": "textAlignment",
           "label": "Text alignment",
           "value": "",
@@ -1675,7 +1693,7 @@
               "value": "description-2.25rem"
             }
           ],
-          "description": "The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
+          "description": "The description's size from 1024px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
         },
         {
           "component": "select",
@@ -1717,7 +1735,7 @@
               "value": "text-normal"
             },
             {
-              "name": "14px",
+              "name": "0.875rem (14px)",
               "value": "description-0.875rem"
             },
             {
@@ -1733,7 +1751,7 @@
               "value": "description-2.25rem"
             }
           ],
-          "description": "The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop)."
+          "description": "The description's size from 641 to 1023px. Same as Desktop: the Description size (Desktop)."
         },
         {
           "component": "select",
@@ -1775,7 +1793,7 @@
               "value": "text-normal"
             },
             {
-              "name": "14px",
+              "name": "0.875rem (14px)",
               "value": "description-0.875rem"
             },
             {
@@ -1791,7 +1809,7 @@
               "value": "description-2.25rem"
             }
           ],
-          "description": "The description's size below 600px. Same as Desktop: the Description size (Desktop)."
+          "description": "The description's size up to 640px. Same as Desktop: the Description size (Desktop)."
         },
         {
           "component": "select",
@@ -1901,7 +1919,7 @@
               "value": "eyebrow-size-14"
             }
           ],
-          "description": "From 1200px, and on tablet and mobile unless Eyebrow Font size (Tablet) / (Mobile) say otherwise. Default: the size of the Eyebrow Style."
+          "description": "From 1024px, and on tablet and mobile unless Eyebrow Font size (Tablet) / (Mobile) say otherwise. Default: the size of the Eyebrow Style."
         },
         {
           "component": "select",
@@ -1923,7 +1941,7 @@
               "value": "eyebrow-size-14"
             }
           ],
-          "description": "From 600 to 1199px. Same as Desktop: the Eyebrow Font size (Desktop)."
+          "description": "From 641 to 1023px. Same as Desktop: the Eyebrow Font size (Desktop)."
         },
         {
           "component": "select",
@@ -1945,7 +1963,7 @@
               "value": "eyebrow-size-14"
             }
           ],
-          "description": "Below 600px. Same as Desktop: the Eyebrow Font size (Desktop)."
+          "description": "Up to 640px. Same as Desktop: the Eyebrow Font size (Desktop)."
         },
         {
           "component": "select",
@@ -2016,23 +2034,6 @@
             "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
             "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
           }
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "classes_theme",
-          "label": "Theme",
-          "value": "",
-          "options": [
-            {
-              "name": "Light",
-              "value": ""
-            },
-            {
-              "name": "Dark",
-              "value": "theme-dark"
-            }
-          ]
         },
         {
           "component": "boolean",
