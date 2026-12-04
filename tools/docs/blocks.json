@@ -213,7 +213,7 @@
       "category": "content",
       "status": "Active",
       "purpose": "Full-width banner with image or Lottie, title, description and CTAs",
-      "variations": "Views, nine positions, BG Color, animation",
+      "variations": "Variations Default, Image strip, Article and case study (the Page Header layouts with authored title, description and CTAs); views, nine positions, BG Color, animation",
       "handover": "6.10 Hero Block",
       "children": [
         "hero-cta (CTA)"
@@ -261,13 +261,16 @@
       "category": "content",
       "status": "Active",
       "purpose": "The title area of a page from its metadata (title, description, tags, author, dates)",
-      "variations": "Layouts by page type",
+      "variations": "Layouts by page type; also the Hero variation Article and case study (renderPageHeader)",
       "handover": "6.4 Page Header Block",
       "screenshotPrefix": [
         "page"
       ],
       "children": [
         "page-header-cta (CTA)"
+      ],
+      "related": [
+        "hero"
       ]
     },
     "conf-med-cont": {
