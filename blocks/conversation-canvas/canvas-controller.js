@@ -298,7 +298,7 @@ function handOver(row, from, sameRow = false) {
   // floating row): a width animation lays the row out on every frame; a row of the same width
   // (every hand-over on mobile) moves with transform alone, on the compositor. Not scale: it would
   // stretch the row's text and icons (up to 46% on tablet)
-  const size = (width) => (Math.abs(from.width - to.width) < 1 ? {} : { width: `${width}px` });
+  // const size = (width) => (Math.abs(from.width - to.width) < 1 ? {} : { width: `${width}px` });
   const keyframes = still
     ? [{ opacity: 1 }, { opacity: 1 }]
     : [
