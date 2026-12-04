@@ -51,6 +51,56 @@
   width: 100%;
 }
 
+/*
+ * Header above the slides (Title, Heading type, Description, CTA): the title and description on
+ * the left, the CTA on the right, on the title's first line; stacked below 900px
+ */
+.gen-carousel .gen-carousel-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-400);
+  margin-bottom: var(--space-600);
+}
+
+.gen-carousel .gen-carousel-intro-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-200);
+  min-width: 0;
+}
+
+.gen-carousel .gen-carousel-title {
+  margin: 0;
+}
+
+.gen-carousel .gen-carousel-description {
+  color: var(--color-text-secondary);
+}
+
+.gen-carousel .gen-carousel-description > * {
+  margin: 0;
+}
+
+.gen-carousel .gen-carousel-description > * + * {
+  margin-top: var(--space-200);
+}
+
+.gen-carousel .gen-carousel-intro-cta {
+  flex: 0 0 auto;
+}
+
+@media (width >= 900px) {
+  .gen-carousel .gen-carousel-intro {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-800);
+    margin-bottom: var(--space-800);
+  }
+}
+
 /* steps are scroll markers only; outside the scroll-driven mode they take no space */
 .gen-carousel .gen-carousel-step {
   position: absolute;
