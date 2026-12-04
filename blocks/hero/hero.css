@@ -34,6 +34,10 @@
   --hero-cta-gap: var(--space-600);
   --hero-title-max-width: 61.875rem; /* design: HeroHeader h1 990px */
   --hero-title-color: var(--color-text-default);
+
+  /* Title size (classes_titlesize, title-size-*): the site's type scale, Display 2 by default */
+  --hero-title-font-size: var(--display-font-size-2);
+  --hero-title-line-height: var(--display-line-height);
   --hero-eyebrow-color: var(--white-1000); /* #FFFFFF, the same on every BG Color */
   --hero-description-color: var(--color-text-secondary);
   --hero-description-max-width: 42.5rem; /* design: HeroHeader description 680px */
@@ -361,15 +365,54 @@
   text-align: var(--hero-text-align);
 }
 
-/* the title: Display 2 at every width (43 / 48 / 56 / 64px), regular, no tracking (design L1) */
+/*
+ * Title size: the global type tokens (styles/styles.css), each with its own sizes per width;
+ * Display 2 (43 / 48 / 56 / 64px) when none is selected. The heading element is hero.js sizeTitle's
+ */
+.hero.title-size-display-1 {
+  --hero-title-font-size: var(--display-font-size-1);
+  --hero-title-line-height: var(--display-line-height);
+}
+
+.hero.title-size-display-3 {
+  --hero-title-font-size: var(--display-font-size-3);
+  --hero-title-line-height: var(--display-line-height-3);
+}
+
+.hero.title-size-h1 {
+  --hero-title-font-size: var(--heading-font-size-xxl);
+  --hero-title-line-height: var(--heading-line-height-xxl);
+}
+
+.hero.title-size-h2 {
+  --hero-title-font-size: var(--heading-font-size-xl);
+  --hero-title-line-height: var(--heading-line-height-xl);
+}
+
+.hero.title-size-h3 {
+  --hero-title-font-size: var(--heading-font-size-l);
+  --hero-title-line-height: var(--heading-line-height-l);
+}
+
+.hero.title-size-h4 {
+  --hero-title-font-size: var(--heading-font-size-m);
+  --hero-title-line-height: var(--heading-line-height-m);
+}
+
+.hero.title-size-h5 {
+  --hero-title-font-size: var(--heading-font-size-s);
+  --hero-title-line-height: var(--heading-line-height-s);
+}
+
+/* the title: its Title size (Display 2 by default), regular, no tracking (design L1) */
 .hero .hero-title {
   max-width: var(--hero-title-max-width);
   width: 100%;
   margin: 0;
   color: var(--hero-title-color);
-  font-size: var(--display-font-size-2);
+  font-size: var(--hero-title-font-size);
   font-weight: var(--font-weight-regular);
-  line-height: var(--display-line-height);
+  line-height: var(--hero-title-line-height);
   letter-spacing: 0;
   text-wrap: balance;
 }

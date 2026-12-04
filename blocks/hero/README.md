@@ -370,9 +370,9 @@ B = Left-aligned text and CTAs
 
 ## For Content Authors
 
-1. **Add the block.** In Universal Editor select a Section, a Columns Container column, a Gen Carousel or a Tabs Container in the content tree, choose **Add (+)** and pick **Hero**. A new Hero stores Vertical Alignment Middle, Horizontal Alignment Center, Text Alignment Center align and Title heading level H1.
+1. **Add the block.** In Universal Editor select a Section, a Columns Container column, a Gen Carousel or a Tabs Container in the content tree, choose **Add (+)** and pick **Hero**. A new Hero stores Vertical Alignment Middle, Horizontal Alignment Center, Text Alignment Center align and Title heading level H1 (the title is an h1; its size is Display 2 until a Title size is chosen).
 2. **Open its properties.** Select the Hero in the content tree; the properties panel shows the **Content**, **Style** and **Additional** tabs.
-3. **Enter content (Content tab).** Choose a **Hero Media Path** and enter its **Hero Image alt text** (leave the alt empty only for a decorative image). Enter the **Eyebrow**, **Title** and **Description**; set **Title heading level** to H1 for the page's main Hero, H2 for any other. Add an **Icon** (with **Icon Image Alt Text**) only if the design needs it.
+3. **Enter content (Content tab).** Choose a **Hero Media Path** and enter its **Hero Image alt text** (leave the alt empty only for a decorative image). Enter the **Eyebrow**, **Title** and **Description**; choose a **Title size** (Display 1 to 3, H1 to H5 from the site's type scale; Display 2 when none is chosen). Display 1 to 3 and H1 make the title the page's main heading (an h1, a level 2 heading when the page already has one above it), H2 to H5 a heading of that level. (Article and case study keeps **Title heading level**, H1 or H2, and its own Title Font fields.) Add an **Icon** (with **Icon Image Alt Text**) only if the design needs it.
 4. **Select variations.** For an animation set **Hero Image type** to Lotto and choose a Lottie `.json` file as the Hero Media Path. For a background video set **Hero Image type** to Video and choose an MP4 or WebM file from the DAM as the Hero Media Path (publish the video with the page). For an illustration that must be shown whole set **Hero View** to Contained image. On the **Style** tab choose **Vertical Alignment**, **Horizontal Alignment**, **Text Alignment** and **BG Color**. For a shorter banner with the image and the title only, set **Hero Variation** (Style tab) to Image strip: the Icon, Eyebrow, Description and CTA List fields and the Icon, Eyebrow and Description colors are then hidden, and the banner is 360px high (280px on mobile).
 5. **Add CTAs.** Select the Hero, choose **Add (+)** and pick **CTA**. Fill **CTA Link** (required) and **CTA Title**; choose **CTA view** (Default text link, Primary, Secondary), **CTA Arrow** (Auto, Right, Down) and **CTA Link Type** (Open in New Window only when needed). Reorder CTAs by dragging them in the content tree; the page shows them in that order.
 6. **Additional tab.** Set an Anchor ID, Hide block, animations or spacing only when needed (see [Authorable Fields](#authorable-fields)).
@@ -407,7 +407,8 @@ Stored on a new component (definition template): `classes_alignment` = `"align-m
 | Published date | `content_publishDate` | date-time | No | — | — | Used only when the page's metadata has no publish date (the publish-date column of the metadata sheet). Shown when `classes_variation` is `variation-article-case-study`. | — |
 | Reading time (minutes) | `content_readingTime` | text | No | — | — | A number of minutes, e.g. 15. Used only when the page's metadata has no reading time (the reading-time column of the metadata sheet). Shown when `classes_variation` is `variation-article-case-study`. | — |
 | Title | `content_title` | text | No | — | — | — | Building on belief |
-| Title heading level | `content_titleType` | select | No | `h1` | H1 (`h1`), H2 (`h2`) | Use H1 for the first hero of a page, H2 for the others. Delivered with `content_title` (field collapse). | h1 |
+| Title heading level | `content_titleType` | select | No | `h1` | H1 (`h1`), H2 (`h2`) | Use H1 for the first hero of a page, H2 for the others. Shown when `classes_variation` is `variation-article-case-study`. Delivered with `content_title` (field collapse). | h1 |
+| Title size | `classes_titlesize` | select | No | "" | Display 1 (`title-size-display-1`), Display 2 (default) (""), Display 3 (`title-size-display-3`), H1 (`title-size-h1`), H2 (`title-size-h2`), H3 (`title-size-h3`), H4 (`title-size-h4`), H5 (`title-size-h5`) | The title's size from the site's type scale (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Shown when `classes_variation` is not `variation-article-case-study`. Delivered as a block class. | — |
 | Description | `content_description` | richtext | No | "" | — | Shown when `classes_variation` is not `variation-image-strip`. | — |
 | CTA List | `ctas` | container (multiple) | No | — | — | CTAs authored before CTA items. Add CTAs to the hero with Add (CTA) instead. Shown when `classes_variation` is not `variation-image-strip`. | — |
 | CTA List › CTA Title | `ctaText` | text | No | — | — | — | — |
@@ -485,7 +486,7 @@ Notes on the significant fields (the tables above list every field, default and 
 - **Hero Image alt text.** Becomes the image's `alt`. For a Lottie file AEM delivers the alt as the link text; `animationLabel` (`utils/media.js`) reads it and the animation gets `role="img"` and `aria-label`; without an alt it is `aria-hidden="true"`.
 - **Icon / Icon Image Alt Text.** The first stand-alone picture before the title becomes `div.hero-icon` (`--icon-size-l`, 2.5rem; 3rem from 641px, KB-D-087); further pictures go to the description.
 - **Eyebrow.** Rendered as `p.hero-eyebrow` only when there is a Title; without a Title every text element goes to the description.
-- **Title / Title heading level.** The heading level collapses into the title (AEM delivers an `h1` or `h2`); it becomes `.hero-title`. Accessibility and SEO: one H1 per page.
+- **Title / Title size.** Title size (`classes_titlesize`, a block class `title-size-<size>`) sets the title's font size and line height from the global type tokens (`styles/styles.css`): Display 1 `--display-font-size-1` (52 / 64 / 80 / 96px), Display 2 `--display-font-size-2` (43 / 48 / 56 / 64px, the default, no class), Display 3 `--display-font-size-3`, H1 `--heading-font-size-xxl`, H2 `-xl`, H3 `-l`, H4 `-m`, H5 `-s` (mobile / 641px / 768px / 1024px); weight regular, no tracking. It also sets the heading element (`hero.js` `sizeTitle`, `hero-title.js`): Display 1 to 3 and H1 an `h1`, H2 to H5 an `h2` to `h5`; an `h1` already in `main` before the Hero makes a Display / H1 title an `h2` (one H1 per page). Without a Title size the title keeps the element AEM delivers from the hidden Title heading level (`content_titleType`, collapsed into the title: `h1` for new Heroes, `h1` or `h2` for Heroes authored before), with the same one-H1 rule. The title becomes `.hero-title`. Article and case study shows Title heading level instead and ignores Title size.
 - **Description.** Rich text in `div.hero-description` (omitted when empty).
 - **CTA (item) fields.** CTA view Primary / Secondary render `a.button.primary` / `a.button.secondary`; Default renders `a.button.tertiary` (text with an arrow). CTA Arrow Down, or Auto with a link starting with `#`, adds `hero-cta-down` (down arrow). Open in New Window sets `target="_blank"`, `rel="noopener noreferrer"` and appends the visually hidden placeholder text `opensInNewTab` ("(opens in a new tab)"). A CTA without a link isn't rendered (in Universal Editor it is a dashed placeholder).
 - **BG Color.** Default: white overlay at 80 %. Light, no overlay: the image as is. Dark blue: navy overlay at 80 %; Dark blue (subtle): 60 %; Black: black at 80 %; the dark options switch the title to white, the description to 86 % white (`--color-text-on-brand-secondary`, the design's `--color-on-brand-secondary`, KB-D-087) and Secondary / Default CTAs to white; the eyebrow is white on every BG Color unless an Eyebrow color is chosen. Without media no overlay is drawn.
@@ -539,7 +540,7 @@ A = Hero Media Path
 B = Hero Image alt text
 C = Eyebrow
 D = Title
-E = Title heading level
+E = Title size
 F = Description
 ```
 
@@ -551,7 +552,7 @@ F = Description
 | B | Hero Image alt text | Consultants reviewing a transformation roadmap | Text alternative (WCAG 1.1.1) | `alt` on the image |
 | C | Eyebrow | Enterprise AI | Topic label above the title | Brand-coloured eyebrow |
 | D | Title | Building on belief | The page's headline | Large title |
-| E | Title heading level | H1 | First Hero of the page | `h1.hero-title` |
+| E | Title size | Display 2 (default) | The page's main headline | `h1.hero-title` at the Display 2 size |
 | F | Description | Our AI-led services help enterprises grow, transform and compete with confidence. | Supporting sentence | Grey description below the title |
 
 Author action: open the Content tab and enter the values. Expected preview: centred eyebrow, title and description over the softened image. Expected published result: the same, the image loaded eagerly with high priority in the first section. Business rule: the eyebrow only shows when there is a title. Validation: one `h1` on the page. Common mistake: leaving the alt empty for an informative image; resolution: describe the image.
@@ -750,9 +751,9 @@ Aligns the icon, text and CTAs inside the content block. Center align is the tem
 
 Default (text with arrow, `tertiary`), Primary, Secondary; Arrow Auto / Right / Down; Link Type Default / Open in New Window. See [Authorable Fields](#authorable-fields).
 
-### Title heading level H2
+### Title size: Display 1, Display 2 (default), Display 3, H1, H2, H3, H4, H5 (`title-size-display-1`, none, `title-size-display-3`, `title-size-h1` ... `title-size-h5`)
 
-For any Hero other than the page's main one: the title renders as `h2.hero-title` with the same styles as an H1.
+The title's size from the site's type scale; Display 1 to 3 and H1 render `h1.hero-title` (`h2` when the page has an `h1` above the Hero), H2 to H5 `h2.hero-title` to `h5.hero-title`. Not offered for Article and case study, which keeps Title heading level H1 / H2.
 
 ## Complete Authoring Example
 
@@ -873,6 +874,7 @@ blocks/hero/
 ├── README.md
 ├── _hero.json
 ├── hero-meta.js
+├── hero-title.js
 ├── hero.css
 └── hero.js
 ```
@@ -1107,3 +1109,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Article and case study: authorable Content type, Published date, Reading time and Listen (audio file), the fallback of the page metadata (the sheet value wins; the authored value fills only an empty one), so the meta row shows in the author view and on pages without sheet values (`hero-meta.js`, `test/hero/hero-meta.test.mjs`) | feature/sravan | 4 December 2026 |
 | Not recorded | Article and case study: the authored Listen (audio file) field removed (not implemented for now); the Listen button comes only from the metadata sheet's audio-file-path, as in the Page Header. Checked on a page with sheet values: the sheet's content type, date and reading time win over the authored ones | feature/sravan | 4 December 2026 |
 | Not recorded | Article and case study: the meta row text (tags, content type, published date, reading time, separators) in the secondary text colour `--color-text-secondary` (#5a5a5a), as in the design; the listen / download / share icons unchanged; the Page Header block unchanged | feature/sravan | 4 December 2026 |
+| Not recorded | Title size (`classes_titlesize`) replaces Title heading level in the dialog (Default and Image strip): Display 1, Display 2 (default, nothing selected), Display 3, H1 to H5, the global type tokens of `styles/styles.css` (`--hero-title-font-size` / `--hero-title-line-height`); the title's heading element follows the size (Display 1 to 3 and H1 an h1, one per page; H2 to H5 an h2 to h5; `hero-title.js`, `test/hero/hero-title.test.mjs`). Title heading level stays in the model, hidden except for Article and case study, so Heroes authored before keep their h1 / h2 | feature/sravan | 4 December 2026 |

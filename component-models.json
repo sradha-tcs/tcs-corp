@@ -14116,6 +14116,14 @@
         "label": "Title heading level",
         "description": "Use H1 for the first hero of a page, H2 for the others.",
         "value": "h1",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
         "options": [
           {
             "name": "H1",
@@ -14124,6 +14132,56 @@
           {
             "name": "H2",
             "value": "h2"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_titlesize",
+        "label": "Title size",
+        "description": "The title's size from the site's type scale (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
+        "value": "",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        },
+        "options": [
+          {
+            "name": "Display 1",
+            "value": "title-size-display-1"
+          },
+          {
+            "name": "Display 2 (default)",
+            "value": ""
+          },
+          {
+            "name": "Display 3",
+            "value": "title-size-display-3"
+          },
+          {
+            "name": "H1",
+            "value": "title-size-h1"
+          },
+          {
+            "name": "H2",
+            "value": "title-size-h2"
+          },
+          {
+            "name": "H3",
+            "value": "title-size-h3"
+          },
+          {
+            "name": "H4",
+            "value": "title-size-h4"
+          },
+          {
+            "name": "H5",
+            "value": "title-size-h5"
           }
         ]
       },
