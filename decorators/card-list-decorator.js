@@ -24,7 +24,7 @@ import { moveInstrumentation } from '../scripts/scripts.js';
 import { pushComponents } from '../utils/analytics.js';
 import { readButtonOptions } from '../utils/buttons.js';
 import {
-  BREAKPOINTS, HEADINGS, kindOf, revealsOnHover, showsCta, themeOf,
+  BREAKPOINTS, HEADINGS, featureCta, kindOf, revealsOnHover, showsCta, themeOf,
   visibleTags,
 } from '../utils/card-list-config.js';
 import { uniqueId } from '../utils/ids.js';
@@ -390,8 +390,10 @@ export function renderRow(card, listConfig, { t, level }) {
 }
 
 /**
- * the feature card (First card as feature): the image behind tags, title and author; the
- * author only while the List's Show author on feature card isn't off (featureShowAuthor)
+ * the feature card (First card as feature): the image behind tags, title, description, author
+ * and call to action; the author only while the List's Show author on feature card isn't off
+ * (featureShowAuthor). The call to action (the card's Call to action label: featureCta) is its one
+ * link, not the card or the title; without a label the feature card has no link.
  */
 export function renderFeature(card, listConfig, { t, level, authors = new Map() }) {
   const config = displayOf(card, listConfig);
@@ -402,23 +404,35 @@ export function renderFeature(card, listConfig, { t, level, authors = new Map() 
   // as on image cards: an eyebrow (Show eyebrow, the card's own toggle) takes the place of the tags
   const eyebrow = config.showEyebrow ? card.eyebrow : '';
   const tags = !eyebrow && config.showTags ? card.tags.slice(0, MAX_CARD_TAGS) : [];
-  const title = card.title ? element(level, 'list-feature-title') : null;
-  if (title && config.linkItems && card.url) title.append(cardLink(card, card.title, t));
-  else if (title) title.textContent = card.title;
+  // the title is text, not a link (the call to action is the card's link)
+  const title = card.title ? element(level, 'list-feature-title', card.title) : null;
+  hiddenTitle(title, config);
+  // the description as on image cards: the List's Show description and the card's own
+  const description = config.showDescription && config.ownDescription
+    ? descriptionOf(card, 'list-feature-description') : null;
+  const cta = featureCta(card, config);
+  let action = null;
+  if (cta) {
+    const link = cardLink(card, cta.label, t, card.title ? `${cta.label}: ${card.title}` : '');
+    decorateButton(link, { view: 'button', type: cta.type });
+    action = element('p', 'list-card-action list-feature-action');
+    action.append(link);
+  }
   content.append(...[
     labelRow('list-card-kicker', [eyebrow, ...tags, config.showTags ? readingTime : '']),
     title,
+    description,
     author ? buildAuthorLockup({
       picture: buildImage(author.image ? { src: author.image, alt: '' } : null),
       name: element('p', 'list-author-name', author.name),
       designation: author.designation ? element('p', 'list-author-designation', author.designation) : null,
       prefix: 'list',
     }) : null,
+    action,
   ].filter(Boolean));
   // the feature card always shows its image, unless the card's own Show Image is off
   const image = card.display?.showImage === false ? null
     : mediaOf(card, { ...config, showImage: true }, FEATURE_BREAKPOINTS);
-  if (!(config.linkItems && card.url)) hiddenTitle(title, config);
   article.append(...[image, content]
     .filter(Boolean));
   return article;
