@@ -14,7 +14,7 @@ The Filter List is the site's content discovery block (TCS DS Figma "Explore the
 ## Overview
 
 - **Business purpose:** one place to explore a collection of content (insights, articles, reports, case studies) and narrow it by taxonomy, without maintaining the list by hand: pages appear once they are published with the right metadata.
-- **User experience:** a title and description, a row of filter pills (All plus tags) with a round filter button that opens an Advanced filters panel of checkboxes, an optional result count, an optional hero spotlight, cards in a masonry, grid or list layout, a featured spotlight after each page of cards, and a Load more button.
+- **User experience:** a title and description, a row of filter pills (All plus tags) with a round filter button that opens an Advanced filters panel of checkboxes, an optional result count, an optional hero spotlight, cards in a masonry, grid or list layout, a featured spotlight after each page of cards, and a Load more button, or with Disable load more, page numbers (Previous, 1, 2, 3, Next). Standard cards show the content type and the date above the title (Blog | 27 Oct 2026); a Clear filters button appears while a filter is selected.
 - **Templates / page types:** any page; typically listing and hub pages (curated Insights and Collection pages, `dummy-pages/explore-insights`).
 - **Data source:** `/query-index.json` (rows of the current locale, or of the language master while it is under review), the locale's taxonomy, the Authors data sheet and the placeholders; authored settings and items.
 - **Related blocks:** [List](../list/README.md) (child pages, fixed list or tagged pages from the same index, without visitor filters; applies redirects and leaves out `hide-in-nav` pages, which the Filter List doesn't), [Cards](../cards/README.md) (manual cards), Page Header (reads the same page metadata).
@@ -165,11 +165,11 @@ B = Description
 C = Show result count
 D = Default layout
 E = Cards per page
-F = Load more count
-G = Datasource
-H = Root path
-I = Pages (authored before Page items)
-J = Pages (authored before Page items) › Page
+F = Disable load more
+G = Load more count
+H = Datasource
+I = Root path
+J = Pages (authored before Page items)
 ```
 
 ```text
@@ -374,8 +374,9 @@ Stored on a new component (definition template): `showResultCount` = `false`, `l
 | Description | `description` | richtext | No | — | — | — | — |
 | Show result count | `showResultCount` | boolean | No | `false` | on / off | — | true |
 | Default layout | `layout` | select | No | `masonry` | Masonry (`masonry`), Grid (`grid`), List (`list`) | — | grid |
-| Cards per page | `cardsPerPage` | number | No | `9` | — | Cards shown first; Load more shows the next ones. | 6 |
-| Load more count | `loadMoreCount` | number | No | `6` | — | Cards added by each Load more. | 3 |
+| Cards per page | `cardsPerPage` | number | No | `9` | — | Cards shown first; Load more shows the next ones. With Disable load more: the cards of each page. | 6 |
+| Disable load more | `disableLoadMore` | boolean | No | `false` | on / off | On: page numbers (Previous, 1, 2, 3, Next) instead of the Load more button. | — |
+| Load more count | `loadMoreCount` | number | No | `6` | — | Cards added by each Load more. Shown when `disableLoadMore` is not `true`. | 3 |
 | Datasource | `source` | select | No | `query-index` | Query Index (`query-index`), Manual List (`manual`) | — | manual |
 | Root path | `rootPath` | aem-content | No | — | — | Pages below this page, e.g. /en/insights. Empty: the whole site of the language. Shown when `source` is not `manual`. | /design-block-master/en/dummy-pages/insights |
 | Pages (authored before Page items) | `pageItems` | container (multiple) | No | — | — | Kept for lists authored before; add items with Add instead. Shown when `source` is `manual`. | — |
@@ -707,7 +708,7 @@ C = Divider
 
 | Aspect | Detail |
 | ------ | ------ |
-| Purpose | Image, tag line, title link, description (3 lines) and meta line on every card |
+| Purpose | Image, the content type and date line (Blog \| 27 Oct 2026: `p.filter-list-card-meta`, the date as `dd-mmm-yyyy`, index dates M/D/YYYY read by `indexDate` in `utils/dates.js`), title link and description (3 lines) on every card; the image cards of the Mixed style have the same line, without the description |
 | Fields / dialog | Card style = Default |
 | Rendering | `article.filter-list-card-standard`; 4:3 image (`object-fit: cover`); the title link covers the card |
 | Desktop / tablet / mobile | 4 / 3 / 2 / 1 columns (1200 / 900 / 600 / below) |
@@ -920,7 +921,7 @@ A = First authored page
 | Purpose | Quick filtering by a few tags |
 | Fields / dialog | Filter Tag items or Primary filter category; Show All filter; Allow multi select |
 | Rendering | `div.filter-list-filters[role="group"]` (name from `filters`) with `button.filter-list-filter[aria-pressed]`, `aria-controls` on the results; a "Filters" label before them |
-| Desktop / tablet / mobile | From 900px the pills sit on the toolbar row; below, on their own row below the label and the filter button |
+| Desktop / tablet / mobile | From 600px one row: the Filters label, the pills (wrapping inside their group when they don't fit), Clear filters, the filter button and the result count at its right end; below 600px the label and the count on the first line, the pills below, then Clear filters and the filter button. A selected pill is light blue (`--filter-list-pill-selected` #edf3fa) with brand text (`--color-text-brand`); on hover an unselected pill is grey (`--color-bg-secondary-hover`) with the default text colour (the selected pill keeps its colours) |
 | Accessibility | Toggle buttons with `aria-pressed`; result count in a live region |
 | Data layer | `cmp:click`, `interaction` `filter`, `value` tag ID or `all` |
 | Personalization / fallback | No pills when there are no tags and Show All is off |
@@ -939,6 +940,30 @@ A = Filters label
 B = Pressed pill
 C = Filter button
 ```
+
+### Clear filters
+
+| Aspect | Detail |
+| ------ | ------ |
+| Purpose | Clear every selected filter in one step |
+| Fields / dialog | None: shown when the block has pills or Advanced filter categories |
+| Rendering | `button.filter-list-clear` with the `icons/refresh.svg` icon after the pills, `hidden` while no pill and no advanced option is selected; a click clears the pills and the advanced options, re-renders the cards and focuses the first pill |
+| Desktop / tablet / mobile | From 600px after the pills on the toolbar row; below, below the pills, before the filter button |
+| Accessibility | Native `button` with `aria-controls` on the results; focus moves to the first pill as it hides |
+| Data layer | `cmp:click`, `interaction` `clear-filters` |
+| Personalization / fallback | Not rendered when the block has neither pills nor categories |
+
+### Pagination (Disable load more)
+
+| Aspect | Detail |
+| ------ | ------ |
+| Purpose | Page through the cards instead of loading more |
+| Fields / dialog | Content tab: Disable load more (`disableLoadMore`) on; Cards per page is the size of each page; Load more count is hidden |
+| Rendering | `nav.filter-list-pagination` (name from `pagination`) in place of Load more: Previous, `ul.filter-list-pages` of page buttons (`aria-current="page"` on the current one, names from `pageNumber`), Next; every page shown when they fit (up to 7), else the first, the last and the current page with its neighbours, with … gaps (`filter-list-pages.js`, unit tested); Previous is disabled on the first page, Next on the last; hidden when there is one page; filtering goes back to page 1; the hero spotlight is on the first page; a featured spotlight follows each page's cards (the rest on the last page) |
+| Desktop / tablet / mobile | One row at the end of the block at every width; below 600px smaller (14px text, 2rem buttons), Previous and Next as arrows only (their labels visually hidden, still their accessible names), with at most five page numbers (1 2 3 … 6: `pageItems(page, total, 0)`), wrapping only on the narrowest phones |
+| Accessibility | Native buttons; after a page change focus moves to the new page's first card link |
+| Data layer | `cmp:click`, `interaction` `pagination`, `value` = the page number |
+| Personalization / fallback | Off by default: Load more as before |
 
 ### Advanced filter (AND or OR)
 
@@ -1024,9 +1049,9 @@ Steps: add the block, fill the Content tab, add the Filter Pages, Filter Tags an
 
 - **Title / description:** the handover recommends up to 60 characters for the title and 1 to 2 sentences for the description (not enforced).
 - **Card titles and descriptions:** come from the pages (title / description or the mapped columns); descriptions are clamped to 3 lines by CSS; write page titles that make sense out of context (they are the link text of most cards).
-- **Eyebrows and labels:** the eyebrow is the `content-type` label by default; use consistent Content type values (a value containing "report" makes a report card in the Mixed style). CTA labels (Read more, Download, Explore, Load more, Reset filters) come from placeholders, not from the block.
+- **Eyebrows and labels:** the eyebrow is the `content-type` label by default; use consistent Content type values (a value containing "report" makes a report card in the Mixed style). CTA labels (Read more, Download, Explore, Load more, Reset filters, Clear filters, Previous, Next) come from placeholders (`clearFilters`, `previous`, `next`, `pagination`, `pageNumber` with English fallbacks), not from the block.
 - **Images and alt text:** card images use the mapped image columns, else the page's own image; all card and author images are decorative (empty alt). Site media (`/media_` URLs on the same origin) are optimized responsive pictures; other URLs are plain lazy `img` elements. Card media is 4:3 (`object-fit: cover`); spotlights cover a full-width card (at least 35rem hero, 30rem featured) — keep the subject clear of the text side.
-- **Icons:** `icons/filter.svg` for the filter button.
+- **Icons:** `icons/filter.svg` for the filter button, `icons/refresh.svg` for Clear filters, `icons/arrow-left.svg` / `icons/arrow-right.svg` for Previous / Next.
 - **Tags and metadata:** tag IDs below a namespace (e.g. `tcs-corp:industry/banking`); publish the locale taxonomy with translated titles; card tags show the first two tags of each page.
 - **Min / max items:** No verified technical limit was identified for pills, categories or listed pages; the numeric fields have model limits (Cards per page and Load more count 1 to 48, Featured card count 1 to 12) of which the code enforces the minimum.
 - **Loading:** the hero image loads eagerly, all others lazily; a page without any image shows no media (or a dark card in Mixed).
@@ -1035,7 +1060,7 @@ Steps: add the block, fill the Content tab, add the Filter Pages, Filter Tags an
 
 - **Semantic HTML:** the title is an `h2`, card titles `h3`; cards are `article` elements with one link each (the title, or the call to action), stretched over the card.
 - **Filters:** pills are `button`s with `aria-pressed` in a `role="group"` named "Filters" (placeholder `filters`), with `aria-controls` pointing to the results; the filter button has `aria-expanded` / `aria-controls` and an accessible name that adds "{n} selected" (placeholder `selectedCount`); the badge is `aria-hidden`; the panel is a `role="region"` named "Advanced filters" with a `fieldset` / `legend` per category and labelled checkboxes.
-- **Keyboard and focus:** native buttons and checkboxes; opening the panel focuses its first checkbox; Escape inside the panel closes it and returns focus to the filter button; Clear all focuses the first checkbox; Reset filters returns focus to the first pill; after Load more focus moves to the first new card's link. Focus outlines: pills 2px brand outline; cards an outline around the whole card.
+- **Keyboard and focus:** native buttons and checkboxes; opening the panel focuses its first checkbox; Escape inside the panel closes it and returns focus to the filter button; Clear all focuses the first checkbox; Reset filters and Clear filters return focus to the first pill; after Load more, or a page change with Disable load more, focus moves to the first new card's link. Focus outlines: pills 2px brand outline; cards an outline around the whole card.
 - **Announcements:** the result count is a `role="status"` live region (set after the first count, so it isn't announced on page load); after Load more it reads "Showing {n} of {total}".
 - **Loading / empty states:** the skeleton is `aria-hidden` and the block `aria-busy` while it shows; the empty state is text with a Reset filters button when filters are selected; in the editor or on AEM author without an index, a hint.
 - **Reduced motion:** the image zoom transition is removed; the content animation doesn't play.
@@ -1060,6 +1085,8 @@ Developer responsibilities:
 | Space on a checkbox | Checks or unchecks the option and re-renders the cards |
 | Escape (inside the panel) | Closes the panel and returns focus to the filter button |
 | Enter on Load more | Adds the next cards and focuses the first of them |
+| Enter / Space on Clear filters | Clears every filter and focuses the first pill |
+| Enter / Space on a page button, Previous or Next | Shows that page and focuses its first card |
 
 ## Data Layer and Analytics
 
@@ -1076,6 +1103,8 @@ Developer responsibilities:
 | Advanced option checked / unchecked | `cmp:change` | `interaction` `filter-option`, `value` = tag ID, `checked` | Advanced filter use |
 | Filter button, Clear all, Reset filters | `cmp:click` | `interaction` `button`, `dc:title` = accessible name | Panel use |
 | Load more | `cmp:click` | `interaction` `load-more`, `dc:title` "Load more" | Depth of browsing |
+| Clear filters | `cmp:click` | `interaction` `clear-filters`, `dc:title` "Clear filters" | Filter resets |
+| Page button, Previous, Next (Disable load more) | `cmp:click` | `interaction` `pagination`, `value` = the page shown | Depth of browsing |
 | Card link or card button | `cmp:click` | `interaction` `link`, `dc:title` = link text or `aria-label`, `xdm:linkURL`, `xdm:linkType`, `breakpoint` | Which pages are opened from the list |
 
 The intended flow is Adobe Client Data Layer → Adobe Data Collection (Tags) → AEP Web SDK → Edge Network → Analytics / CJA, but Tags and the Web SDK aren't configured yet (blocked: measurement plan). No consent mechanism is implemented; visitor filter choices are not stored.
@@ -1088,10 +1117,10 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 600px | 1 column; spotlights full width; list layout image above text | Card images 750px wide; spotlights 750px | Pills on their own row below the label and filter button; skeleton with 2 cards |
-| 600px to 899px | 2 columns (not List); list layout image in the left third; panel fieldsets side by side (at least 12rem) | Card images 750px | Skeleton with 4 cards |
-| 900px to 1199px | 3 columns (Featured style 2); larger title (`--display-font-size-1`); spotlight title 3rem, content padding `--space-1200`; pills on the toolbar row | Card images 600px; spotlights 1600px | As above |
-| 1200px and wider | 4 columns for Default, Compact and Mixed; 3 for Featured; List always 1 | As from 900px | Skeleton with 6 cards |
+| Below 600px | 1 column; spotlights full width; list layout image above text | Card images 750px wide; spotlights 750px | 16px (`--space-400`) left and right padding; the Filters label and the result count on one line, the pills below, then Clear filters and the filter button; pagination in one compact row at the end; skeleton with 2 cards |
+| 600px to 899px | 2 columns (not List); list layout image in the left third; panel fieldsets side by side (at least 12rem) | Card images 750px | 24px (`--space-600`) left and right padding (to 1199px); 4 columns for Default, Compact and Mixed (Featured 2), with a `--heading-font-size-s` card title and `--space-600` / `--space-400` panel padding (to 1199px); hero spotlight at least 20rem (to 1199px); the filters' row on one line (label, pills, Clear filters, filter button, count); pagination in one row at the end; skeleton with 4 cards |
+| 900px to 1199px | 4 columns for Default, Compact and Mixed (Featured style 2); larger title (`--display-font-size-1`); spotlight title 3rem, content padding `--space-1200`; pills on the toolbar row | Card images 600px; spotlights 1600px | As above |
+| 1200px and wider | 4 columns for Default, Compact and Mixed; 3 for Featured; List always 1; 80px (`--space-2000`) left and right padding inside the 90rem block (Figma), overridden by the Additional tab's Padding Left / Right | As from 900px | Skeleton with 6 cards |
 
 ## For Developers
 
@@ -1101,6 +1130,7 @@ This block does not currently expose verified personalization behavior. There is
 blocks/filter-list/
 ├── README.md
 ├── _filter-list.json
+├── filter-list-pages.js
 ├── filter-list.css
 └── filter-list.js
 ```
@@ -1118,6 +1148,7 @@ blocks/filter-list/
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `filter-list.js`: { toClassName } |
 | [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `filter-list.js`: { KEY_VALUE_ITEM, itemRows, withoutTabCells } |
 | [`utils/data.js`](../../utils/data.js) | `loadDataSheet`, `getAuthor`, `getAuthors`, `getLocations`, `getPartners`, `getSocialLinks`, `getMediaContacts`, `getConfMedCont` (the three `data/conf-med-cont/` sheets: contacts, regions, media-contacts-config), `inReg | `filter-list.js`: { getAuthors } |
+| [`utils/dates.js`](../../utils/dates.js) | `formatDate` (DD-MM-YYYY, MM-DD-YYYY, MMM d, yyyy, DD/MM/YY, DD MMM YY, DD MMM YYYY, 4th September 2026; no time zone shift), `indexDate` (query index M/D/YYYY or M/D/YY dates as YYYY-MM-DD) | `filter-list.js`: { indexDate } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `filter-list.js`: { isAuthor, isEditing } |
 | [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `filter-list.js`: { uniqueId } |
 | [`utils/multifield.js`](../../utils/multifield.js) | `readMultifieldItems` (composite multifield items, authored before item children) | `filter-list.js`: { readMultifieldItems } |

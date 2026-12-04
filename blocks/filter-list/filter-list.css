@@ -10,6 +10,7 @@
   --filter-list-gap: var(--space-1000);
   --filter-list-columns: 1;
   --filter-list-width: 25.125rem;
+  --filter-list-pill-selected: #edf3fa;
 
   display: flex;
   flex-direction: column;
@@ -18,6 +19,10 @@
   width: 100%;
   max-width: var(--filter-list-width);
   margin-inline: auto;
+
+  /* the left and right gap (Figma): 16px mobile, 24px tablet, 80px desktop; the Additional
+     tab's Padding Left / Right classes override it */
+  padding-inline: var(--space-400);
 }
 
 main > .section > div:has(> .filter-list) {
@@ -78,7 +83,7 @@ main > .section > div:has(> .filter-list) {
   order: 1;
 }
 
-/* pills: outline, dark when selected */
+/* pills: outline, light blue when selected */
 .filter-list .filter-list-filter {
   min-height: var(--icon-button-size);
   margin: 0;
@@ -94,27 +99,64 @@ main > .section > div:has(> .filter-list) {
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.filter-list .filter-list-filter:hover {
-  border-color: var(--color-border-brand);
-  color: var(--color-text-brand);
-}
-
 .filter-list .filter-list-filter:focus-visible {
   outline: var(--border-width-200) solid var(--color-border-brand);
   outline-offset: var(--border-width-200);
 }
 
+/* selected: light blue with brand text; hover (not on the selected pill): grey with default text */
 .filter-list .filter-list-filter[aria-pressed='true'] {
-  border-color: var(--color-bg-neutral);
-  background: var(--color-bg-neutral);
-  color: var(--color-text-on-neutral);
+  border-color: var(--color-border-brand-tertiary);
+  background: var(--filter-list-pill-selected);
+  color: var(--color-text-brand);
+}
+
+.filter-list .filter-list-filter:not([aria-pressed='true']):hover {
+  border-color: var(--color-border-secondary);
+  background: var(--color-bg-secondary-hover);
+  color: var(--color-text-default);
+}
+
+/* Clear filters: a brand text button with a reset icon, shown while a filter is selected */
+.filter-list .filter-list-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  order: 2;
+  min-height: var(--icon-button-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-brand);
+  font: inherit;
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+  cursor: pointer;
+}
+
+.filter-list .filter-list-clear::before {
+  content: '';
+  flex-shrink: 0;
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
+  background-color: currentcolor;
+  mask: url('../../icons/refresh.svg') center / contain no-repeat;
+}
+
+.filter-list .filter-list-clear:hover {
+  text-decoration: underline;
+}
+
+.filter-list .filter-list-clear[hidden] {
+  display: none;
 }
 
 /* the advanced filter button: a round brand outline icon button, with the selected count */
 .filter-list .filter-list-toggle.button.icon-button {
   position: relative;
   overflow: visible;
-  margin-left: auto;
+  order: 2;
   border-color: var(--color-border-brand);
   color: var(--color-icon-brand);
 }
@@ -225,6 +267,16 @@ main > .section > div:has(> .filter-list) {
   font-size: var(--label-font-size);
 }
 
+/*
+ * in the filters' row, at its right end: on mobile on the label's line (the pills below it),
+ * from 600px one row of the label, the pills (wrapping inside their group), Clear filters, the
+ * filter button and the count
+ */
+.filter-list .filter-list-toolbar .filter-list-count {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
 /* results: the hero spotlight, then the grid of cards */
 .filter-list .filter-list-results {
   display: flex;
@@ -306,6 +358,11 @@ main > .section > div:has(> .filter-list) {
 .filter-list .filter-list-card-meta {
   color: var(--color-text-neutral-secondary);
   font-weight: var(--font-weight-regular);
+}
+
+/* standard cards: the content type and date above the title (Blog | 27 Oct 2026) */
+.filter-list .filter-list-card-standard .filter-list-card-meta {
+  color: var(--color-text-default);
 }
 
 .filter-list .filter-list-card-title {
@@ -555,6 +612,111 @@ main > .section > div:has(> .filter-list) {
   display: none;
 }
 
+/*
+ * pagination (Disable load more): Previous, the page numbers and Next in one row at the end of
+ * the block, at every width (wrapping when the page numbers don't fit)
+ */
+.filter-list .filter-list-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-100);
+}
+
+.filter-list .filter-list-pagination[hidden] {
+  display: none;
+}
+
+.filter-list .filter-list-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-100);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filter-list .filter-list-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-100);
+  min-width: var(--space-800);
+  min-height: var(--space-800);
+  margin: 0;
+  padding: 0 var(--space-100);
+  border: var(--border-width-100) solid transparent;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--color-text-default);
+  font: inherit;
+  font-size: var(--label-font-size);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.filter-list .filter-list-pagination .filter-list-page:hover {
+  border-color: var(--color-border-brand);
+  color: var(--color-text-brand);
+}
+
+.filter-list .filter-list-pagination .filter-list-page[aria-current='page'] {
+  border-color: var(--color-border-brand);
+  background: var(--filter-list-pill-selected);
+  color: var(--color-text-brand);
+}
+
+.filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) {
+  position: relative;
+  padding-inline: 0;
+  color: var(--color-text-brand);
+}
+
+/* mobile: the arrows only, the labels kept for screen readers (shown from 600px) */
+.filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) span {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next):not(:disabled):hover span {
+  text-decoration: underline;
+}
+
+.filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next)::before {
+  content: '';
+  flex-shrink: 0;
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
+  background-color: currentcolor;
+  mask: url('../../icons/arrow-left.svg') center / contain no-repeat;
+}
+
+.filter-list .filter-list-pagination .filter-list-page-next {
+  flex-direction: row-reverse;
+}
+
+.filter-list .filter-list-pagination .filter-list-page-next::before {
+  mask-image: url('../../icons/arrow-right.svg');
+}
+
+.filter-list .filter-list-pagination button:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.filter-list .filter-list-page-gap {
+  padding: 0 var(--space-100);
+  color: var(--color-text-neutral-secondary);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .filter-list .filter-list-card-media :is(picture, img) {
     transition: none;
@@ -572,10 +734,77 @@ main > .section > div:has(> .filter-list) {
 @media (width >= 600px) {
   .filter-list {
     --filter-list-width: 64rem;
+
+    padding-inline: var(--space-600);
+  }
+
+  .filter-list .filter-list-toolbar {
+    flex-wrap: nowrap;
+    column-gap: var(--space-400);
+  }
+
+  .filter-list .filter-list-filters {
+    flex: 0 1 auto;
+    order: 0;
+    min-width: 0;
+  }
+
+  .filter-list .filter-list-toolbar > :not(.filter-list-filters),
+  .filter-list .filter-list-toolbar > .filter-list-toggle.button.icon-button {
+    flex-shrink: 0;
+    order: 0;
+  }
+
+  .filter-list .filter-list-card-hero {
+    min-height: 20rem;
+  }
+
+  .filter-list .filter-list-pagination {
+    gap: var(--space-200) var(--space-400);
+  }
+
+  .filter-list .filter-list-pages {
+    gap: var(--space-200);
+  }
+
+  .filter-list .filter-list-pagination button {
+    gap: var(--space-200);
+    min-width: var(--icon-button-size);
+    min-height: var(--icon-button-size);
+    padding: 0 var(--space-200);
+    font-size: var(--body-font-size-m);
+  }
+
+  .filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) {
+    padding-inline: var(--space-200);
+  }
+
+  .filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) span {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
   }
 
   .filter-list:not(.layout-list) {
     --filter-list-columns: 2;
+  }
+
+  /* tablet (Figma): 4 cards a row for Default, Compact and Mixed, with a smaller title and
+     panel padding for the narrow cards (the desktop sizes from 1200px) */
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
+    --filter-list-columns: 4;
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-standard, .filter-list-card-compact, .filter-list-card-report, .filter-list-card-dark) .filter-list-card-title {
+    font-size: var(--heading-font-size-s);
+    letter-spacing: calc(-0.015 * var(--heading-font-size-s));
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-report, .filter-list-card-dark, .filter-list-card-compact) {
+    padding: var(--space-600) var(--space-400);
   }
 
   .filter-list .filter-list-panel {
@@ -614,15 +843,6 @@ main > .section > div:has(> .filter-list) {
     letter-spacing: calc(-0.02 * var(--display-font-size-1));
   }
 
-  .filter-list .filter-list-filters {
-    flex: 0 1 auto;
-    order: 0;
-  }
-
-  .filter-list .filter-list-toggle.button.icon-button {
-    margin-left: 0;
-  }
-
   .filter-list .filter-list-card-content {
     padding: var(--space-1200);
   }
@@ -636,13 +856,37 @@ main > .section > div:has(> .filter-list) {
 @media (width >= 1200px) {
   .filter-list {
     --filter-list-width: 90rem;
-  }
 
-  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
-    --filter-list-columns: 4;
+    padding-inline: var(--space-2000);
   }
 
   .filter-list.card-featured:not(.layout-list) {
     --filter-list-columns: 3;
+  }
+
+  .filter-list .filter-list-toolbar {
+    column-gap: var(--space-600);
+  }
+
+  .filter-list .filter-list-card-hero {
+    min-height: 35rem;
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-standard, .filter-list-card-report, .filter-list-card-dark) .filter-list-card-title {
+    font-size: var(--heading-font-size-l);
+    letter-spacing: calc(-0.02 * var(--heading-font-size-l));
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) .filter-list-card-compact .filter-list-card-title {
+    font-size: var(--heading-font-size-m);
+    letter-spacing: calc(-0.015 * var(--heading-font-size-m));
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-report, .filter-list-card-dark) {
+    padding: var(--space-800) var(--space-600);
+  }
+
+  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) .filter-list-card-compact {
+    padding: var(--space-600);
   }
 }
