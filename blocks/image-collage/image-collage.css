@@ -1,7 +1,7 @@
 /*
  * Image Collage
  *
- * Breakpoints (this block only, KB-D-080, Proposed; the site's are 600 / 900 / 1200px):
+ * Breakpoints (this block only, KB-D-097, Proposed; the site's are 600 / 900 / 1200px):
  * - Mobile: 640px and below
  * - Tablet: 641px to 1023px
  * - Desktop: 1024px and above
@@ -1227,7 +1227,7 @@
     /*
      * Slots 3 and 7 (left of the text): their Figma left edge (% of the block, the 1440px frame),
      * else further left, so they end a --space-400 gap before the 37.5rem text column, which they
-     * would reach behind from 1024px to about 1175px (KB-D-080); from about 1176px the Figma
+     * would reach behind from 1024px to about 1175px (KB-D-097); from about 1176px the Figma
      * position is the smaller one, so the 1440px frame is unchanged
      */
     .image-collage .image-collage-item-3 {
