@@ -59,14 +59,17 @@
   pointer-events: none;
 }
 
-/* controls: pause / play, previous, dots, next */
+/*
+ * controls: pause / play, previous, dots, next (design: CarouselNavigation, 16px below the
+ * track, the arrows 8px apart)
+ */
 .gen-carousel .gen-carousel-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-400);
-  margin-top: var(--space-600);
+  gap: var(--space-200);
+  margin-top: var(--space-400);
 }
 
 .gen-carousel .gen-carousel-dots {
@@ -97,7 +100,7 @@
   width: var(--space-200);
   height: var(--space-200);
   border-radius: var(--radius-full);
-  background-color: var(--color-border-neutral-tertiary);
+  background-color: var(--color-border-neutral-secondary); /* 4.5:1 on white (WCAG 1.4.11) */
   transition: width 0.2s ease, background-color 0.2s ease;
 }
 
@@ -124,8 +127,8 @@
 /*
  * Navigation arrow style (arrows-*). Inline with Dots (and carousels authored before the
  * field): in the bar, as above. Default, Overlay Circle Chevrons and Minimal Outline Triangles:
- * on the left and right edges of the slides. Outside Edge Bold Chevrons: in gutters outside the slides. Top-Right
- * Header Arrows: above the slides, on the right.
+ * on the left and right edges of the slides. Outside Edge Bold Chevrons: in gutters outside the
+ * slides. Top-Right Header Arrows: above the slides, on the right.
  */
 .gen-carousel .gen-carousel-arrows {
   position: absolute;
@@ -220,7 +223,7 @@
   height: var(--space-600);
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .gen-carousel .gen-carousel-arrows {
     padding: 0 var(--space-600);
   }
@@ -242,22 +245,15 @@
   }
 }
 
-/* Desktop: >= 1024px | Tablet: 641px - 1023px | Mobile: <= 640px */
-@media (width >= 1024px) {
-  .gen-carousel .gen-carousel-controls {
-    margin-top: var(--space-800);
-  }
-}
-
 /*
  * Style Sticky Scroll Teaser (sticky-scroll), desktop only: gen-carousel.js adds
  * gen-carousel-scroll-driven when the scroll drives the slides (not for reduced motion, in
  * Universal Editor or when hidden). The runway is the stage plus one step per slide; the stage
  * (slides and controls) is pinned below the header while the page scrolls through the steps.
  * The steps are invisible scroll markers: the one crossing the middle of the viewport is the
- * current slide. Below 1200px it is the standard carousel above.
+ * current slide. Below 1024px it is the standard carousel above.
  */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .gen-carousel.sticky-scroll.gen-carousel-scroll-driven {
     --gen-carousel-top: var(--nav-height, 0rem);
     --gen-carousel-stage-height: calc(100vh - var(--gen-carousel-top));

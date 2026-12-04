@@ -350,7 +350,7 @@
                             "value": "text-large"
                         }
                     ],
-                    "description": "The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
+                    "description": "The description's size from 1024px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
                 },
                 {
                     "component": "select",
@@ -368,7 +368,7 @@
                             "value": "text-regular"
                         }
                     ],
-                    "description": "The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop)."
+                    "description": "The description's size from 641 to 1023px. Same as Desktop: the Description size (Desktop)."
                 },
                 {
                     "component": "select",
@@ -386,7 +386,7 @@
                             "value": "text-regular"
                         }
                     ],
-                    "description": "The description's size below 600px. Same as Desktop: the Description size (Desktop)."
+                    "description": "The description's size up to 640px. Same as Desktop: the Description size (Desktop)."
                 },
                 {
                     "component": "select",

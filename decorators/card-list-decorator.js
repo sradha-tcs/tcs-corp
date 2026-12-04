@@ -4,7 +4,7 @@
  * and look the same (styles/card-list.css, imported by their block CSS):
  * - a header: title, description and a call to action
  * - image, panel, report and statistic cards, a feature card, or rows of links
- * - grid or horizontal scroll per breakpoint (desktop >= 1200px, tablet 600-1199px, mobile),
+ * - grid or horizontal scroll per breakpoint (desktop >= 1024px, tablet 641-1023px, mobile),
  *   with previous / next buttons, a scroll indicator, drag and keyboard (scroller decorator)
  * - the data layer state of the list and its cards (clicks: the data layer decorator)
  * The settings are utils/card-list-config.js (normalizePresentation); a card is the card
@@ -24,15 +24,19 @@ import { moveInstrumentation } from '../scripts/scripts.js';
 import { pushComponents } from '../utils/analytics.js';
 import { readButtonOptions } from '../utils/buttons.js';
 import {
-  BREAKPOINTS, HEADINGS, kindOf, showsCta, themeOf, visibleTags,
+  BREAKPOINTS, HEADINGS, kindOf, revealsOnHover, showsCta, themeOf,
+  visibleTags,
 } from '../utils/card-list-config.js';
 import { uniqueId } from '../utils/ids.js';
 import { textOf } from '../utils/properties.js';
 import { currentBreakpoint } from '../utils/viewport.js';
 
 const MAX_CARD_TAGS = 3;
-const IMAGE_BREAKPOINTS = [{ media: '(min-width: 600px)', width: '750' }, { width: '600' }];
-const FEATURE_BREAKPOINTS = [{ media: '(min-width: 900px)', width: '1600' }, { width: '750' }];
+// the card kinds whose picture is their own image: no Card colour; Show description and Show
+// content type apply to them
+const IMAGE_KINDS = ['image', 'half-image'];
+const IMAGE_BREAKPOINTS = [{ media: '(min-width: 641px)', width: '750' }, { width: '600' }];
+const FEATURE_BREAKPOINTS = [{ media: '(min-width: 768px)', width: '1600' }, { width: '750' }];
 
 const element = (tagName, className, content) => {
   const el = document.createElement(tagName);
@@ -217,14 +221,16 @@ function hiddenTitle(title, display) {
 }
 
 /**
- * A card of a kind (image, panel, report, stat). Its one link covers the card: the call to
- * action when shown, else the title; a card without a destination isn't linked.
+ * A card of a kind (image, half-image, panel, report, stat). Its one link covers the card: the
+ * call to action when shown, else the title; a card without a destination isn't linked.
  */
 export function renderCard(card, listConfig, { t, level, kind }) {
   const config = displayOf(card, listConfig);
   const article = element('article', `list-card list-card-${kind}`);
-  // Card colour paints panel, report and statistic cards; an image card has its image
-  const theme = kind === 'image' ? '' : themeOf(card, config.cardTheme);
+  const imageKind = IMAGE_KINDS.includes(kind);
+  // Card colour paints panel, report and statistic cards; image and half-image cards have their
+  // image
+  const theme = imageKind ? '' : themeOf(card, config.cardTheme);
   if (theme) article.classList.add(`theme-${theme}`);
   // Cards: the Title size (96px, 48px, H1 to H6)
   if (card.titleSize) article.classList.add(`title-size-${card.titleSize}`);
@@ -233,12 +239,18 @@ export function renderCard(card, listConfig, { t, level, kind }) {
   if (card.descriptionColor) article.classList.add(`description-color-${card.descriptionColor}`);
   const ctaButtons = ctaButtonsOf(card, t);
   const readingTime = readingTimeOf(card, t);
-  // Show content type off (List): image cards show neither its tag nor its label
+  // Show content type off (List): image and half-image cards show neither its tag nor its label
   const tags = config.showTags ? visibleTags(card, {
-    contentType: kind !== 'image' || config.showContentLabel, max: MAX_CARD_TAGS,
+    contentType: !imageKind || config.showContentLabel, max: MAX_CARD_TAGS,
   }) : [];
   const eyebrow = config.showEyebrow ? card.eyebrow : '';
   const linked = config.linkItems && !!card.url;
+
+  // Card hover effect Reveal on hover (Panel cards, revealsOnHover; styles/card-list.css): the call
+  // to action appears on hover and focus, so the title is the card's link (always visible, with
+  // its focus ring) and the call to action only its visual
+  const reveal = revealsOnHover(card, listConfig, kind);
+  if (reveal) article.classList.add('hover-reveal');
 
   // the call to action, when shown, is the card's one link; else the title is
   const defaultCta = { report: t('download', 'Download'), panel: t('explore', 'Explore') }[kind] || '';
@@ -249,24 +261,43 @@ export function renderCard(card, listConfig, { t, level, kind }) {
   // the title stays visible
   const cta = linked && ctaLabel
     ? cardLink(card, ctaLabel, t, card.title ? `${ctaLabel}: ${card.title}` : '') : null;
-  if (linked && !cta) config.titleHidden = false;
+  const titleLinked = linked && (!cta || reveal);
+  if (titleLinked) config.titleHidden = false;
   if (cta) {
     decorateButton(cta, { view: 'button', type: ctaType });
   }
+  if (cta && reveal) {
+    // the title link covers the card: the call to action is out of the tab order and hidden from
+    // screen readers (the title link names the card), its overlay off (styles/card-list.css)
+    cta.classList.add('list-card-cta-visual');
+    cta.setAttribute('aria-hidden', 'true');
+    cta.tabIndex = -1;
+    cta.removeAttribute('aria-label');
+  }
   // a card without a title (e.g. an image and a description) has no heading
   const title = card.title ? element(level, 'list-card-title') : null;
-  if (title && linked && !cta) title.append(cardLink(card, card.title, t));
+  if (title && titleLinked) title.append(cardLink(card, card.title, t));
   else if (title) title.textContent = card.title;
   hiddenTitle(title, config);
-  // Show description hides it on image cards; text cards (panel, report, stat) show it unless
-  // the card's own Show Description is off
-  const description = (config.showDescription || kind !== 'image') && config.ownDescription
+  // Show description hides it on image and half-image cards; text cards (panel, report, stat)
+  // show it unless the card's own Show Description is off
+  const description = (config.showDescription || !imageKind) && config.ownDescription
     ? descriptionOf(card, 'list-card-description') : null;
   const date = config.showDate ? timeOf(card) : null;
   const contentType = card.contentTypeLabel || card.contentType;
 
   let parts;
-  if (kind === 'image') {
+  // half-image: the text, its CTA buttons and its call to action in one padded group, above the
+  // image
+  let textGroup = null;
+  if (kind === 'half-image') {
+    // Figma "Theme Card: Half Image": eyebrow (or the first tag), title and description on a
+    // white card, the image filling its lower part (no image: a text card)
+    textGroup = element('div', 'list-card-content');
+    textGroup.append(...[labelRow('list-card-kicker', [eyebrow || tags[0]]), title, description,
+      ctaButtons].filter(Boolean));
+    parts = [textGroup, mediaOf(card, config, IMAGE_BREAKPOINTS)];
+  } else if (kind === 'image') {
     parts = [
       mediaOf(card, config, IMAGE_BREAKPOINTS),
       // an eyebrow (e.g. client | industry) takes the place of the tags
@@ -305,14 +336,16 @@ export function renderCard(card, listConfig, { t, level, kind }) {
     ];
   }
   // the CTA buttons of the image and report cards: after the text (panel and statistic cards
-  // have them in their bottom group)
+  // have them in their bottom group, half-image cards in their text group)
   const bottomGroup = ctaButtons?.parentElement;
   if (ctaButtons && !bottomGroup) parts.push(ctaButtons);
   if (cta) {
     const action = element('p', 'list-card-action');
     action.append(cta);
-    // with CTA buttons, the call to action joins their bottom group, after them
-    if (bottomGroup) bottomGroup.append(action);
+    // with CTA buttons, the call to action joins their bottom group, after them; on a half-image
+    // card it stays above the image
+    const group = bottomGroup || textGroup;
+    if (group) group.append(action);
     else parts.push(action);
   }
   article.append(...parts.filter(Boolean));
@@ -326,8 +359,15 @@ export function renderRow(card, listConfig, { t, level }) {
   const article = element('article', 'list-row');
   const linked = config.linkItems && !!card.url;
   const title = card.title ? element(level, 'list-row-title') : null;
-  if (title && linked) title.append(cardLink(card, card.title, t));
-  else if (title) title.textContent = card.title;
+  if (title && linked) {
+    const link = cardLink(card, card.title, t);
+    // the title's text in a box of its own: it slides on hover (styles/card-list.css) while the
+    // link, whose overlay covers the row, stays in place (a transform on it would shrink that)
+    const text = element('span', 'list-row-title-text');
+    text.append(...link.childNodes);
+    link.append(text);
+    title.append(link);
+  } else if (title) title.textContent = card.title;
   // a row's title is its link: it stays visible when linked
   if (!linked) hiddenTitle(title, config);
   article.append(...[
@@ -525,6 +565,7 @@ export function buildCardListSkeleton(config, { title, count = Infinity }) {
     header.append(bone('title'));
     root.append(header);
   }
+  // the List and Cards' breakpoints, as their CSS lays the cards out
   const r = config.responsive[currentBreakpoint()];
   const rows = r.columns === 1 ? 2 : 1;
   const shown = r.mode !== 'grid' ? Math.ceil(r.visible) : r.columns * rows;
@@ -539,6 +580,18 @@ export function buildCardListSkeleton(config, { title, count = Infinity }) {
       const panel = bone('media');
       panel.style.setProperty('--skeleton-ratio', config.panelHeight === 'compact' ? '4 / 3' : '3 / 4');
       stack.append(panel);
+      return stack;
+    }
+    // half-image cards: the text above, the image below (4:3, as styles/card-list.css)
+    if (config.cardStyle === 'half-image') {
+      if (config.showEyebrow) stack.append(bone('line', 'short'));
+      stack.append(bone('title'));
+      if (config.showDescription) stack.append(bone('line'), bone('line', 'short'));
+      if (config.showImage) {
+        const media = bone('media');
+        media.style.setProperty('--skeleton-ratio', '4 / 3');
+        stack.append(media);
+      }
       return stack;
     }
     if (config.showImage) {

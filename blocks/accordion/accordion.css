@@ -1,35 +1,47 @@
-/* Accordion (Block Collection), site styles: rows with dividers and a chevron or plus / minus */
+/*
+ * Accordion (Block Collection), site styles: rows with dividers and a chevron (design ListShowcase
+ * accordion: a divider below each row, the label H5 semibold on mobile and H4 semibold from 641px,
+ * the content body large in the secondary text colour); Accordion Icon Plus / Minus swaps the
+ * chevron for a circled plus that turns into a minus when the item is open
+ */
+
+/*
+ * in a full-width section (no section gutter, styles/styles.css): the page gutter, as the text
+ * around it; :where() keeps the Additional tab's Padding classes in front
+ */
+:where(main > .section:not(.fixed-width) > div) > .accordion {
+  padding-inline: var(--page-gutter);
+}
+
+/* the block's own colours, set again on the dark backgrounds below */
 .accordion {
-  --accordion-divider: var(--color-border-default);
-  --accordion-body-divider: var(--grey-300);
-  --accordion-body-color: var(--color-text-neutral-secondary);
-  --accordion-hover-bg: var(--color-bg-secondary);
-  --accordion-icon-color: #808080; /* 3.9:1 on white (WCAG 1.4.11; --color-icon-secondary: 2.8:1) */
-  --accordion-icon-stroke: 0.0938rem; /* 1.5px */
+  --accordion-divider-color: var(--color-border-default);
+  --accordion-hover-bg: var(--color-bg-hover-subtle);
+  --accordion-icon-color: var(--color-border-neutral-secondary);
+  --accordion-icon-stroke: 0.0938rem;
 }
 
 .accordion .accordion-item {
-  margin-inline: 1.75rem;
-  border-bottom: var(--border-width-100) solid var(--accordion-divider);
+  border-bottom: var(--border-width-100) solid var(--accordion-divider-color);
 }
 
-.accordion .accordion-item:first-child {
-  border-top: var(--border-width-100) solid var(--accordion-divider);
-}
-
+/* design: accordion trigger 58px high, 8px above and below, 10px before the chevron's edge */
 .accordion .accordion-item-label {
+  --accordion-label-size: var(--heading-font-size-s);
+
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-600);
-  margin: 0;
-  padding: var(--space-600) 0.625rem var(--space-600) 0;
+  min-height: 3.625rem;
+  box-sizing: border-box;
+  padding: var(--space-200) 0.625rem var(--space-200) 0;
   color: var(--color-text-default);
-  font-size: var(--heading-font-size-m);
+  font-size: var(--accordion-label-size);
   font-weight: var(--font-weight-semibold);
-  line-height: 1.417;
-  letter-spacing: calc(-0.015 * var(--heading-font-size-m));
+  line-height: var(--heading-line-height-s);
+  letter-spacing: calc(-0.01 * var(--accordion-label-size));
   list-style: none;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -42,10 +54,12 @@
 .accordion .accordion-item-label > * {
   margin: 0;
   font-size: inherit;
+  font-weight: inherit;
   line-height: inherit;
+  letter-spacing: inherit;
 }
 
-/* the summary's text moves in a little on hover / focus */
+/* hover and focus: a subtle fill, the label moves in by 8px */
 .accordion .accordion-item-label > :first-child {
   transition: transform 0.2s ease;
 }
@@ -60,23 +74,9 @@
   transition: transform 0.2s;
 }
 
-/* Accordion Icon Plus / Minus: a grey circle with a plus, a minus when open */
-.accordion.icon-plus-minus .accordion-item-label::after {
-  box-sizing: border-box;
-  border: var(--accordion-icon-stroke) solid currentcolor;
-  border-radius: 50%;
-  color: var(--accordion-icon-color);
-  background:
-    linear-gradient(currentcolor, currentcolor) center / 0.5rem var(--accordion-icon-stroke) no-repeat,
-    linear-gradient(currentcolor, currentcolor) center / var(--accordion-icon-stroke) 0.5rem no-repeat;
-  mask: none;
-  transition: color 0.2s ease;
-}
-
 .accordion .accordion-item-label:hover,
 .accordion .accordion-item-label:focus-visible {
   background-color: var(--accordion-hover-bg);
-  color: var(--color-text-default);
 }
 
 .accordion .accordion-item-label:hover > :first-child,
@@ -84,29 +84,45 @@
   transform: translateX(var(--space-200));
 }
 
-.accordion.icon-plus-minus .accordion-item-label:is(:hover, :focus-visible)::after {
+.accordion .accordion-item-label:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Accordion Icon Plus / Minus: a circled plus (two 8px strokes), a minus once open */
+.accordion.icon-plus-minus .accordion-item-label::after {
+  box-sizing: border-box;
+  border: var(--accordion-icon-stroke) solid currentcolor;
+  border-radius: 50%;
+  color: var(--accordion-icon-color);
+  background:
+    linear-gradient(currentcolor, currentcolor) center / var(--space-200) var(--accordion-icon-stroke) no-repeat,
+    linear-gradient(currentcolor, currentcolor) center / var(--accordion-icon-stroke) var(--space-200) no-repeat;
+  mask: none;
+  transition: color 0.2s ease;
+}
+
+.accordion.icon-plus-minus .accordion-item-label:hover::after,
+.accordion.icon-plus-minus .accordion-item-label:focus-visible::after {
   color: var(--color-text-default);
 }
 
-.accordion .accordion-item-label:focus-visible {
-  outline: var(--border-width-200) solid var(--color-border-brand);
-  outline-offset: 0.125rem;
-}
-
-.accordion:not(.icon-plus-minus) .accordion-item[open] .accordion-item-label::after {
+.accordion .accordion-item[open] .accordion-item-label::after {
   transform: rotate(180deg);
 }
 
 .accordion.icon-plus-minus .accordion-item[open] .accordion-item-label::after {
-  background: linear-gradient(currentcolor, currentcolor) center / 0.5rem var(--accordion-icon-stroke) no-repeat;
+  background: linear-gradient(currentcolor, currentcolor) center / var(--space-200) var(--accordion-icon-stroke) no-repeat;
+  transform: none;
 }
 
+/* design: accordion content 30px from the end, 12px below; a divider below the open label */
 .accordion .accordion-item-body {
-  padding: var(--space-400) 0 var(--space-600);
-  border-top: var(--border-width-100) solid var(--accordion-body-divider);
-  color: var(--accordion-body-color);
+  padding: var(--space-400) 1.875rem var(--space-300) 0;
+  border-top: var(--border-width-100) solid var(--accordion-divider-color);
+  color: var(--color-text-secondary);
   font-size: var(--body-font-size-l);
-  line-height: 1.6;
+  line-height: var(--body-line-height);
 }
 
 .accordion .accordion-item-body > :first-child {
@@ -118,15 +134,29 @@
 }
 
 /*
- * Dark section backgrounds: white titles and icons (the theme contract), softer lines and body;
- * not inside a Columns Container with BG Color Grey, which sets the light tokens back
+ * dark backgrounds (theme contract, styles/styles.css): the label, icon hover and body text
+ * follow the light text tokens; the dividers, hover fill and icon take translucent white
  */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *) {
-  --accordion-divider: rgb(255 255 255 / 24%);
-  --accordion-body-divider: rgb(255 255 255 / 24%);
-  --accordion-body-color: #cdcdcd;
-  --accordion-hover-bg: rgb(255 255 255 / 8%);
-  --accordion-icon-color: var(--color-text-on-neutral);
+:where(main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green)) .accordion {
+  --accordion-divider-color: var(--white-300);
+  --accordion-hover-bg: var(--white-200);
+  --accordion-icon-color: var(--color-text-default);
+}
+
+/* a light background inside a dark one (Columns Container BG Color Grey) sets them back */
+:where(main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .block.columns-container.bg-grey) .accordion {
+  --accordion-divider-color: var(--color-border-default);
+  --accordion-hover-bg: var(--color-bg-hover-subtle);
+  --accordion-icon-color: var(--color-border-neutral-secondary);
+}
+
+@media (width > 640px) {
+  .accordion .accordion-item-label {
+    --accordion-label-size: var(--heading-font-size-m);
+
+    line-height: var(--heading-line-height-m);
+    letter-spacing: calc(-0.015 * var(--accordion-label-size));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -134,5 +164,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accor
   .accordion .accordion-item-label > :first-child,
   .accordion .accordion-item-label::after {
     transition: none;
+  }
+
+  .accordion .accordion-item-label:hover > :first-child,
+  .accordion .accordion-item-label:focus-visible > :first-child {
+    transform: none;
   }
 }

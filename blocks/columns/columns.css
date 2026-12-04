@@ -19,11 +19,11 @@
   display: block;
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   .columns > div {
     align-items: center;
     flex-direction: unset;
-    gap: 1.5rem;
+    gap: var(--collection-section-item-gap); /* design: columns 24px */
   }
 
   .columns > div > div {
