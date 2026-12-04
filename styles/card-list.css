@@ -491,7 +491,8 @@
  * panel cards' kicker (Figma): #cdcdcd on the coloured fills (default, Dark, Navy, Brand), apart
  * from the description; the light Card colours and Image background set it back to their muted
  * text (below). On Brand, #cdcdcd is 3.4:1 for the 12px kicker, below WCAG 1.4.3 AA: an approved
- * exception to match Figma (decision log KB-D-098)
+ * exception to match Figma (decision log KB-D-098). The kicker is capitalized, not upper case
+ * (Figma React, KB-D-105); its reading time keeps its own case
  */
 .card-list .list-card-panel {
   --list-card-kicker: var(--slate-300);
@@ -499,6 +500,7 @@
 
 .card-list .list-card-panel .list-card-kicker {
   color: var(--list-card-kicker, var(--list-card-muted));
+  text-transform: capitalize;
 }
 
 /*
@@ -789,7 +791,7 @@
 
 .card-list .list-card-panel.theme-brand .list-card-title,
 .card-list .list-card-panel.theme-brand .list-card-title a {
-  color: var(--slate-100);
+  color: var(--white-1000); /* panel titles: pure white (Figma React, KB-D-105) */
 }
 
 /*
@@ -841,6 +843,21 @@
   --list-card-fg: var(--color-text-neutral);
   --list-card-muted: var(--color-text-secondary);
   --list-card-kicker: var(--list-card-muted);
+}
+
+/*
+ * panel cards (Figma React, KB-D-105): pure white text (title, call to action) on the dark Card
+ * colours (default, Dark, Navy, Brand, Blue; was #f3f3f3), and #0c0c0d (--black-1000) kicker,
+ * title and call to action on Image background (were #5a5a5a and #303030); the light colours keep
+ * theirs
+ */
+.card-list .list-card-panel:not(.theme-brand-light, .theme-grey, .theme-mid-grey, .theme-gradient, .theme-image) {
+  --list-card-fg: var(--white-1000);
+}
+
+.card-list .list-card-panel.theme-image {
+  --list-card-fg: var(--black-1000);
+  --list-card-kicker: var(--black-1000);
 }
 
 .card-list .list-card.theme-image > .list-card-media {
@@ -1922,27 +1939,34 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 /*
  * Card hover effect Reveal on hover (the Display tab's hoverEffect: reveal, or a List Item's own;
  * revealsOnHover in utils/card-list-config.js; decision log KB-D-081), Panel cards only:
- * - the description in the card's text colour at 78% (Figma); Brand and Blue keep theirs (below
- *   WCAG 1.4.3 AA at 78%); a List Item's Description colour wins; the title is the card's link, the call to
- *   action only its visual (aria-hidden, without an overlay of its own: card-list-decorator.js)
+ * - the description in the card's text colour at 0.7 opacity (Figma React, KB-D-105; was 78%),
+ *   static; Brand and Blue keep theirs at full opacity (WCAG 1.4.3 AA); a List Item's Description
+ *   colour wins (at 0.7 too); the title is the card's link, the call to action only its visual
+ *   (aria-hidden, without an overlay of its own: card-list-decorator.js)
  * - solid Card colours: the call to action is hidden until hover or keyboard focus, then fades in
  *   and slides up 0.75rem (12px, 300ms ease); eyebrow, title and description don't change
  * - Image background (Card colour Image): the description and the call to action are hidden until
- *   hover or focus (the description then at 0.78 opacity, below); the image zooms in 2.5%
- *   (1.025, 400ms ease, as image cards) under a 10% dark scrim
+ *   hover or focus (the description then at 0.78 opacity, below); the image zooms in 3.5%
+ *   (1.035, 450ms ease, Figma React, KB-D-105; image cards 1.025 / 400ms) under a 10% dark scrim
  * Only on devices that hover (a mouse or trackpad; touch screens show everything), never in
  * Universal Editor edit mode (authors see and edit every part), no slide or zoom for reduced
  * motion; opacity and transform only, so the layout doesn't move and screen readers read it all.
  */
 .card-list .list-card-panel.hover-reveal .list-card-description {
-  color: color-mix(in srgb, var(--list-card-fg) 78%, transparent);
+  --list-description-opacity: 0.7;
+
+  color: var(--list-card-fg);
+  opacity: var(--list-description-opacity);
 }
 
 /*
- * Brand and Blue keep their own description colour (78% white is 3.9:1 on Brand and 3.4:1 on Blue);
- * a List Item's Description colour wins over both (the author colours at the end of the file)
+ * Brand and Blue keep their own description colour at full opacity (70% white is about 3.4:1 on
+ * Brand and 3:1 on Blue, below WCAG 1.4.3 AA); a List Item's Description colour wins over both
+ * (the author colours at the end of the file)
  */
 .card-list .list-card-panel.hover-reveal:where(.theme-brand, .theme-blue):not(:where(.description-color-white, .description-color-cdcdcd)) .list-card-description {
+  --list-description-opacity: 1;
+
   color: var(--list-card-muted);
 }
 
@@ -1956,17 +1980,19 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
     opacity: 0;
     transform: translateY(0.75rem);
     transition: opacity var(--list-hover-duration) ease, transform var(--list-hover-duration) ease;
+    pointer-events: none; /* not clickable while hidden (Figma React, KB-D-105) */
   }
 
   /* shown: fully, apart from the description of Image background panels (0.78, below) */
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal:is(:hover, :focus-within) :is(.list-card-action, .list-card-description) {
     opacity: var(--list-description-opacity, 1);
     transform: none;
+    pointer-events: auto;
   }
 
-  /* the image zoom as image cards': 400ms ease (the scale below) */
+  /* the image zoom (Figma React, KB-D-105): 450ms ease (the scale below; image cards: 400ms) */
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media img {
-    transition: transform 400ms ease;
+    transition: transform 450ms ease;
   }
 
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media::after {
@@ -1986,7 +2012,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 /* the image zoom only without reduced motion */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image:is(:hover, :focus-within) > .list-card-media img {
-    transform: scale(1.025);
+    transform: scale(1.035);
   }
 }
 
@@ -2001,7 +2027,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 /*
  * Image background panel cards (Card colour Image): the description and the Explore call to
  * action (its text and arrow) are #0c0c0d (--black-1000) at rest and on hover, with or without
- * the Card hover effect; the title keeps the card's text colour; a List Item's Description colour
+ * the Card hover effect; the kicker and title too (the card's text colour); a List Item's Description colour
  * wins (the author colours below). The description is shown at 0.78 opacity (Figma: 78% black),
  * whenever it is visible: always without the Card hover effect, on hover or focus with Reveal on
  * hover; an author's Description colour (White, #CDCDCD) too
