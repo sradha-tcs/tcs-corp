@@ -62,7 +62,8 @@ const BACKGROUNDS = {
   quote: {},
   testimonial: {},
   'form-variations': {},
-  'image-collage': { layers: ':scope > .image-collage-media' },
+  // the Background image, the Texture image and the collage images
+  'image-collage': { layers: ':scope > :is(.image-collage-background, .image-collage-texture, .image-collage-media)' },
 };
 
 /** never content targets: background layers and the Lottie pause / play button */

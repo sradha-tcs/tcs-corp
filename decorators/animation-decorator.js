@@ -52,8 +52,14 @@ export function playAnimation(container, path, fit = 'xMidYMid meet', state = { 
   }, { rootMargin: '200px' });
 }
 
-/** the pause / play button of an animation (labels from the placeholders) */
-function createToggle(state) {
+/**
+ * The pause / play button of a looping animation (WCAG 2.2.2; labels from the placeholders):
+ * a Lottie animation's (state.instance), or any other moving content through onToggle.
+ * @param {{ paused: boolean, instance?: Object }} state paused: the button's state
+ * @param {(paused: boolean) => void} [onToggle] called after each click with the new state
+ * @returns {HTMLButtonElement}
+ */
+export function createAnimationToggle(state, onToggle) {
   let t = (key, fallback) => fallback;
   const button = createIconButton({
     label: 'Pause animation', icon: 'pause', type: 'secondary', className: 'animation-toggle',
@@ -72,6 +78,7 @@ function createToggle(state) {
       if (state.paused) state.instance.pause();
       else state.instance.play();
     }
+    onToggle?.(state.paused);
     update();
   });
   update();
@@ -102,7 +109,7 @@ export function createAnimation(path, {
   }
   const state = { paused: prefersReducedMotion() };
   playAnimation(animation, path, fit, state);
-  if (controls) animation.animationToggle = createToggle(state);
+  if (controls) animation.animationToggle = createAnimationToggle(state);
   animation.addEventListener('animation:failed', () => {
     animation.hidden = true;
     animation.animationToggle?.remove();

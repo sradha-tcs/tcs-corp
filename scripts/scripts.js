@@ -188,6 +188,12 @@ function buildCarouselSections(container) {
       carouselnavigation: navigation, carouselinterval: interval, carouselarialabel: label,
     } = section.dataset;
     if (navigation) carousel.classList.add(toClassName(navigation));
+    // the header above the slides (Title, Heading type = headingLevel, Description, CTA link,
+    // CTA text = ctaLabel, CTA style): read by blocks/gen-carousel/gen-carousel.js
+    ['title', 'headinglevel', 'description', 'ctalink', 'ctalabel', 'ctastyle'].forEach((key) => {
+      const value = section.dataset[key]?.trim();
+      if (value) carousel.dataset[key] = value;
+    });
     if (interval) carousel.dataset.interval = interval;
     if (label?.trim()) carousel.setAttribute('aria-label', label.trim());
     applySectionBlockOptions(section, carousel);
