@@ -13,7 +13,7 @@
 /*
  * Design tokens of the TCS.com Design System: the Figma file, as exported to the design system
  * repository (sradha-tcs/tcs-corp-design, V4), which wins where the Word style guide differs
- * (KB-D-086). Mobile first, at the site's three breakpoints (KB-D-088, KB-D-094): mobile up to
+ * (KB-D-086). Mobile first, at the site's three breakpoints (KB-D-088, KB-D-104): mobile up to
  * 640px, tablet 641 to 1023px, desktop from 1024px. The design's
  * light / dark site theme is not implemented.
  */
@@ -463,7 +463,7 @@
 }
 
 /*
- * tablet, 641 to 1023px: one step (KB-D-094); the type sizes are the design's 768-1023px values
+ * tablet, 641 to 1023px: one step (KB-D-104); the type sizes are the design's 768-1023px values
  * (its 641-767px step, 4 / 3 / 2.5 / 2.25 / 2rem and Heading XS 0.875rem, was dropped)
  */
 @media (width > 640px) {
