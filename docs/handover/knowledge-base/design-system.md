@@ -6,12 +6,12 @@ This page summarises how the TCS.com Design System (Figma) is implemented in the
 | --- | --- |
 | Audience | Designers, front-end developers, content architects, QA, AI agents |
 | Source of truth | [`styles/styles.css`](../../../styles/styles.css) (tokens, global styles, theme contract), [`styles/fonts.css`](../../../styles/fonts.css), [`styles/motion.css`](../../../styles/motion.css), [`styles/card-list.css`](../../../styles/card-list.css), the block CSS and READMEs ([`blocks/README.md`](../../../blocks/README.md)), [`AGENTS.md`](../../../AGENTS.md) "CSS" and "Blocks" |
-| Last reviewed | Written from main at commit 2d06316 on 21 October 2026 |
+| Last reviewed | Written from main at commit 2d06316 on 21 October 2026; aligned with the design system's Figma export (sradha-tcs/tcs-corp-design V4) and checked against the Word style guide on 1 December 2026 (KB-D-086) |
 | Status | Current; Figma compliance per variation: Requires validation (blocked, see [Known gaps](#known-gaps-and-open-items)) |
 
 ## Summary
 
-- The tokens in `styles/styles.css` are, by the file's own comment, "extracted from the TCS.com Design System (Figma)". Mobile values are declared first; the type tokens step up at 900px, the section gutter at 600px and 1200px, the section spacing at 900px and 1200px.
+- The tokens in `styles/styles.css` are, by the file's own comment, "extracted from the TCS.com Design System (Figma)". Mobile values are declared first; the type tokens step up at 768px, the section gutter at 641px and 1024px, the section spacing at 641px and 1024px.
 - Three token layers: a **primitive palette** (`--brand-*`, `--grey-*`, `--slate-*`, `--black-*`, `--white-*`, `--warning-500`), **semantic tokens** (`--color-bg-*`, `--color-text-*`, `--color-icon-*`, `--color-border-*`, type, spacing, size, effects) and a few **legacy aliases** used by boilerplate code (`--link-color`, `--text-color`, ...).
 - Blocks use the semantic tokens, so dark backgrounds can re-theme everything inside them by overriding a handful of tokens (the [theme contract](#theme-contract-of-the-dark-backgrounds)).
 - All sizes are in `rem` (1rem = 16px); only media query breakpoints are in px (600 / 900 / 1200). CSS is mobile first with `min-width` (range syntax `width >= …`) queries.
@@ -43,6 +43,14 @@ How the relationship is used:
 - **Prototype behaviour** Figma doesn't show (scrolling, docking, the footer stop of the floating Canvas) was supplemented in code; the Conversation Canvas README records this under "Figma gaps and decisions".
 - **Per-variation pixel comparison** against Figma is **Blocked**: it needs the Figma file per component ([block ecosystem audit](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/audit/BLOCK-ECOSYSTEM-AUDIT.md), section 9).
 
+## Design system sources (KB-D-086)
+
+| Source | Role |
+| --- | --- |
+| Figma file (TCS Designs - Prototypes), exported to [sradha-tcs/tcs-corp-design](https://github.com/sradha-tcs/tcs-corp-design) (V4, 1 December 2026: `src/tokens.css`, `src/styles.css`, `src/data/designTokens.js`, the style guide page) | The values: wins where the sources differ |
+| Word style guide "Design System Color Tokens & CSS Utility Classes" | The token list, typography and spacing per breakpoint; 15 conflicts with the Figma export (breakpoints, Heading 5, Display 2 line height, mobile body, image radius, focus offset, dark mode, utility classes): the Figma values apply |
+| This site's `styles/styles.css` | The implementation: the design's names map to the site's tokens (e.g. `--color-surface-secondary` = `--color-bg-secondary`, `--color-border-strong` = `--color-border-neutral-secondary`, `--color-inverse-surface` = `--color-bg-neutral`) |
+
 ## Design tokens
 
 All tokens are custom properties on `:root` in [`styles/styles.css`](../../../styles/styles.css). Values below are copied from the file.
@@ -51,55 +59,61 @@ All tokens are custom properties on `:root` in [`styles/styles.css`](../../../st
 
 | Group | Tokens and values |
 | --- | --- |
-| Brand | `--brand-200: #cedff4`, `--brand-300: #a7c8f1`, `--brand-400: #216ac3`, `--brand-500: #4673db`, `--brand-600: #011627` |
-| Warning | `--warning-500: #e8b931` |
-| Grey | `--grey-100: #f5f5f5`, `--grey-200: #e6e6e6`, `--grey-300: #d9d9d9`, `--grey-400: #999`, `--grey-500: #525252`, `--grey-600: #444`, `--grey-700: #383838`, `--grey-800: #2c2c2c`, `--grey-900: #1e1e1e`, `--grey-1000: #111` |
-| Slate | `--slate-100: #f3f3f3`, `--slate-200: #e3e3e3`, `--slate-300: #cdcdcd`, `--slate-400: #b2b2b2`, `--slate-500: #949494`, `--slate-600: #767676`, `--slate-700: #5a5a5a`, `--slate-800: #434343`, `--slate-900: #303030`, `--slate-1000: #242424` |
-| Black alpha (base `#0c0c0d`) | `--black-100: #0c0c0d0d` … `--black-500: #0c0c0db2` … `--black-900: #0c0c0df2`, `--black-1000: #0c0c0d` |
-| White alpha | `--white-100: #ffffff0d` … `--white-400: #fff6`, `--white-500: #ffffffb2`, `--white-600: #fffc` … `--white-1000: #fff` |
+| Brand | `--brand-100: #edf3fa`, `--brand-200: #cedff4`, `--brand-300: #a7c8f1`, `--brand-400: #216ac3`, `--brand-500: #4673db`, `--brand-600: #011627` (400 is the accessible brand blue, 500 the brand default, KB-D-086) |
+| Warning and error | `--warning-500: #e8b931`, `--error-500: #a32121`, `--error-200: #ff9a9a` |
+| Grey | `--grey-100: #f5f5f5`, `--grey-200: #e6e6e6`, `--grey-300: #d9d9d9`, `--grey-400: #999`, `--grey-800: #2c2c2c`, `--grey-900: #1e1e1e` (only the steps in use, KB-D-088) |
+| Slate | `--slate-100: #f3f3f3`, `--slate-200: #e3e3e3`, `--slate-300: #cdcdcd`, `--slate-400: #b2b2b2`, `--slate-500: #949494`, `--slate-600: #767676`, `--slate-700: #5a5a5a`, `--slate-800: #434343`, `--slate-900: #303030` |
+| Black alpha (base `#0c0c0d`) | `--black-400: #0c0c0d66`, `--black-500: #0c0c0db2`, `--black-600: #0c0c0dcc`, `--black-800: #0c0c0de5`, `--black-1000: #0c0c0d` |
+| White alpha | `--white-100: #ffffff0d`, `--white-200: #ffffff1a`, `--white-300: #fff3`, `--white-400: #fff6`, `--white-500: #ffffffb2`, `--white-600: #fffc`, `--white-800: #ffffffe5`, `--white-900: #fffffff2`, `--white-1000: #fff` |
+| Design palette | `--palette-black: #000`, `--palette-blue-muted: #20293c`, `--palette-blue-deep: #001747`, `--palette-teal-deep: #00303e`, `--palette-hero: #202126`, `--palette-image-placeholder: #1a2841`, `--neutral-100: #1e2222` (for dark fills of cards, heroes and image placeholders; not used by a block yet) |
 
 ### Semantic colour tokens (representative)
 
 | Group | Representative tokens (value) |
 | --- | --- |
-| Background | `--color-bg-default` (`--white-1000`), `--color-bg-secondary` (`--grey-100`), `--color-bg-tertiary` (`--grey-300`), `--color-bg-disabled` (`--grey-200`), `--color-bg-brand` (`--brand-400`), `--color-bg-brand-hover` (`--brand-600`), `--color-bg-brand-secondary` (`--brand-300`), `--color-bg-neutral` (`--black-1000`), `--color-bg-neutral-secondary` (`--black-700`), `--color-bg-dark-green` (`#003b39`), `--color-bg-warning` (`--warning-500`), `--color-bg-opacity` (`--white-400`) |
-| Text | `--color-text-default` (`--black-1000`), `--color-text-secondary` (`--slate-700`), `--color-text-tertiary` (`--grey-300`), `--color-text-disabled` (`--slate-400`), `--color-text-brand` (`--brand-400`), `--color-text-brand-secondary` (`--brand-600`), `--color-text-on-brand` / `--color-text-on-neutral` (`--white-1000`), `--color-text-neutral` (`--slate-900`), `--color-text-neutral-tertiary` (`--slate-600`), `--color-text-overlay` (`--black-400`), `--color-text-light-overlay` (`--white-600`) |
-| Icon | `--color-icon-default` (`--grey-900`), `--color-icon-secondary` (`--grey-400`), `--color-icon-brand` (`--brand-500`), `--color-icon-brand-secondary` (`--brand-200`), `--color-icon-on-brand` (`--white-1000`), `--color-icon-on-disabled` (`--slate-400`), `--color-icon-neutral` (`--slate-900`) |
-| Border | `--color-border-default` (`--grey-200`), `--color-border-secondary` (`--grey-400`), `--color-border-tertiary` (`--grey-500`), `--color-border-disabled` (`--slate-200`), `--color-border-brand` (`--brand-500`, also the focus ring), `--color-border-brand-secondary` (`--brand-400`), `--color-border-neutral` (`--slate-900`), `--color-border-neutral-tertiary` (`--slate-400`), `--color-border-on-neutral` (`--slate-100`: a light border on the dark backgrounds, e.g. the Teaser's Very Light Gray CTA border) |
-| Legacy aliases | `--background-color`, `--light-color`, `--dark-color`, `--text-color`, `--link-color` (`--color-text-brand`), `--link-hover-color` (`--brand-600`) |
+| Background | `--color-bg-default` (`--white-1000`), `--color-bg-secondary` (`--grey-100`), `--color-bg-secondary-hover` (`--grey-200`), `--color-bg-tertiary` (`--grey-200`), `--color-bg-hover-subtle` (`#f7f7f7`), `--color-bg-opacity` (`--white-400`), `--color-bg-brand` (`--brand-400`), `--color-bg-brand-hover` (`--brand-600`), `--color-bg-brand-secondary` (`--brand-300`), `--color-bg-brand-secondary-hover` (`--brand-200`), `--color-bg-brand-subtle` (`--brand-100`), `--color-bg-neutral` (`--black-1000`), `--color-bg-neutral-hover` (`--black-800`), `--color-bg-neutral-tertiary-hover` (`--black-400`), `--color-bg-dark-green` (`#003b39`), `--color-bg-warning` (`--warning-500`), `--color-bg-error` (`--error-500`) |
+| Text | `--color-text-default` (`--black-1000`), `--color-text-secondary` (`--slate-700`), `--color-text-disabled` (`--slate-400`), `--color-text-brand` (`--brand-400`), `--color-text-on-brand` (`--white-1000`), `--color-text-neutral` (`--slate-900`), `--color-text-neutral-secondary` (`--slate-700`), `--color-text-neutral-tertiary` (`--slate-600`), `--color-text-on-neutral` (`--white-1000`), `--color-text-light-overlay` (`--white-600`), `--color-text-error` (`--error-500`), `--color-text-inverse-secondary` (`--slate-300`) |
+| Icon | `--color-icon-default` (`--grey-900`), `--color-icon-disabled` (`--slate-500`), `--color-icon-brand` (`--brand-500`), `--color-icon-brand-secondary` (`--brand-200`), `--color-icon-on-brand` (`--white-1000`), `--color-icon-on-disabled` (`--slate-400`) |
+| Border | `--color-border-default` (`--grey-200`), `--color-border-secondary` (`--grey-400`), `--color-border-disabled` (`--slate-200`), `--color-border-brand` (`--brand-500`), `--color-border-brand-secondary` (`--brand-400`), `--color-border-brand-tertiary` (`--brand-300`), `--color-border-neutral` (`--slate-900`), `--color-border-neutral-secondary` (`--slate-600`), `--color-border-neutral-tertiary` (`--slate-400`), `--color-border-on-neutral` (`--slate-100`), `--color-border-error` (`--error-500`) |
+| Focus and overlays | `--color-focus` (`--brand-400`), `--focus-ring-width` (`--border-width-200`), `--focus-ring-offset` (`0.1875rem`); `--overlay-image-strong: rgb(0 0 0 / 60%)`, `--overlay-image-medium: rgb(0 0 0 / 50%)`, `--overlay-image-subtle: rgb(12 12 13 / 10%)`, `--overlay-hero: rgb(25 26 31 / 76%)`, `--overlay-hero-brand: rgb(1 18 31 / 60%)`, `--overlay-button: rgb(15 17 22 / 45%)` |
+| Link colours | `--link-color` (`--color-text-brand`), `--link-hover-color` (`--brand-600`): the boilerplate names, used by blocks and the theme contract. `--background-color`, `--light-color`, `--dark-color`, `--text-color`: the Edge Delivery boilerplate's global colour names, kept as aliases of `--color-bg-default`, `--color-bg-secondary`, `--color-text-neutral`, `--color-text-default` for Block Collection and boilerplate blocks (new site code uses the semantic tokens) |
 
-Each group also has `-hover`, `-secondary` and `-tertiary` variants; read the file for the full list.
+The lists are complete (KB-D-088 removed 47 tokens no file used, none of them in the design sources or the boilerplate: unused grey, slate, black and white steps, `-tertiary` / `-disabled` / `-default-hover` variants, the `--spacing-*` aliases, `--space-6000`, `--radius-xl`, `--border-width-500` and the 12 `--shadow-*` tokens). The design tokens no block uses yet (palette, `--overlay-hero`, `--overlay-image-medium` / `-subtle`, `--color-bg-error`, `--color-bg-hover-subtle`) are kept for blocks to use.
 
 ### Other token groups
 
 | Group | Tokens |
 | --- | --- |
 | Typography | families, weights, display / heading / body / label sizes, button sizes ([Typography](#typography)) |
-| Spacing | `--space-0` … `--space-6000`, `--spacing-xs` … `--spacing-xl` ([Spacing](#spacing)) |
-| Layout | `--page-max-width: 120rem`, `--content-max-width: 90rem`, `--section-padding-inline`, `--section-spacing` ([Layout and grid](#layout-and-grid)) |
+| Spacing | `--space-0` … `--space-5000`; the page tokens `--page-gutter`, `--page-block-padding`, `--collection-section-block-padding`, `--section-header-content-gap`, `--collection-section-item-gap`, `--footer-title-top-padding` ([Spacing](#spacing)) |
+| Layout | `--page-max-width: 108rem` (1728px), `--content-max-width: 90rem`, `--section-padding-inline` ([Layout and grid](#layout-and-grid)) |
 | Size | `--radius-*`, `--border-width-*`, `--icon-size-*` ([Borders, radius and shadows](#borders-radius-and-shadows)) |
-| Effects | `--shadow-100` … `--shadow-600`, `--shadow-inner-100` … `--shadow-inner-600`, `--blur-100: 0.25rem` |
-| Header | `--nav-height` (4rem; 7.75rem from 1200px, "Figma: 124px"), `--header-reserved` (the space kept until the header loads) |
+| Effects | `--blur-100: 0.25rem` (the design has no shadow tokens; the former `--shadow-*` were unused and removed, KB-D-088) |
+| Header | `--nav-height` (5.625rem below 1024px; 7.75rem from 1024px, "Figma: 124px"), `--header-reserved` (the space kept until the header loads) |
 | Motion | `--motion-*` in `styles/motion.css` ([Motion](#motion)) |
 
 ## Typography
 
-| Token | Mobile (default) | From 900px |
-| --- | --- | --- |
-| `--body-font-family` | `inter, inter-fallback, inter-fallback-roboto, inter-fallback-dejavu, sans-serif` | — |
-| `--heading-font-family` | `var(--body-font-family)` | — |
-| `--code-font-family` | `'Roboto Mono', ui-monospace, menlo, consolas, monospace` | — |
-| `--font-weight-light` / `-regular` / `-medium` / `-semibold` / `-bold` | 300 / 400 / 500 / 600 / 700 | — |
-| `--display-font-size-1` / `-2` / `-3` | 2.75rem / 2.5rem / 2.25rem | 5rem / 4rem / 2.5rem |
-| `--display-line-height` | 1.2 | — |
-| `--heading-font-size-xxl` / `-xl` / `-l` | 2rem / 1.75rem / 1.5rem | 3rem / 2.5rem / 1.75rem |
-| `--heading-font-size-m` / `-s` / `-xs` | 1.125rem / 1rem / 0.875rem | 1.5rem / 1.25rem / 1rem |
-| `--body-font-size-l` / `-m` / `-s` / `-xs` (Body 1 / 2 / 3) | 1rem / 1rem / 0.75rem / 0.75rem | 1.5rem / 1.125rem / 1rem / 0.875rem |
-| `--body-line-height` | 1.6 | — |
-| `--label-font-size` / `--label-line-height` | 0.875rem / 1.4 | — |
-| `--button-font-size` / `--button-height` / `--icon-button-size` | 1rem / 3.125rem / 2.75rem | — |
+| Token | Mobile (default) | From 641px | From 768px | From 1024px |
+| --- | --- | --- | --- | --- |
+| `--body-font-family` | `inter, inter-fallback, inter-fallback-roboto, inter-fallback-dejavu, sans-serif` | — | — | — |
+| `--heading-font-family` | `var(--body-font-family)` | — | — | — |
+| `--code-font-family` | `'Roboto Mono', ui-monospace, menlo, consolas, monospace` | — | — | — |
+| `--font-weight-light` / `-regular` / `-medium` / `-semibold` / `-bold` | 300 / 400 / 500 / 600 / 700 | — | — | — |
+| `--display-font-size-1` / `-2` / `-3` | 3.25 / 2.6875 / 2.25rem | 4 / 3 / 2.5rem | 5 / 3.5 / 2.75rem | 6 / 4 / 3rem |
+| `--display-line-height` / `--display-line-height-3` | 1.1 / 1.15 | — | — | — |
+| `--heading-font-size-xxl` / `-xl` / `-l` | 2 / 1.75 / 1.5rem | 2.25 / 2 / 1.75rem | 2.5 / 2.25 / 1.75rem | 3 / 2.5 / 1.75rem |
+| `--heading-font-size-m` / `-s` / `-xs` | 1.25 / 1.125 / 0.875rem | 1.375 / 1.25 / 0.875rem | 1.375 / 1.25 / 1rem | 1.5 / 1.25 / 1rem |
+| `--heading-line-height-xxl` … `-xs` | 1.15 / 1.2 / 1.25 / 1.3 / 1.35 / 1.4 | — | — | — |
+| `--body-font-size-l` / `-m` / `-s` / `-xs` (body large / body / body small / label size) | 1.125 / 0.875 / 0.875 / 0.75rem | — | — | — |
+| `--body-line-height` / `--body-small-line-height` | 1.4 / 1.4 | — / 1.6 | — | — |
+| `--label-font-size` / `--label-line-height` | 0.75rem / 1.4 | — | — | — |
+| `--statistic-font-size` / `--statistic-line-height` | 2.75rem / 1.1 | 4rem | — | 6rem |
+| `--button-font-size` / `--button-line-height` / `--button-height` / `--icon-button-size` | 0.875rem / 1.6 / 3.125rem / 2.75rem | — | — | — |
 
-Element defaults (`styles/styles.css`): `h1` … `h6` use `--heading-font-size-xxl` … `-xs` in order, regular weight (`h5` light, `h6` semibold), line height 1.4 (`h1` 1.2), margins derived from the font size (`0.8 ×` above, `0.25 ×` below) and a negative letter-spacing derived from the size (`h1` `-0.03 ×`, `h2` `-0.025 ×`, `h3` `-0.02 ×`, `h4` `-0.015 ×`, `h5` `-0.01 ×`). The body is `--body-font-size-m` at regular weight with `letter-spacing: calc(-0.005 * var(--body-font-size-m))`; `strong` / `b` are semibold. AGENTS.md requires letter-spacing to be derived from the rule's font size and re-set wherever a rule resizes a heading, button or tag.
+The values are the design system's Figma export (sradha-tcs/tcs-corp-design V4, KB-D-086), at the same breakpoints (KB-D-088): its 641-767px values from 641px, its 768-1023px values from 768px, its desktop values from 1024px. Where the Word style guide differs (Heading 5 14px on desktop, 18px mobile body, three breakpoints, `normal` Display 2 line height) the Figma values apply.
+
+Element defaults (`styles/styles.css`): `h1` … `h6` use `--heading-font-size-xxl` … `-xs` in order with the line height of their level (`--heading-line-height-*`), regular weight except `h3` medium and `h5` / `h6` semibold (the design's weights), margins derived from the font size (`0.8 ×` above, `0.25 ×` below) and a negative letter-spacing derived from the size (`h1` `-0.03 ×`, `h2` `-0.025 ×`, `h3` `-0.02 ×`, `h4` `-0.015 ×`, `h5` `-0.01 ×`). The body is `--body-font-size-m` at regular weight with `letter-spacing: calc(-0.005 * var(--body-font-size-m))`; `strong` / `b` are semibold. AGENTS.md requires letter-spacing to be derived from the rule's font size and re-set wherever a rule resizes a heading, button or tag.
 
 Blocks with an authored heading level render the element of that level and size it accordingly (for example the Teaser's Title Type H1–H6, labelled 64 / 48 / 40 / 28 / 24 / 20px in the dialog; the Hero's Title heading level H1 / H2).
 
@@ -148,12 +162,14 @@ Other blocks have their own sets: Quote and Testimonial BG Color offer Default /
 | Token | Inside Dark / Dark green | Reset inside a Grey Teaser or Grey Columns Container |
 | --- | --- | --- |
 | `--color-text-default` | `var(--color-text-on-neutral)` (white) | `var(--black-1000)` |
-| `--color-text-secondary` | `rgb(255 255 255 / 70%)` | `var(--slate-700)` |
+| `--color-text-secondary` | `var(--color-text-inverse-secondary)` (`#cdcdcd`) | `var(--slate-700)` |
 | `--color-text-brand` | `var(--brand-300)` | `var(--brand-400)` |
-| `--color-border-brand` (the focus ring) | `var(--brand-300)` | `var(--brand-500)` |
+| `--color-border-brand` | `var(--brand-300)` | `var(--brand-500)` |
+| `--color-focus` (the focus ring) | `var(--brand-300)` | `var(--brand-400)` |
+| `--color-text-error` | `var(--error-200)` | `var(--error-500)` |
 | `--link-color` / `--link-hover-color` | `var(--brand-300)` / `var(--color-text-on-neutral)` | `var(--brand-400)` / `var(--brand-600)` |
 
-Also: links in running text (`p a:not(.button)`) are underlined on the dark colours; Secondary and Tertiary buttons turn light; Primary buttons are **inverted** (white fill, `--black-1000` text; hover `--grey-300`); `styles/card-list.css` turns List / Cards image cards light. Blocks with their own dark theme (Teaser Dark, cards with a Card colour) keep their own colours. Measured on the combination page "Sections: colours with blocks" ([dialog options report](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/audit/DIALOG-OPTIONS-2026-10-20.md), section 10): axe 43 violations before the contract, 0 after; focus ring brand 300 11.34:1 on Dark and 7.23:1 on Dark Green (brand 500 was 2.81:1 on Dark Green); Grey islands brand 500 4.07:1; inverted Primary 19.6:1. Decision: handover revision 2.34, F-105.
+Also: links in running text (`p a:not(.button)`) are underlined on the dark colours; Tertiary buttons turn light; Secondary buttons take a dark grey fill (`--grey-900`, `#767676` outline, white text; hover `--slate-900`) unless they carry an authored background or text colour option; Primary buttons keep the brand fill (white on #216ac3, 5.4:1; before KB-D-086 they were inverted to white); `styles/card-list.css` turns List / Cards image cards light. Blocks with their own dark theme (Teaser Dark, cards with a Card colour) keep their own colours. Measured on the combination page "Sections: colours with blocks" ([dialog options report](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/audit/DIALOG-OPTIONS-2026-10-20.md), section 10): axe 43 violations before the contract, 0 after; focus ring brand 300 11.34:1 on Dark and 7.23:1 on Dark Green (brand 500 was 2.81:1 on Dark Green); Grey islands brand 500 4.07:1; inverted Primary 19.6:1. Decision: handover revision 2.34, F-105.
 
 ### Nested themes
 
@@ -176,10 +192,10 @@ Also: links in running text (`p a:not(.button)`) are underlined on the dark colo
 | `--space-400` | 1rem | `--space-3000` | 7.5rem |
 | `--space-500` | 1.25rem | `--space-4000` | 10rem |
 | `--space-600` | 1.5rem | `--space-5000` | 12.5rem |
-| `--space-800` | 2rem | `--space-6000` | 15rem |
+| `--space-800` | 2rem | | |
 | `--space-1000` | 2.5rem | | |
 
-Aliases: `--spacing-xs` (`--space-300`), `--spacing-s` (`--space-600`), `--spacing-m` (`--space-1000`), `--spacing-l` (`--space-2000`), `--spacing-xl` (`--space-5000`).
+The `--spacing-xs` … `--spacing-xl` aliases and `--space-6000` were unused and removed (KB-D-088); use the `--space-*` steps or the page tokens.
 
 The Additional tab's Padding / Margin fields (`classes_padding*` / `classes_margin*`) offer Default and `0`, `100` … `3000` as classes `pl-*`, `pr-*`, `pt-*`, `pb-*`, `ml-*`, `mr-*`, `mt-*`, `mb-*`, each mapped to the `--space-*` token of the same number (for example `pt-400` = `var(--space-400)`). The handover recommends leaving them on Default (handover Part 5, 5.6).
 
@@ -187,37 +203,39 @@ The Additional tab's Padding / Margin fields (`classes_padding*` / `classes_marg
 
 | Token / rule | Value |
 | --- | --- |
-| `--page-max-width` | 120rem (the footer caps at it) |
+| `--page-max-width` | 108rem (1728px, the widest page, KB-D-087): the header and footer centre their content at it; in Full Width sections the gutter grows above it |
 | `--content-max-width` | 90rem (Fixed Width sections) |
-| `--section-padding-inline` (gutter of Fixed Width sections) | `--spacing-s` (1.5rem); `--spacing-m` (2.5rem) from 600px; `--spacing-l` (5rem) from 1200px; `0rem` in Full Width sections |
-| `--section-spacing` (between sections) | `--spacing-m` (2.5rem); `--spacing-l` (5rem) from 900px; `--space-3000` (7.5rem) from 1200px |
-| Section Width Type | Full Width (default, edge to edge, no gutter) or Fixed Width (`fixed-width`, centred at `--content-max-width`) |
-| Section Text width | Per device (mobile below 600px, tablet 600 to 1199px, desktop from 1200px): Full (default), 75%, 66.6667%, 50% or 33.3333% of the row for the section's default content, left-aligned (`text-width-{device}-{value}`, `--section-text-width-{device}` in `styles/styles.css`); blocks keep their own width |
+| `--section-padding-inline` (gutter of Fixed Width sections) | `var(--page-gutter)`: 0.875rem (14px); 4rem from 641px; 6.25rem (100px) from 1024px; `0rem` in Full Width sections |
+| `--page-gutter` in Full Width sections | From 1024px `max(6.25rem, (100vw - 108rem) / 2 + 6.25rem)`: the text lines up with a centred 1728px page while backgrounds and media stay edge to edge (KB-D-087) |
+| `--page-block-padding` (between sections; the former alias `--section-spacing` was removed, KB-D-089) | 2.5rem; 5rem from 641px; 7.5rem from 1024px |
+| `--collection-section-block-padding` / `--section-header-content-gap` / `--collection-section-item-gap` / `--footer-title-top-padding` | 4 / 1.25 / 1 / 3.5rem; 5 / 2.5 / 1.5 / 5rem from 641px; 7.5 / 2.5 / 1.5 / 7.5rem from 1024px (the design's tokens, for blocks to use) |
+| Section Width Type | Full Width (default, edge to edge: the default content and the text and collection blocks placed directly in the section take `--page-gutter`, media blocks bleed) or Fixed Width (`fixed-width`, centred at `--content-max-width`, inside the gutter) |
+| Section Text width | Per device (mobile up to 640px, tablet 641 to 1023px, desktop from 1024px): Full (default), 75%, 66.6667%, 50% or 33.3333% of the row for the section's default content, left-aligned (`text-width-{device}-{value}`, `--section-text-width-{device}` in `styles/styles.css`); blocks keep their own width |
 | Rounded edge | `rounded`: `--radius-l` corners |
 
 There is no global column grid token. Grids are per block:
 
-- **Columns Container** ([README](../../../blocks/columns-container/README.md)): CSS grid of equal columns (`repeat(var(--columns-container-count, 2), minmax(0, 1fr))`), stacked below the "Side by side from" breakpoint (Tablet 600px, Desktop 900px by default, Large desktop 1200px); Gap None (0), Small (`--space-400`), Medium (default `--space-800`), Large (`--space-1600`); Vertical alignment top / middle / bottom / stretch.
+- **Columns Container** ([README](../../../blocks/columns-container/README.md)): CSS grid of equal columns (`repeat(var(--columns-container-count, 2), minmax(0, 1fr))`), stacked below the "Side by side from" breakpoint (Tablet 641px, Large tablet 768px by default, Desktop 1024px); Gap None (0), Small (`--space-400`), Medium (default `--space-800`), Large (`--space-1600`); Vertical alignment top / middle / bottom / stretch.
 - **Card lists** (List, Cards, Filter List, `styles/card-list.css`): columns, gap, visible cards and card width per breakpoint as custom properties (`--list-columns`, `--list-gap`, `--list-visible`, `--list-card-width`), with container query units (`cqi`) for scrollers.
 
 ## Breakpoints
 
 | Breakpoint | Query | Used for |
 | --- | --- | --- |
-| Mobile | default (< 600px) | Base styles |
-| Tablet | `@media (width >= 600px)` | Section gutter, side-by-side layouts (16 queries in block and global CSS) |
-| Desktop | `@media (width >= 900px)` | Display / heading / body sizes, section spacing (18 queries) |
-| Large desktop | `@media (width >= 1200px)` | Section gutter and spacing, desktop header (logo bar, `--nav-height: 7.75rem`) (18 queries) |
+| Mobile | default (up to 640px) | Base styles (design: `max-width: 640px`; Word guide: Mobile <= 640px) |
+| Tablet | `@media (width > 640px)` | Section gutter and spacing, the design's 641-767px type, side-by-side layouts (design / Word guide: Tablet 641-1023px) |
+| Large tablet | `@media (width >= 768px)` | The design's 768-1023px type steps (design repository `max-width: 1023px` / `767px`) |
+| Desktop | `@media (width >= 1024px)` | Desktop type, gutter 100px and spacing, desktop header (logo bar, `--nav-height: 7.75rem`) (design / Word guide: Desktop >= 1024px) |
 
-**Exception: List and Cards (KB-D-080, Proposed, 2 December 2026).** The card list (`styles/card-list.css`, `blocks/list/list.css`, `blocks/cards/cards.css`) uses its own breakpoints: mobile up to 640px (`width <= 640px`), tablet 641–1023px (`width > 640px`, `640px < width < 1024px`), desktop 1024px and wider (`width >= 1024px`); its 900px step (card padding, feature images) stays. `CARD_LIST_BREAKPOINTS` (`utils/card-list-config.js`) gives the same values to the card list decorator (skeleton, image sources). The section gutters and heading sizes around the blocks keep the site's 600 / 900 / 1200px.
+The breakpoints are the design system's (KB-D-088, before 600 / 900 / 1200px): CSS `@media (width > 640px)`, `(width >= 768px)`, `(width >= 1024px)` and the ranges `(width <= 640px)`, `(640px < width < 1024px)`, `(width < 768px)`, `(width < 1024px)`; JS and `<picture>` sources `(min-width: 641px)`, `(min-width: 768px)`, `(min-width: 1024px)`. Component exceptions of the design are kept in their block: the List / Cards panel cards of a grid with four or more columns are two per row from 1024px to 1151px (the design's theme grid).
 
-`utils/viewport.js` `currentBreakpoint()` reports mobile (< 600px), tablet (600–1199px) and desktop (>= 1200px), or a block's own breakpoints when it passes them (`{ tablet, desktop }`, the List and Cards'); the header switches to its desktop logo bar at 1200px (`matchMedia('(min-width: 1200px)')` in `blocks/header/header.js`). A few block rules use ranges (`width < 600px`, `600px <= width < 1200px`).
+`utils/viewport.js` `currentBreakpoint()` reports mobile (<= 640px), tablet (641–1023px) and desktop (>= 1024px); the header switches to its desktop logo bar at 1024px (`matchMedia('(min-width: 1024px)')` in `blocks/header/header.js`). A few block rules use ranges (`width <= 640px`, `640px < width < 1024px`).
 
 ## Responsive strategy
 
-- **Mobile first**: base rules are the mobile design; `min-width` range queries (`width >= 600px` / `900px` / `1200px`) add tablet and desktop rules (AGENTS.md "CSS").
+- **Mobile first**: base rules are the mobile design; `min-width` range queries (`width > 640px` / `width >= 768px` / `width >= 1024px`) add tablet and desktop rules (AGENTS.md "CSS").
 - **rem everywhere** (at most four decimals); px only in breakpoints. Pixel values from Figma are kept in comments next to the rem value (for example `--nav-height: 7.75rem` "Figma: 124px").
-- **Tokens carry most responsive change**: type sizes step up at 900px, section gutter and spacing at 600 / 900 / 1200px, so blocks using the tokens follow without their own queries.
+- **Tokens carry most responsive change**: type sizes step up at 768px, section gutter and spacing at 641 / 768 / 1024px, so blocks using the tokens follow without their own queries.
 - **Per-breakpoint dialog values** exist where a design differs by device: Teaser Image position (mobile), Columns Container "Side by side from", List / Cards layout per breakpoint (columns, grid or scroll), Separator widths per breakpoint.
 - Each block README has a "Responsive Behavior" section with the verified widths.
 
@@ -233,8 +251,8 @@ There is no global column grid token. Grids are per block:
 
 ## Images
 
-- Authored images are delivered as optimised `/media_…` resources; `createOptimizedPicture` (`scripts/aem.js`) builds a `<picture>` with WebP and fallback sources, default widths 2000 (`min-width: 600px`) and 750.
-- `buildImage` ([`decorators/responsive-image-decorator.js`](../../../decorators/responsive-image-decorator.js)) optimises same-origin `/media_` URLs and uses other URLs as plain lazy `<img>`; section background images use 2000px (>= 600px) and 750px (`BACKGROUND_BREAKPOINTS` in `scripts/scripts.js`), `object-fit: cover`.
+- Authored images are delivered as optimised `/media_…` resources; `createOptimizedPicture` (`scripts/aem.js`) builds a `<picture>` with WebP and fallback sources, default widths 2000 (`min-width: 641px`) and 750.
+- `buildImage` ([`decorators/responsive-image-decorator.js`](../../../decorators/responsive-image-decorator.js)) optimises same-origin `/media_` URLs and uses other URLs as plain lazy `<img>`; section background images use 2000px (> 640px) and 750px (`BACKGROUND_BREAKPOINTS` in `scripts/scripts.js`), `object-fit: cover`.
 - `main img` is `max-width: 100%; height: auto`. Ratios, corners and positions are block options (for example Teaser Image ratio and Image corners; Hero Contained image; card image ratios in `styles/card-list.css`).
 - Avatars (`.avatar`, sizes 2.5rem / 2rem / 1.5rem, circle or square) and avatar groups are global classes in `styles/styles.css`.
 - Alt text rules are in [accessibility.md](./accessibility.md#images-alt-text-and-decorative-images); loading rules in [performance.md](./performance.md#images).
@@ -243,9 +261,9 @@ There is no global column grid token. Grids are per block:
 
 | Group | Tokens |
 | --- | --- |
-| Radius | `--radius-s: 0.25rem`, `--radius-m: 0.5rem`, `--radius-l: 1rem`, `--radius-xl: 1.5rem`, `--radius-full: 624.9375rem` (pills) |
-| Border width | `--border-width-100: 0.0625rem`, `--border-width-200: 0.125rem`, `--border-width-300: 0.1875rem`, `--border-width-500: 0.3125rem` |
-| Shadow | `--shadow-100: 0 0.0625rem 0.25rem 0 rgb(12 12 13 / 5%)` … `--shadow-600: 0 1rem 2rem -0.5rem rgb(12 12 13 / 40%)`; inner shadows `--shadow-inner-100` … `--shadow-inner-600` |
+| Radius | `--radius-s: 0.25rem`, `--radius-m: 0.5rem`, `--radius-l: 1rem`, `--radius-full: 624.9375rem` (pills), `--radius-image: clamp(0.5rem, 1.11vw, 1rem)` (images and cards: 8px on small screens, 16px from 1440px) |
+| Border width | `--border-width-100: 0.0625rem`, `--border-width-200: 0.125rem`, `--border-width-300: 0.1875rem` |
+| Shadow | None: the design has no shadow tokens; blocks set their own where the design has one |
 | Blur | `--blur-100: 0.25rem` |
 
 ## Motion
@@ -254,16 +272,18 @@ There is no global column grid token. Grids are per block:
 
 | Token | Value |
 | --- | --- |
-| `--motion-duration` / `--motion-duration-background` / `--motion-stagger` | Medium (default) 1000ms / 1500ms / 200ms; Fast (`motion-fast`) 500ms / 750ms / 100ms; Slow (`motion-slow`) 2000ms / 3000ms / 400ms |
-| `--motion-ease` | `cubic-bezier(0.4, 0, 0.2, 1)` |
-| `--motion-distance` / `--motion-distance-slide` | `var(--space-1000)` / `var(--space-2000)` |
+| `--motion-duration` / `--motion-duration-background` / `--motion-stagger` | Medium (default) 560ms / 840ms / 120ms; Fast (`motion-fast`) 280ms / 420ms / 60ms; Slow (`motion-slow`) 1120ms / 1680ms / 240ms (the design's reveal, KB-D-086; before 1000 / 500 / 2000ms) |
+| `--motion-ease` | `cubic-bezier(0.22, 0.72, 0.2, 1)` (the design's reveal easing) |
+| `--motion-distance` / `--motion-distance-slide` | `var(--space-300)` (12px) / `var(--space-600)` |
 | `--motion-scale` | 0.9 |
+
+Interaction motion of the Conversation Canvas search (the design's FloatingPromptBar and GlowOutline, KB-D-087): the glow outline runs around the bar on hover and focus (5s a turn, 0.35s fade, 40% opacity, blurred 22px, outside the bar only); the prompts rotate every 2.8s with a 0.35s fade and 0.5rem rise; the submit button eases into brand blue in 0.2s; none of it moves with reduced motion (see the [Canvas README](../../../blocks/conversation-canvas/README.md#accessibility)).
 
 Content effects (Animation Type): Fade in / up / down / left / right, Slide up / down / left / right, Scale in. Background effects (Background animation, on Hero, Teaser, Quote, Testimonial, Form Variations, Conversation Canvas): Fade in, Reveal from the centre, Wipe left to right / right to left / bottom to top, Scale reveal. Only `opacity`, `transform` and `clip-path` animate. Animations apply only with `prefers-reduced-motion: no-preference`, on screen, and never in Universal Editor edit mode. Transitions of interactive states (buttons, tags) are 0.2s. Details: [animation report](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/animation/README.md), AGENTS.md "Animation and skeletons".
 
 ## Focus states
 
-- Global: `a:focus-visible, button:focus-visible { outline: var(--border-width-200) solid var(--color-border-brand); outline-offset: 0.125rem; }` (brand 500 on light backgrounds, brand 300 inside the dark theme contract).
+- Global: `a:focus-visible, button:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }`: 2px, 3px offset, brand 400 (#216ac3, 5.4:1 on white; before #4673db, 4.4:1, with a 2px offset), brand 300 inside the dark theme contract. The blocks' own rings use `--color-focus` too.
 - Hover and focus share the same visual state for buttons, link buttons and tags (`:hover, :focus-visible`).
 - Where the focused element is visually hidden or covered, the ring moves to a visible shape: the Filter List card link draws it on its `::before` overlay; the Conversation Canvas search input shows it on the form (`:focus-within`).
 - Editor-only outlines (`hideblock` blocks, Columns Container columns in edit mode) are dashed `--color-border-secondary` and appear only in Universal Editor edit mode.
@@ -272,11 +292,11 @@ Content effects (Animation Type): Fade in / up / down / left / right, Slide up /
 
 | Component | Variations | Where |
 | --- | --- | --- |
-| Button (`.button`) | Views button / icon / link; types Primary (neutral fill, `--color-bg-neutral`), Secondary (outline, brand on hover / focus), Tertiary (text and arrow, no container); disabled state via `aria-disabled` or `:disabled`; pill radius, `--button-height` 3.125rem | `styles/styles.css`, [`decorators/button-decorator.js`](../../../decorators/button-decorator.js), [Button README](../../../blocks/button-block/README.md) |
-| Icon button | Primary (brand fill), Secondary (brand outline), Tertiary (brand icon), disabled | `styles/styles.css` |
+| Button (`.button`) | Views button / icon / link; types Primary (brand fill #216ac3, white text; hover #011627), Secondary (`--color-bg-secondary` fill, #767676 outline; hover `--color-bg-secondary-hover`), Tertiary (text and arrow); disabled via `aria-disabled` or `:disabled` at 48% opacity; pill radius, `--button-height` 3.125rem, medium 0.875rem / 1.6 (the design's Button, KB-D-086) | `styles/styles.css`, [`decorators/button-decorator.js`](../../../decorators/button-decorator.js), [Button README](../../../blocks/button-block/README.md) |
+| Icon button | Primary (brand fill), Secondary (the design's carousel arrow: white, brand 400 outline and icon, `--color-bg-brand-subtle` on hover), Tertiary (brand icon); disabled at 35% opacity | `styles/styles.css` |
 | Link button (`.link-button`) | Semibold underlined text with a chevron; light on dark sections | `styles/styles.css` |
 | Button alignment | `button-align-left` / `-center` / `-right` | `setButtonAlignment` |
-| Tag (`.tag`) | Default (boxed), `tag-filter` (pill, active / `aria-current` brand fill), `tag-card` (small uppercase, secondary text), `tag-industry` (with a leading bar) | `styles/styles.css`, `decorators/tag-decorator.js` |
+| Tag (`.tag`) | Default (boxed), `tag-filter` (the design's filter pill: 2.75rem / 3.125rem from 641px, #767676 outline on a translucent surface, medium 0.875rem; hover the grey surface; active, `aria-current` or `aria-pressed='true'`: brand 400 on `--color-bg-brand-subtle`, 4.8:1; the Filter List pills reuse it), `tag-card` (small uppercase, secondary text), `tag-industry` (with a leading bar) | `styles/styles.css`, `decorators/tag-decorator.js` |
 | Avatar | Large / medium / small, circle / square, image or initial, groups (spaced or overlap, `+N`) | `styles/styles.css` |
 | Card (List, Cards, Filter List) | Card style Image card / Panel / Report / Statistic / Mixed; Card colour Default for the style, Dark, Navy, Brand blue, Light blue, Light grey, Mid grey, Grey gradient, Image background | [`models/_card-list.json`](../../../models/_card-list.json), `styles/card-list.css` |
 | Skeleton | Bones line / title / media / pill, pulsing 1.6s (still for reduced motion) | `styles/styles.css`, [`decorators/skeleton-decorator.js`](../../../decorators/skeleton-decorator.js) |
@@ -320,6 +340,42 @@ Mapping checklist for a new Figma variation (practice from AGENTS.md "Blocks" an
 | Teaser Primary buttons on the Teaser's own Dark / Dark green | Open (F-49) | Teaser README "Known Limitations" |
 | Separator presentation uses site tokens "until the Figma designs are applied" | Not recorded | [Separator README](../../../blocks/separator/README.md) |
 | Design token governance (who approves token changes, versioning) | Not recorded | — |
+| The Word style guide's global utility classes (`.text-*`, `.bg-*`, `.border-*`, `.display-1`, `.heading-1`, `.button-primary`, `.page-gutter`) | Not adopted (KB-D-086): authors can't add classes in Universal Editor, and `.bg-black`, `.bg-brand`, `.button-primary` collide with block options and the button decorator; visual sizes belong in block options | Word style guide |
+| The design's light / dark site theme (repository `[data-theme='dark']`, Word guide `prefers-color-scheme`) | Not adopted (KB-D-086); the Word guide's dark mode fails contrast as written (link / focus 3.64:1, error 2.6:1 on #0c0c0d) | design repository, Word style guide |
+| Full Width sections and the page gutter | Done (KB-D-087): edge to edge, the gutter where the design has it, 1728px page | `styles/styles.css` |
+| Block-level Figma values | Done for every block and template (KB-D-087); kept on purpose: authored size and colour options, Image Collage photo geometry, Canvas floating offsets, Hero heights, Filter List columns (see the block READMEs) | the block CSS |
+| Image Collage float animation has no pause button (WCAG 2.2.2) | Open: the pause button was removed at the user's request; it stops for reduced motion | Image Collage README |
+| Conversation Canvas Title Type Bigger now renders as Default (both Display 1) | Open: design review | Canvas README |
+
+## Change log
+
+| Date | Decision | Change | Impacted files |
+| --- | --- | --- | --- |
+| 1 December 2026 | KB-D-086 | Global tokens on the Figma export V4: type scale with line heights per level, 14px body, spacing tokens, `--radius-image`, focus, error, palette and overlay tokens, buttons, filter pill, icon buttons, motion 560ms | `styles/styles.css`, `styles/motion.css`, `styles/card-list.css`, `utils/motion.js`; hero, teaser, table-list, list, filter-list CSS; 13 block focus rings |
+| 1 December 2026 | KB-D-087 | 1728px page; Full Width gutter; every block and template on the tokens per breakpoint (below) | below |
+| 1 December 2026 | KB-D-087 | Conversation Canvas active search motion from the design repository (glow outline, prompt rise-in every 2.8s, submit transition) | `blocks/conversation-canvas/conversation-canvas.css`, `conversation-canvas.js`, its README |
+| 1 December 2026 | KB-D-088 | The design's breakpoints 641 / 768 / 1024px instead of 600 / 900 / 1200px; 51 unused tokens and the legacy aliases `--background-color`, `--text-color`, `--light-color`, `--dark-color` removed; panel cards two per row at 1024-1151px; open items in [styles/README.md](../../../styles/README.md#action-required) | `styles/styles.css`, `styles/card-list.css`, every block and template stylesheet with a media query (35 files), `scripts/scripts.js`, `utils/viewport.js`, `utils/header-space.js`, `decorators/card-list-decorator.js`, `decorators/responsive-image-decorator.js`, `blocks/tcs-header/tcs-header.js`, `blocks/page-header/page-header.js`, `blocks/filter-list/filter-list.js`, `blocks/conf-med-cont/conf-med-cont.js`, 11 model files (dialog help texts, Columns Container "Side by side from" labels), AGENTS.md, the knowledge base and 70 READMEs |
+| 1 December 2026 | KB-D-088 (follow-up) | The boilerplate's global colour names `--background-color`, `--light-color`, `--dark-color`, `--text-color` restored (the Edge Delivery boilerplate's contract); the first-visit header overlay starts in Always (layout shift 0.09-0.11 to about 0) | `styles/styles.css`, `utils/header-space.js`, `test/tcs-header/header-overlay.test.mjs`, `styles/README.md`, the header READMEs |
+| 2 December 2026 | KB-D-087 (type follow-up) | Letter-spacing tokens per style (`--display-letter-spacing-*`, `--heading-letter-spacing-*`, `--body-letter-spacing`, `--body-small-letter-spacing`, `--label-letter-spacing`) used by the element defaults and 50 block rules; the text and image overlap tokens (Quote); `font-synthesis: style`; rendered type audited against the design at 390 / 768 / 1440px and aligned: section titles, labels and kickers, Teaser eyebrows and the Canvas / Title Block eyebrows regular; image card titles Heading 5 semibold; list rows Display 3 medium (Heading 3 up to 640px); featured title Heading 1 regular; statistic values the statistic size without tracking, labels medium; Teaser titles the weight of their level; Image Collage title regular; Quote text Heading 3 (28px, was 32px), title and author regular; Testimonial attribution regular; display titles of Page Header, Filter List and Title Block with the display tracking; History Timeline year and title without tracking | `styles/styles.css`, `styles/card-list.css`, the CSS of teaser, image-collage, quote, testimonial, anchor-list, conversation-canvas, title-block, page-header, filter-list, conf-med-cont, media-contacts, history-timeline, form-variations; `styles/README.md` |
+| 3 December 2026 | KB-D-086 (token names) | The Word style guide's token names (12 `--ds-*` primitives, 3 palette colours, 25 semantic colours, the type tokens `--{display-1..statistic}-size / -weight / -spacing / -line-height`) and the design repository's tokens with no site equivalent (`--page-inline-padding`, `--color-on-brand-secondary`, `--color-outline-on-brand`, `--color-shadow`, `--color-surface-glass / -translucent`, `--color-prompt-glass`, `--color-text-muted-on-light / -dark`, `--statistic-small-size`) added as aliases of the site tokens; measured equal to the Word guide's px values at 390 / 800 / 1440px (the repository's where they differ); the text and image overlap tokens take the repository's mobile values (0 / 0 / 12 / 16 / 16px); Hero, Teaser, Canvas, Tabs, footer and filter pill use the new colour tokens; compact statistic cards the small statistic size; `--neutral-100` renamed `--ds-neutral-100` | `styles/styles.css`, `styles/card-list.css`, `styles/README.md` (name mapping), hero, teaser, conversation-canvas, tabs, footer, quote CSS |
+| 3 December 2026 | KB-D-087 (revalidation) | All block pages revalidated on the feature preview (25 pages and drafts covering 36 of the 37 blocks; Interactive Dashboard is hidden on the page) at 360, 390, 640, 641, 768, 1023, 1024, 1440 and 1920px: every block loaded, no script errors, no undefined or invalid CSS values, axe WCAG 2.2 AA only the KB-D-070 exception; fixed: blocks with `width: 100%` and an authored Margin Left / Right ran past the page edge (Table library page, 4px at every width), the margin classes now publish `--block-margin-left / -right` and those blocks subtract them | `styles/styles.css`, filter-list, form-variations, image-collage, table, testimonial CSS, `styles/README.md` |
+| 3 December 2026 | KB-D-089 | One naming standard, the site's (EDS boilerplate) names: the 92 aliases added for the Word style guide and design repository names (12 `--ds-*`, 3 `--palette-*` copies, 22 semantic colour names, 51 type tokens, the 2 muted-text names, `--color-text-muted`… none used) and `--section-spacing` (5 uses moved to `--page-block-padding`) removed; the design colours blocks use renamed to the site convention (`--color-text-on-brand-secondary`, `--color-border-on-brand`, `--color-bg-glass`, `--color-bg-prompt-glass`, `--color-bg-translucent`, `--statistic-font-size-small`, `--palette-neutral-100`); `styles/README.md` translates the design names | `styles/styles.css`, `styles/card-list.css`, hero, teaser, conversation-canvas, tabs, footer CSS, `styles/README.md` |
+| 4 December 2026 | KB-D-090 | Table List: one shared typography for all six variations (PR #23): heading `--heading-font-size-m` / `-l` (20 / 22 / 28px) regular, eyebrow 12px secondary, titles `--heading-font-size-s` / `-m` (18 / 22 / 24px) medium, descriptions Body large 18px secondary; rows linked by their arrow turn the arrow 45 degrees and move the text 8px on hover and focus; the per-variation Figma sizes removed; Heading Type kept | `blocks/table-list/table-list.css`, `blocks/table-list/README.md` |
+| 4 December 2026 | KB-D-091, KB-D-081 (sradha-tcs PRs #305, #306, #303, #300 on feature/block-changes) | Gen Carousel arrow styles and Sticky Scroll Teaser, Hero Image strip and title blur-in, Teaser Theme Dark and 14px description, Conversation Canvas glass bar, Glow variants and tone (replacing the glow outline), List / Cards Half image, Card hover effect, image and row hover, Filter List date line, Clear filters and pagination, taken onto the design system: the PRs' 600 / 900 / 1200px queries on 641 / 768 / 1024px (KB-D-088), their own gutters on `--page-gutter` (KB-D-087), literal colours on tokens, the shared filter pill kept, `--shadow-400` restored for the Canvas bar's shade; the PRs' breakpoint and gutter exceptions (their KB-D-077 and KB-D-080) not added | gen-carousel, hero, teaser, conversation-canvas, header, list, cards, filter-list, tabs; `styles/card-list.css`, `styles/styles.css`, `utils/media.js`, `utils/dates.js`, `utils/card-list-config.js`, `decorators/card-list-decorator.js` |
+| 3 December 2026 | KB-D-089 (block level) | Block properties that only renamed a global size or spacing token and never changed removed, their reads on the global token: `--hero-padding-inline`, `--hero-title-size`, `--history-timeline-gutter`, `--filter-list-gap`, `--quote-text-size`, `--quote-author-size`, `--table-list-item-padding`, `--list-panel-title-size`, `--list-panel-text-size`, `--list-stat-number-size`, `--list-kicker-size`, `--list-meta-size`, `--list-feature-title-size`; renamed to their owner's prefix: `--tcs-nav-open-bg` to `--tcs-header-nav-open-bg`, `--bg-motion-name` to `--motion-bg-name`; computed styles of every element of the affected blocks identical before and after (390 / 1440px); unused tokens kept | hero, history-timeline, filter-list, quote, table-list, tcs-header CSS, `styles/card-list.css`, `styles/motion.css`, `styles/README.md`, tcs-header README |
+| 3 December 2026 | KB-D-089 (aliases restored) | At the user's request the Word style guide and design repository names are back in `styles.css` (the three sections of 3 December: 13 `--ds-*` and 3 `--palette-*` names with the two on-brand colours, the 47 type tokens and `--statistic-small-size`, the 25 semantic colour names declared where the theme changes), each reading its site token (`--ds-neutral-100`, `--color-on-brand-secondary`, `--color-outline-on-brand`, `--statistic-small-size` and the glass / translucent surfaces read the renamed site tokens, so no value is defined twice); all 95 names resolve at 390 / 800 / 1440px and follow the dark theme; computed styles of 3,394 elements identical with and without them; block-level cleanup and `--section-spacing` stay removed | `styles/styles.css`, `styles/README.md` |
+
+Impacted files of KB-D-087 (CSS unless noted; each block README's Responsive Behavior and Change History updated):
+
+| Area | Files | Main changes |
+| --- | --- | --- |
+| Global | `styles/styles.css` | `--page-max-width` 108rem; Full Width default content gutter and growing gutter from 1024px; light islands (Quote, Testimonial Grey); Columns Container Navy theme tokens; dark `--color-border-error` |
+| Shared cards | `styles/card-list.css` | Gutter in Full Width sections, item gap, header-to-content gap, `--radius-image`, label / body tokens, statistic tokens, feature card and row sizes from the design |
+| Text and media | `blocks/teaser`, `quote`, `testimonial`, `video`, `embed`, `modal` | Type tokens per heading level, statistic tokens, gutters, `--radius-image`, Image Collage teaser buttons and focus, testimonial on page block padding, the design's video play button |
+| Canvas and collections | `blocks/conversation-canvas`, `image-collage`, `gen-carousel`, `columns-container`, `columns`, `cards` | Canvas titles Display 1 / Heading 2, the design's prompt bar and pills; Image Collage heights 750 / 800 / 1024px, Display 3 title, stacked CTAs on mobile, Dark #0c0c0d; carousel controls and dot contrast; Columns Container gutter, Columns item gap |
+| Lists and tables | `blocks/list`, `filter-list`, `table-list`, `table`, `media-contacts`, `conf-med-cont`, `accordion`, `anchor-list`, `tabs` | Gutters, gaps and type on tokens, fixed max-widths removed, the design's accordion row, Tabs pills with the `.tag-filter` look |
+| Page furniture | `blocks/hero`, `page-header`, `history-timeline`, `separator`, `form-variations` (and its model text), `header`, `tcs-header`, `footer`; `templates/article` | Hero rewritten mobile first (Display 2 regular, the design's gaps), Page Header display / heading tokens, timeline tokens and italic closing, separator gutter and dark auto theme, form error and focus tokens, Dark form surface, header and footer at 1728px with the gutter, footer pills as the design pill |
+| Models | `blocks/columns-container/_columns-container.json` (Configurable Media Contacts kept in its filter: the source had drifted from the generated file), `component-models.json` (generated) | — |
 
 ## Related
 

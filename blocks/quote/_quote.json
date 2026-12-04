@@ -82,6 +82,13 @@
           "value": ""
         },
         {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "quoteStyle",
+          "label": "Display Quotes",
+          "value": true
+        },
+        {
           "component": "richtext",
           "valueType": "string",
           "name": "author",
@@ -108,7 +115,7 @@
           "valueType": "string",
           "name": "imagePosition",
           "label": "Image Position (Desktop)",
-          "description": "Side of the image on desktop (1200px and wider); the quote overlaps it.",
+          "description": "Side of the image on desktop (1024px and wider); the quote overlaps it.",
           "value": "right",
           "options": [
             {
@@ -126,7 +133,7 @@
           "valueType": "string",
           "name": "imagePositionMobile",
           "label": "Image Position (Mobile)",
-          "description": "Image above or below the quote on mobile and tablet (narrower than 1200px).",
+          "description": "Image above or below the quote on mobile and tablet (narrower than 1024px).",
           "value": "top",
           "options": [
             {

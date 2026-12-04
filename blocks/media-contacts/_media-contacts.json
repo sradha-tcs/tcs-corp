@@ -163,7 +163,7 @@
               "value": "3"
             }
           ],
-          "description": "Choose the number of columns from desktop width. The entries stack into one column below 900px."
+          "description": "Choose the number of columns from desktop width. The entries stack into one column below 768px."
         },
         {
           "component": "select",

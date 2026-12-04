@@ -50,14 +50,16 @@
           "valueType": "string",
           "name": "content_icon",
           "label": "Icon",
-          "multi": false
+          "multi": false,
+          "condition": { "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "content_iconAlt",
           "label": "Icon Image Alt Text",
-          "description": "Leave empty if the icon is decorative."
+          "description": "Leave empty if the icon is decorative.",
+          "condition": { "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }
         },
         {
           "component": "select",
@@ -118,7 +120,8 @@
           "component": "text",
           "valueType": "string",
           "name": "content_eyebrow",
-          "label": "Eyebrow"
+          "label": "Eyebrow",
+          "condition": { "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }
         },
         {
           "component": "text",
@@ -149,13 +152,15 @@
           "valueType": "string",
           "name": "content_description",
           "label": "Description",
-          "value": ""
+          "value": "",
+          "condition": { "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }
         },
         {
           "component": "container",
           "name": "ctas",
           "label": "CTA List",
           "multi": true,
+          "condition": { "!==": [{ "var": "classes_variation" }, "variation-image-strip"] },
           "fields": [
             {
               "component": "text",
@@ -358,6 +363,24 @@
         {
           "component": "select",
           "valueType": "string",
+          "name": "classes_variation",
+          "label": "Hero Variation",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Image strip",
+              "value": "variation-image-strip"
+            }
+          ],
+          "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
           "name": "classes_alignment",
           "label": "Vertical Alignment",
           "value": "align-middle",
@@ -470,6 +493,7 @@
           "name": "classes_iconcolor",
           "label": "Icon color",
           "value": "",
+          "condition": { "!==": [{ "var": "classes_variation" }, "variation-image-strip"] },
           "options": [
             {
               "name": "Default (as authored)",
@@ -500,6 +524,7 @@
           "name": "classes_eyebrowcolor",
           "label": "Eyebrow color",
           "value": "",
+          "condition": { "!==": [{ "var": "classes_variation" }, "variation-image-strip"] },
           "options": [
             {
               "name": "Default (white)",
@@ -544,6 +569,7 @@
           "name": "classes_descriptioncolor",
           "label": "Description color",
           "value": "",
+          "condition": { "!==": [{ "var": "classes_variation" }, "variation-image-strip"] },
           "options": [
             {
               "name": "Default",

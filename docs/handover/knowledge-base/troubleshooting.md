@@ -15,7 +15,7 @@ This runbook lists the problems most often met when developing, authoring, publi
 2. **Which locale?** Most site data is per locale (nav, footer, placeholders, taxonomy, sheets, 404).
 3. **How wide?** One page points to content; one block type to block code or its content; every page to code, configuration or the platform.
 4. **What changed just before?** A merge, a publication, a package install or a configuration change.
-5. **Which breakpoint?** Mobile < 600px, tablet 600–1199px, desktop ≥ 1200px (the header's desktop layout also starts at 1200px).
+5. **Which breakpoint?** Mobile <= 640px, tablet 641–1023px, desktop ≥ 1024px (the header's desktop layout also starts at 1024px).
 
 ### Diagnostic toolkit
 
@@ -61,8 +61,8 @@ This runbook lists the problems most often met when developing, authoring, publi
 
 | Symptom | Likely cause | Diagnostic steps | Resolution | Verification |
 | --- | --- | --- | --- | --- |
-| Layout wrong at one width, or horizontal scrolling | Rule outside the mobile-first breakpoints (600 / 900 / 1200px); fixed px sizes; an element wider than the viewport; the editor canvas is narrower than the window (e.g. Teaser image Right applies from 600px) | Reproduce at 1440, 1024, 768, 600 and 390px; in the console compare `document.documentElement.scrollWidth` with `clientWidth`; find the element extending past the right edge | Fix the block CSS (rem, `min-width` queries, scoped selectors); test the editor at its canvas width | No overflow at the five widths; the harness overflow check is 0 |
-| Header layout unexpected between 900 and 1199px | The desktop header (logo bar) starts at 1200px (`header.js` `matchMedia('(min-width: 1200px)')`); some handover pages still say 900px | Check the viewport width | Expected behaviour; test at ≥ 1200px for desktop | Logo bar at ≥ 1200px, menu below |
+| Layout wrong at one width, or horizontal scrolling | Rule outside the mobile-first breakpoints (641 / 768 / 1024px); fixed px sizes; an element wider than the viewport; the editor canvas is narrower than the window (e.g. Teaser image Right applies from 641px) | Reproduce at 1440, 1024, 768, 600 and 390px; in the console compare `document.documentElement.scrollWidth` with `clientWidth`; find the element extending past the right edge | Fix the block CSS (rem, `min-width` queries, scoped selectors); test the editor at its canvas width | No overflow at the five widths; the harness overflow check is 0 |
+| Header layout unexpected between 768 and 1023px | The desktop header (logo bar) starts at 1024px (`header.js` `matchMedia('(min-width: 1024px)')`); some handover pages still say 900px | Check the viewport width | Expected behaviour; test at ≥ 1024px for desktop | Logo bar at ≥ 1024px, menu below |
 | Lottie, video or captions 404 on aem.page / aem.live while images work | Non-image DAM files (Lottie JSON, MP4, WebVTT) are served only once previewed / published; images travel with the page | Network: the asset URL status | Publish the assets from AEM Assets (publish with references) | The file returns 200; the animation or video plays |
 | Lottie shows a still frame, or video waits for a click | Reduced motion (by design: paused animations, click-to-play videos); `failed to play the Lottie animation`; Image type not Lotto | OS reduced-motion setting; console; asset status | Accept reduced motion; publish the JSON; set the Image type | Plays with reduced motion off |
 | Image not optimised or large | Typed / external URLs (only same-origin `/media_` images are optimised by `createOptimizedPicture` / `decorators/responsive-image-decorator.js`); large committed SVGs or Lottie files | Network (Img): `/media_…?width=…&format=webply` or external | Use AEM Assets references; compress committed files | `<picture>` with width variants; PageSpeed no longer flags it |

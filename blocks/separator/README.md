@@ -21,7 +21,7 @@ The AEM Core Components **Separator** for Edge Delivery Services (xwalk / Univer
 
 **Data source.** Its own settings only; no metadata, tags, sheets or index. Placeholders are read only in Universal Editor, for the editor notes.
 
-**Related blocks.** Sections (spacing; Theme Auto follows the `dark` / `brand` section classes), [List](../list/README.md) and [Cards](../cards/README.md) (their own dividers), the Table block, the Anchor List (in-page navigation by Anchor ID), [Columns Container](../columns-container/README.md) (a desktop-only divider between columns).
+**Related blocks.** Sections (spacing; Theme Auto follows the `dark` / `brand` section classes and the Dark / Dark green backgrounds), [List](../list/README.md) and [Cards](../cards/README.md) (their own dividers), the Table block, the Anchor List (in-page navigation by Anchor ID), [Columns Container](../columns-container/README.md) (a desktop-only divider between columns).
 
 **When to use.** The topic changes within a section (Accessibility mode **Semantic**); a visual division between content of the same topic helps scanning (**Decorative**, the default).
 
@@ -379,7 +379,7 @@ B = Theme Dark background
 5. **Style tab, per device.** Turn **Show on desktop / tablet / mobile** off where it isn't wanted; set **Desktop / Tablet / Mobile width, thickness and alignment** ("As Appearance" keeps the values above) and **top / bottom spacing** per device (Default 1.5rem, i.e. 24px); turn on **Use section padding** to drop the separator's own spacing.
 6. **Style tab, extras.** **Animate on view** (Fade, Draw from start, Draw from center) with its **Reduced motion fallback**; **Print**; **Analytics** with an **Analytics label**.
 7. **Additional tab.** Anchor ID, Hide block and Padding / Margin (no animation fields: the Separator has its own Animate on view).
-8. **Preview and publish.** Check the separator at desktop (from 1200px), tablet (600–1199px) and mobile (under 600px) widths in Preview; publish the page.
+8. **Preview and publish.** Check the separator at desktop (from 1024px), tablet (641–1023px) and mobile (under 641px) widths in Preview; publish the page.
 9. **Validate the published output.** The line appears only on the intended devices with the intended spacing; a Semantic separator is in the accessibility tree as a separator.
 
 **Minimum required content:** none (an empty separator is a Default, Decorative line). **Recommended:** the right Accessibility mode. **Optional:** everything else.
@@ -422,13 +422,13 @@ Stored on a new component (definition template): `accessibilityMode` = `"decorat
 | Show on desktop | `showDesktop` | boolean | No | `true` | on / off | — | false |
 | Show on tablet | `showTablet` | boolean | No | `true` | on / off | — | false |
 | Show on mobile | `showMobile` | boolean | No | `true` | on / off | — | false |
-| Desktop width | `desktopWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | 1200px and wider | 50-percent |
+| Desktop width | `desktopWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | 1024px and wider | 50-percent |
 | Desktop thickness | `desktopThickness` | select | No | `inherit` | As Appearance (`inherit`), Thin (1px) (`thin`), Medium (2px) (`medium`), Thick (3px) (`thick`) | — | medium |
 | Desktop alignment | `desktopAlignment` | select | No | `inherit` | As Appearance (`inherit`), Start (`start`), Center (`center`), End (`end`) | — | start |
-| Tablet width | `tabletWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | 600 to 1199px | 50-percent |
+| Tablet width | `tabletWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | 641 to 1023px | 50-percent |
 | Tablet thickness | `tabletThickness` | select | No | `inherit` | As Appearance (`inherit`), Thin (1px) (`thin`), Medium (2px) (`medium`), Thick (3px) (`thick`) | — | thick |
 | Tablet alignment | `tabletAlignment` | select | No | `inherit` | As Appearance (`inherit`), Start (`start`), Center (`center`), End (`end`) | — | center |
-| Mobile width | `mobileWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | up to 599px | 100-percent |
+| Mobile width | `mobileWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | up to 640px | 100-percent |
 | Mobile thickness | `mobileThickness` | select | No | `inherit` | As Appearance (`inherit`), Thin (1px) (`thin`), Medium (2px) (`medium`), Thick (3px) (`thick`) | — | thin |
 | Mobile alignment | `mobileAlignment` | select | No | `inherit` | As Appearance (`inherit`), Start (`start`), Center (`center`), End (`end`) | — | center |
 | Desktop top spacing | `desktopTopSpacing` | select | No | `default` | Default (`default`), None (`none`), 2XS (4px) (`2xs`), XS (8px) (`xs`), Small (16px) (`small`), Medium (24px) (`medium`), Large (40px) (`large`), XL (64px) (`xl`), 2XL (80px) (`2xl`) | — | xl |
@@ -471,7 +471,7 @@ Notes on the significant fields (the tables above give every label, default and 
 | Accessibility mode | `semantic` / `decorative` | Semantic: an exposed `<hr>` (always rendered, even with Line style None); Decorative: the line is `aria-hidden="true"` |
 | Accessible label | — | `aria-label` on the `<hr>`, Semantic only, at most 120 characters |
 | Separator variant | `variant-*` | A preset of line style, thickness, colour and width (`VARIANT_PRESETS`); Inset also indents the line by `--space-1000` on both sides |
-| Theme | `theme-*` | Light, Dark or Brand palette; Auto uses the light palette, and the dark / brand palette inside `.section.dark` / `.section.brand` |
+| Theme | `theme-*` | Light, Dark or Brand palette; Auto uses the light palette, the dark palette inside `.section.dark` and the Dark / Dark green backgrounds (Section Style, Columns Container BG Color: `.bg-dark`, `.bg-dark-green`, KB-D-087), the brand palette inside `.section.brand` |
 | Line style | `line-*` | Solid, dashed, dotted, gradient (fades out at both ends); None: no line (Decorative: no `<hr>` at all) |
 | Line thickness | `thickness-*` | `--border-width-100` / `200` / `300` |
 | Line colour | `color-*` | The theme palette's token (`--color-border-*`, `--slate-*`, `--brand-*`, `--white-*`) |
@@ -577,12 +577,12 @@ D = Desktop width
 
 | Callout | Field | Value | Reason | Expected result |
 | ------- | ----- | ----- | ------ | --------------- |
-| A | Show on desktop | On | Divider between desktop columns | Visible from 1200px |
-| B | Show on tablet | Off | Columns stack | Hidden 600–1199px, no spacing |
-| C | Show on mobile | Off | Columns stack | Hidden under 600px, no spacing |
+| A | Show on desktop | On | Divider between desktop columns | Visible from 1024px |
+| B | Show on tablet | Off | Columns stack | Hidden 641–1023px, no spacing |
+| C | Show on mobile | Off | Columns stack | Hidden under 641px, no spacing |
 | D | Desktop width | As Appearance | Keep the Appearance width | Unchanged on desktop |
 
-Author action: set the toggles. Expected preview: the line only at desktop widths. Business rule: hidden on every device shows nothing on the page and a dashed note in the editor. Validation: resize the preview across 600px and 1200px. Common mistake: turning all three off; resolution: delete the separator instead.
+Author action: set the toggles. Expected preview: the line only at desktop widths. Business rule: hidden on every device shows nothing on the page and a dashed note in the editor. Validation: resize the preview across 641px and 1024px. Common mistake: turning all three off; resolution: delete the separator instead.
 
 ### Authoring Step 4: Preview, publish and verify
 
@@ -646,11 +646,11 @@ D = Gradient
 
 ### Themes: Auto, Light, Dark, Brand
 
-Auto follows the section: the dark palette inside `.section.dark`, the brand palette inside `.section.brand`, else the light palette. Choose Light, Dark or Brand when the background isn't such a section (an image, or Section Style Dark / Dark Green, whose theme contract changes only `--color-border-brand`, i.e. the Primary colour).
+Auto follows the section: the dark palette inside `.section.dark` and inside a Section or Columns Container with the Dark / Dark green background (`.bg-dark`, `.bg-dark-green`, KB-D-087), the brand palette inside `.section.brand`, else the light palette. Choose Light, Dark or Brand when the background isn't such a section (an image). The dark and brand palettes use primitive colours: the site has no semantic border tokens for the dark backgrounds.
 
 ### Widths, maximum width, alignment, stretch
 
-25 / 50 / 75 / 100 %, Content width, Full bleed; Maximum width Small to Extra large or Content container; Alignment Start / Center / End (logical, right-to-left aware); Stretch to container width (legacy) fills the container; Respect content maximum width caps every width at `--content-max-width`. Full bleed uses the section's inline padding, so it never overflows the page.
+25 / 50 / 75 / 100 %, Content width, Full bleed; Maximum width Small to Extra large or Content container; Alignment Start / Center / End (logical, right-to-left aware); Stretch to container width (legacy) fills the container; Respect content maximum width caps every width at `--content-max-width`. In a full-width section (no section gutter) the line takes the page gutter, `--page-gutter` (14 / 64 / 100px; from 1024px at least 100px and wider on screens over 1728px, KB-D-087), as the design's rules between text content, and the widths are shares of the width inside it; Full bleed (also per device) drops the gutter and runs edge to edge. In a Fixed Width section the section's gutter applies and Full bleed uses the section's inline padding, so it never overflows the page.
 
 ### Decorations: dot, square, diamond
 
@@ -675,7 +675,7 @@ A = Line at 75 % on tablet
 
 ### Animate on view: Fade, Draw from start, Draw from center
 
-Once, when 10 % of the block is in view: the line fades in (0.6s opacity) or scales from its start (right in right-to-left) or centre. For reduced motion: Show immediately (no animation is prepared) or Short fade (opacity only). The hidden starting state exists only after the script added `animate-ready`, so a failure never hides the line.
+Once, when 10 % of the block is in view: the line fades in (the design's motion: `--motion-duration`, 560ms, with `--motion-ease`, `cubic-bezier(0.22, 0.72, 0.2, 1)`, KB-D-087) or scales from its start (right in right-to-left) or centre. For reduced motion: Show immediately (no animation is prepared) or Short fade (opacity only). The hidden starting state exists only after the script added `animate-ready`, so a failure never hides the line.
 
 ### Print and Analytics
 
@@ -703,7 +703,7 @@ Steps: add the separator between the two stories (Authoring Step 1), set the Sty
 
 Expected output: a 2px grey line at half the content width, centred, with a diamond in its middle and 2.5rem above and below on desktop (1.5rem default on tablet and mobile).
 
-Responsive: the desktop spacing applies from 1200px; tablet and mobile use the default spacing.
+Responsive: the desktop spacing applies from 1024px; tablet and mobile use the default spacing.
 
 Accessibility: a named separator in the accessibility tree; the diamond is hidden from assistive technology.
 
@@ -765,12 +765,12 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| < 600px (mobile) | `hide-mobile`, `mobile-width-*`, `mobile-thickness-*`, `mobile-align-*`, `mobile-top-*` / `mobile-bottom-*` apply | No images | None |
-| 600–1199px (tablet) | The `tablet-*` classes apply | No images | None |
-| >= 1200px (desktop) | The `desktop-*` classes apply | No images | None |
-| All | General settings where no breakpoint value is set; print and forced-colours rules | — | Animation once on view |
+| <= 640px (mobile) | `hide-mobile`, `mobile-width-*`, `mobile-thickness-*`, `mobile-align-*`, `mobile-top-*` / `mobile-bottom-*` apply | No images | None |
+| 641–1023px (tablet) | The `tablet-*` classes apply | No images | None |
+| >= 1024px (desktop) | The `desktop-*` classes apply | No images | None |
+| All | General settings where no breakpoint value is set; in full-width sections the line inside `--page-gutter` (none for Full bleed); print and forced-colours rules | — | Animation once on view |
 
-The CSS uses range media queries (`width < 600px`, `600px <= width < 1200px`, `width >= 1200px`), so a breakpoint value applies only within its range; there are no resize listeners.
+The CSS uses range media queries (`width <= 640px`, `640px < width < 1024px`, `width >= 1024px`), so a breakpoint value applies only within its range (these per-device overrides need ranges, unlike the site's mobile-first queries); there are no resize listeners.
 
 ## For Developers
 
@@ -941,7 +941,7 @@ Evidence to collect (no secrets): URL, viewport, the block's classes and `id`, t
 | A brand-icon decoration needs an approved icon asset | Only dot, square and diamond | — | Not recorded |
 | No free-form CSS class or colour fields (controlled options only, by the design system) | Custom looks need a new option | Add a variant / option | Not planned |
 | An Accessible label is read as the separator's name by most screen readers, not all | Name not announced everywhere | Use headings for important structure | Not planned |
-| Theme Auto follows only `.section.dark` / `.section.brand`; Section Style Dark / Dark Green don't switch its palette (F-21) | Light-palette line on dark sections | Choose Theme Dark or Brand | Not recorded |
+| The dark and brand palettes are primitive colours (no semantic dark border tokens) | They don't follow later changes to the theme contract | — | Not recorded |
 | Duplicate controls kept for content authored before (Component ID, Background contrast, Stretch; audit D-D-17) | Two ways to set id, colour and width | Use the main fields | Not recorded |
 
 ## Related Documentation
@@ -969,3 +969,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.8 | Dialog reduced to General / Style / Additional (fields and stored values unchanged) | docs/handover revision history | 17 October 2026 |
 | Handover 2.27 | Width "Auto" and variant "Custom" removed from the dialog (values still read) | docs/handover revision history | 19 October 2026 |
+| Not recorded | Design system alignment (KB-D-087): page gutter in full-width sections, Theme Auto follows the Dark / Dark green backgrounds (F-21 fixed), the design's motion for the animation, label tokens for the editor note | KB-D-087 | 1 December 2026 |

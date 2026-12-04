@@ -58,13 +58,13 @@ html:not([data-header-overlay='never']) body.home main:not(:has([data-aue-resour
   min-height: 100svh;
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   body.home main > .section:first-of-type .hero {
     --home-hero-canvas-space: calc(8.375rem + env(safe-area-inset-bottom, 0rem));
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   body.home main > .section:first-of-type .hero {
     --home-hero-canvas-space: calc(7.75rem + env(safe-area-inset-bottom, 0rem));
   }

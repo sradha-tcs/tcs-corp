@@ -5,27 +5,9 @@
 @import url('../../styles/card-list.css');
 
 /*
- * Heading type H1 (Cards only): 1.75rem (28px) on mobile, 2.5rem (40px) on tablet, 3rem (48px)
- * on desktop, medium (Figma "Collection Section"); the other heading types keep the site's
- * heading sizes
+ * Heading type H1 (Cards only): the site's H1 (design Heading 1: 32 / 36 / 40 / 48px, 1.15,
+ * -0.03em) in medium, as the design's collection section headings (FourColumnSlider)
  */
 .cards.card-list h1.list-title {
-  --cards-h1-size: 1.75rem;
-
-  font-size: var(--cards-h1-size);
   font-weight: var(--font-weight-medium);
-  line-height: 1.2;
-  letter-spacing: calc(-0.03 * var(--cards-h1-size));
-}
-
-@media (width > 640px) {
-  .cards.card-list h1.list-title {
-    --cards-h1-size: 2.5rem;
-  }
-}
-
-@media (width >= 1024px) {
-  .cards.card-list h1.list-title {
-    --cards-h1-size: 3rem;
-  }
 }
