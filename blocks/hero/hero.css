@@ -582,6 +582,16 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
   text-align: start;
 }
 
+/*
+ * its meta row text (tags, content type, published date, reading time and the separators) in the
+ * secondary text colour (#5a5a5a), as in the design; the listen / download / share icons keep
+ * theirs. More specific than page-header.css (loaded after this file), which sets the default text
+ * colour
+ */
+.hero.variation-article-case-study .page-header-meta-row :is(.page-header-tags, .page-header-collection, .page-header-meta-line, .page-header-date, .page-header-reading-time) {
+  color: var(--color-text-secondary);
+}
+
 /* its CTAs: the Hero's CTA buttons, placed as the Page Header's (.page-header-ctas) */
 .hero.variation-article-case-study .hero-ctas {
   width: auto;
