@@ -110,6 +110,8 @@ const PAGE_HEADER_LAYOUTS = ['landing', 'secondary', 'article', 'display', 'cta-
 // styles/styles.css (display-1 ... display-3, heading-1 ... heading-5) with its --<style>-size and
 // --<style>-line-height
 const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
+// the Page Header's Title Font (Desktop / Tablet / Mobile), authored before Title size
+const TITLE_FONT = /^title-(desktop|tablet|mobile)-h\d$/;
 // Icon color values (the colours are in hero.css)
 const ICON_COLORS = ['icon-black', 'icon-white', 'icon-blue', 'icon-pale-blue'];
 
@@ -257,10 +259,11 @@ function tintIcon(block, content) {
  * style of styles/styles.css (title-size-display-1 -> --display-1-size, --display-1-line-height;
  * read by hero.css as --hero-title-font-size / --hero-title-line-height; Article and case study
  * also its --<style>-spacing, over the Page Header's title), so any style there can be offered
- * with just a dialog option; without one it is Display 2 (Article and case study: the Page Header
- * layout's size). The heading element
- * follows the size: a Display style or Heading 1 makes the title an h1, Heading 2 to 6 an h2 to
- * h6; without a size it keeps the element AEM delivers (Title heading level: h1 for new heroes).
+ * with just a dialog option. Display 2 is the default, also for heroes without a Title size
+ * (an Article and case study hero with a Page Header Title Font authored before keeps it). The
+ * heading element follows the chosen size: a Display style or Heading 1 makes the title an h1,
+ * Heading 2 to 5 an h2 to h5; without one it keeps the element AEM delivers (Title heading level:
+ * h1 for new heroes).
  * One h1 per page: an h1 earlier in main makes it an h2. Call it once the title is in the page.
  *
  * @param {Element} block The Hero block
@@ -269,17 +272,25 @@ function tintIcon(block, content) {
  */
 function sizeTitle(block, title) {
   if (!title) return title;
-  const size = [...block.classList].map((name) => name.match(TITLE_SIZE)).find(Boolean);
-  let level = title.localName;
-  if (size) {
-    const [, kind, step] = size;
-    block.style.setProperty('--hero-title-font-size', `var(--${kind}-${step}-size)`);
-    block.style.setProperty('--hero-title-line-height', `var(--${kind}-${step}-line-height)`);
-    // the style's tracking (Article and case study only: the other heroes keep none, hero.css)
-    block.style.setProperty('--hero-title-letter-spacing', `var(--${kind}-${step}-spacing)`);
+  const names = [...block.classList];
+  const chosen = names.map((name) => name.match(TITLE_SIZE)).find(Boolean);
+  // none chosen (heroes authored before Title size): Display 2, except an Article and case study
+  // hero with a Title Font authored before, which keeps it
+  const legacyFont = !chosen && block.classList.contains(ARTICLE_CASE_STUDY)
+    && names.some((name) => TITLE_FONT.test(name));
+  const [, kind, step] = chosen || (legacyFont ? [] : [null, 'display', '2']);
+  if (kind) {
+    // Display 2 is hero.css's default (the Home template may shrink it): only another style is set
+    if (`${kind}-${step}` !== 'display-2') {
+      block.style.setProperty('--hero-title-font-size', `var(--${kind}-${step}-size)`);
+      block.style.setProperty('--hero-title-line-height', `var(--${kind}-${step}-line-height)`);
+      block.style.setProperty('--hero-title-letter-spacing', `var(--${kind}-${step}-spacing)`);
+    }
+    // Article and case study: the size wins over the Page Header layout's title (hero.css)
     title.classList.add('hero-title-sized');
-    level = kind === 'display' ? 'h1' : `h${step}`;
   }
+  let level = title.localName;
+  if (chosen) level = kind === 'display' ? 'h1' : `h${step}`;
   const earlierH1 = [...(block.closest('main') || document).querySelectorAll('h1')]
     // eslint-disable-next-line no-bitwise
     .some((h1) => h1.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING);

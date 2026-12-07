@@ -14304,8 +14304,8 @@
         "valueType": "string",
         "name": "classes_titlesize",
         "label": "Title size",
-        "description": "The title's size from the site's type styles (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Every variation (in Article and case study it replaces the Page Header's Title Font).",
-        "value": "",
+        "description": "The title's size from the site's type styles (Display 2 by default, also for heroes without a Title size). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Every variation (in Article and case study it replaces the Page Header's Title Font).",
+        "value": "title-size-display-2",
         "options": [
           {
             "name": "Display 1",
@@ -14313,7 +14313,7 @@
           },
           {
             "name": "Display 2 (default)",
-            "value": ""
+            "value": "title-size-display-2"
           },
           {
             "name": "Display 3",

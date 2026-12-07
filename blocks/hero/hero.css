@@ -36,11 +36,14 @@
   --hero-title-color: var(--color-text-default);
 
   /*
-   * the title's type: Display 2 by default; a Title size (title-size-<style>) points these at the
-   * style's tokens in styles/styles.css (--<style>-size, --<style>-line-height; hero.js sizeTitle)
+   * the title's type: Display 2 (Title size Display 2, or none) from the styles/styles.css tokens;
+   * another Title size (title-size-<style>) points these at that style's --<style>-size,
+   * --<style>-line-height and --<style>-spacing (hero.js sizeTitle). Display 2 stays here, so the
+   * Home template can shrink it on short screens (templates/home: --display-font-size-2)
    */
   --hero-title-font-size: var(--display-font-size-2);
   --hero-title-line-height: var(--display-line-height);
+  --hero-title-letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
   --hero-eyebrow-color: var(--white-1000); /* #FFFFFF, the same on every BG Color */
   --hero-description-color: var(--color-text-secondary);
   --hero-description-max-width: 42.5rem; /* design: HeroHeader description 680px */
