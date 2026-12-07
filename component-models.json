@@ -32109,31 +32109,27 @@
         "value": "h2",
         "options": [
           {
-            "name": "H1 (48px, 32px on mobile)",
+            "name": "H1 (48px, tablet 36px, mobile 32px)",
             "value": "h1"
           },
           {
-            "name": "H2 (48px, 32px on mobile)",
+            "name": "H2 (40px, tablet 32px, mobile 28px)",
             "value": "h2"
           },
           {
-            "name": "H3 (40px, 28px on mobile)",
+            "name": "H3 (28px, mobile 24px)",
             "value": "h3"
           },
           {
-            "name": "H4 (28px, 24px on mobile)",
+            "name": "H4 (24px, tablet 22px, mobile 20px)",
             "value": "h4"
           },
           {
-            "name": "H5 (24px, 20px on mobile)",
+            "name": "H5 (20px, mobile 18px)",
             "value": "h5"
-          },
-          {
-            "name": "H6 (20px, 18px on mobile)",
-            "value": "h6"
           }
         ],
-        "description": "The heading level of the title, which also sets its size from the site type scale (styles.css): the desktop size, smaller on tablet and mobile. Use one H1 per page."
+        "description": "The heading level of the title, which also sets its size and weight (desktop / tablet / mobile). Use one H1 per page."
       },
       {
         "component": "boolean",
@@ -33456,13 +33452,9 @@
           {
             "name": "0.75rem (12px)",
             "value": "eyebrow-size-12"
-          },
-          {
-            "name": "0.875rem (14px)",
-            "value": "eyebrow-size-14"
           }
         ],
-        "description": "The same at every width. Default: 14px."
+        "description": "Default: 14px at every width. 12px: the design Label, at every width."
       },
       {
         "component": "select",

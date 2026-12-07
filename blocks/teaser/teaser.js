@@ -42,7 +42,7 @@ let newTabHint = '';
  * Links are Link items (teaser-link) and stats Stat items (teaser-stat), added with Add; the Links
  * and Stats multifields hold the ones authored before them. The Image collage layout was retired
  * (KB-D-102: the Image Collage block replaces it): a Teaser authored with it shows as Image & Text
- * and its Collage image items aren't shown (placeholders in the editor). The Image type Lotto
+ * and its Collage image items aren't shown. The Image type Lotto
  * plays a Lottie animation (.json) instead of a picture. Title Type sets the title's heading level
  * and its size, Description size the description's, both from the site type scale (styles.css
  * tokens, the same option at every width; weights come from the type styles, KB-D-103). The Style
@@ -51,8 +51,6 @@ let newTabHint = '';
  */
 
 const LAYOUTS = ['no-image', 'background', 'card'];
-// layouts no longer offered: their class is removed, the Teaser shows as Image & Text
-const RETIRED_LAYOUTS = ['image-collage'];
 const BG_COLORS = ['grey', 'dark', 'dark-green', 'navy'];
 // Image position (Image & Text): beside the text (left, right) or above / below it
 const IMAGE_POSITIONS = ['left', 'right', 'top', 'bottom'];
@@ -80,9 +78,6 @@ const BUTTON_SHADOWS = [
   'secondary-button-shadow',
 ];
 
-// the Image treatment values of the retired Collage image items (a dialog tab, the image, the
-// Image treatment), to tell them from Stat items
-const COLLAGE_TREATMENTS = ['black-white', 'normal'];
 // Style and Image options: property (normalized name) and its values, also block classes
 const OPTIONS = {
   textalignment: [
@@ -137,7 +132,6 @@ const OPTIONS = {
   // Eyebrow Font size: 12px or 14px at every width (teaser.css), else the Eyebrow Style's
   eyebrowfontsize: [
     'eyebrow-size-12',
-    'eyebrow-size-14',
   ],
   topspacing: [
     'spacing-header',
@@ -485,24 +479,17 @@ function buildMedia(block, props, layout) {
  */
 export default async function decorate(block) {
   const props = readProperties(block);
-  // Link and Stat items, and the retired Collage image items (not shown): a Link item has a link
-  // (in its first cell: a Stat item starts with an empty tab cell, its label may hold a link),
-  // a Collage image item a picture, or (without an image yet) only its Image treatment
+  // Link and Stat items: a Link item has a link (in its first cell: a Stat item starts with an
+  // empty tab cell, its label may hold a link). Guard: an item of the retired Image collage
+  // layout ends with its Image treatment (black-white / normal), never a stat's value
   const hasLink = (row) => !!row.firstElementChild?.querySelector('a[href]');
-  const isCollage = (row) => !!row.querySelector('picture') || (row.children.length === 3
-    && !textOf(row.children[1]) && COLLAGE_TREATMENTS.includes(textOf(row.lastElementChild)));
+  const oldCollageItem = (row) => ['black-white', 'normal'].includes(textOf(row.lastElementChild));
   const linkRows = itemRows(block, ['teaser-link'], (row) => KEY_VALUE_ITEM(row) && hasLink(row));
   const statRows = itemRows(block, ['teaser-stat'], (row) => KEY_VALUE_ITEM(row) && !hasLink(row)
-    && !isCollage(row));
-  const collageRows = itemRows(block, ['teaser-collage-image'], (row) => KEY_VALUE_ITEM(row)
-    && !hasLink(row) && isCollage(row));
+    && !oldCollageItem(row));
   const [t, hint] = await Promise.all([
     getPlaceholders(),
-    editorItemHint([
-      ...linkRows,
-      ...statRows,
-      ...collageRows,
-    ]),
+    editorItemHint([...linkRows, ...statRows]),
   ]);
   newTabHint = t('opensInNewTab', '(opens in a new tab)');
   const layout = option(block, props.classes, LAYOUTS);
@@ -581,19 +568,6 @@ export default async function decorate(block) {
     body.append(fromCell(props.shortdescription, 'div', 'teaser-short-description'));
   }
 
-  // in the editor, the retired Collage image items are placeholders below the text, so authors
-  // can find and delete them (on the page they aren't shown)
-  const pendingCollage = buildEditorItems(
-    collageRows,
-    t('collageEditorHint', 'Not shown: the Image collage layout was removed. Use the Image Collage block.'),
-  );
-  if (pendingCollage.length) {
-    const list = document.createElement('div');
-    list.className = 'teaser-collage-editor-items';
-    list.append(...pendingCollage);
-    body.append(list);
-  }
-
   const content = document.createElement('div');
   content.className = 'teaser-content';
   content.append(...[header, body].filter((part) => part.children.length));
@@ -603,7 +577,7 @@ export default async function decorate(block) {
 
   block.classList.remove(
     ...LAYOUTS,
-    ...RETIRED_LAYOUTS,
+    'image-collage', // the retired Image collage layout: the Teaser shows as Image & Text
     ...BG_COLORS.map((color) => `bg-${color}`),
     ...optionClasses,
   );
