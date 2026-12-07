@@ -945,6 +945,7 @@
         "column-break",
         "text",
         "text-block",
+        "custom-text-block",
         "image",
         "image-block",
         "button-block",

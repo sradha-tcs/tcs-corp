@@ -36,6 +36,7 @@ checks) live in [`../utils`](../utils/README.md).
 | `block-options-decorator.js` | `applyBlockOptions` (the Additional tab of every block dialog: an `anchor-…` class becomes the block's id, unique on the page; Hide block, padding and margin are classes styled in `styles/styles.css`) | `scripts.js` (`decorateMain`), `editor-support.js` |
 | `data-layer-decorator.js` | `trackPage`, `trackBlocks`, `trackInteractions`, `componentIdOf` (Adobe Client Data Layer for every block, Core Components schema, read by Adobe Tags / Web SDK; see "Data layer" below); `getComponentContext`; events page:view, cmp:formStart / formSuccess / formError (form:result), cmp:mediaProgress, app:error (KB-D-074) | `scripts.js`, list, modal |
 | `structured-data-decorator.js` | default `addArticleStructuredData` (the page's schema.org JSON-LD in the head, from its metadata) | article, blog and press-release templates |
+| `word-reveal-decorator.js` | `revealWords` (the words of a text slide in out of a blur, one after another, as it comes into view: a view timeline where supported, else on each coming into view; none for reduced motion or in Universal Editor; classes and custom properties named by the block), `wrapRevealWords` (the words as spans, keeping the inline formatting) | conversation-canvas (title), custom-text-block |
 
 ## Data layer
 

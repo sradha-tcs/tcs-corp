@@ -1,0 +1,314 @@
+# Custom Text Block
+
+Rich text with the built-in Text component's toolbar, a global text style, an alignment and an RGB colour for the whole text, three highlights (a global text style and colour) for parts of it, and the blur-and-fade word reveal of the Conversation Canvas title (on by default). Shown as **Custom Text Block** in Universal Editor.
+
+| Attribute | Value |
+| --------- | ----- |
+| Technical name | `custom-text-block` (template name "Custom Text Block", block class `custom-text-block`) |
+| Display name | Custom Text Block |
+| Block type | Independent block, key-value (one row per property) |
+| Status | Active; offered next to the Text Block and the built-in Text (KB-D-102, Proposed) |
+| Parent / children | Added to a Section, a Columns Container column or a Tabs Container tab (filters `section`, `columns-container`, `tabs`); no child items |
+| Owner / version / date | Not recorded |
+
+## Overview
+
+**Business purpose.** Text in one of the design's global text styles and any colour, with words or phrases picked out in their own style and colour (e.g. one brand-coloured phrase in Display 1), revealed word by word as the visitor scrolls to it.
+
+**Why a new block.** The [Text Block](../text-block/README.md) stays as it is (the user's request; it is the built-in Text's proxy, KB-D-084). This block keeps its rich text field and toolbar and adds its own options.
+
+**Parts of the text.** Edge Delivery publishes only semantic formatting: no colours, classes or styles on selected words (AGENTS.md "Rich text editor"), so the toolbar has no colour tool. The parts are marked with three of the toolbar's formats instead, each a **highlight** with its own global text style and colour in the Style tab: **Underline** (`<u>`), **Strikethrough** (`<del>`) and **Code** (`<code>`). A mark with a style or colour loses its own look (no underline, no line through, the text font instead of code); a mark without either keeps it. On the page a highlighted mark becomes a `span` (it is a highlight, not an underline, a deletion or code for screen readers); in Universal Editor the marks stay, so the text stays editable in place.
+
+**Colours.** Universal Editor has no colour picker field (its field types: text, textarea, rich text, select, multiselect, boolean, number, date-time, reference, content, tag, container, tab), so a colour is an **RGB hex** value typed in a text field (`#216AC3`, `#fff`), checked as it is typed (validation `^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$`) and again by the code (`utils/type-styles.js` `hexColor`: only hex reaches a style). A set colour is not a design token: it doesn't turn light on dark backgrounds, and its contrast is the author's to check (WCAG AA 4.5:1, 3:1 for Display and Heading sizes).
+
+**Text styles.** The 12 global text styles of `styles/styles.css` (Display 1-3, Heading 1-5, Body large, Body, Body small, Label), as their site tokens (`utils/type-styles.js` `typeStyle`: size, line height, letter spacing, weight; they change per breakpoint in styles.css).
+
+**Templates / page types.** Any page type.
+
+**Data source.** The block's own properties.
+
+**Related blocks.** [Text Block](../text-block/README.md) (sizes, width, columns), [Title Block](../title-block/README.md), the built-in Text; the [Conversation Canvas](../conversation-canvas/README.md) title shares the word reveal (`decorators/word-reveal-decorator.js`).
+
+**When to use.** A statement or lead text in a design style, with a word or phrase in another colour or style, optionally revealed word by word.
+
+**When not to use.** Plain running text (the built-in Text or the Text Block); several columns or a maximum width (Text Block); text whose colour must follow dark sections (leave the colour empty: the page's text colour adapts).
+
+## Visual Reference
+
+<!-- BEGIN GENERATED: screenshots (npm run build:docs) -->
+
+No handover screenshot of this block was identified.
+
+Universal Editor dialogs (no screenshot exists yet; to be captured on AEM author):
+
+```text
+[Screenshot Placeholder]
+
+File name:
+custom-text-block-dialog-content-desktop.png
+
+Purpose:
+The Content tab of the Custom Text Block properties in Universal Editor, with the fields of the table "Content tab — Custom Text Block" in Authorable Fields below.
+
+Annotations:
+A = Text
+```
+
+```text
+[Screenshot Placeholder]
+
+File name:
+custom-text-block-dialog-style-desktop.png
+
+Purpose:
+The Style tab of the Custom Text Block properties in Universal Editor, with the fields of the table "Style tab — Custom Text Block" in Authorable Fields below.
+
+Annotations:
+A = Text style
+B = Alignment
+C = Text colour
+D = Text animation
+E = Underline highlight: style
+F = Underline highlight: colour
+G = Strikethrough highlight: style
+H = Strikethrough highlight: colour
+I = Code highlight: style
+J = Code highlight: colour
+```
+
+```text
+[Screenshot Placeholder]
+
+File name:
+custom-text-block-dialog-additional-desktop.png
+
+Purpose:
+The Additional tab of the Custom Text Block properties in Universal Editor, with the fields of the table "Additional tab — Custom Text Block" in Authorable Fields below.
+
+Annotations:
+A = Anchor ID
+B = Hide block
+C = Animation Type
+D = Motion Speed
+E = Animation Trigger
+F = Padding left
+G = Padding right
+H = Padding top
+I = Padding bottom
+J = Margin left
+```
+
+<!-- END GENERATED: screenshots -->
+
+Test page: `drafts/custom-text-block.html` (open its blocks in a page of the local preview). Screenshots: Not recorded.
+
+## For Content Authors
+
+Add **Custom Text Block** from the component list of a Section, a Columns Container column or a Tabs Container tab. Write the text in place; select a word or phrase and press **Underline**, **Strikethrough** or **Code** in the toolbar to make it a highlight; set the styles and colours in the **Style** tab.
+
+The **Additional** tab is the one every block has: Anchor ID, Hide block, Animation Type / Motion Speed / Animation Trigger (the block's entrance, independent of the Text animation) and Padding / Margin (see [blocks/README.md](../README.md)).
+
+## Authorable Fields
+
+<!-- BEGIN GENERATED: fields (npm run build:docs) -->
+
+### Custom Text Block (`custom-text-block`)
+
+Model `custom-text-block`; template name "Custom Text Block" (the block class AEM renders); key-value block (one row per property); children: `richtext`.
+
+#### Content tab — Custom Text Block
+
+| Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
+| ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Text | `text` | richtext | No | "" | — | Underline, Strikethrough and Code in the toolbar mark the parts that get the Highlight styles (Style tab). | — |
+
+#### Style tab — Custom Text Block
+
+| Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
+| ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Text style | `classes_textstyle` | select | No | "" | Default (as the page) (""), Display 1 (`style-display-1`), Display 2 (`style-display-2`), Display 3 (`style-display-3`), Heading 1 (`style-heading-1`), Heading 2 (`style-heading-2`), Heading 3 (`style-heading-3`), Heading 4 (`style-heading-4`), Heading 5 (`style-heading-5`), Body large (`style-body-large`), Body (`style-body`), Body small (`style-body-small`), Label (`style-label`) | One of the global text styles (styles/styles.css) for the whole text; headings in the text keep their own size. Delivered as a block class. | — |
+| Alignment | `classes_textalign` | select | No | "" | Left (""), Center (`align-center`), Right (`align-right`) | Alignment of the text. Delivered as a block class. | — |
+| Text colour | `textcolor` | text | No | — | regExp: ^#([0-9a-fA-F]{3}\|[0-9a-fA-F]{6})$; customErrorMsg: An RGB hex colour: # and 3 or 6 digits / letters a-f, e.g. #216AC3. | RGB hex, e.g. #216AC3; empty: the text colour of the page (it turns light on dark backgrounds, a set colour doesn’t). Check the contrast (WCAG AA 4.5:1). | — |
+| Text animation | `classes_textreveal` | select | No | "" | On (blur and fade) (""), Off (`reveal-off`) | The words slide in out of a blur and fade in as the text comes into view (not in the editor, not for reduced motion). Delivered as a block class. | — |
+| Underline highlight: style | `classes_underlinestyle` | select | No | "" | Keep underline (""), Display 1 (`underline-display-1`), Display 2 (`underline-display-2`), Display 3 (`underline-display-3`), Heading 1 (`underline-heading-1`), Heading 2 (`underline-heading-2`), Heading 3 (`underline-heading-3`), Heading 4 (`underline-heading-4`), Heading 5 (`underline-heading-5`), Body large (`underline-body-large`), Body (`underline-body`), Body small (`underline-body-small`), Label (`underline-label`) | The global text style of the underlined words; with a style or colour they are no longer underlined. Delivered as a block class. | — |
+| Underline highlight: colour | `underlinecolor` | text | No | — | regExp: ^#([0-9a-fA-F]{3}\|[0-9a-fA-F]{6})$; customErrorMsg: An RGB hex colour: # and 3 or 6 digits / letters a-f, e.g. #216AC3. | RGB hex for the underlined words, e.g. #216AC3. | — |
+| Strikethrough highlight: style | `classes_strikestyle` | select | No | "" | Keep strikethrough (""), Display 1 (`strike-display-1`), Display 2 (`strike-display-2`), Display 3 (`strike-display-3`), Heading 1 (`strike-heading-1`), Heading 2 (`strike-heading-2`), Heading 3 (`strike-heading-3`), Heading 4 (`strike-heading-4`), Heading 5 (`strike-heading-5`), Body large (`strike-body-large`), Body (`strike-body`), Body small (`strike-body-small`), Label (`strike-label`) | The global text style of the struck-through words; with a style or colour they are no longer struck through. Delivered as a block class. | — |
+| Strikethrough highlight: colour | `strikecolor` | text | No | — | regExp: ^#([0-9a-fA-F]{3}\|[0-9a-fA-F]{6})$; customErrorMsg: An RGB hex colour: # and 3 or 6 digits / letters a-f, e.g. #216AC3. | RGB hex for the struck-through words. | — |
+| Code highlight: style | `classes_codestyle` | select | No | "" | Keep code (""), Display 1 (`code-display-1`), Display 2 (`code-display-2`), Display 3 (`code-display-3`), Heading 1 (`code-heading-1`), Heading 2 (`code-heading-2`), Heading 3 (`code-heading-3`), Heading 4 (`code-heading-4`), Heading 5 (`code-heading-5`), Body large (`code-body-large`), Body (`code-body`), Body small (`code-body-small`), Label (`code-label`) | The global text style of the words marked as code; with a style or colour they show in the text font. Delivered as a block class. | — |
+| Code highlight: colour | `codecolor` | text | No | — | regExp: ^#([0-9a-fA-F]{3}\|[0-9a-fA-F]{6})$; customErrorMsg: An RGB hex colour: # and 3 or 6 digits / letters a-f, e.g. #216AC3. | RGB hex for the words marked as code. | — |
+
+#### Additional tab — Custom Text Block
+
+| Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
+| ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Anchor ID | `classes_anchor` | text | No | — | regExp: ^anchor-[a-z0-9][a-z0-9-]*$; customErrorMsg: Start with anchor-, then lower-case letters, digits and hyphens. | A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services. Delivered as a block class. | — |
+| Hide block | `classes_hideblock` | boolean | No | `false` | on / off | Hides the whole block on the page until it is turned off (shown faded in the editor). Delivered as a block class. | — |
+| Animation Type | `classes_animation` | select | No | "" | None (""), Fade in (`motion-fade-in`), Fade up (`motion-fade-up`), Fade down (`motion-fade-down`), Fade left (`motion-fade-left`), Fade right (`motion-fade-right`), Slide up (`motion-slide-up`), Slide down (`motion-slide-down`), Slide left (`motion-slide-left`), Slide right (`motion-slide-right`), Scale in (`motion-scale-in`) | How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion. Delivered as a block class. | — |
+| Motion Speed | `classes_animationspeed` | select | No | "" | Medium (""), Fast (`motion-fast`), Slow (`motion-slow`) | How fast the animation runs: 0.3, 0.6 or 0.9 seconds. Shown when `classes_animation` is set and `classes_animation` is not empty. Delivered as a block class. | — |
+| Animation Trigger | `classes_animationtrigger` | select | No | "" | On Scroll / Viewport Entry (""), On Page Load (`motion-on-load`) | When the block's animations run. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page. Shown when `classes_animation` is set and `classes_animation` is not empty. Delivered as a block class. | — |
+| Padding left | `classes_paddingleft` | select | No | "" | Default (""), 0 (none) (`pl-0`), 0.25rem (space-100) (`pl-100`), 0.5rem (space-200) (`pl-200`), 0.75rem (space-300) (`pl-300`), 1rem (space-400) (`pl-400`), 1.25rem (space-500) (`pl-500`), 1.5rem (space-600) (`pl-600`), 2rem (space-800) (`pl-800`), 2.5rem (space-1000) (`pl-1000`), 3rem (space-1200) (`pl-1200`), 4rem (space-1600) (`pl-1600`), 5rem (space-2000) (`pl-2000`), 6rem (space-2400) (`pl-2400`), 7.5rem (space-3000) (`pl-3000`) | Delivered as a block class. | — |
+| Padding right | `classes_paddingright` | select | No | "" | Default (""), 0 (none) (`pr-0`), 0.25rem (space-100) (`pr-100`), 0.5rem (space-200) (`pr-200`), 0.75rem (space-300) (`pr-300`), 1rem (space-400) (`pr-400`), 1.25rem (space-500) (`pr-500`), 1.5rem (space-600) (`pr-600`), 2rem (space-800) (`pr-800`), 2.5rem (space-1000) (`pr-1000`), 3rem (space-1200) (`pr-1200`), 4rem (space-1600) (`pr-1600`), 5rem (space-2000) (`pr-2000`), 6rem (space-2400) (`pr-2400`), 7.5rem (space-3000) (`pr-3000`) | Delivered as a block class. | — |
+| Padding top | `classes_paddingtop` | select | No | "" | Default (""), 0 (none) (`pt-0`), 0.25rem (space-100) (`pt-100`), 0.5rem (space-200) (`pt-200`), 0.75rem (space-300) (`pt-300`), 1rem (space-400) (`pt-400`), 1.25rem (space-500) (`pt-500`), 1.5rem (space-600) (`pt-600`), 2rem (space-800) (`pt-800`), 2.5rem (space-1000) (`pt-1000`), 3rem (space-1200) (`pt-1200`), 4rem (space-1600) (`pt-1600`), 5rem (space-2000) (`pt-2000`), 6rem (space-2400) (`pt-2400`), 7.5rem (space-3000) (`pt-3000`) | Delivered as a block class. | — |
+| Padding bottom | `classes_paddingbottom` | select | No | "" | Default (""), 0 (none) (`pb-0`), 0.25rem (space-100) (`pb-100`), 0.5rem (space-200) (`pb-200`), 0.75rem (space-300) (`pb-300`), 1rem (space-400) (`pb-400`), 1.25rem (space-500) (`pb-500`), 1.5rem (space-600) (`pb-600`), 2rem (space-800) (`pb-800`), 2.5rem (space-1000) (`pb-1000`), 3rem (space-1200) (`pb-1200`), 4rem (space-1600) (`pb-1600`), 5rem (space-2000) (`pb-2000`), 6rem (space-2400) (`pb-2400`), 7.5rem (space-3000) (`pb-3000`) | Delivered as a block class. | — |
+| Margin left | `classes_marginleft` | select | No | "" | Default (""), 0 (none) (`ml-0`), 0.25rem (space-100) (`ml-100`), 0.5rem (space-200) (`ml-200`), 0.75rem (space-300) (`ml-300`), 1rem (space-400) (`ml-400`), 1.25rem (space-500) (`ml-500`), 1.5rem (space-600) (`ml-600`), 2rem (space-800) (`ml-800`), 2.5rem (space-1000) (`ml-1000`), 3rem (space-1200) (`ml-1200`), 4rem (space-1600) (`ml-1600`), 5rem (space-2000) (`ml-2000`), 6rem (space-2400) (`ml-2400`), 7.5rem (space-3000) (`ml-3000`) | Delivered as a block class. | — |
+| Margin right | `classes_marginright` | select | No | "" | Default (""), 0 (none) (`mr-0`), 0.25rem (space-100) (`mr-100`), 0.5rem (space-200) (`mr-200`), 0.75rem (space-300) (`mr-300`), 1rem (space-400) (`mr-400`), 1.25rem (space-500) (`mr-500`), 1.5rem (space-600) (`mr-600`), 2rem (space-800) (`mr-800`), 2.5rem (space-1000) (`mr-1000`), 3rem (space-1200) (`mr-1200`), 4rem (space-1600) (`mr-1600`), 5rem (space-2000) (`mr-2000`), 6rem (space-2400) (`mr-2400`), 7.5rem (space-3000) (`mr-3000`) | Delivered as a block class. | — |
+| Margin top | `classes_margintop` | select | No | "" | Default (""), 0 (none) (`mt-0`), 0.25rem (space-100) (`mt-100`), 0.5rem (space-200) (`mt-200`), 0.75rem (space-300) (`mt-300`), 1rem (space-400) (`mt-400`), 1.25rem (space-500) (`mt-500`), 1.5rem (space-600) (`mt-600`), 2rem (space-800) (`mt-800`), 2.5rem (space-1000) (`mt-1000`), 3rem (space-1200) (`mt-1200`), 4rem (space-1600) (`mt-1600`), 5rem (space-2000) (`mt-2000`), 6rem (space-2400) (`mt-2400`), 7.5rem (space-3000) (`mt-3000`) | Delivered as a block class. | — |
+| Margin bottom | `classes_marginbottom` | select | No | "" | Default (""), 0 (none) (`mb-0`), 0.25rem (space-100) (`mb-100`), 0.5rem (space-200) (`mb-200`), 0.75rem (space-300) (`mb-300`), 1rem (space-400) (`mb-400`), 1.25rem (space-500) (`mb-500`), 1.5rem (space-600) (`mb-600`), 2rem (space-800) (`mb-800`), 2.5rem (space-1000) (`mb-1000`), 3rem (space-1200) (`mb-1200`), 4rem (space-1600) (`mb-1600`), 5rem (space-2000) (`mb-2000`), 6rem (space-2400) (`mb-2400`), 7.5rem (space-3000) (`mb-3000`) | Delivered as a block class. | — |
+
+<!-- END GENERATED: fields -->
+
+## Screenshot-Based Authoring Steps
+
+### Authoring Step 1: Add the Custom Text Block
+
+In Universal Editor select a Section (or a Columns Container column, a Tabs Container tab), Add, choose **Custom Text Block**. Screenshot: Not recorded.
+
+### Values to Enter
+
+| Field | Value |
+| --- | --- |
+| Text | `Let's build the future together`, with `the future` selected and **Underline** pressed |
+
+### Authoring Step 2: Set its style
+
+Open the **Style** tab of the dialog. Screenshot: Not recorded.
+
+### Values to Enter
+
+| Field | Value |
+| --- | --- |
+| Text style | Display 1 |
+| Alignment | Center |
+| Text colour | (empty: the page's text colour) |
+| Text animation | On (blur and fade) |
+| Underline highlight: style | Display 1 |
+| Underline highlight: colour | `#216AC3` |
+
+## Variations
+
+- **Text style:** any of the 12 global styles (`style-display-1` … `style-label`); Default keeps the page's text style. Headings in the text keep their own size and take the colour.
+- **Alignment:** Left, Center (`align-center`), Right (`align-right`).
+- **Text colour:** any RGB hex.
+- **Text animation:** On (default), Off (`reveal-off`).
+- **Highlights:** Underline (`underline-*`, `underlinecolor`), Strikethrough (`strike-*`, `strikecolor`), Code (`code-*`, `codecolor`), each a global style and / or a colour.
+
+## Complete Authoring Example
+
+`Let's build the future together` in Display 1, centred, with `the future` underlined and the Underline highlight set to Display 1 in `#216AC3`: the sentence in the page's text colour with "the future" in brand blue, revealed word by word as it comes into view.
+
+## Content and Asset Guidelines
+
+One statement or a short paragraph per block; one or two highlighted phrases; the same colours as the design (brand blue `#216AC3`, the text colour) unless a campaign needs others.
+
+## Accessibility
+
+- The text's own semantics (headings, lists, links) as authored; highlights are spans on the page (no "underline", "deleted" or "code" announced).
+- Colours are the author's choice: check the contrast (WCAG 1.4.3 AA: 4.5:1, 3:1 for Display and Heading sizes); a set colour doesn't adapt to dark sections.
+- The word reveal is off for reduced motion, plays once per coming into view (no endless motion, WCAG 2.2.2) and leaves the text readable as one (the words are spans of the same elements).
+
+## Data Layer and Analytics
+
+The block is a component entry of the Adobe Client Data Layer like every block (`decorators/data-layer-decorator.js`); link and button clicks are captured centrally. The block pushes nothing itself.
+
+## Personalization
+
+None. No Target, AJO or consent integration exists.
+
+## Responsive Behavior
+
+The global text styles change size per breakpoint in `styles/styles.css` (mobile, 641px, 1024px); the block has no breakpoints of its own.
+
+## For Developers
+
+<!-- BEGIN GENERATED: files (npm run build:docs) -->
+
+```text
+blocks/custom-text-block/
+├── README.md
+├── _custom-text-block.json
+├── custom-text-block.css
+└── custom-text-block.js
+```
+
+| Decorator/Utility | Purpose | Execution or dependency point |
+| ----------------- | ------- | ----------------------------- |
+| [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `custom-text-block.js`: { fromCell } |
+| [`decorators/word-reveal-decorator.js`](../../decorators/word-reveal-decorator.js) | `revealWords` (the words of a text slide in out of a blur, one after another, as it comes into view: a view timeline where supported, else on each coming into view; none for reduced motion or in Universal Editor; classes | `custom-text-block.js`: { revealWords } |
+| [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `custom-text-block.js`: { isEditing, isInEditor } |
+| [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `custom-text-block.js`: { getPlaceholders } |
+| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `custom-text-block.js`: { readProperties, textOf } |
+| [`utils/type-styles.js`](../../utils/type-styles.js) | `typeStyle` (a global text style of styles/styles.css, Display 1-3, Heading 1-5, Body large, Body, Body small, Label, as its site tokens: size, line height, letter spacing, weight), `TYPE_STYLES`, `hexColor` (an RGB hex  | `custom-text-block.js`: { hexColor, typeStyle } |
+
+<!-- END GENERATED: files -->
+
+- **JavaScript (`custom-text-block.js`):** reads the rows (`readProperties`, `textOf`); the Text style and the highlight styles from the block classes (`style-*`, `underline-*`, `strike-*`, `code-*`), the colours from the rows (`hexColor`); sets `--custom-text-block-{text|underline|strike|code}-{size|line-height|spacing|weight|color}` on the block (only what is chosen) and `has-text-style` / `has-{underline|strike|code}-highlight`; `fromCell` moves the rich text into `div.custom-text-block-content` with its instrumentation; outside the editor the highlighted marks become `span.custom-text-block-{underline|strike|code}`; then `revealWords` (unless `reveal-off`). Without text: an empty block, and in the editor a hint (placeholder `customTextBlockEmpty`).
+- **CSS (`custom-text-block.css`):** alignment; the custom properties onto the text and the highlights; the word reveal (`custom-text-block-word`, `-word-text`, `-scroll-tracked`, `-scroll-reveal`, `-revealed`, keyframes `custom-text-block-reveal`, the words starting within `--custom-text-block-reveal-spread` 1.2s whatever the text's length); reduced motion.
+- **Input DOM:** `<div class="custom-text-block style-display-1 align-center underline-display-1"><div><div>text</div><div><p>Let's build <u>the future</u> together</p></div></div><div><div>underlinecolor</div><div>#216AC3</div></div></div>`.
+- **Rendered DOM:** `<div class="custom-text-block … has-text-style has-underline-highlight" style="--custom-text-block-text-size: var(--display-font-size-1); …"><div class="custom-text-block-content custom-text-block-scroll-tracked …"><p><span class="custom-text-block-word">…</span> <span class="custom-text-block-underline">…</span></p></div></div>`.
+- **Model (`_custom-text-block.json`):** Content: `text` (rich text, the Text's `richtext` filter); Style: `classes_textstyle`, `classes_textalign`, `textcolor`, `classes_textreveal`, `classes_underlinestyle`, `underlinecolor`, `classes_strikestyle`, `strikecolor`, `classes_codestyle`, `codecolor`; Additional (shared). `.eslintrc.js` `max-cells` allows 5 (the text and four colours).
+- **Tests:** `test/type-styles/type-styles.test.mjs` (the style map reads only tokens styles.css defines; hex colours only).
+
+## Extending the Block
+
+Add a style to `utils/type-styles.js` and the selects of `_custom-text-block.json` together; a fourth highlight needs another published inline format (superscript and subscript change the size and position) and an entry in `HIGHLIGHTS`; run `npm run build:json` and `npm run build:docs`.
+
+## For Site Administrators
+
+No configuration. UI texts from the locale's placeholders, with English fallbacks: `customTextBlockEmpty` (editor only).
+
+## For Architects
+
+A new block next to the Text Block (KB-D-102, Proposed: the user asked to leave the Text Block as it is, an exception to "reuse before create"). It reuses the shared modules: `decorators/content-decorator.js` (`fromCell`), `decorators/word-reveal-decorator.js` (`revealWords`, also the Conversation Canvas title's), `utils/type-styles.js` (`typeStyle`, `hexColor`), `utils/properties.js`, `utils/placeholders.js`, `utils/environment.js`, the Text's RTE filter.
+
+## For QA and Support Teams
+
+| ID | Scenario | Steps | Expected |
+| --- | --- | --- | --- |
+| CTB-QA-01 | Text style | Display 1, Center | The text at the Display 1 size of each breakpoint, centred |
+| CTB-QA-02 | Colour | Text colour `#216AC3`; then `blue` | Brand blue; `blue` is refused by the dialog (and ignored by the code) |
+| CTB-QA-03 | Highlight | Underline a phrase, Underline highlight: Heading 2, `#E8B931` | The phrase in Heading 2 and yellow, not underlined; a screen reader reads it as plain text |
+| CTB-QA-04 | Mark kept | Strikethrough a word, no Strikethrough highlight | The word struck through as usual |
+| CTB-QA-05 | Animation | On; scroll the block into view; then Off | The words slide in out of a blur; with Off the text shows as it is |
+| CTB-QA-06 | Reduced motion | Reduce motion in the OS | No reveal |
+| CTB-QA-07 | Editor | Edit the text in Universal Editor | The Text toolbar, the marks editable, no reveal |
+| CTB-QA-08 | Empty | No text, edit mode | The hint "Custom Text Block: add a Text." |
+
+## Troubleshooting
+
+- **A highlight doesn't apply:** the phrase must be marked with the same format (Underline, Strikethrough or Code) as the highlight that has a style or colour.
+- **The colour isn't saved:** it must be RGB hex with `#` (3 or 6 digits / letters a-f).
+- **No reveal:** Text animation Off, reduced motion, Universal Editor edit mode, or the text was already in view when the page opened (shown as it is).
+
+## Performance Considerations
+
+No requests of its own; one IntersectionObserver per block (the word reveal), no layout reads while decorating; the scroll-driven reveal runs on the compositor where supported.
+
+## Security and Privacy
+
+Authored content only; colours reach a style only as validated hex (`hexColor`), styles only from the fixed list (`typeStyle`). No personal data is read or pushed to the data layer.
+
+## Known Limitations
+
+- Three highlights per block (Underline, Strikethrough, Code): the published inline formats that don't change the text's size or position.
+- A set colour doesn't adapt to dark backgrounds; no colour picker in Universal Editor (hex values).
+- The words are inline blocks while they reveal: a decoration of a parent other than their own link or mark (e.g. an underlined link around bold text) doesn't reach them.
+
+## Related Documentation
+
+- [blocks/README.md](../README.md), [Text Block](../text-block/README.md), [Conversation Canvas](../conversation-canvas/README.md)
+- [utils/README.md](../../utils/README.md) (`type-styles.js`), [decorators/README.md](../../decorators/README.md) (`word-reveal-decorator.js`)
+- [Decision log](../../docs/handover/knowledge-base/decision-log.md) KB-D-102
+
+<!-- BEGIN GENERATED: usage (npm run build:docs) -->
+
+No block library or curated design page using this block was recorded in the library snapshot.
+
+Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/README.md) ([block governance](../../docs/handover/knowledge-base/blocks.md)).
+
+<!-- END GENERATED: usage -->
+
+## Change History
+
+| Version / decision | Change | Source | Date |
+| --- | --- | --- | --- |
+| KB-D-102 (Proposed) | The block: rich text, a global text style, alignment, an RGB colour, three highlights (Underline, Strikethrough, Code) with their own style and colour, the blur-and-fade word reveal (on by default, Off option) | Design request, branch Praneeth, not committed | 7 December 2026 |

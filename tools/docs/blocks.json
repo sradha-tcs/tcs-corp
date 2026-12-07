@@ -463,6 +463,14 @@
       "purpose": "Proxy of the built-in Text: the same rich text and toolbar plus text size, alignment, maximum width and columns",
       "variations": "Text size (regular, large, small), alignment, maximum width (75 / 66 / 50%), two columns"
     },
+    "custom-text-block": {
+      "name": "Custom Text Block",
+      "type": "Independent",
+      "category": "content",
+      "status": "Active",
+      "purpose": "Rich text in a global text style, alignment and RGB colour, with three highlights (Underline, Strikethrough, Code) in their own style and colour and the blur-and-fade word reveal",
+      "variations": "Text style (12 global styles), alignment, text colour, text animation on / off, Underline / Strikethrough / Code highlights (style, colour)"
+    },
     "image-block": {
       "name": "Image Block",
       "type": "Independent",

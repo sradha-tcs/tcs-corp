@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Custom Text Block (see README.md)
+
+   Contents
+   1. The text: alignment, the global text style and colour of the whole text
+   2. The highlights: the words marked with Underline, Strikethrough or Code
+   3. The word reveal (Text animation On): blur and fade, as the Conversation Canvas title
+   4. Reduced motion
+
+   The text style and the colours are custom properties set by custom-text-block.js from the
+   author's choices: --custom-text-block-{text|underline|strike|code}-{size|line-height|spacing|
+   weight|color}, the size, line height, spacing and weight read from the global tokens of
+   styles/styles.css (utils/type-styles.js); only what the author chose is set
+   ========================================================================== */
+
+/* ==========================================================================
+   1. The text
+   ========================================================================== */
+
+.custom-text-block {
+  /* the word reveal (section 3): each word's duration, the time over which the words start, how
+     far they slide in and how blurred they start */
+  --custom-text-block-reveal-duration: 1.8s;
+  --custom-text-block-reveal-spread: 1.2s;
+  --custom-text-block-reveal-distance: 1rem;
+  --custom-text-block-reveal-blur: 0.25rem;
+
+  text-align: start;
+}
+
+.custom-text-block.align-center {
+  text-align: center;
+}
+
+.custom-text-block.align-right {
+  text-align: end;
+}
+
+.custom-text-block .custom-text-block-content > :first-child {
+  margin-top: 0;
+}
+
+.custom-text-block .custom-text-block-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* the whole text (paragraphs and lists; headings keep their own size and take the colour) */
+.custom-text-block.has-text-style .custom-text-block-content {
+  color: var(--custom-text-block-text-color, inherit);
+  font-size: var(--custom-text-block-text-size, inherit);
+  font-weight: var(--custom-text-block-text-weight, inherit);
+  line-height: var(--custom-text-block-text-line-height, inherit);
+  letter-spacing: var(--custom-text-block-text-spacing, inherit);
+}
+
+.custom-text-block-empty {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   2. The highlights: on the page the marked words are spans (custom-text-block.js), in the
+      editor still the marks; a highlight with a style or colour drops the mark's own look
+   ========================================================================== */
+
+.custom-text-block.has-underline-highlight :is(u, .custom-text-block-underline) {
+  color: var(--custom-text-block-underline-color, inherit);
+  font-size: var(--custom-text-block-underline-size, inherit);
+  font-weight: var(--custom-text-block-underline-weight, inherit);
+  line-height: var(--custom-text-block-underline-line-height, inherit);
+  letter-spacing: var(--custom-text-block-underline-spacing, inherit);
+  text-decoration: none;
+}
+
+.custom-text-block.has-strike-highlight :is(del, .custom-text-block-strike) {
+  color: var(--custom-text-block-strike-color, inherit);
+  font-size: var(--custom-text-block-strike-size, inherit);
+  font-weight: var(--custom-text-block-strike-weight, inherit);
+  line-height: var(--custom-text-block-strike-line-height, inherit);
+  letter-spacing: var(--custom-text-block-strike-spacing, inherit);
+  text-decoration: none;
+}
+
+.custom-text-block.has-code-highlight :is(code, .custom-text-block-code) {
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  color: var(--custom-text-block-code-color, inherit);
+  font-family: inherit;
+  font-size: var(--custom-text-block-code-size, inherit);
+  font-weight: var(--custom-text-block-code-weight, inherit);
+  line-height: var(--custom-text-block-code-line-height, inherit);
+  letter-spacing: var(--custom-text-block-code-spacing, inherit);
+}
+
+/* ==========================================================================
+   3. The word reveal (decorators/word-reveal-decorator.js): the words slide in from the right out
+      of a blur, one after another; the words are inline blocks, so they take the underline of
+      their link or mark themselves
+   ========================================================================== */
+
+.custom-text-block .custom-text-block-word,
+.custom-text-block .custom-text-block-word-text {
+  display: inline-block;
+  text-decoration: inherit;
+}
+
+/* played when the text comes into view (each time it comes back): the words one after another
+   within --custom-text-block-reveal-spread, however long the text */
+.custom-text-block .custom-text-block-revealed .custom-text-block-word-text {
+  animation: custom-text-block-reveal var(--custom-text-block-reveal-duration) cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: calc(var(--custom-text-block-word-progress, 0) * var(--custom-text-block-reveal-spread));
+}
+
+/* waiting to come into view */
+.custom-text-block .custom-text-block-scroll-reveal:not(.custom-text-block-revealed) .custom-text-block-word-text {
+  opacity: 0;
+}
+
+@keyframes custom-text-block-reveal {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--custom-text-block-reveal-distance));
+    filter: blur(var(--custom-text-block-reveal-blur));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* where the browser has scroll-driven animations the words follow the scroll as the text comes
+   into view, one after another */
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 30%) {
+  .custom-text-block .custom-text-block-scroll-tracked {
+    view-timeline-name: --custom-text-block-view;
+    view-timeline-axis: block;
+    view-timeline-inset: 0;
+  }
+
+  .custom-text-block .custom-text-block-scroll-tracked .custom-text-block-word {
+    animation: custom-text-block-reveal 1s linear both;
+    animation-timeline: --custom-text-block-view;
+    animation-range:
+      cover calc(var(--custom-text-block-word-progress) * 18%)
+      cover calc(12% + var(--custom-text-block-word-progress) * 18%);
+  }
+}
+
+/* ==========================================================================
+   4. Reduced motion: the text shows as it is
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-text-block .custom-text-block-scroll-tracked .custom-text-block-word,
+  .custom-text-block .custom-text-block-scroll-tracked .custom-text-block-word-text {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
+}
