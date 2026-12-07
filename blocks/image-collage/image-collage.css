@@ -328,6 +328,18 @@
     filter: none;
 }
 
+/*
+ * Image colour (the block's option): every collage image in colour (images-normal) or black and
+ * white (images-black-white), whatever its own Image treatment; after the item rules, so it wins
+ */
+.image-collage.images-normal .image-collage-item img {
+    filter: none;
+}
+
+.image-collage.images-black-white .image-collage-item img {
+    filter: grayscale(1);
+}
+
 /* Slots and Figma opacity */
 
 .image-collage .image-collage-item-1 {
@@ -512,8 +524,8 @@
 /*
  * Depth look (Zig-zag animation + parallax movement, below 1024px only; from 1024px every mode
  * has the design's photo look): each image's parallax depth also sets
- * how near it looks: far images (depth 0.1) smaller, more transparent, blurred and behind, near
- * ones (0.9) almost full size, more opaque, sharp and in front. Scale, opacity and blur add to the
+ * how near it looks: far images (depth 0.1) smaller, more transparent and behind, near ones
+ * (0.9) almost full size, more opaque and in front (no blur). Scale and opacity add to the
  * float (transform) and the parallax (translate); a look, not motion, so also with reduced motion
  * and in the editor.
  *
@@ -621,11 +633,10 @@
 
         /*
          * the design's depth of each image (its career-photo values): opacity 0.35 + 0.55 x
-         * depth (0.405 for depth 0.1 to 0.845 for 0.9; instead of the slot's Figma opacity) and
-         * blur 4px x (1 - depth) (3.6px to 0.4px)
+         * depth (0.405 for depth 0.1 to 0.845 for 0.9; instead of the slot's Figma opacity); no
+         * blur (removed on 7 December 2026: the photos are sharp at every width)
          */
         opacity: calc(0.35 + 0.55 * var(--image-collage-depth));
-        filter: blur(calc((1 - var(--image-collage-depth)) * 0.25rem));
     }
 }
 

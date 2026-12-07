@@ -423,6 +423,28 @@
                     "description": "How the collage images move. Disable: still. Enable: they float up and down in a zig-zag, with a pause / play button. Zig-zag + parallax: the float, and the images move at different speeds as the page scrolls. Parallax: only the scroll movement (not in Firefox). Nothing moves in the editor or when the visitor prefers reduced motion."
                 },
                 {
+                    "component": "select",
+                    "valueType": "string",
+                    "name": "imageColour",
+                    "label": "Image colour",
+                    "value": "",
+                    "options": [
+                        {
+                            "name": "Per image (each item's Image treatment)",
+                            "value": ""
+                        },
+                        {
+                            "name": "All in colour (Normal)",
+                            "value": "images-normal"
+                        },
+                        {
+                            "name": "All black and white",
+                            "value": "images-black-white"
+                        }
+                    ],
+                    "description": "The colour of all collage images at once. Per image: each Collage image item's Image treatment decides. All in colour / All black and white: every image, whatever its own Image treatment."
+                },
+                {
                     "component": "tab",
                     "name": "additionalTab",
                     "label": "Additional"

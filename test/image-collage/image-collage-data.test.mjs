@@ -79,3 +79,15 @@ describe('Image Collage: rows', () => {
     assert.equal(isImagePropertyRow(3, 'backgroundimage'), false);
   });
 });
+
+describe('Image Collage: Image colour', () => {
+  it('offers all in colour and all black and white as block classes', () => {
+    assert.deepEqual(OPTIONS.imagecolour, ['images-normal', 'images-black-white']);
+  });
+
+  it('uses class names no other option uses', () => {
+    const others = Object.entries(OPTIONS).filter(([name]) => name !== 'imagecolour')
+      .flatMap(([, values]) => values);
+    OPTIONS.imagecolour.forEach((value) => assert.ok(!others.includes(value), value));
+  });
+});

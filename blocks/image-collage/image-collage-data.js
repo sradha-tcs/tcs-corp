@@ -55,6 +55,12 @@ export const OPTIONS = {
   backgroundcolor: [
     'bg-navy',
   ],
+  // Image colour: all collage images in colour or black and white, whatever their own Image
+  // treatment; none (per image) is the default
+  imagecolour: [
+    'images-normal',
+    'images-black-white',
+  ],
   // Image animation: none (still) is the default
   imageanimation: [
     'images-float',
