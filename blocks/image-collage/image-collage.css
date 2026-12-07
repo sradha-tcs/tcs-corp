@@ -510,7 +510,8 @@
 }
 
 /*
- * Depth look (Zig-zag animation + parallax movement only): each image's parallax depth also sets
+ * Depth look (Zig-zag animation + parallax movement, below 1024px only; from 1024px every mode
+ * has the design's photo look): each image's parallax depth also sets
  * how near it looks: far images (depth 0.1) smaller, more transparent, blurred and behind, near
  * ones (0.9) almost full size, more opaque, sharp and in front. Scale, opacity and blur add to the
  * float (transform) and the parallax (translate); a look, not motion, so also with reduced motion
@@ -605,20 +606,27 @@
     }
 }
 
-.image-collage.images-zigzag-parallax .image-collage-item {
-    inset: var(--image-collage-top) auto auto var(--image-collage-left);
-    width: var(--image-collage-width);
-    height: var(--image-collage-height);
-    z-index: var(--image-collage-layer);
-    scale: calc(0.9 + 0.1 * var(--image-collage-depth));
+/*
+ * Below 1024px only: from 1024px Zig-zag animation + parallax movement uses the design's photo
+ * positions, sizes, opacity and corners as every other mode (the desktop rules), and differs only
+ * in its movement (the float and the parallax)
+ */
+@media (width < 1024px) {
+    .image-collage.images-zigzag-parallax .image-collage-item {
+        inset: var(--image-collage-top) auto auto var(--image-collage-left);
+        width: var(--image-collage-width);
+        height: var(--image-collage-height);
+        z-index: var(--image-collage-layer);
+        scale: calc(0.9 + 0.1 * var(--image-collage-depth));
 
-    /*
-     * the design's depth of each image (its career-photo values): opacity 0.35 + 0.55 x depth
-     * (0.405 for depth 0.1 to 0.845 for 0.9; instead of the slot's Figma opacity) and blur
-     * 4px x (1 - depth) (3.6px to 0.4px)
-     */
-    opacity: calc(0.35 + 0.55 * var(--image-collage-depth));
-    filter: blur(calc((1 - var(--image-collage-depth)) * 0.25rem));
+        /*
+         * the design's depth of each image (its career-photo values): opacity 0.35 + 0.55 x
+         * depth (0.405 for depth 0.1 to 0.845 for 0.9; instead of the slot's Figma opacity) and
+         * blur 4px x (1 - depth) (3.6px to 0.4px)
+         */
+        opacity: calc(0.35 + 0.55 * var(--image-collage-depth));
+        filter: blur(calc((1 - var(--image-collage-depth)) * 0.25rem));
+    }
 }
 
 /* the prototype's career-float (4px + 8px x depth, in rem) */
@@ -1101,68 +1109,52 @@
     }
 
     /*
-     * Photos at fixed sizes
+     * The photos (the design's "Background / independent photos", the 1440 x 1024 frame, from
+     * 1024px): every Image animation the same, positions and sizes in % of the block (they follow
+     * its width), photo 9 at its fixed size; opacity and the 24px corners in the slot rules above;
+     * each image fills its box (cover). The modes differ only in their movement
      */
+    .image-collage .image-collage-item :is(picture, img) {
+        height: 100%;
+    }
+
     .image-collage .image-collage-item-1 {
         inset: -31.25% 17.43% 79.79% 52.15%;
-        width: 27.375rem; /* 438px */
-        height: 32.9375rem; /* 527px */
     }
 
     .image-collage .image-collage-item-2 {
         inset: -5.57% -23.06% 54.1% 92.64%;
-        width: 27.375rem; /* 438px */
-        height: 32.9375rem; /* 527px */
     }
 
-    /*
-     * Slots 3 and 7 (left of the text): their Figma left edge (% of the block, the 1440px frame),
-     * else further left, so they end a --space-400 gap before the 37.5rem text column, which they
-     * would reach behind from 1024px to about 1175px (KB-D-097); from about 1176px the Figma
-     * position is the smaller one, so the 1440px frame is unchanged
-     */
     .image-collage .image-collage-item-3 {
-        inset: 60.94% 84.58% 16.11% min(-16.11%, calc(50% - 18.75rem - 28.375rem - var(--space-400)));
-        width: 28.375rem; /* 454px */
-        height: 14.6875rem; /* 235px */
+        inset: 60.94% 84.58% 16.11% -16.11%;
     }
 
     .image-collage .image-collage-item-4 {
         inset: 73.05% 53.54% -27.05% 18.89%;
-        width: 24.8125rem; /* 397px */
-        height: 34.5625rem; /* 553px */
     }
 
     .image-collage .image-collage-item-5 {
         inset: -14.26% 53.4% 74.61% 22.01%;
-        width: 22.125rem; /* 354px */
-        height: 25.375rem; /* 406px */
     }
 
     .image-collage .image-collage-item-6 {
         inset: 50% -23.06% 16.11% 88.06%;
-        width: 31.5rem; /* 504px */
-        height: 21.6875rem; /* 347px */
     }
 
     .image-collage .image-collage-item-7 {
-        inset: 14.16% 82.15% 50% min(-11.88%, calc(50% - 18.75rem - 26.75rem - var(--space-400)));
-        width: 26.75rem; /* 428px */
-        height: 22.9375rem; /* 367px */
+        inset: 14.16% 82.15% 50% -11.88%;
     }
 
     .image-collage .image-collage-item-8 {
         inset: 80.08% 33.33% -5.66% 49.93%;
-        width: 15.0625rem; /* 241px */
-        height: 16.375rem; /* 262px */
     }
 
     .image-collage .image-collage-item-9 {
-        right: 14.6231rem; /* 233.97px */
         top: 69.71%;
+        right: 14.6231rem; /* 233.97px */
         bottom: 18.88%;
-        width: 12.3625rem; /* 197.8px */
-        height: 7.3rem; /* 116.8px */
+        width: 12.3638rem; /* 197.82px */
     }
 }
 

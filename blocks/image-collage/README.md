@@ -306,7 +306,7 @@ The timing of each image follows the design's image inventory (`image-collage.cs
 
 **The parallax (the prototype's).** `image-collage.js` writes the block's progress through the viewport as `--parallax-progress` on the block (`sectionProgress`, `utils/viewport.js`: -1 when it enters from the bottom, 0 when its centre and the viewport's align, 1 when it leaves through the top, 4 decimals); `image-collage.css` moves each image by `progress × --image-collage-parallax-range (4rem) × (1 − 2 × depth)`. The script listens to scroll and resize only while the block is on screen (`watchVisibility`), reads the block's box once per animation frame (never while decorating) and writes only a changed value; it doesn't run for reduced motion and stops while paused. It works in every browser. The effects use the individual transform properties so they add up: the float `transform`, the parallax `translate`, the depth look `scale`. Unknown values are ignored (still).
 
-**Positions (Zig-zag animation + parallax movement only).** In this mode the 9 images are placed at the design's positions, in % of the whole block at every width (the image layer covers the block; the other modes keep the slot positions of their 64rem composition), each image filling and cropping its box (`object-fit: cover`); the float, the parallax and the depth look move and scale them from there:
+**Positions.** From 1024px every Image animation (Disabled, Enable, Zig-zag + parallax, Parallax) places the 9 photos at the design's "Background / independent photos" frame (1440 × 1024): left / right / top / bottom in % of the block, so the photos follow the block's width (at 1440px: photo 1 438 × 527px), photo 9 at its fixed size (197.82px wide, 233.97px from the right), each image filling its box (`object-fit: cover`), with the slot's Figma opacity (1, 0.7, 0.6, 1, 0.4, 0.5, 1, 1, 1) and 24px corners; the modes differ only in their movement. Below 1024px the other modes keep the slot positions of their 64rem composition, and Zig-zag animation + parallax movement places the 9 images at its own positions, in % of the whole block (the image layer covers the block), the float, the parallax and the depth look moving and scaling them from there:
 
 | Slot | Left | Top | Width | Height |
 | --- | --- | --- | --- | --- |
@@ -336,7 +336,7 @@ On phones (640px and below) the images take the design's mobile positions instea
 
 Width and height are shares of the block, so an image's shape follows the block's. Measured against the text's element boxes (wider than the text lines): at 1440px no image reaches the text, at 641px to 1023px images 6, 7 and 9 reach behind its edges, at 390px only image 9, at 640px images 6, 7 and 9 (the text stays above them, layer 2).
 
-**Depth look (Zig-zag animation + parallax movement only).** Each image's parallax depth d (the table above) also sets how near it looks, as the design's career photos: opacity `0.35 + 0.55·d` (0.405 for 0.10 to 0.845 for 0.90, instead of the slot's Figma opacity), blur `4px × (1 − d)` (3.6px to 0.4px), size `scale: 0.9 + 0.1·d` (91% to 99%) and stacking (depth × 10, rounded: near images in front). At 1440 × 1024 the images measure the design's values exactly (opacity, blur, left and top). It is a look, not motion: it also shows with reduced motion, in Firefox and in the editor. The Image treatment (black and white) stays; the other modes keep the Figma opacity and no blur.
+**Depth look (Zig-zag animation + parallax movement, below 1024px only; from 1024px the photos have the design's look in every mode, 7 December 2026).** Each image's parallax depth d (the table above) also sets how near it looks, as the design's career photos: opacity `0.35 + 0.55·d` (0.405 for 0.10 to 0.845 for 0.90, instead of the slot's Figma opacity), blur `4px × (1 − d)` (3.6px to 0.4px), size `scale: 0.9 + 0.1·d` (91% to 99%) and stacking (depth × 10, rounded: near images in front).
 
 ### Background image
 
@@ -414,7 +414,7 @@ The block's breakpoints are the site's (KB-D-097, KB-D-088): mobile up to 640px,
 - **Text spacing (every width):** the content is centred in the block, its boxes as high as their text: 20px (`--space-500`) between the title and the description, 16px (`--space-400`) between the description and the CTAs.
 - **Mobile (640px and below):** the block is 50rem high; the images keep their positions in a fixed 64rem wide composition, centred and cropped at the sides; title 2rem; CTAs 3rem high with 0.875rem (14px) text.
 - **Tablet (641px to 1023px):** the block is 46.875rem high (50rem with Navy); the content column is 37.5rem wide; title 2.5rem; CTAs 3rem high with 0.875rem (14px) text; the photos at the tablet sizes.
-- **Desktop (1024px and above):** the block is 64rem high; the images are placed in percentages of the block at the desktop sizes (designed for the 1440px frame); the title in the heading style of its Title Type (at every width, see Style options); CTAs 3rem high with 0.875rem (14px) text. From 1024px to about 1175px, where they would reach behind the text column, slots 3 and 7 move further left so they end 1rem (`--space-400`) before it (`min()` of their Figma left edge and the column's); from about 1176px, and at 1440px, they are at their Figma positions.
+- **Desktop (1024px and above):** the block is 64rem high; the photos at the design's frame in % of the block in every Image animation (see Image animation › Positions; photos 3 and 7 end before the text column at every desktop width); the title in the heading style of its Title Type (at every width, see Style options); CTAs 3rem high with 0.875rem (14px) text.
 
 ## For Developers
 
@@ -546,7 +546,7 @@ Authored content only. No external HTML is injected, no personal data is read or
 
 - In Zig-zag animation + parallax movement some images reach behind the edges of the text on tablets and narrow phones (images 6, 7 and 9; the text stays above them, but where they meet its legibility depends on the images: the Background image overlay doesn't cover the collage images).
 - The overlay applies only with a Background image (the photos of blocks without one aren't darkened, as before). Its strength is fixed (70% to 85% of the block colour): a very busy image can still make the collage images behind the text compete with it.
-- The depth look applies only to Zig-zag animation + parallax movement; its values come from the slot depths, not from authored fields.
+- The depth look applies only to Zig-zag animation + parallax movement below 1024px; its values come from the slot depths, not from authored fields.
 - At most nine images; the slot positions are fixed by the design.
 - The images are decorative only (`aria-hidden`); their alt text isn't announced.
 - The Teaser's Layout Image collage offers the same design (KB-D-063, Proposed).
@@ -574,6 +574,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Desktop photos (1024px and above) at the design's "Background / independent photos" frame in every Image animation: positions and sizes in % of the block (before fixed rem sizes, and photos 3 and 7 moved left up to 1175px), photo 9 197.82px wide 233.97px from the right, Figma opacity, 24px corners, images filling their boxes; Zig-zag + parallax no longer uses its own positions and depth look (opacity, blur, scale) there, only its movement differs; tablet, mobile and the texture image unchanged | User request (feature/image-collage) | 7 December 2026 |
 | — | Text spacing: 20px between title and description, 16px between description and CTAs at every width (before 30-63px and 62-188px of visible space); the fixed heights of the content, text area, title and description removed (they sized to the Figma frame and clipped two-line titles on tablet and desktop), so the boxes size to their text; the block's height is unchanged | User request (feature/image-collage) | 7 December 2026 |
 | — | Aligned with the Teaser: title tablet H1 36px and H2 32px (the other sizes already matched), H6 removed from Title Type (H6 titles look like H5); eyebrow 14px / 22.4px regular (before 12px semibold); description default 14px / 19.6px (Body, before 16px), Description size options Default (14px), 16px (`title-16`) and Body Large (18px) (Body Standard 14px removed, as it is the default now) | User request (feature/image-collage) | 7 December 2026 |
 | — | Unit tests: the options and the collage image decisions moved into `image-collage-data.js` (no DOM; `image-collage.js` imports it, behaviour unchanged) and tested in `test/image-collage/image-collage-data.test.mjs` (11 tests) | User request (feature/image-collage) | 6 December 2026 |
