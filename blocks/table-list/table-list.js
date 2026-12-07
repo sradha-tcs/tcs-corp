@@ -51,6 +51,7 @@ const HEADER_POSITIONS = ['beside'];
 // variations whose items without a Link show nothing instead of a decorative arrow
 const LINK_OPTIONAL = ['approach'];
 const MOTIONS = ['none', 'fade', 'slide', 'reveal'];
+// H1 remains readable for older content; the authoring model offers H2, H3 and H4.
 const HEADINGS = ['h1', 'h2', 'h3', 'h4'];
 const TRADEMARKS = { tm: '™', r: '®' };
 const ITEM_FIELDS = ['number', 'title', 'trademark', 'description', 'link'];
@@ -179,7 +180,7 @@ function readBlock(block) {
     variation,
     backgroundColor,
     heading: textOf(headingCell),
-    headingType: pick(headingCell?.querySelector('h1, h2, h3, h4, h5, h6')?.tagName, HEADINGS, 'h1'),
+    headingType: pick(headingCell?.querySelector('h1, h2, h3, h4, h5, h6')?.tagName, HEADINGS, 'h2'),
     eyebrow: textOf(cells.listeyebrow),
     headerPosition: pick(textOf(cells.headerposition), HEADER_POSITIONS, ''),
     maxItems: Number.isNaN(maxItems) ? 4 : Math.min(Math.max(maxItems, 1), MAX_ITEMS),
