@@ -27,15 +27,22 @@ export {
  */
 /** the List Item's title and description style (appended to its Display tab) */
 export const ITEM_STYLE = ['titleSize', 'titleColor', 'descriptionColor'];
+/** the List Item's Show 3-line ellipsis (Display tab, below Show Description; off by default) */
+export const ITEM_ELLIPSIS = ['descriptionEllipsis'];
 export const ITEM_LAYOUT = [null, 'link', 'newTab', 'ctaStyle', null, 'headline', 'summary', 'image',
   'eyebrow', 'tags', 'subtitle', 'ctaLabel', null, 'kind', 'theme', 'analyticsLabel', 'ariaLabel',
-  'titleHidden', 'showDescription', 'showImage', 'showEyebrow', 'showLabel', 'showActionLabel',
-  ...ITEM_STYLE, 'hoverEffect'];
+  'titleHidden', 'showDescription', ...ITEM_ELLIPSIS, 'showImage', 'showEyebrow', 'showLabel',
+  'showActionLabel', ...ITEM_STYLE, 'hoverEffect'];
 export const ITEM_FIELDS = ITEM_LAYOUT.filter(Boolean);
+/** the List Item rendered before its Show 3-line ellipsis (27 cells, 24 without tabs) */
+export const ITEM_LAYOUT_BEFORE_ELLIPSIS = ITEM_LAYOUT
+  .filter((field) => !ITEM_ELLIPSIS.includes(field));
+const ITEM_FIELDS_BEFORE_ELLIPSIS = ITEM_LAYOUT_BEFORE_ELLIPSIS.filter(Boolean);
 /** the Card hover effect of a List Item (its Display tab's last field, KB-D-081) */
 export const ITEM_HOVER = ['hoverEffect'];
 /** the List Item rendered before its Card hover effect (26 cells, 23 without tabs) */
-export const ITEM_LAYOUT_BEFORE_HOVER = ITEM_LAYOUT.filter((field) => !ITEM_HOVER.includes(field));
+export const ITEM_LAYOUT_BEFORE_HOVER = ITEM_LAYOUT_BEFORE_ELLIPSIS
+  .filter((field) => !ITEM_HOVER.includes(field));
 const ITEM_FIELDS_BEFORE_HOVER = ITEM_LAYOUT_BEFORE_HOVER.filter(Boolean);
 /** the Display toggles of a List Item (appended to the model: older rows have fewer cells) */
 export const ITEM_DISPLAY = ['titleHidden', 'showDescription', 'showImage', 'showEyebrow', 'showLabel',
@@ -50,7 +57,8 @@ const ITEM_FIELDS_BEFORE_CTA = ITEM_LAYOUT_BEFORE_CTA.filter(Boolean);
 
 /**
  * The layout of a List Item row of `count` cells: the model's, with or without its tab cells
- * (AEM delivers a cell per field: 27 or 24 cells); a row rendered before the Card hover effect (26
+ * (AEM delivers a cell per field: 28 or 25 cells); a row rendered before the Show 3-line ellipsis
+ * (27 or 24 cells); before the Card hover effect (26
  * or 23 cells); before the title and description style (23 or 20
  * cells; startsWithTab tells a 23-cell row's two layouts apart), before CTA style (22 or 19
  * cells); or before the Display toggles were added (ariaLabel its last cell: 16 or 13 cells), the
@@ -61,6 +69,8 @@ const ITEM_FIELDS_BEFORE_CTA = ITEM_LAYOUT_BEFORE_CTA.filter(Boolean);
 export function itemLayoutFor(count, startsWithTab = true) {
   if (count === ITEM_LAYOUT.length) return ITEM_LAYOUT;
   if (count === ITEM_FIELDS.length) return ITEM_FIELDS;
+  if (count === ITEM_LAYOUT_BEFORE_ELLIPSIS.length) return ITEM_LAYOUT_BEFORE_ELLIPSIS;
+  if (count === ITEM_FIELDS_BEFORE_ELLIPSIS.length) return ITEM_FIELDS_BEFORE_ELLIPSIS;
   if (count === ITEM_LAYOUT_BEFORE_HOVER.length) return ITEM_LAYOUT_BEFORE_HOVER;
   // 23 cells: the fields before the Card hover effect without tab cells, or a row rendered before
   // the title style with its tab cells (it starts with the empty Link tab cell)
@@ -84,14 +94,19 @@ const ITEM_DISPLAY_OFF = ['titleHidden'];
 /**
  * A List Item's Display toggles: the Show options, Show Action Label too, are on unless authored
  * off ("false"); Hide Title is off unless authored on ("true"). An item shows its call to action
- * unless its own Show Action Label is off.
+ * unless its own Show Action Label is off. Show 3-line ellipsis is off unless authored on ("true";
+ * items authored before it show the full description).
  * @param {Object} item the authored values (titleHidden, showDescription, ...)
  * @returns {{ titleHidden: boolean, showDescription: boolean, showImage: boolean,
- *   showEyebrow: boolean, showLabel: boolean, showActionLabel: boolean }}
+ *   showEyebrow: boolean, showLabel: boolean, showActionLabel: boolean,
+ *   descriptionEllipsis: boolean }}
  */
 export function itemDisplay(item = {}) {
-  return Object.fromEntries(ITEM_DISPLAY.map((name) => [name,
-    ITEM_DISPLAY_OFF.includes(name) ? isYes(item[name]) : text(item[name]).toLowerCase() !== 'false']));
+  return {
+    ...Object.fromEntries(ITEM_DISPLAY.map((name) => [name,
+      ITEM_DISPLAY_OFF.includes(name) ? isYes(item[name]) : text(item[name]).toLowerCase() !== 'false'])),
+    descriptionEllipsis: isYes(item.descriptionEllipsis),
+  };
 }
 
 export const SOURCES = ['parent', 'fixed', 'tags'];

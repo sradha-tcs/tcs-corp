@@ -1498,6 +1498,22 @@
         {
           "component": "boolean",
           "valueType": "boolean",
+          "name": "descriptionEllipsis",
+          "label": "Show 3-line ellipsis",
+          "value": false,
+          "description": "On: this card's description is cut to three lines, with an ellipsis (…) only when it is longer. Off (default): the full description.",
+          "condition": {
+            "!==": [
+              {
+                "var": "showDescription"
+              },
+              false
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
           "name": "showImage",
           "label": "Show Image",
           "value": true,

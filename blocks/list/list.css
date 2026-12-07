@@ -62,3 +62,14 @@
     opacity: 1;
   }
 }
+
+/*
+ * A List Item's Show 3-line ellipsis (descriptionEllipsis): its description is cut to three lines,
+ * with an ellipsis only when it is longer (decorators/card-list-decorator.js descriptionOf)
+ */
+.list.card-list .list-description-ellipsis {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}

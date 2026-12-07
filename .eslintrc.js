@@ -33,8 +33,8 @@ module.exports = {
       'table-list': 10,
       'table-list-card': 6,
       // List Item: CTA style, Title size, Title colour, Description colour and the Card hover
-      // effect (KB-D-081)
-      'list-item': 24,
+      // effect (KB-D-081), Show 3-line ellipsis
+      'list-item': 25,
       // Card: CTA 1 / CTA 2 (link, style, new tab) and Title size
       card: 23,
       'table-col-5': 5,
