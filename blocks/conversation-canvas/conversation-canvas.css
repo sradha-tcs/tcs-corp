@@ -236,14 +236,16 @@
   letter-spacing: -0.0438rem;
 }
 
-/* the default title (Figma): two lines, its size per device in section 12 */
+/* the default title: the global Display 1 style (styles/styles.css: 52px, 80px from 641px, 96px
+   from 1024px, regular, line height 1.1); its width per device in section 12 */
 .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
   box-sizing: border-box;
   color: var(--palette-neutral-100);
-  font-family: var(--body-font-family);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  font-family: var(--heading-font-family);
+  font-size: var(--display-1-size);
+  font-weight: var(--display-1-weight);
+  line-height: var(--display-line-height);
+  letter-spacing: var(--display-1-spacing);
   text-align: center;
 }
 
@@ -1647,10 +1649,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
     width: 22.125rem;
     max-width: 100%;
-    height: 6.625rem;
-    max-height: 6.625rem;
     margin: 0;
-    font-size: 2.75rem;
   }
 
   .conversation-canvas .conversation-canvas-search {
@@ -1759,10 +1758,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
     width: 100%;
     max-width: 36.25rem;
-    height: 9.625rem;
-    max-height: 9.625rem;
     margin: 0 auto;
-    font-size: 4rem;
   }
 
   .conversation-canvas .conversation-canvas-search-form {
@@ -1881,7 +1877,6 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     max-width: 80rem;
     min-height: 14.375rem;
     margin: 0 auto;
-    font-size: 6rem;
   }
 
   .conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {
