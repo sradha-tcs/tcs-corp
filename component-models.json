@@ -14147,6 +14147,370 @@
     ]
   },
   {
+    "id": "header",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "tcsLogo",
+        "label": "TCS Logo",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tcsLogoAlt",
+        "label": "TCS Logo Alt Text",
+        "value": "Tata Consultancy Services",
+        "description": "Names the logo link for screen readers."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "tcsLogoLink",
+        "label": "TCS Logo Link",
+        "description": "Usually the locale Home page."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "tataLogo",
+        "label": "TATA Logo",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tataLogoAlt",
+        "label": "TATA Logo Alt Text",
+        "value": "TATA Group",
+        "description": "Names the logo link for screen readers."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "tataLogoLink",
+        "label": "TATA Logo Link",
+        "description": "Usually https://www.tata.com/."
+      },
+      {
+        "component": "container",
+        "name": "menu",
+        "label": "Menu",
+        "collapsible": true,
+        "fields": [
+          {
+            "component": "aem-content",
+            "valueType": "string",
+            "name": "menuRootPath",
+            "label": "Menu root path",
+            "description": "Select the parent folder of the navigation pages (e.g., /curated-design-pages)"
+          },
+          {
+            "component": "number",
+            "valueType": "number",
+            "name": "menuDepth",
+            "label": "Menu depth",
+            "value": 3,
+            "min": 1,
+            "max": 3
+          }
+        ]
+      },
+      {
+        "component": "tab",
+        "name": "displayTab",
+        "label": "Display"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headerOverlay",
+        "label": "Header over the first block",
+        "value": "",
+        "description": "At every width: whether the logo bar lies transparent over the page's first block. Auto: detects dark/light background.",
+        "options": [
+          {
+            "name": "Auto (based on first block)",
+            "value": ""
+          },
+          {
+            "name": "Always (over the first block)",
+            "value": "always"
+          },
+          {
+            "name": "Never (the page starts below the header)",
+            "value": "never"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headerDesktopPosition",
+        "label": "Desktop behavior",
+        "value": "float",
+        "description": "From 1024px. Float scrolls away with the page; Sticky stays at the top.",
+        "options": [
+          {
+            "name": "Float (scrolls with the page)",
+            "value": "float"
+          },
+          {
+            "name": "Sticky (stays at the top)",
+            "value": "sticky"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headerTabletPosition",
+        "label": "Tablet behavior",
+        "value": "sticky",
+        "description": "From 641px to 1023px. Sticky stays at the top; Float scrolls away with the page.",
+        "options": [
+          {
+            "name": "Sticky (stays at the top)",
+            "value": "sticky"
+          },
+          {
+            "name": "Float (scrolls with the page)",
+            "value": "float"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headerMobilePosition",
+        "label": "Mobile behavior",
+        "value": "sticky",
+        "description": "Up to 640px. Sticky stays at the top; Float scrolls away with the page.",
+        "options": [
+          {
+            "name": "Sticky (stays at the top)",
+            "value": "sticky"
+          },
+          {
+            "name": "Float (scrolls with the page)",
+            "value": "float"
+          }
+        ]
+      },
+      {
+        "component": "tab",
+        "name": "additionalTab",
+        "label": "Additional"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "classes_anchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
+          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+        }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_hideblock",
+        "label": "Hide block",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "tcs-header",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "tcsLogo",
+        "label": "TCS Logo",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tcsLogoAlt",
+        "label": "TCS Logo Alt Text",
+        "value": "Tata Consultancy Services",
+        "description": "Names the logo link for screen readers."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "tcsLogoLink",
+        "label": "TCS Logo Link",
+        "description": "Usually the locale Home page."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "tataLogo",
+        "label": "TATA Logo",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tataLogoAlt",
+        "label": "TATA Logo Alt Text",
+        "value": "TATA Group",
+        "description": "Names the logo link for screen readers."
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "tataLogoLink",
+        "label": "TATA Logo Link",
+        "description": "Usually https://www.tata.com/."
+      },
+      {
+        "component": "container",
+        "name": "menu",
+        "label": "Menu",
+        "collapsible": true,
+        "fields": [
+          {
+            "component": "aem-content",
+            "valueType": "string",
+            "name": "menuRootPath",
+            "label": "Menu root path",
+            "description": "Select the parent folder of the navigation pages (e.g., /curated-design-pages)"
+          },
+          {
+            "component": "number",
+            "valueType": "number",
+            "name": "menuDepth",
+            "label": "Menu depth",
+            "value": 3,
+            "min": 1,
+            "max": 3
+          }
+        ]
+      },
+      {
+        "component": "tab",
+        "name": "displayTab",
+        "label": "Display"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headerOverlay",
+        "label": "Header over the first block",
+        "value": "",
+        "description": "At every width: whether the logo bar lies transparent over the page's first block. Auto: detects dark/light background.",
+        "options": [
+          {
+            "name": "Auto (based on first block)",
+            "value": ""
+          },
+          {
+            "name": "Always (over the first block)",
+            "value": "always"
+          },
+          {
+            "name": "Never (the page starts below the header)",
+            "value": "never"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headerDesktopPosition",
+        "label": "Desktop behavior",
+        "value": "float",
+        "description": "From 1024px. Float scrolls away with the page; Sticky stays at the top.",
+        "options": [
+          {
+            "name": "Float (scrolls with the page)",
+            "value": "float"
+          },
+          {
+            "name": "Sticky (stays at the top)",
+            "value": "sticky"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headerTabletPosition",
+        "label": "Tablet behavior",
+        "value": "sticky",
+        "description": "From 641px to 1023px. Sticky stays at the top; Float scrolls away with the page.",
+        "options": [
+          {
+            "name": "Sticky (stays at the top)",
+            "value": "sticky"
+          },
+          {
+            "name": "Float (scrolls with the page)",
+            "value": "float"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headerMobilePosition",
+        "label": "Mobile behavior",
+        "value": "sticky",
+        "description": "Up to 640px. Sticky stays at the top; Float scrolls away with the page.",
+        "options": [
+          {
+            "name": "Sticky (stays at the top)",
+            "value": "sticky"
+          },
+          {
+            "name": "Float (scrolls with the page)",
+            "value": "float"
+          }
+        ]
+      },
+      {
+        "component": "tab",
+        "name": "additionalTab",
+        "label": "Additional"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "classes_anchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
+          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+        }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_hideblock",
+        "label": "Hide block",
+        "value": false
+      }
+    ]
+  },
+  {
     "id": "hero",
     "fields": [
       {
@@ -32070,188 +32434,6 @@
         "name": "fragment",
         "label": "Fragment",
         "description": "A page whose content (any components, e.g. Columns, Title, Text, Image, Button) is shown in the tab."
-      }
-    ]
-  },
-  {
-    "id": "tcs-header",
-    "fields": [
-      {
-        "component": "tab",
-        "name": "contentTab",
-        "label": "Content"
-      },
-      {
-        "component": "reference",
-        "valueType": "string",
-        "name": "tcsLogo",
-        "label": "TCS Logo",
-        "multi": false
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "tcsLogoAlt",
-        "label": "TCS Logo Alt Text",
-        "value": "Tata Consultancy Services",
-        "description": "Names the logo link for screen readers."
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "name": "tcsLogoLink",
-        "label": "TCS Logo Link",
-        "description": "Usually the locale Home page."
-      },
-      {
-        "component": "reference",
-        "valueType": "string",
-        "name": "tataLogo",
-        "label": "TATA Logo",
-        "multi": false
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "tataLogoAlt",
-        "label": "TATA Logo Alt Text",
-        "value": "TATA Group",
-        "description": "Names the logo link for screen readers."
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "name": "tataLogoLink",
-        "label": "TATA Logo Link",
-        "description": "Usually https://www.tata.com/."
-      },
-      {
-        "component": "container",
-        "name": "menu",
-        "label": "Menu",
-        "collapsible": true,
-        "fields": [
-          {
-            "component": "aem-content",
-            "valueType": "string",
-            "name": "menuRootPath",
-            "label": "Menu root path",
-            "description": "Select the parent folder of the navigation pages (e.g., /curated-design-pages)"
-          },
-          {
-            "component": "number",
-            "valueType": "number",
-            "name": "menuDepth",
-            "label": "Menu depth",
-            "value": 3,
-            "min": 1,
-            "max": 3
-          }
-        ]
-      },
-      {
-        "component": "tab",
-        "name": "displayTab",
-        "label": "Display"
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "headerOverlay",
-        "label": "Header over the first block",
-        "value": "",
-        "description": "At every width: whether the logo bar lies transparent over the page's first block. Auto: detects dark/light background.",
-        "options": [
-          {
-            "name": "Auto (based on first block)",
-            "value": ""
-          },
-          {
-            "name": "Always (over the first block)",
-            "value": "always"
-          },
-          {
-            "name": "Never (the page starts below the header)",
-            "value": "never"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "headerDesktopPosition",
-        "label": "Desktop behavior",
-        "value": "float",
-        "description": "From 1024px. Float scrolls away with the page; Sticky stays at the top.",
-        "options": [
-          {
-            "name": "Float (scrolls with the page)",
-            "value": "float"
-          },
-          {
-            "name": "Sticky (stays at the top)",
-            "value": "sticky"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "headerTabletPosition",
-        "label": "Tablet behavior",
-        "value": "sticky",
-        "description": "From 641px to 1023px. Sticky stays at the top; Float scrolls away with the page.",
-        "options": [
-          {
-            "name": "Sticky (stays at the top)",
-            "value": "sticky"
-          },
-          {
-            "name": "Float (scrolls with the page)",
-            "value": "float"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "headerMobilePosition",
-        "label": "Mobile behavior",
-        "value": "sticky",
-        "description": "Up to 640px. Sticky stays at the top; Float scrolls away with the page.",
-        "options": [
-          {
-            "name": "Sticky (stays at the top)",
-            "value": "sticky"
-          },
-          {
-            "name": "Float (scrolls with the page)",
-            "value": "float"
-          }
-        ]
-      },
-      {
-        "component": "tab",
-        "name": "additionalTab",
-        "label": "Additional"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "classes_anchor",
-        "label": "Anchor ID",
-        "description": "A unique ID of the block on the page, starting with anchor-",
-        "validation": {
-          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
-          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
-        }
-      },
-      {
-        "component": "boolean",
-        "valueType": "boolean",
-        "name": "classes_hideblock",
-        "label": "Hide block",
-        "value": false
       }
     ]
   },

@@ -52,6 +52,9 @@ module.exports = {
       // Form Variations items: Field type, the item's fields (calendar: name, label, width,
       // mandatory, depends on; CTA: label, link, style, width, depends on; repeatable section:
       // name, heading, save label, minimum entries, depends on)
+      // the TCS Header model, kept so components authored before KB-D-107 stay editable: a
+      // key-value model without a definition of its own (new ones use the Header block's model)
+      'tcs-header': 11,
       'field-calendar': 6,
       'field-cta': 6,
       'field-repeater': 6,

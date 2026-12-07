@@ -15,15 +15,16 @@ import { uniqueId } from '../../utils/ids.js';
 import { LIGHT_CLASSES, headerTheme } from './header-theme.js';
 
 /*
- * TCS Header (blocks/tcs-header/_tcs-header.json), in two roles:
- * - the site header: loadHeader (scripts/aem.js) builds an empty tcs-header block in <header> in
- *   the eager phase; it loads the page's Navigation page (inherited, else the locale's
+ * Header (blocks/header/_header.json), the only header block, in two roles (KB-D-107):
+ * - the site header: loadHeader (scripts/aem.js) builds an empty header block in <header> in
+ *   the lazy phase; it loads the page's Navigation page (inherited, else the locale's
  *   references/nav), mounts it as <header><div class="nav-wrapper"><nav id="nav"> (header
  *   Canvases in <div class="nav-canvas">) and runs the header's scroll, height and logo theme
- *   behaviour (decorateSiteHeader). It replaces the former blocks/header (KB-D-105).
+ *   behaviour (decorateSiteHeader).
  * - the authored block on the Navigation page (or any page): the TCS and TATA logos, the tablet /
  *   mobile menu toggle and its drawer (decorate). In the nav fragment it also applies the Header
- *   over the first block and the header positions.
+ *   over the first block and the header positions. Components authored as TCS Header (class
+ *   tcs-header, before KB-D-107) are decorated as this block (scripts.js aliasLegacyBlocks).
  */
 
 const normalizePath = (path) => path.replace(/\.html$/, '').replace(/\/$/, '') || '/';
@@ -160,18 +161,18 @@ function loadNavFragment() {
 
 /**
  * Moves the nav's Conversation Canvas sections out of the nav (into the header Canvas row); a
- * TCS Header that shares a section with a Canvas stays in the nav, in a section of its own.
+ * Header block that shares a section with a Canvas stays in the nav, in a section of its own.
  * @param {Element} nav
  * @returns {Element[]} the Canvas sections, removed from the nav
  */
 function takeCanvasSections(nav) {
   const sections = [...nav.children].filter((section) => section.querySelector('.conversation-canvas'));
   sections.forEach((section) => {
-    const bar = section.querySelector('.tcs-header');
+    const bar = section.querySelector('.header');
     if (bar) {
       const own = document.createElement('div');
       own.className = 'section';
-      own.append(bar.closest('.tcs-header-wrapper') || bar);
+      own.append(bar.closest('.header-wrapper') || bar);
       section.before(own);
     }
     section.remove();
@@ -180,7 +181,7 @@ function takeCanvasSections(nav) {
 }
 
 /**
- * The site header: the empty tcs-header block loadHeader (scripts/aem.js) puts in <header>
+ * The site header: the empty header block loadHeader (scripts/aem.js) puts in <header>
  * becomes <header><div class="nav-wrapper"><nav id="nav">{Navigation page}</nav></div>
  * <div class="nav-canvas">{header Canvases}</div></header>. Without a Navigation page the block
  * stays empty and the header keeps its reserved space.
@@ -189,7 +190,7 @@ function takeCanvasSections(nav) {
 async function decorateSiteHeader(block) {
   const header = block.closest('header');
   const [t, fragment] = await Promise.all([getPlaceholders(), loadNavFragment()]);
-  // the nav's TCS Header has set its Header over the first block by now; without one, the
+  // the nav's Header block has set its Header over the first block by now; without one, the
   // first-visit guess goes back to the automatic layout (utils/header-space.js)
   settleHeaderOverlay();
   if (!fragment) return;
@@ -204,7 +205,7 @@ async function decorateSiteHeader(block) {
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
   // decorateBlock (aem.js) marked <header> as the block's wrapper: it isn't one once mounted
-  header.classList.remove('tcs-header-wrapper');
+  header.classList.remove('header-wrapper');
   block.replaceWith(navWrapper);
   setupScrollProgress(navWrapper);
 
@@ -217,7 +218,7 @@ async function decorateSiteHeader(block) {
   }
 
   trackHeaderHeight(header);
-  setupDynamicLogoTheme(nav.querySelector('.tcs-header-menu-toggle'));
+  setupDynamicLogoTheme(nav.querySelector('.header-menu-toggle'));
 }
 
 /**
@@ -289,16 +290,16 @@ function menuSettings(props) {
  */
 function buildMobileSearch(t) {
   const container = document.createElement('div');
-  container.className = 'tcs-header-mobile-search';
+  container.className = 'header-mobile-search';
 
   const form = document.createElement('form');
-  form.className = 'tcs-header-search-form';
+  form.className = 'header-search-form';
   form.setAttribute('role', 'search');
 
   const input = document.createElement('input');
   input.type = 'search';
   input.name = 'q';
-  input.id = uniqueId('tcs-header-search');
+  input.id = uniqueId('header-search');
   input.placeholder = t('headerSearchPlaceholder', 'Ask us about transformation...');
   input.autocomplete = 'off';
 
@@ -311,13 +312,13 @@ function buildMobileSearch(t) {
   // voice search isn't implemented yet: the button says it is unavailable
   const mic = document.createElement('button');
   mic.type = 'button';
-  mic.className = 'tcs-header-mic-btn';
+  mic.className = 'header-mic-btn';
   mic.setAttribute('aria-label', t('searchByVoice', 'Search by voice'));
   mic.setAttribute('aria-disabled', 'true');
 
   const submit = document.createElement('button');
   submit.type = 'submit';
-  submit.className = 'tcs-header-submit-btn';
+  submit.className = 'header-submit-btn';
   submit.setAttribute('aria-label', t('submitSearch', 'Submit search'));
   submit.disabled = true;
 
@@ -360,19 +361,19 @@ function menuLink(node, currentPath, className) {
  */
 async function buildMobileDrawer(drawer, root, depth, t) {
   const content = document.createElement('div');
-  content.className = 'tcs-header-drawer-content';
+  content.className = 'header-drawer-content';
 
   const tree = await loadMenuTree(root, depth);
   const currentPath = normalizePath(window.location.pathname);
 
   const main = document.createElement('div');
-  main.className = 'tcs-header-drawer-main';
+  main.className = 'header-drawer-main';
 
   const accordionList = document.createElement('div');
-  accordionList.className = 'tcs-header-accordion-list';
+  accordionList.className = 'header-accordion-list';
 
   const l3Panel = document.createElement('div');
-  l3Panel.className = 'tcs-header-l3-panel';
+  l3Panel.className = 'header-l3-panel';
   l3Panel.id = `${drawer.id}-l3`;
   l3Panel.hidden = true;
 
@@ -393,16 +394,16 @@ async function buildMobileDrawer(drawer, root, depth, t) {
   const showL3 = (l1Node, l2Node, trigger) => {
     const back = document.createElement('button');
     back.type = 'button';
-    back.className = 'tcs-header-l3-back';
+    back.className = 'header-l3-back';
     back.textContent = `${t('backTo', 'Back to')} ${l1Node.title}`;
     back.addEventListener('click', () => showMain({ restoreFocus: true }));
 
     const list = document.createElement('ul');
-    list.className = 'tcs-header-l3-list';
+    list.className = 'header-l3-list';
     list.setAttribute('aria-label', l2Node.title);
     l2Node.children.forEach((l3Node) => {
       const li = document.createElement('li');
-      li.append(menuLink(l3Node, currentPath, 'tcs-header-l3-link'));
+      li.append(menuLink(l3Node, currentPath, 'header-l3-link'));
       list.append(li);
     });
 
@@ -417,41 +418,41 @@ async function buildMobileDrawer(drawer, root, depth, t) {
 
   const setOpen = (item, open) => {
     item.classList.toggle('is-open', open);
-    item.querySelector('.tcs-accordion-toggle')?.setAttribute('aria-expanded', String(open));
-    const submenu = item.querySelector('.tcs-accordion-submenu');
+    item.querySelector('.header-accordion-toggle')?.setAttribute('aria-expanded', String(open));
+    const submenu = item.querySelector('.header-accordion-submenu');
     if (submenu) submenu.hidden = !open;
   };
 
   tree.children.forEach((l1Node, index) => {
     const item = document.createElement('div');
-    item.className = 'tcs-accordion-item';
+    item.className = 'header-accordion-item';
 
     // the L1 label goes to its page; the row and its chevron button open the accordion
     const heading = document.createElement('div');
-    heading.className = 'tcs-accordion-header';
-    heading.append(menuLink(l1Node, currentPath, 'tcs-accordion-label'));
+    heading.className = 'header-accordion-header';
+    heading.append(menuLink(l1Node, currentPath, 'header-accordion-label'));
     item.append(heading);
 
     if (l1Node.children.length) {
       const submenu = document.createElement('ul');
-      submenu.className = 'tcs-accordion-submenu';
+      submenu.className = 'header-accordion-submenu';
       submenu.id = `${drawer.id}-l1-${index + 1}`;
       submenu.hidden = true;
 
       const toggle = document.createElement('button');
       toggle.type = 'button';
-      toggle.className = 'tcs-accordion-toggle';
+      toggle.className = 'header-accordion-toggle';
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-controls', submenu.id);
       toggle.setAttribute('aria-label', `${l1Node.title} ${t('submenu', 'submenu')}`);
       const chevron = document.createElement('span');
-      chevron.className = 'tcs-accordion-chevron';
+      chevron.className = 'header-accordion-chevron';
       toggle.append(chevron);
       heading.append(toggle);
 
       toggle.addEventListener('click', () => {
         const open = !item.classList.contains('is-open');
-        accordionList.querySelectorAll('.tcs-accordion-item').forEach((other) => setOpen(other, false));
+        accordionList.querySelectorAll('.header-accordion-item').forEach((other) => setOpen(other, false));
         setOpen(item, open);
       });
       heading.addEventListener('click', (event) => {
@@ -464,19 +465,19 @@ async function buildMobileDrawer(drawer, root, depth, t) {
           // an L2 page with children opens the L3 panel
           const drill = document.createElement('button');
           drill.type = 'button';
-          drill.className = 'tcs-submenu-drill';
+          drill.className = 'header-submenu-drill';
           drill.setAttribute('aria-expanded', 'false');
           drill.setAttribute('aria-controls', l3Panel.id);
           const label = document.createElement('span');
-          label.className = 'tcs-submenu-drill-label';
+          label.className = 'header-submenu-drill-label';
           label.textContent = l2Node.title;
           const icon = document.createElement('span');
-          icon.className = 'tcs-submenu-drill-icon';
+          icon.className = 'header-submenu-drill-icon';
           drill.append(label, icon);
           drill.addEventListener('click', () => showL3(l1Node, l2Node, drill));
           li.append(drill);
         } else {
-          li.append(menuLink(l2Node, currentPath, 'tcs-submenu-link'));
+          li.append(menuLink(l2Node, currentPath, 'header-submenu-link'));
         }
         submenu.append(li);
       });
@@ -513,7 +514,7 @@ function buildLogo(imageCell, altCell, linkCell, className, fallback) {
 
 export default async function decorate(block) {
   // the site header: the block loadHeader builds directly in <header> (buildBlock: one empty
-  // row and cell); an authored TCS Header always has content and sits in a section
+  // row and cell); an authored Header block always has content and sits in a section
   const empty = !block.textContent.trim() && !block.querySelector('img, picture, a');
   if (block.parentElement?.tagName === 'HEADER' && empty) {
     await decorateSiteHeader(block);
@@ -548,22 +549,22 @@ export default async function decorate(block) {
   const { root, depth } = menuSettings(props);
 
   const bar = document.createElement('div');
-  bar.className = 'tcs-header-bar';
+  bar.className = 'header-bar';
 
-  const brandLogo = buildLogo(props.tcslogo, props.tcslogoalt, props.tcslogolink, 'tcs-header-brand', t('tcsLogo', 'Tata Consultancy Services'));
-  const tataLogo = buildLogo(props.tatalogo, props.tatalogoalt, props.tatalogolink, 'tcs-header-group', t('tataLogo', 'TATA Group'));
+  const brandLogo = buildLogo(props.tcslogo, props.tcslogoalt, props.tcslogolink, 'header-brand', t('tcsLogo', 'Tata Consultancy Services'));
+  const tataLogo = buildLogo(props.tatalogo, props.tatalogoalt, props.tatalogolink, 'header-group', t('tataLogo', 'TATA Group'));
 
   // Hamburger toggle button
   const toggleBtn = document.createElement('button');
   toggleBtn.type = 'button';
-  toggleBtn.className = 'tcs-header-menu-toggle';
+  toggleBtn.className = 'header-menu-toggle';
   toggleBtn.setAttribute('aria-label', t('mainNavigation', 'Main navigation'));
   toggleBtn.setAttribute('aria-expanded', 'false');
 
   // the drawer is in the DOM from the start (aria-controls), its menu is built on first use
   const drawer = document.createElement('div');
-  drawer.className = 'tcs-header-menu-drawer';
-  drawer.id = `tcs-header-menu-${crypto.randomUUID()}`;
+  drawer.className = 'header-menu-drawer';
+  drawer.id = `header-menu-${crypto.randomUUID()}`;
   drawer.hidden = true;
   toggleBtn.setAttribute('aria-controls', drawer.id);
   let menu = null;
@@ -584,7 +585,7 @@ export default async function decorate(block) {
     document.body.classList.toggle('nav-menu-open', nextState);
 
     // a drawer moved into the header's nav wrapper (see below) stays in sync
-    const targetDrawer = document.querySelector('.tcs-header-menu-drawer') || drawer;
+    const targetDrawer = document.querySelector('.header-menu-drawer') || drawer;
     targetDrawer.hidden = !nextState;
 
     // the full-screen menu is modal: the page behind it can't be reached or read
@@ -629,6 +630,6 @@ export default async function decorate(block) {
   }
 
   // in the nav fragment the site header (decorateSiteHeader) starts the logo theme once mounted;
-  // a TCS Header put straight into a header starts it itself
+  // a Header block put straight into a header starts it itself
   if (block.isConnected && block.closest('header')) setupDynamicLogoTheme(toggleBtn);
 }

@@ -41,7 +41,7 @@ Every block folder has a README with the same structure (overview, authoring, di
 | Columns Container | [blocks/columns-container/README.md](../../../blocks/columns-container/README.md) | Table | [blocks/table/README.md](../../../blocks/table/README.md) |
 | Conversation Canvas | [blocks/conversation-canvas/README.md](../../../blocks/conversation-canvas/README.md) | Table List | [blocks/table-list/README.md](../../../blocks/table-list/README.md) |
 | Embed | [blocks/embed/README.md](../../../blocks/embed/README.md) | Tabs | [blocks/tabs/README.md](../../../blocks/tabs/README.md) |
-| Filter List | [blocks/filter-list/README.md](../../../blocks/filter-list/README.md) | TCS Header | [blocks/tcs-header/README.md](../../../blocks/tcs-header/README.md) |
+| Filter List | [blocks/filter-list/README.md](../../../blocks/filter-list/README.md) | Header | [blocks/header/README.md](../../../blocks/header/README.md) |
 | Footer | [blocks/footer/README.md](../../../blocks/footer/README.md) | Teaser | [blocks/teaser/README.md](../../../blocks/teaser/README.md) |
 | Form Variations | [blocks/form-variations/README.md](../../../blocks/form-variations/README.md) | Testimonial | [blocks/testimonial/README.md](../../../blocks/testimonial/README.md) |
 | Fragment | [blocks/fragment/README.md](../../../blocks/fragment/README.md) | Video | [blocks/video/README.md](../../../blocks/video/README.md) |

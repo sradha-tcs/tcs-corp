@@ -1,6 +1,5 @@
 import {
-  buildBlock,
-  loadBlock,
+  loadHeader,
   loadFooter,
   decorateIcons,
   decorateSections,
@@ -329,11 +328,27 @@ export function decorateSectionsWithOptions(container) {
 }
 
 /**
+ * Blocks authored under a former name, read as the block that replaced them: components added as
+ * "TCS Header" (class tcs-header) before the Header block took over its fields (KB-D-107) are
+ * Header blocks; their dialog keeps working with the tcs-header model of
+ * blocks/header/_header.json.
+ * Runs before the blocks are decorated (their first class is the block name), also on fragments
+ * (the Navigation page) and on Universal Editor updates (editor-support.js).
+ * @param {Element} container
+ */
+export function aliasLegacyBlocks(container) {
+  const blocks = [...container.querySelectorAll('div.tcs-header')];
+  if (container.matches?.('div.tcs-header')) blocks.push(container);
+  blocks.forEach((el) => el.classList.replace('tcs-header', 'header'));
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  aliasLegacyBlocks(main);
   // images of a separate AEM Assets environment delivered as links become pictures before the
   // blocks read them (KB-D-064)
   decorateDeliveryImages(main);
@@ -474,32 +489,18 @@ async function loadTemplate(main) {
   }
 }
 
-/**
- * Loads the site header: an empty TCS Header block in <header> (blocks/tcs-header loads the page's
- * Navigation page). Built here, not with aem.js loadHeader (which builds a 'header' block):
- * scripts/aem.js stays unmodified.
- * @param {Element} header
- * @returns {Promise}
- */
-function loadHeader(header) {
-  const block = buildBlock('tcs-header', '');
-  header.append(block);
-  decorateBlock(block);
-  return loadBlock(block);
-}
-
 const preloadedModules = new Set();
-// the header (the TCS Header block, loaded into <header> by loadHeader) and the footer and the
+// the header (the Header block, loaded into <header> by aem.js loadHeader) and the footer and the
 // blocks of their fragments, on every page
-const CHROME_BLOCKS = ['tcs-header', 'footer', 'fragment', 'conversation-canvas'];
+const CHROME_BLOCKS = ['header', 'footer', 'fragment', 'conversation-canvas'];
 // the blocks the header and the footer bring: only those of the parts the page shows are preloaded
 const CHROME_PART_BLOCKS = {
-  header: ['tcs-header', 'fragment', 'conversation-canvas'],
+  header: ['header', 'fragment', 'conversation-canvas'],
   footer: ['footer', 'fragment', 'conversation-canvas'],
 };
 // the block each part's element holds: preloaded with its stylesheet (the blocks of its fragment
 // with their JavaScript only, see chromeBlocks)
-const CHROME_PART_BLOCK = { header: 'tcs-header', footer: 'footer' };
+const CHROME_PART_BLOCK = { header: 'header', footer: 'footer' };
 
 // the parts of the page its Hide Header / Hide Footer / Hide Conversation Canvas page properties
 // hide (utils/page-visibility.js), read once
@@ -555,7 +556,7 @@ export function preloadBlockModules(source, { styles = true } = {}) {
  * Starts loading the data the page's blocks share (each loads once and is cached) when the lazy
  * phase begins, so the blocks below the first section don't each wait for it in turn: the query
  * index, taxonomy and redirects for Lists, Filter Lists and Conversation Canvas menus. Only for
- * these blocks: the header's tablet / mobile menu (blocks/tcs-header) loads the index itself
+ * these blocks: the header's tablet / mobile menu (blocks/header) loads the index itself
  * when it's first used, so pages without them don't load and parse it. (Not in the eager phase:
  * it would compete with the LCP image.)
  * @param {Element} main

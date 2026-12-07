@@ -26,7 +26,7 @@ The type and category of each block are kept by hand in `tools/docs/blocks.json`
 
 | Type | Meaning | Blocks |
 | --- | --- | --- |
-| Independent | A block on its own, no child items | Button, Columns, Embed, Interactive Dashboard, Modal, Quote, Separator, TCS Header, Video |
+| Independent | A block on its own, no child items | Button, Columns, Embed, Interactive Dashboard, Modal, Quote, Separator, Header, Video |
 | Container | A block with child items added with Add | Accordion, Anchor List, Cards, Conversation Canvas, Filter List, Form Variations, Hero, List, Page Header, Table, Table List, Teaser, Testimonial |
 | Container (section) | A section that `scripts/scripts.js` wraps in a synthetic block | Columns Container, Gen Carousel, Tabs (Tabs Container; the folder also holds the Tabs block) |
 | Child item | Only inside its parent | Column Break, Tab |
@@ -35,7 +35,7 @@ The type and category of each block are kept by hand in `tools/docs/blocks.json`
 | Category | Blocks |
 | --- | --- |
 | Content | Button, Hero, Page Header, Quote, Table, Teaser, Testimonial |
-| Navigation | Anchor List, Footer, Header, TCS Header |
+| Navigation | Anchor List, Footer, Header |
 | Listing | Cards, Filter List, List, Table List |
 | Interactive | Accordion, Conversation Canvas, Form Variations, Modal |
 | Media | Embed, Video |
@@ -85,7 +85,7 @@ One line per block folder; the field tables, variations and guidance are in each
 | [Table](../../../blocks/table/README.md) (`table`) | Container | Active | A data table of rows with 1 to 5 columns |
 | [Table List](../../../blocks/table-list/README.md) (`table-list`) | Container | Active | A numbered list of linked items (industries, services) |
 | [Tabs](../../../blocks/tabs/README.md) (`tabs`) | Container (section) and block | Active | Tabs Container section (Tab items and content) and the Tabs block (tabs of fragments, `tabs-block`) |
-| [TCS Header](../../../blocks/tcs-header/README.md) (`tcs-header`) | Structural | Active | The site header (loaded into `<header>` in the lazy phase, loads the nav page) and, on the nav page, the TCS and TATA logos with the tablet / mobile menu; replaces the former Header block (KB-D-105) |
+| [Header](../../../blocks/header/README.md) (`header`) | Structural | Active | The site header (loaded into `<header>` in the lazy phase, loads the nav page) and, on the nav page, the TCS and TATA logos with the tablet / mobile menu; the former TCS Header block merged into it (KB-D-107) |
 | [Teaser](../../../blocks/teaser/README.md) (`teaser`) | Container | Active | Title, text, image and links in one of four layouts |
 | [Testimonial](../../../blocks/testimonial/README.md) (`testimonial`) | Container | Active | A client testimonial with author, image and stats |
 | [Video](../../../blocks/video/README.md) (`video`) | Independent | Active | A DAM, YouTube or Vimeo video inline or in a pop-up, with poster and captions |
@@ -97,8 +97,8 @@ The allowed children come from the filters in [component-filters.json](../../../
 | Level | Filter | Allowed components |
 | --- | --- | --- |
 | Page (`main`) | `main` | Section, Gen Carousel, Tabs Container, Columns Container |
-| Section | `section` | Text, Text Block, Image, Image Block, Button (`button-block`), Title, Title Block, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs block, Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards, Fragment, Footer, TCS Header |
-| Columns Container | `columns-container` | Column Break and the section components except Page Header, Footer and TCS Header |
+| Section | `section` | Text, Text Block, Image, Image Block, Button (`button-block`), Title, Title Block, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs block, Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards, Fragment, Footer, Header |
+| Columns Container | `columns-container` | Column Break and the section components except Page Header, Footer and Header |
 | Tabs Container | `tabs` | Tab, Column Break and the Columns Container components except Conversation Canvas (re-audit R-C-4: a Canvas in a hidden tab took over the floating Canvas) |
 | Gen Carousel | `gen-carousel` | Hero, Teaser |
 
@@ -126,7 +126,7 @@ How the relationships work:
 - **Section containers.** A section can't hold a section, so columns inside a tab are Column Breaks (`columnsOf` in `blocks/tabs/tabs.js`), not a Columns Container. `scripts/scripts.js` `buildColumnsSections`, `buildTabsSections` and `buildCarouselSections` wrap the section in a synthetic block and `applySectionBlockOptions` turns the `container*` fields into its classes.
 - **Proxy blocks of built-in components (KB-D-084).** A built-in component (Title, Text, Image, Button) renders as default content and delivers only its fixed fields, so it can't be extended as an AEM core component proxy (`sling:resourceSuperType`). Its proxy is a key-value block that keeps the built-in's fields with the same names and types (in-place editing, the same markup and styles), adds its own fields and the Additional tab, and reuses the shared decorators and utils: [Button](../../../blocks/button-block/README.md) (replaces the built-in), [Title Block](../../../blocks/title-block/README.md), [Text Block](../../../blocks/text-block/README.md), [Image Block](../../../blocks/image-block/README.md) (offered next to the built-ins). `test/models/proxy-blocks.test.mjs` checks the contract.
 - **Template names are block classes.** AEM renders a block with the class-name form of its template name, not its component id ("Column Break" becomes `column-break`, "Button Block" becomes `button-block`); `test/models/block-names.test.mjs` checks that each template name names a block folder.
-- **Site chrome.** The Header loads the nav page (with its TCS Header and an optional Conversation Canvas) and the Footer the footer page, both through the Fragment loader; Header and Canvas communicate only through the `header:menu` event ([AGENTS.md](../../../AGENTS.md#blocks), "Header", "Floating Canvas").
+- **Site chrome.** The Header loads the nav page (with its Header and an optional Conversation Canvas) and the Footer the footer page, both through the Fragment loader; Header and Canvas communicate only through the `header:menu` event ([AGENTS.md](../../../AGENTS.md#blocks), "Header", "Floating Canvas").
 
 ## Lifecycle Status
 
@@ -192,7 +192,7 @@ The audits assessed every pair of similar blocks and retained both only where th
 | Tabs Container / Tabs block | Retain both | The block shows fragments; the container holds authored content |
 | Embed / Video | Retain | Third-party embeds vs DAM / provider video with poster and captions |
 | Table / Table List | Not redundant | Data table vs linked list |
-| TCS Header / Header | Not redundant | Logos on the nav page vs the site header |
+| Header / TCS Header | Merged (KB-D-107) | One Header block: the site header and, on the nav page, the logos and the menu |
 | Columns / Columns Container | Columns hidden (compatibility-only) | Default content only, no Additional tab; the container lays out blocks |
 | Button (basic) / Button block | Button (basic) hidden (compatibility-only) | Built-in Button delivers only link, text, title and Primary / Secondary |
 
@@ -273,7 +273,7 @@ Usage recorded in [tools/docs/library-snapshot.json](../../../tools/docs/library
 | [Table](../../../blocks/table/README.md) | 12 | 1 | 0 | 0 |
 | [Table List](../../../blocks/table-list/README.md) | 23 | 6 | 6 | 0 |
 | [Tabs](../../../blocks/tabs/README.md) (container and block) | 24 | 7 | 0 | 0 |
-| [TCS Header](../../../blocks/tcs-header/README.md) | 2 | 2 | 0 | 0 |
+| [Header](../../../blocks/header/README.md) | 2 | 2 | 0 | 0 |
 | [Teaser](../../../blocks/teaser/README.md) | 173 | 18 | 12 | 0 |
 | [Testimonial](../../../blocks/testimonial/README.md) | 17 | 3 | 4 | 0 |
 | [Video](../../../blocks/video/README.md) | 27 | 2 | 0 | 0 |

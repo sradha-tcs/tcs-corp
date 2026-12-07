@@ -361,12 +361,12 @@
         "tabs-item (Tab, Tabs block)"
       ]
     },
-    "tcs-header": {
-      "name": "TCS Header",
+    "header": {
+      "name": "Header",
       "type": "Structural",
       "category": "navigation",
       "status": "Active",
-      "purpose": "The site header: loads the Navigation page into the page header (eager phase); on the Navigation page, the TCS and TATA logos with the tablet / mobile menu",
+      "purpose": "The site header: loads the Navigation page into the page header (lazy phase); on the Navigation page, the TCS and TATA logos with the tablet / mobile menu",
       "variations": "Desktop logo bar; tablet / mobile full-screen menu; header position and Header over the first block",
       "handover": "6.1 Header Block",
       "screenshotPrefix": [
@@ -376,7 +376,7 @@
         "conversation-canvas",
         "fragment"
       ],
-      "replaces": "blocks/header (the former site header block, removed: KB-D-105)"
+      "replaces": "blocks/tcs-header (the TCS Header block, merged into Header: KB-D-107; components authored as TCS Header are read as Header)"
     },
     "teaser": {
       "name": "Teaser",

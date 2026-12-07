@@ -123,7 +123,7 @@ function openingSection() {
 
 /**
  * Where the header Canvas row rests at the top of the page: the bottom of the opening section
- * (document px), or '' for the bottom of the window (blocks/tcs-header/tcs-header.css falls back
+ * (document px), or '' for the bottom of the window (blocks/header/header.css falls back
  * to it) when the opening section is too short for the row to sit below the fixed header bar.
  * @param {Element | null} opener the opening section (loaded)
  * @param {Object | undefined} row the header Canvas entry
@@ -214,7 +214,7 @@ function measure() {
   })));
   const { scrollY } = window;
   // the header Canvas row rests on the bottom of the opening section
-  // (blocks/tcs-header/tcs-header.css); written before the rows are measured, as it moves that
+  // (blocks/header/header.css); written before the rows are measured, as it moves that
   // row. Until the opening section has loaded its place isn't known: the header Canvas stays
   // hidden, so it doesn't jump into place
   const header = document.querySelector('header');
@@ -224,7 +224,7 @@ function measure() {
     : restOf(opener, live.find((e) => !e.primary && e.block.closest('header')));
   if (rest !== firstSectionBottom) {
     firstSectionBottom = rest;
-    // used only by the header Canvas (blocks/tcs-header/tcs-header.css): set on the header
+    // used only by the header Canvas (blocks/header/header.css): set on the header
     setRoot('--conversation-canvas-first-section-bottom', rest, header || document.documentElement);
   }
   const canvases = live.map((e, i) => {
@@ -451,7 +451,7 @@ export default function registerCanvas(entry) {
     listening = true;
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', remeasure);
-    // the header menu covers the page (blocks/tcs-header): no floating Canvas while it's open
+    // the header menu covers the page (blocks/header): no floating Canvas while it's open
     suppressed = !!document.querySelector('header .nav-hamburger button[aria-expanded="true"]');
     document.addEventListener('header:menu', (e) => {
       suppressed = !!e.detail?.open;

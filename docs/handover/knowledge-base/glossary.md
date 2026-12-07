@@ -54,7 +54,7 @@ This page defines the terms used across the TCS Corporate Website code, the hand
 | Language master | `/content/tcs-corp/language-masters/en`, the rollout source of `/en`; temporarily published at `/language-masters/en` for review |
 | Review root | A published root whose pages behave like a locale site during the review (`REVIEW_ROOTS`, with `REVIEW_SHEETS`, `REVIEW_PAGES`); temporary |
 | References | The locale folder `references/` with the nav page, footer page and other fragments |
-| Nav page | The page the Header loads (`references/nav` by default): brand, sections (the menu) and tools, with a TCS Header block and optionally a header Canvas |
+| Nav page | The page the Header loads (`references/nav` by default): brand, sections (the menu) and tools, with a Header block and optionally a header Canvas |
 | Inherited metadata | Navigation, Footer and 404 Page taken from the page, else the nearest parent page up to the locale Home, else the locale default ([utils/inherited-metadata.js](../../../utils/inherited-metadata.js)) |
 | Path mapping | [paths.json](../../../paths.json): AEM paths to published paths, includes and excludes; applied through the site configuration's `public.json` |
 | Sheet | An AEM spreadsheet published as JSON: placeholders, metadata, redirects and the data sheets |
@@ -136,7 +136,7 @@ Status from [blocks/README.md](../../../blocks/README.md); each name links to it
 | [Table](../../../blocks/table/README.md) (`table`) | A data table of 1–5 columns | Active |
 | [Table List](../../../blocks/table-list/README.md) (`table-list`) | A numbered list of linked items | Active |
 | [Tabs](../../../blocks/tabs/README.md) (`tabs`) | The Tabs Container section and the Tabs block (`tabs-block`) | Active |
-| [TCS Header](../../../blocks/tcs-header/README.md) (`tcs-header`) | The site header (loads the nav page) and the TCS and TATA logos with the menu, on the nav page | Active |
+| [Header](../../../blocks/header/README.md) (`header`) | The site header (loads the nav page) and the TCS and TATA logos with the menu, on the nav page | Active |
 | [Teaser](../../../blocks/teaser/README.md) (`teaser`) | Title, text, image and links in one of four layouts | Active |
 | [Testimonial](../../../blocks/testimonial/README.md) (`testimonial`) | A client testimonial with author, image and stats | Active |
 | [Video](../../../blocks/video/README.md) (`video`) | A DAM, YouTube or Vimeo video inline or in a pop-up | Active |
