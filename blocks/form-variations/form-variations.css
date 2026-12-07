@@ -24,9 +24,6 @@
   /* a saved entry of a repeatable section */
   --form-variations-entry-bg: var(--color-bg-secondary);
 
-  /* an input field under the pointer or with focus: the site's Grey background */
-  --form-variations-field-hover: var(--color-bg-secondary);
-
   position: relative;
   box-sizing: border-box;
   width: calc(100% - var(--block-margin-left, 0rem) - var(--block-margin-right, 0rem)); /* the authored side margins (styles.css) */
@@ -37,6 +34,14 @@
 
   /* clip, not hidden: hidden would make the block scroll vertically and cut off the popups */
   overflow-x: clip;
+}
+
+/* desktop (Figma Form 7809-30126): the heading 193px below the top, 171px below the button */
+@media (width >= 1024px) {
+  .form-variations {
+    padding-top: 12.0625rem;
+    padding-bottom: calc(10.6875rem - var(--space-400)); /* 171px less the status line's margin */
+  }
 }
 
 /* Ambient glow gradient when no background image is present (decorative) */
@@ -100,9 +105,8 @@ main .section.form-variations-backdrop .form-variations {
   --form-variations-select-bg: var(--color-bg-neutral);
   --form-variations-select-color: var(--color-text-on-neutral);
 
-  /* light veils on the dark background, so the white text keeps its contrast */
+  /* a light veil on the dark background, so the white text keeps its contrast */
   --form-variations-entry-bg: rgb(255 255 255 / 8%);
-  --form-variations-field-hover: rgb(255 255 255 / 8%);
   --form-variations-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
 
   background-color: transparent;
@@ -149,8 +153,11 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
   align-items: center;
   justify-content: center;
   gap: var(--space-200);
-  height: var(--space-1200);
-  padding: 0 var(--space-600);
+  box-sizing: border-box;
+  min-height: 3.125rem; /* design: Button 50px */
+
+  /* design: 12px 24px, the 1px border inside */
+  padding: var(--space-300) calc(var(--space-600) - var(--border-width-100));
   background: var(--color-bg-brand);
   border: var(--border-width-100) solid var(--color-bg-brand);
   border-radius: var(--radius-full);
@@ -170,26 +177,33 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
   }
 }
 
+/* desktop (Figma Form 7809-30126): 80px from the left, 37px from the top */
+@media (width >= 1024px) {
+  .form-variations .form-variations-back {
+    top: 2.3125rem;
+    left: var(--space-2000);
+  }
+}
+
 .form-variations .form-variations-back:hover {
   border-color: var(--color-bg-brand-hover);
   background: var(--color-bg-brand-hover);
 }
 
+/* design: the 16px Arrow left icon, 8px before the label */
 .form-variations .form-variations-back::before {
   content: '';
-  display: inline-block;
-  width: 0.375rem;
-  height: 0.375rem;
-  border-left: var(--border-width-200) solid currentcolor;
-  border-bottom: var(--border-width-200) solid currentcolor;
-  transform: rotate(45deg);
-  margin-right: var(--space-100);
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentcolor;
+  mask: url('../../icons/arrow-left.svg') center / contain no-repeat;
 }
 
-/* Header Area */
+/* Header Area: 40px above the first field (design) */
 .form-variations .form-variations-header {
   text-align: center;
-  margin-bottom: var(--space-1200);
+  margin-bottom: var(--space-1000);
 }
 
 .form-variations .form-variations-eyebrow {
@@ -225,9 +239,11 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
  */
 .form-variations .form-variations-title {
   --form-variations-title-size: var(--heading-font-size-xl);
-  --form-variations-title-leading: var(--heading-line-height-xl);
 
-  margin: 0 0 var(--space-400);
+  /* design: 40 / 56px, 12px above the description */
+  --form-variations-title-leading: 1.4;
+
+  margin: 0 0 var(--space-300);
   font-weight: var(--font-weight-semibold);
   font-size: var(--form-variations-title-size);
   line-height: var(--form-variations-title-leading);
@@ -316,22 +332,6 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
 .form-variations :is(.field-text, .field-select, .field-combined, .field-calendar, .field-textarea) {
   min-height: 5.5rem;
   padding: 0.75rem;
-  transition: background-color 0.2s ease;
-}
-
-/*
- * Hover (Figma prototype Form 7809-30614): a grey field box instead of the prototype's zoom, in
- * the 12px padding (nothing moves); the same while the field has focus, for keyboard users; only
- * on devices that hover, so a tap doesn't leave it grey
- */
-.form-variations :is(.field-text, .field-select, .field-combined, .field-calendar, .field-textarea):focus-within {
-  background-color: var(--form-variations-field-hover);
-}
-
-@media (hover: hover) {
-  .form-variations :is(.field-text, .field-select, .field-combined, .field-calendar, .field-textarea):hover {
-    background-color: var(--form-variations-field-hover);
-  }
 }
 
 .form-variations .form-variations-group[hidden] {
@@ -356,7 +356,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
   box-sizing: border-box;
   width: 100%;
   height: var(--space-1200);
-  padding: var(--space-300) 0 var(--space-200);
+  padding: var(--space-300) 0;
   background: transparent;
   border: none;
   border-bottom: var(--border-width-100) solid var(--form-variations-input-border);
@@ -443,7 +443,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
   width: 100%;
   height: 3rem;
   margin: 0;
-  padding: 0.75rem 0 0.5rem 0.75rem;
+  padding: var(--space-300) 0 var(--space-300) var(--space-300);
   border: 0;
   background: transparent;
   color: var(--form-variations-text);
@@ -548,7 +548,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
   display: flex;
   align-items: center;
   height: 3rem;
-  padding: 0.75rem 2.5rem 0.5rem 0;
+  padding: var(--space-300) 2.5rem var(--space-300) 0;
   border-bottom: 0.0625rem solid var(--form-variations-input-border);
   color: var(--form-variations-text);
   font-family: inherit;
@@ -565,7 +565,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
 
 .form-variations .form-variations-calendar-placeholder {
   position: absolute;
-  inset: 0.75rem 2.5rem 0.5rem 0;
+  inset: var(--space-300) 2.5rem var(--space-300) 0;
   opacity: 0.85;
   pointer-events: none;
 }
@@ -747,14 +747,16 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
   text-align: center;
 }
 
+/* a day: a 44px circle centred in its column (the selected day a blue circle, today ringed) */
 .form-variations .form-variations-calendar-day {
   box-sizing: border-box;
-  width: 100%;
+  display: block;
+  width: var(--form-variations-calendar-day);
   height: var(--form-variations-calendar-day);
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   border: 0;
-  border-radius: 0.125rem;
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--black-1000);
   font-family: inherit;
@@ -837,7 +839,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
 .form-variations .form-variations-checkbox {
   width: 0.8125rem;
   height: 0.8125rem;
-  margin: 0.1875rem 0 0;
+  margin: var(--space-100) 0 0;
   border: var(--border-width-100) solid var(--form-variations-text);
   border-radius: 0.1875rem;
   accent-color: var(--color-bg-brand);
@@ -855,7 +857,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
   min-width: 0;
   font-size: var(--body-font-size-m);
   line-height: 1.25rem;
-  letter-spacing: calc(0.04 * var(--body-font-size-m));
+  letter-spacing: 0.0375rem; /* design: 0.6px */
   color: var(--form-variations-text);
   cursor: pointer;
 }

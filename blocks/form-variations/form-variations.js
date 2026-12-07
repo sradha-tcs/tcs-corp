@@ -227,6 +227,62 @@ function autocompleteOf(name, type) {
   return match ? match[1] : '';
 }
 
+/*
+ * Generic validation by the kind of a field's value, from its Input Type and its name (as for
+ * autocomplete): names, phone numbers, e-mail addresses, postal codes, years; the score of a
+ * combined field by its unit. An empty value is left to Mandatory Field.
+ */
+const VALUE_KINDS = {
+  'given-name': 'name', 'family-name': 'name', name: 'name', tel: 'tel', email: 'email', 'postal-code': 'postal-code',
+};
+function valueKindOf(name, type) {
+  const kind = VALUE_KINDS[autocompleteOf(name, type)];
+  if (kind) return kind;
+  return /year/i.test(name) ? 'year' : '';
+}
+
+const NAME_VALUE = /^[\p{L}\p{M}][\p{L}\p{M}'’ .-]*$/u;
+const PHONE_VALUE = /^\+?[\d\s().-]+$/;
+const EMAIL_VALUE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
+const POSTAL_VALUE = /^[a-z0-9][a-z0-9 -]{1,9}$/i;
+const NUMBER_VALUE = /^\d+([.,]\d+)?$/;
+
+/** the error message of a value that doesn't fit its kind, else '' */
+function valueError(control) {
+  const value = control.value.trim();
+  const kind = control.dataset.validate;
+  if (!value || !kind) return '';
+  if (kind === 'name') {
+    return NAME_VALUE.test(value) && value.length <= 50 ? ''
+      : t('fieldNameFormat', 'Enter a valid name: letters only.');
+  }
+  if (kind === 'tel') {
+    const digits = value.replace(/\D/g, '').length;
+    return PHONE_VALUE.test(value) && digits >= 7 && digits <= 15 ? ''
+      : t('fieldPhone', 'Enter a valid phone number (7 to 15 digits).');
+  }
+  if (kind === 'email') return EMAIL_VALUE.test(value) ? '' : t('fieldEmail', 'Enter a valid email address.');
+  if (kind === 'postal-code') return POSTAL_VALUE.test(value) ? '' : t('fieldPostalCode', 'Enter a valid postal code.');
+  if (kind === 'year') {
+    const year = Number(value);
+    return /^\d{4}$/.test(value) && year >= 1900 && year <= new Date().getFullYear() + 10 ? ''
+      : t('fieldYear', 'Enter a valid year (yyyy).');
+  }
+  if (kind === 'score') {
+    if (!NUMBER_VALUE.test(value)) return t('fieldNumber', 'Enter a number.');
+    const score = Number(value.replace(',', '.'));
+    const unit = normalize(control.closest('.field-combined')?.querySelector('input[type="hidden"]')?.value);
+    if (unit === 'percentage' && score > 100) return t('fieldPercentage', 'Enter a percentage from 0 to 100.');
+    if (unit === 'cgpa' && score > 10) return t('fieldCgpa', 'Enter a CGPA from 0 to 10.');
+  }
+  return '';
+}
+
+/** applies the generic validation to a control (its custom validity) */
+function applyValueRule(control) {
+  if (control?.dataset?.validate) control.setCustomValidity(valueError(control));
+}
+
 function createLabel(id, cell, required, fallback) {
   const label = document.createElement('label');
   label.className = 'form-variations-label';
@@ -313,6 +369,13 @@ function buildTextField(fieldMap, nextId) {
   input.placeholder = placeholderOf(label, name, isReq);
   const autocomplete = autocompleteOf(name, input.type);
   if (autocomplete) input.autocomplete = autocomplete;
+  const valueKind = valueKindOf(name, input.type);
+  if (valueKind) input.dataset.validate = valueKind;
+  if (valueKind === 'tel') input.inputMode = 'tel';
+  if (valueKind === 'year') {
+    input.inputMode = 'numeric';
+    input.maxLength = 4;
+  }
   setRequired(input, isReq);
   group.append(createLabel(id, label, isReq, name), input);
   return group;
@@ -378,6 +441,9 @@ function buildCombinedField(fieldMap, nextId) {
   input.id = id;
   input.name = name;
   input.placeholder = placeholderOf(label, 'SCORE', isReq);
+  // a number, in the range of its unit (Percentage, CGPA)
+  input.dataset.validate = 'score';
+  input.inputMode = 'decimal';
   setRequired(input, isReq);
 
   const optionsList = splitList(textOf(options));
@@ -1205,6 +1271,7 @@ function errorOf(control) {
   if (validity.valueMissing) {
     return t('fieldMandatory', 'This Field Is Mandatory');
   }
+  if (validity.customError) return control.validationMessage;
   if (validity.typeMismatch && control.type === 'email') {
     return t('fieldEmail', 'Enter a valid email address.');
   }
@@ -1255,7 +1322,10 @@ function checksOf(root, skip = () => false) {
     if (el.disabled || ['hidden', 'submit', 'button'].includes(el.type)
       || el.closest('[data-controlled]')) return;
     checks.push({
-      check: () => (el.checkValidity() ? '' : errorOf(el)),
+      check: () => {
+        applyValueRule(el);
+        return el.checkValidity() ? '' : errorOf(el);
+      },
       show: (message) => (message ? showError(el, message) : clearError(el)),
       focus: () => el.focus(),
     });
@@ -1681,10 +1751,24 @@ export default async function decorate(block) {
 
   form.addEventListener('input', (e) => {
     status.textContent = '';
-    if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) {
-      clearError(e.target);
+    // a changed unit re-checks its score
+    const control = e.target.matches('input[data-choice]')
+      ? e.target.closest('.field-combined')?.querySelector('[data-validate]') : e.target;
+    applyValueRule(control);
+    if (control?.getAttribute('aria-invalid') === 'true' && control.checkValidity()) {
+      clearError(control);
     }
     refresh();
+  });
+
+  // a filled field whose value doesn't fit its kind (name, phone, e-mail, ...) says so when it is
+  // left; an empty one waits for Send (or Save Details)
+  form.addEventListener('focusout', (e) => {
+    const control = e.target;
+    if (!control.dataset?.validate || !control.value.trim() || control.disabled) return;
+    applyValueRule(control);
+    if (control.checkValidity()) clearError(control);
+    else showError(control, errorOf(control));
   });
 
   form.addEventListener('submit', async (e) => {
