@@ -43,8 +43,6 @@ const ITEM_MATCHERS = {
   .forEach((field) => { ITEM_MATCHERS[field] = TEXT_CELL; });
 // the Display toggles: true / false
 ITEM_DISPLAY.forEach((field) => { ITEM_MATCHERS[field] = ITEM_MATCHERS.newTab; });
-// Show 3-line ellipsis: true / false
-ITEM_MATCHERS.descriptionEllipsis = ITEM_MATCHERS.newTab;
 // CTA style; the title and description style
 ITEM_MATCHERS.ctaStyle = (cell) => /^(tertiary|primary|secondary)$/i.test(textOf(cell));
 ITEM_MATCHERS.titleSize = (cell) => /^h[1-6]$/i.test(textOf(cell));
@@ -58,7 +56,7 @@ ITEM_MATCHERS.hoverEffect = (cell) => /^(none|reveal)$/i.test(textOf(cell));
 const PROPERTIES = new Set([...PRESENTATION_PROPERTIES, 'source', 'pageitems', 'pages', 'parentpath',
   'parentusecurrentpage', 'directchildrenonly', 'childdepth', 'rootpath', 'tagsusecurrentpage',
   'tags', 'tagmatch', 'includedescendants', 'maxdepth', 'orderby', 'sortorder', 'maxitems',
-  'featureshowauthor', 'showcontentlabel', 'linkslayout']);
+  'featureshowauthor', 'showcontentlabel', 'linkslayout', 'descriptionellipsis']);
 const PATH_PROPERTIES = ['parentpath', 'rootpath'];
 const LIST_PROPERTIES = ['tags', 'classes'];
 /** the list's variant in the data layer: its Card style, else links (rows) or links-cards */
@@ -154,7 +152,6 @@ export function readBlockConfig(block) {
       kind: get('kind').toLowerCase(),
       theme: get('theme').toLowerCase(),
       ...Object.fromEntries(ITEM_DISPLAY.map((field) => [field, get(field)])),
-      descriptionEllipsis: get('descriptionEllipsis'),
       ctaStyle: get('ctaStyle').toLowerCase(),
       titleSize: get('titleSize').toLowerCase(),
       titleColor: get('titleColor').toLowerCase(),

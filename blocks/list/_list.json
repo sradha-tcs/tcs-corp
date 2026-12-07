@@ -437,6 +437,25 @@
         {
           "component": "boolean",
           "valueType": "boolean",
+          "name": "descriptionEllipsis",
+          "label": "Show 3-line ellipsis",
+          "value": false,
+          "description": "On: each card's description is cut to three lines, with an ellipsis (…) only when it is longer. Off (default): the full description.",
+          "condition": {
+            "!==": [
+              {
+                "var": "showDescription"
+              },
+              false
+            ]
+          }
+        },
+        {
+          "...": "../../models/_card-list.json#/fields/cardsShowDate"
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
           "name": "showContentLabel",
           "label": "Show content type",
           "value": true,
@@ -1494,22 +1513,6 @@
           "label": "Show Description",
           "value": true,
           "description": "Off: no description on this card (neither this item's nor its page's)."
-        },
-        {
-          "component": "boolean",
-          "valueType": "boolean",
-          "name": "descriptionEllipsis",
-          "label": "Show 3-line ellipsis",
-          "value": false,
-          "description": "On: this card's description is cut to three lines, with an ellipsis (…) only when it is longer. Off (default): the full description.",
-          "condition": {
-            "!==": [
-              {
-                "var": "showDescription"
-              },
-              false
-            ]
-          }
         },
         {
           "component": "boolean",

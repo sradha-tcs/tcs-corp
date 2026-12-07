@@ -4,8 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import {
-  ITEM_DISPLAY, ITEM_FIELDS, ITEM_LAYOUT, ITEM_LAYOUT_BEFORE_CTA, ITEM_LAYOUT_BEFORE_ELLIPSIS,
-  ITEM_LAYOUT_BEFORE_HOVER,
+  ITEM_DISPLAY, ITEM_FIELDS, ITEM_LAYOUT, ITEM_LAYOUT_BEFORE_CTA, ITEM_LAYOUT_BEFORE_HOVER,
   ITEM_LAYOUT_BEFORE_STYLE, applyOverrides, itemDisplay, itemLayoutFor, mergeFixedItems, applyTagMatching, buildCards, ctaToggleApplies, deduplicateCards, isSafeUrl, kindOf, limitCards,
   normalizeConfig, normalizePageToCard, resolveFixedItems, resolveParentPages, showsFeatureAuthor,
   sortCards, toSafeId, validateConfig, withIds,
@@ -167,6 +166,34 @@ describe('content type on image cards (Show content type)', () => {
     const cards = fields('cards').map((f) => f.name);
     assert.ok(!cards.includes('showContentLabel'));
     assert.equal(cards[cards.indexOf('dateFormat') + 1], 'showCta');
+  });
+});
+
+describe('description ellipsis (Show 3-line ellipsis)', () => {
+  it('lists authored before show the full description: off by default', () => {
+    assert.equal(config().descriptionEllipsis, false);
+    assert.equal(config({ descriptionellipsis: '' }).descriptionEllipsis, false);
+  });
+  it('on clamps the descriptions, off keeps them full', () => {
+    assert.equal(config({ descriptionellipsis: 'true' }).descriptionEllipsis, true);
+    assert.equal(config({ descriptionellipsis: 'false' }).descriptionEllipsis, false);
+  });
+  it('the dialog field: List only, below Show description, off, shown while it is on', async () => {
+    const models = JSON.parse(await readFile(new URL('../../component-models.json', import.meta.url), 'utf8'));
+    const fields = (id) => models.find((m) => m.id === id).fields;
+    const names = fields('list').map((f) => f.name);
+    assert.equal(names[names.indexOf('showDescription') + 1], 'descriptionEllipsis');
+    assert.equal(names[names.indexOf('descriptionEllipsis') + 1], 'showDate');
+    const field = fields('list').find((f) => f.name === 'descriptionEllipsis');
+    assert.equal(field.component, 'boolean');
+    assert.equal(field.label, 'Show 3-line ellipsis');
+    assert.equal(field.value, false);
+    assert.deepEqual(field.condition, { '!==': [{ var: 'showDescription' }, false] });
+    // the Cards block and the List Item have no such field: their dialogs are unchanged
+    const cards = fields('cards').map((f) => f.name);
+    assert.ok(!cards.includes('descriptionEllipsis'));
+    assert.equal(cards[cards.indexOf('showDescription') + 1], 'showDate');
+    assert.ok(!fields('list-item').some((f) => f.name === 'descriptionEllipsis'));
   });
 });
 
@@ -449,14 +476,8 @@ describe('list item cells', () => {
   // the model before the Card hover effect: Title size, Title colour and Description colour at
   // the end (Display tab)
   const fieldsBeforeHover = () => [...fieldsWithCta(), cell('h2'), cell('white'), cell('cdcdcd')];
-  // the model before the Show 3-line ellipsis: the Card hover effect last (Display tab, KB-D-081)
-  const fieldsBeforeEllipsis = () => [...fieldsBeforeHover(), cell('reveal')];
-  // the current model: Show 3-line ellipsis below Show Description (Display tab)
-  const fieldsNow = () => {
-    const row = fieldsBeforeEllipsis();
-    row.splice(16, 0, cell('true')); // after Show Description (cell 15)
-    return row;
-  };
+  // the current model: the Card hover effect last (Display tab, KB-D-081)
+  const fieldsNow = () => [...fieldsBeforeHover(), cell('reveal')];
   const withTabs = ([link, newTab, ctaStyle, ...content]) => [cell(), link, newTab, ctaStyle, cell(),
     ...content.slice(0, 7), cell(), ...content.slice(7)];
   const assertStyle = (cells) => {
@@ -465,48 +486,24 @@ describe('list item cells', () => {
     assert.equal(cells.titleColor.textContent, 'white');
     assert.equal(cells.descriptionColor.textContent, 'cdcdcd');
   };
-  it('reads a row with a cell per field (25 cells, starting with the link)', () => {
+  it('reads a row with a cell per field (24 cells, starting with the link)', () => {
     const row = fieldsNow();
     assert.equal(row.length, ITEM_FIELDS.length);
-    assert.equal(row.length, 25);
+    assert.equal(row.length, 24);
     assert.deepEqual(itemLayoutFor(row.length, false), ITEM_FIELDS);
     const cells = matchCells(withoutTabCells(row, ITEM_LAYOUT), ITEM_FIELDS, {});
     assertRead(cells);
     assertStyle(cells);
-    assert.equal(cells.descriptionEllipsis.textContent, 'true');
     assert.equal(cells.hoverEffect.textContent, 'reveal');
   });
-  it('reads a row as AEM delivers it, with an empty cell per dialog tab (28 cells)', () => {
+  it('reads a row as AEM delivers it, with an empty cell per dialog tab (27 cells)', () => {
     const row = withTabs(fieldsNow());
     assert.equal(row.length, ITEM_LAYOUT.length);
-    assert.equal(row.length, 28);
+    assert.equal(row.length, 27);
     assert.deepEqual(itemLayoutFor(row.length), ITEM_LAYOUT);
     const cells = matchCells(withoutTabCells(row, ITEM_LAYOUT), ITEM_FIELDS, {});
     assertRead(cells);
     assertStyle(cells);
-    assert.equal(cells.descriptionEllipsis.textContent, 'true');
-    assert.equal(cells.hoverEffect.textContent, 'reveal');
-  });
-  it('reads a row rendered before the Show 3-line ellipsis (27 cells): the full description', () => {
-    const row = withTabs(fieldsBeforeEllipsis());
-    assert.equal(row.length, 27);
-    const layout = itemLayoutFor(row.length);
-    assert.deepEqual(layout, ITEM_LAYOUT_BEFORE_ELLIPSIS);
-    const cells = matchCells(withoutTabCells(row, layout), layout.filter(Boolean), {});
-    assertRead(cells);
-    assertStyle(cells);
-    assert.equal(cells.descriptionEllipsis, undefined);
-    assert.equal(cells.hoverEffect.textContent, 'reveal');
-  });
-  it('reads a row rendered before the Show 3-line ellipsis without its tab cells (24 cells)', () => {
-    const row = fieldsBeforeEllipsis();
-    assert.equal(row.length, 24);
-    const layout = itemLayoutFor(row.length, false);
-    assert.deepEqual(layout, ITEM_LAYOUT_BEFORE_ELLIPSIS.filter(Boolean));
-    const cells = matchCells(withoutTabCells(row, layout), layout.filter(Boolean), {});
-    assertRead(cells);
-    assertStyle(cells);
-    assert.equal(cells.descriptionEllipsis, undefined);
     assert.equal(cells.hoverEffect.textContent, 'reveal');
   });
   it('reads a row rendered before the Card hover effect (26 cells): the List decides', () => {
@@ -611,13 +608,7 @@ describe('list item cells', () => {
 describe('list item display', () => {
   it('shows everything for an item authored before the Display toggles or never changed', () => {
     assert.deepEqual(itemDisplay({}), {
-      titleHidden: false,
-      showDescription: true,
-      showImage: true,
-      showEyebrow: true,
-      showLabel: true,
-      showActionLabel: true,
-      descriptionEllipsis: false,
+      titleHidden: false, showDescription: true, showImage: true, showEyebrow: true, showLabel: true, showActionLabel: true,
     });
   });
   it('turns a Show option off only for an authored "false", Hide Title on only for "true"', () => {
@@ -637,23 +628,6 @@ describe('list item display', () => {
     assert.equal(itemDisplay({ showActionLabel: 'FALSE' }).showActionLabel, false);
     assert.equal(itemDisplay({ showActionLabel: '' }).showActionLabel, true);
     assert.equal(itemDisplay({}).showActionLabel, true);
-  });
-  it('turns Show 3-line ellipsis on only for an authored "true" (off by default)', () => {
-    assert.equal(itemDisplay({ descriptionEllipsis: 'true' }).descriptionEllipsis, true);
-    assert.equal(itemDisplay({ descriptionEllipsis: 'TRUE' }).descriptionEllipsis, true);
-    assert.equal(itemDisplay({ descriptionEllipsis: 'false' }).descriptionEllipsis, false);
-    assert.equal(itemDisplay({ descriptionEllipsis: '' }).descriptionEllipsis, false);
-    assert.equal(itemDisplay({}).descriptionEllipsis, false);
-  });
-  it('the List Item model has Show 3-line ellipsis below Show Description, off, shown with it', () => {
-    const models = JSON.parse(readFileSync(new URL('../../component-models.json', import.meta.url)));
-    const { fields } = models.find((model) => model.id === 'list-item');
-    const index = fields.findIndex((f) => f.name === 'descriptionEllipsis');
-    assert.equal(fields[index - 1].name, 'showDescription');
-    assert.equal(fields[index].component, 'boolean');
-    assert.equal(fields[index].label, 'Show 3-line ellipsis');
-    assert.equal(fields[index].value, false);
-    assert.deepEqual(fields[index].condition, { '!==': [{ var: 'showDescription' }, false] });
   });
   it('the List Item model has Show Action Label on by default, in its Display tab', () => {
     const models = JSON.parse(readFileSync(new URL('../../component-models.json', import.meta.url)));

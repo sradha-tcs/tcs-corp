@@ -135,7 +135,7 @@ const readingTimeOf = (card, t) => {
 };
 
 /**
- * the description: the card's rich text (Cards) or its text; with a List Item's Show 3-line
+ * the description: the card's rich text (Cards) or its text; with the List's Show 3-line
  * ellipsis (ellipsis) cut to three lines (list-description-ellipsis, blocks/list/list.css)
  */
 function descriptionOf(card, className, ellipsis = false) {
@@ -184,8 +184,6 @@ function displayOf(card, config) {
     showDescription: config.showDescription && own.showDescription !== false,
     // a card's own Show Description off hides it on text cards too
     ownDescription: own.showDescription !== false,
-    // a List Item's Show 3-line ellipsis (off unless authored on)
-    descriptionEllipsis: own.descriptionEllipsis === true,
     showCta: showsCta(config, own),
     showLabel: own.showLabel !== false,
     // the List's Show content type (image cards); Cards and lists authored before show it
