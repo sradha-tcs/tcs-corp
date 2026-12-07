@@ -22,3 +22,43 @@
   background-color: var(--grey-900);
   color: var(--color-text-on-neutral);
 }
+
+/*
+ * Carousel (the breakpoint's display, `{bp}-carousel`): previous / next are shown while the
+ * pointer is over the cards (`.list-stage`, the cards and the buttons) or focus is inside them.
+ * Only for a mouse or trackpad (touch keeps them always shown) and not in Universal Editor
+ * edit mode. Only the opacity of `.list-controls` changes: the buttons keep their place,
+ * focus and `aria-disabled` look (styles/card-list.css, same breakpoints).
+ */
+@media (hover: hover) and (pointer: fine) and (width <= 640px) {
+  html:not(.adobe-ue-edit) .list.mobile-carousel .list-stage .list-controls {
+    opacity: 0;
+    transition: opacity var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .list.mobile-carousel .list-stage:is(:hover, :focus-within) .list-controls {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (640px < width < 1024px) {
+  html:not(.adobe-ue-edit) .list.tablet-carousel .list-stage .list-controls {
+    opacity: 0;
+    transition: opacity var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .list.tablet-carousel .list-stage:is(:hover, :focus-within) .list-controls {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (width >= 1024px) {
+  html:not(.adobe-ue-edit) .list.desktop-carousel .list-stage .list-controls {
+    opacity: 0;
+    transition: opacity var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .list.desktop-carousel .list-stage:is(:hover, :focus-within) .list-controls {
+    opacity: 1;
+  }
+}
