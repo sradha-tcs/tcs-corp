@@ -1,9 +1,10 @@
 /**
  * Word reveal decorator: the words of a text slide in from the right out of a blur, one after
- * another (the Conversation Canvas title, the Custom Text Block). Where the browser has
- * scroll-driven animations the words follow the scroll as the text comes into view (a view
- * timeline); elsewhere they play when the text comes into view and again each time it comes back.
- * A text already in view when the page opens shows as it is. The words become spans inside the
+ * another (the Conversation Canvas title, the Custom Text Block). They play when the text comes
+ * into view and again each time it comes back; with `scrollTimeline` (the Canvas title) they
+ * follow the scroll instead where the browser has scroll-driven animations (a view timeline). A
+ * text already in view when the page opens shows as it is, or plays at once with `playInView`
+ * (the Custom Text Block). The words become spans inside the
  * text's own elements (bold, links and other inline formatting stay); the spaces stay text, so the
  * text wraps as before. None for reduced motion, in Universal Editor (authors edit the text) or
  * without IntersectionObserver: the text shows as it is.
@@ -62,9 +63,12 @@ export function wrapRevealWords(element, { prefix, vars }) {
  * @param {Element} element the text (a heading, the block's content)
  * @param {Element} block its block (no reveal in Universal Editor)
  * @param {{ prefix: string, vars: string }} names the class and custom property prefixes
+ * @param {{ scrollTimeline?: boolean, playInView?: boolean }} [options] follow the scroll where
+ *   supported (default true); play a text already in view when the page opens (default false)
  * @returns {boolean} whether the reveal was set up
  */
-export function revealWords(element, block, names) {
+export function revealWords(element, block, names, options = {}) {
+  const { scrollTimeline = true, playInView = false } = options;
   if (prefersReducedMotion() || isInEditor(block) || !('IntersectionObserver' in window)) return false;
   const { prefix } = names;
   const waiting = `${prefix}-scroll-reveal`;
@@ -72,7 +76,8 @@ export function revealWords(element, block, names) {
   const revealed = `${prefix}-revealed`;
 
   wrapRevealWords(element, names);
-  element.classList.add(waiting, tracked);
+  element.classList.add(waiting);
+  if (scrollTimeline) element.classList.add(tracked);
 
   let firstReport = true;
   let resizeObserver;
@@ -103,7 +108,7 @@ export function revealWords(element, block, names) {
       && bounds.top < rootBounds.bottom && bounds.bottom > rootBounds.top
       && bounds.left < rootBounds.right && bounds.right > rootBounds.left;
     firstReport = false;
-    if (alreadyVisible) {
+    if (alreadyVisible && !playInView) {
       element.classList.remove(waiting);
       return;
     }

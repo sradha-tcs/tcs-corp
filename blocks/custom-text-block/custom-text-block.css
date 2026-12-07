@@ -2,7 +2,7 @@
    Custom Text Block (see README.md)
 
    Contents
-   1. The text: alignment, the global text style and colour of the whole text
+   1. The text: alignment, the global text style and colour of the whole text, tables
    2. The highlights: the words marked with Underline, Strikethrough or Code
    3. The word reveal (Text animation On): blur and fade, as the Conversation Canvas title
    4. Reduced motion
@@ -58,6 +58,46 @@
   font-style: italic;
 }
 
+/* tables (the block's toolbar): full width, lines between the rows, a header row on the grey
+   surface; a wider table scrolls sideways in its container (custom-text-block.js) */
+.custom-text-block .custom-text-block-table {
+  margin: var(--space-600) 0;
+  overflow-x: auto;
+}
+
+.custom-text-block .custom-text-block-table:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.custom-text-block .custom-text-block-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+  text-align: start;
+}
+
+.custom-text-block .custom-text-block-content :is(th, td) {
+  border-bottom: var(--border-width-100) solid var(--color-border-default);
+  padding: var(--space-300) var(--space-400);
+  vertical-align: top;
+}
+
+.custom-text-block .custom-text-block-content th {
+  background-color: var(--color-bg-secondary);
+  font-weight: var(--font-weight-semibold);
+  text-align: inherit;
+}
+
+.custom-text-block .custom-text-block-content :is(th, td) > :first-child {
+  margin-top: 0;
+}
+
+.custom-text-block .custom-text-block-content :is(th, td) > :last-child {
+  margin-bottom: 0;
+}
+
 /* ==========================================================================
    2. The highlights: on the page the marked words are spans (custom-text-block.js), in the
       editor still the marks; a highlight with a style or colour drops the mark's own look
@@ -95,8 +135,9 @@
 
 /* ==========================================================================
    3. The word reveal (decorators/word-reveal-decorator.js): the words slide in from the right out
-      of a blur, one after another; the words are inline blocks, so they take the underline of
-      their link or mark themselves
+      of a blur, one after another, each time the text comes into view (also on the first screen;
+      time-based, not following the scroll); the words are inline blocks, so they take the
+      underline of their link or mark themselves
    ========================================================================== */
 
 .custom-text-block .custom-text-block-word,
@@ -131,31 +172,12 @@
   }
 }
 
-/* where the browser has scroll-driven animations the words follow the scroll as the text comes
-   into view, one after another */
-@supports (animation-timeline: view()) and (animation-range: cover 0% cover 30%) {
-  .custom-text-block .custom-text-block-scroll-tracked {
-    view-timeline-name: --custom-text-block-view;
-    view-timeline-axis: block;
-    view-timeline-inset: 0;
-  }
-
-  .custom-text-block .custom-text-block-scroll-tracked .custom-text-block-word {
-    animation: custom-text-block-reveal 1s linear both;
-    animation-timeline: --custom-text-block-view;
-    animation-range:
-      cover calc(var(--custom-text-block-word-progress) * 18%)
-      cover calc(12% + var(--custom-text-block-word-progress) * 18%);
-  }
-}
-
 /* ==========================================================================
    4. Reduced motion: the text shows as it is
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .custom-text-block .custom-text-block-scroll-tracked .custom-text-block-word,
-  .custom-text-block .custom-text-block-scroll-tracked .custom-text-block-word-text {
+  .custom-text-block .custom-text-block-word-text {
     opacity: 1;
     transform: none;
     filter: none;

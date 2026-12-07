@@ -7,7 +7,9 @@ import { hexColor, typeStyle } from '../../utils/type-styles.js';
 
 /*
  * Custom Text Block (blocks/custom-text-block/_custom-text-block.json, "Custom Text Block" in
- * Universal Editor): rich text with the built-in Text's toolbar, a global text style, an
+ * Universal Editor): rich text with the built-in Text's toolbar plus alignment and table (its own
+ * filter, custom-text-block-richtext: Edge Delivery doesn't publish an alignment set in the text,
+ * a style attribute), a global text style, an
  * alignment and an RGB colour for the whole text, and three highlights for parts of it. Edge
  * Delivery publishes only semantic formatting (no colours or classes on words), so the parts are
  * marked with the toolbar's Underline, Strikethrough and Code (<u>, <del>, <code>), each with its
@@ -89,6 +91,22 @@ export default async function decorate(block) {
   const content = fromCell(text, 'div', 'custom-text-block-content');
   block.replaceChildren(content);
 
+  // tables (the block's own toolbar has the table tool): each in a container that scrolls sideways
+  // where the table is wider than the block, reachable with the keyboard (WCAG 2.1.1)
+  const tables = content.querySelectorAll('table');
+  if (tables.length) {
+    const t = await getPlaceholders();
+    tables.forEach((table) => {
+      const scroller = document.createElement('div');
+      scroller.className = 'custom-text-block-table';
+      scroller.tabIndex = 0;
+      scroller.setAttribute('role', 'region');
+      scroller.setAttribute('aria-label', t('customTextBlockTable', 'Table'));
+      table.replaceWith(scroller);
+      scroller.append(table);
+    });
+  }
+
   // on the page a highlighted mark becomes a span: it is a highlight, not an underline, a
   // deletion or code for screen readers; in the editor the marks stay (in-place editing)
   if (!isInEditor(block)) {
@@ -101,6 +119,13 @@ export default async function decorate(block) {
   }
 
   if (!block.classList.contains('reveal-off')) {
-    revealWords(content, block, { prefix: 'custom-text-block', vars: '--custom-text-block' });
+    // time-based (not following the scroll), also on the first screen: the words play in as the
+    // text comes into view, whatever the scroll speed, and each time it comes back
+    revealWords(
+      content,
+      block,
+      { prefix: 'custom-text-block', vars: '--custom-text-block' },
+      { scrollTimeline: false, playInView: true },
+    );
   }
 }

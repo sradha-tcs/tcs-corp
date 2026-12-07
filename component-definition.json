@@ -333,7 +333,7 @@
                   "name": "Custom Text Block",
                   "model": "custom-text-block",
                   "key-value": true,
-                  "filter": "richtext"
+                  "filter": "custom-text-block-richtext"
                 }
               }
             }

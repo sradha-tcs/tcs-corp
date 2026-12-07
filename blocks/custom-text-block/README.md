@@ -1,6 +1,6 @@
 # Custom Text Block
 
-Rich text with the built-in Text component's toolbar, a global text style, an alignment and an RGB colour for the whole text, three highlights (a global text style and colour) for parts of it, and the blur-and-fade word reveal of the Conversation Canvas title (on by default). Shown as **Custom Text Block** in Universal Editor.
+Rich text with the built-in Text component's toolbar plus alignment and table tools, a global text style, an alignment and an RGB colour for the whole text, three highlights (a global text style and colour) for parts of it, and the blur-and-fade word reveal of the Conversation Canvas title (on by default). Shown as **Custom Text Block** in Universal Editor.
 
 | Attribute | Value |
 | --------- | ----- |
@@ -18,6 +18,8 @@ Rich text with the built-in Text component's toolbar, a global text style, an al
 **Why a new block.** The [Text Block](../text-block/README.md) stays as it is (the user's request; it is the built-in Text's proxy, KB-D-084). This block keeps its rich text field and toolbar and adds its own options.
 
 **Parts of the text.** Edge Delivery publishes only semantic formatting: no colours, classes or styles on selected words (AGENTS.md "Rich text editor"), so the toolbar has no colour tool. The parts are marked with three of the toolbar's formats instead, each a **highlight** with its own global text style and colour in the Style tab: **Underline** (`<u>`), **Strikethrough** (`<del>`) and **Code** (`<code>`). A mark with a style or colour loses its own look (no underline, no line through, the text font instead of code); a mark without either keeps it. On the page a highlighted mark becomes a `span` (it is a highlight, not an underline, a deletion or code for screen readers); in Universal Editor the marks stay, so the text stays editable in place.
+
+**Toolbar.** The block's own toolbar configuration (`custom-text-block-richtext` in `_custom-text-block.json`, named by its template): every tool of the Text's toolbar (`richtext`, unchanged) plus **Alignment** (left, center, right, justify, per paragraph or heading) and **Table** (with table, row and cell properties). Tables are styled by the block (full width, lines between the rows, the header row on the grey surface) and scroll sideways in a keyboard-reachable container (`div.custom-text-block-table`, `role="region"`, placeholder `customTextBlockTable`) where they are wider than the block. **Not verified on aem.page:** the alignment tool saves the alignment as a `style` attribute, which Edge Delivery doesn't publish (AGENTS.md "Rich text editor"), so it may show in the editor only (the block's Alignment option is published); whether a table inside a block's rich text is published is not verified either (in default content a table becomes a block of its own). Check both on aem.page after publishing.
 
 **Colours.** Universal Editor has no colour picker field (its field types: text, textarea, rich text, select, multiselect, boolean, number, date-time, reference, content, tag, container, tab), so a colour is an **RGB hex** value typed in a text field (`#216AC3`, `#fff`), checked as it is typed (validation `^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$`) and again by the code (`utils/type-styles.js` `hexColor`: only hex reaches a style). A set colour is not a design token: it doesn't turn light on dark backgrounds, and its contrast is the author's to check (WCAG AA 4.5:1, 3:1 for Display and Heading sizes).
 
@@ -233,7 +235,7 @@ blocks/custom-text-block/
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `custom-text-block.js`: { fromCell } |
-| [`decorators/word-reveal-decorator.js`](../../decorators/word-reveal-decorator.js) | `revealWords` (the words of a text slide in out of a blur, one after another, as it comes into view: a view timeline where supported, else on each coming into view; none for reduced motion or in Universal Editor; classes | `custom-text-block.js`: { revealWords } |
+| [`decorators/word-reveal-decorator.js`](../../decorators/word-reveal-decorator.js) | `revealWords` (the words of a text slide in out of a blur, one after another, each time it comes into view; options `scrollTimeline`, following the scroll where supported (default, the Canvas title), and `playInView`, pl | `custom-text-block.js`: { revealWords } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `custom-text-block.js`: { isEditing, isInEditor } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `custom-text-block.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `custom-text-block.js`: { readProperties, textOf } |
@@ -241,12 +243,12 @@ blocks/custom-text-block/
 
 <!-- END GENERATED: files -->
 
-- **JavaScript (`custom-text-block.js`):** reads the rows (`readProperties`, `textOf`); the Text style and the highlight styles from the block classes (`style-*`, `underline-*`, `strike-*`, `code-*`), the colours from the rows (`hexColor`); sets `--custom-text-block-{text|underline|strike|code}-{size|line-height|spacing|weight|color}` on the block (only what is chosen) and `has-text-style` / `has-{underline|strike|code}-highlight`; `fromCell` moves the rich text into `div.custom-text-block-content` with its instrumentation; outside the editor the highlighted marks become `span.custom-text-block-{underline|strike|code}`; then `revealWords` (unless `reveal-off`). Without text: an empty block, and in the editor a hint (placeholder `customTextBlockEmpty`).
-- **CSS (`custom-text-block.css`):** alignment; the custom properties onto the text and the highlights; the word reveal (`custom-text-block-word`, `-word-text`, `-scroll-tracked`, `-scroll-reveal`, `-revealed`, keyframes `custom-text-block-reveal`, the words starting within `--custom-text-block-reveal-spread` 1.2s whatever the text's length); reduced motion.
+- **JavaScript (`custom-text-block.js`):** reads the rows (`readProperties`, `textOf`); the Text style and the highlight styles from the block classes (`style-*`, `underline-*`, `strike-*`, `code-*`), the colours from the rows (`hexColor`); sets `--custom-text-block-{text|underline|strike|code}-{size|line-height|spacing|weight|color}` on the block (only what is chosen) and `has-text-style` / `has-{underline|strike|code}-highlight`; `fromCell` moves the rich text into `div.custom-text-block-content` with its instrumentation; outside the editor the highlighted marks become `span.custom-text-block-{underline|strike|code}`; then `revealWords` (unless `reveal-off`) with `scrollTimeline: false, playInView: true`: time-based, playing as the text comes into view, also on the first screen, and each time it comes back (the Canvas title instead follows the scroll where supported and shows at once on the first screen). Without text: an empty block, and in the editor a hint (placeholder `customTextBlockEmpty`).
+- **CSS (`custom-text-block.css`):** alignment; the custom properties onto the text and the highlights; the word reveal (`custom-text-block-word`, `-word-text`, `-scroll-reveal`, `-revealed`, keyframes `custom-text-block-reveal`, the words starting within `--custom-text-block-reveal-spread` 1.2s whatever the text's length, each over 1.8s); reduced motion.
 - **Input DOM:** `<div class="custom-text-block style-display-1 align-center underline-display-1"><div><div>text</div><div><p>Let's build <u>the future</u> together</p></div></div><div><div>underlinecolor</div><div>#216AC3</div></div></div>`.
 - **Rendered DOM:** `<div class="custom-text-block … has-text-style has-underline-highlight" style="--custom-text-block-text-size: var(--display-font-size-1); …"><div class="custom-text-block-content custom-text-block-scroll-tracked …"><p><span class="custom-text-block-word">…</span> <span class="custom-text-block-underline">…</span></p></div></div>`.
-- **Model (`_custom-text-block.json`):** Content: `text` (rich text, the Text's `richtext` filter); Style: `classes_textstyle`, `classes_textalign`, `textcolor`, `classes_textreveal`, `classes_underlinestyle`, `underlinecolor`, `classes_strikestyle`, `strikecolor`, `classes_codestyle`, `codecolor`; Additional (shared). `.eslintrc.js` `max-cells` allows 5 (the text and four colours).
-- **Tests:** `test/type-styles/type-styles.test.mjs` (the style map reads only tokens styles.css defines; hex colours only).
+- **Model (`_custom-text-block.json`):** Content: `text` (rich text, the block's own filter `custom-text-block-richtext`: the Text's tools plus alignment and table); Style: `classes_textstyle`, `classes_textalign`, `textcolor`, `classes_textreveal`, `classes_underlinestyle`, `underlinecolor`, `classes_strikestyle`, `strikecolor`, `classes_codestyle`, `codecolor`; Additional (shared). `.eslintrc.js` `max-cells` allows 5 (the text and four colours).
+- **Tests:** `test/type-styles/type-styles.test.mjs` (the style map reads only tokens styles.css defines; hex colours only); `test/models/custom-text-block-rte.test.mjs` (the block's toolbar: the Text's tools plus alignment and table; the Text's toolbar without them).
 
 ## Extending the Block
 
@@ -254,7 +256,7 @@ Add a style to `utils/type-styles.js` and the selects of `_custom-text-block.jso
 
 ## For Site Administrators
 
-No configuration. UI texts from the locale's placeholders, with English fallbacks: `customTextBlockEmpty` (editor only).
+No configuration. UI texts from the locale's placeholders, with English fallbacks: `customTextBlockEmpty` (editor only), `customTextBlockTable` (the name of a table's scroll region).
 
 ## For Architects
 
@@ -268,16 +270,18 @@ A new block next to the Text Block (KB-D-102, Proposed: the user asked to leave 
 | CTB-QA-02 | Colour | Text colour `#216AC3`; then `blue` | Brand blue; `blue` is refused by the dialog (and ignored by the code) |
 | CTB-QA-03 | Highlight | Underline a phrase, Underline highlight: Heading 2, `#E8B931` | The phrase in Heading 2 and yellow, not underlined; a screen reader reads it as plain text |
 | CTB-QA-04 | Mark kept | Strikethrough a word, no Strikethrough highlight | The word struck through as usual |
-| CTB-QA-05 | Animation | On; scroll the block into view; then Off | The words slide in out of a blur; with Off the text shows as it is |
+| CTB-QA-05 | Animation | On; a block on the first screen, one further down: scroll to it, away and back; then Off | The words slide in out of a blur one after another (about 3s) on the first screen, on coming into view and again on coming back; with Off the text shows as it is |
 | CTB-QA-06 | Reduced motion | Reduce motion in the OS | No reveal |
 | CTB-QA-07 | Editor | Edit the text in Universal Editor | The Text toolbar, the marks editable, no reveal |
 | CTB-QA-08 | Empty | No text, edit mode | The hint "Custom Text Block: add a Text." |
+| CTB-QA-09 | Toolbar alignment | Center one paragraph with the toolbar, publish, open aem.page | Centred in the editor; on aem.page: Not recorded (Edge Delivery may drop the style attribute) |
+| CTB-QA-10 | Table | Insert a 3 x 5 table with a header row, publish, open aem.page at 1440 / 390px | The styled table, scrolling sideways at 390px; published: Not recorded |
 
 ## Troubleshooting
 
 - **A highlight doesn't apply:** the phrase must be marked with the same format (Underline, Strikethrough or Code) as the highlight that has a style or colour.
 - **The colour isn't saved:** it must be RGB hex with `#` (3 or 6 digits / letters a-f).
-- **No reveal:** Text animation Off, reduced motion, Universal Editor edit mode, or the text was already in view when the page opened (shown as it is).
+- **No reveal:** Text animation Off, reduced motion, or Universal Editor (edit and preview: the text stays editable); check it on the local preview, aem.page or aem.live.
 
 ## Performance Considerations
 
@@ -290,6 +294,7 @@ Authored content only; colours reach a style only as validated hex (`hexColor`),
 ## Known Limitations
 
 - Three highlights per block (Underline, Strikethrough, Code): the published inline formats that don't change the text's size or position.
+- The toolbar's alignment (a `style` attribute) and tables in the text are not verified on the published page; Edge Delivery publishes no style attributes.
 - A set colour doesn't adapt to dark backgrounds; no colour picker in Universal Editor (hex values).
 - The words are inline blocks while they reveal: a decoration of a parent other than their own link or mark (e.g. an underlined link around bold text) doesn't reach them.
 
@@ -312,3 +317,5 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Version / decision | Change | Source | Date |
 | --- | --- | --- | --- |
 | KB-D-102 (Proposed) | The block: rich text, a global text style, alignment, an RGB colour, three highlights (Underline, Strikethrough, Code) with their own style and colour, the blur-and-fade word reveal (on by default, Off option) | Design request, branch Praneeth, not committed | 7 December 2026 |
+| KB-D-102 (Proposed) | The block's own toolbar (`custom-text-block-richtext`): the Text's tools plus alignment (left, center, right, justify) and table, at the user's request; tables styled and scrolling sideways in a keyboard-reachable region; publishing of both not verified | Design request, branch Praneeth, not committed | 7 December 2026 |
+| KB-D-102 (Proposed) | Text animation fixed: time-based (it followed the scroll in Chrome and finished within the first 30% of the block's way through the window, so it seldom showed) and also on the first screen (it was shown at once), replaying each time the block comes back into view; the Canvas title unchanged (`revealWords` options `scrollTimeline`, `playInView`) | Design request, branch Praneeth, not committed | 7 December 2026 |
