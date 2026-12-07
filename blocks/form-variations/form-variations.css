@@ -378,9 +378,20 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
   border-bottom-color: var(--form-variations-input-focus);
 }
 
+/* a plain field while typing: the underline darkens (above), no ring or box around the field */
 .form-variations .form-variations-control:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus);
-  outline-offset: var(--focus-ring-offset);
+  outline: none;
+}
+
+/*
+ * values filled in from the browser's suggestions (autofill): the grey of a saved entry instead of
+ * the browser's light blue (an inset shadow: browsers don't let pages set an autofilled field's
+ * background colour); the underline stays
+ */
+.form-variations .form-variations-control:autofill {
+  box-shadow: inset 0 0 0 100rem var(--form-variations-entry-bg);
+  -webkit-text-fill-color: var(--form-variations-text);
+  caret-color: var(--form-variations-text);
 }
 
 .form-variations select.form-variations-control {
@@ -776,6 +787,12 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
 
 .form-variations .form-variations-calendar-day.is-today {
   outline: 0.125rem solid var(--black-1000);
+  outline-offset: -0.125rem;
+}
+
+/* the keyboard focus ring inside the day's circle, the size of today's ring (not around it) */
+.form-variations .form-variations-calendar-day:focus-visible {
+  outline: 0.125rem solid var(--color-focus);
   outline-offset: -0.125rem;
 }
 
