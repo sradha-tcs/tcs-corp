@@ -134,7 +134,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Eyebrow | `eyebrow` | text | No | — | — | Optional short label above the title. | — |
 | Title | `title` | text | No | — | — | — | — |
-| Title Type | `titleType` | select | No | `h2` | H1 (48px, 32px on mobile) (`h1`), H2 (40px, 28px on mobile) (`h2`), H3 (28px, 24px on mobile) (`h3`), H4 (24px, 20px on mobile) (`h4`), H5 (20px, 18px on mobile) (`h5`), H6 (as H5) (`h6`) | The heading level of the title, which also sets its size and weight from the site heading styles (styles.css): the desktop size, smaller on tablet and mobile. Use one H1 per page. Delivered with `title` (field collapse). | — |
+| Title Type | `titleType` | select | No | `h2` | H1 (48px, tablet 36px, mobile 32px) (`h1`), H2 (40px, tablet 32px, mobile 28px) (`h2`), H3 (28px, mobile 24px) (`h3`), H4 (24px, tablet 22px, mobile 20px) (`h4`), H5 (20px, mobile 18px) (`h5`) | The heading level of the title, which also sets its size and weight (desktop / tablet / mobile), as the Teaser. Use one H1 per page. Delivered with `title` (field collapse). | — |
 | Hide Title | `titleHidden` | boolean | No | `false` | on / off | The title stays available to screen readers. | — |
 | Description | `description` | richtext | No | "" | — | — | — |
 | Show Description | `showDescription` | boolean | No | `true` | on / off | — | — |
@@ -156,7 +156,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Title weight | `titleWeight` | select | No | "" | Layout default (""), Regular (`title-regular`), Semibold (`title-semibold`) | — | — |
-| Description size | `descriptionSize` | select | No | "" | Default (16px) (""), Body Large (18px) (`title-18`), Body Standard (14px) (`title-14`) | The description text at every width: Default 16px; Body Large 18px (line height 25.2px); Body Standard 14px (line height 19.6px). | — |
+| Description size | `descriptionSize` | select | No | "" | Default (14px) (""), 16px (`title-16`), Body Large (18px) (`title-18`) | The description text at every width: Default 14px (line height 19.6px, as the Teaser); 16px (22.4px); Body Large 18px (25.2px). | — |
 | Background color | `backgroundColor` | select | No | "" | Dark (""), Navy (`bg-navy`) | Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39). | — |
 | Background image | `backgroundImage` | reference | No | — | — | Optional. Fills the block behind the collage images, under a dark overlay that keeps the text readable; the background colour shows while it loads. It doesn't move. | — |
 | Background image alt text | `backgroundImageAlt` | text | No | — | — | Describe the image for screen readers. Leave empty if the image is decorative. Delivered with `backgroundImage` (field collapse). | — |
@@ -253,27 +253,29 @@ Image treatment Normal on some or all items shows them in colour.
 
 ### Style options
 
-Title weight (Regular, Semibold), Description size and Background color (Dark, Navy) set block classes (`title-regular` / `title-semibold`, `title-18` / `title-14`, `bg-navy`).
+Title weight (Regular, Semibold), Description size and Background color (Dark, Navy) set block classes (`title-regular` / `title-semibold`, `title-18` / `title-16`, `bg-navy`).
 
-The title takes the site's heading style of its Title Type at every width (`styles/styles.css` tokens `--heading-font-size-*`, `--heading-line-height-*`, `--heading-letter-spacing-*` and the h1 to h5 weights; 4 December 2026). An authored Title weight (Regular, Semibold) still wins over the heading's weight:
+The title takes the heading style of its Title Type at every width, the same as the Teaser (`styles/styles.css` tokens `--heading-font-size-*`, `--heading-line-height-*`, `--heading-letter-spacing-*` and the h1 to h5 weights; 7 December 2026). An authored Title weight (Regular, Semibold) still wins over the heading's weight:
 
 | Title Type | Desktop (1024px+) | Tablet (641-1023px) | Mobile (up to 640px) | Weight |
 | --- | --- | --- | --- | --- |
-| H1 | 48px | 36-40px | 32px | 400 |
-| H2 (default) | 40px | 32-36px | 28px | 400 |
+| H1 | 48px | 36px | 32px | 400 |
+| H2 (default) | 40px | 32px | 28px | 400 |
 | H3 | 28px | 28px | 24px | 500 |
 | H4 | 24px | 22px | 20px | 400 |
-| H5, H6 | 20px | 20px | 18px | 600 |
+| H5 | 20px | 20px | 18px | 600 |
 
-The tablet sizes follow the site tokens (on this branch they still step at 768px; with KB-D-096 one size for the whole tablet range).
+H1 and H2 on tablet (36 / 32px) are the block's own, as the Teaser's (the site tokens give 40 / 36px there). H6 is no longer offered; titles authored as H6 look like H5.
 
 Description size applies at every width (the former Description size (Tablet) and (Mobile) fields are removed):
 
 | Option | Class | The description |
 | --- | --- | --- |
-| Default (16px) | `""` | 16px, the layout's line height, in the layout's fixed text box |
+| Default (14px) | `""` | Body: 14px, weight 400, letter-spacing -0.07px, line height 19.6px, as the Teaser's description, in the layout's fixed text box |
+| 16px | `title-16` | 16px, weight 400, line height 22.4px (the former default) |
 | Body Large (18px) | `title-18` | 18px, weight 400, letter-spacing normal, line height 25.2px (the global `--body-large-*`) |
-| Body Standard (14px) | `title-14` | 14px, weight 400, letter-spacing -0.07px, line height 19.6px (the global `--body-*`) |
+
+The former Body Standard option (`title-14`) gives the default size and is read for blocks authored before.
 
 The Body Large and Body values are the design's, kept on the block in rem (`image-collage.css`), not the site's `--body-*` tokens (`--body-line-height` is the site's body text line height). With Body Large or Body Standard the text box grows with the text instead of cutting it at the layout's fixed height; the block keeps its height and the content stays centred. Blocks authored with the former Regular (`text-regular`, 18px) or Large (`text-large`, 24px) keep those sizes; they are no longer offered.
 
@@ -358,7 +360,7 @@ The layers, bottom to top, always in this order (the text and the buttons are ab
 
 ### Eyebrow
 
-Eyebrow (Content tab, `eyebrow`) is a short label above the title (`p.image-collage-eyebrow`): semibold, 0.75rem (12px) at every width, in the description's colour. With an eyebrow the text area grows with it instead of keeping the layout's fixed heights, so the text never runs into the buttons; the block keeps its height.
+Eyebrow (Content tab, `eyebrow`) is a short label above the title (`p.image-collage-eyebrow`): regular, 0.875rem / 1.4rem (14px / 22.4px) at every width, letter-spacing 0.14px, the same as the Teaser's eyebrow, in the description's colour. With an eyebrow the text area grows with it instead of keeping the layout's fixed heights, so the text never runs into the buttons; the block keeps its height.
 
 ### CTA styles
 
@@ -421,6 +423,7 @@ The block has its own breakpoints, not the site's 600 / 900 / 1200px (KB-D-097, 
 blocks/image-collage/
 ├── README.md
 ├── _image-collage.json
+├── image-collage-data.js
 ├── image-collage.css
 └── image-collage.js
 ```
@@ -518,6 +521,8 @@ blocks/image-collage/
 | IC-QA-10 | Image animation | Disable / Enable / Zig-zag + parallax / Parallax | Still / float with the button / float and parallax with the button / parallax only, the images at their positions when the block is centred; depth 0.5 (image 4) doesn't move with the scroll, images 5 (0.1) and 3 (0.9) move in opposite directions |
 | IC-QA-11 | Pause / play | Enable, click the button or Tab to it and press Enter | The images stop where they are, the label becomes Play animation; again: they move, Pause animation |
 
+Unit tests: `test/image-collage/image-collage-data.test.mjs` (run with `npm test`) covers `image-collage-data.js`, the block's decisions without the DOM: the nine-image limit, the Image treatment (Black and white unless Normal) and the item classes, what each Image animation does (floating needs the pause / play button, parallax follows the scroll), and the Background / Texture image property rows told from Collage image items. The scroll progress of the parallax is tested in `test/viewport/section-progress.test.mjs`.
+
 ## Troubleshooting
 
 | Symptom | Likely cause | Diagnostic steps | Resolution | Verification |
@@ -568,6 +573,8 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Aligned with the Teaser: title tablet H1 36px and H2 32px (the other sizes already matched), H6 removed from Title Type (H6 titles look like H5); eyebrow 14px / 22.4px regular (before 12px semibold); description default 14px / 19.6px (Body, before 16px), Description size options Default (14px), 16px (`title-16`) and Body Large (18px) (Body Standard 14px removed, as it is the default now) | User request (feature/image-collage) | 7 December 2026 |
+| — | Unit tests: the options and the collage image decisions moved into `image-collage-data.js` (no DOM; `image-collage.js` imports it, behaviour unchanged) and tested in `test/image-collage/image-collage-data.test.mjs` (11 tests) | User request (feature/image-collage) | 6 December 2026 |
 | — | Title in the site's h1 to h5 heading styles at every width (H1 48px on desktop; before: from 1024px only, H5 14px, and 40 / 32px semibold below 1024px whatever the level); Primary and Secondary CTAs as the site's buttons on dark backgrounds (Primary brand fill, navy on hover; Secondary dark grey #1e1e1e, #303030 on hover; before both a dark outline pill turning white) | User request (feature/image-collage) | 4 December 2026 |
 | Not recorded | New block (model, code and README) | Repository | 29 October 2026 |
 | Not recorded | Description 1rem (16px) instead of 1.125rem on mobile, tablet and desktop (`.image-collage .image-collage-description`); Description size Regular (`text-regular`) and the Navy background on desktop (`bg-navy`) still set 1.125rem, Large 1.5rem | fix/imagecollage-font-fix | 12 November 2026 |

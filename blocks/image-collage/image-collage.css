@@ -168,10 +168,10 @@
     width: 100%;
     margin: 0;
     color: var(--image-collage-text-color);
-    font-size: var(--label-size); /* 12px at every width (the global Label) */
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.5;
-    letter-spacing: var(--label-spacing);
+    font-size: var(--body-font-size-s); /* 14px / 22.4px at every width, as the Teaser's eyebrow */
+    font-weight: var(--font-weight-regular);
+    line-height: 1.4rem;
+    letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-s));
     text-align: center;
 }
 
@@ -206,7 +206,8 @@
     width: 100%;
     color: var(--image-collage-text-color);
 
-    --image-collage-description-size: 1.125rem;
+    /* Default: Body, 14px / 19.6px at every width, as the Teaser's description */
+    --image-collage-description-size: var(--body-font-size-m);
 
     font-size: var(--image-collage-description-size);
     font-weight: var(--font-weight-regular);
@@ -769,7 +770,7 @@
         min-height: 10.875rem;
         overflow: hidden;
 
-        --image-collage-description-size: 1rem; /* 16px */
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
         line-height: var(--body-line-height);
     }
@@ -824,7 +825,7 @@
         height: 6.5rem; /* 104px */
         min-height: 6.5rem;
 
-        --image-collage-description-size: 1rem; /* 16px */
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
         line-height: var(--body-line-height);
     }
@@ -907,7 +908,7 @@
         min-height: 5.4375rem;
         overflow: hidden;
 
-        --image-collage-description-size: 1rem;
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
         line-height: var(--body-line-height);
     }
@@ -975,7 +976,7 @@
         height: 3.25rem; /* 52px */
         min-height: 3.25rem;
 
-        --image-collage-description-size: 1rem; /* 16px */
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
         line-height: var(--body-line-height);
     }
@@ -1109,7 +1110,7 @@
         min-height: 5.4375rem;
         overflow: hidden;
 
-        --image-collage-description-size: 1rem;
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
         line-height: var(--body-line-height);
     }
@@ -1168,7 +1169,7 @@
         height: 3.625rem; /* 58px */
         min-height: 3.625rem;
 
-        --image-collage-description-size: 1rem; /* 16px */
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
         line-height: var(--body-line-height);
     }
@@ -1367,9 +1368,9 @@
 }
 
 /*
- * Description size, at every width (image-collage.js descriptionsize): Body Large (title-18,
- * 18px / 25.2px) and Body Standard (title-14, 14px / 19.6px, letter-spacing -0.07px); none: the
- * layout's 16px. Text of these sizes grows its box instead of being cut at the layout's fixed
+ * Description size, at every width (image-collage-data.js descriptionsize): Body Large (title-18,
+ * 18px / 25.2px) and 16px (title-16, 16px / 22.4px); none: Body, 14px / 19.6px (title-14, the
+ * former Body Standard option, gives the same). Text of these sizes grows its box instead of being cut at the layout's fixed
  * heights (the block keeps its height; the content stays centred). Last in the file, so they win
  * over the widths' and the navy style's sizes.
  */
@@ -1387,12 +1388,19 @@
     letter-spacing: var(--body-spacing);
 }
 
-.image-collage:is(.title-18, .title-14) :is(.image-collage-content, .image-collage-intro) {
+.image-collage.title-16 .image-collage-description {
+    font-size: 1rem; /* 16px: no site token of this size at every width */
+    font-weight: var(--font-weight-regular);
+    line-height: var(--body-line-height);
+    letter-spacing: calc(var(--body-letter-spacing) * 1rem);
+}
+
+.image-collage:is(.title-18, .title-16, .title-14) :is(.image-collage-content, .image-collage-intro) {
     height: auto;
     min-height: 0;
 }
 
-.image-collage:is(.title-18, .title-14) .image-collage-description {
+.image-collage:is(.title-18, .title-16, .title-14) .image-collage-description {
     height: auto;
     min-height: 0;
     overflow: visible;
@@ -1421,7 +1429,7 @@
 /*
  * Title by its Title Type, at every width: the site's h1 to h5 styles (styles/styles.css tokens:
  * size, line height, tracking and weight; H1 48px, H2 40px, H3 28px, H4 24px, H5 20px on desktop,
- * smaller on tablet and mobile; H6 as H5). An authored Title weight (title-regular,
+ * smaller on tablet and mobile; H6, no longer offered, as H5). An authored Title weight (title-regular,
  * title-semibold) still wins.
  */
 .image-collage .image-collage-heading-row > h1.image-collage-title {
@@ -1457,4 +1465,15 @@
     --image-collage-title-weight: var(--font-weight-semibold);
     --image-collage-title-line-height: var(--heading-line-height-s);
     --image-collage-title-tracking: var(--heading-letter-spacing-s);
+}
+
+/* tablet (641 to 1023px): H1 36px and H2 32px, as the Teaser (the site tokens give 40 / 36px) */
+@media (641px <= width < 1024px) {
+    .image-collage .image-collage-heading-row > h1.image-collage-title {
+        --image-collage-title-size: 2.25rem; /* 36px */
+    }
+
+    .image-collage .image-collage-heading-row > h2.image-collage-title {
+        --image-collage-title-size: 2rem; /* 32px */
+    }
 }
