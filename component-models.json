@@ -9020,15 +9020,110 @@
         ]
       },
       {
-        "component": "text",
+        "component": "select",
         "valueType": "string",
-        "name": "textcolor",
+        "name": "classes_textcolor",
         "label": "Text colour",
-        "description": "RGB hex, e.g. #216AC3; empty: the text colour of the page (it turns light on dark backgrounds, a set colour doesn’t). Check the contrast (WCAG AA 4.5:1).",
-        "validation": {
-          "regExp": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
-          "customErrorMsg": "An RGB hex colour: # and 3 or 6 digits / letters a-f, e.g. #216AC3."
-        }
+        "value": "",
+        "description": "A colour of the design palette for the whole text; Default follows the page (it turns light on dark backgrounds, a chosen colour doesn’t). Check the contrast (WCAG AA 4.5:1).",
+        "options": [
+          {
+            "name": "Default (the page text colour)",
+            "value": ""
+          },
+          {
+            "name": "Black (#0C0C0D)",
+            "value": "textcolor-black"
+          },
+          {
+            "name": "Near black (#1E2222)",
+            "value": "textcolor-neutral"
+          },
+          {
+            "name": "Graphite (#2C2C2C)",
+            "value": "textcolor-graphite"
+          },
+          {
+            "name": "Dark grey (#303030)",
+            "value": "textcolor-dark-grey"
+          },
+          {
+            "name": "Charcoal (#434343)",
+            "value": "textcolor-charcoal"
+          },
+          {
+            "name": "Grey (#5A5A5A)",
+            "value": "textcolor-grey"
+          },
+          {
+            "name": "Mid grey (#767676)",
+            "value": "textcolor-mid-grey"
+          },
+          {
+            "name": "Light grey (#949494)",
+            "value": "textcolor-light-grey"
+          },
+          {
+            "name": "Silver (#B2B2B2)",
+            "value": "textcolor-silver"
+          },
+          {
+            "name": "Pale grey (#CDCDCD)",
+            "value": "textcolor-pale-grey"
+          },
+          {
+            "name": "White (#FFFFFF)",
+            "value": "textcolor-white"
+          },
+          {
+            "name": "Brand blue (#216AC3)",
+            "value": "textcolor-brand-blue"
+          },
+          {
+            "name": "Blue (#4673DB)",
+            "value": "textcolor-blue"
+          },
+          {
+            "name": "Sky blue (#A7C8F1)",
+            "value": "textcolor-sky-blue"
+          },
+          {
+            "name": "Pale blue (#CEDFF4)",
+            "value": "textcolor-pale-blue"
+          },
+          {
+            "name": "Navy (#011627)",
+            "value": "textcolor-navy"
+          },
+          {
+            "name": "Deep blue (#001747)",
+            "value": "textcolor-deep-blue"
+          },
+          {
+            "name": "Muted blue (#20293C)",
+            "value": "textcolor-muted-blue"
+          },
+          {
+            "name": "Deep teal (#00303E)",
+            "value": "textcolor-deep-teal"
+          },
+          {
+            "name": "Yellow (#E8B931)",
+            "value": "textcolor-yellow"
+          },
+          {
+            "name": "Red (#A32121)",
+            "value": "textcolor-red"
+          },
+          {
+            "name": "Light red (#FF9A9A)",
+            "value": "textcolor-light-red"
+          },
+          {
+            "name": "Hero dark (#202126)",
+            "value": "textcolor-hero-dark"
+          }
+        ]
       },
       {
         "component": "select",
@@ -9111,15 +9206,110 @@
         ]
       },
       {
-        "component": "text",
+        "component": "select",
         "valueType": "string",
-        "name": "underlinecolor",
+        "name": "classes_underlinecolor",
         "label": "Underline highlight: colour",
-        "description": "RGB hex for the underlined words, e.g. #216AC3.",
-        "validation": {
-          "regExp": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
-          "customErrorMsg": "An RGB hex colour: # and 3 or 6 digits / letters a-f, e.g. #216AC3."
-        }
+        "value": "",
+        "description": "The colour of the underlined words.",
+        "options": [
+          {
+            "name": "As the text",
+            "value": ""
+          },
+          {
+            "name": "Black (#0C0C0D)",
+            "value": "underlinecolor-black"
+          },
+          {
+            "name": "Near black (#1E2222)",
+            "value": "underlinecolor-neutral"
+          },
+          {
+            "name": "Graphite (#2C2C2C)",
+            "value": "underlinecolor-graphite"
+          },
+          {
+            "name": "Dark grey (#303030)",
+            "value": "underlinecolor-dark-grey"
+          },
+          {
+            "name": "Charcoal (#434343)",
+            "value": "underlinecolor-charcoal"
+          },
+          {
+            "name": "Grey (#5A5A5A)",
+            "value": "underlinecolor-grey"
+          },
+          {
+            "name": "Mid grey (#767676)",
+            "value": "underlinecolor-mid-grey"
+          },
+          {
+            "name": "Light grey (#949494)",
+            "value": "underlinecolor-light-grey"
+          },
+          {
+            "name": "Silver (#B2B2B2)",
+            "value": "underlinecolor-silver"
+          },
+          {
+            "name": "Pale grey (#CDCDCD)",
+            "value": "underlinecolor-pale-grey"
+          },
+          {
+            "name": "White (#FFFFFF)",
+            "value": "underlinecolor-white"
+          },
+          {
+            "name": "Brand blue (#216AC3)",
+            "value": "underlinecolor-brand-blue"
+          },
+          {
+            "name": "Blue (#4673DB)",
+            "value": "underlinecolor-blue"
+          },
+          {
+            "name": "Sky blue (#A7C8F1)",
+            "value": "underlinecolor-sky-blue"
+          },
+          {
+            "name": "Pale blue (#CEDFF4)",
+            "value": "underlinecolor-pale-blue"
+          },
+          {
+            "name": "Navy (#011627)",
+            "value": "underlinecolor-navy"
+          },
+          {
+            "name": "Deep blue (#001747)",
+            "value": "underlinecolor-deep-blue"
+          },
+          {
+            "name": "Muted blue (#20293C)",
+            "value": "underlinecolor-muted-blue"
+          },
+          {
+            "name": "Deep teal (#00303E)",
+            "value": "underlinecolor-deep-teal"
+          },
+          {
+            "name": "Yellow (#E8B931)",
+            "value": "underlinecolor-yellow"
+          },
+          {
+            "name": "Red (#A32121)",
+            "value": "underlinecolor-red"
+          },
+          {
+            "name": "Light red (#FF9A9A)",
+            "value": "underlinecolor-light-red"
+          },
+          {
+            "name": "Hero dark (#202126)",
+            "value": "underlinecolor-hero-dark"
+          }
+        ]
       },
       {
         "component": "select",
@@ -9184,15 +9374,110 @@
         ]
       },
       {
-        "component": "text",
+        "component": "select",
         "valueType": "string",
-        "name": "strikecolor",
+        "name": "classes_strikecolor",
         "label": "Strikethrough highlight: colour",
-        "description": "RGB hex for the struck-through words.",
-        "validation": {
-          "regExp": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
-          "customErrorMsg": "An RGB hex colour: # and 3 or 6 digits / letters a-f, e.g. #216AC3."
-        }
+        "value": "",
+        "description": "The colour of the struck-through words.",
+        "options": [
+          {
+            "name": "As the text",
+            "value": ""
+          },
+          {
+            "name": "Black (#0C0C0D)",
+            "value": "strikecolor-black"
+          },
+          {
+            "name": "Near black (#1E2222)",
+            "value": "strikecolor-neutral"
+          },
+          {
+            "name": "Graphite (#2C2C2C)",
+            "value": "strikecolor-graphite"
+          },
+          {
+            "name": "Dark grey (#303030)",
+            "value": "strikecolor-dark-grey"
+          },
+          {
+            "name": "Charcoal (#434343)",
+            "value": "strikecolor-charcoal"
+          },
+          {
+            "name": "Grey (#5A5A5A)",
+            "value": "strikecolor-grey"
+          },
+          {
+            "name": "Mid grey (#767676)",
+            "value": "strikecolor-mid-grey"
+          },
+          {
+            "name": "Light grey (#949494)",
+            "value": "strikecolor-light-grey"
+          },
+          {
+            "name": "Silver (#B2B2B2)",
+            "value": "strikecolor-silver"
+          },
+          {
+            "name": "Pale grey (#CDCDCD)",
+            "value": "strikecolor-pale-grey"
+          },
+          {
+            "name": "White (#FFFFFF)",
+            "value": "strikecolor-white"
+          },
+          {
+            "name": "Brand blue (#216AC3)",
+            "value": "strikecolor-brand-blue"
+          },
+          {
+            "name": "Blue (#4673DB)",
+            "value": "strikecolor-blue"
+          },
+          {
+            "name": "Sky blue (#A7C8F1)",
+            "value": "strikecolor-sky-blue"
+          },
+          {
+            "name": "Pale blue (#CEDFF4)",
+            "value": "strikecolor-pale-blue"
+          },
+          {
+            "name": "Navy (#011627)",
+            "value": "strikecolor-navy"
+          },
+          {
+            "name": "Deep blue (#001747)",
+            "value": "strikecolor-deep-blue"
+          },
+          {
+            "name": "Muted blue (#20293C)",
+            "value": "strikecolor-muted-blue"
+          },
+          {
+            "name": "Deep teal (#00303E)",
+            "value": "strikecolor-deep-teal"
+          },
+          {
+            "name": "Yellow (#E8B931)",
+            "value": "strikecolor-yellow"
+          },
+          {
+            "name": "Red (#A32121)",
+            "value": "strikecolor-red"
+          },
+          {
+            "name": "Light red (#FF9A9A)",
+            "value": "strikecolor-light-red"
+          },
+          {
+            "name": "Hero dark (#202126)",
+            "value": "strikecolor-hero-dark"
+          }
+        ]
       },
       {
         "component": "select",
@@ -9257,15 +9542,110 @@
         ]
       },
       {
-        "component": "text",
+        "component": "select",
         "valueType": "string",
-        "name": "codecolor",
+        "name": "classes_codecolor",
         "label": "Code highlight: colour",
-        "description": "RGB hex for the words marked as code.",
-        "validation": {
-          "regExp": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
-          "customErrorMsg": "An RGB hex colour: # and 3 or 6 digits / letters a-f, e.g. #216AC3."
-        }
+        "value": "",
+        "description": "The colour of the words marked as code.",
+        "options": [
+          {
+            "name": "As the text",
+            "value": ""
+          },
+          {
+            "name": "Black (#0C0C0D)",
+            "value": "codecolor-black"
+          },
+          {
+            "name": "Near black (#1E2222)",
+            "value": "codecolor-neutral"
+          },
+          {
+            "name": "Graphite (#2C2C2C)",
+            "value": "codecolor-graphite"
+          },
+          {
+            "name": "Dark grey (#303030)",
+            "value": "codecolor-dark-grey"
+          },
+          {
+            "name": "Charcoal (#434343)",
+            "value": "codecolor-charcoal"
+          },
+          {
+            "name": "Grey (#5A5A5A)",
+            "value": "codecolor-grey"
+          },
+          {
+            "name": "Mid grey (#767676)",
+            "value": "codecolor-mid-grey"
+          },
+          {
+            "name": "Light grey (#949494)",
+            "value": "codecolor-light-grey"
+          },
+          {
+            "name": "Silver (#B2B2B2)",
+            "value": "codecolor-silver"
+          },
+          {
+            "name": "Pale grey (#CDCDCD)",
+            "value": "codecolor-pale-grey"
+          },
+          {
+            "name": "White (#FFFFFF)",
+            "value": "codecolor-white"
+          },
+          {
+            "name": "Brand blue (#216AC3)",
+            "value": "codecolor-brand-blue"
+          },
+          {
+            "name": "Blue (#4673DB)",
+            "value": "codecolor-blue"
+          },
+          {
+            "name": "Sky blue (#A7C8F1)",
+            "value": "codecolor-sky-blue"
+          },
+          {
+            "name": "Pale blue (#CEDFF4)",
+            "value": "codecolor-pale-blue"
+          },
+          {
+            "name": "Navy (#011627)",
+            "value": "codecolor-navy"
+          },
+          {
+            "name": "Deep blue (#001747)",
+            "value": "codecolor-deep-blue"
+          },
+          {
+            "name": "Muted blue (#20293C)",
+            "value": "codecolor-muted-blue"
+          },
+          {
+            "name": "Deep teal (#00303E)",
+            "value": "codecolor-deep-teal"
+          },
+          {
+            "name": "Yellow (#E8B931)",
+            "value": "codecolor-yellow"
+          },
+          {
+            "name": "Red (#A32121)",
+            "value": "codecolor-red"
+          },
+          {
+            "name": "Light red (#FF9A9A)",
+            "value": "codecolor-light-red"
+          },
+          {
+            "name": "Hero dark (#202126)",
+            "value": "codecolor-hero-dark"
+          }
+        ]
       },
       {
         "component": "tab",

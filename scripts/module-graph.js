@@ -98,6 +98,7 @@ const MODULES = [
   'utils/redirects.js',
   'utils/tags.js',
   'utils/taxonomy.js',
+  'utils/text-colors.js',
   'utils/type-styles.js',
 ];
 
@@ -116,7 +117,7 @@ const BLOCKS = {
   'conversation-canvas': [
     10, 11, 12, 13, 58, 60, 62, 66, 68, 72, 73, 74, 79, 81, 83, 84, 85, 86, 87, 88, 89, 91, 92,
   ],
-  'custom-text-block': [14, 57, 72, 79, 88, 93],
+  'custom-text-block': [14, 57, 72, 79, 88, 93, 94],
   embed: [15, 62, 65, 79],
   'filter-list': [
     16, 17, 54, 58, 59, 60, 62, 64, 66, 68, 74, 75, 76, 77, 78, 79, 81, 83, 84, 85, 86, 87, 88, 89,

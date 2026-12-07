@@ -54,8 +54,6 @@ module.exports = {
       'page-header-cta': 5,
       'media-contact': 10,
       'history-timeline-item': 5,
-      // Custom Text Block: the text and four RGB colours (text and the three highlights)
-      'custom-text-block': 5,
     }],
   },
   overrides: [

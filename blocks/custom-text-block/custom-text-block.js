@@ -3,6 +3,7 @@ import { revealWords } from '../../decorators/word-reveal-decorator.js';
 import { isEditing, isInEditor } from '../../utils/environment.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { readProperties, textOf } from '../../utils/properties.js';
+import { textColor } from '../../utils/text-colors.js';
 import { hexColor, typeStyle } from '../../utils/type-styles.js';
 
 /*
@@ -16,8 +17,10 @@ import { hexColor, typeStyle } from '../../utils/type-styles.js';
  * own global text style and colour (Style tab). The words reveal out of a blur as the text comes
  * into view (decorators/word-reveal-decorator.js, as the Conversation Canvas title) unless Text
  * animation is Off.
- * Key-value rows: text (rich text), textcolor, underlinecolor, strikecolor, codecolor (RGB hex);
- * the selects of the Style tab and the Additional tab arrive as block classes.
+ * Key-value rows: text (rich text); the selects of the Style tab (text styles, colours of the
+ * design palette, utils/text-colors.js) and the Additional tab arrive as block classes. Blocks
+ * authored with the former RGB hex fields (rows textcolor, underlinecolor, strikecolor,
+ * codecolor) keep their colours.
  */
 
 /** the highlights: the mark's element, its class prefix (style) and its colour property */
@@ -26,6 +29,15 @@ export const HIGHLIGHTS = [
   { mark: 'del', prefix: 'strike', color: 'strikecolor' },
   { mark: 'code', prefix: 'code', color: 'codecolor' },
 ];
+
+/**
+ * The colour of a target: the palette colour its class names (e.g. textcolor-brand-blue), else
+ * the RGB hex of its former row
+ */
+const colorOf = (block, prefix, cell) => {
+  const name = [...block.classList].find((c) => c.startsWith(`${prefix}-`) && textColor(c.slice(prefix.length + 1)));
+  return name ? textColor(name.slice(prefix.length + 1)) : hexColor(textOf(cell));
+};
 
 /** the global text style a class names, e.g. style-heading-2 -> heading-2 (prefix style) */
 const styleOf = (block, prefix) => [...block.classList]
@@ -39,7 +51,7 @@ const styleOf = (block, prefix) => [...block.classList]
  * @param {Element} block
  * @param {string} target text, underline, strike or code
  * @param {string} style a global text style name, or ''
- * @param {string} color an RGB hex colour, or ''
+ * @param {string} color a CSS colour (a palette token's var() or RGB hex), or ''
  * @returns {boolean} whether anything was set
  */
 function applyStyle(block, target, style, color) {
@@ -75,7 +87,7 @@ export default async function decorate(block) {
   }
 
   // the whole text: its global style and colour
-  if (applyStyle(block, 'text', styleOf(block, 'style'), hexColor(textOf(props.textcolor)))) {
+  if (applyStyle(block, 'text', styleOf(block, 'style'), colorOf(block, 'textcolor', props.textcolor))) {
     block.classList.add('has-text-style');
   }
   // the highlights: a mark with a style or a colour loses its own look (underline, strike, code)
@@ -83,7 +95,7 @@ export default async function decorate(block) {
     block,
     prefix,
     styleOf(block, prefix),
-    hexColor(textOf(props[color])),
+    colorOf(block, color, props[color]),
   ));
   highlights.forEach(({ prefix }) => block.classList.add(`has-${prefix}-highlight`));
 
@@ -120,12 +132,13 @@ export default async function decorate(block) {
 
   if (!block.classList.contains('reveal-off')) {
     // time-based (not following the scroll), also on the first screen: the words play in as the
-    // text comes into view, whatever the scroll speed, and each time it comes back
+    // text comes into view, whatever the scroll speed, and each time it comes back; in Universal
+    // Editor in Preview mode (in edit mode the text stays plain, editable in place)
     revealWords(
       content,
       block,
       { prefix: 'custom-text-block', vars: '--custom-text-block' },
-      { scrollTimeline: false, playInView: true },
+      { scrollTimeline: false, playInView: true, editorPreview: true },
     );
   }
 }
