@@ -2,8 +2,8 @@
    Custom Text Block (see README.md)
 
    Contents
-   1. The text: alignment (the block's, each Text part's), the global text style and colour of the
-      whole text, tables
+   1. The text: the global text style and colour of the whole text, tables (the alignment is the
+      text's own, from the toolbar: the block sets none)
    2. The highlights: the words marked with Underline, Strikethrough or Code
    3. The word reveal (Text animation On): blur and fade, as the Conversation Canvas title
    4. Reduced motion
@@ -25,38 +25,6 @@
   --custom-text-block-reveal-spread: 1.2s;
   --custom-text-block-reveal-distance: 1rem;
   --custom-text-block-reveal-blur: 0.25rem;
-
-  text-align: start;
-}
-
-.custom-text-block.align-center {
-  text-align: center;
-}
-
-.custom-text-block.align-right {
-  text-align: end;
-}
-
-/* the Text parts (custom-text-block.js): each in its own alignment, which wins over the block's;
-   the paragraphs' own spacing between them */
-.custom-text-block > * + * {
-  margin-top: calc(0.8 * var(--body-font-size-m));
-}
-
-.custom-text-block .custom-text-block-part-left {
-  text-align: start;
-}
-
-.custom-text-block .custom-text-block-part-center {
-  text-align: center;
-}
-
-.custom-text-block .custom-text-block-part-right {
-  text-align: end;
-}
-
-.custom-text-block .custom-text-block-part-justify {
-  text-align: justify;
 }
 
 .custom-text-block .custom-text-block-content > :first-child {

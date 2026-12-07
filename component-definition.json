@@ -340,22 +340,6 @@
           }
         },
         {
-          "title": "Text part",
-          "id": "custom-text-block-part",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Text part",
-                  "model": "custom-text-block-part",
-                  "filter": "custom-text-block-richtext"
-                }
-              }
-            }
-          }
-        },
-        {
           "title": "Embed",
           "id": "embed",
           "plugins": {

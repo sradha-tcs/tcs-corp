@@ -125,8 +125,7 @@
   {
     "id": "custom-text-block-richtext",
     "components": [
-      "richtext",
-      "custom-text-block-part"
+      "richtext"
     ],
     "rte": {
       "toolbar": {
@@ -175,11 +174,18 @@
         "sections": [
           "format",
           "blocks",
+          "alignment",
           "list",
           "indentation",
           "insert",
           "sr_script",
           "editor"
+        ],
+        "alignment": [
+          "left",
+          "center",
+          "right",
+          "justify"
         ]
       },
       "actions": {
