@@ -237,7 +237,9 @@
 }
 
 /* the default title: the global Display 1 style (styles/styles.css: 52px, 80px from 641px, 96px
-   from 1024px, regular, line height 1.1); its width per device in section 12 */
+   from 1024px, regular, line height 1.1), on two balanced lines ("Let's build the" / "future
+   together"): its width per device in section 12 is wide enough for the second line and too
+   narrow for "Let's build the future" (mobile 354px, tablet 580px, desktop 984px) */
 .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
   box-sizing: border-box;
   color: var(--palette-neutral-100);
@@ -247,6 +249,7 @@
   line-height: var(--display-line-height);
   letter-spacing: var(--display-1-spacing);
   text-align: center;
+  text-wrap: balance;
 }
 
 .conversation-canvas .conversation-canvas-text {
@@ -1874,7 +1877,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   /* two lines: "Let's build the" / "future together" */
   .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
     width: 100%;
-    max-width: 80rem;
+    max-width: 61.5rem;
     min-height: 14.375rem;
     margin: 0 auto;
   }
