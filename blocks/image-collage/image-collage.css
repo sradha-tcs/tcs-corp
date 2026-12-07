@@ -142,7 +142,7 @@
     align-items: center;
     width: min(100%, var(--image-collage-content-width));
     margin-inline: auto;
-    gap: var(--space-600);
+    gap: var(--space-400); /* 16px: description to CTAs */
     text-align: center;
 }
 
@@ -151,7 +151,7 @@
     flex-direction: column;
     align-items: center;
     width: 100%;
-    padding-block: 0.625rem;
+    padding-block: 0;
     gap: var(--space-500);
 }
 
@@ -726,9 +726,7 @@
         width: 100%;
         min-width: 0;
         max-width: 37.5rem;
-        height: 22.625rem; /* 362px */
-        min-height: 22.625rem;
-        gap: var(--space-600); /* 24px */
+        gap: var(--space-400); /* 16px: description to CTAs */
     }
 
     .image-collage .image-collage-intro {
@@ -737,9 +735,7 @@
         width: 100%;
         min-width: 0;
         max-width: 100%;
-        height: 18.125rem; /* 290px */
-        min-height: 18.125rem;
-        padding-block: 0.625rem; /* 10px */
+        padding-block: 0;
         gap: var(--space-500); /* 20px */
     }
 
@@ -748,7 +744,6 @@
         width: 100%;
         min-width: 0;
         max-width: 100%;
-        height: 4.75rem; /* 76px */
     }
 
     .image-collage .image-collage-title {
@@ -756,9 +751,7 @@
         width: 100%;
         min-width: 0;
         max-width: 100%;
-        height: 4.75rem; /* 76px */
         margin: 0;
-        overflow: hidden;
     }
 
     .image-collage .image-collage-description {
@@ -766,9 +759,6 @@
         width: 100%;
         min-width: 0;
         max-width: 100%;
-        height: 10.875rem; /* 174px */
-        min-height: 10.875rem;
-        overflow: hidden;
 
         --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
@@ -803,28 +793,11 @@
      * Description: 338 × 104
      */
 
-    .image-collage.bg-navy .image-collage-content {
-        height: 18.25rem; /* 292px */
-        min-height: 18.25rem;
-    }
 
-    .image-collage.bg-navy .image-collage-intro {
-        height: 13.75rem; /* 220px */
-        min-height: 13.75rem;
-    }
 
-    .image-collage.bg-navy .image-collage-heading-row {
-        height: 4.75rem; /* 76px */
-    }
 
-    .image-collage.bg-navy .image-collage-title {
-        height: 4.75rem; /* 76px */
-    }
 
     .image-collage.bg-navy .image-collage-description {
-        height: 6.5rem; /* 104px */
-        min-height: 6.5rem;
-
         --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
         line-height: var(--body-line-height);
@@ -865,9 +838,7 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 15.4375rem;
-        min-height: 15.4375rem;
-        gap: var(--space-600);
+        gap: var(--space-400); /* 16px: description to CTAs */
     }
 
     .image-collage .image-collage-intro {
@@ -876,9 +847,7 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 10.9375rem;
-        min-height: 10.9375rem;
-        padding-block: 0.625rem;
+        padding-block: 0;
         gap: var(--space-500);
     }
 
@@ -887,7 +856,6 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 3rem;
     }
 
     .image-collage .image-collage-title {
@@ -895,7 +863,6 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 3rem;
         margin: 0;
     }
 
@@ -904,9 +871,6 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 5.4375rem;
-        min-height: 5.4375rem;
-        overflow: hidden;
 
         --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
@@ -954,28 +918,11 @@
         height: 50rem; /* 800px */
     }
 
-    .image-collage.bg-navy .image-collage-content {
-        height: 13.25rem; /* 212px */
-        min-height: 13.25rem;
-    }
 
-    .image-collage.bg-navy .image-collage-intro {
-        height: 8.75rem; /* 140px */
-        min-height: 8.75rem;
-    }
 
-    .image-collage.bg-navy .image-collage-heading-row {
-        height: 3rem; /* 48px */
-    }
 
-    .image-collage.bg-navy .image-collage-title {
-        height: 3rem; /* 48px */
-    }
 
     .image-collage.bg-navy .image-collage-description {
-        height: 3.25rem; /* 52px */
-        min-height: 3.25rem;
-
         --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
         line-height: var(--body-line-height);
@@ -1067,9 +1014,7 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 16.0625rem;
-        min-height: 16.0625rem;
-        gap: var(--space-600);
+        gap: var(--space-400); /* 16px: description to CTAs */
     }
 
     .image-collage .image-collage-intro {
@@ -1078,9 +1023,7 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 11.5625rem;
-        min-height: 11.5625rem;
-        padding-block: 0.625rem;
+        padding-block: 0;
         gap: var(--space-500);
     }
 
@@ -1089,7 +1032,6 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 3.625rem;
     }
 
     .image-collage .image-collage-title {
@@ -1097,7 +1039,6 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 3.625rem;
         margin: 0;
     }
 
@@ -1106,9 +1047,6 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 5.4375rem;
-        min-height: 5.4375rem;
-        overflow: hidden;
 
         --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
@@ -1147,28 +1085,11 @@
      * Description: 600 × 58
      */
 
-    .image-collage.bg-navy .image-collage-content {
-        height: 17.875rem; /* 286px */
-        min-height: 17.875rem;
-    }
 
-    .image-collage.bg-navy .image-collage-intro {
-        height: 13.375rem; /* 214px */
-        min-height: 13.375rem;
-    }
 
-    .image-collage.bg-navy .image-collage-heading-row {
-        height: 7.25rem; /* 116px */
-    }
 
-    .image-collage.bg-navy .image-collage-title {
-        height: 7.25rem; /* 116px */
-    }
 
     .image-collage.bg-navy .image-collage-description {
-        height: 3.625rem; /* 58px */
-        min-height: 3.625rem;
-
         --image-collage-description-size: var(--body-font-size-m); /* 14px */
 
         line-height: var(--body-line-height);

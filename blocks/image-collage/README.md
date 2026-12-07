@@ -271,13 +271,13 @@ Description size applies at every width (the former Description size (Tablet) an
 
 | Option | Class | The description |
 | --- | --- | --- |
-| Default (14px) | `""` | Body: 14px, weight 400, letter-spacing -0.07px, line height 19.6px, as the Teaser's description, in the layout's fixed text box |
+| Default (14px) | `""` | Body: 14px, weight 400, letter-spacing -0.07px, line height 19.6px, as the Teaser's description |
 | 16px | `title-16` | 16px, weight 400, line height 22.4px (the former default) |
 | Body Large (18px) | `title-18` | 18px, weight 400, letter-spacing normal, line height 25.2px (the global `--body-large-*`) |
 
 The former Body Standard option (`title-14`) gives the default size and is read for blocks authored before.
 
-The Body Large and Body values are the design's, kept on the block in rem (`image-collage.css`), not the site's `--body-*` tokens (`--body-line-height` is the site's body text line height). With Body Large or Body Standard the text box grows with the text instead of cutting it at the layout's fixed height; the block keeps its height and the content stays centred. Blocks authored with the former Regular (`text-regular`, 18px) or Large (`text-large`, 24px) keep those sizes; they are no longer offered.
+The Body Large and Body values are the design's, kept on the block in rem (`image-collage.css`), not the site's `--body-*` tokens (`--body-line-height` is the site's body text line height). The title, description and text area size to their text at every width (no fixed heights since 7 December 2026), so longer or translated text is never cut off; the block keeps its height and the content stays centred. Blocks authored with the former Regular (`text-regular`, 18px) or Large (`text-large`, 24px) keep those sizes; they are no longer offered.
 
 ### Image animation
 
@@ -409,8 +409,9 @@ None. No Target, AJO or consent integration exists.
 
 ## Responsive Behavior
 
-The block has its own breakpoints, not the site's 600 / 900 / 1200px (KB-D-097, Proposed): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (`image-collage.css`: `width <= 640px`, `641px <= width < 1024px`, `width >= 1024px`). The rest of the page, the header included (1200px), keeps the site's breakpoints.
+The block's breakpoints are the site's (KB-D-097, KB-D-088): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (`image-collage.css`: `width <= 640px`, `641px <= width < 1024px`, `width >= 1024px`). The rest of the page, the header included (1200px), keeps the site's breakpoints.
 
+- **Text spacing (every width):** the content is centred in the block, its boxes as high as their text: 20px (`--space-500`) between the title and the description, 16px (`--space-400`) between the description and the CTAs.
 - **Mobile (640px and below):** the block is 50rem high; the images keep their positions in a fixed 64rem wide composition, centred and cropped at the sides; title 2rem; CTAs 3rem high with 0.875rem (14px) text.
 - **Tablet (641px to 1023px):** the block is 46.875rem high (50rem with Navy); the content column is 37.5rem wide; title 2.5rem; CTAs 3rem high with 0.875rem (14px) text; the photos at the tablet sizes.
 - **Desktop (1024px and above):** the block is 64rem high; the images are placed in percentages of the block at the desktop sizes (designed for the 1440px frame); the title in the heading style of its Title Type (at every width, see Style options); CTAs 3rem high with 0.875rem (14px) text. From 1024px to about 1175px, where they would reach behind the text column, slots 3 and 7 move further left so they end 1rem (`--space-400`) before it (`min()` of their Figma left edge and the column's); from about 1176px, and at 1440px, they are at their Figma positions.
@@ -573,6 +574,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Text spacing: 20px between title and description, 16px between description and CTAs at every width (before 30-63px and 62-188px of visible space); the fixed heights of the content, text area, title and description removed (they sized to the Figma frame and clipped two-line titles on tablet and desktop), so the boxes size to their text; the block's height is unchanged | User request (feature/image-collage) | 7 December 2026 |
 | — | Aligned with the Teaser: title tablet H1 36px and H2 32px (the other sizes already matched), H6 removed from Title Type (H6 titles look like H5); eyebrow 14px / 22.4px regular (before 12px semibold); description default 14px / 19.6px (Body, before 16px), Description size options Default (14px), 16px (`title-16`) and Body Large (18px) (Body Standard 14px removed, as it is the default now) | User request (feature/image-collage) | 7 December 2026 |
 | — | Unit tests: the options and the collage image decisions moved into `image-collage-data.js` (no DOM; `image-collage.js` imports it, behaviour unchanged) and tested in `test/image-collage/image-collage-data.test.mjs` (11 tests) | User request (feature/image-collage) | 6 December 2026 |
 | — | Title in the site's h1 to h5 heading styles at every width (H1 48px on desktop; before: from 1024px only, H5 14px, and 40 / 32px semibold below 1024px whatever the level); Primary and Secondary CTAs as the site's buttons on dark backgrounds (Primary brand fill, navy on hover; Secondary dark grey #1e1e1e, #303030 on hover; before both a dark outline pill turning white) | User request (feature/image-collage) | 4 December 2026 |
