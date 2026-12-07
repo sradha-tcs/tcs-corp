@@ -1771,6 +1771,27 @@ export default async function decorate(block) {
     else showError(control, errorOf(control));
   });
 
+  /*
+   * Enter in a field checks only that field: the fields not reached yet show nothing (Enter would
+   * otherwise send the form and list every missing field); a complete form is still sent
+   */
+  form.addEventListener('keydown', (e) => {
+    const control = e.target;
+    if (e.key !== 'Enter' || e.defaultPrevented || e.isComposing || !control.matches?.('input')
+      || ['submit', 'button', 'checkbox', 'radio'].includes(control.type)) return;
+    if (passes(formChecks(form), false)) return;
+    e.preventDefault();
+    const group = control.closest('[data-controlled]');
+    const controller = group && CONTROLLERS.get(group);
+    if (controller?.check) {
+      controller.show(controller.check());
+      return;
+    }
+    applyValueRule(control);
+    if (control.checkValidity()) clearError(control);
+    else showError(control, errorOf(control));
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.getAttribute('aria-busy') === 'true') return;

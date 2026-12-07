@@ -433,6 +433,11 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
   border-bottom: 0.0625rem solid var(--form-variations-input-border);
 }
 
+/* a focused text half or unit selector darkens the row's underline, as a text input does */
+.form-variations .form-variations-combined-row:focus-within {
+  border-bottom-color: var(--form-variations-input-focus);
+}
+
 .form-variations .form-variations-combined-row .form-variations-combined-input {
   flex: 1 1 50%;
   min-width: 0;
@@ -465,6 +470,11 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-var
   text-align: left;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+/* plain while focused, as the text inputs: no ring or box around the unit selector */
+.form-variations .form-variations-combined-toggle:focus-visible {
+  outline: none;
 }
 
 .form-variations .form-variations-combined-value {
