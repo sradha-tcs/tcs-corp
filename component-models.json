@@ -10350,6 +10350,54 @@
     ]
   },
   {
+    "id": "custom-text-block-part",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "partTab",
+        "label": "Text part"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Text",
+        "value": "",
+        "description": "Shown after the block's Text, in its order, with the block's styles, highlights and animation."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "alignment",
+        "label": "Alignment",
+        "value": "",
+        "description": "Alignment of this part; it wins over the block's Alignment (Style tab).",
+        "options": [
+          {
+            "name": "As the block",
+            "value": ""
+          },
+          {
+            "name": "Left",
+            "value": "left"
+          },
+          {
+            "name": "Center",
+            "value": "center"
+          },
+          {
+            "name": "Right",
+            "value": "right"
+          },
+          {
+            "name": "Justify",
+            "value": "justify"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "embed",
     "fields": [
       {

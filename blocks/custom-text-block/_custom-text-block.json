@@ -16,6 +16,22 @@
           }
         }
       }
+    },
+    {
+      "title": "Text part",
+      "id": "custom-text-block-part",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Text part",
+              "model": "custom-text-block-part",
+              "filter": "custom-text-block-richtext"
+            }
+          }
+        }
+      }
     }
   ],
   "models": [
@@ -130,7 +146,7 @@
           "name": "classes_textcolor",
           "label": "Text colour",
           "value": "",
-          "description": "A colour of the design palette for the whole text; Default follows the page (it turns light on dark backgrounds, a chosen colour doesn’t). Check the contrast (WCAG AA 4.5:1).",
+          "description": "A colour of the design palette for the whole text; Default follows the page (it turns light on dark backgrounds, a chosen colour doesn\u2019t). Check the contrast (WCAG AA 4.5:1).",
           "options": [
             {
               "name": "Default (the page text colour)",
@@ -1453,13 +1469,62 @@
           ]
         }
       ]
+    },
+    {
+      "id": "custom-text-block-part",
+      "fields": [
+        {
+          "component": "tab",
+          "name": "partTab",
+          "label": "Text part"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "text",
+          "label": "Text",
+          "value": "",
+          "description": "Shown after the block's Text, in its order, with the block's styles, highlights and animation."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "alignment",
+          "label": "Alignment",
+          "value": "",
+          "description": "Alignment of this part; it wins over the block's Alignment (Style tab).",
+          "options": [
+            {
+              "name": "As the block",
+              "value": ""
+            },
+            {
+              "name": "Left",
+              "value": "left"
+            },
+            {
+              "name": "Center",
+              "value": "center"
+            },
+            {
+              "name": "Right",
+              "value": "right"
+            },
+            {
+              "name": "Justify",
+              "value": "justify"
+            }
+          ]
+        }
+      ]
     }
   ],
   "filters": [
     {
       "id": "custom-text-block-richtext",
       "components": [
-        "richtext"
+        "richtext",
+        "custom-text-block-part"
       ],
       "rte": {
         "toolbar": {
@@ -1508,18 +1573,11 @@
           "sections": [
             "format",
             "blocks",
-            "alignment",
             "list",
             "indentation",
             "insert",
             "sr_script",
             "editor"
-          ],
-          "alignment": [
-            "left",
-            "center",
-            "right",
-            "justify"
           ]
         },
         "actions": {

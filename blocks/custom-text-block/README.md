@@ -1,6 +1,6 @@
 # Custom Text Block
 
-Rich text with the built-in Text component's toolbar plus alignment and table tools, a global text style, an alignment and an RGB colour for the whole text, three highlights (a global text style and colour) for parts of it, and the blur-and-fade word reveal of the Conversation Canvas title (on by default). Shown as **Custom Text Block** in Universal Editor.
+Rich text with the built-in Text component's toolbar plus the table tool, Text parts with their own alignment, a global text style, an alignment and an RGB colour for the whole text, three highlights (a global text style and colour) for parts of it, and the blur-and-fade word reveal of the Conversation Canvas title (on by default). Shown as **Custom Text Block** in Universal Editor.
 
 | Attribute | Value |
 | --------- | ----- |
@@ -8,7 +8,7 @@ Rich text with the built-in Text component's toolbar plus alignment and table to
 | Display name | Custom Text Block |
 | Block type | Independent block, key-value (one row per property) |
 | Status | Active; offered next to the Text Block and the built-in Text (KB-D-102, Proposed) |
-| Parent / children | Added to a Section, a Columns Container column or a Tabs Container tab (filters `section`, `columns-container`, `tabs`); no child items |
+| Parent / children | Added to a Section, a Columns Container column or a Tabs Container tab (filters `section`, `columns-container`, `tabs`); child items: **Text part** (`custom-text-block-part`, added with Add) |
 | Owner / version / date | Not recorded |
 
 ## Overview
@@ -19,7 +19,9 @@ Rich text with the built-in Text component's toolbar plus alignment and table to
 
 **Parts of the text.** Edge Delivery publishes only semantic formatting: no colours, classes or styles on selected words (AGENTS.md "Rich text editor"), so the toolbar has no colour tool. The parts are marked with three of the toolbar's formats instead, each a **highlight** with its own global text style and colour in the Style tab: **Underline** (`<u>`), **Strikethrough** (`<del>`) and **Code** (`<code>`). A mark with a style or colour loses its own look (no underline, no line through, the text font instead of code); a mark without either keeps it. On the page a highlighted mark becomes a `span` (it is a highlight, not an underline, a deletion or code for screen readers); in Universal Editor the marks stay, so the text stays editable in place.
 
-**Toolbar.** The block's own toolbar configuration (`custom-text-block-richtext` in `_custom-text-block.json`, named by its template): every tool of the Text's toolbar (`richtext`, unchanged) plus **Alignment** (left, center, right, justify; it aligns the paragraph or heading the cursor or selection is in: a line aligned on its own must be a paragraph of its own, made with Enter, not Shift + Enter; the Style tab's Alignment aligns the whole text) and **Table** (with table, row and cell properties). Tables are styled by the block (full width, lines between the rows, the header row on the grey surface) and scroll sideways in a keyboard-reachable container (`div.custom-text-block-table`, `role="region"`, placeholder `customTextBlockTable`) where they are wider than the block. **Not verified on aem.page:** the alignment tool saves the alignment as a `style` attribute, which Edge Delivery doesn't publish (AGENTS.md "Rich text editor"), so it may show in the editor only (the block's Alignment option is published); whether a table inside a block's rich text is published is not verified either (in default content a table becomes a block of its own). Check both on aem.page after publishing.
+**Toolbar.** The block's own toolbar configuration (`custom-text-block-richtext` in `_custom-text-block.json`, named by its template and its Text parts'): every tool of the Text's toolbar (`richtext`, unchanged) plus **Table** (with table, row and cell properties). Tables are styled by the block (full width, lines between the rows, the header row on the grey surface) and scroll sideways in a keyboard-reachable container (`div.custom-text-block-table`, `role="region"`, placeholder `customTextBlockTable`) where they are wider than the block. Whether a table inside a block's rich text is published is not verified (in default content a table becomes a block of its own): check it on aem.page after publishing. The toolbar has **no alignment tool**: it saved the alignment as a `style` attribute, which Edge Delivery doesn't deliver (AGENTS.md "Rich text editor"; knowledge base `universal-editor.md`), so after saving every paragraph showed the block's Alignment.
+
+**Alignment of parts of the text.** Text that needs its own alignment goes into **Text part** items (Add in the block): each has its own rich text (the same toolbar) and **Alignment** (As the block, Left, Center, Right, Justify), which wins over the block's Alignment (Style tab). The parts follow the block's Text in their order, with the block's text style, colours, highlights and word reveal (each part plays as it comes into view). A part without text is a placeholder in Universal Editor and left out on the page.
 
 **Colours.** A dropdown of 23 colours of the design palette (`utils/text-colors.js` `TEXT_COLORS`: black, greys, white, the brand blues, navy, deep blue and teal, yellow, red; each shown with its hex, e.g. "Brand blue (#216AC3)"), for the whole text and each highlight; the choice arrives as a block class (`textcolor-brand-blue`, `underlinecolor-…`) and is set as its token (`var(--brand-400)`). Default follows the page's text colour (it turns light on dark backgrounds); a chosen colour doesn't, so check its contrast (WCAG AA 4.5:1, 3:1 for Display and Heading sizes). Blocks authored with the former RGB hex fields keep their colours (rows `textcolor`, `underlinecolor`, `strikecolor`, `codecolor`, read with `hexColor`).
 
@@ -100,6 +102,20 @@ I = Padding bottom
 J = Margin left
 ```
 
+```text
+[Screenshot Placeholder]
+
+File name:
+custom-text-block-part-dialog-text-part-desktop.png
+
+Purpose:
+The Text part tab of the Text part properties in Universal Editor, with the fields of the table "Text part tab — Text part" in Authorable Fields below.
+
+Annotations:
+A = Text
+B = Alignment
+```
+
 <!-- END GENERATED: screenshots -->
 
 Test page: `drafts/custom-text-block.html` (open its blocks in a page of the local preview). Screenshots: Not recorded.
@@ -116,7 +132,7 @@ The **Additional** tab is the one every block has: Anchor ID, Hide block, Animat
 
 ### Custom Text Block (`custom-text-block`)
 
-Model `custom-text-block`; template name "Custom Text Block" (the block class AEM renders); key-value block (one row per property); children: `richtext`.
+Model `custom-text-block`; template name "Custom Text Block" (the block class AEM renders); key-value block (one row per property); children: `richtext`, `custom-text-block-part`.
 
 #### Content tab — Custom Text Block
 
@@ -157,6 +173,17 @@ Model `custom-text-block`; template name "Custom Text Block" (the block class AE
 | Margin top | `classes_margintop` | select | No | "" | Default (""), 0 (none) (`mt-0`), 0.25rem (space-100) (`mt-100`), 0.5rem (space-200) (`mt-200`), 0.75rem (space-300) (`mt-300`), 1rem (space-400) (`mt-400`), 1.25rem (space-500) (`mt-500`), 1.5rem (space-600) (`mt-600`), 2rem (space-800) (`mt-800`), 2.5rem (space-1000) (`mt-1000`), 3rem (space-1200) (`mt-1200`), 4rem (space-1600) (`mt-1600`), 5rem (space-2000) (`mt-2000`), 6rem (space-2400) (`mt-2400`), 7.5rem (space-3000) (`mt-3000`) | Delivered as a block class. | — |
 | Margin bottom | `classes_marginbottom` | select | No | "" | Default (""), 0 (none) (`mb-0`), 0.25rem (space-100) (`mb-100`), 0.5rem (space-200) (`mb-200`), 0.75rem (space-300) (`mb-300`), 1rem (space-400) (`mb-400`), 1.25rem (space-500) (`mb-500`), 1.5rem (space-600) (`mb-600`), 2rem (space-800) (`mb-800`), 2.5rem (space-1000) (`mb-1000`), 3rem (space-1200) (`mb-1200`), 4rem (space-1600) (`mb-1600`), 5rem (space-2000) (`mb-2000`), 6rem (space-2400) (`mb-2400`), 7.5rem (space-3000) (`mb-3000`) | Delivered as a block class. | — |
 
+### Text part (`custom-text-block-part`)
+
+Model `custom-text-block-part`; template name "Text part" (the block class AEM renders); children: `richtext`, `custom-text-block-part`.
+
+#### Text part tab — Text part
+
+| Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
+| ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Text | `text` | richtext | No | "" | — | Shown after the block's Text, in its order, with the block's styles, highlights and animation. | — |
+| Alignment | `alignment` | select | No | "" | As the block (""), Left (`left`), Center (`center`), Right (`right`), Justify (`justify`) | Alignment of this part; it wins over the block's Alignment (Style tab). | — |
+
 <!-- END GENERATED: fields -->
 
 ## Screenshot-Based Authoring Steps
@@ -189,7 +216,7 @@ Open the **Style** tab of the dialog. Screenshot: Not recorded.
 ## Variations
 
 - **Text style:** any of the 12 global styles (`style-display-1` … `style-label`); Default keeps the page's text style. Headings in the text keep their own size and take the colour.
-- **Alignment:** Left, Center (`align-center`), Right (`align-right`).
+- **Alignment:** Left, Center (`align-center`), Right (`align-right`) for the whole block; each Text part: As the block, Left, Center, Right, Justify (`custom-text-block-part-{left|center|right|justify}`), winning over the block's.
 - **Text colour:** one of the 23 palette colours (`textcolor-*`).
 - **Text animation:** On (default), Off (`reveal-off`).
 - **Highlights:** Underline (`underline-*`, `underlinecolor-*`), Strikethrough (`strike-*`, `strikecolor-*`), Code (`code-*`, `codecolor-*`), each a global style and / or a palette colour.
@@ -235,7 +262,10 @@ blocks/custom-text-block/
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `custom-text-block.js`: { fromCell } |
+| [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `custom-text-block.js`: { buildEditorItems, editorItemHint } |
 | [`decorators/word-reveal-decorator.js`](../../decorators/word-reveal-decorator.js) | `revealWords` (the words of a text slide in out of a blur, one after another, each time it comes into view; options `scrollTimeline`, following the scroll where supported (default, the Canvas title), `playInView`, playin | `custom-text-block.js`: { revealWords } |
+| [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `custom-text-block.js`: { moveInstrumentation } |
+| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `custom-text-block.js`: { KEY_VALUE_ITEM, itemRows, withoutTabCells } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `custom-text-block.js`: { isEditing, isInEditor } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `custom-text-block.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `custom-text-block.js`: { readProperties, textOf } |
@@ -245,11 +275,11 @@ blocks/custom-text-block/
 <!-- END GENERATED: files -->
 
 - **JavaScript (`custom-text-block.js`):** reads the rows (`readProperties`, `textOf`); the Text style and the highlight styles from the block classes (`style-*`, `underline-*`, `strike-*`, `code-*`), the colours from the rows (`hexColor`); sets `--custom-text-block-{text|underline|strike|code}-{size|line-height|spacing|weight|color}` on the block (only what is chosen) and `has-text-style` / `has-{underline|strike|code}-highlight`; `fromCell` moves the rich text into `div.custom-text-block-content` with its instrumentation; outside the editor the highlighted marks become `span.custom-text-block-{underline|strike|code}`; then `revealWords` (unless `reveal-off`) with `scrollTimeline: false, playInView: true, editorPreview: true`: time-based, playing as the text comes into view, also on the first screen, and each time it comes back (the Canvas title instead follows the scroll where supported and shows at once on the first screen). Without text: an empty block, and in the editor a hint (placeholder `customTextBlockEmpty`).
-- **CSS (`custom-text-block.css`):** alignment; the custom properties onto the text and the highlights; the word reveal (`custom-text-block-word`, `-word-text`, `-scroll-reveal`, `-revealed`, keyframes `custom-text-block-reveal`, the words starting within `--custom-text-block-reveal-spread` 1.2s whatever the text's length, each over 1.8s); reduced motion.
-- **Input DOM:** `<div class="custom-text-block style-display-1 align-center underline-display-1"><div><div>text</div><div><p>Let's build <u>the future</u> together</p></div></div><div><div>underlinecolor</div><div>#216AC3</div></div></div>`.
-- **Rendered DOM:** `<div class="custom-text-block … has-text-style has-underline-highlight" style="--custom-text-block-text-size: var(--display-font-size-1); …"><div class="custom-text-block-content custom-text-block-scroll-tracked …"><p><span class="custom-text-block-word">…</span> <span class="custom-text-block-underline">…</span></p></div></div>`.
-- **Model (`_custom-text-block.json`):** Content: `text` (rich text, the block's own filter `custom-text-block-richtext`: the Text's tools plus alignment and table); Style: `classes_textstyle`, `classes_textalign`, `classes_textcolor`, `classes_textreveal`, `classes_underlinestyle`, `classes_underlinecolor`, `classes_strikestyle`, `classes_strikecolor`, `classes_codestyle`, `classes_codecolor` (the colour dropdowns generated from `TEXT_COLORS`); Additional (shared).
-- **Tests:** `test/type-styles/type-styles.test.mjs` (the style map reads only tokens styles.css defines; hex colours only); `test/models/custom-text-block-rte.test.mjs` (the block's toolbar: the Text's tools plus alignment and table; the Text's toolbar without them); `test/text-colors/text-colors.test.mjs` (at least 20 colours, each a token of styles.css with the hex its label shows; the four dropdowns list exactly the palette).
+- **CSS (`custom-text-block.css`):** alignment (the block's, each Text part's; the paragraph spacing between the parts); the custom properties onto the text and the highlights; the word reveal (`custom-text-block-word`, `-word-text`, `-scroll-reveal`, `-revealed`, keyframes `custom-text-block-reveal`, the words starting within `--custom-text-block-reveal-spread` 1.2s whatever the text's length, each over 1.8s); reduced motion.
+- **Input DOM:** `<div class="custom-text-block style-display-1 align-center underline-display-1 underlinecolor-brand-blue"><div><div>text</div><div><p>Let's build <u>the future</u> together</p></div></div><div><div></div><div><p>A Text part</p></div><div>right</div></div></div>` (a Text part item: its tab cell, Text, Alignment).
+- **Rendered DOM:** `<div class="custom-text-block … has-text-style has-underline-highlight" style="--custom-text-block-text-size: var(--display-font-size-1); …"><div class="custom-text-block-content custom-text-block-scroll-tracked …"><p><span class="custom-text-block-word">…</span> <span class="custom-text-block-underline">…</span></p></div><div class="custom-text-block-part custom-text-block-part-right"><div class="custom-text-block-content …">…</div></div></div>`.
+- **Model (`_custom-text-block.json`):** Content: `text` (rich text, the block's own filter `custom-text-block-richtext`: the Text's tools plus table, and the block's child items); Style: `classes_textstyle`, `classes_textalign`, `classes_textcolor`, `classes_textreveal`, `classes_underlinestyle`, `classes_underlinecolor`, `classes_strikestyle`, `classes_strikecolor`, `classes_codestyle`, `classes_codecolor` (the colour dropdowns generated from `TEXT_COLORS`); Additional (shared).
+- **Tests:** `test/type-styles/type-styles.test.mjs` (the style map reads only tokens styles.css defines; hex colours only); `test/models/custom-text-block-rte.test.mjs` (the block's toolbar: the Text's tools plus table, no alignment tool; the Text's toolbar without them; the Text part item: its template, toolbar, tab first, Alignment options); `test/text-colors/text-colors.test.mjs` (at least 20 colours, each a token of styles.css with the hex its label shows; the four dropdowns list exactly the palette).
 
 ## Extending the Block
 
@@ -275,13 +305,15 @@ A new block next to the Text Block (KB-D-102, Proposed: the user asked to leave 
 | CTB-QA-06 | Reduced motion | Reduce motion in the OS | No reveal |
 | CTB-QA-07 | Editor | Edit the text in Universal Editor, switch to Preview, back to edit | Edit: the toolbar, the marks editable, no reveal; Preview: the words play in; edit again: the plain text |
 | CTB-QA-08 | Empty | No text, edit mode | The hint "Custom Text Block: add a Text." |
-| CTB-QA-09 | Toolbar alignment | Center one paragraph with the toolbar, publish, open aem.page | Centred in the editor; on aem.page: Not recorded (Edge Delivery may drop the style attribute) |
+| CTB-QA-09 | Text part alignment | Block Alignment Center; add three Text parts: Left, Right, As the block; save, Preview, publish, open aem.page | The block's Text centred, the parts left, right and centred, in the editor and on aem.page (published: Not recorded) |
+| CTB-QA-11 | Empty Text part | Add a Text part, leave its Text empty | Editor: the placeholder "Not shown yet: fill in this item’s properties."; page: left out |
 | CTB-QA-10 | Table | Insert a 3 x 5 table with a header row, publish, open aem.page at 1440 / 390px | The styled table, scrolling sideways at 390px; published: Not recorded |
 
 ## Troubleshooting
 
 - **A highlight doesn't apply:** the phrase must be marked with the same format (Underline, Strikethrough or Code) as the highlight that has a style or colour.
 - **A colour from before isn't in the dropdown:** blocks authored with the former hex fields keep their hex colour until a palette colour is chosen.
+- **A line isn't aligned on its own:** put it in a **Text part** with its own Alignment; the block's Alignment (Style tab) aligns the block's Text and the parts set to As the block.
 - **No reveal:** Text animation Off or reduced motion; in Universal Editor it plays in **Preview** mode only (in edit mode the text stays plain, editable in place).
 
 ## Performance Considerations
@@ -295,9 +327,9 @@ Authored content only; colours reach a style only from the fixed palette (`textC
 ## Known Limitations
 
 - Three highlights per block (Underline, Strikethrough, Code): the published inline formats that don't change the text's size or position.
-- The toolbar's alignment (a `style` attribute) and tables in the text are not verified on the published page; Edge Delivery publishes no style attributes.
+- Tables in the text are not verified on the published page.
 - A chosen colour doesn't adapt to dark backgrounds; Universal Editor has no colour picker, so the colours are a fixed palette of 23.
-- Alignment from the toolbar applies to whole paragraphs and headings (as in any editor), not to part of a line.
+- No alignment in the toolbar (Edge Delivery doesn't publish it): a text aligned differently is a Text part; alignment applies to whole parts, not to part of a line.
 - The words are inline blocks while they reveal: a decoration of a parent other than their own link or mark (e.g. an underlined link around bold text) doesn't reach them.
 
 ## Related Documentation
@@ -322,3 +354,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | KB-D-102 (Proposed) | The block's own toolbar (`custom-text-block-richtext`): the Text's tools plus alignment (left, center, right, justify) and table, at the user's request; tables styled and scrolling sideways in a keyboard-reachable region; publishing of both not verified | Design request, branch Praneeth, not committed | 7 December 2026 |
 | KB-D-102 (Proposed) | Text animation fixed: time-based (it followed the scroll in Chrome and finished within the first 30% of the block's way through the window, so it seldom showed) and also on the first screen (it was shown at once), replaying each time the block comes back into view; the Canvas title unchanged (`revealWords` options `scrollTimeline`, `playInView`) | Design request, branch Praneeth, not committed | 7 December 2026 |
 | KB-D-102 (Proposed) | Colours from a dropdown of 23 palette colours (each with its hex) instead of typed hex (the user's request: hex codes are hard for authors); blocks with a typed hex keep it; the word reveal plays in Universal Editor's Preview mode (plain, editable text in edit mode); the toolbar alignment documented as per paragraph | Design request, branch Praneeth, not committed | 7 December 2026 |
+| KB-D-102 (Proposed) | Toolbar alignment replaced by **Text part** items (`custom-text-block-part`: rich text and Alignment, winning over the block's): the toolbar's alignment is a `style` attribute, which Edge Delivery doesn't deliver, so the block's Alignment always showed (the user's report); the alignment tool removed from the block's toolbar | Design request, branch Praneeth, not committed | 7 December 2026 |

@@ -1,5 +1,8 @@
 import { fromCell } from '../../decorators/content-decorator.js';
+import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
 import { revealWords } from '../../decorators/word-reveal-decorator.js';
+import { moveInstrumentation } from '../../scripts/scripts.js';
+import { KEY_VALUE_ITEM, itemRows, withoutTabCells } from '../../utils/cells.js';
 import { isEditing, isInEditor } from '../../utils/environment.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { readProperties, textOf } from '../../utils/properties.js';
@@ -8,16 +11,18 @@ import { hexColor, typeStyle } from '../../utils/type-styles.js';
 
 /*
  * Custom Text Block (blocks/custom-text-block/_custom-text-block.json, "Custom Text Block" in
- * Universal Editor): rich text with the built-in Text's toolbar plus alignment and table (its own
- * filter, custom-text-block-richtext: Edge Delivery doesn't publish an alignment set in the text,
- * a style attribute), a global text style, an
+ * Universal Editor): rich text with the built-in Text's toolbar plus table (its own filter,
+ * custom-text-block-richtext), Text part items (rich text with its own alignment, which wins over
+ * the block's: Edge Delivery doesn't publish an alignment set with a toolbar, a style attribute,
+ * so the toolbar has none), a global text style, an
  * alignment and an RGB colour for the whole text, and three highlights for parts of it. Edge
  * Delivery publishes only semantic formatting (no colours or classes on words), so the parts are
  * marked with the toolbar's Underline, Strikethrough and Code (<u>, <del>, <code>), each with its
  * own global text style and colour (Style tab). The words reveal out of a blur as the text comes
  * into view (decorators/word-reveal-decorator.js, as the Conversation Canvas title) unless Text
  * animation is Off.
- * Key-value rows: text (rich text); the selects of the Style tab (text styles, colours of the
+ * Key-value rows: text (rich text); then the Text part items (rows of 3 cells: the tab, text,
+ * alignment); the selects of the Style tab (text styles, colours of the
  * design palette, utils/text-colors.js) and the Additional tab arrive as block classes. Blocks
  * authored with the former RGB hex fields (rows textcolor, underlinecolor, strikecolor,
  * codecolor) keep their colours.
@@ -38,6 +43,29 @@ const colorOf = (block, prefix, cell) => {
   const name = [...block.classList].find((c) => c.startsWith(`${prefix}-`) && textColor(c.slice(prefix.length + 1)));
   return name ? textColor(name.slice(prefix.length + 1)) : hexColor(textOf(cell));
 };
+
+/** the alignments of a Text part (its class custom-text-block-part-{alignment}) */
+export const PART_ALIGNMENTS = ['left', 'center', 'right', 'justify'];
+
+/** a Text part item's cells: its tab, Text and Alignment (_custom-text-block.json) */
+const PART_LAYOUT = [null, 'text', 'alignment'];
+
+/**
+ * The Text and Alignment of a Text part item row: in Universal Editor its Text cell is the one
+ * with the text property, on the page the cells in model order (the tab cell dropped).
+ * @param {Element} row
+ * @returns {{ text: Element|undefined, alignment: string }}
+ */
+export function readPart(row) {
+  const cells = withoutTabCells([...row.children], PART_LAYOUT);
+  const isAlignment = (cell) => PART_ALIGNMENTS.includes(textOf(cell).toLowerCase());
+  const text = cells.find((cell) => cell.dataset.aueProp === 'text')
+    || (cells.length === 2 ? cells[0] : cells.find((cell) => !isAlignment(cell)));
+  const value = textOf(cells[cells.length - 1]).toLowerCase();
+  return { text, alignment: PART_ALIGNMENTS.includes(value) ? value : '' };
+}
+
+const hasContent = (cell) => !!cell && !!(textOf(cell) || cell.querySelector('picture, img'));
 
 /** the global text style a class names, e.g. style-heading-2 -> heading-2 (prefix style) */
 const styleOf = (block, prefix) => [...block.classList]
@@ -74,14 +102,21 @@ function applyStyle(block, target, style, color) {
 export default async function decorate(block) {
   const props = readProperties(block);
   const { text } = props;
-  if (!text || !(textOf(text) || text.querySelector('picture, img'))) {
+  // the Text part items; in Universal Editor a part without text yet is a placeholder the author
+  // can select
+  const partRows = itemRows(block, ['custom-text-block-part'], KEY_VALUE_ITEM);
+  const parts = partRows.map((row) => ({ row, ...readPart(row) }));
+  const empty = parts.filter((part) => !hasContent(part.text)).map((part) => part.row);
+  const itemHint = await editorItemHint(empty);
+  if (!hasContent(text) && !parts.some((part) => hasContent(part.text))) {
+    const pending = buildEditorItems(partRows, itemHint);
     block.replaceChildren();
     if (isEditing()) {
       const t = await getPlaceholders();
       const hint = document.createElement('p');
       hint.className = 'custom-text-block-empty';
       hint.textContent = t('customTextBlockEmpty', 'Custom Text Block: add a Text.');
-      block.append(hint);
+      block.append(hint, ...pending);
     }
     return;
   }
@@ -99,13 +134,30 @@ export default async function decorate(block) {
   ));
   highlights.forEach(({ prefix }) => block.classList.add(`has-${prefix}-highlight`));
 
-  // the rich text as authored, with its editor instrumentation (in-place editing)
-  const content = fromCell(text, 'div', 'custom-text-block-content');
-  block.replaceChildren(content);
+  // the rich text as authored, with its editor instrumentation (in-place editing), then the Text
+  // parts in their order, each in its own alignment (else the block's)
+  const texts = [];
+  if (hasContent(text)) texts.push(fromCell(text, 'div', 'custom-text-block-content'));
+  const elements = [...texts];
+  parts.forEach(({ row, text: cell, alignment }) => {
+    if (!hasContent(cell)) {
+      elements.push(...buildEditorItems([row], itemHint));
+      return;
+    }
+    const part = document.createElement('div');
+    part.className = 'custom-text-block-part';
+    if (alignment) part.classList.add(`custom-text-block-part-${alignment}`);
+    moveInstrumentation(row, part);
+    const content = fromCell(cell, 'div', 'custom-text-block-content');
+    part.append(content);
+    texts.push(content);
+    elements.push(part);
+  });
+  block.replaceChildren(...elements);
 
   // tables (the block's own toolbar has the table tool): each in a container that scrolls sideways
   // where the table is wider than the block, reachable with the keyboard (WCAG 2.1.1)
-  const tables = content.querySelectorAll('table');
+  const tables = block.querySelectorAll('.custom-text-block-content table');
   if (tables.length) {
     const t = await getPlaceholders();
     tables.forEach((table) => {
@@ -122,23 +174,25 @@ export default async function decorate(block) {
   // on the page a highlighted mark becomes a span: it is a highlight, not an underline, a
   // deletion or code for screen readers; in the editor the marks stay (in-place editing)
   if (!isInEditor(block)) {
-    highlights.forEach(({ mark, prefix }) => content.querySelectorAll(mark).forEach((el) => {
-      const span = document.createElement('span');
-      span.className = `custom-text-block-${prefix}`;
-      span.append(...el.childNodes);
-      el.replaceWith(span);
-    }));
+    highlights.forEach(({ mark, prefix }) => block.querySelectorAll(`.custom-text-block-content ${mark}`)
+      .forEach((el) => {
+        const span = document.createElement('span');
+        span.className = `custom-text-block-${prefix}`;
+        span.append(...el.childNodes);
+        el.replaceWith(span);
+      }));
   }
 
   if (!block.classList.contains('reveal-off')) {
     // time-based (not following the scroll), also on the first screen: the words play in as the
     // text comes into view, whatever the scroll speed, and each time it comes back; in Universal
-    // Editor in Preview mode (in edit mode the text stays plain, editable in place)
-    revealWords(
+    // Editor in Preview mode (in edit mode the text stays plain, editable in place); the Text and
+    // each part play as they come into view
+    texts.forEach((content) => revealWords(
       content,
       block,
       { prefix: 'custom-text-block', vars: '--custom-text-block' },
       { scrollTimeline: false, playInView: true, editorPreview: true },
-    );
+    ));
   }
 }
