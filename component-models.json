@@ -35514,9 +35514,35 @@
         "value": ""
       },
       {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "textSecondary",
+        "label": "Second Text",
+        "description": "Optional: continues the Text's last paragraph on the same line, in the Second Text Color (Style tab).",
+        "value": ""
+      },
+      {
         "component": "tab",
         "name": "styleTab",
         "label": "Style"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_secondtextcolor",
+        "label": "Second Text Color",
+        "value": "second-text-gray",
+        "description": "Color applied only to the Second Text field.",
+        "options": [
+          {
+            "name": "Gray (#767676)",
+            "value": "second-text-gray"
+          },
+          {
+            "name": "Default Text Color",
+            "value": ""
+          }
+        ]
       },
       {
         "component": "select",
