@@ -253,10 +253,12 @@ function tintIcon(block, content) {
 }
 
 /**
- * Title size: the title takes the size and line height of the chosen type style of
- * styles/styles.css (title-size-display-1 -> --display-1-size, --display-1-line-height; read by
- * hero.css as --hero-title-font-size / --hero-title-line-height), so any style there can be
- * offered with just a dialog option; without one it is Display 2 (hero.css). The heading element
+ * Title size, in every variation: the title takes the size and line height of the chosen type
+ * style of styles/styles.css (title-size-display-1 -> --display-1-size, --display-1-line-height;
+ * read by hero.css as --hero-title-font-size / --hero-title-line-height; Article and case study
+ * also its --<style>-spacing, over the Page Header's title), so any style there can be offered
+ * with just a dialog option; without one it is Display 2 (Article and case study: the Page Header
+ * layout's size). The heading element
  * follows the size: a Display style or Heading 1 makes the title an h1, Heading 2 to 6 an h2 to
  * h6; without a size it keeps the element AEM delivers (Title heading level: h1 for new heroes).
  * One h1 per page: an h1 earlier in main makes it an h2. Call it once the title is in the page.
@@ -273,6 +275,9 @@ function sizeTitle(block, title) {
     const [, kind, step] = size;
     block.style.setProperty('--hero-title-font-size', `var(--${kind}-${step}-size)`);
     block.style.setProperty('--hero-title-line-height', `var(--${kind}-${step}-line-height)`);
+    // the style's tracking (Article and case study only: the other heroes keep none, hero.css)
+    block.style.setProperty('--hero-title-letter-spacing', `var(--${kind}-${step}-spacing)`);
+    title.classList.add('hero-title-sized');
     level = kind === 'display' ? 'h1' : `h${step}`;
   }
   const earlierH1 = [...(block.closest('main') || document).querySelectorAll('h1')]
@@ -473,7 +478,7 @@ async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
   if (ctas && cells.ctas) moveInstrumentation(cells.ctas, ctas);
   block.classList.remove('hero-has-media');
   block.replaceChildren(header);
-  blurTitle(title);
+  blurTitle(sizeTitle(block, title));
 }
 
 /**

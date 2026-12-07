@@ -32,7 +32,7 @@
   --hero-gap-content: 0.625rem; /* design: HeroHeader title to description 10px (mobile) */
   --hero-gap-ctas: 1.875rem; /* design: HeroHeader description to CTAs 30px */
   --hero-cta-gap: var(--space-600);
-  --hero-title-max-width: 61.875rem; /* design: HeroHeader h1 990px */
+  --hero-title-max-width: 62.5rem; /* 1000px in every variation but Article and case study */
   --hero-title-color: var(--color-text-default);
 
   /*
@@ -115,10 +115,6 @@
 .hero.text-right {
   --hero-text-align: end;
   --hero-align: flex-end;
-}
-
-.hero:is(.align-left, .align-right) {
-  --hero-content-max-width: 47.5rem;
 }
 
 /* BG Color: Light, no overlay shows the image as is (e.g. a light gradient) */
@@ -609,6 +605,17 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
   .hero:is(.variation-image-strip, .variation-minimal-text).align-bottom .hero-content {
     padding-bottom: var(--space-1000);
   }
+}
+
+/*
+ * Title size in Article and case study (hero.js sizeTitle marks the title hero-title-sized): the
+ * chosen styles.css type style wins over the Page Header layout's title and its Title Font
+ * (desktop / tablet / mobile) authored before: size, line height and letter spacing
+ */
+.hero.variation-article-case-study .page-header-title.hero-title-sized {
+  font-size: var(--hero-title-font-size);
+  line-height: var(--hero-title-line-height);
+  letter-spacing: var(--hero-title-letter-spacing);
 }
 
 /*

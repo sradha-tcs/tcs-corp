@@ -164,7 +164,7 @@
           "label": "Title heading level",
           "description": "Use H1 for the first hero of a page, H2 for the others.",
           "value": "h1",
-          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] },
+          "condition": { "===": [true, false] },
           "options": [
             {
               "name": "H1",
@@ -181,9 +181,8 @@
           "valueType": "string",
           "name": "classes_titlesize",
           "label": "Title size",
-          "description": "The title's size from the site's type styles (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
+          "description": "The title's size from the site's type styles (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Every variation (in Article and case study it replaces the Page Header's Title Font).",
           "value": "",
-          "condition": { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] },
           "options": [
             {
               "name": "Display 1",
@@ -518,7 +517,7 @@
           "name": "classes_titlefontdesktop",
           "label": "Title Font (Desktop)",
           "value": "title-desktop-h2",
-          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] },
+          "condition": { "===": [true, false] },
           "options": [
             {
               "name": "H1 (64px)",
@@ -553,7 +552,7 @@
           "name": "classes_titlefonttablet",
           "label": "Title Font (Tablet)",
           "value": "title-tablet-h2",
-          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] },
+          "condition": { "===": [true, false] },
           "options": [
             {
               "name": "H1 (40px)",
@@ -588,7 +587,7 @@
           "name": "classes_titlefontmobile",
           "label": "Title Font (Mobile)",
           "value": "title-mobile-h2",
-          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] },
+          "condition": { "===": [true, false] },
           "options": [
             {
               "name": "H1 (40px)",

@@ -31,10 +31,17 @@ describe('Hero Title size', () => {
       assert.ok(kind, `${value} is title-size-<display|heading>-<n>`);
       assert.ok(defined(`--${kind}-${step}-size`), `--${kind}-${step}-size in styles.css`);
       assert.ok(defined(`--${kind}-${step}-line-height`), `--${kind}-${step}-line-height in styles.css`);
+      // Article and case study also takes the style's letter spacing
+      assert.ok(defined(`--${kind}-${step}-spacing`), `--${kind}-${step}-spacing in styles.css`);
     });
   });
 
-  it('is not offered for Article and case study (it keeps Title heading level)', () => {
-    assert.deepEqual(field.condition, { '!==': [{ var: 'classes_variation' }, 'variation-article-case-study'] });
+  it('is offered in every variation; Title heading level and Title Font are hidden', () => {
+    assert.equal(field.condition, undefined);
+    ['content_titleType', 'classes_titlefontdesktop', 'classes_titlefonttablet', 'classes_titlefontmobile']
+      .forEach((name) => {
+        const hidden = model.fields.find((f) => f.name === name);
+        assert.deepEqual(hidden.condition, { '===': [true, false] }, `${name} hidden`);
+      });
   });
 });
