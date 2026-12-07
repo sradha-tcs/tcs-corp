@@ -108,7 +108,7 @@
           "value": "h2",
           "options": [
             {
-              "name": "H1 (64px, 43px on mobile)",
+              "name": "H1 (48px, 32px on mobile)",
               "value": "h1"
             },
             {
@@ -1449,7 +1449,7 @@
           "value": "",
           "options": [
             {
-              "name": "Default",
+              "name": "Default (14px)",
               "value": ""
             },
             {
@@ -1461,7 +1461,7 @@
               "value": "eyebrow-size-14"
             }
           ],
-          "description": "The same at every width. Default: the size of the Eyebrow Style."
+          "description": "The same at every width. Default: 14px."
         },
         {
           "component": "select",

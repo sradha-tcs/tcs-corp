@@ -98,7 +98,7 @@
   --conversation-canvas-float-offset: calc(1.25rem + env(safe-area-inset-bottom, 0rem));
 }
 
-@media (width >= 641px) {
+@media (width > 640px) {
   .conversation-canvas {
     --conversation-canvas-gutter: 4rem;
   }
@@ -236,15 +236,20 @@
   letter-spacing: -0.0438rem;
 }
 
-/* the default title (Figma): two lines, its size per device in section 12 */
+/* the default title: the global Display 1 style (styles/styles.css: 52px, 80px from 641px, 96px
+   from 1024px, regular, line height 1.1), on two balanced lines ("Let's build the" / "future
+   together"): its width per device in section 12 is wide enough for the second line and too
+   narrow for "Let's build the future" (mobile 354px, tablet 580px, desktop 984px) */
 .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
   box-sizing: border-box;
   color: var(--palette-neutral-100);
-  font-family: var(--body-font-family);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  font-family: var(--heading-font-family);
+  font-size: var(--display-1-size);
+  font-weight: var(--display-1-weight);
+  line-height: var(--display-line-height);
+  letter-spacing: var(--display-1-spacing);
   text-align: center;
+  text-wrap: balance;
 }
 
 .conversation-canvas .conversation-canvas-text {
@@ -532,6 +537,24 @@
   opacity: 1;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Stop: on the answers page only, while an answer is pending it takes the submit button's place
+   in the bar (conversation-canvas.js swaps them), a white square on the blue control */
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop.button.icon-button {
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 0;
+  border: 0;
+  padding: 0.5rem;
+  background-color: var(--brand-400);
+  color: var(--white-1000);
+}
+
+.conversation-canvas .conversation-canvas-search-form .conversation-canvas-search-stop.button.icon-button::after {
+  width: 1rem;
+  height: 1rem;
 }
 
 /* the arrow (the global icon button's ::after) */
@@ -1608,6 +1631,9 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 /* ==========================================================================
    12. Devices (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px; the
        Figma sizes of the intro, the search bar and the quick actions
+       The ranges meet without a gap, as in styles/styles.css (`width <= 640px`, `width > 640px`,
+       `640px < width < 1024px`, `width >= 1024px`): a width between 640 and 641px (display scaling,
+       browser zoom, some tablets) gets the tablet rules, not neither
    ========================================================================== */
 
 /* mobile: the Figma frame (22.125rem, 399px; narrower on smaller phones) */
@@ -1626,10 +1652,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
     width: 22.125rem;
     max-width: 100%;
-    height: 6.625rem;
-    max-height: 6.625rem;
     margin: 0;
-    font-size: 2.75rem;
   }
 
   .conversation-canvas .conversation-canvas-search {
@@ -1692,7 +1715,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /* tablet and desktop: the search row of the Figma frame (42.1875rem x 4.5rem) */
-@media (width >= 641px) {
+@media (width > 640px) {
   .conversation-canvas .conversation-canvas-search-slot {
     width: 42.1875rem;
     max-width: 100%;
@@ -1720,7 +1743,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /* tablet: no menu toggle; the bar is as wide docked as floating (no shrinking) */
-@media (width >= 641px) and (width < 1024px) {
+@media (640px < width < 1024px) {
   .conversation-canvas .conversation-canvas-menu-toggle {
     display: none !important;
   }
@@ -1738,10 +1761,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
     width: 100%;
     max-width: 36.25rem;
-    height: 9.625rem;
-    max-height: 9.625rem;
     margin: 0 auto;
-    font-size: 4rem;
   }
 
   .conversation-canvas .conversation-canvas-search-form {
@@ -1857,10 +1877,9 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   /* two lines: "Let's build the" / "future together" */
   .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
     width: 100%;
-    max-width: 80rem;
+    max-width: 61.5rem;
     min-height: 14.375rem;
     margin: 0 auto;
-    font-size: 6rem;
   }
 
   .conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {

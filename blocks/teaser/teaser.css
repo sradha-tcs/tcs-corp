@@ -43,7 +43,7 @@
   }
 
   /*
-   * Theme Dark (classes_theme, KB-D-093) only switches the text colours below: the background is
+   * Theme Dark (classes_theme, KB-D-103) only switches the text colours below: the background is
    * BG Color's (teaser.js drops Theme Dark with BG Color Grey).
    * the dark layouts: light text (design --color-inverse-secondary for the secondary text), the
    * light brand (design --palette-blue-light) for eyebrow, stats, links and the focus ring (the
@@ -259,25 +259,21 @@
     gap: var(--space-800);
   }
 
-  /* the design's eyebrow: Label (12px / 1.4, regular, +0.01em) in the brand colour; the Eyebrow
-     font size options (12 / 14px) and styles below win */
+  /* the eyebrow: 14px at every width (Body small, regular) in the brand colour; Eyebrow Font
+     size 12px (the design's Label) and the styles below win */
   .teaser .teaser-eyebrow {
     flex: 1 0 100%;
     margin: 0;
     color: var(--teaser-eyebrow-color, var(--color-text-brand));
-    font-size: var(--label-font-size);
+    font-size: var(--body-font-size-s);
     font-weight: var(--font-weight-regular);
-    line-height: var(--label-line-height);
-    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
+    line-height: var(--body-line-height);
+    letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-s));
   }
 
-  /* Eyebrow style: Label, small uppercase grey (like the tags) */
+  /* Eyebrow style: Label, uppercase grey (like the tags), 14px as every eyebrow */
   .teaser.eyebrow-label .teaser-eyebrow {
     color: var(--teaser-meta-color);
-    font-size: var(--label-font-size);
-    font-weight: var(--font-weight-regular);
-    line-height: var(--label-line-height);
-    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
     text-transform: uppercase;
   }
 
@@ -381,13 +377,8 @@
     color: var(--slate-100);
   }
 
-  .teaser h1.teaser-title {
-    --teaser-title-size: var(--display-font-size-2);
-    --teaser-title-line-height: var(--display-line-height);
-    --teaser-title-tracking: var(--display-letter-spacing-2);
-  }
-
-  /* H2 (the default Title Type): 48px from 1024px, as the dialog says */
+  /* H1 and H2 (the default Title Type): Heading 1, 48px from 1024px (40px tablet, 32px mobile) */
+  .teaser h1.teaser-title,
   .teaser h2.teaser-title {
     --teaser-title-size: var(--heading-font-size-xxl);
     --teaser-title-line-height: var(--heading-line-height-xxl);
@@ -447,17 +438,20 @@
     gap: var(--space-100);
   }
 
+  /* the stat's title: Body, 14px at every width */
   .teaser .teaser-stat-label {
     color: var(--teaser-title-color);
-    font-size: var(--heading-font-size-s);
-    line-height: var(--heading-line-height-s);
+    font-size: var(--body-font-size-m);
+    line-height: var(--body-line-height);
+    letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
   }
 
-  /* design: Statistic value (44 / 64 / 96px) */
+  /* the stat's value: the design's Statistic (44 / 64 / 96px on mobile / tablet / desktop, medium) */
   .teaser .teaser-stat-value {
     margin: 0;
     color: var(--teaser-stat-color);
     font-size: var(--statistic-font-size);
+    font-weight: var(--font-weight-medium);
     line-height: var(--statistic-line-height);
     white-space: nowrap;
   }
@@ -1156,7 +1150,7 @@
    * Description size (teaser.js OPTIONS descriptionsize): the site type scale (styles.css tokens:
    * size, line height and tracking of the style), so the size follows the breakpoints as the
    * headings do; last in the file, so the chosen option wins over every layout's own; Layout
-   * default keeps it. 2.25rem and 2rem (no longer offered, KB-D-093) take Heading 2, 0.875rem Body
+   * default keeps it. 2.25rem and 2rem (no longer offered, KB-D-103) take Heading 2, 0.875rem Body
    */
   .teaser.description-4rem :is(.teaser-description, .teaser-short-description) {
     font-size: var(--display-font-size-2);
@@ -1213,7 +1207,7 @@
   }
 
   /*
-   * Title Type 2.25rem and 3.125rem (Teasers authored before, no longer offered, KB-D-093): the
+   * Title Type 2.25rem and 3.125rem (Teasers authored before, no longer offered, KB-D-103): the
    * nearest size of the type scale, Heading 2 and Heading 1, at every width
    */
   .teaser.title-2-25rem .teaser-content .teaser-title {
@@ -1256,25 +1250,13 @@
   }
 
   /*
-   * Eyebrow Font size (Desktop) 0.75rem (12px) and 0.875rem (14px) (eyebrowFontSize, from 1024px;
-   * also below unless Eyebrow Font size (Tablet) / (Mobile) say otherwise): last in the file, so
-   * it wins over the Eyebrow Style's size; Default keeps it. The Label style's letter-spacing
-   * follows the size
+   * Eyebrow Font size (eyebrowFontSize), the same at every width: 0.75rem (12px), the design's
+   * Label (size, line height and tracking); 14px (eyebrow-size-14) is the default eyebrow
    */
   .teaser.eyebrow-size-12 .teaser-eyebrow {
     font-size: var(--label-font-size);
-  }
-
-  .teaser.eyebrow-size-14 .teaser-eyebrow {
-    font-size: var(--body-font-size-s);
-  }
-
-  .teaser.eyebrow-label.eyebrow-size-12 .teaser-eyebrow {
+    line-height: var(--label-line-height);
     letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
-  }
-
-  .teaser.eyebrow-label.eyebrow-size-14 .teaser-eyebrow {
-    letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-s));
   }
 
   /*
