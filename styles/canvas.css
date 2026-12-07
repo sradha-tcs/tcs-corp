@@ -1,0 +1,892 @@
+/* ==========================================================================
+   The Canvas answers page (canvas.html, scripts/canvas/canvas-page.js), after the Canvas
+   reference stylesheet, on the site tokens (styles/README.md translates the design names:
+   Heading 2 = --heading-font-size-xl, Heading 3 = -l, Heading 4 = -m, Heading 5 = -s, Body small
+   = --body-font-size-s, Label = --label-font-size)
+
+   Contents
+    1. Page, column and the generating glow
+    2. New conversation (in the header) and the note above the bar
+    3. A turn: the question, the answer status, the answer (prose)
+    4. The actions: related items, thumbs up / down, copy, regenerate
+    5. Related website content (sources): the arrow turns diagonal on hover and focus
+    6. More from TCS (the support rail of cards)
+    7. Where next? (refinements), the starters, error and stopped
+    8. Phones (up to 640px)
+    9. Reduced motion
+   ========================================================================== */
+
+@property --canvas-glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ==========================================================================
+   1. Page, column and the generating glow
+   ========================================================================== */
+
+.canvas-page {
+  /* the answer's Body: the Conversation Canvas's own text size (16px, 18px from 900px; the
+     design system's Body is 14px), as the bar the visitor types in */
+  --canvas-body-size: 1rem;
+
+  min-height: 100dvh;
+  background: var(--color-bg-default);
+  color: var(--color-text-default);
+}
+
+@media (width >= 900px) {
+  .canvas-page {
+    --canvas-body-size: 1.125rem;
+  }
+}
+
+/* while an answer is generating: a blue and yellow glow turning round the window's edges */
+.canvas-page.canvas-page-generating::after {
+  --canvas-glow-blue: color-mix(in srgb, var(--ds-brand-accessible) 82%, transparent);
+  --canvas-glow-yellow: color-mix(in srgb, var(--ds-warning-default) 82%, transparent);
+
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  padding: 2.5rem;
+  background: conic-gradient(from var(--canvas-glow-angle, 0deg), var(--canvas-glow-yellow), transparent 78deg, var(--canvas-glow-blue) 180deg, transparent 270deg, var(--canvas-glow-yellow));
+  filter: blur(1.5rem);
+  opacity: 0.5;
+  pointer-events: none;
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  animation: canvas-glow-cycle 12s linear infinite;
+}
+
+@keyframes canvas-glow-cycle {
+  to {
+    --canvas-glow-angle: 360deg;
+  }
+}
+
+/* the conversation section: at least the window's height, so the header Canvas row (which
+   rests at the bottom of the opening section, canvas-controller.js) rests at the bottom of the
+   window and the footer stays below the answer; clear of the header when it lies over the first
+   block (--header-overlay-space), room at the end for the bar */
+.canvas-page main > .section {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding-block: calc(var(--header-overlay-space, 0rem) + 2.25rem) 12.5rem;
+}
+
+/* the column: 700px at most inside the page gutter */
+.canvas-conversation {
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--page-gutter), 43.75rem);
+  margin: 0 auto;
+}
+
+/* the answer fades out behind the bar: white from the bar down, the text above it softly
+   faded (below the header, 20, and its Canvas row) */
+.canvas-page main::after {
+  content: '';
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  height: 14rem;
+  background: linear-gradient(0deg, var(--color-bg-default) 30%, rgb(255 255 255 / 85%) 55%, rgb(255 255 255 / 0%));
+  pointer-events: none;
+}
+
+/* the bar is opaque white here (its glass would show the answer through it) */
+.canvas-page .conversation-canvas {
+  --conversation-canvas-surface: var(--white-1000);
+}
+
+/* the icons: a mask in the text colour (canvas-page.js icon) */
+.canvas-page .canvas-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentcolor;
+  mask: var(--canvas-icon) center / contain no-repeat;
+}
+
+/* ==========================================================================
+   2. New conversation (in the header between the logos) and the note above the bar
+   ========================================================================== */
+
+.canvas-page .canvas-new {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  min-height: 2.75rem;
+  margin: 0;
+  border: 0;
+  padding: var(--space-200) var(--space-300);
+  background: transparent;
+  color: var(--color-text-default);
+  font: inherit;
+  font-size: var(--body-font-size-s);
+  cursor: pointer;
+}
+
+.canvas-page header nav .canvas-new {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  translate: -50% -50%;
+}
+
+.canvas-page .canvas-new:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-default);
+}
+
+/* the note above the bar (conversation-canvas.js on the answers page) */
+.canvas-page .conversation-canvas-search-note {
+  position: absolute;
+  bottom: calc(100% + var(--space-300));
+  left: 50%;
+  margin: 0;
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-small-line-height);
+  white-space: nowrap;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* the bar's one prompt (Ask a follow-up) stays: no rotation animation */
+.canvas-page .conversation-canvas .conversation-canvas-search-form input::placeholder {
+  animation: none;
+}
+
+/* ==========================================================================
+   3. A turn: the question, the answer status, the answer (prose)
+   ========================================================================== */
+
+.canvas-conversation .canvas-turn {
+  margin: 0 0 7rem;
+  scroll-margin-top: calc(var(--nav-height, 0rem) + 2.5rem);
+}
+
+/* the visitor's question, in quotes, at the right */
+.canvas-conversation .canvas-question {
+  margin: 0 0 2.5rem;
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-style: italic;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: normal;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.canvas-conversation .canvas-question::before {
+  content: '\201C';
+}
+
+.canvas-conversation .canvas-question::after {
+  content: '\201D';
+}
+
+/* the source (Local preview); its icon twinkles while the answer is generating */
+.canvas-conversation .canvas-answer-status {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.25rem;
+  margin: 0 0 var(--space-300);
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+}
+
+.canvas-conversation .canvas-answer-status .canvas-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.canvas-conversation .canvas-answer-status-activity {
+  transform-origin: center;
+  animation: canvas-status-twinkle 1.2s ease-in-out infinite;
+}
+
+@keyframes canvas-status-twinkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: rotate(-8deg) scale(0.88);
+  }
+
+  50% {
+    opacity: 1;
+    transform: rotate(8deg) scale(1);
+  }
+}
+
+.canvas-conversation .canvas-prose {
+  min-width: 0;
+  font-family: var(--body-font-family);
+  font-size: var(--canvas-body-size);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* streaming in: each word fades in once it is reached */
+.canvas-conversation .canvas-prose-typing .canvas-word {
+  opacity: 0;
+}
+
+.canvas-conversation .canvas-prose-typing .canvas-word.canvas-word-shown {
+  animation: canvas-word-reveal 0.26s ease-out both;
+}
+
+@keyframes canvas-word-reveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.canvas-conversation .canvas-prose p {
+  margin: 0 0 1.25rem;
+}
+
+.canvas-conversation .canvas-prose :is(h1, h2, h3, h4) {
+  margin: var(--space-600) 0 var(--space-300);
+  font-weight: var(--font-weight-medium);
+}
+
+.canvas-conversation .canvas-prose h1 {
+  font-size: var(--heading-font-size-xl);
+  line-height: var(--heading-line-height-xl);
+}
+
+.canvas-conversation .canvas-prose h2 {
+  font-size: var(--heading-font-size-l);
+  line-height: var(--heading-line-height-l);
+}
+
+.canvas-conversation .canvas-prose h3 {
+  font-size: var(--heading-font-size-m);
+  line-height: var(--heading-line-height-m);
+}
+
+.canvas-conversation .canvas-prose h4 {
+  font-size: var(--heading-font-size-s);
+  line-height: var(--heading-line-height-s);
+}
+
+.canvas-conversation .canvas-prose strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.canvas-conversation .canvas-prose :is(ul, ol) {
+  margin: 0 0 1.25rem;
+  padding-left: var(--space-600);
+}
+
+.canvas-conversation .canvas-prose ul {
+  list-style-type: square;
+}
+
+.canvas-conversation .canvas-prose li {
+  margin-bottom: 0.875rem;
+  padding-left: 0.125rem;
+}
+
+.canvas-conversation .canvas-prose a {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+}
+
+.canvas-conversation .canvas-prose code {
+  font-size: var(--body-font-size-s);
+}
+
+/* ==========================================================================
+   4. The actions: related items, thumbs up / down (one pill), copy, regenerate
+   ========================================================================== */
+
+.canvas-conversation .canvas-answer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-300);
+  margin-top: var(--space-600);
+}
+
+.canvas-conversation .canvas-related-toggle,
+.canvas-conversation .canvas-feedback,
+.canvas-conversation .canvas-icon-button.button.icon-button {
+  min-height: 2.5rem;
+  margin: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-default);
+}
+
+.canvas-conversation .canvas-related-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  padding: 0 var(--space-400);
+  font: inherit;
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+  cursor: pointer;
+}
+
+.canvas-conversation .canvas-feedback {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+}
+
+/* the icon buttons (the global icon button): 40px, their icon 20px */
+.canvas-conversation :is(.canvas-icon-button, .canvas-feedback-button).button.icon-button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-height: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.canvas-conversation .canvas-feedback-button.button.icon-button {
+  border: 0;
+  border-radius: 1.25rem;
+  background: transparent;
+  color: inherit;
+}
+
+.canvas-conversation :is(.canvas-icon-button, .canvas-feedback-button).button.icon-button::after {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.canvas-conversation .canvas-icon-button.button.icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.canvas-conversation .canvas-feedback-button[aria-pressed='true'] {
+  color: var(--link-color);
+}
+
+.canvas-conversation .canvas-icon-button.button.icon-button:hover:not(:disabled),
+.canvas-conversation .canvas-related-toggle:hover,
+.canvas-conversation .canvas-related-toggle[aria-expanded='true'],
+.canvas-conversation .canvas-feedback-button.button.icon-button:hover,
+.canvas-conversation .canvas-copy.is-done {
+  background: var(--color-bg-secondary-hover);
+}
+
+.canvas-conversation .canvas-feedback-button.button.icon-button[aria-pressed='true']:hover {
+  color: var(--link-color);
+}
+
+/* ==========================================================================
+   5. Related website content (sources): links between two lines, each with an arrow in a
+      circle; on hover and keyboard focus the row turns grey and its arrow turns diagonal
+   ========================================================================== */
+
+.canvas-conversation .canvas-sources {
+  margin-top: var(--space-600);
+  border-block: var(--border-width-100) solid var(--color-border-default);
+  padding: var(--space-800) 0 var(--space-1000);
+  font-size: var(--canvas-body-size);
+  line-height: 1.5;
+}
+
+.canvas-conversation .canvas-sources-title {
+  margin: 0 0 var(--space-300);
+  font-size: var(--canvas-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+.canvas-conversation .canvas-sources-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.canvas-conversation .canvas-sources-row {
+  border-bottom: var(--border-width-100) solid var(--color-border-default);
+}
+
+.canvas-conversation .canvas-sources-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+  min-height: 3.75rem;
+  padding: var(--space-300) var(--space-400) var(--space-300) var(--space-200);
+  color: var(--color-text-default);
+  font-size: var(--canvas-body-size);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.canvas-conversation .canvas-sources-item .canvas-icon {
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  border: 0.0938rem solid currentcolor;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  mask: none;
+  transition: color 0.2s, rotate 0.2s;
+}
+
+.canvas-conversation .canvas-sources-item .canvas-icon::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentcolor;
+  mask: var(--canvas-icon) center / 1rem no-repeat;
+}
+
+.canvas-conversation .canvas-sources-item:is(:hover, :focus-visible) {
+  background-color: var(--color-bg-secondary);
+}
+
+.canvas-conversation .canvas-sources-item:is(:hover, :focus-visible) .canvas-icon {
+  border-width: var(--border-width-200);
+  color: var(--color-text-default);
+  rotate: -45deg;
+}
+
+/* ==========================================================================
+   6. More from TCS: the support rail of cards (image cards and text cards), rising in when it
+      comes into view
+   ========================================================================== */
+
+.canvas-conversation .canvas-support {
+  margin: 5rem 0 3rem;
+}
+
+.canvas-conversation .canvas-section-label,
+.canvas-conversation .canvas-empty-title {
+  margin: 0 0 var(--space-600);
+  color: inherit;
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--heading-line-height-l);
+  letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
+  text-align: left;
+}
+
+/* the carousel: a row of cards scrolling sideways (snapping to the cards), four in view from
+   1024px (wider than the column); Previous and Next on the row, on hover and focus */
+.canvas-conversation .canvas-carousel {
+  position: relative;
+}
+
+.canvas-conversation .canvas-support-rail {
+  display: grid;
+  grid-auto-columns: minmax(15rem, 78%);
+  grid-auto-flow: column;
+  gap: var(--space-800);
+  margin: 0;
+  padding: 0 0 var(--space-400);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.canvas-conversation :is(.canvas-support-visible, .canvas-support:focus-within) .canvas-support-rail {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.canvas-conversation .canvas-card {
+  scroll-snap-align: start;
+}
+
+.canvas-conversation .canvas-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  height: 100%;
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
+.canvas-conversation .canvas-card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--space-300);
+  overflow: hidden;
+  border-radius: var(--radius-image, 1rem);
+}
+
+.canvas-conversation .canvas-card-media :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.canvas-conversation .canvas-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-small-line-height);
+}
+
+.canvas-conversation .canvas-card-meta-part + .canvas-card-meta-part {
+  margin-left: var(--space-300);
+  border-left: var(--border-width-100) solid currentcolor;
+  padding-left: var(--space-300);
+}
+
+.canvas-conversation .canvas-card-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--heading-font-size-m);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--heading-line-height-m);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.canvas-conversation .canvas-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-small-line-height);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* a page without an image of its own: its meta and title on a soft blue panel */
+.canvas-conversation .canvas-card-text .canvas-card-link {
+  box-sizing: border-box;
+  min-height: 16rem;
+  border-radius: var(--radius-image, 1rem);
+  padding: var(--space-800);
+  background: linear-gradient(160deg, #f1f3f6 30%, #dce8fb 100%);
+}
+
+.canvas-conversation .canvas-card-text .canvas-card-title {
+  font-size: var(--heading-font-size-l);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-l);
+  -webkit-line-clamp: 4;
+}
+
+.canvas-conversation .canvas-card-link:is(:hover, :focus-visible) .canvas-card-title {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.canvas-conversation .canvas-support-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Previous (white) and Next (blue): round 3.5rem buttons over the row, shown on hover and focus
+   (always on touch screens); each hidden where there is nothing more to see */
+.canvas-conversation .canvas-carousel-button.button.icon-button {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 3.5rem;
+  height: 3.5rem;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  box-shadow: var(--shadow-400);
+  opacity: 0;
+  translate: 0 -50%;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.canvas-conversation .canvas-carousel-button.button.icon-button::after {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.canvas-conversation .canvas-carousel-previous.button.icon-button {
+  left: var(--space-400);
+  background-color: var(--white-1000);
+  color: var(--black-1000);
+}
+
+.canvas-conversation .canvas-carousel-next.button.icon-button {
+  right: var(--space-400);
+  background-color: var(--brand-400);
+  color: var(--white-1000);
+}
+
+.canvas-conversation .canvas-carousel-button[hidden] {
+  display: none;
+}
+
+.canvas-conversation .canvas-carousel:is(:hover, :focus-within) .canvas-carousel-button {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .canvas-conversation .canvas-carousel-button.button.icon-button {
+    opacity: 1;
+  }
+}
+
+@media (width > 640px) {
+  .canvas-conversation .canvas-support-rail {
+    grid-auto-columns: minmax(15rem, 42%);
+  }
+}
+
+@media (width >= 1024px) {
+  .canvas-conversation .canvas-carousel {
+    width: min(100vw - 2 * var(--page-gutter), 98rem);
+    margin-inline: calc(50% - min(50vw - var(--page-gutter), 49rem));
+  }
+
+  .canvas-conversation .canvas-support-rail {
+    grid-auto-columns: calc((100% - 3 * var(--space-800)) / 4);
+  }
+}
+
+/* ==========================================================================
+   7. Where next? (refinements, at the right), the starters, error and stopped: the design's
+      Pill (.tag.tag-filter, styles/styles.css)
+   ========================================================================== */
+
+.canvas-conversation .canvas-refinements {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-300);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.canvas-conversation .canvas-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-300);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the pill's own surface is a layer (::after) above its glow (::before), both inside the pill
+   (isolation), so the glow shows round it and not through it */
+.canvas-conversation .canvas-pill.tag-filter {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  max-width: 100%;
+  background: transparent;
+  white-space: normal;
+  text-align: left;
+  cursor: pointer;
+}
+
+.canvas-conversation .canvas-pill.tag-filter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--white-1000);
+}
+
+/* hover and keyboard focus: the Canvas glow, blue and yellow comets turning round the pill */
+.canvas-conversation .canvas-pill.tag-filter::before {
+  content: '';
+  position: absolute;
+  inset: -1rem;
+  z-index: -2;
+  border-radius: inherit;
+  background: conic-gradient(from var(--canvas-glow-angle), transparent 0deg, rgb(245 166 35 / 35%) 60deg, rgb(0 118 223 / 35%) 115deg, transparent 125deg, transparent 180deg, rgb(245 166 35 / 35%) 240deg, rgb(0 118 223 / 35%) 295deg, transparent 305deg);
+  filter: blur(1.25rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.canvas-conversation .canvas-pill.tag-filter:is(:hover, :focus-visible):not(:disabled)::before {
+  opacity: 1;
+  animation: canvas-glow-cycle 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.canvas-conversation .canvas-pill-label {
+  overflow-wrap: anywhere;
+}
+
+.canvas-conversation .canvas-pill.tag-filter:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.canvas-conversation .canvas-error {
+  margin: var(--space-400) 0;
+  color: var(--color-text-error);
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-small-line-height);
+}
+
+.canvas-conversation .canvas-stopped {
+  margin: var(--space-400) 0;
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+}
+
+.canvas-conversation .canvas-empty {
+  padding-top: 4.375rem;
+}
+
+.canvas-conversation .canvas-empty-title {
+  margin-bottom: var(--space-800);
+  font-size: var(--heading-font-size-xl);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: normal;
+}
+
+/* keyboard focus on every control of the page */
+.canvas-page :is(.canvas-conversation button, .canvas-conversation a, .canvas-new):focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ==========================================================================
+   8. Phones (up to 640px): smaller headings, the New conversation icon only, pills full width
+   ========================================================================== */
+
+@media (width <= 640px) {
+  .canvas-page main > .section {
+    padding-top: calc(var(--header-overlay-space, 0rem) + var(--space-600));
+  }
+
+  .canvas-page .canvas-new {
+    justify-content: center;
+    width: 2.75rem;
+    padding: 0;
+  }
+
+  .canvas-page .canvas-new-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .canvas-conversation :is(.canvas-question, .canvas-section-label) {
+    font-size: var(--heading-font-size-l);
+    line-height: var(--heading-line-height-l);
+  }
+
+  .canvas-conversation .canvas-question {
+    margin-bottom: var(--space-800);
+  }
+
+  .canvas-conversation .canvas-prose h1 {
+    font-size: var(--heading-font-size-l);
+    line-height: var(--heading-line-height-l);
+  }
+
+  .canvas-conversation .canvas-prose h2 {
+    font-size: var(--heading-font-size-m);
+    line-height: var(--heading-line-height-m);
+  }
+
+  .canvas-conversation .canvas-prose h3 {
+    font-size: var(--heading-font-size-s);
+    line-height: var(--heading-line-height-s);
+  }
+
+  .canvas-conversation .canvas-prose h4 {
+    font-size: var(--canvas-body-size);
+    line-height: 1.5;
+  }
+
+  .canvas-conversation .canvas-turn {
+    margin-bottom: 4.5rem;
+    scroll-margin-top: calc(var(--nav-height, 0rem) + var(--space-600));
+  }
+
+  .canvas-conversation .canvas-support {
+    margin: var(--space-1200) 0 2.25rem;
+  }
+
+  .canvas-conversation .canvas-answer-actions {
+    gap: var(--space-200);
+  }
+
+  .canvas-conversation .canvas-refinements {
+    align-items: stretch;
+  }
+
+  .canvas-conversation .canvas-refinements .canvas-pill.tag-filter {
+    justify-content: flex-start;
+  }
+
+  .canvas-conversation .canvas-empty {
+    padding-top: var(--space-800);
+  }
+
+  .canvas-conversation .canvas-empty-title {
+    font-size: var(--heading-font-size-l);
+  }
+}
+
+/* ==========================================================================
+   9. Reduced motion: no glow turning, no twinkle, no word fades, the rail shown at once
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas-conversation .canvas-support-rail {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .canvas-conversation .canvas-answer-status-activity,
+  .canvas-conversation .canvas-prose-typing .canvas-word.canvas-word-shown {
+    animation: none;
+    opacity: 1;
+  }
+
+  .canvas-page.canvas-page-generating::after {
+    opacity: 0.42;
+    animation: none;
+  }
+
+  .canvas-conversation .canvas-sources-item .canvas-icon,
+  .canvas-conversation .canvas-carousel-button,
+  .canvas-conversation .canvas-pill.tag-filter::before {
+    transition: none;
+  }
+
+  .canvas-conversation .canvas-pill.tag-filter:is(:hover, :focus-visible)::before {
+    animation: none;
+  }
+}

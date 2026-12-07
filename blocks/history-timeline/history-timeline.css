@@ -1,15 +1,29 @@
-/* History Timeline (TCS Figma "Match · History timeline", 5585-8421) */
+/*
+ * History Timeline (TCS Figma "Match · History timeline", 5585-8421; design HistoryTimeline).
+ * Mobile first: the mobile cards, from 641px the tablet cards, from 1024px the desktop cards
+ */
 .history-timeline {
-  --history-timeline-bg: #f9f9f9; /* Figma Color/F9F9F9: no site token */
-  --history-timeline-gutter: var(--space-400); /* Figma mobile/padding-horizontal: 16px */
+  /* design: the who-we-are history section, --color-surface-secondary */
+  --history-timeline-bg: var(--color-bg-secondary);
 
-  /* the next card always peeks in (the strip's width: 100cqi) */
-  --history-timeline-item-size: min(17.5rem, calc(100cqi - 2 * var(--history-timeline-gutter) - var(--space-800)));
-  --history-timeline-closing-size: 12.5rem;
-  --history-timeline-track-top: var(--space-1000);
+  /* the strip's content takes the page gutter (14 / 64 / 100px) */
 
   /* the gutter the section doesn't give already (full width sections have none) */
-  --history-timeline-inset: max(0rem, calc(var(--history-timeline-gutter) - var(--section-padding-inline)));
+  --history-timeline-inset: max(0rem, calc(var(--page-gutter) - var(--section-padding-inline)));
+
+  /* mobile: each card never wider than the strip (100cqi) minus the peek of the next card */
+  --history-timeline-item-max: calc(100cqi - 2 * var(--page-gutter) - var(--space-800));
+  --history-timeline-closing-size: 16.875rem; /* design: HistoryTimeline end 270px */
+  --history-timeline-track-top: var(--space-1000);
+
+  /*
+   * the cards, of staggered sizes, are aligned at the bottom of the strip (each card is its
+   * --history-timeline-item-drop lower than the tallest one). The Figma frame is a screen high: on
+   * lower screens the space above the tallest card shrinks first, so the block fits the screen
+   * where it can without changing the cards. Mobile: tallest 560px, strip 617px (Figma 559-52780)
+   */
+  --history-timeline-tallest: 35rem;
+  --history-timeline-list-height: clamp(var(--history-timeline-tallest), calc(100svh - 14.175rem), 38.575rem);
 
   background-color: var(--history-timeline-bg);
   color: var(--color-text-default);
@@ -25,15 +39,16 @@
   display: flex;
   align-items: center;
 
-  /* Figma: 24px top, 80px sides and a 36px spacer after the last year */
+  /* Figma: 24px top and a 36px spacer after the last year */
   padding: var(--space-600) calc(var(--history-timeline-inset) + 2.25rem) 0 var(--history-timeline-inset);
 }
 
+/* design: the range, Heading 4 */
 .history-timeline .history-timeline-label {
   flex: 0 0 auto;
-  font-size: var(--heading-font-size-m); /* Figma Headings/Inter-24 */
-  font-weight: var(--font-weight-regular);
-  line-height: 1.4167;
+  font-size: var(--heading-font-size-m);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--heading-line-height-m);
   white-space: nowrap;
 }
 
@@ -81,9 +96,10 @@
   user-select: none;
 }
 
+/* inside the scroller, so the ring isn't clipped */
 .history-timeline .history-timeline-viewport:focus-visible {
-  outline: var(--border-width-200) solid var(--color-border-brand);
-  outline-offset: calc(-1 * var(--border-width-200));
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-ring-width));
 }
 
 .history-timeline .history-timeline-track {
@@ -96,8 +112,9 @@
 
 .history-timeline .history-timeline-list {
   display: flex;
-  align-items: stretch;
+  align-items: flex-end;
   gap: var(--space-400);
+  min-height: var(--history-timeline-list-height);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -112,6 +129,7 @@
   justify-content: flex-end;
   gap: var(--space-400);
   width: var(--history-timeline-item-size);
+  min-height: calc(var(--history-timeline-tallest) - var(--history-timeline-item-drop, 0rem));
 
   /* Figma: an inside stroke, drawn over the image */
   outline: var(--border-width-100) solid var(--color-border-default);
@@ -126,12 +144,13 @@
   padding: var(--space-300) var(--space-300) var(--space-200);
 }
 
+/* design: the year, Heading 2 semibold */
 .history-timeline .history-timeline-year {
   margin: 0;
-  font-size: var(--heading-font-size-xl); /* Figma Headings/Inter-40 */
+  font-size: var(--heading-font-size-xl);
   font-weight: var(--font-weight-semibold);
-  line-height: 1.4;
-  letter-spacing: calc(-0.016 * var(--heading-font-size-xl));
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: 0; /* design history-timeline year: normal */
 }
 
 .history-timeline .history-timeline-content {
@@ -140,21 +159,25 @@
   gap: var(--space-300);
 }
 
+/* design: the title, Heading 5 medium */
 .history-timeline .history-timeline-title {
   margin: 0;
   color: var(--color-text-default);
-  font-size: var(--heading-font-size-s); /* Figma Body/Inter-20 */
+  font-size: var(--heading-font-size-s);
   font-weight: var(--font-weight-medium);
-  line-height: 1.4;
-  letter-spacing: calc(-0.03 * var(--heading-font-size-s));
+  line-height: var(--heading-line-height-s);
+  letter-spacing: 0; /* design history-timeline title: normal */
+  overflow-wrap: anywhere;
 }
 
+/* design: the description, Label in the secondary text colour */
 .history-timeline .history-timeline-description {
   color: var(--color-text-secondary);
-  font-size: var(--label-font-size); /* Figma Body/Inter-14 */
+  font-size: var(--label-font-size);
   font-weight: var(--font-weight-medium);
-  line-height: 1.25rem;
+  line-height: var(--label-line-height);
   letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 .history-timeline .history-timeline-description > * {
@@ -189,7 +212,7 @@
   object-fit: cover;
 }
 
-/* after the last milestone */
+/* after the last milestone (design: the end panel, Heading 5 italic) */
 .history-timeline .history-timeline-closing {
   box-sizing: border-box;
   display: flex;
@@ -202,13 +225,14 @@
   padding: var(--space-400);
   color: var(--color-text-secondary);
   font-size: var(--heading-font-size-s);
+  font-style: italic;
   font-weight: var(--font-weight-regular);
-  line-height: 1.4;
+  line-height: var(--heading-line-height-s);
   text-align: center;
   scroll-snap-align: end;
 }
 
-/* previous / next, shown while the strip scrolls */
+/* previous / next (the shared secondary icon buttons), shown while the strip scrolls */
 .history-timeline .history-timeline-controls {
   display: flex;
   justify-content: flex-end;
@@ -220,69 +244,107 @@
   display: none;
 }
 
-/* Figma Icon Button: 40px, white with a brand 400 outline and a 16px chevron */
-.history-timeline .history-timeline-controls .button.icon-button {
-  width: var(--icon-size-l);
-  height: var(--icon-size-l);
-  border-color: var(--color-border-brand-secondary);
-  background-color: var(--color-bg-default);
-  color: var(--color-text-brand);
+/* mobile: Figma 559-52780, Article-1 … Article-8, repeated for more milestones */
+.history-timeline .history-timeline-list > li:nth-child(8n + 1) {
+  --history-timeline-item-size: min(15rem, var(--history-timeline-item-max)); /* Figma: 240 × 560px */
 }
 
-.history-timeline .history-timeline-controls .button.icon-button::after {
-  width: var(--space-400);
-  height: var(--space-400);
+.history-timeline .history-timeline-list > li:nth-child(8n + 2) {
+  --history-timeline-item-size: min(13.75rem, var(--history-timeline-item-max)); /* Figma: 220 × 500px */
+  --history-timeline-item-drop: 3.75rem;
 }
 
-.history-timeline .history-timeline-controls .button.icon-button:is(:hover, :focus-visible) {
-  border-color: var(--color-border-brand-secondary);
-  background-color: var(--color-bg-brand);
-  color: var(--color-icon-on-brand);
+.history-timeline .history-timeline-list > li:nth-child(8n + 3) {
+  --history-timeline-item-size: min(14.375rem, var(--history-timeline-item-max)); /* Figma: 230 × 560px */
 }
 
-.history-timeline .history-timeline-controls .button.icon-button[aria-disabled='true'] {
-  border-color: transparent;
-  background-color: var(--color-bg-disabled);
-  color: var(--color-icon-on-disabled);
+.history-timeline .history-timeline-list > li:nth-child(8n + 4) {
+  --history-timeline-item-size: min(13.125rem, var(--history-timeline-item-max)); /* Figma: 210 × 460px */
+  --history-timeline-item-drop: 6.25rem;
 }
 
-@media (width >= 600px) {
+.history-timeline .history-timeline-list > li:nth-child(8n + 5) {
+  --history-timeline-item-size: min(13.75rem, var(--history-timeline-item-max)); /* Figma: 220 × 430px */
+  --history-timeline-item-drop: 8.125rem;
+}
+
+.history-timeline .history-timeline-list > li:nth-child(8n + 6) {
+  --history-timeline-item-size: min(13.125rem, var(--history-timeline-item-max)); /* Figma: 210 × 440px */
+  --history-timeline-item-drop: 7.5rem;
+}
+
+.history-timeline .history-timeline-list > li:nth-child(8n + 7) {
+  --history-timeline-item-size: min(13.75rem, var(--history-timeline-item-max)); /* Figma: 220 × 460px */
+  --history-timeline-item-drop: 6.25rem;
+}
+
+.history-timeline .history-timeline-list > li:nth-child(8n) {
+  --history-timeline-item-size: min(13.125rem, var(--history-timeline-item-max)); /* Figma: 210 × 440px */
+  --history-timeline-item-drop: 7.5rem;
+}
+
+/* tablet: the Figma tablet cards (559-51717), tallest 580px, strip 697px */
+@media (width > 640px) {
   .history-timeline {
-    --history-timeline-gutter: var(--space-1000);
-    --history-timeline-item-size: 22.5rem;
-    --history-timeline-closing-size: 15rem;
+    --history-timeline-track-top: var(--space-2000);
+    --history-timeline-tallest: 36.25rem;
+    --history-timeline-list-height: clamp(var(--history-timeline-tallest), calc(100svh - 14.175rem), 43.575rem);
+  }
+
+  .history-timeline .history-timeline-list > li:nth-child(8n + 1) {
+    --history-timeline-item-size: 20rem; /* Figma: 320 × 580px */
+    --history-timeline-item-drop: 0rem;
+  }
+
+  .history-timeline .history-timeline-list > li:nth-child(8n + 2) {
+    --history-timeline-item-size: 18.75rem; /* Figma: 300 × 480px */
+    --history-timeline-item-drop: 6.25rem;
+  }
+
+  .history-timeline .history-timeline-list > li:nth-child(8n + 3) {
+    --history-timeline-item-size: 19.375rem; /* Figma: 310 × 500px */
+    --history-timeline-item-drop: 5rem;
+  }
+
+  .history-timeline .history-timeline-list > li:nth-child(8n + 4) {
+    --history-timeline-item-size: 18.125rem; /* Figma: 290 × 510px */
+    --history-timeline-item-drop: 4.375rem;
+  }
+
+  .history-timeline .history-timeline-list > li:nth-child(8n + 5) {
+    --history-timeline-item-size: 19.375rem; /* Figma: 310 × 450px */
+    --history-timeline-item-drop: 8.125rem;
+  }
+
+  .history-timeline .history-timeline-list > li:nth-child(8n + 6) {
+    --history-timeline-item-size: 18.125rem; /* Figma: 290 × 400px */
+    --history-timeline-item-drop: 11.25rem;
+  }
+
+  .history-timeline .history-timeline-list > li:nth-child(8n + 7) {
+    --history-timeline-item-size: 19.375rem; /* Figma: 310 × 490px */
+    --history-timeline-item-drop: 5.625rem;
+  }
+
+  .history-timeline .history-timeline-list > li:nth-child(8n) {
+    --history-timeline-item-size: 18.75rem; /* Figma: 300 × 430px */
+    --history-timeline-item-drop: 9.375rem;
   }
 }
 
 /*
- * desktop: the Figma cards, of staggered sizes, aligned at the bottom of the strip (each card is
- * its --history-timeline-item-drop lower than the tallest one, 669px). The Figma frame is a
- * screen high (1024px): on lower screens the space above the tallest card (Figma: 128px) shrinks
- * first, so the block fits the screen where it can without changing the cards
+ * desktop: the Figma cards (Article-1: 669px), the strip the screen without the year row, its
+ * padding and the buttons (Figma: 1024 - 227 = 797px)
  */
-@media (width >= 900px) {
+@media (width >= 1024px) {
   .history-timeline {
-    --history-timeline-track-top: var(--space-2000);
-    --history-timeline-closing-size: 16.875rem; /* Figma: 270px */
-    --history-timeline-tallest: 41.8125rem; /* Figma Article-1: 669px */
-
-    /* the strip's content: the screen without the year row, the strip padding and the buttons
-       (Figma: 1024 - 227 = 797px), between the tallest card and the Figma height */
+    --history-timeline-tallest: 41.8125rem;
     --history-timeline-list-height: clamp(var(--history-timeline-tallest), calc(100svh - 14.175rem), 49.8125rem);
   }
 
-  .history-timeline .history-timeline-list {
-    align-items: flex-end;
-    min-height: var(--history-timeline-list-height);
-  }
-
-  .history-timeline .history-timeline-list > li {
-    min-height: calc(var(--history-timeline-tallest) - var(--history-timeline-item-drop, 0rem));
-  }
-
-  /* Figma Article-1 … Article-8, repeated for more milestones */
   .history-timeline .history-timeline-list > li:nth-child(8n + 1) {
     --history-timeline-item-size: 26.25rem; /* Figma: 420 × 669px */
+    --history-timeline-item-drop: 0rem;
   }
 
   .history-timeline .history-timeline-list > li:nth-child(8n + 2) {
@@ -318,11 +380,5 @@
   .history-timeline .history-timeline-list > li:nth-child(8n) {
     --history-timeline-item-size: 26.25rem; /* Figma: 420 × 499px */
     --history-timeline-item-drop: 10.625rem;
-  }
-}
-
-@media (width >= 1200px) {
-  .history-timeline {
-    --history-timeline-gutter: var(--space-2000); /* Figma LR Padding: 80px */
   }
 }

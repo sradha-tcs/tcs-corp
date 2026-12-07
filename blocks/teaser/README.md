@@ -1,6 +1,6 @@
 # Teaser
 
-The Teaser is the site's most versatile single-message block. It combines a title with an optional eyebrow, tags, date, reading time, listen / download / share actions, author, description, image or Lottie animation, stats, links and a short description, in one of five layouts: Image & Text, Text split, Background image, Card and Image collage. It implements the TCS.com Design System Figma frames "Text & Image", "2 Slot Section", "Text Section - 2 Columns", "Secondary Page Header", "Careers", "Media Coverage" and "Media Kit", plus the article header elements of "L3 Header". It is a key-value block: Links, Stats and collage images are Link, Stat and Collage image items added to it with Add, and `blocks/teaser/teaser.js` rebuilds the rows into a media part and a content part.
+The Teaser is the site's most versatile single-message block. It combines a title with an optional eyebrow, tags, date, reading time, listen / download / share actions, author, description, image or Lottie animation, stats, links and a short description, in one of four layouts: Image & Text, Text split, Background image and Card (the Image collage layout was retired, KB-D-102: use the [Image Collage](../image-collage/README.md) block). It implements the TCS.com Design System Figma frames "Text & Image", "2 Slot Section", "Text Section - 2 Columns", "Secondary Page Header", "Careers", "Media Coverage" and "Media Kit", plus the article header elements of "L3 Header". It is a key-value block: Links and Stats are Link and Stat items added to it with Add, and `blocks/teaser/teaser.js` rebuilds the rows into a media part and a content part.
 
 | Attribute | Value |
 | --------- | ----- |
@@ -15,11 +15,11 @@ The Teaser is the site's most versatile single-message block. It combines a titl
 
 - **Business purpose:** presents one focused message (a service, an insight, a statistic-led story, a career call, a media resource) in an approved design-system layout, and leads the visitor on through clear links. One block covers many Figma frames.
 - **User experience:**
-  - **Image & Text:** the image beside the text (left or right from 600px) or above / below it. Without an image, the text is centred.
-  - **Text split:** the eyebrow, tags and article meta across the top; the title and author on the left; the description, an optional image (for example a chart), stats, links and short description on the right (from 900px).
+  - **Image & Text:** the image beside the text (left or right from 641px) or above / below it. Without an image, the text is centred.
+  - **Text split:** the eyebrow, tags and article meta across the top; the title and author on the left; the description, an optional image (for example a chart), stats, links and short description on the right (from 768px).
   - **Background image:** centred text over the image under a dark overlay.
   - **Card:** a rounded card with the image behind its text and the links at the bottom.
-  - **Image collage:** centred text on a dark background, surrounded by up to nine floating Collage image items (black and white by default).
+  - **Image collage (retired, KB-D-102):** no longer offered; the [Image Collage](../image-collage/README.md) block replaces it.
 - **Templates / page types:** any page. Teasers are also the slides of a Gen Carousel section (block library `block-library/gen-carousel/teaser-slides`).
 - **Data source:** authored fields and items. Tag labels come from the locale's taxonomy (`/{locale}/taxonomy.json`) and UI labels from its placeholders. The block reads no page metadata or query index.
 - **Related blocks:** Hero (`blocks/hero`, the full-height opening banner, which shares the Lotto image type); Page Header (`blocks/page-header`, metadata-driven article header, which shares `decorators/article-meta-decorator.js`); Testimonial (shares `decorators/stats-decorator.js`); [Cards](../cards/README.md) and [List](../list/README.md) for collections (their "Display as teaser" is a card presentation, class `display-teaser`, not this block); [Columns Container](../columns-container/README.md).
@@ -328,13 +328,13 @@ Annotations:
 A = Eyebrow
 B = Show Eyebrow
 C = Title
-D = Title Type (Desktop)
-E = Title Type (Tablet)
-F = Title Type (Mobile)
-G = Hide Title
-H = Description
-I = Show Description
-J = Short Description
+D = Title Type
+E = Hide Title
+F = Description
+G = Show Description
+H = Short Description
+I = View All Text
+J = View All Link
 ```
 
 ```text
@@ -349,14 +349,14 @@ The Style tab of the Teaser properties in Universal Editor, with the fields of t
 Annotations:
 A = Layout
 B = BG Color
-C = Text alignment
-D = Vertical alignment
-E = Title weight (Desktop)
-F = Title weight (Tablet)
-G = Title weight (Mobile)
-H = Title color
-I = CTA Label Font weight (Desktop)
-J = CTA Label Font weight (Tablet)
+C = Theme
+D = Text alignment
+E = Vertical alignment
+F = Title color
+G = Description size
+H = Description Color
+I = Eyebrow Style
+J = Eyebrow Font size
 ```
 
 ```text
@@ -430,7 +430,7 @@ C = Image treatment
 
 <!-- END GENERATED: screenshots -->
 
-The handover screenshots were taken with the code of handover 2.31. Since 2.32: Title Type sets the title size (the "Title size" screenshots show a field that no longer exists); BG Color no longer adds padding; Image position has Top and Bottom, and Left / Right apply from 600px; Buttons side by side and List arrow None exist. Since 2.41, CTA Link Style also offers Primary Button (no arrow), retaining the primary button dimensions with a navy background. The properties panel screenshot shows the six tabs used before handover 2.8; the dialog now has Content, Style and Additional. The states below have no screenshot yet.
+The handover screenshots were taken with the code of handover 2.31. Since 2.32: Title Type sets the title size (the "Title size" screenshots show a field that no longer exists); BG Color no longer adds padding; Image position has Top and Bottom, and Left / Right apply from 641px; Buttons side by side and List arrow None exist. Since 2.41, CTA Link Style also offers Primary Button (no arrow), retaining the primary button dimensions with a navy background. The properties panel screenshot shows the six tabs used before handover 2.8; the dialog now has Content, Style and Additional. The states below have no screenshot yet.
 
 ```text
 [Screenshot Placeholder]
@@ -496,7 +496,7 @@ File name:
 teaser-text-split-tablet.png
 
 Purpose:
-Text split at 768px: the kicker, title, author and body stacked in one column (the two columns start at 900px).
+Text split at 768px: the kicker, title, author and body stacked in one column (the two columns start at 768px).
 
 Annotations:
 A = Kicker (eyebrow, tags, date, actions)
@@ -511,7 +511,7 @@ File name:
 teaser-card-mobile.png
 
 Purpose:
-Card at 375px: 25rem minimum height, 1.5rem padding, image under a 70% overlay.
+Card at 375px: 25rem minimum height, 1rem padding, image under a 70% overlay.
 
 Annotations:
 A = Header at the top
@@ -583,8 +583,8 @@ B = Text
 5. **Add the image** (Content tab): Image type (Default or Lotto for a Lottie `.json`), Image, Image alt text, then Image position, Image position (mobile), Image ratio and Image corners where offered.
 6. **Add links:** either the Primary and Secondary CTA (Multiple links off), or Link items. To add Link items, select the Teaser in the content tree, choose Add (+), pick **Link**, and set CTA Link, CTA Title, CTA Link Type and CTA Link Style. Link items always render after the CTAs. Set List arrow and Buttons side by side as needed.
 7. **Add stats:** Add (+) › **Stat**, with Stats Title and Stats Value. Reorder Link and Stat items by dragging them in the content tree.
-8. **Style it** (Style tab): BG Color, Text alignment, Vertical alignment, Title weight, Description size, Eyebrow style, Top spacing. BG Color only sets the colour: add space around the content with the Additional tab's Padding fields.
-9. **Preview** at desktop and mobile widths (Image & Text changes at 600px, Text split at 900px).
+8. **Style it** (Style tab): BG Color, Text alignment, Vertical alignment, Description size, Eyebrow style, Top spacing. BG Color only sets the colour: add space around the content with the Additional tab's Padding fields.
+9. **Preview** at desktop and mobile widths (Image & Text changes at 641px, Text split at 768px).
 10. **Publish** the page with its images, Lottie files and author image. Lottie JSON files are only served once published.
 11. **Validate** the published page: layout, links (new-window links), alt texts, heading level and tags.
 
@@ -596,7 +596,7 @@ Minimum content: a Title, or any other content part. Recommended: Eyebrow, Title
 
 ### Teaser (`teaser`)
 
-Model `teaser`; template name "Teaser" (the block class AEM renders); key-value block (one row per property); children: `teaser-link`, `teaser-stat`, `teaser-collage-image`.
+Model `teaser`; template name "Teaser" (the block class AEM renders); key-value block (one row per property); children: `teaser-link`, `teaser-stat`.
 
 Stored on a new component (definition template): `titleType` = `"h2"`, `titleTypeTablet` = `"h2"`, `titleTypeMobile` = `"h2"`, `imagePosition` = `"left"`, `showEyebrow` = `true`, `showDescription` = `true`, `dateFormat` = `"dd-mm-yyyy"`, `primaryCtaStyle` = `"primary"`, `secondaryCtaStyle` = `"secondary"`.
 
@@ -607,9 +607,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | Eyebrow | `eyebrow` | text | No | — | — | — | Industry focus |
 | Show Eyebrow | `showEyebrow` | boolean | No | `true` | on / off | — | false |
 | Title | `title` | text | No | — | — | — | Banking in Europe |
-| Title Type (Desktop) | `titleType` | select | No | `h2` | H1 (64px) (`h1`), H2 (48px) (`h2`), H3 (40px) (`h3`), H4 (28px) (`h4`), H5 (24px) (`h5`), H6 (20px) (`h6`), 2.25rem (36px) (`title-2.25rem`), 3.125rem (50px) (`title-3.125rem`) | The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page. Delivered with `title` (field collapse). | h1 |
-| Title Type (Tablet) | `titleTypeTablet` | select | No | `h2` | H1 (40px) (`h1`), H2 (32px) (`h2`), H3 (28px) (`h3`), H4 (24px) (`h4`), H5 (18px) (`h5`), H6 (16px) (`h6`), 2.25rem (36px) (`title-2.25rem`), 3.125rem (50px) (`title-3.125rem`) | The title's size from 600 to 1199px; the heading level (H1 to H6) stays the Title Type (Desktop)'s. | — |
-| Title Type (Mobile) | `titleTypeMobile` | select | No | `h2` | H1 (40px) (`h1`), H2 (32px) (`h2`), H3 (28px) (`h3`), H4 (24px) (`h4`), H5 (18px) (`h5`), H6 (16px) (`h6`), 2.25rem (36px) (`title-2.25rem`), 3.125rem (50px) (`title-3.125rem`) | The title's size below 600px; the heading level (H1 to H6) stays the Title Type (Desktop)'s. | — |
+| Title Type | `titleType` | select | No | `h2` | H1 (48px, 32px on mobile) (`h1`), H2 (48px, 32px on mobile) (`h2`), H3 (40px, 28px on mobile) (`h3`), H4 (28px, 24px on mobile) (`h4`), H5 (24px, 20px on mobile) (`h5`), H6 (20px, 18px on mobile) (`h6`) | The heading level of the title, which also sets its size from the site type scale (styles.css): the desktop size, smaller on tablet and mobile. Use one H1 per page. Delivered with `title` (field collapse). | h1 |
 | Hide Title | `titleHidden` | boolean | No | `false` | on / off | The title stays available to screen readers. | true |
 | Description | `description` | richtext | No | "" | — | — | — |
 | Show Description | `showDescription` | boolean | No | `true` | on / off | — | false |
@@ -634,8 +632,8 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | Image | `image` | reference | No | — | — | Image & Text: beside the text. Text split: in the text column (e.g. a chart). Background image and Card: behind the text. | /content/dam/tcs-corp/dummy-pages/images/banking.jpg |
 | Image alt text | `imageAlt` | text | No | — | — | Leave empty if the image is decorative. Delivered with `image` (field collapse). | Consultants planning a transformation roadmap |
 | Hide Image | `hideImage` | boolean | No | `false` | on / off | — | true |
-| Image position | `imagePosition` | select | No | `left` | Left (`left`), Right (`right`), Top (`top`), Bottom (`bottom`) | Image & Text: the image left or right of the text (from 600px wide; above it on smaller screens), or above or below the text on every screen. Shown when `classes` is off or empty or `classes` is empty. | right |
-| Image position (mobile) | `imagePositionMobile` | select | No | "" | Default (""), Top (`mobile-image-top`), Bottom (`mobile-image-bottom`) | Image above or below the text on mobile (narrower than 600px for Image & Text, 900px for Text split). Default: as the Image position (Left and Right: above), or in the text order for Text split. Shown when `classes` is off or empty or `classes` is empty or `classes` is `no-image`. | mobile-image-top |
+| Image position | `imagePosition` | select | No | `left` | Left (`left`), Right (`right`), Top (`top`), Bottom (`bottom`) | Image & Text: the image left or right of the text (from 641px wide; above it on smaller screens), or above or below the text on every screen. Shown when `classes` is off or empty or `classes` is empty. | right |
+| Image position (mobile) | `imagePositionMobile` | select | No | "" | Default (""), Top (`mobile-image-top`), Bottom (`mobile-image-bottom`) | Image above or below the text on mobile (up to 640px for Image & Text, narrower than 768px for Text split). Default: as the Image position (Left and Right: above), or in the text order for Text split. Shown when `classes` is off or empty or `classes` is empty or `classes` is `no-image`. | mobile-image-top |
 | Image ratio | `imageRatio` | select | No | "" | Default (10:9; 16:9 above or below the text; original in Text split) (""), Portrait (8:9) (`ratio-8-9`), Square (1:1) (`ratio-1-1`), Original (`ratio-original`) | Shown when `classes` is off or empty or `classes` is empty or `classes` is `no-image`. | ratio-8-9 |
 | Image corners | `imageCorners` | select | No | "" | Rounded (""), Square (`square`) | Shown when `classes` is off or empty or `classes` is empty. | square |
 | Multiple links | `multiLinks` | boolean | No | `false` | on / off | On: the Links list (authored before Link items). Off: the Primary and Secondary CTA. Link items are shown after them either way. | true |
@@ -677,26 +675,16 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Layout | `classes` | select | No | "" | Image & Text (""), Text split (title left, text right) (`no-image`), Background image (`background`), Card (`card`), Image collage (`image-collage`) | Image & Text: image and text side by side. Text split: title left, text, links and stats right. Background image: the image behind centered text. Card: a rounded card with the image behind its text. | no-image |
+| Layout | `classes` | select | No | "" | Image & Text (""), Text split (title left, text right) (`no-image`), Background image (`background`), Card (`card`) | Image & Text: image and text side by side. Text split: title left, text, links and stats right. Background image: the image behind centered text. Card: a rounded card with the image behind its text. | no-image |
 | BG Color | `bgColor` | select | No | "" | Default (""), Grey (`grey`), Dark (`dark`), Dark green (`dark-green`), Navy (`navy`) | Only the background colour; set the space around the content with the Padding fields of the Additional tab. | grey |
+| Theme | `classes_theme` | select | No | "" | Light (""), Dark (`theme-dark`) | The text colours only; the background is BG Color. Light (default): the colours of the background, dark text on light ones. Dark: light text, links and buttons, for a Teaser on a dark background such as a dark section image; no effect with BG Color Grey. Delivered as a block class. | — |
 | Text alignment | `textAlignment` | select | No | "" | Layout default (""), Left (`text-left`), Center (`text-center`), Right (`text-right`), Justify (`text-justify`) | Controls content alignment. Left, Center, Right and Justify use the same content width. Justify applies to paragraph content while headings and buttons remain normally spaced. | text-left |
 | Vertical alignment | `verticalAlignment` | select | No | "" | Layout default (""), Top (`valign-top`), Center (`valign-middle`), Bottom (`valign-bottom`) | How the text and the image (or the two text columns) line up. Layout default: center, top for Text split. | valign-top |
-| Title weight (Desktop) | `titleWeight` | select | No | "" | Layout default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | — | title-regular |
-| Title weight (Tablet) | `titleWeightTablet` | select | No | "" | Layout default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | — | — |
-| Title weight (Mobile) | `titleWeightMobile` | select | No | "" | Layout default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | — | — |
 | Title color | `titleColor` | select | No | "" | Style default (""), Dark (`title-dark`), White (`title-white`), Light blue (`title-light-blue`), Royal blue (`title-royal-blue`), Soft Gray (`title-soft-gray`) | Overrides the layout's default title colour. Dark uses rgb(48 48 48). | — |
-| CTA Label Font weight (Desktop) | `CtaLabelFontWeightDesktop` | select | No | "" | Default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | CTA Label Font weight for Desktop | — |
-| CTA Label Font weight (Tablet) | `CtaLabelFontWeightTablet` | select | No | "" | Default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | CTA Label Font weight for Tablet | — |
-| CTA Label Font weight (Mobile) | `CtaLabelFontWeightMobile` | select | No | "" | Default (""), Light (300) (`title-light`), Regular (400) (`title-regular`), Medium (500) (`title-medium`), Semibold (600) (`title-semibold`), Bold (700) (`title-bold`) | CTA Label Font weight for Mobile | — |
-| Description size (Desktop) | `descriptionSize` | select | No | "" | Layout default (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise. | text-regular |
-| Description size (Tablet) | `descriptionSizeTablet` | select | No | "" | Same as Desktop (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop). | — |
-| Description size (Mobile) | `descriptionSizeMobile` | select | No | "" | Same as Desktop (""), 4rem (64px) (`description-4rem`), 3rem (48px) (`description-3rem`), 2.5rem (40px) (`description-2.5rem`), 2rem (32px) (`description-2rem`), 1.75rem (28px) (`description-1.75rem`), 1.25rem (20px) (`description-1.25rem`), 1rem (16px) (`text-normal`), Regular (18px) (`text-regular`), Large (24px) (`text-large`), 2.25rem (36px) (`description-2.25rem`) | The description's size below 600px. Same as Desktop: the Description size (Desktop). | — |
-| Description weight | `descriptionWeight` | select | No | "" | Layout default (""), Light (300) (`description-light`), Regular (400) (`description-regular`), Medium (500) (`description-medium`), Semibold (600) (`description-semibold`), Bold (700) (`description-bold`) | — | — |
+| Description size | `descriptionSize` | select | No | "" | Layout default (""), Display 2 (64px, 43px on mobile) (`description-4rem`), Heading 1 (48px, 32px on mobile) (`description-3rem`), Heading 2 (40px, 28px on mobile) (`description-2.5rem`), Heading 3 (28px, 24px on mobile) (`description-1.75rem`), Heading 5 (20px, 18px on mobile) (`description-1.25rem`), 16px (14px on mobile) (`text-normal`), Body large (18px) (`text-large`), Body (14px) (`text-regular`) | The description size from the site type scale (styles.css): the desktop size, smaller on tablet and mobile. Layout default: the layout's body size. | text-regular |
 | Description Color | `descriptionColor` | select | No | "" | Default (""), Black (`description-black`), White (`description-white`) | — | — |
 | Eyebrow Style | `eyebrowStyle` | select | No | "" | Brand (""), Label (uppercase, grey) (`eyebrow-label`), Grey (`eyebrow-grey`), White (`eyebrow-white`), Rich Black (`eyebrow-rich-black`), Medium Light Gray (`eyebrow-medium-light-gray`) | Controls the eyebrow appearance and colour. Grey uses rgb(90 90 90). White is intended for dark or image backgrounds. | eyebrow-label |
-| Eyebrow Font size (Desktop) | `eyebrowFontSize` | select | No | "" | Default (""), 0.75rem (12px) (`eyebrow-size-12`), 0.875rem (14px) (`eyebrow-size-14`) | From 1200px, and on tablet and mobile unless Eyebrow Font size (Tablet) / (Mobile) say otherwise. Default: the size of the Eyebrow Style. | — |
-| Eyebrow Font size (Tablet) | `eyebrowFontSizeTablet` | select | No | "" | Same as Desktop (""), 0.75rem (12px) (`eyebrow-size-12`), 0.875rem (14px) (`eyebrow-size-14`) | From 600 to 1199px. Same as Desktop: the Eyebrow Font size (Desktop). | — |
-| Eyebrow Font size (Mobile) | `eyebrowFontSizeMobile` | select | No | "" | Same as Desktop (""), 0.75rem (12px) (`eyebrow-size-12`), 0.875rem (14px) (`eyebrow-size-14`) | Below 600px. Same as Desktop: the Eyebrow Font size (Desktop). | — |
+| Eyebrow Font size | `eyebrowFontSize` | select | No | "" | Default (14px) (""), 0.75rem (12px) (`eyebrow-size-12`), 0.875rem (14px) (`eyebrow-size-14`) | The same at every width. Default: 14px. | — |
 | Top spacing | `topSpacing` | select | No | "" | Default (""), Page header (extra space above) (`spacing-header`) | Page header: the larger space above a teaser that opens a page. | spacing-header |
 | Teaser Content Fixed Width | `teaserFixedWidth` | select | No | "" | Default (""), Fixed Width (824px) (`teaser-fixed-width`) | Fixed width for the teaser content. Applies to the Container that holds text, description, and button layout. | — |
 | Link CTA Alignment | `linkCtaAlignment` | select | No | `right` | Default (`right`), Left (`left`) | Where the links and CTAs go. Default: with the description. Left: after the text, below the title in the Text split layout. | — |
@@ -763,16 +751,18 @@ Model `teaser-collage-image`; template name "Collage image" (the block class AEM
 
 What the tables don't show:
 
-- **Title Type:** the heading level (H1–H6) and the size together: 64 / 48 / 40 / 28 / 24 / 20px from 900px, and 40 / 32 / 28 / 24 / 18 / 16px below (the global tokens in `styles/styles.css`). Without a Title Type, the title uses a heading level found in the authored title, else H2. **Hide Title** keeps the heading for screen readers (`hideVisually`); it is still the data layer's `dc:title`.
+- **Title Type:** the heading level (H1–H6) and the size together, one option for every width (KB-D-103): 48 / 48 / 40 / 28 / 24 / 20px from 1024px and 32 / 32 / 28 / 24 / 20 / 18px up to 640px, the global type tokens in `styles/styles.css` following their breakpoints; each level also takes the design's line height, tracking and weight (H1 and H2 Heading 1, H3 Heading 2 ... H6 Heading 5, KB-D-087; H1 had Display 2, 64px, until 4 December 2026: regular, H4 medium, H6 semibold; there is no Title weight option). The sizes without a level authored before (2.25rem `title-2-25rem`, 3.125rem `title-3-125rem`) take Heading 2 and Heading 1. Title Type (Tablet) / (Mobile), Title weight, CTA Label Font weight and Description weight values saved before are ignored. Without a Title Type, the title uses a heading level found in the authored title, else H2. **Hide Title** keeps the heading for screen readers (`hideVisually`); it is still the data layer's `dc:title`.
+- **Eyebrow:** 0.875rem (14px) at every width, whatever the Eyebrow Style; Eyebrow Font size 12px (`eyebrow-size-12`) gives the design's Label.
 - **Show Eyebrow / Show Description:** on unless explicitly off (`isOnByDefault`). The other toggles (Show Date, Display Tags, Download, Share, Hide Image, Multiple links, Buttons side by side) are off unless set to on.
-- **Layout (`classes`):** `no-image` (Text split), `background`, `card`, `image-collage`, or empty (Image & Text). The value is read from the row, else from a block class.
-- **Image collage:** the Teaser's own Image is not shown; the images are Collage image items (`teaser-collage-image`, added with Add). AEM delivers each one as a row of three cells: the empty tab cell, the image (its Image alt text collapsed into the `<img>`) and the Image treatment (`COLLAGE_LAYOUT` in `teaser.js`). On the page, a Collage image item is the item row with a picture and no link, or, without an image, an empty image cell and an Image treatment value (a Stat item has neither). The first nine items with an image are used. In Universal Editor the collage images can be selected, and the items not shown are dashed placeholders below the text: without an image (or beyond nine) with `itemEditorHint`; with another Layout with the placeholder `collageEditorHint` ("Shown with Layout Image collage."). Black and white (default) sets `image-black-white`, Normal sets `image-normal`. The collage is decorative (`aria-hidden`). All nine positions are used at every width; below 900px the same composition is cropped at the sides (see Variations › Image collage).
+- **Layout (`classes`):** `no-image` (Text split), `background`, `card`, or empty (Image & Text). The value is read from the row, else from a block class.
+- **Image collage (retired, KB-D-102):** the Layout option and the Collage image item (`teaser-collage-image`) are no longer offered; the item's definition and model stay so items authored before stay editable. A Teaser authored with Layout `image-collage` renders as Image & Text (the class is removed, `RETIRED_LAYOUTS` in `teaser.js`). Its Collage image items are still recognised (the item row with a picture and no link, or an empty image cell and an Image treatment value), so they aren't read as Stats; they aren't shown on the page, and in Universal Editor they are dashed placeholders below the text with the placeholder `collageEditorHint` ("Not shown: the Image collage layout was removed. Use the Image Collage block.") so authors can find and delete them. Rebuild the section with the [Image Collage](../image-collage/README.md) block.
 - **Title color:** Style default, Dark, White or Light blue (`title-light-blue`).
 - **Image:** with Hide Image on or no image, there is no media. With Image type Lotto and a `.json` link, the block plays a Lottie animation with a pause / play button. Its accessible name is Image alt text, else the delivered link text (`animationLabel`); without either it is decorative. Behind the text (Background image, Card), the animation fills its box like a cover image. With Lotto but a picture, the picture is shown.
 - **Image position:** Left (default), Right, Top or Bottom, for Image & Text with media. It sets `image-right`, `image-top` or `image-bottom` and `teaser-has-media`. A legacy `image-*` block class is read too.
-- **Image position (mobile):** below 600px (Image & Text) or 900px (Text split). Default keeps the image above (Left / Right) or in the text order (Text split).
-- **Image ratio:** Default 10:9 (16:9 above / below the text; Text split shows the image whole), 8:9, 1:1, Original (pictures only). **Image corners:** Rounded (1rem radius token `--radius-l`) or Square.
+- **Image position (mobile):** up to 640px (Image & Text) or 767px (Text split). Default keeps the image above (Left / Right) or in the text order (Text split).
+- **Image ratio:** Default 10:9 (16:9 above / below the text; Text split shows the image whole), 8:9, 1:1, Original (pictures only). **Image corners:** Rounded (the design's image corners, `--radius-image`: 0.5rem to 1rem (8 to 16px) with the screen width, KB-D-087) or Square.
 - **Links:** Primary CTA and Secondary CTA (Multiple links off) fall back to Primary and Secondary Button when their style row is missing; Text link is stored as `tertiary`. A Link item without a style is a Text link. Primary Button (no arrow) keeps the Primary Button dimensions and uses `rgba(1, 22, 39, 1)` as its background, with no visible arrow. A Link item can select this style too. List links render as divided full-width rows; consecutive List links share one list. Links set to Open in New Window get `target="_blank"`, `rel="noopener noreferrer"` and the hidden text from the placeholder `opensInNewTab`; List rows that open a new window show an up-right arrow. View All is always a Primary button in the title row, opening in the same window.
+- **White CTA hover:** on dark or image backgrounds, a white CTA becomes transparent with a white outline, label and arrow on hover and keyboard focus; the same treatment applies inside dark Sections and Columns Containers. Other CTA backgrounds keep their normal button hover styles.
 - **List arrow:** Down right turns the arrows of List links, buttons and Text links (not of new-window links). None removes the arrows of List links only. Primary Button (no arrow) hides its arrow independently of List arrow.
 - **CTA alignment:** Left, Center and Right alignment use the same full content-width CTA container; the no-arrow style preserves the regular Primary Button's width and height.
 - **Date:** shown with Show Date on and a Date, in its Date Format (default DD-MM-YYYY) as a `<time>` element, after the Date label. **Reading time:** a number becomes "{n} min read" (placeholder `minRead`); other text is shown as typed.
@@ -864,12 +854,12 @@ E = Image ratio
 | Callout | Field | Value | Reason | Expected result |
 | ------- | ----- | ----- | ------ | --------------- |
 | A | Image type | Default | A picture | A `<picture>` |
-| B | Image | /content/dam/tcs-corp/dummy-pages/images/banking.jpg | The teaser image | Image beside the text from 600px |
+| B | Image | /content/dam/tcs-corp/dummy-pages/images/banking.jpg | The teaser image | Image beside the text from 641px |
 | C | Image alt text | Consultants planning a transformation roadmap | Describes the image | The image's alt |
 | D | Image position | Right | Alternate with the teaser above | `image-right` |
 | E | Image ratio | Default | 10:9 | 10:9 crop |
 
-Author action: select the image and set the options. Expected preview: the image on the right from 600px, above the text below 600px. Expected published result: the same; the image must be published. Business rule: Lotto needs a Lottie `.json` file, published before it can play. Validation: check at 375px and 1440px. Common mistake: leaving the alt text empty for an informative image.
+Author action: select the image and set the options. Expected preview: the image on the right from 641px, above the text up to 640px. Expected published result: the same; the image must be published. Business rule: Lotto needs a Lottie `.json` file, published before it can play. Validation: check at 375px and 1440px. Common mistake: leaving the alt text empty for an informative image.
 
 ### Authoring Step 4: Links
 
@@ -929,7 +919,7 @@ D = Stat items
 | C | Share | On | Shareable content | Share icon button |
 | D | Stat (Stats Title / Stats Value) | Lower operating cost / 40% | A result | A stat with a large value |
 
-Author action: set Layout Text split, fill in the meta fields, and add Stats with Add (+) › Stat. Expected preview: the kicker across the top (from 900px), and the stats in the right column. Expected published result: the same. Business rule: Stats Value is a single line; a Stat without a value isn't shown. Validation: check the date format and the stats. Common mistake: typing "14 min" in Reading time, which is shown as typed instead of "14 min read".
+Author action: set Layout Text split, fill in the meta fields, and add Stats with Add (+) › Stat. Expected preview: the kicker across the top (from 768px), and the stats in the right column. Expected published result: the same. Business rule: Stats Value is a single line; a Stat without a value isn't shown. Validation: check the date format and the stats. Common mistake: typing "14 min" in Reading time, which is shown as typed instead of "14 min read".
 
 ### Authoring Step 6: Style and publish
 
@@ -964,7 +954,7 @@ Author action: choose the colour, add padding, preview and publish with the asse
 
 - **Purpose:** an image beside (or above / below) the text. **When to use:** promoting a service, an industry or a capability. **When not to use:** two text columns (Text split).
 - **Required / optional:** a Title and an Image are recommended; everything else is optional. **Dialog:** Layout Image & Text; Image position Left / Right / Top / Bottom; Image position (mobile); Image ratio; Image corners.
-- **Rendering:** the block is a grid with `teaser-has-media`. Left / Right: two equal columns from 600px; the image is first below 600px, unless Image position (mobile) is Bottom. Top / Bottom: one column at every width, with a 16:9 image by default.
+- **Rendering:** the block is a grid with `teaser-has-media`. Left / Right: two equal columns from 641px; the image is first up to 640px, unless Image position (mobile) is Bottom. Top / Bottom: one column at every width, with a 16:9 image by default. A Teaser placed directly in a full-width section keeps its content inside the page gutter (`--page-gutter`: 0.875rem (14px), 4rem (64px) from 641px, at least 6.25rem (100px) from 1024px, lined up with a centred 1728px page), while its BG Color runs edge to edge; in a fixed-width section, a column or a tab the section's own gutter applies. The Padding Left / Right fields override it (KB-D-087).
 - **Accessibility:** the image alt text, or a decorative `alt=""`. **Data layer:** link clicks. **Personalization and fallback:** none.
 
 ```text
@@ -974,7 +964,7 @@ File name:
 teaser-image-text-tablet.png
 
 Purpose:
-Image & Text, image left, at 768px: two columns (from 600px).
+Image & Text, image left, at 768px: two columns (from 641px).
 
 Annotations:
 A = Image (10:9)
@@ -1004,7 +994,7 @@ B = Centred buttons
 ### Text split
 
 - **Purpose:** a two-column text section or an article-style header. **Configuration:** Layout Text split (`no-image`).
-- **Rendering:** below 900px, one column. From 900px, a grid: the kicker (eyebrow, tags, date, reading time, actions) spans both columns; the title row and the author are on the left; the body (description, image, stats, links, short description) on the right. The title is regular weight and the text larger. An image goes in the body after the description, always without rounded corners, and shown whole unless Image ratio is 8:9 or 1:1. Image position (mobile) Top / Bottom moves it within the body below 900px.
+- **Rendering:** below 768px, one column. From 768px, a grid: the kicker (eyebrow, tags, date, reading time, actions) spans both columns; the title row and the author are on the left; the body (description, image, stats, links, short description) on the right. The title is regular weight and the text larger. An image goes in the body after the description, always without rounded corners, and shown whole unless Image ratio is 8:9 or 1:1. Image position (mobile) Top / Bottom moves it within the body below 768px.
 - **Accessibility:** the DOM order is header, then body. **Data layer:** links, listen, download and share clicks.
 
 ```text
@@ -1025,7 +1015,7 @@ C = Body
 ### Background image
 
 - **Purpose:** a full-width banner. **Configuration:** Layout Background image (`background`), Image.
-- **Rendering:** the image covers the block under an overlay (60% near-black; 80% with BG Color Dark, dark green with Dark green). Text is light and centred. Minimum height 35rem, padding 5rem / 1.5rem; from 900px 48.75rem, padding 7.5rem / 5rem. Vertical alignment Top / Bottom moves the content.
+- **Rendering:** the image covers the block under an overlay (60% near-black; 80% with BG Color Dark, dark green with Dark green). Text is light and centred. Minimum height 35rem, 48.75rem from 1024px. The image runs edge to edge; the text sits in the page block padding and gutter (`--page-block-padding` / `--page-gutter`: 2.5rem / 0.875rem (40 / 14px), 5rem / 4rem (80 / 64px) from 641px, 7.5rem (120px) / at least 6.25rem (100px) from 1024px, KB-D-087). Vertical alignment Top / Bottom moves the content.
 - **Accessibility:** light text on the overlay; secondary and text-link buttons turn light (primary buttons keep their style).
 
 ```text
@@ -1045,7 +1035,7 @@ B = Centred text
 ### Card
 
 - **Purpose:** a media kit or coverage card. **Configuration:** Layout Card (`card`), Image.
-- **Rendering:** a rounded card with the image under a 70% black overlay; the header at the top and the body at the bottom (space-between). Minimum height 25rem, padding 1.5rem; from 900px 35.625rem, padding 2.5rem. Left-aligned by default.
+- **Rendering:** a card with the design's image corners (`--radius-image`, KB-D-087) and the image under a 70% black overlay; the header at the top and the body at the bottom (space-between). Minimum height 25rem, padding 1rem, 1.5rem from 641px; from 1024px 35.625rem, padding 2.5rem. Left-aligned by default.
 - **Accessibility:** as Background image.
 
 ```text
@@ -1062,11 +1052,10 @@ A = Header
 B = Links at the bottom
 ```
 
-### Image collage
+### Image collage (retired)
 
-- **Purpose:** a statement section framed by a collage of images. **Configuration:** Layout Image collage (`image-collage`) and up to nine Collage image items (Image, Image alt text, Image treatment).
-- **Rendering:** centred text (title 3rem semibold, description 1.125rem in `#9e9fa3`, a Figma value with no site token: `--teaser-collage-text-color`) on a dark background (`--black-1000` with a soft radial highlight), with pill buttons (white outline and text on `--black-800`). The images are placed absolutely around the text (1.5rem corners), floating 0.5rem up and down (`teaser-collage-zig` / `teaser-collage-zag`, 7s / 8s, endless). From 900px the block is 64rem high (the Figma 1440 × 1024 frame) and each image has its own Figma position, size and opacity (40–100%), partly outside the block. Below 900px the block is 64rem high too, the title 2rem, and the images keep their positions in a fixed 64rem × 64rem composition (Figma 1024 × 1024) centred and cropped at the sides: at 375px images 1, 4, 5 and 8 are in view, at 768px seven of the nine, none over the text. Below 900px the buttons are compact (0.75rem text on one line, 3.125rem high) and the text column is full width; with Buttons side by side they share a row while their labels fit and otherwise wrap, each on a full-width row, so no label is cut off (e.g. "Explore" / "Contact us" side by side down to 320px, longer labels stacked at 375px and side by side at 768px).
-- **Accessibility:** the images are decorative (`aria-hidden`). The floating stops with reduced motion (`prefers-reduced-motion`), but there is no pause / play button yet (WCAG 2.2.2, see AGENTS.md "Accessibility").
+- **Status:** retired on 4 December 2026 (KB-D-102, resolving KB-D-063). The [Image Collage](../image-collage/README.md) block is the one way to author the Careers collage design.
+- **Existing content:** a Teaser with Layout Image collage renders as Image & Text without its collage; its Collage image items aren't shown (placeholders in Universal Editor). Rebuild it with the Image Collage block, then delete the Teaser.
 
 ### Image type Lotto (Lottie animation)
 
@@ -1091,8 +1080,10 @@ B = Pause / play button
 ### BG Color (Default, Grey, Dark, Dark green)
 
 - **Purpose:** a coloured panel. **Configuration:** BG Color (`bg-grey`, `bg-dark`, `bg-dark-green`). It sets only the colour; use the Additional tab's Padding for space.
-- **Rendering:** Grey uses `--color-bg-secondary`. Dark (`--color-bg-neutral`) and Dark green (`--color-bg-dark-green`) switch the text to light, the eyebrow and stat values to brand 300, and secondary and text-link buttons to light. In a dark Section or Columns Container, a Grey Teaser sets the text tokens back to dark (`styles/styles.css` theme contract).
+- **Rendering:** Grey uses `--color-bg-secondary`. Dark (`--color-bg-neutral`), Dark green (`--color-bg-dark-green`) and Navy (`--color-bg-brand-hover`) switch the text to light (secondary text `--color-text-inverse-secondary`, the design's inverse secondary), the eyebrow, stat values, links and focus ring to brand 300 (the design's light blue), and secondary and text-link buttons to light (KB-D-087). Background image and Card do the same. In a dark Section or Columns Container, a Grey Teaser sets the text tokens back to dark (`styles/styles.css` theme contract).
 - **Accessibility:** primary buttons aren't adapted on the Teaser's own Dark / Dark green (see Known Limitations).
+- **Theme** (Style tab, `classes_theme`; KB-D-103): the text colours only, the background is BG Color's. Light (default, empty) follows the background; Dark (`theme-dark`) switches to the dark layouts' light text, links and buttons (white-fill buttons turn transparent with a light border on hover and focus), for a Teaser on a dark background such as a dark section image, without painting one (before KB-D-103 it painted `--color-bg-neutral`, the same as BG Color Dark). With BG Color Grey, `teaser.js` drops Theme Dark so the text stays readable.
+- **Description size** (one option for every width, KB-D-103): the site type scale with the style's size, line height and tracking: Display 2 (`description-4rem`, 43–64px), Heading 1 (`description-3rem`, 32–48px), Heading 2 (`description-2.5rem`, 28–40px), Heading 3 (`description-1.75rem`, 24–28px), Heading 5 (`description-1.25rem`, 18–20px), 16px (`text-normal`, `--heading-font-size-xs`, 14px up to 640px), Body large (`text-large`, 18px) and Body (`text-regular`, 14px). Values authored before keep working: 2.25rem and 2rem take Heading 2, 0.875rem (`description-0-875rem`) Body; the description weight is the type style's.
 
 ```text
 [Screenshot Placeholder]
@@ -1155,7 +1146,7 @@ D = Author
 ### Stats
 
 - **Purpose:** headline numbers. **Configuration:** Stat items (or the Stats multifield authored before them).
-- **Rendering:** a `<dl>` with wrapping items of at least 11.25rem; the value is in the brand colour at 2.75rem, and 6rem from 900px.
+- **Rendering:** a `<dl>` with wrapping items of at least 11.25rem; the value is in the brand colour at the design's Statistic style (`--statistic-font-size` / `--statistic-line-height`, medium: 2.75rem (44px) on mobile, 4rem (64px) from 641px, 6rem (96px) from 1024px, KB-D-087); the Stats Title is Body, 0.875rem (14px) at every width.
 - **Accessibility:** a description list (`<dt>` title, `<dd>` value).
 
 ```text
@@ -1176,8 +1167,8 @@ B = Stat value
 
 - **Text alignment** (`text-left`, `text-center`, `text-right`). Center has no effect in Text split.
 - **Vertical alignment** (`valign-top`, `valign-middle`, `valign-bottom`): how the text and image (or the two Text split columns) line up; for Background image it moves the content.
-- **Title weight** (`title-regular`, `title-semibold`); **Description size** (`text-regular` 18px, `text-large` 24px on desktop); **Eyebrow style** Label (`eyebrow-label`, small uppercase grey).
-- **Top spacing** Page header (`spacing-header`): 4rem above, 12.5rem from 900px. It has no effect on Background image and Card, whose padding wins.
+- **Description size** (`text-regular` Body 14px, `text-large` Body large 18px, the heading sizes, see BG Color › Description size); **Eyebrow style** Default (0.875rem (14px) regular in the brand colour at every width) or Label (`eyebrow-label`, uppercase grey, 14px too). **Eyebrow Font size** (one option for every width) 0.875rem (`eyebrow-size-14`) and **Primary / Secondary CTA Label Font** 0.875rem (`teaser-cta-font-14`) are 14px again (they had followed the label token, 12px since the V4 tokens).
+- **Top spacing** Page header (`spacing-header`): 4rem above, 12.5rem from 1024px. It has no effect on Background image and Card, whose padding wins.
 
 ## Complete Authoring Example
 
@@ -1201,8 +1192,8 @@ Scenario: an insights page opens a report section with an article-style Text spl
 
 Steps: add the Teaser, set Layout Text split, fill in the Content tab, add the Stat items, preview at 1440px and 375px, then publish with the assets.
 
-- **Expected output:** the kicker across the top; the title and author on the left; the description, chart, stats, button and short description on the right (from 900px).
-- **Responsive:** one column below 900px.
+- **Expected output:** the kicker across the top; the title and author on the left; the description, chart, stats, button and short description on the right (from 768px).
+- **Responsive:** one column below 768px.
 - **Accessibility:** an `<h2>`, `<time>`, named icon buttons, a `<dl>` for the stats, and alt text on the chart.
 - **Analytics:** a `tcs-corp/components/teaser` entry; `cmp:click` for the CTA (`link`), Download (`download`) and Share (`share`).
 - **Personalization fallback:** none; the authored content renders.
@@ -1231,9 +1222,9 @@ Pre-publish checklist: the Layout is set; the heading level fits the page; the a
 - **Link purpose:** new-window links announce "(opens in a new tab)" (placeholder `opensInNewTab`, `announceNewTab`).
 - **Announcements:** "Link copied to clipboard" in a `role="status"` element.
 - **Reduced motion:** Lottie stays on its first frame (pause / play available); the Additional tab's animations don't run.
-- **Contrast:** dark panels and overlays switch text to light tokens, with the eyebrow and stat values in brand 300. Primary buttons aren't adapted on the Teaser's own dark colours.
+- **Contrast:** dark panels and overlays switch text to light tokens, with the eyebrow, stat values, links and the focus ring in brand 300 (the brand focus ring would be too dark there). Primary buttons aren't adapted on the Teaser's own dark colours.
 - **Empty states:** empty parts aren't rendered; unrendered items are editor placeholders only.
-- **Reflow:** the layouts stack below 600px (Image & Text) or 900px (Text split); kicker, tags, heading row and buttons wrap.
+- **Reflow:** the layouts stack up to 640px (Image & Text) or 767px (Text split); kicker, tags, heading row and buttons wrap.
 
 Author responsibilities: one H1 per page; alt texts; descriptive link text; Image alt text for informative animations; check dark colours with primary buttons.
 
@@ -1270,9 +1261,9 @@ This block does not currently expose verified personalization behavior. The repo
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 600px | Image & Text in one column (image first; last with Image position Bottom or Image position (mobile) Bottom); Text split, Background image and Card stacked; gap 2.5rem; Background image min 35rem, Card min 25rem | 10:9 (16:9 for Top / Bottom); covers the block for Background image / Card | Buttons stacked unless Buttons side by side |
-| 600px to 899px | Image & Text Left / Right in two equal columns (Right: image second); Top / Bottom stay one column; Text split still one column | As above; Image position (mobile) no longer applies to Image & Text | As above |
-| 900px and wider | Gap 5rem; Text split grid (kicker across, heading left, body right); Top spacing Page header 12.5rem; Background image min 48.75rem, padding 7.5rem / 5rem; Card min 35.625rem, padding 2.5rem; title sizes 64–20px; stat values 6rem | Image position (mobile) no longer applies to Text split | As above |
+| Up to 640px | Image & Text in one column (image first; last with Image position Bottom or Image position (mobile) Bottom); Text split, Background image and Card stacked; gap 1.5rem; page gutter 0.875rem (14px) in full-width sections; Background image min 35rem, padding 2.5rem / 0.875rem; Card min 25rem, padding 1rem; stat values 2.75rem | 10:9 (16:9 for Top / Bottom); covers the block for Background image / Card | Buttons stacked unless Buttons side by side |
+| 641px to 1023px | Image & Text Left / Right in two equal columns (Right: image second); Top / Bottom stay one column; Text split still one column; gap 2.5rem; page gutter 4rem (64px); Background image padding 5rem / 4rem; Card padding 1.5rem; stat values 4rem | As above; Image position (mobile) no longer applies to Image & Text | As above |
+| 1024px and wider | Gap 5rem; Text split grid (kicker across, heading left, body right); Top spacing Page header 12.5rem; page gutter at least 6.25rem (100px), lined up with a centred 1728px page; Background image min 48.75rem, padding 7.5rem / gutter; Card min 35.625rem, padding 2.5rem; title sizes 64–20px; stat values 6rem | Image position (mobile) no longer applies to Text split | Buttons at the shared button size |
 
 ## For Developers
 
@@ -1291,17 +1282,17 @@ blocks/teaser/
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `teaser.js`: { toClassName } |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `teaser.js`: { moveInstrumentation } |
 | [`decorators/a11y-decorator.js`](../../decorators/a11y-decorator.js) | `hideVisually`, `createHiddenText` (with `.visually-hidden` in `styles/styles.css`); `addSkipLink` (the "Skip to main content" link, WCAG 2.4.1) | `teaser.js`: { hideVisually } |
-| [`decorators/animation-decorator.js`](../../decorators/animation-decorator.js) | `createAnimation`, `playAnimation` (Lottie animations of the Lotto image type, loaded when near the viewport; a pause / play button as `element.animationToggle`, WCAG 2.2.2; paused for reduced motion) | `teaser.js`: { createAnimation } |
+| [`decorators/animation-decorator.js`](../../decorators/animation-decorator.js) | `createAnimation`, `playAnimation` (Lottie animations of the Lotto image type, loaded when near the viewport; a pause / play button as `element.animationToggle`, WCAG 2.2.2; paused for reduced motion), `createAnimationTo | `teaser.js`: { createAnimation } |
 | [`decorators/article-meta-decorator.js`](../../decorators/article-meta-decorator.js) | `buildPublished`, `buildReadingTime`, `buildPageActions` (listen / download / share), `buildAuthorLockup` | `teaser.js`: { buildAuthorLockup, buildPageActions, buildPublished, buildReadingTime, } |
 | [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `teaser.js`: { decorateButton } |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `teaser.js`: { fromCell } |
 | [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `teaser.js`: { buildEditorItems, editorItemHint } |
-| [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `teaser.js`: { HEADINGS, buildHeading } |
+| [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `teaser.js`: { buildHeading } |
 | [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `teaser.js`: { pictureOf } |
 | [`decorators/link-decorator.js`](../../decorators/link-decorator.js) | `setLinkTarget` (open in a new window), `announceNewTab` (tells screen reader users a link opens in a new tab: hidden text, or added to its aria-label) | `teaser.js`: { announceNewTab, setLinkTarget } |
 | [`decorators/stats-decorator.js`](../../decorators/stats-decorator.js) | `buildStats` (Stat items, and the Stats composite multifield authored before them, as a description list) | `teaser.js`: { buildStats } |
 | [`decorators/tag-decorator.js`](../../decorators/tag-decorator.js) | `buildTagList` | `teaser.js`: { buildTagList } |
-| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `teaser.js`: { KEY_VALUE_ITEM, itemRows, withoutTabCells } |
+| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `teaser.js`: { KEY_VALUE_ITEM, itemRows } |
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `teaser.js`: { NEW_WINDOW, linkOf, readLinkItems, readLinkRows, } |
 | [`utils/media.js`](../../utils/media.js) | `isYoutube`, `isVimeo`, `isAnimation`, `isVideoFile` (a video file URL: .mp4, .webm, .ogv, .mov, .m4v), `youtubeEmbedUrl`, `vimeoEmbedUrl`, `videoType`, `deliveryAsset` (reads a Dynamic Media with OpenAPI delivery URL of | `teaser.js`: { animationLabel, isAnimation } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `teaser.js`: { getPlaceholders } |
@@ -1317,7 +1308,7 @@ blocks/teaser/
   3. Resolve the layout, BG Color, image position and style options (`optionOf`: row value, else a block class).
   4. Build the header, intro, body and media.
   5. Set the classes, then `replaceChildren`.
-- **CSS (`teaser.css`):** custom properties per block (`--teaser-*` colours, gaps, overlay), the layouts, the options as classes, the dark themes, and the 600px / 900px media queries.
+- **CSS (`teaser.css`):** custom properties per block (`--teaser-*` colours, gaps, overlay, title line height and tracking per heading level), the layouts, the options as classes, the dark themes (with the light brand, link and focus tokens), and the 641px / 1024px media queries (the per-device options use up to 640px and 641 to 1023px ranges). Sizes, colours, radii and spacing use the global tokens (KB-D-087).
 - **Input DOM:** key-value rows (`name | value`) for the block fields. Link item rows have three cells (CTA Link with its title collapsed, CTA Link Type, CTA Link Style). Stat item rows have three cells (empty tab cell, Stats Title, Stats Value), as `test/items/item-rows.test.mjs` asserts. Legacy multifield cells (`links`, `stats`) hold items separated by `<hr>` or list items.
 - **Rendered DOM:**
 
@@ -1365,7 +1356,7 @@ blocks/teaser/
 
 1. **Add a field or option value** in `blocks/teaser/_teaser.json` (Content, Style or Additional tab; no new tabs). Run `npm run build:json`, then `npm run lint`.
 2. **Delivery rules:** names ending in Text, Title, Type, Alt or MimeType collapse into their base field (that is why the CTA style is `primaryCtaStyle` and the CTA text collapses into the link); no grouped fields in this key-value block; no sample content or default text in templates; an empty select value isn't delivered, so give a style that must differ from the missing-row fallback a real value (Text link is stored as `tertiary`).
-3. **A new style option:** add its normalized property name and class values to `OPTIONS` in `teaser.js` (the value becomes a block class), then style the class in `teaser.css`, scoped to `.teaser`, mobile first, at the 600px / 900px breakpoints, in rem.
+3. **A new style option:** add its normalized property name and class values to `OPTIONS` in `teaser.js` (the value becomes a block class), then style the class in `teaser.css`, scoped to `.teaser`, mobile first, at the 641px / 768px / 1024px breakpoints, in rem.
 4. **A new layout:** add it to `LAYOUTS`, add its CSS, and review the dialog conditions in `_teaser.json` (`classes`), the motion `BACKGROUNDS.teaser.when`, and the dark theme selectors.
 5. **Accessibility:** buttons through `decorateButton` (with `newTabHint`); UI text through `getPlaceholders` with an English fallback.
 6. **Data layer:** `data-cmp-interaction` / `data-cmp-value` for new interactive elements; push state only when the central decorator can't see it (`pushComponentEvent`).
@@ -1426,11 +1417,11 @@ graph LR
 
 | Test ID | Scenario | Configuration | Expected result |
 | ------- | -------- | ------------- | --------------- |
-| TEASER-QA-01 | Image & Text default | Title, Description, Image, two CTAs | Image left from 600px; above below 600px; primary then secondary button |
-| TEASER-QA-02 | Image position | Right / Top / Bottom | `image-right` (second column from 600px) / `image-top` / `image-bottom` (16:9, one column) |
-| TEASER-QA-03 | Image position (mobile) | Bottom on Image & Text | Image below the text below 600px only |
+| TEASER-QA-01 | Image & Text default | Title, Description, Image, two CTAs | Image left from 641px; above up to 640px; primary then secondary button |
+| TEASER-QA-02 | Image position | Right / Top / Bottom | `image-right` (second column from 641px) / `image-top` / `image-bottom` (16:9, one column) |
+| TEASER-QA-03 | Image position (mobile) | Bottom on Image & Text | Image below the text up to 640px only |
 | TEASER-QA-04 | No image | Image & Text, no Image | Centred text up to 37.5rem |
-| TEASER-QA-05 | Text split | Layout Text split, image | One column below 900px; grid from 900px; image whole in the body |
+| TEASER-QA-05 | Text split | Layout Text split, image | One column below 1024px; grid from 1024px; image whole in the body |
 | TEASER-QA-06 | Background image | Layout Background image | Image under the overlay, centred light text, min height 35rem / 48.75rem |
 | TEASER-QA-07 | Card | Layout Card | Rounded card, 70% overlay, links at the bottom |
 | TEASER-QA-08 | Lotto | Image type Lotto with a published `.json` | Animation with a pause / play button; first frame only for reduced motion |
@@ -1466,7 +1457,7 @@ graph LR
 | Wrong date format or no date | Show Date off, no Date, or Date Format | Inspect `.teaser-date` | Set Show Date and the format | The date shows as chosen |
 | Share does nothing visible on desktop | No Web Share API: the link is copied and "Link copied to clipboard" shows for 3 seconds | Paste the clipboard | None needed | The URL is in the clipboard |
 | Lottie box empty | The `.json` isn't published, or Image type isn't Lotto | Network tab: the JSON request | Publish the JSON; set Image type Lotto | The animation plays |
-| Image position Right has no effect | Narrower than 600px, Layout isn't Image & Text, or no image | Check `image-right` and `teaser-has-media` | Widen the viewport; set an image | The image on the right |
+| Image position Right has no effect | Up to 640px, Layout isn't Image & Text, or no image | Check `image-right` and `teaser-has-media` | Widen the viewport; set an image | The image on the right |
 
 Evidence to collect: the page URL, viewport width, browser, a screenshot, the block's outer HTML and the console messages (for Lottie, "failed to play the Lottie animation"). No credentials or session data.
 
@@ -1522,22 +1513,27 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | H1 titles take Heading 1 (48 / 40 / 32px on desktop / tablet / mobile, before Display 2 64 / 56 / 43px); the eyebrow is 14px at every width by default (Label style too; 12px only with Eyebrow Font size 12px); Stats Title 14px (Body) at every width (before 18 / 20px); stat values keep 96 / 64 / 44px and take the Statistic style's medium weight | User request (feature/teaser) | 4 December 2026 |
+| — | One type option for every width (KB-D-103): Title Type, Description size and Eyebrow Font size lost their Tablet / Mobile fields and the sizes follow the styles.css type tokens at every breakpoint (Title Type 2.25rem / 3.125rem and Description size 2.25rem / 2rem / 0.875rem no longer offered, mapped to the nearest token); Title weight, CTA Label Font weight and Description weight removed (the type styles' weights apply); Description size labels corrected (Regular was labelled 18px, is 14px; Large 24px, is 18px); Theme Dark only switches the text colours (no background of its own; dropped on BG Color Grey) | User request (feature/teaser) | 4 December 2026 |
+| — | Image collage layout retired (KB-D-102): the Layout option and the Collage image item left the dialog and the Add menu, the collage JavaScript and CSS were removed (the float that ignored reduced motion with it); Teasers authored with it render as Image & Text, their Collage image items are kept out of the Stats and shown only as editor placeholders | User request (feature/teaser) | 4 December 2026 |
+| — | Type aligned with the design's styles (KB-D-087 type follow-up): titles take their level's weight (Display / H1 / H2 / H4 regular, H3 medium, H5 semibold) unless Title weight is set; the eyebrow is the design Label (12px regular, +0.01em) unless Eyebrow font size is set | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.7 | List and Cards "Display as teaser" class renamed `display-teaser`, so the Teaser styles no longer apply to them (F-83) | docs/handover revision history | 17 October 2026 |
 | Handover 2.8 | Dialog reduced to Content / Style / Additional tabs (F-84) | docs/handover revision history | 17 October 2026 |
 | Handover 2.10 | Links and Stats authored as Link and Stat items; the multifields are still read (F-87) | docs/handover revision history | 17 October 2026 |
 | Handover 2.18 | Content and Background animation on the Additional tab | docs/handover revision history | 18 October 2026 |
 | Handover 2.27 | Block ecosystem audit: Teaser Personalization field removed | docs/handover revision history | 19 October 2026 |
-| Handover 2.32 | Title Type sets level and size (Title size removed); Image position Top / Bottom, Left / Right from 600px; BG Color only the colour; Buttons side by side; List arrow Down right on every link (F-103) | docs/handover revision history | 20 October 2026 |
+| Handover 2.32 | Title Type sets level and size (Title size removed); Image position Top / Bottom, Left / Right from 641px; BG Color only the colour; Buttons side by side; List arrow Down right on every link (F-103) | docs/handover revision history | 20 October 2026 |
 | Handover 2.34 | List arrow None; a Grey Teaser inside dark Sections and Columns Containers resets the text tokens (F-105) | docs/handover revision history | 20 October 2026 |
 | Handover 2.35 | Packages 1.0.12 and 1.0.13 with the Teaser options verified on aem.live | docs/handover revision history | 20 October 2026 |
 | Handover 2.41 | Primary Button (no arrow) CTA style with navy fill and shared alignment content width | Repository change | 22 October 2026 |
 | Not recorded | Link CTA Alignment (`linkCtaAlignment`, Style tab): Default (`right`) keeps the links and CTAs in the body with the description; Left places them after the text in the content (in Text split, in the left column below the title, after the taller of the two columns) | fix/teaser-links-stat | 11 November 2026 |
 | Not recorded | CTA Shadow (Primary Only) (`primaryCtaShadow`) and CTA Shadow (Secondary Only) (`secondaryCtaShadow`): Default or Shadow; on the Primary / Secondary CTA when it is a Primary or Secondary Button (not a text link or list), the `button-shadow` class: Figma "Ask Canvas" CTA, a 48px pill (radius 3.625rem) on `--color-bg-secondary` with a `--color-border-default` top border, drop shadows -16 14 30 #4E84FF 20 % and -2 1 12 #4E84FF 30 %, background blur 44px; wins over the CTA Background | feature/teaser-block-shadow | 14 November 2026 |
-| Not recorded | Title Type sets the title size on every layout: H2 (the default) gets `--heading-font-size-xxl` (48px from 900px, as the dialog says; before it fell back to the 40px of H3), and the Image collage layout no longer forces its own size (3rem / 2rem / 1.75rem), so its title follows Title Type too | feature/teaser-block-shadow | 14 November 2026 |
-| Not recorded | Title Type is now Title Type (Desktop) (from 1200px: H1 64, H2 48, H3 40, H4 28, H5 24, H6 20px; it still sets the heading level); new Title Type (Tablet) (`titleTypeTablet`, 600 to 1199px) and Title Type (Mobile) (`titleTypeMobile`, below 600px), H2 by default: the title's size there only (H1 40, H2 32, H3 28, H4 24, H5 18, H6 16px; classes `title-tablet-h*`, `title-mobile-h*`); without a value (Teasers authored before) the Desktop Title Type's level | feature/teaser-block-shadow | 14 November 2026 |
+| Not recorded | Title Type sets the title size on every layout: H2 (the default) gets `--heading-font-size-xxl` (48px from 768px, as the dialog says; before it fell back to the 40px of H3), and the Image collage layout no longer forces its own size (3rem / 2rem / 1.75rem), so its title follows Title Type too | feature/teaser-block-shadow | 14 November 2026 |
+| Not recorded | Title Type is now Title Type (Desktop) (from 1024px: H1 64, H2 48, H3 40, H4 28, H5 24, H6 20px; it still sets the heading level); new Title Type (Tablet) (`titleTypeTablet`, 641 to 1023px) and Title Type (Mobile) (`titleTypeMobile`, up to 640px), H2 by default: the title's size there only (H1 40, H2 32, H3 28, H4 24, H5 18, H6 16px; classes `title-tablet-h*`, `title-mobile-h*`); without a value (Teasers authored before) the Desktop Title Type's level | feature/teaser-block-shadow | 14 November 2026 |
 | Not recorded | Title weight gets Light (300), Medium (500) and Bold (700) next to Regular (400) and Semibold (600); Description size gets 4rem (64px), 3rem (48px), 2.5rem (40px), 2rem (32px), 1.75rem (28px) and 1.25rem (20px), the same at every width (`description-2.5rem` and `description-1.75rem` arrive as the classes `description-2-5rem`, `description-1-75rem`); new Description weight (Light to Bold, `description-light` ... `description-bold`). The three are last in `teaser.css`, so a chosen option wins over every layout, Image collage included (before, Image collage kept its own title weight and description size); Layout default keeps the layout's. A description authored as headings (h1 to h6 in its rich text) takes the chosen Description size and weight too (the headings inherit them instead of their global heading styles) | feature/teaser-description-font | 20 November 2026 |
-| Not recorded | Description size is Description size (Desktop) (from 1200px; still `descriptionSize`) with Description size (Tablet) (`descriptionSizeTablet`, 600 to 1199px) and Description size (Mobile) (`descriptionSizeMobile`, below 600px), the same options; Same as Desktop (empty, the default) keeps the Desktop size, so Teasers authored before are unchanged. Classes `description-tablet-*` / `description-mobile-*` (e.g. `description-mobile-2-5rem`, `description-tablet-text-large`), as Title Type (Tablet) / (Mobile) | feature/teaser-description-font | 20 November 2026 |
+| Not recorded | Description size is Description size (Desktop) (from 1024px; still `descriptionSize`) with Description size (Tablet) (`descriptionSizeTablet`, 641 to 1023px) and Description size (Mobile) (`descriptionSizeMobile`, up to 640px), the same options; Same as Desktop (empty, the default) keeps the Desktop size, so Teasers authored before are unchanged. Classes `description-tablet-*` / `description-mobile-*` (e.g. `description-mobile-2-5rem`, `description-tablet-text-large`), as Title Type (Tablet) / (Mobile) | feature/teaser-description-font | 20 November 2026 |
 | Not recorded | Title Type (Desktop / Tablet / Mobile) 2.25rem (36px, `title-2.25rem`: a size, the heading level stays the authored one, else H2); Title color Soft Gray (`title-soft-gray`, #F3F3F3); Description size (Desktop / Tablet / Mobile) 2.25rem (`description-2.25rem`); Eyebrow Style Medium Light Gray (`eyebrow-medium-light-gray`, #CDCDCD); Link Arrow Color Light Gray (`linkArrowColor`, `label-light-gray`, #E3E3E3: the arrows of List links, Text links and buttons); Primary / Secondary CTA Label Font 0.875rem (14px) and Label Color Soft Gray (`primaryCtaLabelFont`, `primaryCtaLabelColor`, `secondaryCtaLabelFont`, `secondaryCtaLabelColor`: classes `teaser-cta-font-14`, `teaser-cta-label-soft-gray` of that CTA); Column gap 1.5rem (Additional tab, `classes_columngap`, `cg-24`: between the image and the text) | feature/teaser-block-CTA-Font | 20 November 2026 |
-| Not recorded | Eyebrow Font size (Desktop) (`eyebrowFontSize`, after Eyebrow Style, from 1200px), (Tablet) (`eyebrowFontSizeTablet`, 600 to 1199px) and (Mobile) (`eyebrowFontSizeMobile`, below 600px): 0.75rem (12px, `eyebrow-size-12`) or 0.875rem (14px, `eyebrow-size-14`); Default (Desktop) keeps the Eyebrow Style's size, Same as Desktop (Tablet, Mobile) the Desktop one (classes `eyebrow-tablet-size-*`, `eyebrow-mobile-size-*`) | feature/teaser-block-CTA-Font | 20 November 2026 |
+| Not recorded | Eyebrow Font size (Desktop) (`eyebrowFontSize`, after Eyebrow Style, from 1024px), (Tablet) (`eyebrowFontSizeTablet`, 641 to 1023px) and (Mobile) (`eyebrowFontSizeMobile`, up to 640px): 0.75rem (12px, `eyebrow-size-12`) or 0.875rem (14px, `eyebrow-size-14`); Default (Desktop) keeps the Eyebrow Style's size, Same as Desktop (Tablet, Mobile) the Desktop one (classes `eyebrow-tablet-size-*`, `eyebrow-mobile-size-*`) | feature/teaser-block-CTA-Font | 20 November 2026 |
 | Not recorded | Title weight (Desktop) (`titleWeight`), (Tablet) (`titleWeightTablet`) and (Mobile) (`titleWeightMobile`; classes `title-weight-tablet-*` / `title-weight-mobile-*`, else the Desktop weight); CTA Label Font weight (Desktop / Tablet / Mobile) (`CtaLabelFontWeightDesktop`, `...Tablet`, `...Mobile`: the weight of the CTA labels, classes `cta-weight-*`, `cta-weight-tablet-*`, `cta-weight-mobile-*`); Primary / Secondary CTA Border color Very Light Gray (`teaserCtaPrimaryBorder`, `teaserCtaSecondaryBorder`: #F3F3F3, class `teaser-cta-border-light-gray` of that button, token `--color-border-on-neutral`; shown on the dark backgrounds only, as #F3F3F3 on white (1.1:1) would hide a Secondary button's edge); Title Type 3.125rem (50px, `title-3.125rem`) | fix/teaser-font-sizeweight | 24 November 2026 |
+| Not recorded | Design system alignment (KB-D-087): the page gutter for a Teaser directly in a full-width section; title line height and tracking per heading level; label, body and Statistic type tokens (eyebrow 14px at every width, stat values 44 / 64 / 96px); `--radius-image` for the image and the Card; Background image padding from the page tokens; Card padding 1rem on mobile; the dark layouts' light text, link and focus tokens; Image collage with the page gutter, the design's outline button with hover and focus, and its photo positions written once; Eyebrow Font size 14px and CTA Label Font 14px back to 14px (they had used the 12px label token) | feature/design-system-v4 | 1 December 2026 |

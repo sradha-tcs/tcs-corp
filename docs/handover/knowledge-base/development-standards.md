@@ -116,7 +116,7 @@ blocks/{block}/
 ## CSS Conventions
 
 - Stylelint `stylelint-config-standard` ([.stylelintrc.json](../../../.stylelintrc.json)) on `blocks/**/*.css` and `styles/*.css`. `templates/*/*.css` is not covered by `npm run lint:css`.
-- Mobile first; `min-width` media queries at 600px, 900px and 1200px (written as `@media (width >= 600px)`); the desktop header starts at 1200px (`blocks/tcs-header/tcs-header.js` `matchMedia('(min-width: 1200px)')`).
+- Mobile first; `min-width` media queries at 641px, 768px and 1024px (KB-D-088) (written as `@media (width > 640px)`); the desktop header starts at 1024px (`blocks/tcs-header/tcs-header.js` `matchMedia('(min-width: 1024px)')`).
 - All sizes in `rem` (1rem = 16px, at most 4 decimals); only breakpoints stay in px. Letter-spacing derived from the rule's font size and reset where a rule resizes a heading, button or tag.
 - Every selector scoped to its block; no `{block}-container` / `{block}-wrapper` classes.
 - Use the design tokens of [styles/styles.css](../../../styles/styles.css) (not primitives) for text, links and focus so blocks follow the dark-background theme contract (AGENTS.md "Backgrounds and theme").
@@ -162,7 +162,7 @@ Rules: validate authored values against allow-lists (unknown values never become
 
 ## Responsive Design
 
-Mobile-first CSS with the three breakpoints above; `utils/viewport.js` names the breakpoint (`mobile` < 600px, `tablet` 600–1199px, `desktop` ≥ 1200px), which the data layer also reports. Responsive block options (List grid / scroll per breakpoint, Columns Container "Side by side from") use the same breakpoints. Check new work at the five harness widths (1440, 1024, 768, 600, 390px): no horizontal overflow. See [testing-and-quality.md](./testing-and-quality.md#responsive-testing).
+Mobile-first CSS with the three breakpoints above; `utils/viewport.js` names the breakpoint (`mobile` <= 640px, `tablet` 641–1023px, `desktop` ≥ 1024px), which the data layer also reports. Responsive block options (List grid / scroll per breakpoint, Columns Container "Side by side from") use the same breakpoints. Check new work at the five harness widths (1440, 1024, 768, 600, 390px): no horizontal overflow. See [testing-and-quality.md](./testing-and-quality.md#responsive-testing).
 
 ## Accessibility First
 

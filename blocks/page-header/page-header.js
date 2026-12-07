@@ -3,6 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import {
   buildAuthorLockup, buildPageActions, buildPublished, buildReadingTime,
 } from '../../decorators/article-meta-decorator.js';
+import { buildTime } from '../../decorators/date-decorator.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
 import { HEADINGS } from '../../decorators/heading-decorator.js';
@@ -51,7 +52,7 @@ const LEGACY_ROUND = 'round';
 // a Round CTA's label must fit the 6rem circle (no word broken): a longer one stays a pill
 const ROUND_MAX_WORD = 12;
 const ROUND_MAX_LABEL = 24;
-const IMAGE_BREAKPOINTS = [{ media: '(min-width: 900px)', width: '1200' }, { width: '750' }];
+const IMAGE_BREAKPOINTS = [{ media: '(min-width: 768px)', width: '1200' }, { width: '750' }];
 // Title Font (Desktop / Tablet / Mobile): the title's size per width, as a heading of that
 // level (classes title-desktop-h1 ... title-mobile-h6); the title stays the page's H1
 const TITLE_FONT_WIDTHS = {
@@ -61,12 +62,19 @@ const TITLE_FONT_WIDTHS = {
 };
 // Description Font: the description's size at every width (Default Font: the layout's)
 const DESCRIPTION_FONTS = ['text-16px', 'text-18px', 'text-20px', 'text-24px', 'text-32px', 'text-40px'];
+// Title weight and Description Font weight: pageheader-title-light ... pageheader-title-bold,
+// pageheader-description-light ... pageheader-description-bold (Layout default: the layout's)
+const WEIGHTS = ['light', 'regular', 'medium', 'semibold', 'bold'];
+const TITLE_WEIGHTS = WEIGHTS.map((weight) => `pageheader-title-${weight}`);
+const DESCRIPTION_WEIGHTS = WEIGHTS.map((weight) => `pageheader-description-${weight}`);
 
 /** Title Font and Description Font as block classes; nothing selected keeps the layout's sizes */
 function applyFonts(block, props) {
   const widths = Object.keys(TITLE_FONT_WIDTHS);
   block.classList.remove(
     ...DESCRIPTION_FONTS,
+    ...TITLE_WEIGHTS,
+    ...DESCRIPTION_WEIGHTS,
     ...widths.flatMap((width) => HEADINGS.map((font) => `title-${width}-${font}`)),
   );
   widths.forEach((width) => {
@@ -75,13 +83,30 @@ function applyFonts(block, props) {
   });
   const descriptionFont = toClassName(textOf(props.pageheaderdescriptionfont));
   if (DESCRIPTION_FONTS.includes(descriptionFont)) block.classList.add(descriptionFont);
+  const titleWeight = toClassName(textOf(props.titleweight));
+  if (TITLE_WEIGHTS.includes(titleWeight)) block.classList.add(titleWeight);
+  const descriptionWeight = toClassName(textOf(props.descriptionfontweight));
+  if (DESCRIPTION_WEIGHTS.includes(descriptionWeight)) block.classList.add(descriptionWeight);
 }
+
+/** the layout of a Page Type: landing for the landing and listing page types, else article */
+export const pageTypeLayout = (pageType = '') => (LANDING_TEMPLATES.includes(pageType.toLowerCase()) ? 'landing' : 'article');
 
 /** the layout: the block's Layout, or from the Page Type */
 function layoutOf(block, props, pageType) {
-  return optionOf(block, props.classes, LAYOUTS)
-    || (LANDING_TEMPLATES.includes(pageType.toLowerCase()) ? 'landing' : 'article');
+  return optionOf(block, props.classes, LAYOUTS) || pageTypeLayout(pageType);
 }
+
+/**
+ * The block classes of the Style options besides the Layout: Timing Alignment, Title Font per
+ * width, Description Font, Title weight and Description Font weight (the Hero variation Article
+ * and case study authors them as classes_* fields and passes them on)
+ */
+export const STYLE_CLASSES = [
+  'timing-left', 'timing-right',
+  ...Object.keys(TITLE_FONT_WIDTHS).flatMap((width) => HEADINGS.map((font) => `title-${width}-${font}`)),
+  ...DESCRIPTION_FONTS, ...TITLE_WEIGHTS, ...DESCRIPTION_WEIGHTS,
+];
 
 const textElement = (tagName, className, text) => {
   if (!text) return null;
@@ -180,32 +205,77 @@ function buildMetaRow(metadata, tags, t, timingLeft) {
   labels.className = 'page-header-labels';
   labels.append(...[
     tags,
-    textElement('p', 'page-header-collection', metadata.contentType),
+    // Only add contentType separately if timing is not on the left
+    !timingLeft ? textElement('p', 'page-header-collection', metadata.contentType) : null,
   ].filter(Boolean));
 
   const prefix = 'page-header';
   const info = document.createElement('div');
   info.className = 'page-header-info';
-  // a listen link only when it's http(s) or a path (never javascript:), else a disabled button
+  // Listen: plays the page's audio in place, for an http(s) or path link (never javascript:);
+  // the audio is created on the first click (nothing is downloaded before), aria-pressed and
+  // .is-playing tell whether it plays
   const listenLink = (metadata.listenLink || '').trim();
-  const safeListen = listenLink && isSafeUrl(listenLink);
-  const listen = document.createElement(safeListen ? 'a' : 'button');
-  if (safeListen) {
-    listen.href = listenLink;
-  } else {
+  const listen = listenLink && isSafeUrl(listenLink) ? document.createElement('button') : null;
+  if (listen) {
     listen.type = 'button';
-    listen.disabled = true;
+    listen.setAttribute('aria-pressed', 'false');
+    let audio = null;
+    const setPlaying = (playing) => {
+      listen.classList.toggle('is-playing', playing);
+      listen.setAttribute('aria-pressed', String(playing));
+    };
+    listen.addEventListener('click', () => {
+      if (!audio) {
+        audio = new Audio(listenLink);
+        audio.addEventListener('play', () => setPlaying(true));
+        audio.addEventListener('pause', () => setPlaying(false));
+        audio.addEventListener('ended', () => setPlaying(false));
+      }
+      if (audio.paused) audio.play().catch(() => setPlaying(false));
+      else audio.pause();
+    });
   }
-  const timing = document.createElement('div');
-  timing.className = 'page-header-timing';
-  timing.append(...[
-    buildPublished(metadata.publishDate, { label: t('published', 'Published'), prefix }),
-    buildReadingTime(metadata.readingTime, t, prefix),
-  ].filter(Boolean));
-  if (timing.children.length) {
-    const timingGroup = timingLeft ? labels : info;
-    timingGroup.append(timing);
+
+  // When timing-left: show contentType | Published Date | Reading Time with pipe separators
+  // (the date stays a <time> element, the labels come from the placeholders)
+  if (timingLeft) {
+    const published = buildTime(metadata.publishDate, 'dd/mm/yy');
+    const readingTime = buildReadingTime(metadata.readingTime, t, prefix)?.textContent;
+    const metaParts = [
+      metadata.contentType,
+      published && [`${t('published', 'Published')} `, published],
+      readingTime,
+    ].filter(Boolean);
+    if (metaParts.length > 0) {
+      const metaLine = document.createElement('p');
+      metaLine.className = 'page-header-meta-line';
+      metaParts.forEach((part, i) => {
+        if (i) {
+          // the separator with 8px on each side (Figma); screen readers skip it
+          const separator = document.createElement('span');
+          separator.className = 'page-header-meta-separator';
+          separator.setAttribute('aria-hidden', 'true');
+          separator.textContent = '|';
+          metaLine.append(' ', separator, ' ');
+        }
+        metaLine.append(...[part].flat());
+      });
+      labels.append(metaLine);
+    }
+  } else {
+    // When timing-right: show timing components separately as before
+    const timing = document.createElement('div');
+    timing.className = 'page-header-timing';
+    timing.append(...[
+      buildPublished(metadata.publishDate, { label: t('published', 'Published'), prefix }),
+      buildReadingTime(metadata.readingTime, t, prefix),
+    ].filter(Boolean));
+    if (timing.children.length) {
+      info.append(timing);
+    }
   }
+
   info.append(...[
     buildPageActions({
       listen, download: true, share: true, title: metadata.title, t, prefix,
@@ -235,26 +305,39 @@ function buildMedia(metadata) {
 }
 
 /**
- * loads and decorates the block
- * @param {Element} block The block element
+ * The page data a Page Header shows besides its title and description: the page metadata, the
+ * placeholders, the tag labels and the author (Authors sheet)
+ * @returns {Promise<{ metadata: Object, t: Function, pageTags: Array, author: Object }>}
  */
-export default async function decorate(block) {
-  const props = readProperties(block);
-  const ctaRows = itemRows(block, ['page-header-cta'], KEY_VALUE_ITEM);
+export async function loadPageHeaderData() {
   const metadata = getPageMetadata();
-  const [t, pageTags, author, hint] = await Promise.all([
+  const [t, pageTags, author] = await Promise.all([
     getPlaceholders(), resolveTags(metadata.tags), getAuthor(metadata.authorId),
-    editorItemHint(ctaRows),
   ]);
-  const layout = layoutOf(block, props, metadata.pageType);
-  const timingLeft = block.classList.contains('timing-left');
-  const title = textElement('h1', 'page-header-title', metadata.title);
+  return {
+    metadata, t, pageTags, author,
+  };
+}
+
+/**
+ * Renders a Page Header layout into an element (the Page Header block, or the .page-header of
+ * the Hero variation Article and case study): its parts, the layout class and
+ * page-header-has-image. The title, description and CTAs come from the caller; the eyebrow, tags,
+ * meta row, author and featured image from the page data.
+ * @param {Element} el the element styled by page-header.css (class page-header)
+ * @param {{ layout: string, timingLeft: boolean, title: Element|null,
+ *   description: Element|null, ctas: Element|null, data: Object }} options
+ */
+export function renderPageHeader(el, {
+  layout, timingLeft, title, description, ctas, data,
+}) {
+  const {
+    metadata, t, pageTags, author,
+  } = data;
   const tags = buildTagList(pageTags, 'page-header-tags');
   // the eyebrow: the content type (e.g. Industry), else the tags; the tags on Display
   const eyebrow = layout === 'display' ? tags
     : textElement('p', 'page-header-eyebrow', metadata.contentType) || tags;
-  const description = buildDescription(metadata.description);
-  const ctas = buildCtas(props.ctas, ctaRows, hint, t('opensInNewTab', '(opens in a new tab)'));
 
   // intro: the title side; summary: the description side
   const intro = document.createElement('div');
@@ -290,10 +373,30 @@ export default async function decorate(block) {
     parts.push(buildMetaRow(metadata, tags, t, timingLeft), columns);
   }
 
-  block.classList.remove(...LAYOUTS);
-  block.classList.add(layout);
-  block.classList.toggle('page-header-has-image', !!media);
-  applyFonts(block, props);
-  block.replaceChildren(...parts.filter((part) => part && (part.children.length
+  el.classList.remove(...LAYOUTS);
+  el.classList.add(layout);
+  el.classList.toggle('page-header-has-image', !!media);
+  el.replaceChildren(...parts.filter((part) => part && (part.children.length
     || part.textContent)));
+}
+
+/**
+ * loads and decorates the block
+ * @param {Element} block The block element
+ */
+export default async function decorate(block) {
+  const props = readProperties(block);
+  const ctaRows = itemRows(block, ['page-header-cta'], KEY_VALUE_ITEM);
+  const [data, hint] = await Promise.all([loadPageHeaderData(), editorItemHint(ctaRows)]);
+  const { metadata, t } = data;
+  const ctas = buildCtas(props.ctas, ctaRows, hint, t('opensInNewTab', '(opens in a new tab)'));
+  renderPageHeader(block, {
+    layout: layoutOf(block, props, metadata.pageType),
+    timingLeft: block.classList.contains('timing-left'),
+    title: textElement('h1', 'page-header-title', metadata.title),
+    description: buildDescription(metadata.description),
+    ctas,
+    data,
+  });
+  applyFonts(block, props);
 }

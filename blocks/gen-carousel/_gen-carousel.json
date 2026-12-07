@@ -13,6 +13,8 @@
               "filter": "gen-carousel",
               "style": "gen-carousel-section",
               "carouselNavigation": "manual",
+              "arrowStyle": "default",
+              "arrowNavigationStyle": "default",
               "carouselInterval": 5
             }
           }
@@ -30,6 +32,61 @@
           "label": "Content"
         },
         {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "label": "Title",
+          "description": "The heading of the carousel, e.g. Feature card carousel."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "headingLevel",
+          "label": "Heading type",
+          "value": "h2",
+          "options": [
+            { "name": "H1", "value": "h1" },
+            { "name": "H2", "value": "h2" },
+            { "name": "H3", "value": "h3" },
+            { "name": "H4", "value": "h4" },
+            { "name": "H5", "value": "h5" },
+            { "name": "H6", "value": "h6" }
+          ]
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "label": "Description",
+          "description": "Shown below the title."
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "ctaLink",
+          "label": "CTA link",
+          "description": "The page or URL the call to action opens."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "ctaLabel",
+          "label": "CTA text",
+          "description": "The label of the call to action, e.g. View all."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "ctaStyle",
+          "label": "CTA style",
+          "value": "text-link",
+          "options": [
+            { "name": "Text link", "value": "text-link" },
+            { "name": "Primary button", "value": "primary" },
+            { "name": "Secondary button", "value": "secondary" }
+          ]
+        },
+        {
           "component": "select",
           "valueType": "string",
           "name": "style",
@@ -39,8 +96,13 @@
             {
               "name": "Default",
               "value": "gen-carousel-section"
+            },
+            {
+              "name": "Sticky Scroll Teaser",
+              "value": "gen-carousel-sticky-scroll"
             }
-          ]
+          ],
+          "description": "Default: the standard carousel. Sticky Scroll Teaser: on desktop the carousel stays pinned below the header while scrolling moves through its slides (back when scrolling up), then the page scrolls on; on tablet and mobile, in the editor and for reduced motion it is the standard carousel."
         },
         {
           "component": "select",
@@ -63,6 +125,86 @@
               "value": "manual-auto"
             }
           ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "arrowStyle",
+          "label": "Navigation arrow style",
+          "description": "How the previous / next arrows look and where they sit (Manual and Manual and Auto). Carousels authored before this field keep their arrows inline with the dots.",
+          "value": "default",
+          "options": [
+            {
+              "name": "‹ › Default (Overlay Circle Chevrons)",
+              "value": "default"
+            },
+            {
+              "name": "• • • None (Dots Only)",
+              "value": "arrows-none"
+            },
+            {
+              "name": "‹ • • • › Inline with Dots",
+              "value": "arrows-inline-dots"
+            },
+            {
+              "name": "← → Top-Right Header Arrows",
+              "value": "arrows-top-right"
+            },
+            {
+              "name": "❮ ❯ Outside Edge Bold Chevrons",
+              "value": "arrows-outside"
+            },
+            {
+              "name": "◁ ▷ Minimal Outline Triangles",
+              "value": "arrows-triangle"
+            }
+          ],
+          "condition": {
+            "!==": [
+              {
+                "var": "carouselNavigation"
+              },
+              "auto"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "arrowNavigationStyle",
+          "label": "Arrow navigation style",
+          "description": "Default keeps the arrows of Navigation arrow style. The other options set the arrows instead (Manual and Manual and Auto); the dots and the pause button stay.",
+          "value": "default",
+          "options": [
+            {
+              "name": "Default",
+              "value": "default"
+            },
+            {
+              "name": "‹ › Overlay Circle Chevrons",
+              "value": "arrows-overlay-circle"
+            },
+            {
+              "name": "‹ • • • › Inline with Dots",
+              "value": "arrows-inline-dots"
+            },
+            {
+              "name": "← → Top-Right Header Arrows",
+              "value": "arrows-top-right"
+            },
+            {
+              "name": "❮ ❯ Outside Edge Bold Chevrons",
+              "value": "arrows-outside"
+            }
+          ],
+          "condition": {
+            "!==": [
+              {
+                "var": "carouselNavigation"
+              },
+              "auto"
+            ]
+          }
         },
         {
           "component": "text",
@@ -797,7 +939,9 @@
       "id": "gen-carousel",
       "components": [
         "hero",
-        "teaser"
+        "teaser",
+        "video",
+        "cards"
       ]
     }
   ]

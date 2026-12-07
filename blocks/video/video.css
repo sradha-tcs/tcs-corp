@@ -1,4 +1,8 @@
-/* Video (Block Collection based), site styles */
+/*
+ * Video (Block Collection based), site styles: a media block, edge to edge in full-width sections
+ * up to its Size; Rounded takes the design's image corners, the Play button the design's video
+ * card play button (Cards: 72px, 56px on mobile, on a translucent image overlay)
+ */
 .video {
   --video-aspect-ratio: 16 / 9;
   --video-radius: 0;
@@ -9,7 +13,7 @@
 }
 
 .video.video-rounded {
-  --video-radius: var(--radius-l);
+  --video-radius: var(--radius-image);
 }
 
 /* Size */
@@ -90,11 +94,20 @@
   object-fit: cover;
 }
 
-.video .video-placeholder .video-placeholder-play {
-  --color-bg-brand: #000;
+.video .video-placeholder button.video-placeholder-play {
+  --icon-button-size: 3.5rem;
 
   position: relative;
-  transform: scale(1.4);
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--overlay-image-strong) 72%, transparent);
+  color: var(--color-icon-on-brand);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.video .video-placeholder button.video-placeholder-play:is(:hover, :focus-visible) {
+  background-color: var(--overlay-image-strong);
+  color: var(--color-icon-on-brand);
+  transform: scale(1.06);
 }
 
 /* the poster stays until the video can play, then gives way to it */
@@ -108,6 +121,7 @@
   margin-top: var(--space-300);
   color: var(--color-text-secondary);
   font-size: var(--body-font-size-s);
+  line-height: var(--body-small-line-height);
 }
 
 .video .video-caption > :first-child {
@@ -139,4 +153,20 @@
 .modal .video-modal-player > .video-frame {
   position: absolute;
   inset: 0;
+}
+
+@media (width > 640px) {
+  .video .video-placeholder button.video-placeholder-play {
+    --icon-button-size: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video .video-placeholder button.video-placeholder-play {
+    transition: none;
+  }
+
+  .video .video-placeholder button.video-placeholder-play:is(:hover, :focus-visible) {
+    transform: none;
+  }
 }

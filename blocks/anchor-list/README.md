@@ -364,7 +364,7 @@ C = Current link CH 3: Outlook
 | Optional fields | Anchor Names (else the normalized title), Additional tab |
 | Dialog configuration | Sticky off (the default) |
 | Rendering | `nav.anchor-list-nav` > `ul.anchor-list-items` > `li` > `a.anchor-list-link`; scrolls away with the page |
-| Desktop / tablet / mobile | Centred row; 2.5rem link padding from 900px, 1.5rem below; sideways scrolling when the links don't fit |
+| Desktop / tablet / mobile | Centred row; 2.5rem link padding from 768px, 1.5rem below; sideways scrolling when the links don't fit |
 | Accessibility | Labelled `nav` landmark, `aria-current="location"`, focus moved to the target after a click |
 | Data layer | `cmp:click` per link |
 | Personalization and fallback | None; links to missing targets only mark themselves current |
@@ -392,8 +392,8 @@ B = Current link
 | When not to use | Pages with other fixed elements at the top (they aren't part of the scroll offset) |
 | Required fields | As Default, plus Sticky on |
 | Dialog configuration | Content tab › Sticky = on |
-| Rendering | Class `sticky` (background `--color-bg-default`); once its place scrolls up to the top (or to the bottom of a fixed header), the block gets `anchor-list-pinned` (`position: fixed`, full width, `z-index: 10`, the section's inline padding) and an inline `top`; the wrapper keeps the block's height (`min-height`) so the page doesn't jump. Released when scrolling back above its place. Not pinned in Universal Editor edit mode or while its section is still hidden |
-| Desktop / tablet / mobile | From 1200px the site header scrolls away, so the row pins at the very top; below 1200px the header is fixed (`blocks/tcs-header/tcs-header.css`) and the row pins directly below it |
+| Rendering | Class `sticky` (background `--color-bg-default`); once its place scrolls up to the top (or to the bottom of a fixed header), the block gets `anchor-list-pinned` (`position: fixed`, full width, `z-index: 10`, the page gutter at the sides, KB-D-087) and an inline `top`; the wrapper keeps the block's height (`min-height`) so the page doesn't jump. Released when scrolling back above its place. Not pinned in Universal Editor edit mode or while its section is still hidden |
+| Desktop / tablet / mobile | From 1024px the site header scrolls away, so the row pins at the very top; below 1024px the header is fixed (`blocks/tcs-header/tcs-header.css`) and the row pins directly below it |
 | Accessibility | As Default; clicked targets get a scroll margin so they aren't hidden under the row |
 | Data layer | As Default |
 | Personalization and fallback | None |
@@ -430,7 +430,7 @@ Scenario: chapter navigation of the "Global technology outlook 2026" report.
 Steps: set the four section Anchor names, add the Anchor List to the first section, add four Anchor Links, turn Sticky on, preview, publish.
 
 - **Expected output:** a centred row of four links; "CH 1: Overview" current at the top; scrolling into chapter 2 makes "CH 2: Findings" current; at the end of the page the last link is current.
-- **Responsive:** at 375px the links overflow and the row scrolls sideways to the current link; pinned below the fixed header up to 1199px, at the top from 1200px.
+- **Responsive:** at 375px the links overflow and the row scrolls sideways to the current link; pinned below the fixed header up to 1023px, at the top from 1024px.
 - **Accessibility:** a `nav` named "On this page"; Enter on a link moves focus to its chapter.
 - **Analytics / data layer:** the block is `anchor-list-1` (no Anchor ID); a click on "CH 2: Findings" pushes `cmp:click` with `dc:title` "CH 2: Findings" and `xdm:linkURL` ending in `#findings`.
 - **Personalization fallback:** none.
@@ -493,9 +493,11 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 900px | Links with 0.75rem × 1.5rem padding (`--space-300` / `--space-600`); the row overflows sideways when needed (hidden scrollbar) | No images | The row scrolls to centre the current link; a sticky row pins below the fixed site header |
-| 900px to 1199px | Link padding 0.75rem × 2.5rem (`--space-1000`) | No images | A sticky row pins below the fixed site header |
-| 1200px and wider | As from 900px; centred row as wide as its links | No images | The site header isn't fixed (`blocks/tcs-header/tcs-header.css`), so a sticky row pins at the top of the screen |
+| Below 768px | Links with 0.75rem × 1.5rem padding (`--space-300` / `--space-600`); the row overflows sideways when needed (hidden scrollbar) | No images | The row scrolls to centre the current link; a sticky row pins below the fixed site header |
+| 768px to 1023px | Link padding 0.75rem × 2.5rem (`--space-1000`) | No images | A sticky row pins below the fixed site header |
+| 1024px and wider | As from 768px; centred row as wide as its links | No images | The site header isn't fixed (`blocks/tcs-header/tcs-header.css`), so a sticky row pins at the top of the screen |
+
+In a full-width section the row keeps the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page), and so does the pinned row at every width (KB-D-087); in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter. The current link's 3px brand underline is `--border-width-300`.
 
 ## For Developers
 
@@ -524,7 +526,7 @@ blocks/anchor-list/
 <!-- END GENERATED: files -->
 
 - **JavaScript (`anchor-list.js`):** reads the properties (`readProperties`), the Links multifield (`readAnchors`) and the Anchor Link items (`itemRows(block, ['anchor-list-item'], KEY_VALUE_ITEM)`, `readAnchorRows` with `ITEM_LAYOUT = [null, 'label', 'anchorName']`), builds the navigation, handles clicks, the current link and Sticky pinning (`pinWhenScrolled`).
-- **CSS (`anchor-list.css`):** the row (`overflow-x: auto`, hidden scrollbar), link states, the `sticky` background and `anchor-list-pinned`; one breakpoint (900px).
+- **CSS (`anchor-list.css`):** the row (`overflow-x: auto`, hidden scrollbar), link states, the `sticky` background and `anchor-list-pinned`; one breakpoint (768px).
 - **Input DOM (what AEM delivers):** key-value rows (`sticky | true`, `anchors | …`) and, after them, one row per Anchor Link with three cells: the empty cell of its Link dialog tab, Link Title, Anchor Name.
 
 ```html
@@ -618,7 +620,7 @@ graph LR
 | ANCHOR-LIST-QA-02 | Click | Click CH 2: Findings | Scrolls to `#findings` with the heading visible; hash updated without a new history entry; focus on the section |
 | ANCHOR-LIST-QA-03 | Scroll highlight | Scroll through the chapters | Current link follows; last link current at the page end |
 | ANCHOR-LIST-QA-04 | Hash on load | Open the page at `#outlook` | CH 3: Outlook current |
-| ANCHOR-LIST-QA-05 | Sticky | Sticky on, Preview mode | Pins at the top from 1200px, below the header below 1200px; no jump; released above its place |
+| ANCHOR-LIST-QA-05 | Sticky | Sticky on, Preview mode | Pins at the top from 1024px, below the header below 1024px; no jump; released above its place |
 | ANCHOR-LIST-QA-06 | Sticky in edit mode | Sticky on, edit mode | Not pinned |
 | ANCHOR-LIST-QA-07 | Missing target | Anchor Name without a matching id | The link only becomes current |
 | ANCHOR-LIST-QA-08 | Empty Anchor Name | Link Title "CH 1: Overview", no Anchor Name | `href="#ch-1-overview"` |
@@ -698,8 +700,10 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Type aligned with the design's styles (KB-D-087 type follow-up): links on the Body small line height and tracking | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.10 | Anchor List links are Anchor Link items added with Add, instead of the composite multifield | docs/handover revision history | 17 October 2026 |
 | Handover 2.13 | The sticky Anchor List no longer pins while its section is hidden (layout shift 0.35 → 0.006 on article pages with a chapter list) | docs/handover revision history | 17 October 2026 |
 | Handover 2.17 | Item children in the Anchor List field specification | docs/handover revision history | 18 October 2026 |
 | — | A malformed URL fragment no longer breaks the block (safeDecode) | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
+| — | Page gutter in full-width sections and on the pinned row (was the section's inline padding, 0 in full-width sections); border and focus ring widths as tokens | KB-D-087 | 1 December 2026 |

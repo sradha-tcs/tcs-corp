@@ -15,7 +15,7 @@ The Hero is the large, full-width opening banner of a page: an image or a Lottie
 
 **Business purpose.** Give key landing pages a brand-consistent first impression: one headline, supporting imagery or motion, and one or more CTAs that route visitors to the next step. As the first block of a page the Hero image is usually the Largest Contentful Paint (LCP) element, so `hero.js` loads it first.
 
-**User experience.** Visitors see a banner at least 35rem high (40rem from 600px, 53.125rem from 900px) with the media behind an overlay and the content block on top. A Lottie animation loops behind the content with a pause / play button in the bottom-right corner. CTAs are pill buttons (Primary, Secondary) or text links with an arrow (Default).
+**User experience.** Visitors see a banner 46.875rem (750px) high, 56.25rem (900px) from 1024px (KB-D-087), with the media behind an overlay and the content block on top. A Lottie animation loops behind the content with a pause / play button in the bottom-right corner. CTAs are pill buttons (Primary, Secondary) or text links with an arrow (Default). With Hero Variation **Image strip** the banner is 17.5rem (280px) high on mobile and 22.5rem (360px) from 641px, with the media and the title only; **Minimal text** is the same banner without media (only its BG Color), with the content type above the title.
 
 **Templates / page types.** Any page. On Page Type `home` the Home template (`templates/home/home.css`) makes the opening Hero fill the first screen and keeps its content clear of the header Conversation Canvas row. On `article`, `blog` and `press-release` pages the template adds a [Page Header](../page-header/README.md), which holds the page's H1.
 
@@ -36,6 +36,8 @@ The Hero is the large, full-width opening banner of a page: an image or a Lottie
 - An annual report banner whose chart illustration must be shown whole (Hero View Contained image).
 - A brand statement on a navy or black overlay with white text.
 - A "Discover our story" banner whose CTA scrolls to a section of the same page (down arrow).
+- A slim page-title banner: an image strip (Hero Variation Image strip) with the title only.
+- A text-only page-title banner: the content type and the title on a BG Color (Hero Variation Minimal text), e.g. a Careers page.
 
 ## Visual Reference
 
@@ -198,9 +200,9 @@ D = Hero Media Path
 E = Hero Image alt text
 F = Hero View
 G = Eyebrow
-H = Title
-I = Title heading level
-J = Description
+H = Content type
+I = Published date
+J = Reading time (minutes)
 ```
 
 ```text
@@ -213,14 +215,16 @@ Purpose:
 The Style tab of the Hero properties in Universal Editor, with the fields of the table "Style tab — Hero" in Authorable Fields below.
 
 Annotations:
-A = Vertical Alignment
-B = Horizontal Alignment
-C = Text Alignment
-D = BG Color
-E = Icon color
-F = Eyebrow color
-G = Title color
-H = Description color
+A = Hero Variation
+B = Layout
+C = Timing Alignment
+D = Title Font (Desktop)
+E = Title Font (Tablet)
+F = Title Font (Mobile)
+G = Title weight
+H = Description Font
+I = Description Font weight
+J = Vertical Alignment
 ```
 
 ```text
@@ -358,7 +362,7 @@ File name:
 hero-align-left-mobile.png
 
 Purpose:
-Horizontal Alignment Left below 900px: the content block takes the full width (the 47.5rem limit applies from 900px).
+Horizontal Alignment Left on a narrow screen: the content block takes the full width inside the page gutter (it is at most 47.5rem wide).
 
 Annotations:
 A = Content block at full width
@@ -367,10 +371,10 @@ B = Left-aligned text and CTAs
 
 ## For Content Authors
 
-1. **Add the block.** In Universal Editor select a Section, a Columns Container column, a Gen Carousel or a Tabs Container in the content tree, choose **Add (+)** and pick **Hero**. A new Hero stores Vertical Alignment Middle, Horizontal Alignment Center, Text Alignment Center align and Title heading level H1.
+1. **Add the block.** In Universal Editor select a Section, a Columns Container column, a Gen Carousel or a Tabs Container in the content tree, choose **Add (+)** and pick **Hero**. A new Hero stores Vertical Alignment Middle, Horizontal Alignment Center, Text Alignment Center align and Title heading level H1 (the title is an h1; its size is Display 2 until a Title size is chosen).
 2. **Open its properties.** Select the Hero in the content tree; the properties panel shows the **Content**, **Style** and **Additional** tabs.
-3. **Enter content (Content tab).** Choose a **Hero Media Path** and enter its **Hero Image alt text** (leave the alt empty only for a decorative image). Enter the **Eyebrow**, **Title** and **Description**; set **Title heading level** to H1 for the page's main Hero, H2 for any other. Add an **Icon** (with **Icon Image Alt Text**) only if the design needs it.
-4. **Select variations.** For an animation set **Hero Image type** to Lotto and choose a Lottie `.json` file as the Hero Media Path. For a background video set **Hero Image type** to Video and choose an MP4 or WebM file from the DAM as the Hero Media Path (publish the video with the page). For an illustration that must be shown whole set **Hero View** to Contained image. On the **Style** tab choose **Vertical Alignment**, **Horizontal Alignment**, **Text Alignment** and **BG Color**.
+3. **Enter content (Content tab).** Choose a **Hero Media Path** and enter its **Hero Image alt text** (leave the alt empty only for a decorative image). Enter the **Eyebrow**, **Title** and **Description**; choose a **Title size** (Display 1 to 3, H1 to H5 from the site's type scale; Display 2 when none is chosen). Display 1 to 3 and H1 make the title the page's main heading (an h1, a level 2 heading when the page already has one above it), H2 to H5 a heading of that level. (Article and case study keeps **Title heading level**, H1 or H2, and its own Title Font fields.) Add an **Icon** (with **Icon Image Alt Text**) only if the design needs it.
+4. **Select variations.** For an animation set **Hero Image type** to Lotto and choose a Lottie `.json` file as the Hero Media Path. For a background video set **Hero Image type** to Video and choose an MP4 or WebM file from the DAM as the Hero Media Path (publish the video with the page). For an illustration that must be shown whole set **Hero View** to Contained image. On the **Style** tab choose **Vertical Alignment**, **Horizontal Alignment**, **Text Alignment** and **BG Color**. For a shorter banner with the image and the title only, set **Hero Variation** (Style tab) to Image strip: the Icon, Eyebrow, Description and CTA List fields and the Icon, Eyebrow and Description colors are then hidden, and the banner is 360px high (280px on mobile). For the same banner without an image, set it to **Minimal text**: only **Content type** (used when the page's metadata has none), **Title** and **Title size** stay on the Content tab, and the BG Color gives the background.
 5. **Add CTAs.** Select the Hero, choose **Add (+)** and pick **CTA**. Fill **CTA Link** (required) and **CTA Title**; choose **CTA view** (Default text link, Primary, Secondary), **CTA Arrow** (Auto, Right, Down) and **CTA Link Type** (Open in New Window only when needed). Reorder CTAs by dragging them in the content tree; the page shows them in that order.
 6. **Additional tab.** Set an Anchor ID, Hide block, animations or spacing only when needed (see [Authorable Fields](#authorable-fields)).
 7. **Preview.** Switch Universal Editor to Preview (animations play only there) or open the page on aem.page; check desktop, tablet and mobile widths.
@@ -393,17 +397,21 @@ Stored on a new component (definition template): `classes_alignment` = `"align-m
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Icon | `content_icon` | reference | No | — | — | — | /content/dam/tcs-corp/block-library/images/square-sample-3.jpg |
-| Icon Image Alt Text | `content_iconAlt` | text | No | — | — | Leave empty if the icon is decorative. Delivered with `content_icon` (field collapse). | — |
-| Hero Image type | `classes_media` | select | No | "" | Default (""), Lotto (`lottie`), Video (`media-video`) | Default: the Hero Media Path is an image. Lotto: it is a Lottie animation file (.json), played as the hero background. Video: it is a video file (MP4 or WebM), played muted and looping as the hero background. Delivered as a block class. | lottie |
-| Hero Media Path | `image` | reference | No | — | — | Default: an image. Lotto: a Lottie animation file (.json). Video: a video file (MP4 or WebM, published with the page). | /content/dam/tcs-corp/block-library/images/wide-sample.jpg |
-| Hero Image alt text | `imageAlt` | text | No | — | — | Leave empty if the image, animation or video is decorative. Delivered with `image` (field collapse). | Consultants reviewing a transformation roadmap |
-| Hero View | `classes` | select | No | "" | Default (""), Contained image (`media-contained`) | Default: the image fills the hero behind the content. Contained image: the image (e.g. an illustration) is shown whole, centered behind the content. | media-contained |
-| Eyebrow | `content_eyebrow` | text | No | — | — | — | Enterprise AI |
+| Icon | `content_icon` | reference | No | — | — | Shown when `classes_variation` is not `variation-image-strip` and `classes_variation` is not `variation-article-case-study` and `classes_variation` is not `variation-minimal-text`. | /content/dam/tcs-corp/block-library/images/square-sample-3.jpg |
+| Icon Image Alt Text | `content_iconAlt` | text | No | — | — | Leave empty if the icon is decorative. Shown when `classes_variation` is not `variation-image-strip` and `classes_variation` is not `variation-article-case-study` and `classes_variation` is not `variation-minimal-text`. Delivered with `content_icon` (field collapse). | — |
+| Hero Image type | `classes_media` | select | No | "" | Default (""), Lotto (`lottie`), Video (`media-video`) | Default: the Hero Media Path is an image. Lotto: it is a Lottie animation file (.json), played as the hero background. Video: it is a video file (MP4 or WebM), played muted and looping as the hero background. Shown when `classes_variation` is not `variation-article-case-study` and `classes_variation` is not `variation-minimal-text`. Delivered as a block class. | lottie |
+| Hero Media Path | `image` | reference | No | — | — | Default: an image. Lotto: a Lottie animation file (.json). Video: a video file (MP4 or WebM, published with the page). Shown when `classes_variation` is not `variation-article-case-study` and `classes_variation` is not `variation-minimal-text`. | /content/dam/tcs-corp/block-library/images/wide-sample.jpg |
+| Hero Image alt text | `imageAlt` | text | No | — | — | Leave empty if the image, animation or video is decorative. Shown when `classes_variation` is not `variation-article-case-study` and `classes_variation` is not `variation-minimal-text`. Delivered with `image` (field collapse). | Consultants reviewing a transformation roadmap |
+| Hero View | `classes` | select | No | "" | Default (""), Contained image (`media-contained`) | Default: the image fills the hero behind the content. Contained image: the image (e.g. an illustration) is shown whole, centered behind the content. Shown when `classes_variation` is not `variation-article-case-study` and `classes_variation` is not `variation-minimal-text`. | media-contained |
+| Eyebrow | `content_eyebrow` | text | No | — | — | Shown when `classes_variation` is not `variation-image-strip` and `classes_variation` is not `variation-article-case-study` and `classes_variation` is not `variation-minimal-text`. | Enterprise AI |
+| Content type | `content_contentLabel` | text | No | — | — | The content type (e.g. Case study, Careers): in the meta row (Article and case study) or above the title (Minimal text). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply. Shown when `classes_variation` is `variation-article-case-study` or `classes_variation` is `variation-minimal-text`. | — |
+| Published date | `content_publishDate` | date-time | No | — | — | Used only when the page's metadata has no publish date (the publish-date column of the metadata sheet). Shown when `classes_variation` is `variation-article-case-study`. | — |
+| Reading time (minutes) | `content_readingTime` | text | No | — | — | A number of minutes, e.g. 15. Used only when the page's metadata has no reading time (the reading-time column of the metadata sheet). Shown when `classes_variation` is `variation-article-case-study`. | — |
 | Title | `content_title` | text | No | — | — | — | Building on belief |
-| Title heading level | `content_titleType` | select | No | `h1` | H1 (`h1`), H2 (`h2`) | Use H1 for the first hero of a page, H2 for the others. Delivered with `content_title` (field collapse). | h1 |
-| Description | `content_description` | richtext | No | "" | — | — | — |
-| CTA List | `ctas` | container (multiple) | No | — | — | CTAs authored before CTA items. Add CTAs to the hero with Add (CTA) instead. | — |
+| Title heading level | `content_titleType` | select | No | `h1` | H1 (`h1`), H2 (`h2`) | Use H1 for the first hero of a page, H2 for the others. Shown when `classes_variation` is `variation-article-case-study`. Delivered with `content_title` (field collapse). | h1 |
+| Title size | `classes_titlesize` | select | No | "" | Display 1 (`title-size-display-1`), Display 2 (default) (""), Display 3 (`title-size-display-3`), H1 (`title-size-heading-1`), H2 (`title-size-heading-2`), H3 (`title-size-heading-3`), H4 (`title-size-heading-4`), H5 (`title-size-heading-5`) | The title's size from the site's type styles (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Shown when `classes_variation` is not `variation-article-case-study`. Delivered as a block class. | — |
+| Description | `content_description` | richtext | No | "" | — | Shown when `classes_variation` is not `variation-image-strip` and `classes_variation` is not `variation-minimal-text`. | — |
+| CTA List | `ctas` | container (multiple) | No | — | — | CTAs authored before CTA items. Add CTAs to the hero with Add (CTA) instead. Shown when `classes_variation` is not `variation-image-strip` and `classes_variation` is not `variation-minimal-text`. | — |
 | CTA List › CTA Title | `ctaText` | text | No | — | — | — | — |
 | CTA List › CTA Text color | `ctaTextColor` | select | No | `cta-text-black` | Default (Black) (`cta-text-black`), White (`cta-text-white`) | Text Color of CTA | — |
 | CTA List › CTA Link | `cta` | aem-content | No | — | — | — | — |
@@ -419,14 +427,23 @@ Stored on a new component (definition template): `classes_alignment` = `"align-m
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Vertical Alignment | `classes_alignment` | select | No | `align-middle` | Top (`align-top`), Middle (`align-middle`), Bottom (`align-bottom`) | Position of the content block: top, middle or bottom of the hero. Delivered as a block class. | align-top |
-| Horizontal Alignment | `classes_horizontal` | select | No | `align-center` | Left (`align-left`), Center (`align-center`), Right (`align-right`) | Position of the content block: left, center or right of the hero (on desktop). Delivered as a block class. | align-left |
-| Text Alignment | `classes_textAlignment` | select | No | `text-center` | Left align (`text-left`), Center align (`text-center`), Right align (`text-right`) | Alignment of the icon, text and CTAs inside the content block. Delivered as a block class. | text-left |
-| BG Color | `classes_background` | select | No | "" | Default (""), Light, no overlay (`bg-light`), Dark blue (`bg-dark`), Dark blue (subtle) (`bg-dark-subtle`), Black (`bg-black`), Charcoal Black 80 (cool charcoal) (`bg-charcoal-80`), Midnight Navy 60 (`bg-navy-60`), Charcoal Black 40 (deep charcoal) (`bg-charcoal-40`), Brand blue (#216AC3) (`bg-brand`) | Default: light, the image under a white overlay. Light, no overlay: the image as is (e.g. a light gradient) with dark text. The dark options put white text over a navy, black or charcoal overlay. Delivered as a block class. | bg-dark |
-| Icon color | `classes_iconcolor` | select | No | "" | Default (as authored) (""), Black (`icon-black`), White (`icon-white`), Blue (`icon-blue`), Pale blue (`icon-pale-blue`) | Colour of the icon above the title, for a single-colour SVG icon. Default keeps the icon as authored. Delivered as a block class. | — |
-| Eyebrow color | `classes_eyebrowcolor` | select | No | "" | Default (white) (""), Royal blue (`eyebrow-royal-blue`), Soft sky blue (`eyebrow-sky-blue`) | Colour of the eyebrow above the title. Delivered as a block class. | — |
-| Title color | `classes_titlecolor` | select | No | "" | Default (""), Black (`title-black`), White (`title-white`) | Colour of the title. Default: as the BG Color sets it (black on Default and Light, white on the dark options). Delivered as a block class. | — |
-| Description color | `classes_descriptioncolor` | select | No | "" | Default (""), Black (`description-black`), White (`description-white`) | Colour of the description. Default: as the BG Color sets it (black on Default and Light, white on the dark options). Delivered as a block class. | — |
+| Hero Variation | `classes_variation` | select | No | "" | Default (""), Image strip (`variation-image-strip`), Article and case study (`variation-article-case-study`), Minimal text (`variation-minimal-text`) | Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: the Page Header's layouts and styles with this hero's Title, Description and CTAs; the eyebrow, tags, date, reading time, author and featured image come from the page's metadata, as in the Page Header. Delivered as a block class. | — |
+| Layout | `classes_layout` | select | No | "" | Default (from the Page Type) (""), Landing (with the featured image) (`layout-landing`), Secondary (title left, text right) (`layout-secondary`), Article (meta row, author) (`layout-article`), Display (large title) (`layout-display`), Default (Only CTA Alignment Left) (`layout-cta-alignment-left`) | The Page Header layout. The title, description and CTAs are this hero's (Content tab); the eyebrow, tags, date, reading time, author and featured image come from the page's metadata. Shown when `classes_variation` is `variation-article-case-study`. Delivered as a block class. | — |
+| Timing Alignment | `classes_timingalignment` | select | No | `timing-right` | Left (`timing-left`), Right (`timing-right`) | Place the published date and reading time next to the tags (Left) or next to the action buttons (Right) in layouts with an article metadata row. Shown when `classes_variation` is `variation-article-case-study`. Delivered as a block class. | — |
+| Title Font (Desktop) | `classes_titlefontdesktop` | select | No | `title-desktop-h2` | H1 (64px) (`title-desktop-h1`), H2 (48px) (`title-desktop-h2`), H3 (40px) (`title-desktop-h3`), H4 (28px) (`title-desktop-h4`), H5 (24px) (`title-desktop-h5`), H6 (20px) (`title-desktop-h6`) | The title's size on desktop, as a heading of that level; the title keeps its Title heading level. Shown when `classes_variation` is `variation-article-case-study`. Delivered as a block class. | — |
+| Title Font (Tablet) | `classes_titlefonttablet` | select | No | `title-tablet-h2` | H1 (40px) (`title-tablet-h1`), H2 (32px) (`title-tablet-h2`), H3 (28px) (`title-tablet-h3`), H4 (24px) (`title-tablet-h4`), H5 (18px) (`title-tablet-h5`), H6 (16px) (`title-tablet-h6`) | The title's size on tablet, as a heading of that level; the title keeps its Title heading level. Shown when `classes_variation` is `variation-article-case-study`. Delivered as a block class. | — |
+| Title Font (Mobile) | `classes_titlefontmobile` | select | No | `title-mobile-h2` | H1 (40px) (`title-mobile-h1`), H2 (32px) (`title-mobile-h2`), H3 (28px) (`title-mobile-h3`), H4 (24px) (`title-mobile-h4`), H5 (18px) (`title-mobile-h5`), H6 (16px) (`title-mobile-h6`) | The title's size on mobile, as a heading of that level; the title keeps its Title heading level. Shown when `classes_variation` is `variation-article-case-study`. Delivered as a block class. | — |
+| Title weight | `classes_titleweight` | select | No | "" | Layout default (""), Light (300) (`pageheader-title-light`), Regular (400) (`pageheader-title-regular`), Medium (500) (`pageheader-title-medium`), Semibold (600) (`pageheader-title-semibold`), Bold (700) (`pageheader-title-bold`) | Shown when `classes_variation` is `variation-article-case-study`. Delivered as a block class. | — |
+| Description Font | `classes_descriptionfont` | select | No | "" | Default Font (""), 1rem (16px) (`text-16px`), 1.125rem (18px) (`text-18px`), 1.25rem (20px) (`text-20px`), 1.5rem (24px) (`text-24px`), 2rem (32px) (`text-32px`), 2.5rem (40px) (`text-40px`) | Shown when `classes_variation` is `variation-article-case-study`. Delivered as a block class. | — |
+| Description Font weight | `classes_descriptionweight` | select | No | "" | Layout default (""), Light (300) (`pageheader-description-light`), Regular (400) (`pageheader-description-regular`), Medium (500) (`pageheader-description-medium`), Semibold (600) (`pageheader-description-semibold`), Bold (700) (`pageheader-description-bold`) | Shown when `classes_variation` is `variation-article-case-study`. Delivered as a block class. | — |
+| Vertical Alignment | `classes_alignment` | select | No | `align-middle` | Top (`align-top`), Middle (`align-middle`), Bottom (`align-bottom`) | Position of the content block: top, middle or bottom of the hero. Shown when `classes_variation` is not `variation-article-case-study`. Delivered as a block class. | align-top |
+| Horizontal Alignment | `classes_horizontal` | select | No | `align-center` | Left (`align-left`), Center (`align-center`), Right (`align-right`) | Position of the content block: left, center or right of the hero (on desktop). Shown when `classes_variation` is not `variation-article-case-study`. Delivered as a block class. | align-left |
+| Text Alignment | `classes_textAlignment` | select | No | `text-center` | Left align (`text-left`), Center align (`text-center`), Right align (`text-right`) | Alignment of the icon, text and CTAs inside the content block. Shown when `classes_variation` is not `variation-article-case-study`. Delivered as a block class. | text-left |
+| BG Color | `classes_background` | select | No | "" | Default (""), Light, no overlay (`bg-light`), Dark blue (`bg-dark`), Dark blue (subtle) (`bg-dark-subtle`), Black (`bg-black`), Charcoal Black 80 (cool charcoal) (`bg-charcoal-80`), Midnight Navy 60 (`bg-navy-60`), Charcoal Black 40 (deep charcoal) (`bg-charcoal-40`), Brand blue (#216AC3) (`bg-brand`) | Default: light, the image under a white overlay. Light, no overlay: the image as is (e.g. a light gradient) with dark text. The dark options put white text over a navy, black or charcoal overlay. Shown when `classes_variation` is not `variation-article-case-study`. Delivered as a block class. | bg-dark |
+| Icon color | `classes_iconcolor` | select | No | "" | Default (as authored) (""), Black (`icon-black`), White (`icon-white`), Blue (`icon-blue`), Pale blue (`icon-pale-blue`) | Colour of the icon above the title, for a single-colour SVG icon. Default keeps the icon as authored. Shown when `classes_variation` is not `variation-image-strip` and `classes_variation` is not `variation-article-case-study` and `classes_variation` is not `variation-minimal-text`. Delivered as a block class. | — |
+| Eyebrow color | `classes_eyebrowcolor` | select | No | "" | Default (white) (""), Royal blue (`eyebrow-royal-blue`), Soft sky blue (`eyebrow-sky-blue`) | Colour of the eyebrow above the title. Shown when `classes_variation` is not `variation-image-strip` and `classes_variation` is not `variation-article-case-study` and `classes_variation` is not `variation-minimal-text`. Delivered as a block class. | — |
+| Title color | `classes_titlecolor` | select | No | "" | Default (""), Black (`title-black`), White (`title-white`) | Colour of the title. Default: as the BG Color sets it (black on Default and Light, white on the dark options). Shown when `classes_variation` is not `variation-article-case-study`. Delivered as a block class. | — |
+| Description color | `classes_descriptioncolor` | select | No | "" | Default (""), Black (`description-black`), White (`description-white`) | Colour of the description. Default: as the BG Color sets it (black on Default and Light, white on the dark options). Shown when `classes_variation` is not `variation-image-strip` and `classes_variation` is not `variation-article-case-study` and `classes_variation` is not `variation-minimal-text`. Delivered as a block class. | — |
 
 #### Additional tab — Hero
 
@@ -437,7 +454,7 @@ Stored on a new component (definition template): `classes_alignment` = `"align-m
 | Animation Type | `classes_animation` | select | No | "" | None (""), Fade in (`motion-fade-in`), Fade up (`motion-fade-up`), Fade down (`motion-fade-down`), Fade left (`motion-fade-left`), Fade right (`motion-fade-right`), Slide up (`motion-slide-up`), Slide down (`motion-slide-down`), Slide left (`motion-slide-left`), Slide right (`motion-slide-right`), Scale in (`motion-scale-in`) | How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion. Delivered as a block class. | motion-fade-in |
 | Motion Speed | `classes_animationspeed` | select | No | "" | Medium (""), Fast (`motion-fast`), Slow (`motion-slow`) | How fast the block's animations run (Animation Type 0.3 / 0.6 / 0.9 s; the Background animation takes 1.5 times as long). Shown when (`classes_animation` is set and `classes_animation` is not empty) or (`classes_bganimation` is set and `classes_bganimation` is not empty). Delivered as a block class. | motion-slow |
 | Animation Trigger | `classes_animationtrigger` | select | No | "" | On Scroll / Viewport Entry (""), On Page Load (`motion-on-load`) | When the block's animations run. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page. Shown when (`classes_animation` is set and `classes_animation` is not empty) or (`classes_bganimation` is set and `classes_bganimation` is not empty). Delivered as a block class. | motion-on-load |
-| Background animation | `classes_bganimation` | select | No | "" | None (""), Fade in (`bg-motion-fade-in`), Reveal from the centre (`bg-motion-reveal`), Wipe left to right (`bg-motion-wipe-right`), Wipe right to left (`bg-motion-wipe-left`), Wipe bottom to top (`bg-motion-wipe-up`), Scale reveal (`bg-motion-scale`) | How the block's background (its colour, image or overlay as set in the block) appears. It doesn't animate the content: see Animation Type. Motion Speed and Animation Trigger apply to it too. Not played in the editor or when the visitor prefers reduced motion. Delivered as a block class. | bg-motion-scale |
+| Background animation | `classes_bganimation` | select | No | "" | None (""), Fade in (`bg-motion-fade-in`), Reveal from the centre (`bg-motion-reveal`), Wipe left to right (`bg-motion-wipe-right`), Wipe right to left (`bg-motion-wipe-left`), Wipe bottom to top (`bg-motion-wipe-up`), Scale reveal (`bg-motion-scale`) | How the block's background (its colour, image or overlay as set in the block) appears. It doesn't animate the content: see Animation Type. Motion Speed and Animation Trigger apply to it too. Not played in the editor or when the visitor prefers reduced motion. Shown when `classes_variation` is not `variation-article-case-study`. Delivered as a block class. | bg-motion-scale |
 | Padding left | `classes_paddingleft` | select | No | "" | Default (""), 0 (none) (`pl-0`), 0.25rem (space-100) (`pl-100`), 0.5rem (space-200) (`pl-200`), 0.75rem (space-300) (`pl-300`), 1rem (space-400) (`pl-400`), 1.25rem (space-500) (`pl-500`), 1.5rem (space-600) (`pl-600`), 2rem (space-800) (`pl-800`), 2.5rem (space-1000) (`pl-1000`), 3rem (space-1200) (`pl-1200`), 4rem (space-1600) (`pl-1600`), 5rem (space-2000) (`pl-2000`), 6rem (space-2400) (`pl-2400`), 7.5rem (space-3000) (`pl-3000`) | Delivered as a block class. | — |
 | Padding right | `classes_paddingright` | select | No | "" | Default (""), 0 (none) (`pr-0`), 0.25rem (space-100) (`pr-100`), 0.5rem (space-200) (`pr-200`), 0.75rem (space-300) (`pr-300`), 1rem (space-400) (`pr-400`), 1.25rem (space-500) (`pr-500`), 1.5rem (space-600) (`pr-600`), 2rem (space-800) (`pr-800`), 2.5rem (space-1000) (`pr-1000`), 3rem (space-1200) (`pr-1200`), 4rem (space-1600) (`pr-1600`), 5rem (space-2000) (`pr-2000`), 6rem (space-2400) (`pr-2400`), 7.5rem (space-3000) (`pr-3000`) | Delivered as a block class. | — |
 | Padding top | `classes_paddingtop` | select | No | "" | Default (""), 0 (none) (`pt-0`), 0.25rem (space-100) (`pt-100`), 0.5rem (space-200) (`pt-200`), 0.75rem (space-300) (`pt-300`), 1rem (space-400) (`pt-400`), 1.25rem (space-500) (`pt-500`), 1.5rem (space-600) (`pt-600`), 2rem (space-800) (`pt-800`), 2.5rem (space-1000) (`pt-1000`), 3rem (space-1200) (`pt-1200`), 4rem (space-1600) (`pt-1600`), 5rem (space-2000) (`pt-2000`), 6rem (space-2400) (`pt-2400`), 7.5rem (space-3000) (`pt-3000`) | Delivered as a block class. | — |
@@ -465,14 +482,15 @@ Model `hero-cta`; template name "CTA" (the block class AEM renders).
 
 Notes on the significant fields (the tables above list every field, default and allowed value):
 
+- **Hero Variation.** Default is the hero as described below. Image strip (`variation-image-strip`) keeps the full width and every other behaviour (media, Hero View, Title, alignments, BG Color, Title color, Additional tab) and changes only the height (360px / 22.5rem on desktop and tablet, 280px / 17.5rem on mobile, with smaller block padding) and the fields: Icon, Icon Image Alt Text, Eyebrow, Description, CTA List, Icon color, Eyebrow color and Description color are hidden by a model `condition` and ignored by `hero.js` (also CTA items added with Add, and values authored before the variation was chosen: they stay in the content and show again with Default). The filter can't depend on the variation, so Add (CTA) is still offered, but its CTAs aren't rendered.
 - **Hero Media Path / Hero Image type.** With Default the reference renders as a `<picture>` covering the banner (`object-fit: cover`). With Lotto and a `.json` link the Lottie player renders an SVG animation instead (`createAnimation`, class `hero-animation`). With Video and a video file link (`.mp4`, `.webm`, `.ogv`, `.mov`, `.m4v`; `isVideoFile`) a muted, looping background `<video class="hero-video">` renders instead (`createBackgroundVideo`). With Lotto or Video and an image, the image is shown; with Default and a `.json` or video link, no media is rendered.
 - **Hero Image alt text.** Becomes the image's `alt`. For a Lottie file AEM delivers the alt as the link text; `animationLabel` (`utils/media.js`) reads it and the animation gets `role="img"` and `aria-label`; without an alt it is `aria-hidden="true"`.
-- **Icon / Icon Image Alt Text.** The first stand-alone picture before the title becomes `div.hero-icon` (`--icon-size-l`, 3rem from 900px); further pictures go to the description.
+- **Icon / Icon Image Alt Text.** The first stand-alone picture before the title becomes `div.hero-icon` (`--icon-size-l`, 2.5rem; 3rem from 641px, KB-D-087); further pictures go to the description.
 - **Eyebrow.** Rendered as `p.hero-eyebrow` only when there is a Title; without a Title every text element goes to the description.
-- **Title / Title heading level.** The heading level collapses into the title (AEM delivers an `h1` or `h2`); it becomes `.hero-title`. Accessibility and SEO: one H1 per page.
+- **Title / Title size.** Title size (`classes_titlesize`, a block class `title-size-<style>`) names a type style of `styles/styles.css`: Display 1 `title-size-display-1`, Display 2 (the default, no class), Display 3 `title-size-display-3`, H1 to H5 `title-size-heading-1` … `title-size-heading-5`. `hero.js` `sizeTitle` reads the style from the class (`TITLE_SIZE`) and sets `--hero-title-font-size: var(--<style>-size)` and `--hero-title-line-height: var(--<style>-line-height)` on the block (e.g. `--display-1-size`, 52 / 64 / 80 / 96px; `--heading-3-size`), which the one `.hero .hero-title` rule in `hero.css` reads; without a size they are Display 2 (`--display-font-size-2`, 43 / 48 / 56 / 64px, which the Home template can shrink on short screens). So another style of styles.css is offered by adding a dialog option only (`test/hero/hero-title.test.mjs` checks every option has its tokens). Only the size and line height are taken: weight regular, no tracking, as the design's hero title. `sizeTitle` also sets the heading element: a Display style or H1 an `h1`, H2 to H5 an `h2` to `h5`; an `h1` already in `main` before the Hero makes it an `h2` (one H1 per page). Without a Title size the title keeps the element AEM delivers from the hidden Title heading level (`content_titleType`, collapsed into the title: `h1` for new Heroes, `h1` or `h2` for Heroes authored before), with the same one-H1 rule. The title becomes `.hero-title`. Article and case study shows Title heading level instead and ignores Title size.
 - **Description.** Rich text in `div.hero-description` (omitted when empty).
 - **CTA (item) fields.** CTA view Primary / Secondary render `a.button.primary` / `a.button.secondary`; Default renders `a.button.tertiary` (text with an arrow). CTA Arrow Down, or Auto with a link starting with `#`, adds `hero-cta-down` (down arrow). Open in New Window sets `target="_blank"`, `rel="noopener noreferrer"` and appends the visually hidden placeholder text `opensInNewTab` ("(opens in a new tab)"). A CTA without a link isn't rendered (in Universal Editor it is a dashed placeholder).
-- **BG Color.** Default: white overlay at 80 %. Light, no overlay: the image as is. Dark blue: navy overlay at 80 %; Dark blue (subtle): 60 %; Black: black at 80 %; the dark options switch the title to white, the description to 50 % white (85 % on Dark blue (subtle)), the eyebrow to `--brand-300` (white on Dark blue (subtle)) and Secondary / Default CTAs to white. Without media no overlay is drawn.
+- **BG Color.** Default: white overlay at 80 %. Light, no overlay: the image as is. Dark blue: navy overlay at 80 %; Dark blue (subtle): 60 %; Black: black at 80 %; the dark options switch the title to white, the description to 86 % white (`--color-text-on-brand-secondary`, the design's `--color-on-brand-secondary`, KB-D-087) and Secondary / Default CTAs to white; the eyebrow is white on every BG Color unless an Eyebrow color is chosen. Without media no overlay is drawn.
 - **Alignments.** Vertical and Horizontal Alignment position the content block (nine positions); Text Alignment aligns the icon, text and CTAs inside it. Heroes authored before Text Alignment existed follow their Horizontal Alignment.
 - **Data-layer impact.** None of the fields changes the data-layer entry except the Title (its text is the component's `dc:title`) and Anchor ID (the component id).
 - **Legacy mapping.** CTAs authored in the former **CTA List** composite multifield (`ctas`: CTA Title, CTA Link, CTA Link Type, CTA view as bold / italic, CTA Arrow) are still read and shown before the CTA items. A Primary one can have a **Primary CTA BG Color** (Blue-cyan (azure), `#216AC3` `--color-bg-brand` with white text, also in dark sections), a Secondary one a **Secondary CTA BG Color** (Light grey, Black 40%) and **Secondary CTA Border color** (Black, White), labelled "(Primary only)" / "(Secondary only)" and always shown in the dialog (Universal Editor doesn't support conditions inside multifields), applied only for their CTA view; any CTA can also have a **CTA Text color** (Default (Black) or White, the field's default Default (Black) for new CTAs: the chosen colour of the text and arrow whatever the CTA view and background, also on Blue-cyan (azure) and in dark sections; choose the one that reads on the background: White on a black button, Black on azure or a light background; CTAs authored before without a value keep their colour): their values (`primary-bg-azure`, `secondary-bg-*`, `secondary-border-*`, `CTA_OPTIONS`, and `cta-text-black`, `cta-text-white`, `CTA_TEXT_COLORS` in `hero.js`) become classes of that CTA's button, which `hero.css` styles (hover and focus keep the button's own style); CTA items don't have them (KB-D-062). The former **Motion Type** values (`motion-fade`, `motion-slide`, `motion-zoom`) are mapped by `mapLegacyMotion` to Fade in, Fade up and Background Scale reveal, played Slow unless a Motion Speed is set, and only when the block has no Animation Type / Background animation of its own.
@@ -523,7 +541,7 @@ A = Hero Media Path
 B = Hero Image alt text
 C = Eyebrow
 D = Title
-E = Title heading level
+E = Title size
 F = Description
 ```
 
@@ -535,7 +553,7 @@ F = Description
 | B | Hero Image alt text | Consultants reviewing a transformation roadmap | Text alternative (WCAG 1.1.1) | `alt` on the image |
 | C | Eyebrow | Enterprise AI | Topic label above the title | Brand-coloured eyebrow |
 | D | Title | Building on belief | The page's headline | Large title |
-| E | Title heading level | H1 | First Hero of the page | `h1.hero-title` |
+| E | Title size | Display 2 (default) | The page's main headline | `h1.hero-title` at the Display 2 size |
 | F | Description | Our AI-led services help enterprises grow, transform and compete with confidence. | Supporting sentence | Grey description below the title |
 
 Author action: open the Content tab and enter the values. Expected preview: centred eyebrow, title and description over the softened image. Expected published result: the same, the image loaded eagerly with high priority in the first section. Business rule: the eyebrow only shows when there is a title. Validation: one `h1` on the page. Common mistake: leaving the alt empty for an informative image; resolution: describe the image.
@@ -594,7 +612,7 @@ D = BG Color
 | Callout | Field | Value | Reason | Expected result |
 | ------- | ----- | ----- | ------ | --------------- |
 | A | Vertical Alignment | Middle | Content in the vertical centre | Centred vertically |
-| B | Horizontal Alignment | Left | Keep the image subject on the right free | Content block on the left, at most 47.5rem wide from 900px |
+| B | Horizontal Alignment | Left | Keep the image subject on the right free | Content block on the left, at most 47.5rem wide |
 | C | Text Alignment | Left align | Text follows the block's position | Text and CTAs start at the left |
 | D | BG Color | Dark blue | Brand statement with white text | Navy overlay, white title, light eyebrow |
 
@@ -640,12 +658,24 @@ File name:
 hero-default-image-mobile.png
 
 Purpose:
-The Default image Hero at 375px: the image cropped to the centre of the 35rem banner.
+The Default image Hero at 375px: the image cropped to the centre of the 46.875rem banner.
 
 Annotations:
 A = Cropped cover image
 B = Content block
 ```
+
+### Image strip (`variation-image-strip`)
+
+Purpose: a short, full-width banner with the image and the title only, e.g. the top of an Insights listing page (design: image strip with the title at the bottom left). Use it when a page needs a visual header without icon, eyebrow, description or CTAs. Required: Hero Variation Image strip, Hero Media Path and Title; the Vertical, Horizontal and Text Alignment place the title (for the design: Bottom, Left, Left align). Rendering: the same `div.hero-media` and `div.hero-content` as Default, with only the title in the content; the block gets `variation-image-strip`. Desktop and tablet (from 641px): 22.5rem (360px) high, with the same styles on both: the title 4rem (64px) with the desktop max width, and as the page's first block middle-aligned under the header the header height below the title as well as above it; mobile (up to 640px): 17.5rem (280px), title 2.5rem (40px); the width is the full width, as Default. The block has no padding of its own (`--hero-padding-block` and `--hero-padding-inline` are 0) and the content block spans the full width up to its maximum width; with Vertical Alignment Bottom the title keeps `--space-1000` (40px) from the bottom edge on desktop and tablet and `--space-600` (24px) on mobile. Hidden in the dialog: Icon, Icon Image Alt Text, Eyebrow, Description, CTA List, Icon color, Eyebrow color, Description color. Hero Image type, Hero View, BG Color, Title color and the Additional tab work as in Default. Accessibility: as Default; the title keeps its heading level. Data layer: no change. Fallback: icon, eyebrow, description and CTAs authored before the variation was chosen aren't rendered.
+
+### Minimal text (`variation-minimal-text`)
+
+Purpose: a short, text-only page-title banner, e.g. the top of a Careers page (design: "Careers" above "Find your next opportunity", on white). Required: Hero Variation Minimal text and a Title. Content tab: only Content type (`content_contentLabel`), Title and Title size are shown; Style tab: as Image strip (Hero Variation, Vertical / Horizontal / Text Alignment, BG Color, Title color); Additional tab unchanged. Hidden in the dialog: Hero Image type, Hero Media Path, Hero Image alt text, Hero View, Icon, Icon Image Alt Text, Eyebrow, Published date, Reading time, Title heading level, Description, CTA List, Icon, Eyebrow and Description colors. Content type: the page metadata's content-type (the metadata sheet's column) wins; the authored Content type is the fallback, e.g. in the author view, where the sheet never applies (`buildContentType` in `hero.js`, with `takeMetaParts` / `readAuthoredMeta` of Article and case study: on the page any text before the title is read as the content type). Rendering: no `div.hero-media` (an image authored before is ignored), `div.hero-content` with `p.hero-content-type` (the eyebrow's Label type, 12px, and gap, in the description's colour: grey, light on the dark BG Colors) and the title; the block gets `variation-minimal-text` and every Image strip rule (`.hero:is(.variation-image-strip, .variation-minimal-text)`): 22.5rem (360px) high from 641px, 17.5rem (280px) on mobile, no block padding, the same title position and styles, the same first-section rules. For the design choose Title size H1 and Horizontal / Text Alignment Left. Accessibility: the title's heading element follows Title size (one h1 per page); the content type is a paragraph. Data layer: no change. Fallback: media, icon, eyebrow, description and CTAs authored before the variation was chosen aren't rendered.
+
+### Article and case study (`variation-article-case-study`)
+
+Purpose: the Page Header (blocks/page-header) as a Hero, for article and case study pages whose title and description are curated on the block instead of taken from the page properties. Required: Hero Variation Article and case study and a Title. Content tab: only Content type (`content_contentLabel`), Published date (`content_publishDate`), Reading time (`content_readingTime`, minutes), Title, Title heading level, Description and the CTAs (CTA items, the CTA List authored before) are shown. The three meta fields are the fallback of the page metadata (the metadata sheet's content-type, publish-date, reading-time; the Listen button comes only from the sheet's audio-file-path, as in the Page Header): a sheet value always wins, an authored value fills only a field the sheet leaves empty, field by field (`blocks/hero/hero-meta.js`, `mergeMeta`). They matter where the sheet has no value: in the author view (the bulk sheet never applies there), on a page without a value in its row, on a site root whose sheet has no row for the page. Universal Editor can't enable them only when the sheet fails (dialog conditions read the component's own fields), so they are always shown for this variation, with help text. They are `content_` fields, delivered in the content cell before the title: `takeMetaParts` reads them by their field in the editor (`data-aue-prop`) and by their kind on the page (a date is the published date, a number of minutes the reading time, other text the content type, a link is left out; `readAuthoredMeta`) and takes them out of the content, so they never become description; they render as in the Default variation (the CTA views, arrows and new-tab hint of the Hero). Style tab: only Hero Variation and the Page Header's style options, as `classes_*` fields: Layout (`classes_layout`: Default from the Page Type, Landing `layout-landing`, Secondary `layout-secondary`, Article `layout-article`, Display `layout-display`, Default (Only CTA Alignment Left) `layout-cta-alignment-left`), Timing Alignment (`classes_timingalignment`), Title Font (Desktop / Tablet / Mobile: `classes_titlefontdesktop`, `classes_titlefonttablet`, `classes_titlefontmobile`, values `title-desktop-h1` … `title-mobile-h6`), Title weight (`classes_titleweight`), Description Font (`classes_descriptionfont`) and Description Font weight (`classes_descriptionweight`), the Page Header's values. Additional tab: as Default, without Background animation (the variation has no background). The Page Header's CTAs tab isn't added (a dialog has at most three tabs): the CTAs are the Hero's (Content tab). Rendering: `hero.js` loads `blocks/page-header/page-header.js` and `page-header.css` only for this variation and renders the Page Header layout with `renderPageHeader` into `div.page-header` (the block's only child), with the authored title (`.page-header-title`, its heading level kept), description (`.page-header-description`) and CTAs (`.hero-ctas.page-header-ctas`); the eyebrow (content type), tags, meta row (date, reading time, listen / download / share), author and the Landing featured image come from the page metadata, as in the Page Header. The Hero's own box (fixed heights, padding, overlay, centring) doesn't apply, and unlike the other variations it doesn't fill the screen whatever the section: like the Page Header it follows the Section Width Type (Fixed width: the content width inside the section gutter; Full width: edge to edge) and the Additional tab padding, so a Page Header and this variation in the same section settings line up; as the page's first block it is treated as a Page Header, not a banner: the header doesn't lie over it (`styles/styles.css`, `blocks/tcs-header`), the logos keep the light theme (`blocks/tcs-header`) and the Home template's full-screen rules don't apply (`templates/home`). Accessibility and data layer: as the Page Header (the title keeps the authored heading level). Fallback: fields authored before the variation was chosen (image, icon, eyebrow, alignments, colours) aren't rendered.
 
 ### Lotto (`lottie`)
 
@@ -693,7 +723,7 @@ Purpose: a plain banner without image. Rendering: no `hero-media`, no `hero-has-
 
 ### BG Color: Default, Light no overlay (`bg-light`), Dark blue (`bg-dark`), Dark blue subtle (`bg-dark-subtle`), Black (`bg-black`), Charcoal Black 80 (`bg-charcoal-80`), Midnight Navy 60 (`bg-navy-60`), Charcoal Black 40 (`bg-charcoal-40`)
 
-Purpose: readability of the text over the media. Rendering and colours as in [Authorable Fields](#authorable-fields); Charcoal Black 80 is a `rgba(34, 35, 41, 0.8)` overlay, Midnight Navy 60 `rgba(1, 18, 31, 0.6)` (the Dark blue subtle overlay with the 50 % white description of the other dark options), Charcoal Black 40 `rgba(12, 12, 13, 0.4)`; all three are dark options (white text, the header keeps its band). Use a dark option for white text on photographs; Light, no overlay only with light, calm images. Accessibility: the dark colours were adjusted for WCAG 1.4.3 (re-audit R-B-4); the Default overlay's eyebrow contrast awaits design sign-off.
+Purpose: readability of the text over the media. Rendering and colours as in [Authorable Fields](#authorable-fields); Charcoal Black 80 is a `rgba(34, 35, 41, 0.8)` overlay, Midnight Navy 60 `rgba(1, 18, 31, 0.6)` (the Dark blue subtle overlay, `--overlay-hero-brand`), Charcoal Black 40 `rgba(12, 12, 13, 0.4)` (`--black-400`); every dark option has the 86 % white description; all three are dark options (white text, the header keeps its band). Use a dark option for white text on photographs; Light, no overlay only with light, calm images. Accessibility: the dark colours were adjusted for WCAG 1.4.3 (re-audit R-B-4); the Default overlay's eyebrow contrast awaits design sign-off.
 
 ```text
 [Screenshot Placeholder]
@@ -702,11 +732,11 @@ File name:
 hero-bg-dark-subtle-mobile.png
 
 Purpose:
-BG Color Dark blue (subtle) at 375px: white eyebrow, white title and 85 % white description over the 60 % navy overlay.
+BG Color Dark blue (subtle) at 375px: white eyebrow, white title and 86 % white description over the 60 % navy overlay.
 
 Annotations:
 A = White eyebrow
-B = Description at 85 % white
+B = Description at 86 % white
 C = White Secondary CTA
 ```
 
@@ -716,7 +746,7 @@ Positions the content block in the banner's height (`justify-content`). Middle i
 
 ### Horizontal Alignment: Left, Center, Right (`align-left`, `align-center`, `align-right`)
 
-Positions the content block across the banner. From 900px Left and Right limit the content block to 47.5rem; below 900px it is full width.
+Positions the content block across the banner. Left and Right limit the content block to 47.5rem (Center: 62.5rem, the design's 1000px); on narrower screens it takes the width inside the page gutter.
 
 ### Text Alignment: Left, Center, Right align (`text-left`, `text-center`, `text-right`)
 
@@ -726,9 +756,9 @@ Aligns the icon, text and CTAs inside the content block. Center align is the tem
 
 Default (text with arrow, `tertiary`), Primary, Secondary; Arrow Auto / Right / Down; Link Type Default / Open in New Window. See [Authorable Fields](#authorable-fields).
 
-### Title heading level H2
+### Title size: Display 1, Display 2 (default), Display 3, H1, H2, H3, H4, H5 (`title-size-display-1`, none, `title-size-display-3`, `title-size-heading-1` ... `title-size-heading-5`)
 
-For any Hero other than the page's main one: the title renders as `h2.hero-title` with the same styles as an H1.
+The title's size and line height from the type style of `styles/styles.css` the value names (`--display-1-size`, `--heading-1-size`, …); Display 1 to 3 and H1 render `h1.hero-title` (`h2` when the page has an `h1` above the Hero), H2 to H5 `h2.hero-title` to `h5.hero-title`. Not offered for Article and case study, which keeps Title heading level H1 / H2.
 
 ## Complete Authoring Example
 
@@ -752,7 +782,7 @@ Steps: add the Hero to the first Section (Authoring Step 1), fill the Content ta
 
 Expected output: a centred banner with the brand-blue eyebrow, the dark H1, the grey description and a filled and an outline button side by side over the softened photograph.
 
-Responsive: 35rem high on phones, 40rem from 600px, 53.125rem from 900px (at most the first screen below the header in the first section); CTAs wrap when they don't fit.
+Responsive: 46.875rem high on phones and tablets, 56.25rem from 1024px; CTAs wrap when they don't fit.
 
 Accessibility: one H1, image alt text, CTAs with meaningful text, keyboard reachable.
 
@@ -773,11 +803,11 @@ Pre-publish checklist:
 ## Content and Asset Guidelines
 
 - **Titles.** One message; use H1 only for the page's main Hero.
-- **Descriptions.** One or two sentences; the description is limited to 53.125rem wide, the title to 72.5rem.
+- **Descriptions.** One or two sentences; the description is limited to 42.5rem (680px) wide, the title to 61.875rem (990px), as in the design's Hero Header (KB-D-087).
 - **Eyebrows.** A short topic label; shown only with a title.
 - **CTAs and links.** Action-oriented labels that make sense out of context; use Down arrows only for in-page anchors (`#anchor-...`). No verified technical limit on the number of CTAs was identified; the row wraps.
 - **Images and alt text.** Wide images with the subject in the centre (the cover crop keeps the centre); describe informative images, leave the alt empty only for decorative ones. No verified aspect ratio or minimum size is enforced by the code.
-- **Icons.** A small square image or SVG; shown at the `--icon-size-l` token size, 3rem from 900px.
+- **Icons.** A small square image or SVG; shown at the `--icon-size-l` token size (2.5rem), 3rem from 641px.
 - **Lottie.** A Lottie JSON for the SVG renderer from AEM Assets; it must be published separately (non-image DAM files aren't delivered with the page).
 - **Tags and metadata.** None: the Hero has no tag field and reads no metadata.
 - **Min / max items.** No verified technical limit was identified (CTAs, description length).
@@ -793,8 +823,9 @@ Pre-publish checklist:
 - **Accessible names.** CTA text; the animation toggle's `aria-label` ("Pause animation" / "Play animation", from placeholders).
 - **Alt text.** Image `alt`; Lottie `role="img"` with `aria-label`, or `aria-hidden="true"` when decorative; icon alt.
 - **Link purpose.** New-tab CTAs append visually hidden "(opens in a new tab)" (placeholder `opensInNewTab`).
-- **Reduced motion.** The Lottie starts paused on its first frame; Additional tab animations don't play.
-- **Contrast.** Dark BG Colors switch text and CTA colours (eyebrow `--brand-300` or white); Light, no overlay depends on the image.
+- **Reduced motion.** The Lottie starts paused on its first frame; Additional tab animations and the title effect don't play (the title is left as authored).
+- **Title effect.** While the title is animated its words are `aria-hidden` and the heading carries the full text as `aria-label`, so screen readers announce the title once.
+- **Contrast.** Dark BG Colors switch the title, the description (86 % white) and the CTAs to light colours; the eyebrow is white unless an Eyebrow color is chosen (white over the Default white overlay doesn't meet WCAG 1.4.3: choose Royal blue); Light, no overlay depends on the image.
 - **Error / loading / empty states.** A failed Lottie is hidden with its control; no loading state (the Hero doesn't wait for data).
 - **Reflow.** The content block is fluid; CTAs wrap.
 
@@ -832,9 +863,10 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| < 600px | Min height 35rem; padding `--space-1600` block, `--space-600` inline; content full width | Cover crop around the centre; Contained image padded `--space-600` | CTAs wrap; toggle bottom right |
-| >= 600px | Min height 40rem; inline padding `--space-1000` | As above | As above |
-| >= 900px | Min height 53.125rem; padding `--space-3000` block, 2.75rem inline; larger gaps; eyebrow `--body-font-size-s`; Left / Right content limited to 47.5rem | Icon 3rem | As above |
+| <= 640px | Height 46.875rem (Image strip 17.5rem); padding `--space-1600` block, `--page-gutter` inline; content at most 62.5rem (Left / Right 47.5rem); title `--display-font-size-2` (regular, no tracking), eyebrow the Label (12px, `--label-font-size`), description `--body-font-size-l` / `--body-line-height`; gaps 22 / 16 / 10 / 30px (icon, eyebrow, title to description, CTAs; KB-D-087) | Cover crop around the centre; Contained image padded `--space-600`; icon 2.5rem | CTAs wrap; toggle bottom right |
+| > 640px | Padding `--space-3000` block (Image strip none, 22.5rem high); gaps 30 / 22 / 20 / 30px (the design's desktop values); CTAs 2.5rem apart | Icon 3rem | As above |
+| >= 1024px | Height 56.25rem; middle-aligned content with 12.5rem below it (Figma Hero Header 4644:82345) | As above | As above |
+| Title effect (all widths) | Each word of the title is wrapped in a `span.hero-title-word` and clears from a 4px blur and a 16px shift from the right, 1800ms, 120ms between words; every variation (Default, Image strip, Article and case study), whenever a title is authored; once, when the title first comes into view (a quarter of it): on page load for a Hero in the opening viewport, when scrolled to for a Hero further down | — | Not played in Universal Editor edit mode or for reduced motion |
 | First section (all widths) | Min height at most the screen below the header bar (`100dvh - --nav-height`); taller content grows the hero | Eager, high-priority image | — |
 | First section, under the header (all widths) | A light Hero (not Dark blue, subtle or Black) lies under the header: its min height and top padding grow by the header height (at most the screen); with the TCS Header's Header over the first block Always any Hero does, with Never none | As above | As above |
 
@@ -846,27 +878,33 @@ This block does not currently expose verified personalization behavior. There is
 blocks/hero/
 ├── README.md
 ├── _hero.json
+├── hero-meta.js
 ├── hero.css
 └── hero.js
 ```
 
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
+| [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `hero.js`: { loadCSS } |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `hero.js`: { moveInstrumentation } |
-| [`decorators/animation-decorator.js`](../../decorators/animation-decorator.js) | `createAnimation`, `playAnimation` (Lottie animations of the Lotto image type, loaded when near the viewport; a pause / play button as `element.animationToggle`, WCAG 2.2.2; paused for reduced motion) | `hero.js`: { createAnimation } |
+| [`decorators/animation-decorator.js`](../../decorators/animation-decorator.js) | `createAnimation`, `playAnimation` (Lottie animations of the Lotto image type, loaded when near the viewport; a pause / play button as `element.animationToggle`, WCAG 2.2.2; paused for reduced motion), `createAnimationTo | `hero.js`: { createAnimation } |
 | [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `hero.js`: { decorateButton } |
 | [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `hero.js`: { buildEditorItems, editorItemHint } |
 | [`decorators/media-decorator.js`](../../decorators/media-decorator.js) | `createFrame`, `createYoutubeFrame`, `createVimeoFrame`, `createVideoElement`, `createBackgroundVideo` (a muted, looping background video loaded near the viewport in idle time, paused off screen and for reduced motion, i | `hero.js`: { createBackgroundVideo } |
 | [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES`, `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `hero.js`: { readButtonOptions } |
 | [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `hero.js`: { FIELD_ROW_ITEM, itemRows } |
+| [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `hero.js`: { isEditing, prefersReducedMotion } |
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `hero.js`: { NEW_WINDOW, readLinkItems, readLinkRows } |
+| [`utils/metadata.js`](../../utils/metadata.js) | `getPageMetadata`, `getPageTags` (article:tag and the AEM page Tags published as `cq-tags`), `getPageLanguage` (page properties and bulk metadata columns: sheet-page-type / page-type, author-id, publish-date, reading-tim | `hero.js`: { getPageMetadata } |
 | [`utils/motion.js`](../../utils/motion.js) | `CONTENT_MOTIONS`, `BACKGROUND_MOTIONS`, `contentMotionOf`, `backgroundMotionOf` (the Content animation / Background animation of the Additional tab, read from the block classes `motion-*` / `bg-motion-*`; unknown values | `hero.js`: { addLegacyMotion } |
 | [`utils/media.js`](../../utils/media.js) | `isYoutube`, `isVimeo`, `isAnimation`, `isVideoFile` (a video file URL: .mp4, .webm, .ogv, .mov, .m4v), `youtubeEmbedUrl`, `vimeoEmbedUrl`, `videoType`, `deliveryAsset` (reads a Dynamic Media with OpenAPI delivery URL of | `hero.js`: { animationLabel, isAnimation, isVideoFile } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `hero.js`: { getPlaceholders } |
+| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop), `sectionProgress` (a section's progress through the viewport: -1 entering from the bottom, 0 centred, 1 leaving th | `hero.js`: { onVisible } |
+| [`blocks/page-header/page-header.js`](../../blocks/page-header/page-header.js) | — | `hero.js`: (dynamic import) |
 
 <!-- END GENERATED: files -->
 
-**Responsibilities.** `hero.js` sorts the authored rows into media, content and CTA cells, builds `div.hero-media`, `div.hero-content` and `div.hero-ctas`, decorates the CTAs and maps the legacy Motion Type. `hero.css` holds the layout, the nine positions, the overlays and the dark-variant colours through custom properties (`--hero-*`).
+**Responsibilities.** `hero.js` sorts the authored rows into media, content and CTA cells, builds `div.hero-media`, `div.hero-content` and `div.hero-ctas`, decorates the CTAs and maps the legacy Motion Type. With the Image strip and Minimal text variations it removes the icon, eyebrow and description from the content and builds no CTAs; Minimal text also builds no media and puts the content type (`buildContentType`) above the title. `blurTitle` splits the title of every variation (`.hero-title`, the `.page-header-title` of Article and case study) into `span.hero-title-word` elements (index in `--word-index`) for the blur-in effect, once the title is in the page: the title gets `hero-title-blur` (the words wait hidden) and, once, when a quarter of it is in view (`onVisible`, `utils/viewport.js`), `hero-title-blur-play` (the words clear one after another); it does nothing in Universal Editor edit mode, for reduced motion, without title text or when the title already has child elements. `hero.css` holds the layout, the nine positions, the overlays and the dark-variant colours through custom properties (`--hero-*`, the title effect's `--hero-title-motion-*`); the Image strip height and padding are in `.hero.variation-image-strip`, with its mobile values inside the mobile media query. Breakpoints: mobile up to 640px, tablet 641px to 1023px, desktop from 1024px.
 
 **Input DOM.** One cell per row, in any order (`readCells`): the media cell (only one picture and no text, or only one animation link whose text is its link text), the CTA List cell (legacy multifield: only links and `new-window` / `right` / `down` values, no heading), and the content cell (the first other cell; further cells, including the empty rows AEM delivers for dialog tabs, are appended to it). CTA items (`hero-cta`) arrive as rows after the block's own rows, one cell per field (link, link target, style, arrow); `itemRows(block, ['hero-cta'], FIELD_ROW_ITEM)` finds them by model in Universal Editor and by their 2+ cells on the page (`test/items/item-rows.test.mjs`).
 
@@ -886,7 +924,7 @@ blocks/hero/
 </div>
 ```
 
-The toggle exists only for Lotto (Video has none for now, KB-D-072). `hero-has-media` is set only when media rendered.
+The toggle exists only for Lotto (Video has none for now, KB-D-072). `hero-has-media` is set only when media rendered. In the first section the title text is replaced by `<span class="hero-title-word" aria-hidden="true" style="--word-index: n">word</span>` elements and the heading gets an `aria-label`.
 
 **Decoration flow.** `decorate(block)`: find CTA item rows → read the other rows → `editorItemHint` (placeholders only in Universal Editor) → load placeholders for `opensInNewTab` only when a CTA opens a new tab → `buildMedia` (eager / high priority image in the first section, or `createAnimation`) → `buildContent` → `buildCtas` (`readLinkItems` for the legacy multifield, `readLinkRows` for items, `decorateButton` with `view: 'button'`, `moveInstrumentation` from each item row) → move Universal Editor instrumentation to the new elements → `block.replaceChildren` → `mapLegacyMotion`.
 
@@ -896,7 +934,7 @@ The toggle exists only for Lotto (Video has none for now, KB-D-072). `hero-has-m
 
 **Exported functions.** Only the default `decorate`.
 
-**Parent / child contracts.** As a Gen Carousel slide the Hero is decorated normally and then moved into a slide by `blocks/gen-carousel/gen-carousel.js`. `styles/styles.css` and `templates/home/home.css` select `main > .section:first-child .hero` (header over a light hero, Home first screen; with `<html data-header-overlay>` from the TCS Header); keep the `bg-dark`, `bg-dark-subtle`, `bg-black`, `bg-charcoal-80`, `bg-navy-60`, `bg-charcoal-40` class names (a new dark BG Color goes into those selectors and `blocks/header`, `blocks/tcs-header` too).
+**Parent / child contracts.** As a Gen Carousel slide the Hero is decorated normally and then moved into a slide by `blocks/gen-carousel/gen-carousel.js`. `styles/styles.css` and `templates/home/home.css` select `main > .section:first-child .hero` (header over a light hero, Home first screen; with `<html data-header-overlay>` from the TCS Header); keep the `bg-dark`, `bg-dark-subtle`, `bg-black`, `bg-charcoal-80`, `bg-navy-60`, `bg-charcoal-40` class names (a new dark BG Color goes into those selectors and `blocks/tcs-header` too).
 
 **Data-layer hooks.** `data-cmp-interaction="animation"` on the toggle; nothing else.
 
@@ -904,7 +942,7 @@ The toggle exists only for Lotto (Video has none for now, KB-D-072). `hero-has-m
 
 1. **Add a value or field** in `blocks/hero/_hero.json` (a `classes_*` select for a new variation: it arrives as a block class and doesn't shift rows), then run `npm run build:json` and `npm run lint`.
 2. **Map it to rendering** in `hero.css` (preferably by setting `--hero-*` custom properties under `.hero.<class>`) or in `hero.js` if the DOM changes; keep the content cell recognition in `readCells` working (a new non-class field adds a row).
-3. **Responsive and accessibility.** Mobile-first rules with the 600 / 900 / 1200px queries, rem sizes; check contrast for any new overlay colour and keep keyboard access.
+3. **Responsive and accessibility.** Mobile-first rules with the 641 / 768 / 1024px queries, rem sizes; check contrast for any new overlay colour and keep keyboard access.
 4. **Data layer.** Describe new interactive elements with `data-cmp-interaction` instead of pushing events.
 5. **Tests.** Item layout changes must keep `test/items/item-rows.test.mjs` passing (the `hero-cta` cells `link`, `linkTarget`, `linkStyle`, `linkArrow`); animation fields are checked by `test/motion/motion.test.mjs`. Run `npm test`.
 6. **Backward compatibility.** Don't name fields ending in Text, Title, Type, Alt or MimeType unless they should collapse into their base field; the Hero gets an empty row per dialog tab (handled by `readCells`); keep reading the legacy `ctas` multifield and Motion Type classes.
@@ -971,7 +1009,7 @@ graph LR
 | HERO-QA-05 | Contained image | Hero View Contained image, Light no overlay | Whole image visible, centred |
 | HERO-QA-06 | Text only | No image | No overlay, no `hero-has-media` |
 | HERO-QA-07 | BG Colors | Each of Default, Light, Dark blue, Dark blue (subtle), Black | Overlay and text colours as specified; text readable |
-| HERO-QA-08 | Nine positions | Each Vertical × Horizontal Alignment | Content block placed accordingly; 47.5rem limit from 900px for Left / Right |
+| HERO-QA-08 | Nine positions | Each Vertical × Horizontal Alignment | Content block placed accordingly, inside the page gutter; 47.5rem limit for Left / Right |
 | HERO-QA-09 | Text Alignment | Left, Center, Right align | Icon, text and CTAs aligned inside the block |
 | HERO-QA-10 | CTA views and arrows | Default, Primary, Secondary; Arrow Auto with `#anchor-...`, Down, Right | Tertiary text link, filled, outline; down arrow for in-page links |
 | HERO-QA-11 | New window CTA | CTA Link Type Open in New Window | `target="_blank"`, `rel="noopener noreferrer"`, hidden "(opens in a new tab)" |
@@ -1008,6 +1046,7 @@ Evidence to collect (no secrets): page URL, viewport, the block's classes and re
 - **DOM size.** At most the media, the content and the toggle.
 - **Listeners / observers.** Visibility observers of the animation decorator; the shared motion IntersectionObserver.
 - **Layout shift.** The Hero has a minimum height; a light Hero in the first section reserves the header height (at every width) (`--header-height`, `--header-reserved`); with the TCS Header's Header over the first block Always any first Hero does, with Never none (`<html data-header-overlay>`, remembered for the next pages; a visitor's first page with Always / Never can shift once, KB-D-052).
+- **Title effect.** Only on a Hero in the first section; it animates `opacity`, `filter` and `transform` of the title words once and does not read layout. The title stays in the DOM text, so the LCP image and text are not delayed by script.
 - **High-cost configurations.** Background animation on the first Hero delays the LCP image paint (F-94); large Lottie files.
 
 ## Security and Privacy
@@ -1025,9 +1064,11 @@ Evidence to collect (no secrets): page URL, viewport, the block's classes and re
 | DAM video files served only once published | Empty background on preview / live if not published | Publish the video | Operations |
 | Lottie JSON served only once published (R-B-2) | Empty background on preview / live if not published | Publish the asset | Operations |
 | Motion Type authored before can't be changed in the dialog (R-B-6) | Legacy animation stays | Migrate to Animation Type | Content migration |
-| Default overlay eyebrow contrast (R-B-4) | Brand eyebrow over the white overlay | — | Design sign-off pending |
+| Default overlay eyebrow contrast (R-B-4) | The default white eyebrow over the white overlay is unreadable | Choose Eyebrow color Royal blue | Design sign-off pending |
 | Background animation delays LCP on the first Hero (F-94) | Slower LCP | Use it below the fold | Not planned |
 | Legacy CTA List items keep their stored CTA Arrow "right" (F-55) | No automatic down arrow for `#` links in those items | Choose Down, or re-create as CTA items (Auto) | Not planned |
+| Hero Variation Image strip and Minimal text can't hide the Add (CTA) button | A CTA can still be added to an Image strip or Minimal text hero but isn't rendered | Don't add CTAs to these heroes | Not planned (filters can't depend on a field) |
+| The title effect can't be switched off in the dialog | Every Hero in the first section animates its title | Not available (it is skipped for reduced motion and in the editor) | Not recorded |
 
 ## Related Documentation
 
@@ -1059,6 +1100,20 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.18 | Additional tab Content animation and Background animation | docs/handover revision history | 18 October 2026 |
 | Handover 2.27 | Motion Type removed from the dialog (block ecosystem audit) | docs/handover revision history | 19 October 2026 |
 | Handover 2.29 | Re-audit: new-tab hint, Lottie alt text and failed files, dark Hero eyebrow contrast | docs/handover revision history | 20 October 2026 |
-| Not recorded | Desktop min height 56.25rem (900px), tablet 46.875rem (750px) with 7.625rem block padding; the opening hero no longer grows by the header height. Desktop (from 1200px) to Figma "Hero" 57:16843 (What we do) and "Hero Header" 3670:14111 (Home): middle-aligned content with 12.5rem (200px) below it; icon to eyebrow 0.5rem; eyebrow 0.875rem / 22px; CTAs 50px high with 0.875rem text; the opening hero under the header (not on Home, which has its own template rule) has as much space below as above. Mobile unchanged | fix/hero-content | 11 November 2026 |
+| Not recorded | Desktop min height 56.25rem (900px), tablet 46.875rem (750px) with 7.625rem block padding; the opening hero no longer grows by the header height. Desktop (from 1024px) to Figma "Hero" 57:16843 (What we do) and "Hero Header" 3670:14111 (Home): middle-aligned content with 12.5rem (200px) below it; icon to eyebrow 0.5rem; eyebrow 0.875rem / 22px; CTAs 50px high with 0.875rem text; the opening hero under the header (not on Home, which has its own template rule) has as much space below as above. Mobile unchanged | fix/hero-content | 11 November 2026 |
 | Not recorded | Title color (`classes_titlecolor`: Default, Black `title-black`, White `title-white`) and Description color (`classes_descriptioncolor`: Default, Black `description-black`, White `description-white`) in the Style tab; Default keeps the colour the BG Color sets (black and dark grey on Default and Light, white and 50 % / 85 % white on the dark options), Black and White apply whatever the BG Color | fix/hero-content | 11 November 2026 |
 | Not recorded | Hero Image type Video (`media-video`): a DAM video file (MP4 / WebM) as a muted, looping background without a pause / play button for now (KB-D-072), loaded near the viewport in idle time, paused off screen and for reduced motion (`createBackgroundVideo`, `isVideoFile`) | feature/hero-block-video | 18 November 2026 |
+| Not recorded | Design system alignment (KB-D-087, the design's Hero Header 4644:82345): mobile first; inline padding `--page-gutter`; height 46.875rem below 1024px (tablet block padding `--space-3000`); title `--display-font-size-2` at every width, regular, no tracking, at most 61.875rem; eyebrow the Label (12px / 1.4, regular, +0.01em); description `--body-line-height`, no tracking, at most 42.5rem, paragraphs 1.5rem apart, 86 % white on the dark BG Colors (regular); icon 2.5rem, 3rem from 641px; gaps 22 / 16 / 10 / 30px, 30 / 22 / 20 / 30px from 641px; CTAs are the shared buttons (Tertiary 12px above and below); overlays `--overlay-hero-brand`, `--black-400` | feature/design-system-v4 | 1 December 2026 |
+| Not recorded | Hero Variation (`classes_variation`: Default, Image strip `variation-image-strip`) in the Style tab: Image strip is 360px high (280px on mobile), shows only the media and the title, and hides Icon, Icon Image Alt Text, Eyebrow, Description, CTA List and the Icon, Eyebrow and Description colors (model conditions; `hero.js` ignores them, CTA items too) | Hero block | 2 December 2026 |
+| Not recorded | Hero breakpoints changed to mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (were 600 / 1200px). Image strip: no block padding, full-width content, with Vertical Alignment Bottom the title is 40px (24px on mobile) above the bottom edge. Title effect (`blurTitle`): in the first section the title clears from a blur word by word, once (not in Universal Editor or for reduced motion) | Hero block | 3 December 2026 |
+| Not recorded | Image strip: the desktop styles on tablet (641px to 1023px) too: title 4rem (64px, was 3.125rem / 50px) with the desktop max width (62.5rem, was 60rem) and box sizing; as the first block middle-aligned under the header, the header height below the title as on desktop. Mobile unchanged. Lint: the Image strip tablet / mobile Vertical Alignment Bottom rules moved after `.hero .hero-content` (no-descending-specificity) | feature/sravan | 3 December 2026 |
+| Not recorded | Ported from sradha-tcs PR #305 onto the design system: Image strip 280px up to 640px, 360px from 641px, in the page gutter, the title at the site's display size; the title blur-in with the design's reveal easing; Dark blue (`#01121F`) and Brand blue (`bg-brand`) kept | feature/block-changes | 4 December 2026 |
+| Not recorded | Hero Variation Article and case study (`variation-article-case-study`): the Page Header's layouts and styles (`renderPageHeader`, `page-header.css`, loaded only for this variation) with the Hero's authored Title, Description and CTAs; the Page Header's style options as `classes_*` fields shown only for it, the fields it doesn't use hidden; excluded from the opening-hero rules (header overlay, logo theme, Home template, first-section heights) | feature/sravan | 3 December 2026 |
+| Not recorded | Title effect in every variation (Default, Image strip, Article and case study) whenever a title is authored, played once when the title first comes into view (on page load in the opening viewport, else when scrolled to); it was only for a Hero in the first section and played at once | feature/sravan | 3 December 2026 |
+| Not recorded | Article and case study follows the section width like the Page Header (Fixed width: content width inside the section gutter; Full width: edge to edge), instead of always filling the screen as the other variations do (`.hero-container .hero-wrapper` leaves it out) | feature/sravan | 3 December 2026 |
+| Not recorded | Article and case study: authorable Content type, Published date, Reading time and Listen (audio file), the fallback of the page metadata (the sheet value wins; the authored value fills only an empty one), so the meta row shows in the author view and on pages without sheet values (`hero-meta.js`, `test/hero/hero-meta.test.mjs`) | feature/sravan | 4 December 2026 |
+| Not recorded | Article and case study: the authored Listen (audio file) field removed (not implemented for now); the Listen button comes only from the metadata sheet's audio-file-path, as in the Page Header. Checked on a page with sheet values: the sheet's content type, date and reading time win over the authored ones | feature/sravan | 4 December 2026 |
+| Not recorded | Article and case study: the meta row text (tags, content type, published date, reading time, separators) in the secondary text colour `--color-text-secondary` (#5a5a5a), as in the design; the listen / download / share icons unchanged; the Page Header block unchanged | feature/sravan | 4 December 2026 |
+| Not recorded | Title size (`classes_titlesize`) replaces Title heading level in the dialog (Default and Image strip): Display 1, Display 2 (default, nothing selected), Display 3, H1 to H5, the global type tokens of `styles/styles.css` (`--hero-title-font-size` / `--hero-title-line-height`); the title's heading element follows the size (Display 1 to 3 and H1 an h1, one per page; H2 to H5 an h2 to h5; `hero-title.js`, `test/hero/hero-title.test.mjs`). Title heading level stays in the model, hidden except for Article and case study, so Heroes authored before keep their h1 / h2 | feature/sravan | 4 December 2026 |
+| Not recorded | Hero Variation Minimal text (`variation-minimal-text`): the Image strip's box, heights and title styles without media (only the BG Color), with the content type above the title (the page metadata's content-type wins, the authored Content type is the fallback); the dialog shows only Content type, Title and Title size on the Content tab, the Image strip's Style tab and the unchanged Additional tab | feature/sravan | 4 December 2026 |
+| Not recorded | Title size in `hero.js` only (the separate `hero-title.js` removed): the option values name the `styles/styles.css` type style (`title-size-heading-1`, were `title-size-h1`) and `sizeTitle` points `--hero-title-font-size` / `--hero-title-line-height` at its `--<style>-size` / `--<style>-line-height`, so `hero.css` has one title rule instead of one per size; `test/hero/hero-title.test.mjs` checks every option has its tokens. Same sizes and heading elements as before | feature/sravan | 4 December 2026 |

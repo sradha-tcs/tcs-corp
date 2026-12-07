@@ -38,7 +38,7 @@ flowchart LR
 - **Edit mode** (`html.adobe-ue-edit`, `isEditing()` in [utils/environment.js](../../../utils/environment.js)): clicks select components; blocks with Hide block are shown faded with a dashed outline; animations don't play and aren't used up; List, Cards, Filter List and new items show editor hints and placeholders ([decorators/editor-item-decorator.js](../../../decorators/editor-item-decorator.js)).
 - **Preview mode** and the published site: links work, hidden blocks are gone, animations and carousels run.
 - On AEM author there is no query index: Lists from child pages or tags and Filter Lists say their pages show on the published page; sheets (placeholders, taxonomy) may not resolve, so the editor can show English fallbacks and ID-derived tag labels. Validate those on `aem.page` (handover Part 14, Known Limitations #18).
-- Device sizes: check mobile (below 600 px), tablet (600–1199 px) and desktop (1200 px and above), the breakpoints of [AGENTS.md](../../../AGENTS.md#css).
+- Device sizes: check mobile (up to 640px), tablet (641–1023px) and desktop (1024px and above), the breakpoints of [AGENTS.md](../../../AGENTS.md#css).
 
 ## Creating and editing pages
 
@@ -84,7 +84,7 @@ The page model is `page-metadata` in [models/_page.json](../../../models/_page.j
 
 ### Sections
 
-A section is a band of the page with default content and blocks. Its fields (Section Name, Style Default / Grey / Dark / Dark Green, Width Type, Text width per device (Mobile below 600px, Tablet 600 to 1199px, Desktop from 1200px: Full, 75%, 66%, 50% or 33% of the row for the section's text, headings and buttons, left-aligned; blocks keep their width), Rounded edge, Background Image and its alt text, Anchor name) are in [models/_section.json](../../../models/_section.json); the backgrounds and the dark theme contract are described in [AGENTS.md](../../../AGENTS.md#blocks) ("Backgrounds and theme"). Sections don't get `classes_*` fields delivered, so a section has no Additional tab; the container sections use `container*` fields instead.
+A section is a band of the page with default content and blocks. Its fields (Section Name, Style Default / Grey / Dark / Dark Green, Width Type, Text width per device (Mobile up to 640px, Tablet 641 to 1023px, Desktop from 1024px: Full, 75%, 66%, 50% or 33% of the row for the section's text, headings and buttons, left-aligned; blocks keep their width), Rounded edge, Background Image and its alt text, Anchor name) are in [models/_section.json](../../../models/_section.json); the backgrounds and the dark theme contract are described in [AGENTS.md](../../../AGENTS.md#blocks) ("Backgrounds and theme"). Sections don't get `classes_*` fields delivered, so a section has no Additional tab; the container sections use `container*` fields instead.
 
 ## Adding and configuring blocks
 
@@ -95,7 +95,7 @@ What the **Add (+)** picker offers is defined by the filters in [component-filte
 | Container | Allowed components |
 | --- | --- |
 | Main (the page) | Section, Gen Carousel, Tabs Container, Columns Container |
-| Section | Text, Image, Button (Button Block), Title, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs (block), Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards, Fragment, Footer, TCS Header |
+| Section | Text, Text Block, Image, Image Block, Button (Button Block), Title, Title Block, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs (block), Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards, Fragment, Footer, TCS Header |
 | Columns Container | Column Break, then the Section's components except Page Header, Footer and TCS Header |
 | Tabs Container | Tab, Column Break, then the Section's components except Page Header, Conversation Canvas, Footer and TCS Header |
 | Gen Carousel | Hero, Teaser |
@@ -111,6 +111,9 @@ Each block README holds the dialog fields per tab (generated from the models), t
 | Accordion | [accordion](../../../blocks/accordion/README.md) | Section, Columns Container, Tabs Container | Active |
 | Anchor List | [anchor-list](../../../blocks/anchor-list/README.md) | Section, Columns Container, Tabs Container | Active |
 | Button (Button Block) | [button-block](../../../blocks/button-block/README.md) | Section, Columns Container, Tabs Container | Active |
+| Title Block | [title-block](../../../blocks/title-block/README.md) | Section, Columns Container, Tabs Container | Active (next to the built-in Title) |
+| Text Block | [text-block](../../../blocks/text-block/README.md) | Section, Columns Container, Tabs Container | Active (next to the built-in Text) |
+| Image Block | [image-block](../../../blocks/image-block/README.md) | Section, Columns Container, Tabs Container | Active (next to the built-in Image) |
 | Cards | [cards](../../../blocks/cards/README.md) | Section, Columns Container, Tabs Container | Active |
 | Column Break | [column-break](../../../blocks/column-break/README.md) | Columns Container, Tabs Container | Active |
 | Columns (built-in) | [columns](../../../blocks/columns/README.md) | None (no longer offered) | Compatibility-only |
@@ -161,6 +164,7 @@ Container sections (Columns Container, Tabs Container, Gen Carousel) carry the s
 - **Item children**: repeating content is added to the block with **Add (+)**, not with composite multifields: List Items, Cards, Hero and Page Header CTAs, Teaser Links and Stats, Testimonial Stats, Anchor Links, Filter List tags / categories / pages, Footer Links, form fields, Table rows, Canvas buttons ([AGENTS.md](../../../AGENTS.md#blocks), "Item children"). The multifields authored before are still read but don't render from content packages (handover finding F-87).
 - An item without content yet is a dashed placeholder in the editor (placeholder key `itemEditorHint`).
 - Universal Editor collapses a dialog's tabs into a dropdown when they don't fit; models keep at most three tabs, the last one Additional.
+- **Title, Text, Image or their Blocks?** The built-in Title, Text and Image are for plain headings, text and images; the **Title Block**, **Text Block** and **Image Block** (KB-D-084) have the same fields plus options: a title's look independent of its level, an eyebrow, a link; text size, width and two columns; a caption, link, crop, rounded corners and the decorative option for images.
 - Built-in **Columns** and **Button (basic)** authored before stay editable but aren't offered; use a Columns Container and the [Button](../../../blocks/button-block/README.md) block.
 
 ## Previewing

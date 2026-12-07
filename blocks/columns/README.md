@@ -21,7 +21,7 @@ The built-in Columns block of the AEM Edge Delivery Services xwalk boilerplate: 
 
 **Why it is deprecated.** Its columns take default content only (Edge Delivery has no blocks inside blocks) and AEM doesn't deliver an Additional tab (`classes_*`) for the built-in Columns component, so anchors, spacing, hiding and animation can't be set on it. The Columns Container holds any block in its columns and has the full layout and Additional tab options.
 
-**Current behavior.** Existing Columns render as before: columns stacked on mobile and tablet, side by side with equal widths from 900px; an image-only column is shown first when stacked. Existing Columns remain editable (their cells still accept Text, Image and Title).
+**Current behavior.** Existing Columns render as before: columns stacked on mobile and tablet, side by side with equal widths from 768px; an image-only column is shown first when stacked. Existing Columns remain editable (their cells still accept Text, Image and Title).
 
 **Templates / page types.** Any page with Columns authored before. **Data source:** authored content.
 
@@ -120,7 +120,7 @@ To replace it (recommended):
 
 1. Add a **Columns Container** where sections are added (or, inside a Tabs Container tab, use Column Breaks after the Tab).
 2. For each column of the Columns block, add a **Column Break**, then the column's content (Text, Title, Image; Button blocks for buttons).
-3. Set **Columns per row** to the number of columns per row of the old block; Gap Medium, Vertical alignment Middle and Side by side from Desktop come closest to the old layout (the old block centred columns vertically with a 1.5rem gap from 900px).
+3. Set **Columns per row** to the number of columns per row of the old block; Gap Medium, Vertical alignment Middle and Side by side from Desktop come closest to the old layout (the old block centred columns vertically with a 1.5rem gap from 768px).
 4. Delete the Columns block, preview, publish.
 
 ## Authorable Fields
@@ -232,7 +232,7 @@ The variations below exist only in content authored before; the code renders the
 
 ### Two columns
 
-Two cells per row: equal columns side by side from 900px, stacked below.
+Two cells per row: equal columns side by side from 768px, stacked below.
 
 ### Three or more columns
 
@@ -272,7 +272,7 @@ Scenario: migrating a two-column "Cloud transformation" Columns (image left, hea
 | Column Break 1 | Image (alt text "Cloud operations dashboard") | Keep the alt text |
 | Column Break 2 | Title "Cloud transformation, end to end", Text, Button block "Explore cloud services" | Button blocks replace bold links |
 
-Expected output: the same layout from 900px; stacked below in content order. Accessibility: alt text and heading order unchanged. Analytics: the component becomes `tcs-corp/components/columns-container`, its blocks its children. Personalization fallback: none.
+Expected output: the same layout from 768px; stacked below in content order. Accessibility: alt text and heading order unchanged. Analytics: the component becomes `tcs-corp/components/columns-container`, its blocks its children. Personalization fallback: none.
 
 Pre-publish checklist: all content moved; old block deleted; checked at mobile and desktop widths.
 
@@ -310,8 +310,8 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 |---|---|---|---|
-| Below 900px | Each row stacked (one column under the other); image-only columns first | Images full width | None |
-| 900px and wider | Columns side by side, equal widths (`flex: 1`), vertically centred, `gap: 1.5rem` | Images fill their column | None |
+| Below 768px | Each row stacked (one column under the other); image-only columns first | Images full width | None |
+| 768px and wider | Columns side by side, equal widths (`flex: 1`), vertically centred, `gap: var(--collection-section-item-gap)` (1.5rem, the design's column gap, KB-D-087) | Images fill their column | None |
 
 ## For Developers
 
@@ -329,7 +329,7 @@ The block imports no shared decorator or utility.
 
 <!-- END GENERATED: files -->
 
-**Responsibilities.** `columns.js` adds `columns-{n}-cols` (cells of the first row) and marks cells whose only child wrapper holds a picture with `columns-img-col`; `columns.css` stacks rows below 900px (image columns first) and lays them out side by side from 900px.
+**Responsibilities.** `columns.js` adds `columns-{n}-cols` (cells of the first row) and marks cells whose only child wrapper holds a picture with `columns-img-col`; `columns.css` stacks rows below 768px (image columns first) and lays them out side by side from 768px.
 
 **Input DOM.** The built-in component's block: `div.columns` > a `div` per row > a `div` per cell with default content. No key-value rows, no tab rows, no `classes_*`.
 
@@ -372,8 +372,8 @@ graph LR
 | Test ID | Scenario | Configuration | Expected result |
 |---|---|---|---|
 | COLUMNS-QA-01 | Not offered | Add (+) in a Section, Tabs Container, Columns Container | Columns isn't listed |
-| COLUMNS-QA-02 | Existing two columns | Columns authored before | Side by side from 900px, stacked below |
-| COLUMNS-QA-03 | Image column | Image-only cell on the right | Image first below 900px |
+| COLUMNS-QA-02 | Existing two columns | Columns authored before | Side by side from 768px, stacked below |
+| COLUMNS-QA-03 | Image column | Image-only cell on the right | Image first below 768px |
 | COLUMNS-QA-04 | Multiple rows | 3 rows of 2 | Three rows, equal columns |
 | COLUMNS-QA-05 | In a Tabs Container | Columns authored before in a tab | Renders in the panel |
 | COLUMNS-QA-06 | Section not a grid | A section with a Columns block | The section isn't laid out as a Columns Container grid |
@@ -433,3 +433,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.22 | Columns of blocks moved to the new Columns Container; the Columns block keeps default content only | docs/handover revision history | 19 October 2026 |
 | Handover 2.27 | Block audit: the Columns Additional tab removed (AEM doesn't deliver it) | docs/handover revision history | 19 October 2026 |
 | Handover 2.28 | The built-in Columns is no longer offered; its definition stays for content authored before; library content migrated | docs/handover revision history | 20 October 2026 |
+| — | The column gap is the design token `--collection-section-item-gap` (1.5rem from 768px, unchanged) | KB-D-087 | 1 December 2026 |

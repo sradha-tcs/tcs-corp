@@ -406,6 +406,32 @@
           }
         },
         {
+          "component": "select",
+          "valueType": "string",
+          "name": "linksLayout",
+          "label": "Links layout",
+          "value": "",
+          "options": [
+            {
+              "name": "Rows",
+              "value": ""
+            },
+            {
+              "name": "Cards",
+              "value": "cards"
+            }
+          ],
+          "description": "Rows (default): one link per line, as before. Cards: link cards (eyebrow, tag and date at the top, the title below, the arrow at the bottom right) in the List's columns per breakpoint.",
+          "condition": {
+            "===": [
+              {
+                "var": "displayAsTeaser"
+              },
+              false
+            ]
+          }
+        },
+        {
           "...": "../../models/_card-list.json#/fields/cardsShow"
         },
         {
@@ -1372,6 +1398,10 @@
               "value": "image"
             },
             {
+              "name": "Half image",
+              "value": "half-image"
+            },
+            {
               "name": "Panel",
               "value": "panel"
             },
@@ -1408,6 +1438,10 @@
             {
               "name": "Brand blue",
               "value": "brand"
+            },
+            {
+              "name": "Blue (#4673DB)",
+              "value": "blue"
             },
             {
               "name": "Light blue",
@@ -1492,6 +1526,110 @@
           "label": "Show Action Label",
           "value": true,
           "description": "On (default): the card shows its call to action (the Call to action label, else the card style's default, e.g. Explore on panels). Off: no call to action, no action element and no default label; the title is the card's link. Only this card follows it."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "titleSize",
+          "label": "Title size",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ],
+          "value": "",
+          "description": "The card title's font size: the site's heading sizes (larger from the tablet up); the heading level stays as it is. Default: the card style's size."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "titleColor",
+          "label": "Title colour",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Black",
+              "value": "black"
+            },
+            {
+              "name": "White",
+              "value": "white"
+            }
+          ],
+          "value": "",
+          "description": "Default: the card style's colour. Choose one with enough contrast on the card colour."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "descriptionColor",
+          "label": "Description colour",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "White",
+              "value": "white"
+            },
+            {
+              "name": "#CDCDCD",
+              "value": "cdcdcd"
+            }
+          ],
+          "value": "",
+          "description": "For dark card colours. Default: the card style's colour."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "hoverEffect",
+          "label": "Card hover effect",
+          "value": "",
+          "options": [
+            {
+              "name": "Use the list's setting",
+              "value": ""
+            },
+            {
+              "name": "None",
+              "value": "none"
+            },
+            {
+              "name": "Reveal on hover",
+              "value": "reveal"
+            }
+          ],
+          "description": "Panel cards only. Empty (default): the List's Card hover effect. None or Reveal on hover: this card only, whatever the List's."
         }
       ]
     }

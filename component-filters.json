@@ -12,9 +12,12 @@
     "id": "section",
     "components": [
       "text",
+      "text-block",
       "image",
+      "image-block",
       "button-block",
       "title",
+      "title-block",
       "page-header",
       "hero",
       "teaser",
@@ -66,9 +69,12 @@
     "components": [
       "column-break",
       "text",
+      "text-block",
       "image",
+      "image-block",
       "button-block",
       "title",
+      "title-block",
       "hero",
       "teaser",
       "image-collage",
@@ -148,7 +154,9 @@
     "id": "gen-carousel",
     "components": [
       "hero",
-      "teaser"
+      "teaser",
+      "video",
+      "cards"
     ]
   },
   {
@@ -253,9 +261,12 @@
       "tab",
       "column-break",
       "text",
+      "text-block",
       "image",
+      "image-block",
       "button-block",
       "title",
+      "title-block",
       "hero",
       "teaser",
       "image-collage",
@@ -290,8 +301,7 @@
     "id": "teaser",
     "components": [
       "teaser-link",
-      "teaser-stat",
-      "teaser-collage-image"
+      "teaser-stat"
     ]
   },
   {
@@ -299,5 +309,85 @@
     "components": [
       "testimonial-stat"
     ]
+  },
+  {
+    "id": "richtext",
+    "components": [
+      "richtext"
+    ],
+    "rte": {
+      "toolbar": {
+        "format": [
+          "bold",
+          "italic",
+          "underline",
+          "strike",
+          "code_inline"
+        ],
+        "indentation": [
+          "indent",
+          "outdent"
+        ],
+        "blocks": [
+          "paragraph",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "code_block",
+          "blockquote"
+        ],
+        "list": [
+          "bullet_list",
+          "ordered_list"
+        ],
+        "insert": [
+          "link",
+          "unlink",
+          "image",
+          "special_characters"
+        ],
+        "sr_script": [
+          "superscript",
+          "subscript"
+        ],
+        "editor": [
+          "removeformat",
+          "clean_unsupported_tags",
+          "paste_text"
+        ],
+        "sections": [
+          "format",
+          "blocks",
+          "list",
+          "indentation",
+          "insert",
+          "sr_script",
+          "editor"
+        ]
+      },
+      "actions": {
+        "bold": {
+          "tag": "strong"
+        },
+        "italic": {
+          "tag": "em"
+        },
+        "strike": {
+          "tag": "del"
+        },
+        "image": {
+          "wrapInPicture": true
+        },
+        "indentation": {
+          "scope": "lists"
+        },
+        "link": {
+          "hideTarget": true
+        }
+      }
+    }
   }
 ]

@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import {
-  ITEM_DISPLAY, ITEM_FIELDS, ITEM_LAYOUT, ITEM_LAYOUT_BEFORE_CTA, applyOverrides, itemDisplay, itemLayoutFor, mergeFixedItems, applyTagMatching, buildCards, ctaToggleApplies, deduplicateCards, isSafeUrl, kindOf, limitCards,
+  ITEM_DISPLAY, ITEM_FIELDS, ITEM_LAYOUT, ITEM_LAYOUT_BEFORE_CTA, ITEM_LAYOUT_BEFORE_HOVER,
+  ITEM_LAYOUT_BEFORE_STYLE, applyOverrides, itemDisplay, itemLayoutFor, mergeFixedItems, applyTagMatching, buildCards, ctaToggleApplies, deduplicateCards, isSafeUrl, kindOf, limitCards,
   normalizeConfig, normalizePageToCard, resolveFixedItems, resolveParentPages, showsFeatureAuthor,
   sortCards, toSafeId, validateConfig, withIds,
 } from '../../blocks/list/list-data.js';
@@ -91,6 +92,33 @@ describe('feature card author (Show author on feature card)', () => {
     assert.deepEqual(JSON.stringify(field.condition).match(/"var":"\w+"/g), ['"var":"displayAsTeaser"', '"var":"featureFirst"']);
     // the Cards block has no authors: no field there
     assert.ok(!fields('cards').some((f) => f.name === 'featureShowAuthor'));
+  });
+});
+
+describe('links layout (Display as teaser off: Rows or Cards)', () => {
+  const links = { displayasteaser: 'false' };
+  it('lists authored before stay rows', () => {
+    assert.equal(config().linksLayout, 'rows');
+    assert.equal(config(links).linksLayout, 'rows');
+    assert.equal(config({ ...links, linkslayout: '' }).linksLayout, 'rows');
+    assert.equal(config({ ...links, linkslayout: 'unknown' }).linksLayout, 'rows');
+  });
+  it('Cards: link cards, only while Display as teaser is off', () => {
+    assert.equal(config({ ...links, linkslayout: 'cards' }).linksLayout, 'cards');
+    assert.equal(config({ ...links, linkslayout: 'Cards' }).linksLayout, 'cards');
+    // a value saved before the teaser was turned on isn't read
+    assert.equal(config({ displayasteaser: 'true', linkslayout: 'cards' }).linksLayout, 'rows');
+    assert.equal(config({ linkslayout: 'cards' }).linksLayout, 'rows');
+  });
+  it('the dialog field: List only, shown only with Display as teaser off, Rows by default', async () => {
+    const models = JSON.parse(await readFile(new URL('../../component-models.json', import.meta.url), 'utf8'));
+    const fields = (id) => models.find((m) => m.id === id).fields;
+    const field = fields('list').find((f) => f.name === 'linksLayout');
+    assert.equal(field.value, '');
+    assert.deepEqual(field.options.map((o) => o.value), ['', 'cards']);
+    assert.deepEqual(field.condition, { '===': [{ var: 'displayAsTeaser' }, false] });
+    // the Cards block's dialog is unchanged
+    assert.ok(!fields('cards').some((f) => f.name === 'linksLayout'));
   });
 });
 
@@ -412,26 +440,92 @@ describe('list item cells', () => {
     assert.deepEqual(ITEM_LAYOUT, modelLayout('blocks/list/_list.json', 'list-item'));
     assert.deepEqual(ITEM_FIELDS, ITEM_LAYOUT.filter(Boolean));
   });
-  // the current model: CTA style after Open in a new tab (Link tab)
-  const fieldsNow = () => {
+  // the model before the title style: CTA style after Open in a new tab (Link tab)
+  const fieldsWithCta = () => {
     const [link, newTab, ...content] = fields();
     return [link, newTab, cell('primary'), ...content];
   };
-  it('reads a row with a cell per field (20 cells)', () => {
+  // the model before the Card hover effect: Title size, Title colour and Description colour at
+  // the end (Display tab)
+  const fieldsBeforeHover = () => [...fieldsWithCta(), cell('h2'), cell('white'), cell('cdcdcd')];
+  // the current model: the Card hover effect last (Display tab, KB-D-081)
+  const fieldsNow = () => [...fieldsBeforeHover(), cell('reveal')];
+  const withTabs = ([link, newTab, ctaStyle, ...content]) => [cell(), link, newTab, ctaStyle, cell(),
+    ...content.slice(0, 7), cell(), ...content.slice(7)];
+  const assertStyle = (cells) => {
+    assert.equal(cells.ctaStyle.textContent, 'primary');
+    assert.equal(cells.titleSize.textContent, 'h2');
+    assert.equal(cells.titleColor.textContent, 'white');
+    assert.equal(cells.descriptionColor.textContent, 'cdcdcd');
+  };
+  it('reads a row with a cell per field (24 cells, starting with the link)', () => {
     const row = fieldsNow();
     assert.equal(row.length, ITEM_FIELDS.length);
-    assert.deepEqual(itemLayoutFor(row.length), ITEM_FIELDS);
+    assert.equal(row.length, 24);
+    assert.deepEqual(itemLayoutFor(row.length, false), ITEM_FIELDS);
     const cells = matchCells(withoutTabCells(row, ITEM_LAYOUT), ITEM_FIELDS, {});
+    assertRead(cells);
+    assertStyle(cells);
+    assert.equal(cells.hoverEffect.textContent, 'reveal');
+  });
+  it('reads a row as AEM delivers it, with an empty cell per dialog tab (27 cells)', () => {
+    const row = withTabs(fieldsNow());
+    assert.equal(row.length, ITEM_LAYOUT.length);
+    assert.equal(row.length, 27);
+    assert.deepEqual(itemLayoutFor(row.length), ITEM_LAYOUT);
+    const cells = matchCells(withoutTabCells(row, ITEM_LAYOUT), ITEM_FIELDS, {});
+    assertRead(cells);
+    assertStyle(cells);
+    assert.equal(cells.hoverEffect.textContent, 'reveal');
+  });
+  it('reads a row rendered before the Card hover effect (26 cells): the List decides', () => {
+    const row = withTabs(fieldsBeforeHover());
+    assert.equal(row.length, 26);
+    const layout = itemLayoutFor(row.length);
+    assert.deepEqual(layout, ITEM_LAYOUT_BEFORE_HOVER);
+    const cells = matchCells(withoutTabCells(row, layout), layout.filter(Boolean), {});
+    assertRead(cells);
+    assertStyle(cells);
+    assert.equal(cells.hoverEffect, undefined);
+  });
+  it('reads a row rendered before the Card hover effect without its tab cells (23 cells)', () => {
+    const row = fieldsBeforeHover();
+    assert.equal(row.length, 23);
+    const layout = itemLayoutFor(row.length, false);
+    assert.deepEqual(layout, ITEM_LAYOUT_BEFORE_HOVER.filter(Boolean));
+    const cells = matchCells(withoutTabCells(row, layout), layout.filter(Boolean), {});
+    assertRead(cells);
+    assertStyle(cells);
+    assert.equal(cells.hoverEffect, undefined);
+  });
+  it('reads a row rendered before the title style (23 cells, starting with a tab cell)', () => {
+    const row = withTabs(fieldsWithCta());
+    assert.equal(row.length, 23);
+    const layout = itemLayoutFor(row.length, true);
+    assert.deepEqual(layout, ITEM_LAYOUT_BEFORE_STYLE);
+    const cells = matchCells(withoutTabCells(row, layout), layout.filter(Boolean), {});
+    assertRead(cells);
+    assert.equal(cells.ctaStyle.textContent, 'primary');
+    assert.equal(cells.titleSize, undefined);
+  });
+  it('reads a row rendered before the title style without its tab cells (20 cells)', () => {
+    const row = fieldsWithCta();
+    assert.equal(row.length, 20);
+    const layout = itemLayoutFor(row.length);
+    assert.deepEqual(layout, ITEM_LAYOUT_BEFORE_STYLE.filter(Boolean));
+    const cells = matchCells(withoutTabCells(row, layout), layout.filter(Boolean), {});
     assertRead(cells);
     assert.equal(cells.ctaStyle.textContent, 'primary');
   });
-  it('reads a row as AEM delivers it, with an empty cell per dialog tab (23 cells)', () => {
-    const [link, newTab, ctaStyle, ...content] = fieldsNow();
-    const row = [cell(), link, newTab, ctaStyle, cell(), ...content.slice(0, 7), cell(), ...content.slice(7)];
-    assert.equal(row.length, ITEM_LAYOUT.length);
-    const cells = matchCells(withoutTabCells(row, ITEM_LAYOUT), ITEM_FIELDS, {});
-    assertRead(cells);
-    assert.equal(cells.ctaStyle.textContent, 'primary');
+  it('gives a card its item\'s Title size, Title colour and Description colour', () => {
+    const card = applyOverrides({ title: 'A' }, { titleSize: 'H3', titleColor: 'black', descriptionColor: 'cdcdcd' });
+    assert.equal(card.titleSize, 'h3');
+    assert.equal(card.titleColor, 'black');
+    assert.equal(card.descriptionColor, 'cdcdcd');
+    const none = applyOverrides({ title: 'A' }, { titleSize: '96', titleColor: 'red', descriptionColor: '' });
+    assert.equal(none.titleSize, undefined);
+    assert.equal(none.titleColor, undefined);
+    assert.equal(none.descriptionColor, undefined);
   });
   it('reads a row rendered before CTA style (22 cells)', () => {
     const [link, newTab, ...content] = fields();

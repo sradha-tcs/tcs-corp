@@ -15,18 +15,16 @@ import {
   getMetadata,
 } from './aem.js';
 import { applyBlockOptions } from '../decorators/block-options-decorator.js';
-import { prepareMotion } from '../decorators/motion-decorator.js';
-import { trackBlocks, trackInteractions } from '../decorators/data-layer-decorator.js';
 import { buildImage, decorateDeliveryImages } from '../decorators/responsive-image-decorator.js';
 import { decorateButton } from '../decorators/button-decorator.js';
 import { decorateButtons } from '../decorators/content-buttons-decorator.js';
-import { decorateHead } from '../decorators/seo-decorator.js';
 import { reserveHeaderSpace } from '../utils/header-space.js';
 import { getPlaceholders } from '../utils/placeholders.js';
 import { addSkipLink } from '../decorators/a11y-decorator.js';
 import { hiddenParts, markHiddenParts } from '../utils/page-visibility.js';
 import { availableId } from '../utils/ids.js';
 import { sheetOverrides } from '../utils/sheet-metadata.js';
+import { getPageLanguage } from '../utils/metadata.js';
 import blockModules, { blockStylesheet } from './module-graph.js';
 import {
   DEFAULT_LOCALE, getLocale, localePagePath, resolvePagePath,
@@ -43,7 +41,7 @@ const SECTION_OPTIONS = [
 // Text width per device (% of the row; empty: full), as text-width-{device}-{value} classes
 const TEXT_WIDTH_DEVICES = ['mobile', 'tablet', 'desktop'];
 const TEXT_WIDTHS = ['75', '66', '50', '33'];
-const BACKGROUND_BREAKPOINTS = [{ media: '(min-width: 600px)', width: '2000' }, { width: '750' }];
+const BACKGROUND_BREAKPOINTS = [{ media: '(min-width: 641px)', width: '2000' }, { width: '750' }];
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -182,14 +180,21 @@ function applySectionBlockOptions(section, block) {
  * @param {Element} container The main element, or the parent of re-rendered sections
  */
 function buildCarouselSections(container) {
-  container.querySelectorAll(':scope > .section.gen-carousel-section').forEach((section) => {
+  container.querySelectorAll(':scope > .section.gen-carousel-section, :scope > .section.gen-carousel-sticky-scroll').forEach((section) => {
     if (section.querySelector(':scope > .gen-carousel-wrapper')) return;
     const carousel = document.createElement('div');
     carousel.className = 'gen-carousel';
+    if (section.classList.contains('gen-carousel-sticky-scroll')) carousel.classList.add('sticky-scroll');
     const {
       carouselnavigation: navigation, carouselinterval: interval, carouselarialabel: label,
     } = section.dataset;
     if (navigation) carousel.classList.add(toClassName(navigation));
+    // the header above the slides (Title, Heading type = headingLevel, Description, CTA link,
+    // CTA text = ctaLabel, CTA style): read by blocks/gen-carousel/gen-carousel.js
+    ['title', 'headinglevel', 'description', 'ctalink', 'ctalabel', 'ctastyle'].forEach((key) => {
+      const value = section.dataset[key]?.trim();
+      if (value) carousel.dataset[key] = value;
+    });
     if (interval) carousel.dataset.interval = interval;
     if (label?.trim()) carousel.setAttribute('aria-label', label.trim());
     applySectionBlockOptions(section, carousel);
@@ -549,36 +554,67 @@ export function preloadBlockModules(source, { styles = true } = {}) {
 /**
  * Starts loading the data the page's blocks share (each loads once and is cached) when the lazy
  * phase begins, so the blocks below the first section don't each wait for it in turn: the query
- * index, taxonomy and redirects for Lists, Filter Lists and Conversation Canvas menus. The query
- * index on every page: the header's tablet / mobile menu (blocks/tcs-header on the Navigation
- * page) lists pages from it, and loads in parallel with it instead of after it; a page with Hide
- * Header loads it only for these blocks of its own. (Not in the eager phase: it would compete
- * with the LCP image.)
+ * index, taxonomy and redirects for Lists, Filter Lists and Conversation Canvas menus. Only for
+ * these blocks: the header's tablet / mobile menu (blocks/tcs-header) loads the index itself
+ * when it's first used, so pages without them don't load and parse it. (Not in the eager phase:
+ * it would compete with the LCP image.)
  * @param {Element} main
  */
 function prefetchData(main) {
   const listsPages = !!main?.querySelector('.list, .filter-list, .conversation-canvas');
-  // without a header (Hide Header), only for the page's own blocks
-  if (!hidden.header || listsPages) {
-    import('../utils/query-index.js').then(({ getPages }) => getPages());
-  }
   if (!listsPages) return;
+  import('../utils/query-index.js').then(({ getPages }) => getPages());
   import('../utils/taxonomy.js').then(({ loadTaxonomy }) => loadTaxonomy());
   if (main.querySelector('.list')) {
     import('../utils/redirects.js').then(({ loadRedirects }) => loadRedirects());
   }
 }
 
+/*
+ * Modules that aren't needed to show the first section load on demand (no modulepreload, not
+ * parsed or run before LCP): the data layer and the SEO / social head tags at the start of the
+ * lazy phase, the block animations only for a section with an animated block.
+ */
+let dataLayer = null;
+const loadDataLayer = () => {
+  dataLayer ||= import('../decorators/data-layer-decorator.js');
+  return dataLayer;
+};
+
+/**
+ * Prepares the block animations of a section before it is shown (decorators/motion-decorator.js,
+ * loaded only when a block of the section has an Animation Type or Background animation class:
+ * motion-* / bg-motion-*).
+ * @param {Element} section
+ */
+async function prepareSectionMotion(section) {
+  if (!section?.querySelector('.block[class*="motion-"]')) return;
+  const { prepareMotion } = await import('../decorators/motion-decorator.js');
+  await prepareMotion(section);
+}
+
+/**
+ * Lets the browser handle input and paint between sections (scheduler.yield where supported):
+ * each section's decoration, style and layout is a task of its own instead of one long task.
+ * @returns {Promise<void>}
+ */
+const yieldToMain = () => (window.scheduler?.yield
+  ? window.scheduler.yield()
+  : new Promise((resolve) => { setTimeout(resolve, 0); }));
+
 /**
  * Loads the sections in order, as loadSections (aem.js) does; each section's block animations
- * are prepared once its blocks are decorated, before it is shown (decorators/motion-decorator.js).
+ * are prepared once its blocks are decorated, before it is shown; the main thread is yielded
+ * between sections.
  * @param {Element} main
  */
 async function loadMainSections(main) {
   const sections = [...main.querySelectorAll('div.section')];
   for (let i = 0; i < sections.length; i += 1) {
     // eslint-disable-next-line no-await-in-loop
-    await loadSection(sections[i], prepareMotion);
+    if (i > 0) await yieldToMain();
+    // eslint-disable-next-line no-await-in-loop
+    await loadSection(sections[i], prepareSectionMotion);
     if (i === 0 && sampleRUM.enhance) sampleRUM.enhance();
   }
 }
@@ -588,8 +624,9 @@ async function loadMainSections(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  decorateHead();
-  trackInteractions();
+  // the page's language at once (screen readers, hyphenation); the other head tags come with the
+  // SEO decorator in the lazy phase
+  document.documentElement.lang = getPageLanguage();
   decorateTemplateAndTheme();
   decoratePageType();
   // the parts the page hides are marked before it is shown: a hidden header keeps no space
@@ -611,14 +648,14 @@ async function loadEager(doc) {
     const first = main.querySelector('.section');
     if (first) preloadBlockModules(first);
     await loadSection(first, async (section) => {
-      await prepareMotion(section);
+      await prepareSectionMotion(section);
       await waitForFirstImage(section);
     });
   }
 
   try {
     /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
-    if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
+    if (window.innerWidth >= 768 || sessionStorage.getItem('fonts-loaded')) {
       loadFonts();
     }
   } catch (e) {
@@ -647,6 +684,10 @@ function autolinkModals(doc) {
 }
 
 async function loadLazy(doc) {
+  // the SEO / social head tags and the data layer (page entry, interactions): right after the
+  // first section is shown, not before it
+  import('../decorators/seo-decorator.js').then(({ decorateHead }) => decorateHead());
+  loadDataLayer().then(({ trackInteractions }) => trackInteractions());
   autolinkModals(doc);
   const main = doc.querySelector('main');
   // the modules of the other blocks, the header and footer and the blocks of their fragments
@@ -673,7 +714,7 @@ async function loadLazy(doc) {
 
   await loadMainSections(main);
   if (footer) footer.style.display = '';
-  trackBlocks(main);
+  loadDataLayer().then(({ trackBlocks }) => trackBlocks(main));
   addErrorBackButton(main);
 
   const { hash } = window.location;
@@ -692,7 +733,7 @@ function loadDelayed() {
   // eslint-disable-next-line import/no-cycle
   window.setTimeout(() => {
     // header, footer and blocks loaded later (e.g. modals)
-    trackBlocks(document);
+    loadDataLayer().then(({ trackBlocks }) => trackBlocks(document));
     import('./delayed.js');
   }, 3000);
   // load anything that can be postponed to the latest here

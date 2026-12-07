@@ -1,8 +1,8 @@
-import { loadFragment } from '../fragment/fragment.js';
+import { hasContent, loadFragment } from '../fragment/fragment.js';
 import { pictureOf } from '../../decorators/image-decorator.js';
 import { prepareMotion } from '../../decorators/motion-decorator.js';
 import {
-  rememberHeaderSpace, setHeaderOverlay, setHeaderPosition,
+  rememberHeaderSpace, setHeaderOverlay, setHeaderPosition, settleHeaderOverlay,
 } from '../../utils/header-space.js';
 import { getInheritedMetadata } from '../../utils/inherited-metadata.js';
 import { linkOf } from '../../utils/links.js';
@@ -20,7 +20,7 @@ import { LIGHT_CLASSES, headerTheme } from './header-theme.js';
  *   the eager phase; it loads the page's Navigation page (inherited, else the locale's
  *   references/nav), mounts it as <header><div class="nav-wrapper"><nav id="nav"> (header
  *   Canvases in <div class="nav-canvas">) and runs the header's scroll, height and logo theme
- *   behaviour (decorateSiteHeader). It replaces the former blocks/header (KB-D-078).
+ *   behaviour (decorateSiteHeader). It replaces the former blocks/header (KB-D-105).
  * - the authored block on the Navigation page (or any page): the TCS and TATA logos, the tablet /
  *   mobile menu toggle and its drawer (decorate). In the nav fragment it also applies the Header
  *   over the first block and the header positions.
@@ -60,7 +60,8 @@ function setupDynamicLogoTheme(toggleBtn) {
       const rect = el.getBoundingClientRect();
       return rect.top <= y && rect.bottom > y;
     });
-    const hero = section?.querySelector('.hero');
+    // a Hero with the Article and case study variation is a Page Header, not a banner
+    const hero = section?.querySelector('.hero:not(.variation-article-case-study)');
     const theme = headerTheme({
       menuOpen: toggleBtn?.getAttribute('aria-expanded') === 'true',
       overlay: html.dataset.headerOverlay || '',
@@ -75,13 +76,21 @@ function setupDynamicLogoTheme(toggleBtn) {
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(update);
   };
+  // changes to the page's sections (blocks decorating, sections shown) come in bursts while the
+  // page loads: measure once they settle, not in every frame of the burst (each measure is a
+  // layout of the whole page; Lighthouse: 127ms of main-thread work on a Home page)
+  let settle = 0;
+  const scheduleSettled = () => {
+    clearTimeout(settle);
+    settle = setTimeout(schedule, 150);
+  };
 
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
   document.addEventListener('header:menu', schedule);
   const main = document.querySelector('main');
   if (main) {
-    new MutationObserver(schedule).observe(main, {
+    new MutationObserver(scheduleSettled).observe(main, {
       childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'data-section-status'],
     });
   }
@@ -131,18 +140,21 @@ function trackHeaderHeight(header) {
 }
 
 /**
- * The page's Navigation page as a fragment: its own (page property or metadata sheet nav column,
- * inherited from the parent pages), else the locale's references/nav. Both requests start at once;
- * a configured page that can't be loaded falls back to the default.
+ * The page's Navigation page as a fragment: the page's own Navigation value (page property or
+ * metadata), else the nearest parent page's up to the root page, at any path and depth (e.g.
+ * references/header-collection/tcsheader); the locale's references/nav only when there is no
+ * value or the configured page can't load or has no content (e.g. a folder page): requested only
+ * then, so no 404 for a site without it
  * @returns {Promise<Element|null>}
  */
 function loadNavFragment() {
-  const defaultPath = resolvePagePath('', 'references/nav');
-  const defaultFragment = loadFragment(defaultPath);
+  const withContent = (fragment) => (hasContent(fragment) ? fragment : null);
   return getInheritedMetadata('nav').then(async (value) => {
+    const defaultPath = resolvePagePath('', 'references/nav');
     const navPath = resolvePagePath(value, 'references/nav');
-    if (navPath === defaultPath) return defaultFragment;
-    return (await loadFragment(navPath)) || defaultFragment;
+    const fragment = withContent(await loadFragment(navPath));
+    if (fragment || navPath === defaultPath) return fragment;
+    return withContent(await loadFragment(defaultPath));
   });
 }
 
@@ -177,6 +189,9 @@ function takeCanvasSections(nav) {
 async function decorateSiteHeader(block) {
   const header = block.closest('header');
   const [t, fragment] = await Promise.all([getPlaceholders(), loadNavFragment()]);
+  // the nav's TCS Header has set its Header over the first block by now; without one, the
+  // first-visit guess goes back to the automatic layout (utils/header-space.js)
+  settleHeaderOverlay();
   if (!fragment) return;
 
   const nav = document.createElement('nav');
@@ -335,16 +350,15 @@ function menuLink(node, currentPath, className) {
 }
 
 /**
- * Builds the Mobile Drawer: the main view (L1 accordions with their L2 pages, the AI search)
- * and the L3 panel, which replaces the main view while an L2 page's children are shown
- * @returns {{ drawer: Element, showMain: Function }} showMain returns to the main view
+ * Fills the Mobile Drawer: the main view (L1 accordions with their L2 pages, the AI search)
+ * and the L3 panel, which replaces the main view while an L2 page's children are shown.
+ * Built on first use (the menu button's first hover, focus, touch or click), not while the page
+ * loads: the drawer is closed until then and never shown from 1024px, and building it means
+ * loading the query index and creating a node per page (a long task on large sites).
+ * @param {Element} drawer the empty drawer element (in the DOM, hidden)
+ * @returns {Promise<{ showMain: Function }>} showMain returns to the main view
  */
-async function buildMobileDrawer(root, depth, t) {
-  const drawer = document.createElement('div');
-  drawer.className = 'tcs-header-menu-drawer';
-  drawer.id = `tcs-header-menu-${crypto.randomUUID()}`;
-  drawer.hidden = true;
-
+async function buildMobileDrawer(drawer, root, depth, t) {
   const content = document.createElement('div');
   content.className = 'tcs-header-drawer-content';
 
@@ -477,7 +491,7 @@ async function buildMobileDrawer(root, depth, t) {
   content.append(main, l3Panel);
   drawer.append(content);
 
-  return { drawer, showMain };
+  return { showMain };
 }
 
 function buildLogo(imageCell, altCell, linkCell, className, fallback) {
@@ -546,15 +560,27 @@ export default async function decorate(block) {
   toggleBtn.setAttribute('aria-label', t('mainNavigation', 'Main navigation'));
   toggleBtn.setAttribute('aria-expanded', 'false');
 
-  // Build the complete drawer
-  const { drawer, showMain } = await buildMobileDrawer(root, depth, t);
+  // the drawer is in the DOM from the start (aria-controls), its menu is built on first use
+  const drawer = document.createElement('div');
+  drawer.className = 'tcs-header-menu-drawer';
+  drawer.id = `tcs-header-menu-${crypto.randomUUID()}`;
+  drawer.hidden = true;
   toggleBtn.setAttribute('aria-controls', drawer.id);
+  let menu = null;
+  const buildMenu = () => {
+    menu ||= buildMobileDrawer(drawer, root, depth, t);
+    return menu;
+  };
+  // start on the first sign of intent, so the menu is usually ready by the click
+  ['pointerenter', 'pointerdown', 'focus'].forEach((type) => {
+    toggleBtn.addEventListener(type, buildMenu, { once: true, passive: true });
+  });
 
   const setMenuOpen = (nextState) => {
     toggleBtn.setAttribute('aria-expanded', String(nextState));
     drawer.hidden = !nextState;
     // closing the menu returns it to the main (L1) view; open accordions stay open
-    if (!nextState) showMain();
+    if (!nextState) menu?.then(({ showMain }) => showMain());
     document.body.classList.toggle('nav-menu-open', nextState);
 
     // a drawer moved into the header's nav wrapper (see below) stays in sync
@@ -568,9 +594,11 @@ export default async function decorate(block) {
     document.dispatchEvent(new CustomEvent('header:menu', { detail: { open: nextState } }));
   };
 
-  toggleBtn.addEventListener('click', (event) => {
+  toggleBtn.addEventListener('click', async (event) => {
     event.stopPropagation();
-    setMenuOpen(toggleBtn.getAttribute('aria-expanded') !== 'true');
+    const open = toggleBtn.getAttribute('aria-expanded') !== 'true';
+    if (open) await buildMenu();
+    setMenuOpen(open);
   });
 
   // focus moved out of the header (e.g. to the Conversation Canvas of the page) closes the menu
@@ -587,7 +615,7 @@ export default async function decorate(block) {
     }
   });
 
-  window.matchMedia('(min-width: 1200px)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
     if (event.matches) setMenuOpen(false);
   });
 

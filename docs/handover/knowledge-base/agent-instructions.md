@@ -41,8 +41,8 @@ Rules:
   decorating, keep the Inter fallback faces, PageSpeed target 100.
 - Privacy: no personal data in the data layer (redactSearchTerm), no secrets, tokens, AEM
   program / environment ids or author hosts anywhere.
-- Adobe standards: vanilla ES6+ and CSS, Airbnb ESLint, rem units, mobile first (600 / 900 /
-  1200px), block-scoped selectors, semantic tokens, UI text from placeholders with an English
+- Adobe standards: vanilla ES6+ and CSS, Airbnb ESLint, rem units, mobile first (641 / 768 /
+  1024px, the design's breakpoints, KB-D-088), block-scoped selectors, semantic tokens, UI text from placeholders with an English
   fallback.
 - Analytics: reuse decorators/data-layer-decorator.js and data-cmp-* attributes. Adobe Tags and
   the Web SDK are not configured; no Target / AJO / consent exists. Adding any of them needs an

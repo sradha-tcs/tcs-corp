@@ -256,7 +256,7 @@
           "component": "aem-content",
           "name": "bgImage",
           "label": "Background Image",
-          "description": "The image beside the form from 992px (the section's background). Empty: uses ambient gradient glow."
+          "description": "The image beside the form from 768px (the section's background). Empty: uses ambient gradient glow."
         },
         {
           "component": "aem-content",

@@ -3,23 +3,17 @@
  * (text and the featured image), secondary (eyebrow above title | text), article (meta row,
  * title and author | text) and display (tags and a display title | text).
  */
+
+/*
+ * text content in the page gutter (design L3: the content is the page width minus the gutter);
+ * a fixed-width section already has it (--section-padding-inline), a full-width one has none
+ */
 .page-header {
   display: flex;
   flex-direction: column;
   gap: var(--space-1000);
   padding-top: var(--space-1000);
-}
-
-/* eyebrow: the content type, or the tags (Figma Eyebrow / Tag) */
-.page-header .page-header-eyebrow,
-.page-header .page-header-tags {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--body-font-size-xs);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.57;
-  letter-spacing: calc(0.01 * var(--body-font-size-xs));
-  text-transform: uppercase;
+  padding-inline: calc(var(--page-gutter) - var(--section-padding-inline, 0rem));
 }
 
 .page-header .page-header-tags {
@@ -30,13 +24,54 @@
   list-style: none;
 }
 
+/* eyebrow: the content type, or the tags (Figma Eyebrow / Tag: 14px medium, uppercase, +0.01em) */
+.page-header .page-header-eyebrow,
+.page-header .page-header-tags {
+  margin: 0;
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-s);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--body-small-line-height);
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-s));
+  text-transform: uppercase;
+}
+
+/* the date line: 14px medium (12px from 1024px) */
+.page-header :is(.page-header-date, .page-header-reading-time, .page-header-meta-line) {
+  margin: 0;
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-s);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--body-line-height);
+  letter-spacing: 0;
+}
+
+.page-header .page-header-timing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+}
+
+/* article: meta row (tags, content type | date, reading time, actions) */
+.page-header .page-header-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400) var(--space-1000);
+}
+
+/*
+ * the title: Heading 1 (32 / 36 / 40 / 48px, design L3 on mobile, tablet and the 48px desktop
+ * of Figma L3 Header 4326:77737), line height 1.2 (design L3), -0.03em (design Heading 1)
+ */
 .page-header .page-header-title {
   margin: 0;
   color: var(--color-text-default);
   font-size: var(--heading-font-size-xxl);
   font-weight: var(--font-weight-regular);
   line-height: 1.2;
-  letter-spacing: calc(-0.03 * var(--heading-font-size-xxl));
+  letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
 }
 
 .page-header .page-header-intro,
@@ -50,7 +85,7 @@
 .page-header .page-header-description {
   color: var(--color-text-default);
   font-size: var(--body-font-size-l);
-  line-height: 1.417;
+  line-height: var(--body-line-height);
 }
 
 .page-header .page-header-description > * {
@@ -69,21 +104,11 @@
   gap: var(--space-400) var(--space-1000);
 }
 
-/* article: meta row (tags, content type | date, reading time, actions) */
-.page-header .page-header-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-400) var(--space-1000);
-}
-
 .page-header .page-header-labels,
 .page-header .page-header-info {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-200) var(--space-1000);
 }
 
 .page-header .page-header-labels {
@@ -93,22 +118,6 @@
 .page-header .page-header-info {
   justify-content: flex-end;
   margin-inline-start: auto;
-}
-
-.page-header .page-header-timing {
-  display: flex;
-  align-items: center;
-  gap: var(--space-200);
-}
-
-.page-header :is(.page-header-date, .page-header-reading-time) {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--body-font-size-xs);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.57;
-  letter-spacing: calc(0.01 * var(--body-font-size-xs));
-  text-transform: uppercase;
 }
 
 .page-header .page-header-timing > .page-header-date + .page-header-reading-time::before {
@@ -121,14 +130,31 @@
   color: var(--color-text-default);
   font-size: var(--body-font-size-s);
   font-weight: var(--font-weight-medium);
-  line-height: 1.375;
+  line-height: var(--body-line-height);
+  letter-spacing: 0;
 }
 
 .page-header .page-header-actions {
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: 1.1875rem; /* design: Page Header actions 19px */
+  margin-inline-start: 1.1875rem;
+}
+
+/* listen / download / share: 24px buttons with an 18px icon (Figma) */
+.page-header .page-header-actions :is(a, button).button.icon-button {
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
+  min-height: 0;
+  border-radius: var(--radius-full);
+  padding: 0;
+}
+
+.page-header .page-header-actions :is(a, button).button.icon-button::after {
+  display: block;
+  width: 1.125rem; /* design: 18px icon */
+  height: 1.125rem;
 }
 
 /* listen / download / share: dark icons (Figma), brand on hover */
@@ -161,9 +187,9 @@
  */
 .page-header .page-header-ctas a.button.button-bg-white,
 .page-header .page-header-ctas a.button.button-bg-white:is(:hover, :focus-visible) {
-  border-color: var(--grey-200);
-  background-color: var(--white-1000);
-  color: rgb(48 48 48);
+  border-color: var(--color-border-default);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-neutral);
 }
 
 .page-header .page-header-ctas a.button.button-bg-translucent {
@@ -191,7 +217,7 @@
 
 .page-header .page-header-ctas a.button.cta-text-black,
 .page-header .page-header-ctas a.button.cta-text-black:is(:hover, :focus-visible) {
-  color: var(--black-1000);
+  color: var(--color-text-default);
 }
 
 /*
@@ -211,7 +237,7 @@
   gap: var(--space-100);
 
   /* the circle doesn't grow with the breakpoint, so neither does its label (12px) */
-  font-size: 0.75rem;
+  font-size: var(--label-font-size);
   line-height: 1.2;
   letter-spacing: 0;
   text-align: center;
@@ -287,14 +313,14 @@
 
 .page-header.landing .page-header-title {
   font-size: var(--display-font-size-1);
-  letter-spacing: calc(-0.03 * var(--display-font-size-1));
+  letter-spacing: calc(var(--display-letter-spacing-1) * var(--display-font-size-1));
   font-weight: var(--font-weight-semibold);
 }
 
 .page-header.landing .page-header-description {
   margin-top: var(--space-1000);
   font-size: var(--body-font-size-m);
-  line-height: 1.61;
+  line-height: var(--body-small-line-height);
 }
 
 .page-header.landing .page-header-ctas {
@@ -308,15 +334,21 @@
   height: auto;
 }
 
-/* secondary: semibold title */
-.page-header.secondary .page-header-title {
+/*
+ * secondary and article (Figma "L3 Header" 4326:77737 desktop, 4326:63654 tablet): semibold
+ * title; article: 8px between the tags, the date line's "|" 8px from its neighbours (a space and
+ * 0.25rem)
+ */
+.page-header:is(.secondary, .article) .page-header-title {
   font-weight: var(--font-weight-semibold);
 }
 
-/* article: large regular title */
-.page-header.article .page-header-title {
-  font-size: var(--display-font-size-2);
-  letter-spacing: calc(-0.03 * var(--display-font-size-2));
+.page-header.article .page-header-tags {
+  column-gap: var(--space-200);
+}
+
+.page-header .page-header-meta-separator {
+  margin-inline: var(--space-100);
 }
 
 /* display: the tags as a pipe-separated eyebrow, a display title */
@@ -333,12 +365,16 @@
   color: var(--color-text-neutral);
   font-size: var(--display-font-size-1);
   font-weight: var(--font-weight-medium);
-  letter-spacing: calc(-0.02 * var(--display-font-size-1));
+  letter-spacing: calc(var(--display-letter-spacing-1) * var(--display-font-size-1));
 }
 
-@media (width >= 900px) {
-  .page-header {
-    padding-top: var(--space-3000);
+/*
+ * two columns from 641px: secondary and display side by side, the landing text next to its
+ * image; the article's title and text side by side only when each has 480px (30rem)
+ */
+@media (width > 640px) {
+  .page-header .page-header-meta-row {
+    gap: var(--space-400);
   }
 
   .page-header .page-header-columns {
@@ -360,26 +396,42 @@
     align-items: center;
   }
 
-  .page-header:is(.landing, .display) .page-header-title {
-    font-size: 6rem;
+  /* article on tablet (Figma 4326:63654): 80px above */
+  .page-header.article {
+    padding-top: var(--space-2000);
   }
 
-  .page-header.landing .page-header-title {
-    letter-spacing: -0.18rem;
+  .page-header.article .page-header-columns {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  }
+}
+
+@media (width >= 1024px) {
+  .page-header {
+    padding-top: var(--space-3000);
   }
 
-  .page-header.display .page-header-title {
-    letter-spacing: -0.12rem;
+  .page-header .page-header-meta-row {
+    gap: var(--space-600);
+  }
+
+  .page-header :is(.page-header-date, .page-header-reading-time, .page-header-meta-line) {
+    font-size: var(--body-font-size-xs);
+  }
+
+  /* article on desktop (Figma 4326:77737): 200px above */
+  .page-header.article {
+    padding-top: var(--space-5000);
   }
 }
 
 /*
  * Title Font (Desktop / Tablet / Mobile, page-header.js title-desktop-h1 ... title-mobile-h6):
- * the title's size as a heading of that level, per width (the Teaser's Title Type widths);
- * desktop H1 64, H2 48, H3 40, H4 28, H5 24, H6 20px; tablet and mobile H1 40, H2 32, H3 28,
- * H4 24, H5 18, H6 16px. Nothing selected keeps the layout's size; the title stays the H1.
+ * the title's size as a heading of that level, on that device only (the Teaser's Title Type
+ * widths); desktop H1 64, H2 48, H3 40, H4 28, H5 24, H6 20px; tablet and mobile H1 40, H2 32,
+ * H3 28, H4 24, H5 18, H6 16px. Nothing selected keeps the layout's size; the title stays the H1.
  */
-@media (width < 600px) {
+@media (width <= 640px) {
   .page-header:is(.title-mobile-h1, .title-mobile-h2, .title-mobile-h3, .title-mobile-h4, .title-mobile-h5, .title-mobile-h6) .page-header-title {
     font-size: var(--page-header-title-size);
     letter-spacing: calc(-0.03 * var(--page-header-title-size));
@@ -393,7 +445,7 @@
   .page-header.title-mobile-h6 .page-header-title { --page-header-title-size: 1rem; }
 }
 
-@media (600px <= width < 1200px) {
+@media (640px < width < 1024px) {
   .page-header:is(.title-tablet-h1, .title-tablet-h2, .title-tablet-h3, .title-tablet-h4, .title-tablet-h5, .title-tablet-h6) .page-header-title {
     font-size: var(--page-header-title-size);
     letter-spacing: calc(-0.03 * var(--page-header-title-size));
@@ -407,7 +459,7 @@
   .page-header.title-tablet-h6 .page-header-title { --page-header-title-size: 1rem; }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .page-header:is(.title-desktop-h1, .title-desktop-h2, .title-desktop-h3, .title-desktop-h4, .title-desktop-h5, .title-desktop-h6) .page-header-title {
     font-size: var(--page-header-title-size);
     letter-spacing: calc(-0.03 * var(--page-header-title-size));
@@ -428,3 +480,20 @@
 .page-header.text-24px .page-header-description { font-size: 1.5rem; }
 .page-header.text-32px .page-header-description { font-size: 2rem; }
 .page-header.text-40px .page-header-description { font-size: 2.5rem; }
+
+/*
+ * Title weight and Description Font weight (page-header.js pageheader-title-* /
+ * pageheader-description-*): at every width, last in the file so they win over the layouts'
+ * own weights; Layout default keeps them
+ */
+.page-header.pageheader-title-light .page-header-title { font-weight: var(--font-weight-light); }
+.page-header.pageheader-title-regular .page-header-title { font-weight: var(--font-weight-regular); }
+.page-header.pageheader-title-medium .page-header-title { font-weight: var(--font-weight-medium); }
+.page-header.pageheader-title-semibold .page-header-title { font-weight: var(--font-weight-semibold); }
+.page-header.pageheader-title-bold .page-header-title { font-weight: var(--font-weight-bold); }
+
+.page-header.pageheader-description-light .page-header-description { font-weight: var(--font-weight-light); }
+.page-header.pageheader-description-regular .page-header-description { font-weight: var(--font-weight-regular); }
+.page-header.pageheader-description-medium .page-header-description { font-weight: var(--font-weight-medium); }
+.page-header.pageheader-description-semibold .page-header-description { font-weight: var(--font-weight-semibold); }
+.page-header.pageheader-description-bold .page-header-description { font-weight: var(--font-weight-bold); }

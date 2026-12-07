@@ -44,6 +44,7 @@ Definitions are grouped in `component-definition.json`: Default Content (Text, T
 | Section container | `core/franklin/components/section/v1/section` | `name`, `model`, `filter`, `style` (e.g. `columns-container-section`), default values |
 | Built-in | `core/franklin/components/{text,title,image,button,columns}/v1/...` | Fixed fields only |
 
+- **Proxy blocks keep the built-in's fields** (KB-D-084): the Title Block's `title` and `titleType`, the Text Block's rich text `text` (its template names the Text component's `richtext` filter, so the same RTE toolbar applies to the block's rich text field) and the Image Block's `image` and `imageAlt` are the built-in components' fields, so they edit in place as before; Title Type and Alt Text collapse into the title and the image as in the built-ins.
 - **The template name is the block class**: AEM renders a block with the class-name form of its template name, not the component id ("Button Block" gives `button-block`; "Column Break" gives `column-break`). `test/models/block-names.test.mjs` checks that every block component's template name names a block folder.
 - **Key-value blocks** (17: Anchor List, Button, Cards, Column Break, Conversation Canvas, Filter List, List, Page Header, Quote, Separator, Tab, Table List, Tabs block, TCS Header, Teaser, Testimonial, Video) render one `name | value` row per field, read with `readProperties` (`utils/properties.js`). The other blocks render a row per field (or group) in model order.
 - **Only standard resource types** are allowed (`xwalk/no-custom-resource-types`).
@@ -72,6 +73,19 @@ Counted in `component-models.json` at commit 2d06316: 63 models, 991 top-level f
 | `date-time` | 2 | Teaser and Card date |
 
 Other properties: `description` on 418 fields, `condition` on 155, `options` on 471 (4292 options), `validation` on 35, `required` on 23, `min` / `max` on 34, `readOnly` on 6 (the form items' Field type), `placeholder` on 4. The audit counts (926 dialog fields after the first audit, 924 after the re-audit) used another method (`docs/audit/data/dialog-fields.csv`).
+
+
+## Rich text editor (RTE) toolbar of the Text component
+
+| Item | Where | Notes |
+| --- | --- | --- |
+| Toolbar | filter `richtext` in `models/_component-filters.json` (`rte.toolbar`, `rte.actions`) | PR #297; generated into `component-filters.json` by `npm run build:json` |
+| Link from the Text | `"filter": "richtext"` in the Text definition's template (`models/_text.json`) | Stored on a Text when it's created |
+| Text components created before | `scripts/editor-support-rte.js` `applyTextRteFilter` | In the editor only: a Text without a `filter` property gets `data-aue-filter="richtext"`; a filter AEM wrote is kept; block rich text fields aren't touched |
+| Tools | format (bold, italic, underline, strikethrough, inline code), paragraph / H1–H6 / code block / blockquote, bulleted and numbered lists, Indent / Outdent (list items only), link (no target), unlink, image, special characters, superscript / subscript, remove format, clean unsupported tags, paste as text | Alignment, direction, the empty `classes` tool and table are not offered (not published) |
+| Check | `test/models/text-rte-filter.test.mjs` | The filter exists with a toolbar, the Text definition names it, only published tools, the fallback's selector |
+
+Edge Delivery publishes only semantic formatting (strong, em, u, del, sub, sup, code, headings, lists, links, images, blockquote; aem.live markup reference): alignment, direction and paragraph indentation (inline styles / `dir`) would change the editor view but not the published page, and a table in default content becomes a block, so the toolbar doesn't offer them. A site whose code comes from another repository (ultimatix, code last synced 24 November 2026) shows the default toolbar until that repository has this code.
 
 ## Dialog Tabs
 

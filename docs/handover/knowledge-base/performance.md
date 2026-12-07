@@ -61,8 +61,8 @@ flowchart LR
 
 | Phase | What runs (`scripts/scripts.js`) |
 | --- | --- |
-| Eager (`loadEager`) | `decorateHead` (SEO tags, `<html lang>`), `trackInteractions` (data-layer listeners and page entry), template / theme / page-type classes, the 404 content or the Page Type template (`templates/{name}`), `decorateMain`, `reserveHeaderSpace` (the header and `prefetchData` are in the lazy phase: in the eager phase they delayed the LCP image, KB-D-078), `body.appear`, `preloadBlockModules(first section)`, then the first section with `prepareMotion` and `waitForFirstImage` (sets the first image `loading="eager"` and waits for it); `fonts.css` only on wide viewports or when cached |
-| Lazy (`loadLazy`) | Modal auto-links, `preloadBlockModules` for the rest of `main` and the footer's chrome blocks (`footer`, `fragment`, `conversation-canvas`), `loadFooter` (hidden), `loadMainSections` (each section in order, animations prepared before it shows), then footer shown, `trackBlocks(main)`, Go back on 404 pages, hash scroll, `lazy-styles.css`, `loadFonts` |
+| Eager (`loadEager`) | `<html lang>`, template / theme / page-type classes, the 404 content or the Page Type template (`templates/{name}`), `decorateMain`, `reserveHeaderSpace`, `body.appear`, `preloadBlockModules(first section)`, then the first section with `prepareSectionMotion` (the motion decorator only for a section with an animated block) and `waitForFirstImage` (sets the first image `loading="eager"` and waits for it); `fonts.css` only on wide viewports or when cached |
+| Lazy (`loadLazy`) | Modal auto-links, `preloadBlockModules` for the rest of `main` and the chrome blocks (`tcs-header`, `footer`, `fragment`, `conversation-canvas`), `prefetchData`, `loadHeader` (`scripts.js`: an empty TCS Header in `<header>`, KB-D-105), `loadFooter` (hidden), `loadMainSections` (each section in order, animations prepared before it shows), then footer shown, `trackBlocks(main)`, Go back on 404 pages, hash scroll, `lazy-styles.css`, `loadFonts` |
 | Delayed (`loadDelayed`) | After 3 s: `trackBlocks(document)` (blocks added later, such as header, footer, modals) and `import('./delayed.js')`, which is empty ("add delayed functionality here") |
 
 - **Per-block code splitting**: `loadBlock` (`scripts/aem.js`) loads a block's CSS and JS in parallel only when the block is on the page; blocks of a section load one after another, and sections load in order.
@@ -78,12 +78,14 @@ flowchart LR
 | `styles/card-list.css` | `@import` from `blocks/list/list.css` and `blocks/cards/cards.css` (a chained request after the block stylesheet; not in the preload list) |
 | `templates/<name>/<name>.css` | With the Page Type template in the eager phase (`templates/blog/blog.css` imports `article.css`) |
 | `styles/motion.css` | Only on pages with an animated block (`prepareMotion`) |
-| `styles/fonts.css` | Eager on viewports ≥ 900px or when the session flag is set, else end of the lazy phase |
+| Non-visual modules on demand (28 November 2026) | The data layer, the SEO decorator and the motion decorator (with analytics, page-context, privacy, objects, keywords, motion, environment) are imported when needed instead of by `scripts.js`: head.html preloads 18 modules instead of 28. Measured on `/language-master/en/` (mobile, 4x CPU, median of 6): blocking time 162 → 134 ms, longest task 109 → 99 ms, scripts 101 → 91; article pages 93 → 83 scripts |
+| Sections one task each (28 November 2026) | `loadMainSections` yields between sections (`scheduler.yield`), so long tasks are split; every section still loads, in order |
+| `styles/fonts.css` | Eager on viewports ≥ 768px or when the session flag is set, else end of the lazy phase |
 | `styles/lazy-styles.css` | End of the lazy phase (currently only the Universal Editor item placeholder styles) |
 
 ## Images
 
-- Authored images are optimised `/media_…` renditions served as `<picture>` with WebP and fallback sources (`createOptimizedPicture`: 2000px from 600px, 750px below; `format=webply&optimize=medium`).
+- Authored images are optimised `/media_…` renditions served as `<picture>` with WebP and fallback sources (`createOptimizedPicture`: 2000px from 641px, 750px below; `format=webply&optimize=medium`).
 - The first image of the first section is the LCP candidate: `waitForFirstImage` sets `loading="eager"` on it and waits for it before the lazy phase. The Hero sets `loading="eager"` and `fetchPriority="high"` on its image when it opens the page; the Page Header does the same for its featured image; List / Cards "Image loading" Eager gives only the first image a high fetch priority (`decorators/card-list-decorator.js`).
 - `buildImage` (`decorators/responsive-image-decorator.js`) optimises same-origin media URLs and lazy-loads other URLs; section backgrounds use 2000px / 750px. Open: a featured image that isn't site media stays lazy (handover F-14).
 - Icons are lazy `<img>` (16 × 16 attributes). Images committed to git must be optimised (AGENTS.md "Performance"); the only font file is 48,256 bytes.
@@ -98,7 +100,7 @@ flowchart LR
 
 | Source of shift | Prevention |
 | --- | --- |
-| Header (lazy phase) | `header:not(:has(.nav-wrapper))` keeps `--header-reserved` (the logo bar `--nav-height`: 4rem, 7.75rem from 1200px) or the height remembered for the breakpoint (`utils/header-space.js`, `localStorage` key `header-height-v2-<breakpoint>`); from 1200px the header lies over a light first hero out of the flow; the header Canvas lies on the hero and takes no header space |
+| Header (lazy phase) | `header:not(:has(.nav-wrapper))` keeps `--header-reserved` (the logo bar `--nav-height`: 4rem, 7.75rem from 1024px) or the height remembered for the breakpoint (`utils/header-space.js`, `localStorage` key `header-height-v2-<breakpoint>`); from 1024px the header lies over a light first hero out of the flow; the header Canvas lies on the hero and takes no header space |
 | Header / footer content | `header .header` and `footer .footer` stay `visibility: hidden` until `data-block-status="loaded"` |
 | Footer | `display: none` until all main sections have loaded |
 | Fonts | Metric-matched fallback faces |
@@ -126,7 +128,7 @@ flowchart LR
 
 ## Analytics dispatch
 
-The Adobe Client Data Layer (`window.adobeDataLayer`) is filled by `decorators/data-layer-decorator.js`: the page entry and interaction listeners in the eager phase (`trackInteractions`), the blocks of `main` once its sections have loaded (`trackBlocks(main)`), and the rest (header, footer, later blocks) in the delayed phase after 3 s (`trackBlocks(document)`). No analytics library consumes it: Adobe Tags and the Web SDK are **not configured** (blocked: measurement plan), and `scripts/delayed.js` is empty, so there is no tag-manager cost today. When Tags is added, load it from the delayed phase (`scripts/delayed.js`) and re-measure.
+The Adobe Client Data Layer (`window.adobeDataLayer`) is filled by `decorators/data-layer-decorator.js`: the page entry and interaction listeners at the start of the lazy phase (`trackInteractions`, the decorator imported on demand since 28 November 2026; a Tabs or Carousel block of the first section may push its first `cmp:show` just before the page entry), the blocks of `main` once its sections have loaded (`trackBlocks(main)`), and the rest (header, footer, later blocks) in the delayed phase after 3 s (`trackBlocks(document)`). No analytics library consumes it: Adobe Tags and the Web SDK are **not configured** (blocked: measurement plan), and `scripts/delayed.js` is empty, so there is no tag-manager cost today. When Tags is added, load it from the delayed phase (`scripts/delayed.js`) and re-measure.
 
 ## Personalization
 

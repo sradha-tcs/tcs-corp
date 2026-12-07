@@ -1,7 +1,7 @@
 /* ==========================================================================
    TCS Header: Bar & Logos
-   Below 1200px: the TCS and TATA logos on the left (1rem apart), the menu toggle on the right.
-   From 1200px (no toggle): TCS on the left, TATA on the right (Figma logo bar).
+   Below 1024px: the TCS and TATA logos on the left (1rem apart), the menu toggle on the right.
+   From 1024px (no toggle): TCS on the left, TATA on the right (Figma logo bar).
    ========================================================================== */
 
 .tcs-header .tcs-header-bar {
@@ -15,7 +15,7 @@
   margin-left: auto;
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .tcs-header .tcs-header-bar {
     justify-content: space-between;
   }
@@ -47,7 +47,7 @@ header nav :is(.tcs-header-brand, .tcs-header-group) img {
   height: var(--icon-size-s);
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .tcs-header .tcs-header-brand img {
     height: 1.9165rem;
   }
@@ -57,14 +57,14 @@ header nav :is(.tcs-header-brand, .tcs-header-group) img {
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .tcs-header .tcs-header-brand img {
-    width: 9.125rem;
-    height: 2.175rem;
+    width: 9.125rem; /* design: Brand bar logo 146px */
+    height: 2.1875rem; /* design: Brand bar logo 35px */
   }
 
   .tcs-header .tcs-header-group img {
-    height: 2.75rem;
+    height: 2.75rem; /* design: Brand bar secondary logo 44px */
   }
 }
 
@@ -78,7 +78,7 @@ header nav :is(.tcs-header-brand, .tcs-header-group) img {
 header .nav-wrapper {
   --header-fade-progress: var(--header-scroll-progress, 0);
 
-  background-color: var(--background-color);
+  background-color: var(--color-bg-default);
   width: 100%;
   z-index: 20;
   position: fixed;
@@ -91,7 +91,7 @@ header .nav-wrapper {
   position: absolute;
 }
 
-@media (width < 600px) {
+@media (width <= 640px) {
   :where(html[data-header-position-mobile='sticky']) header .nav-wrapper {
     --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -105,7 +105,7 @@ header .nav-wrapper {
   }
 }
 
-@media (600px <= width < 1200px) {
+@media (640px < width < 1024px) {
   :where(html[data-header-position-tablet='sticky']) header .nav-wrapper {
     --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -119,7 +119,7 @@ header .nav-wrapper {
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   :where(html[data-header-position-desktop='sticky']) header .nav-wrapper {
     --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -133,6 +133,11 @@ header .nav-wrapper {
   }
 }
 
+/*
+ * the bar's background edge to edge, its content at most the page width, centred; 16px at the
+ * sides below 1024px (design: FloatingPromptBar mobile header, 16px), the page gutter from 1024px
+ * (design: Brand bar, padding var(--page-gutter))
+ */
 header nav {
   box-sizing: border-box;
   display: flex;
@@ -140,15 +145,15 @@ header nav {
   align-items: center;
   width: 100%;
   margin: auto;
-  max-width: var(--content-max-width);
+  max-width: var(--page-max-width);
   height: var(--nav-height);
   padding-inline: var(--space-400);
   font-family: var(--body-font-family);
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   header nav {
-    padding-inline: var(--space-2000);
+    padding-inline: var(--page-gutter);
   }
 }
 
@@ -162,8 +167,11 @@ header nav a:any-link {
   color: currentcolor;
 }
 
-/* the logo bar below 1200px (Figma mobile and tablet: one logo size for both) */
-@media (width < 1200px) {
+/*
+ * the logo bar below 1024px: TCS 112.82 x 26.89px and TATA 29.55 x 26px (logo size correction of
+ * 6 November 2026, one size for mobile and tablet); from 1024px the design's Brand bar (above)
+ */
+@media (width < 1024px) {
   header nav .tcs-header .tcs-header-brand img {
     width: 7.0512rem;
     height: 1.6806rem;
@@ -179,9 +187,10 @@ header nav a:any-link {
 
 /* Header over the first block: the bar is transparent over a dark opening and fades to white */
 :where(html[data-header-overlay='always']) header .nav-wrapper,
-:where(html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-light, .bg-white, .light))) header .nav-wrapper {
+:where(html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-light, .bg-white, .light, .variation-article-case-study))) header .nav-wrapper {
   --header-logo-invert: calc(1 - var(--header-fade-progress));
 
+  /* rgb(), not a token: tcs-header.js reads the bar's computed rgba() alpha (header-theme.js) */
   background-color: rgb(255 255 255 / var(--header-fade-progress));
 }
 
@@ -195,7 +204,7 @@ header .nav-wrapper:has(.tcs-header-menu-toggle[aria-expanded='true']) {
   background-color: var(--color-bg-default);
 }
 
-/* Header Canvas: the header's Conversation Canvases lie on the bottom of the first screen */
+/* Header Canvas: the header's Conversation Canvases lie on the bottom of the opening section */
 header:has(.nav-canvas) {
   height: var(--nav-height);
 }
@@ -207,13 +216,18 @@ header .nav-canvas {
   flex-direction: column;
   justify-content: flex-end;
   box-sizing: border-box;
+
+  /* the header Canvas row rests on the bottom of the opening section, but never below the bottom
+     of the window (a hero taller than the window, on every page and template, Home too): the
+     visitor sees the bar from the start, and it floats as soon as the page scrolls */
   height: min(var(--conversation-canvas-first-section-bottom, 100dvh), 100dvh);
-  padding-inline: var(--space-600);
   pointer-events: none;
 }
 
-body.home header .nav-canvas {
-  height: var(--conversation-canvas-first-section-bottom, 100dvh);
+header[data-canvas-opener-pending] .nav-canvas {
+  /* not shown until its place is known: the page's opening section (the first one that shows
+     something, canvas-controller.js) has loaded */
+  visibility: hidden;
 }
 
 html:not([data-canvas-journey-state]) header .nav-canvas {
@@ -224,9 +238,11 @@ header:has(.tcs-header-menu-toggle[aria-expanded='true']) .nav-canvas {
   visibility: hidden;
 }
 
+/* the Canvas's page gutter (--conversation-canvas-gutter, conversation-canvas.css) as its side
+   padding, as a Canvas in the page and the footer's */
 header .nav-canvas .conversation-canvas {
   border-radius: 0;
-  padding: 0 0 var(--conversation-canvas-float-offset);
+  padding: 0 var(--conversation-canvas-gutter) var(--conversation-canvas-float-offset);
   background-color: transparent;
 }
 
@@ -250,15 +266,12 @@ header .nav-canvas .conversation-canvas::before {
   display: none;
 }
 
-@media (width >= 600px) {
+/* the header Canvas row is as wide as its bar (the docked and floating widths:
+   conversation-canvas.css; tablet and desktop from 641px, the site's breakpoints, KB-D-088) */
+@media (width > 640px) {
   header .nav-canvas .conversation-canvas-search {
-    width: min(100%, 28.9375rem);
-  }
-}
-
-@media (width >= 1200px) {
-  header .nav-canvas .conversation-canvas-search {
-    width: min(100%, 37.9375rem);
+    width: auto;
+    max-width: 100%;
   }
 }
 
@@ -297,7 +310,7 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
 }
 
 /* Hide Hamburger toggle & Drawer on Desktop */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .tcs-header-menu-toggle,
   .tcs-header-menu-drawer {
     display: none !important;
@@ -305,11 +318,11 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
 }
 
 /* ==========================================================================
-   Mobile Responsive Layout (< 600px)
+   Mobile Responsive Layout (<= 640px)
    ========================================================================== */
 
-@media (width < 1200px) {
-  /* 59px Circular Hamburger Button */
+@media (width < 1024px) {
+  /* the circular menu button (design: FloatingPromptBar menu toggle 59px) */
   .tcs-header-menu-toggle {
     display: flex !important;
     align-items: center;
@@ -330,9 +343,9 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
   .tcs-header-menu-toggle::before {
     content: '';
     display: block;
-    width: 20px;
-    height: 20px;
-    background-color: #FFF;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: var(--color-icon-on-brand);
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cline x1='3' y1='12' x2='21' y2='12'/%3E%3Cline x1='3' y1='18' x2='21' y2='18'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
@@ -353,7 +366,7 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
     inset: var(--nav-height) 0 0;
     height: auto;
     max-height: calc(100dvh - var(--nav-height));
-    background-color: #FFF !important;
+    background-color: var(--color-bg-default) !important;
     z-index: 40;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -366,11 +379,11 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
    */
   .tcs-header-drawer-content {
     /* Figma open accordion and L3 list background (no design token) */
-    --tcs-nav-open-bg: #f2f6fc;
+    --tcs-header-nav-open-bg: #f2f6fc;
 
     display: flex;
     flex-direction: column;
-    padding: 1rem 1rem 2.5rem;
+    padding: var(--space-400) var(--space-400) var(--space-1000);
     box-sizing: border-box;
     background-color: var(--color-bg-default);
   }
@@ -381,7 +394,7 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
   }
 
   .tcs-header-menu-drawer .tcs-header-drawer-main {
-    gap: 2rem;
+    gap: var(--space-800);
   }
 
   .tcs-header-menu-drawer :is(.tcs-header-drawer-main, .tcs-header-l3-panel, .tcs-accordion-submenu)[hidden] {
@@ -406,7 +419,7 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
 
   .tcs-header-menu-drawer .tcs-accordion-item.is-open {
     border-bottom-color: transparent;
-    background-color: var(--tcs-nav-open-bg);
+    background-color: var(--tcs-header-nav-open-bg);
   }
 
   /* the row toggles the accordion; its label is a link to the L1 page */
@@ -414,9 +427,9 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 1rem;
-    min-height: 4.5rem;
-    padding: 0 1rem;
+    gap: var(--space-400);
+    min-height: 4.5rem; /* design: mobile navigation row 72px */
+    padding: 0 var(--space-400);
   }
 
   .tcs-header-menu-drawer .tcs-accordion-header:has(.tcs-accordion-toggle) {
@@ -428,7 +441,7 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
     padding-block: 0.6rem;
     color: var(--color-text-default);
     font-family: var(--body-font-family);
-    font-size: 1.5rem;
+    font-size: 1.5rem; /* design: Navigation L1 24px / 120%, the same at every width */
     font-weight: var(--font-weight-medium);
     line-height: 1.2;
     letter-spacing: calc(-0.015 * 1.5rem);
@@ -449,7 +462,7 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
     justify-content: center;
     width: 3rem;
     height: 3rem;
-    margin-inline: -0.75rem;
+    margin-inline: calc(-1 * var(--space-300));
     padding: 0;
     border: 0;
     background: transparent;
@@ -474,7 +487,7 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
     display: flex;
     flex-direction: column;
     margin: 0;
-    padding: 0 1rem 1rem 2rem;
+    padding: 0 var(--space-400) var(--space-400) var(--space-800);
     list-style: none;
   }
 
@@ -487,7 +500,7 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: var(--space-400);
     width: 100%;
     min-height: 3rem;
     padding: 0.625rem 0;
@@ -495,10 +508,10 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
     background: transparent;
     color: var(--color-text-default);
     font-family: var(--body-font-family);
-    font-size: 1.125rem;
+    font-size: var(--body-font-size-l);
     font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-    letter-spacing: calc(-0.005 * 1.125rem);
+    line-height: 1.5; /* design: Navigation L2 / L3 18px / 150% */
+    letter-spacing: calc(-0.005 * var(--body-font-size-l));
     text-align: left;
     text-decoration: none;
     cursor: pointer;
@@ -520,36 +533,36 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
   /* chevron right (Figma: 1.8px stroke in the middle of a 24px box) */
   .tcs-header-menu-drawer .tcs-submenu-drill-icon {
     flex: none;
-    width: 1.5rem;
-    height: 1.5rem;
-    background-color: var(--grey-900);
+    width: var(--icon-size-s);
+    height: var(--icon-size-s);
+    background-color: var(--color-icon-default);
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M9 6l6 6-6 6' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
   /* L3 panel: Back to the L1 page's title, then the L3 pages on the open background */
   .tcs-header-menu-drawer .tcs-header-l3-back {
-    gap: 0.75rem;
-    padding-inline: 1rem;
+    gap: var(--space-300);
+    padding-inline: var(--space-400);
     color: var(--color-text-brand);
   }
 
   .tcs-header-menu-drawer .tcs-header-l3-back::before {
     content: '';
     flex: none;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: var(--icon-size-s);
+    height: var(--icon-size-s);
     background-color: currentcolor;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='12' x2='5' y2='12'/%3E%3Cpolyline points='12 19 5 12 12 5'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
   .tcs-header-menu-drawer .tcs-header-l3-list {
     margin: 0;
-    padding: 0.5rem 1rem;
+    padding: var(--space-200) var(--space-400);
     list-style: none;
-    background-color: var(--tcs-nav-open-bg);
+    background-color: var(--tcs-header-nav-open-bg);
   }
 
-  /* Bottom AI Search Box */
+  /* Bottom AI search (design: FloatingPromptBar, 72px, the pill outline, 40px blur) */
   .tcs-header-mobile-search {
     width: 100%;
   }
@@ -558,20 +571,20 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.625rem;
     width: 100%;
-    height: 72px;
-    padding: 12px 14px 12px 18px;
-    border: 1px solid #767676;
-    border-radius: 58px;
-    background-color: #FFF;
-    backdrop-filter: blur(40px);
+    height: 4.5rem;
+    padding: var(--space-300) 0.875rem var(--space-300) 1.125rem;
+    border: var(--border-width-100) solid var(--color-border-neutral-secondary);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-default);
+    backdrop-filter: blur(2.5rem);
   }
 
   /* the field has no outline of its own: the form shows keyboard focus (WCAG 2.4.7) */
   .tcs-header-search-form:has(input:focus-visible) {
-    outline: 0.125rem solid var(--color-border-brand);
-    outline-offset: 0.125rem;
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
   }
 
   .tcs-header-search-form input {
@@ -579,23 +592,23 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
     border: none;
     outline: none;
     padding: 0;
-    font-family: Inter, sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 22px;
-    letter-spacing: -0.005em;
-    color: #0C0C0D;
+    font-family: var(--body-font-family);
+    font-size: 1rem; /* 16px: smaller text makes iOS zoom into the field */
+    font-weight: var(--font-weight-medium);
+    line-height: 1.375rem;
+    letter-spacing: calc(-0.005 * 1rem);
+    color: var(--color-text-default);
   }
 
   .tcs-header-search-form input::placeholder {
-    color: #0C0C0D;
+    color: var(--color-text-default);
     opacity: 0.65;
   }
 
   .tcs-header-mic-btn {
     flex: none;
-    width: 40px;
-    height: 40px;
+    width: 2.5rem;
+    height: 2.5rem;
     border: none;
     background: transparent;
     cursor: pointer;
@@ -604,39 +617,51 @@ html[data-header-theme='light'] :is(.tcs-header, header) :is(.tcs-header-brand, 
   .tcs-header-mic-btn::before {
     content: '';
     display: block;
-    width: 24.03px;
-    height: 24.03px;
-    background-color: #5A5A5A;
+    width: var(--icon-size-s);
+    height: var(--icon-size-s);
+    background-color: var(--color-text-secondary);
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Cline x1='12' y1='19' x2='12' y2='22'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
   .tcs-header-submit-btn {
     flex: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 9999px;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-full);
     border: none;
-    background-color: #F5F5F5;
+    background-color: var(--color-bg-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
+  /* design: FloatingPromptBar submit, the brand fill once there is a question */
   .tcs-header-submit-btn:not(:disabled) {
-    background-color: #0C0C0D;
+    background-color: var(--color-bg-brand);
     cursor: pointer;
   }
 
   .tcs-header-submit-btn::before {
     content: '';
     display: block;
-    width: 20px;
-    height: 20px;
-    background-color: #E6E6E6;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: var(--color-icon-disabled);
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3Cpolyline points='12 5 19 12 12 19'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .tcs-header-submit-btn:not(:disabled)::before {
+    background-color: var(--color-icon-on-brand);
   }
 
   body.nav-menu-open {
     overflow: hidden;
+  }
+}
+
+/* the drawer's open / hover transitions (after the drawer rules, which they override) */
+@media (prefers-reduced-motion: reduce) {
+  .tcs-header-menu-drawer :is(.tcs-accordion-item, .tcs-accordion-label, .tcs-accordion-chevron) {
+    transition: none;
   }
 }

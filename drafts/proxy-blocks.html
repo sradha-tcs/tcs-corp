@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Proxy blocks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="nav" content="/drafts/nav-tcs-block">
+  <meta name="footer" content="/drafts/footer-no-canvas">
+  <script src="/scripts/aem.js" type="module"></script>
+  <script src="/scripts/scripts.js" type="module"></script>
+  <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body>
+  <header></header>
+  <main>
+    <div><h1>Proxy blocks</h1><p>Test content for the Title Block, Text Block and Image Block (blocks/title-block, text-block, image-block): the markup AEM delivers for these key-value blocks (Title Type collapsed into the title as its heading level, Alt Text into the image), each after the built-in component it proxies, as default content.</p></div>
+    <div>
+      <h2 id="built-in-title">Built-in Title (H2)</h2>
+      <div class="title-block"><div><div>title</div><div><h2>Title Block, inherited (H2)</h2></div></div></div>
+      <div class="title-block size-display-2 align-center"><div><div>title</div><div><h3>An H3 that looks like Display 2, centred, with an eyebrow</h3></div></div><div><div>eyebrow</div><div>Our purpose</div></div></div>
+      <div class="title-block color-brand"><div><div>title</div><div><h2>A linked title in brand blue</h2></div></div><div><div>link</div><div><a href="/drafts/proxy-blocks">/drafts/proxy-blocks</a></div></div><div><div>openInNewTab</div><div>true</div></div></div>
+    </div>
+    <div>
+      <p>Built-in Text: a paragraph with a <a href="/drafts/proxy-blocks">link</a>, as default content.</p>
+      <p><strong><a href="/drafts/proxy-blocks">A button in the built-in Text</a></strong></p>
+      <div class="text-block"><div><div>text</div><div><p>Text Block, inherited: a paragraph with a <a href="/drafts/proxy-blocks">link</a>.</p><ul><li>A list item</li><li>Another item</li></ul><p><strong><a href="/drafts/proxy-blocks">A button in the Text Block</a></strong></p></div></div></div>
+      <div class="text-block size-large width-66 align-center"><div><div>text</div><div><p>Large text, at most two thirds of the width from 768px and centred: the lead paragraph of a section, where a shorter line reads better.</p></div></div></div>
+      <div class="text-block columns-2 size-small"><div><div>text</div><div><h3>Two columns</h3><p>Small text flowing into two columns from 768px. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </p></div></div></div>
+    </div>
+    <div>
+      <p><picture><source type="image/webp" srcset="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=2000&amp;format=webply&amp;optimize=medium" media="(min-width: 600px)"><source type="image/webp" srcset="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=750&amp;format=webply&amp;optimize=medium"><img loading="lazy" alt="Built-in Image: a TCS office" src="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=750&amp;format=jpg&amp;optimize=medium" width="1600" height="900"></picture></p>
+      <div class="image-block"><div><div>image</div><div><picture><source type="image/webp" srcset="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=2000&amp;format=webply&amp;optimize=medium" media="(min-width: 600px)"><source type="image/webp" srcset="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=750&amp;format=webply&amp;optimize=medium"><img loading="lazy" alt="Image Block, inherited: a TCS office" src="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=750&amp;format=jpg&amp;optimize=medium" width="1600" height="900"></picture></div></div></div>
+      <div class="image-block ratio-16-9 corners-rounded"><div><div>image</div><div><picture><source type="image/webp" srcset="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=2000&amp;format=webply&amp;optimize=medium" media="(min-width: 600px)"><source type="image/webp" srcset="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=750&amp;format=webply&amp;optimize=medium"><img loading="lazy" alt="A TCS office, cropped to 16:9 with rounded corners" src="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=750&amp;format=jpg&amp;optimize=medium" width="1600" height="900"></picture></div></div><div><div>caption</div><div>A caption below the image, tied to it as a figure caption.</div></div><div><div>link</div><div><a href="/drafts/proxy-blocks">/drafts/proxy-blocks</a></div></div><div><div>openInNewTab</div><div>true</div></div></div>
+      <div class="image-block ratio-1-1 fit-contain"><div><div>image</div><div><picture><source type="image/webp" srcset="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=2000&amp;format=webply&amp;optimize=medium" media="(min-width: 600px)"><source type="image/webp" srcset="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=750&amp;format=webply&amp;optimize=medium"><img loading="lazy" alt="" src="/design-block-master/en/media_155216549f2af06295b9d06b9e28629163ec5177a.jpg?width=750&amp;format=jpg&amp;optimize=medium" width="1600" height="900"></picture></div></div><div><div>decorative</div><div>true</div></div><div><div>link</div><div><a href="/drafts/proxy-blocks">/drafts/proxy-blocks</a></div></div><div><div>loadFirst</div><div>true</div></div></div>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>

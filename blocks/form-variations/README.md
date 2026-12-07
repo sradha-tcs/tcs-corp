@@ -21,13 +21,11 @@ Form Variations builds an accessible, client-side validated web form from child 
 
 **Data source.** Authored content only. The block reads no query index, metadata, tags or data sheets; UI texts come from the locale's placeholders sheet.
 
-**Background rendering.** The containing section owns the theme background and image fade variables, alongside the image URL set by the block. Dark uses `#01000e` with light labels; Default / Light uses white with dark labels. The authored Background Image appears from 992px; narrower viewports, including a narrow Universal Editor canvas, show the solid theme background. The model's 900px image hint predates this CSS breakpoint. The fade protects the form text while revealing the image on the right.
+**Background rendering.** Without a background image the block is white (`--color-bg-default`) with two blurred brand / yellow glows behind the form. With a Background Image (authored, or the section's own image) the section gets `form-variations-backdrop`: the design's `#01000e` backdrop with the image on the right (`cover`, viewport-fixed) under a dark fade from the left, at every width, and the form takes the light text. Dark (block class `dark`) and a Section or Columns Container with the Dark / Dark green background (`.bg-dark`, `.bg-dark-green`) give the same light text on a transparent block; the Dark style on a light section gets the `#01000e` form surface, so its light text keeps its contrast (KB-D-087). The `form-variations-portrait` class and `--form-variations-backdrop-width` set by the script for portrait images aren't used by the CSS.
 
-Portrait backgrounds retain their aspect ratio, fit the viewport height and align right. Their theme fade is sized to the image's rendered width and becomes transparent at 40% of that width, blending only the left edge into the solid background. Landscape backgrounds keep `cover`; the dark theme fade becomes transparent at 85% of the section width, leaving the right edge untinted. Through 991px the form fills the available width; from 992px it narrows only when a background is available. The 992px image/form split is a reference-specific exception to the standard site breakpoints.
+**Form layout.** The content column is centred, at most 52.875rem (846px, the Figma form) wide; with a backdrop it starts at the page gutter from 768px (left aligned). The block is at least 53.125rem (850px) high, with 6.5rem top and 5rem (`--space-2000`) bottom padding and the page gutter, `--page-gutter`, at the sides (14 / 64 / 100px; from 1024px in full-width sections at least 100px and wider on screens over 1728px, KB-D-087). The Back pill sits at the top left, inside the gutter. Text input and textarea labels remain associated but visually hidden; the authored label appears as a placeholder with the required marker. Inputs are underlined, 3rem high (`--space-1200`) with a 0.0625rem `#767676` bottom border (the design's controls border, `--color-border-neutral-secondary`), Body text (`--body-font-size-m`, 14px / 1.6); the textarea is at least 3rem high, vertically resizable, with a right-aligned counter. The grid gap is 2rem (rows) and 2.5rem (columns). The site keeps Inter and its fallback faces (no font family is set in the block, KB-D-087).
 
-**Reference form layout.** From 992px, when a background is available, the content column is five-twelfths of the block's available width (capped at 35rem), inset by one-twelfth. Otherwise it uses the available width without a width cap. From 900px it has 6.75rem top padding and a separate Back action. Descriptions use 1.5rem text with a 1.5 line height from 600px and 1rem paragraph margins. Text input and textarea labels remain associated but visually hidden; the authored label appears as a placeholder with the required marker. Placeholders use 1.125rem text, 1.5 line height and 0.0313rem tracking; inputs are 2.75rem high, with 0.0625rem top and 1rem bottom padding. Text-input labels reserve 1.5rem vertically, and the form uses a 2rem row gap, giving a 6.25rem input-row rhythm. The textarea is 2.8125rem high with 0.125rem top and 1rem bottom padding; it remains vertically resizable with a right-aligned counter. Consent follows the row gap without an additional top margin. The desktop background image is viewport-fixed rather than stretched to the full form height, with a darker fade in the Dark theme. The site keeps Inter and its fallback faces; the reference site's Basis font and Bootstrap are not imported.
-
-**Reference typography.** The character counter uses 0.875rem text with a 1.5 line height. Submit text is 0.875rem on mobile, 1rem from 600px and 1.125rem from 900px. Back uses a 1.5 line height; the mandatory note uses a 1.5rem line height. These values follow the live feedback form's rem sizes without adopting its viewport-scaled root font size.
+**Typography (KB-D-087).** The design has no form component, so the block uses the site's type tokens: the title Heading 2 (`--heading-font-size-xl`, 28 / 32 / 36 / 40px, semibold, upper case, -0.025em tracking), or the token of its Heading level (H1 to H6); the description Body large (`--body-font-size-l`, 18px), from 768px Heading 5 medium (`--heading-font-size-s`, 20px); the eyebrow 14px bold upper case; the counter and the errors Label (`--label-font-size`, 12px); the Back pill and Send the Button type (`--button-font-size`, 14px medium).
 
 **Related blocks.** Conversation Canvas ([README](../conversation-canvas/README.md)) for search / question entry points (not data capture); Columns Container ([README](../columns-container/README.md)) to place a form next to other content; Modal and Fragment for reuse.
 
@@ -471,7 +469,7 @@ Model `form-variations`; template name "Form Variations" (the block class AEM re
 | Form Title / Heading | `formHeading` | text | No | — | — | — | Contact us |
 | Heading level | `formHeadingLevel` | select | No | — | Default (H2) (""), H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | The title's heading level (H1 to H6) and its size. Default: H2 at the form's own size. | — |
 | Form Description | `formDescription` | richtext | No | "" | — | — | — |
-| Background Image | `bgImage` | aem-content | No | — | — | The image beside the form from 992px (the section's background). Empty: uses ambient gradient glow. | — |
+| Background Image | `bgImage` | aem-content | No | — | — | The image beside the form from 768px (the section's background). Empty: uses ambient gradient glow. | — |
 | Submit action | `formAction` | aem-content | No | — | — | Where the form data is sent (POST, JSON). | — |
 | Theme | `classes` | select | No | `default` | Default / Light (`default`), Dark (`dark`) | The form theme style. | dark |
 
@@ -691,7 +689,7 @@ Notes the tables can't show:
 - **Form Title / Heading** renders as `h2.form-variations-title` (or the **Heading level** chosen, H1 to H6, with the site's heading size of that level: `form-variations-title-h1` … `-h6`; Default keeps H2 at the form's own size) and labels the form (`aria-labelledby`); it is also the `dc:title` of `cmp:submit` in the data layer. Without it the form has no accessible name and `cmp:submit` uses the block name.
 - **Submit action** is read from the cell's link (`href`), else its text. It receives a `POST` with `Content-Type: application/json` and the body `{ "data": { ... } }`. Without it (and without an integration) nothing is sent; in the editor a note says so.
 - **Theme** Dark adds the block class `dark`: the containing section uses a full-width `#01000e` background and matching image fade, with light labels. The background variables are defined on the section, not just on its child block, so both the solid color and image layers resolve there.
-- **Field Name / ID** (`fieldName`) is the submitted key, sent as written. The dialog marks it required but doesn't validate its characters. A Text Input Field whose name contains "name" (any case) is half width from 900px (`half-width`); every other item is full width. The name also sets `autocomplete` (e.g. `firstName` gives `given-name`, `company` gives `organization`); Input Type Email / Tel set `email` / `tel`.
+- **Field Name / ID** (`fieldName`) is the submitted key, sent as written. The dialog marks it required but doesn't validate its characters. A Text Input Field whose name contains "name" (any case) is half width from 768px (`half-width`); every other item is full width. The name also sets `autocomplete` (e.g. `firstName` gives `given-name`, `company` gives `organization`); Input Type Email / Tel set `email` / `tel`.
 - **Mandatory Field (*)**: only the value `true` makes a field required; the asterisk is hidden from screen readers and explained once by "* Required fields".
 - **Options**: comma separated; a disabled, pre-selected "Select an option" prompt comes first.
 - **Max Character Limit**: a value above 0, else 1500; enforced with `maxlength`; the counter shows `count/limit` and announces "{count} of {max} characters".
@@ -729,7 +727,7 @@ D = Theme
 | A | Form Title / Heading | Contact us | Names the form for everyone | H2 above the form; the form is labelled by it |
 | B | Form Description | Tell us about your business challenge and our experts will get back to you within two business days. | Sets expectations | Grey text under the title |
 | C | Submit action | The endpoint provided by the development team | Data must reach a system | Valid submissions are POSTed there |
-| D | Theme | Default | Light pages | 45rem-wide form on the page background |
+| D | Theme | Default | Light pages | 52.875rem-wide form on a white block |
 
 **Author action:** Section > Add > Form Variations; select the block; fill the Content tab. **Expected preview:** title and description render; in the editor, without Submit action, the note "No Submit action set: submissions aren’t sent anywhere." appears. **Expected published result:** the same title and description. **Business rule:** don't publish a form for live data capture without a Submit action or an agreed integration. **Validation:** check the note disappears once Submit action is set. **Common mistake:** leaving Submit action empty: visitors are told the form isn't connected; set it.
 
@@ -756,7 +754,7 @@ E = Mandatory Field (*)
 
 | Callout | Field | Value | Reason | Expected result |
 | ------- | ----- | ----- | ------ | --------------- |
-| B | Field Name / ID | firstName | Submitted key; contains "name" | Half width from 900px; `autocomplete="given-name"` |
+| B | Field Name / ID | firstName | Submitted key; contains "name" | Half width from 768px; `autocomplete="given-name"` |
 | C | Field Label | First name | Visible label | Label linked to the input |
 | D | Input Type | Text | Plain text | `type="text"` |
 | E | Mandatory Field (*) | on | Needed by the team | Asterisk, required validation |
@@ -856,7 +854,7 @@ B = Status "Thank you, your details were sent."
 
 ### Default theme
 
-Purpose: a form on a light page. Use it by default; don't use it on a dark section background unless the theme contract of the section (styles/styles.css) gives enough contrast. Required: field items and a Submit Button; optional: title, description. Dialog: Theme = Default. Rendering: centred, at most 45rem wide; one column below 900px, two columns from 900px. Accessibility and data layer as in the sections below. Personalization: none; the authored form renders.
+Purpose: a form on a light page. Use it by default; don't use it on a dark section background unless the theme contract of the section (styles/styles.css) gives enough contrast. Required: field items and a Submit Button; optional: title, description. Dialog: Theme = Default. Rendering: white, centred, at most 52.875rem wide; one column below 768px, two columns from 768px; Send grey (`#e6e6e6` with `#5a5a5a` text) until the form is valid or Send is hovered / focused, then the brand fill. Accessibility and data layer as in the sections below. Personalization: none; the authored form renders.
 
 ```text
 [Screenshot Placeholder]
@@ -875,7 +873,7 @@ C = Send button
 
 ### Dark theme
 
-Purpose: a highlighted panel (e.g. "Talk to our experts"). Dialog: Theme = Dark (block class `dark`). Rendering: a dark (`--color-bg-neutral`) panel with `--radius-l` corners across the container, content centred at 45rem; padding grows at 600px and 900px; light labels, transparent inputs, a light-blue contact name and status, and the primary button inverted to white. Error colour `#ff6b6b` (hard-coded). Background animation, when chosen, reveals this panel.
+Purpose: a highlighted panel (e.g. "Talk to our experts"). Dialog: Theme = Dark (block class `dark`). Rendering: on a light section the `#01000e` form surface, in a Dark / Dark green section or over a backdrop the section's colour; content centred at 52.875rem; light labels (`--color-text-on-neutral`), transparent inputs with `#767676` underlines, a light-blue (`--brand-300`) contact name, status and focus ring, Send dark grey (`--grey-800` with `--color-text-inverse-secondary`) until valid, then the brand fill. Errors `--color-text-error` / `--color-border-error`, `#ff9a9a` on the dark backgrounds (KB-D-087). Background animation, when chosen, reveals this panel.
 
 ```text
 [Screenshot Placeholder]
@@ -894,7 +892,7 @@ C = White Send button
 
 ### Half-width name fields
 
-Not a dialog option: a Text Input Field whose Field Name / ID contains "name" gets `half-width` and sits beside the next half-width field from 900px. Use it for First name / Last name; avoid "name" in other field names.
+Not a dialog option: a Text Input Field whose Field Name / ID contains "name" gets `half-width` and sits beside the next half-width field from 768px. Use it for First name / Last name; avoid "name" in other field names.
 
 ### Conditional items
 
@@ -951,7 +949,7 @@ Scenario: the "Contact us" form of the block library (`block-library/form-variat
 | Consent Checkbox Field | consent, consent text with Privacy Notice link, mandatory | Legal text approved per locale |
 | Submit Button | Send | Unconditional |
 
-Steps: add the block, fill the Content tab, add the seven items in that order, publish. Expected output: H2 "Contact us", "* Required fields", the Region dropdown, First name and Last name side by side (desktop), Email, the textarea with 0/1500, the consent checkbox and the Send button. Responsive: one column below 900px. Accessibility: labels, required state, errors linked to fields, focus to the first error, status focused after the outcome. Data layer: the component entry, `cmp:click` on Send, `cmp:submit` with the field names (no values) for a valid submission. Personalization fallback: the authored form. Pre-publish checklist: Submit action set; unique field names; an unconditional Send; an empty Send shows errors; each Region value tested; placeholders translated for the locale; consent text approved.
+Steps: add the block, fill the Content tab, add the seven items in that order, publish. Expected output: H2 "Contact us", "* Required fields", the Region dropdown, First name and Last name side by side (desktop), Email, the textarea with 0/1500, the consent checkbox and the Send button. Responsive: one column below 768px. Accessibility: labels, required state, errors linked to fields, focus to the first error, status focused after the outcome. Data layer: the component entry, `cmp:click` on Send, `cmp:submit` with the field names (no values) for a valid submission. Personalization fallback: the authored form. Pre-publish checklist: Submit action set; unique field names; an unconditional Send; an empty Send shows errors; each Region value tested; placeholders translated for the locale; consent text approved.
 
 ## Content and Asset Guidelines
 
@@ -974,9 +972,11 @@ Steps: add the block, fill the Content tab, add the seven items in that order, p
 - **Announcements:** `p.form-variations-status` (`role="status"`, `tabindex="-1"`) announces revealed fields ("More fields are shown below.") and the outcome, and receives focus after a submission.
 - **Counter:** the visible `count/limit` is `aria-hidden`; a visually hidden text reads "{count} of {max} characters".
 - **Busy state:** while the Submit action request runs, the form has `aria-busy="true"` and the button `aria-disabled="true"`.
-- **Focus:** a 2px brand outline on controls (`:focus-visible`).
-- **Reflow:** single column below 900px.
-- **Reduced motion:** the Additional tab animations don't play for reduced motion (AGENTS.md).
+- **Focus:** the site's focus ring on every control, the checkbox, Back and Send: `--focus-ring-width` (2px) in `--color-focus` with a 3px offset (`--focus-ring-offset`); `--brand-300` on the dark backgrounds. A focused input also darkens its underline.
+- **Contrast (KB-D-087):** errors `#a32121` (7.5:1 on white; `#ff9a9a` on the dark backgrounds), the input underline `#767676` (4.5:1, WCAG 1.4.11), the counter `--color-text-neutral-tertiary` (4.5:1), Send's grey state `#5a5a5a` on `#e6e6e6` (5.7:1).
+- **Target size:** the 14px consent checkbox keeps a 24px target area through its gap to the label (WCAG 2.5.8).
+- **Reflow:** single column below 768px.
+- **Reduced motion:** the Additional tab animations don't play for reduced motion (AGENTS.md); the Back pill's and the inputs' colour transitions are off.
 - **Submit and Save Details:** `aria-disabled="true"` until their fields are complete, but still operable, so pressing them lists what is missing; the global `pointer-events: none` of `aria-disabled` buttons is undone in the block.
 - **Calendar:** the segments are numeric text inputs (mobile number keyboard) named Month, Day, Year in a `role="group"` labelled by the field label, `aria-required` when mandatory, `aria-invalid` and the error linked with `aria-describedby`; the calendar button has `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`; the popup is a non-modal `role="dialog"` with a table of day buttons (full date as name, `aria-current="date"` on today, `aria-pressed` on the chosen date), arrow keys / Home / End / Page Up / Page Down move between days, Escape closes it and returns focus to the button, a click or focus outside closes it. Day cells, the month buttons, Clear and Today are 44 × 44px.
 - **Unit selector:** a button (`aria-haspopup="listbox"`, `aria-expanded`, named by the field label, "unit" and the chosen unit) opening a `role="listbox"` (`aria-activedescendant`, `aria-selected`); Arrow keys, Home / End, Enter / Space choose, Escape closes and returns focus.
@@ -984,7 +984,7 @@ Steps: add the block, fill the Content tab, add the seven items in that order, p
 
 **Author responsibilities:** a label on every field, only genuinely required fields marked, Input Type Email / Tel where relevant, descriptive link text in the consent text, conditional items placed right after their dropdown.
 
-**Developer responsibilities:** keep the error / status contract, keep UI texts in placeholders, check contrast of the Dark theme and the hard-coded error colours.
+**Developer responsibilities:** keep the error / status contract, keep UI texts in placeholders, keep the error, focus and text colours on the tokens (the dark values are set in the block's dark rule).
 
 | Key | Expected behavior |
 | --- | ----------------- |
@@ -1016,11 +1016,12 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 768px | One column, every item full width; input fields 88px (12px padding), 12px apart | No images | Native mobile keyboards per Input Type; the date segments open the number keyboard; the calendar popup fits a 390px screen (324px) |
-| 768px and above | Two columns on the 846px form: `half-width` items side by side (413px, 20px apart), the others span both columns; the repeatable section's fields use the same grid | No images | As below 768px |
-| 992px and above | With a background image, the form moves to the left (80px) of the section | Background image on the right | As below 768px |
+| Up to 640px | One column, every item full width; input fields 88px (12px padding), 12px apart; side padding `--page-gutter` (14px); Back pill 1.5rem from the top | Backdrop image on the right under the dark fade, when authored | Native mobile keyboards per Input Type; the date segments open the number keyboard; the calendar popup fits a 390px screen (324px) |
+| 641px and above | One column; side padding 64px | As up to 640px | As up to 640px |
+| 768px and above | Two columns on the 846px form: `half-width` items side by side (413px, 20px apart), the other items span both columns; the repeatable section's fields use the same grid; the description Heading 5; Back pill 2rem from the top; with a backdrop the content starts at the page gutter, left aligned | As up to 640px | As up to 640px |
+| 1024px and above | Side padding 100px (in full-width sections wider on screens over 1728px) | As up to 640px | As up to 640px |
 
-The breakpoints (768px, 992px) are the block's own and differ from the site's 600 / 900 / 1200px (Known Limitations). The buttons hug their label (min 50px high) at every width.
+The CSS uses the site's 641 / 768 / 1024px breakpoints only (KB-D-087, KB-D-088; the backdrop's former 992px step and the title / description / grid steps are now 768px). The "* Required fields" note has no `full-width` class, so from 768px it takes one grid column (handover finding F-32). The buttons hug their label (min 50px high) at every width.
 
 ## For Developers
 
@@ -1156,7 +1157,7 @@ graph LR
 | Test ID | Scenario | Configuration | Expected result |
 | ------- | -------- | ------------- | --------------- |
 | FORM-VARIATIONS-QA-01 | Default rendering | Library section Main | Title, description, required note, fields in order, Send |
-| FORM-VARIATIONS-QA-02 | Dark theme | Theme Dark | Dark panel, light text, white Send button |
+| FORM-VARIATIONS-QA-02 | Dark theme | Theme Dark on a light section, and in a Dark section | `#01000e` surface (light section) or the section's colour, light text, `#ff9a9a` errors, light-blue focus ring |
 | FORM-VARIATIONS-QA-03 | Half width | firstName, lastName, email at 1280px | First / Last name side by side, Email full width |
 | FORM-VARIATIONS-QA-04 | Required errors | Empty Send | "This field is required." under each mandatory field, focus on the first |
 | FORM-VARIATIONS-QA-05 | Email format | Input Type Email, value without @ | "Enter a valid email address." |
@@ -1179,7 +1180,7 @@ graph LR
 | FORM-VARIATIONS-QA-13 | Integration | Listener with `preventDefault()` and a rejected `respondWith` | No POST, error message |
 | FORM-VARIATIONS-QA-14 | Editor | Universal Editor | Conditional items visible with notes; "No Submit action" note when empty |
 | FORM-VARIATIONS-QA-15 | Multiple instances | Two forms on a page | Unique ids (`form-variations-1-…`, `form-variations-2-…`) |
-| FORM-VARIATIONS-QA-16 | Viewports | 375, 768, 1280px | One column below 900px, two from 900px |
+| FORM-VARIATIONS-QA-16 | Viewports | 375, 768, 1024, 1440, 1920px | One column below 768px, two from 768px; side padding 14 / 64 / 64 / 100 / wider than 100px |
 | FORM-VARIATIONS-QA-17 | Keyboard | Tab through, Enter to submit | Logical order, visible focus, hidden fields skipped |
 | FORM-VARIATIONS-QA-18 | Data layer | Valid and invalid Send | `cmp:click` for both; `cmp:submit` with names only for the valid one |
 | FORM-VARIATIONS-QA-19 | Existing content | Items authored before `fieldName` | Keys read from the node name (lower-cased), form renders |
@@ -1225,11 +1226,12 @@ Evidence to collect (without secrets): page URL on aem.page, the item rows of `{
 | `cmp:submit` is pushed before the outcome (R-D-3) | Analytics can't tell delivered submissions | Use a success signal from the integration | Blocked: measurement plan |
 | The double-submit guard (`aria-busy`) covers only the Submit action request | While an integration's promise is pending, another Send dispatches the event again | Let the integration ignore repeated calls | Not recorded |
 | One value per condition; conditions match any dropdown of the form | Complex routing needs several items | Add one item per value | Not planned |
-| Width derived from the field name; the required note takes one grid column from 900px; the checkbox error sits beside the consent text (F-32) | Layout surprises | Start with a full-width item, pair half-width fields | Not recorded |
+| Width derived from the field name; the required note takes one grid column from 768px; the checkbox error sits beside the consent text (F-32) | Layout surprises | Start with a full-width item, pair half-width fields | Not recorded |
 | Item cells read by position (O-18) | A missing cell shifts later values | Set every item field once | Not recorded |
-| Error colours hard-coded (`#c8102e`, `#ff6b6b`) | Not themable by tokens | — | Not recorded |
+| The design has no form component: field sizes are the Figma form's, type and colours the site tokens (KB-D-087) | Sizes may differ from a later design form | — | Not recorded |
+| The CSS hides the generated required note (`.form-variations-required-note { display: none }`), although the Overview describes it as shown | The asterisk isn't explained visually | — | Not recorded |
+| The block has its own dark style (`dark`) only; the design's site-wide light / dark theme (`[data-theme='dark']`) isn't supported | — | Use Theme Dark or a Dark section | Not planned |
 | No radio groups, multi-select, file upload, number or multi-step forms | Unsupported form types | Other solutions | Not recorded |
-| Breakpoints 768px / 992px are the block's own, not the site's 600 / 900 / 1200px | Two columns start at 768px | — | Not recorded (aligning them would move existing forms) |
 | The calendar has no minimum or maximum date; past days are muted but selectable | A start date in the past can be chosen | Validate in the back end | Not recorded (a min / max date field) |
 | Date segments size to their text with `field-sizing: content` (Chromium); other browsers use fixed widths | Slightly wider gaps in mm / dd / yyyy outside Chromium | — | Not planned |
 | The Repeatable Section takes the items up to the next section, consent checkbox, CTA or submit button | A field meant for the whole form must come before the section or after one of them | Order the items | Not planned |
@@ -1262,5 +1264,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.27 | Block audit: forms were empty on the published site (item node name and classes in the first cell, empty row per dialog tab); corrected | docs/handover revision history | 19 October 2026 |
 | Handover 2.29 | Re-audit: field keys in their own `fieldName` field, double-submit guard, integration outcomes (`detail.respondWith`) | docs/handover revision history | 20 October 2026 |
 | — | Labels visually hidden instead of display: none; autocomplete restored (1.3.5); the score unit select is named (formUnit); decorative contact icons; Back from the placeholder back; tel: links from telHref; outcome announced with form:result (cmp:formSuccess / cmp:formError) | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
+| — | Design system alignment: tokens for colours, type and spacing; errors `--color-text-error` / `--color-border-error`; focus ring on the inputs and the checkbox; `#767676` underlines; page gutter; 641 / 768 / 1024px breakpoints (KB-D-088; the former 992px step now 768px); the shared button for Send; dark tokens in Dark sections, `#01000e` surface for the Dark style on light sections; `[data-theme='dark']` removed | KB-D-087 | 1 December 2026 |
 | Branch `harsha` | Calendar / Date Field, CTA Button and Repeatable Section items; Combined Input Field with a text half and a unit selector half; Figma grid (846px form, 88px fields, 12px / 20px gaps), Submit with hug width, Figma tokens and states (inactive with `aria-disabled`, still operable); sizes in rem | Figma Form 7301-25295; user request 25 November 2026 | 25 November 2026 |
 | Branch `harsha` | Field hover: grey field box on hover and focus (site Grey token; 8% white on dark), instead of the prototype's zoom | Figma prototype Form 7809-30614; user confirmation 25 November 2026 | 25 November 2026 |
