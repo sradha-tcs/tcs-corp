@@ -35535,12 +35535,12 @@
         "description": "Color applied only to the Second Text field.",
         "options": [
           {
-            "name": "Gray (#767676)",
-            "value": "second-text-gray"
+            "name": "Default",
+            "value": "second-text-default"
           },
           {
-            "name": "Default Text Color",
-            "value": ""
+            "name": "Gray",
+            "value": "second-text-gray"
           }
         ]
       },
