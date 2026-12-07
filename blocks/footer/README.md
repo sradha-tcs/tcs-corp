@@ -534,7 +534,7 @@ Pre-publish checklist:
 - **Keyboard and focus.** Plain links in DOM order (Canvas, copyright links, footer links, social links); hover and focus underline the bar links.
 - **Accessible names.** Social: "Follow us on {platform}" (visually hidden behind an icon; the URL when the platform is empty).
 - **New tabs.** Announced with the hidden hint "(opens in a new tab)" (`opensInNewTab`) on Footer Links set to New tab and on external social links.
-- **Contrast.** Text in `--footer-text-color` (`--color-text-default`) on `--color-bg-default`.
+- **Contrast.** Text in `--footer-text-color` (`--black-1000`, #0c0c0d) on `--color-bg-default`.
 - **Reflow.** The bar and the links wrap; buttons stack below 600px.
 
 Author responsibilities: unique link texts, a `platform` on every social row, new tabs only for external sites, `{year}` instead of a typed year.
@@ -567,9 +567,11 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Mobile (< 600px) | Padding 3.5rem / 1.25rem / 1.5rem; text 0.75rem; links below the copyright; with Canvas: min height 50rem, title 3.25rem (max 20rem wide), buttons stacked, no Canvas menu button | Social icons 1.5rem; glows: blue at the left, yellow mostly beyond the right edge | Links |
-| Tablet (600–1199px) | Padding 7.5rem / 1.25rem / 2.5rem; text 1rem; with Canvas: min height 59.75rem, title 6rem, buttons in a row, Canvas menu button shown | As mobile, glows repositioned | Links, Canvas menu |
-| Desktop (>= 1200px) | Padding 7.5rem / 5rem / 2.5rem; content up to `--page-max-width`; with Canvas: min height 50.125rem, title up to 61.5rem wide | As tablet | As tablet |
+| Mobile (<= 640px) | Fluid on every phone (320px and up): the Canvas content at most 22.125rem, centred; the bottom bar spans the footer, copyright at the left, Privacy & Terms at the right, Privacy & Terms on its own line where both don't fit (below about 380px); padding 3.5rem / gutter / 1.5rem; text 0.75rem; links below the copyright; with Canvas: min height 50rem, title 3.25rem (max 20rem wide), buttons stacked, no Canvas menu button | Social icons 1.5rem; glows: blue at the left, yellow mostly beyond the right edge | Links |
+| Tablet (641–1023px) | Padding 5rem / gutter / 2.5rem; text 1rem; with Canvas: min height 59.75rem, title 6rem, buttons in a row, Canvas menu button shown | As mobile, glows repositioned | Links, Canvas menu |
+| Desktop (>= 1024px) | Padding 7.5rem / gutter / 2.5rem; content up to `--page-max-width`; with Canvas: min height 50.125rem, title up to 61.5rem wide | As tablet | As tablet |
+
+Side padding: the page gutter (KB-D-077, Proposed): 14px (0.875rem) up to 640px, 64px (4rem) from 641px, 100px (6.25rem) from 1024px (`--footer-gutter` on `footer > .footer`, its own breakpoints), the side padding of the footer's content and of its Conversation Canvas (the same gutter as the Canvas's, `--conversation-canvas-gutter`, so the search bar keeps its width when it lands in the footer); before: 1.25rem, 1.5rem and 5rem.
 
 ## For Developers
 
@@ -778,5 +780,9 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.29 | Re-audit: Footer Link labels (Link text, Open in) and the social list named (R-D-13) | docs/handover revision history; docs/audit/REAUDIT-2026-10-20.md | 20 October 2026 |
 | Handover 2.36 | Footer blocks' modules and stylesheets preloaded (F-106) | docs/handover revision history | 20 October 2026 |
 | KB-D-071 (Approved), PR #228 | Page property Hide Footer: `scripts.js` doesn't load the footer on that page (`utils/page-visibility.js`) | branch feature/header-footer-canvas-toggle | 16 November 2026 |
-| KB-D-078 (Approved), branch fix/header-footer-root-page | Inherited Footer read from the root page in both URL forms; a configured footer page that can't load falls back to `references/footer` (as the header) | Debug of the live ultimatix site | 25 November 2026 |
-| KB-D-078 (Approved), branch fix/header-footer-root-page | Footer pages at any path and depth (e.g. `references/footer-collection/tcsfooter`); relative values in the page's own site root; an empty page (folder page) counts as missing | Review of the header / footer page locations | 25 November 2026 |
+| — | Page gutter: the footer content's side padding is 14px up to 640px, 64px from 641px, 100px from 1024px (`--footer-gutter`; it was 1.25rem / 1.5rem / 5rem) | Design request (screenshot), KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
+| — | Device ranges by the page gutter, as the Conversation Canvas: mobile up to 640px, tablet 641–1023px, desktop from 1024px (they were below 600px, 600–1199px, from 1200px); the footer Canvas shows its menu button from 1024px | Design request, KB-D-077 (Proposed), branch Praneeth, not committed | 3 December 2026 |
+| — | Mobile footer fluid: the footer Canvas and the bottom bar span the footer (they were 22.125rem wide: on phones narrower than 382px the page scrolled sideways and Privacy & Terms was cut off, on wider phones it sat next to the copyright); the bar wraps only where needed | Design request (screenshots), branch Praneeth, not committed | 3 December 2026 |
+| — | The footer keeps its look on the design system stylesheet (main, KB-D-086 / KB-D-088): its own base text (16px, 18px from 900px, `--footer-text-size`; the global body text is 14px); PR #307's rewrite of this stylesheet not taken (KB-D-093, Approved) | Design request, branch Praneeth, sradha-tcs PR #308 | 4 December 2026 |
+| — | Stylesheet cleaned up, same look (computed styles compared before and after at 390–1440px): 530 to 423 lines in 4 sections with a contents list; the glow is one background with its positions per device (`--footer-glow-blue-x`, `--footer-glow-yellow-x`), the per-device rules keep only what differs, the rules that only repeated the Conversation Canvas's own (the quick actions' layout, the menu button, the bar's padding) removed; `--footer-text-color` defined (`--black-1000`, #0c0c0d, as before), the token fallbacks and commented-out rules removed | Design request, branch Praneeth, not committed | 4 December 2026 |
+| — | Device ranges without a gap: `width > 640px` and `640px < width < 1024px` (as styles/styles.css and the header) instead of `width >= 641px`, so a width between 640 and 641px (display scaling, browser zoom, some tablets) gets the tablet rules instead of neither the mobile nor the tablet ones; whole-pixel widths unchanged | Design request, branch Praneeth, not committed | 4 December 2026 |

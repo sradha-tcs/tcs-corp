@@ -40,7 +40,8 @@ function setupDynamicLogoTheme(toggleBtn) {
       const rect = el.getBoundingClientRect();
       return rect.top <= y && rect.bottom > y;
     });
-    const hero = section?.querySelector('.hero');
+    // a Hero with the Article and case study variation is a Page Header, not a banner
+    const hero = section?.querySelector('.hero:not(.variation-article-case-study)');
     const theme = headerTheme({
       menuOpen: toggleBtn.getAttribute('aria-expanded') === 'true',
       overlay: html.dataset.headerOverlay || '',
@@ -208,7 +209,7 @@ function menuLink(node, currentPath, className) {
  * Fills the Mobile Drawer: the main view (L1 accordions with their L2 pages, the AI search)
  * and the L3 panel, which replaces the main view while an L2 page's children are shown.
  * Built on first use (the menu button's first hover, focus, touch or click), not while the page
- * loads: the drawer is closed until then and never shown from 1200px, and building it means
+ * loads: the drawer is closed until then and never shown from 1024px, and building it means
  * loading the query index and creating a node per page (a long task on large sites).
  * @param {Element} drawer the empty drawer element (in the DOM, hidden)
  * @returns {Promise<{ showMain: Function }>} showMain returns to the main view
@@ -462,7 +463,7 @@ export default async function decorate(block) {
     }
   });
 
-  window.matchMedia('(min-width: 1200px)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
     if (event.matches) setMenuOpen(false);
   });
 

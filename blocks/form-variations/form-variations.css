@@ -1,62 +1,65 @@
 /*
- * Form Variations (TCS Designs - Partnerships & Enquiry Form)
+ * Form Variations (TCS Designs - Partnerships & Enquiry Form). Colours, type and spacing are the
+ * site tokens (styles/styles.css, the design system's export); the design has no form component,
+ * so the field sizes below are the Figma form's
  */
 
 .form-variations {
-  --form-variations-text: #0c0c0d;
-  --form-variations-title-color: #0c0c0d;
-  --form-variations-desc-color: #5a5a5a;
-  --form-variations-muted: #949494;
-  --form-variations-input-border: #b2b2b2;
-  --form-variations-input-focus: #0c0c0d;
-  --form-variations-error: #e91d1d;
-  --form-variations-btn-bg: #e6e6e6;
-  --form-variations-btn-color: #949494;
-  --form-variations-btn-active-bg: #216ac3;
-  --form-variations-btn-active-color: #fff;
-  --form-variations-select-bg: #fff;
-  --form-variations-select-color: #0c0c0d;
-  --form-variations-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23949494' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  --form-variations-text: var(--color-text-default);
+  --form-variations-title-color: var(--color-text-default);
+  --form-variations-desc-color: var(--color-text-secondary);
+  --form-variations-muted: var(--color-text-neutral-tertiary); /* 4.5:1 on white */
+
+  /* the design's controls border (--color-border-strong #767676, 4.5:1: WCAG 1.4.11) */
+  --form-variations-input-border: var(--color-border-neutral-secondary);
+  --form-variations-input-focus: var(--color-text-default);
+  --form-variations-btn-bg: var(--color-bg-tertiary);
+  --form-variations-btn-color: var(--color-text-secondary); /* 5.7:1 on #e6e6e6 */
+  --form-variations-btn-active-bg: var(--color-bg-brand);
+  --form-variations-btn-active-color: var(--color-text-on-brand);
+  --form-variations-select-bg: var(--color-bg-default);
+  --form-variations-select-color: var(--color-text-default);
+  --form-variations-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23767676' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
 
   position: relative;
   box-sizing: border-box;
-  width: 100%;
-  min-height: 850px;
-  padding: 6.5rem 1.5rem 5rem;
-  background-color: #fff;
+  width: calc(100% - var(--block-margin-left, 0rem) - var(--block-margin-right, 0rem)); /* the authored side margins (styles.css) */
+  min-height: 53.125rem; /* design: Partnerships & Enquiry Form 850px */
+  padding: 6.5rem var(--page-gutter) var(--space-2000);
+  background-color: var(--color-bg-default);
   color: var(--form-variations-text);
   overflow-x: hidden;
 }
 
-/* Ambient glow gradient when no background image is present */
+/* Ambient glow gradient when no background image is present (decorative) */
 main .section:not(.form-variations-backdrop) .form-variations::before,
 main .section:not(.form-variations-backdrop) .form-variations::after {
   content: '';
   position: absolute;
   pointer-events: none;
-  border-radius: 50%;
-  filter: blur(140px);
+  border-radius: var(--radius-full);
+  filter: blur(8.75rem);
   z-index: 0;
   opacity: 0.3;
 }
 
 main .section:not(.form-variations-backdrop) .form-variations::before {
-  width: 520px;
-  height: 480px;
-  left: -80px;
-  bottom: -150px;
-  background: #4673db;
+  width: 32.5rem;
+  height: 30rem;
+  left: -5rem;
+  bottom: -9.375rem;
+  background: var(--brand-500);
 }
 
 main .section:not(.form-variations-backdrop) .form-variations::after {
-  width: 500px;
-  height: 450px;
-  right: -100px;
-  bottom: -120px;
-  background: #e8b931;
+  width: 31.25rem;
+  height: 28.125rem;
+  right: -6.25rem;
+  bottom: -7.5rem;
+  background: var(--color-bg-warning);
 }
 
-/* Section backdrop when background image is present */
+/* Section backdrop when background image is present (design: the form's #01000e backdrop) */
 main .section.form-variations-backdrop {
   position: relative;
   background-color: #01000e !important;
@@ -69,23 +72,34 @@ main .section.form-variations-backdrop {
   background-attachment: fixed;
 }
 
-/* Dark theme style */
+/*
+ * Dark (the block's Dark style, the backdrop, and the dark backgrounds of the theme contract): the
+ * light text, error and focus tokens on a transparent block
+ */
 .form-variations.dark,
-.form-variations[data-theme='dark'],
+:where(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .form-variations,
 main .section.form-variations-backdrop .form-variations {
-  --form-variations-text: #fff;
-  --form-variations-title-color: #fff;
-  --form-variations-desc-color: #b4b4b8;
-  --form-variations-muted: #767676;
-  --form-variations-input-border: #4a4a4a;
-  --form-variations-input-focus: #fff;
-  --form-variations-btn-bg: #2a2a2a;
-  --form-variations-btn-color: #888;
-  --form-variations-select-bg: #01000e;
-  --form-variations-select-color: #fff;
+  --color-text-default: var(--color-text-on-neutral);
+  --color-text-secondary: var(--color-text-inverse-secondary);
+  --color-text-brand: var(--brand-300);
+  --color-text-error: var(--error-200);
+  --color-border-error: var(--error-200);
+  --color-focus: var(--brand-300);
+  --form-variations-muted: var(--color-text-inverse-secondary);
+  --form-variations-input-focus: var(--color-text-on-neutral);
+  --form-variations-btn-bg: var(--grey-800);
+  --form-variations-btn-color: var(--color-text-inverse-secondary);
+  --form-variations-select-bg: var(--color-bg-neutral);
+  --form-variations-select-color: var(--color-text-on-neutral);
   --form-variations-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
 
   background-color: transparent;
+}
+
+/* the block's Dark style on a light section: the design's form surface (#01000e), so its light
+   text keeps its contrast (before, white text on the white section) */
+main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-variations.dark {
+  background-color: #01000e;
 }
 
 /* Form Inner Container */
@@ -93,14 +107,14 @@ main .section.form-variations-backdrop .form-variations {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 846px;
+  max-width: 52.875rem; /* design: 846px */
   margin: 0 auto;
 }
 
-/* When image is authored, align form content towards the left */
-@media (width >= 992px) {
+/* When image is authored, the form content starts at the page gutter */
+@media (width >= 768px) {
   main .section.form-variations-backdrop .form-variations .form-variations-inner {
-    margin-left: 80px;
+    margin-left: 0;
     margin-right: auto;
     text-align: left;
   }
@@ -113,70 +127,68 @@ main .section.form-variations-backdrop .form-variations {
   }
 }
 
-/* Top Back Button Pill - Positioned safely away from site header logo */
+/* Top Back Button Pill (the brand fill, the design's Button type) */
 .form-variations .form-variations-back {
   position: absolute;
-  top: 1.5rem;
-  left: 1.5rem;
+  top: var(--space-600);
+  left: var(--page-gutter);
   z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 48px;
-  padding: 0 24px;
-  background: #216ac3;
-  border: 1px solid #216ac3;
-  border-radius: 9999px;
-  color: #fff;
-  font-family: Inter, sans-serif;
-  font-size: 14px;
-  font-weight: 500;
+  gap: var(--space-200);
+  height: var(--space-1200);
+  padding: 0 var(--space-600);
+  background: var(--color-bg-brand);
+  border: var(--border-width-100) solid var(--color-bg-brand);
+  border-radius: var(--radius-full);
+  color: var(--color-text-on-brand);
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-medium);
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: calc(0.01 * var(--button-font-size));
   text-decoration: none;
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   .form-variations .form-variations-back {
-    left: 80px;
-    top: 2rem;
+    top: var(--space-800);
   }
 }
 
 .form-variations .form-variations-back:hover {
-  opacity: 0.9;
+  border-color: var(--color-bg-brand-hover);
+  background: var(--color-bg-brand-hover);
 }
 
 .form-variations .form-variations-back::before {
   content: '';
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-left: 2px solid #fff;
-  border-bottom: 2px solid #fff;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-left: var(--border-width-200) solid currentcolor;
+  border-bottom: var(--border-width-200) solid currentcolor;
   transform: rotate(45deg);
-  margin-right: 4px;
+  margin-right: var(--space-100);
 }
 
 /* Header Area */
 .form-variations .form-variations-header {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: var(--space-1200);
 }
 
 .form-variations .form-variations-eyebrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin: 0 auto 16px;
-  font-family: Inter, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.15rem;
+  gap: var(--space-200);
+  margin: 0 auto var(--space-400);
+  font-size: var(--body-font-size-s);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: calc(0.1714 * var(--body-font-size-s));
   text-transform: uppercase;
 }
 
@@ -185,8 +197,8 @@ main .section.form-variations-backdrop .form-variations {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
 }
 
 .form-variations .form-variations-eyebrow-icon img {
@@ -195,73 +207,62 @@ main .section.form-variations-backdrop .form-variations {
   object-fit: contain;
 }
 
+/*
+ * the title: Heading 2 (design: 40px on desktop), or the site's heading size of its Heading level
+ * (H1 to H6)
+ */
 .form-variations .form-variations-title {
-  margin: 0 0 16px;
-  font-family: Inter, sans-serif;
-  font-weight: 600;
-  font-size: 32px;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
+  --form-variations-title-size: var(--heading-font-size-xl);
+  --form-variations-title-leading: var(--heading-line-height-xl);
+
+  margin: 0 0 var(--space-400);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--form-variations-title-size);
+  line-height: var(--form-variations-title-leading);
+  letter-spacing: calc(-0.025 * var(--form-variations-title-size));
   color: var(--form-variations-title-color);
   text-transform: uppercase;
 }
 
-@media (width >= 768px) {
-  .form-variations .form-variations-title {
-    font-size: 40px;
-    line-height: 56px;
-  }
-}
-
-/*
- * Heading level (H1 to H6): the title takes the site's heading size of its level (the tokens grow
- * from 900px); without a level it keeps the form's own size above
- */
-.form-variations .form-variations-title:is(
-  .form-variations-title-h1, .form-variations-title-h2, .form-variations-title-h3,
-  .form-variations-title-h4, .form-variations-title-h5, .form-variations-title-h6
-) {
-  --form-variations-title-size: var(--heading-font-size-xl);
-
-  font-size: var(--form-variations-title-size);
-  line-height: 1.2;
-  letter-spacing: calc(-0.025 * var(--form-variations-title-size));
-}
-
 .form-variations .form-variations-title.form-variations-title-h1 {
   --form-variations-title-size: var(--heading-font-size-xxl);
+  --form-variations-title-leading: var(--heading-line-height-xxl);
 }
 
 .form-variations .form-variations-title.form-variations-title-h3 {
   --form-variations-title-size: var(--heading-font-size-l);
+  --form-variations-title-leading: var(--heading-line-height-l);
 }
 
 .form-variations .form-variations-title.form-variations-title-h4 {
   --form-variations-title-size: var(--heading-font-size-m);
+  --form-variations-title-leading: var(--heading-line-height-m);
 }
 
 .form-variations .form-variations-title.form-variations-title-h5 {
   --form-variations-title-size: var(--heading-font-size-s);
+  --form-variations-title-leading: var(--heading-line-height-s);
 }
 
 .form-variations .form-variations-title.form-variations-title-h6 {
   --form-variations-title-size: var(--heading-font-size-xs);
+  --form-variations-title-leading: var(--heading-line-height-xs);
 }
 
+/* the description: Body large, from 768px Heading 5 medium (design: 20 / 28px) */
 .form-variations .form-variations-description {
   margin: 0 auto;
-  font-family: Inter, sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.5;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--body-font-size-l);
+  line-height: var(--body-line-height);
   color: var(--form-variations-desc-color);
 }
 
 @media (width >= 768px) {
   .form-variations .form-variations-description {
-    font-size: 20px;
-    line-height: 28px;
-    font-weight: 500;
+    font-size: var(--heading-font-size-s);
+    line-height: var(--heading-line-height-s);
+    font-weight: var(--font-weight-medium);
   }
 }
 
@@ -269,7 +270,7 @@ main .section.form-variations-backdrop .form-variations {
 .form-variations .form-variations-form {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px 40px;
+  gap: var(--space-800) var(--space-1000);
 }
 
 @media (width >= 768px) {
@@ -309,21 +310,21 @@ main .section.form-variations-backdrop .form-variations {
   border: 0;
 }
 
-/* Underline Inputs */
+/* Underline Inputs (design: 48px high, Body 14 / 1.6) */
 .form-variations .form-variations-control {
   box-sizing: border-box;
   width: 100%;
-  height: 48px;
-  padding: 12px 0 8px;
+  height: var(--space-1200);
+  padding: var(--space-300) 0 var(--space-200);
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--form-variations-input-border);
+  border-bottom: var(--border-width-100) solid var(--form-variations-input-border);
+  border-radius: 0;
   color: var(--form-variations-text);
-  font-family: Inter, sans-serif;
-  font-size: 14px;
+  font-family: inherit;
+  font-size: var(--body-font-size-m);
   line-height: 1.6;
-  letter-spacing: 0.01em;
-  outline: none;
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-m));
   transition: border-color 0.2s ease;
 }
 
@@ -336,13 +337,18 @@ main .section.form-variations-backdrop .form-variations {
   border-bottom-color: var(--form-variations-input-focus);
 }
 
+.form-variations .form-variations-control:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
 .form-variations select.form-variations-control {
   appearance: none;
   cursor: pointer;
   background-image: var(--form-variations-select-arrow);
   background-repeat: no-repeat;
   background-position: right 0 center;
-  background-size: 16px;
+  background-size: 1rem;
 }
 
 .form-variations select option {
@@ -351,25 +357,24 @@ main .section.form-variations-backdrop .form-variations {
 }
 
 .form-variations textarea.form-variations-control {
-  min-height: 48px;
+  min-height: var(--space-1200);
   resize: vertical;
-  padding-bottom: 4px;
+  padding-bottom: var(--space-100);
 }
 
 .form-variations .form-variations-counter {
   align-self: flex-end;
-  font-family: Inter, sans-serif;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
   color: var(--form-variations-muted);
-  margin-top: 4px;
+  margin-top: var(--space-100);
 }
 
 /* Combined Score Row */
 .form-variations .form-variations-combined-row {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--form-variations-input-border);
+  border-bottom: var(--border-width-100) solid var(--form-variations-input-border);
 }
 
 .form-variations .form-variations-combined-row .form-variations-combined-input {
@@ -384,21 +389,17 @@ main .section.form-variations-backdrop .form-variations {
   text-align: right;
 }
 
-/* Error States */
-.form-variations .form-variations-control[aria-invalid='true'] {
-  border-bottom-color: var(--form-variations-error) !important;
-}
-
+/* Error States: the error tokens (#a32121, 7.5:1 on white; #ff9a9a on the dark backgrounds) */
+.form-variations .form-variations-control[aria-invalid='true'],
 .form-variations .form-variations-combined-row:has([aria-invalid='true']) {
-  border-bottom-color: var(--form-variations-error) !important;
+  border-bottom-color: var(--color-border-error);
 }
 
 .form-variations .form-variations-error {
-  margin: 6px 0 0;
-  font-family: Inter, sans-serif;
-  font-size: 12px;
-  line-height: 14px;
-  color: var(--form-variations-error);
+  margin: 0.375rem 0 0;
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+  color: var(--color-text-error);
 }
 
 /* Checkbox (Consent) */
@@ -406,68 +407,73 @@ main .section.form-variations-backdrop .form-variations {
   display: flex;
   flex-flow: row wrap;
   align-items: flex-start;
-  gap: 12px;
-  margin-top: 8px;
+  gap: var(--space-300);
+  margin-top: var(--space-200);
 }
 
+/* design: 14px; the gap to the label keeps a 24px target area (WCAG 2.5.8) */
 .form-variations .form-variations-checkbox {
-  width: 14px;
-  height: 14px;
-  margin: 3px 0 0;
-  border: 1px solid var(--form-variations-text);
-  border-radius: 3px;
-  accent-color: #216ac3;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: 0.1875rem 0 0;
+  border: var(--border-width-100) solid var(--form-variations-text);
+  border-radius: 0.1875rem;
+  accent-color: var(--color-bg-brand);
   cursor: pointer;
   flex: none;
+}
+
+.form-variations .form-variations-checkbox:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .form-variations .form-variations-checkbox-label {
   flex: 1;
   min-width: 0;
-  font-family: Inter, sans-serif;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
   color: var(--form-variations-text);
   cursor: pointer;
 }
 
-.form-variations .form-variations-consent > p {
+.form-variations .form-variations-consent p {
   display: inline;
   margin: 0;
 }
 
-/* Force Checkbox Error Message to Its Own Line */
+/* Force Checkbox Error Message to Its Own Line, below the label */
 .form-variations .field-checkbox .form-variations-error {
   flex-basis: 100%;
   width: 100%;
-  margin: 4px 0 0 26px;
+  margin: var(--space-100) 0 0 calc(0.875rem + var(--space-300));
 }
 
 /* Rich Text Item */
 .form-variations .field-richtext {
-  margin-top: -12px;
-  font-family: Inter, sans-serif;
-  font-size: 14px;
-  line-height: 20px;
+  margin-top: calc(-1 * var(--space-300));
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
   color: var(--form-variations-text);
 }
 
 .form-variations .field-richtext a {
   color: var(--form-variations-text);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-decoration: underline;
 }
 
 /* Contact Card */
 .form-variations .form-variations-contact-card {
-  margin-top: 16px;
+  margin-top: var(--space-400);
 }
 
 .form-variations .form-variations-contact-name {
-  margin: 0 0 16px;
-  color: #216ac3;
-  font-size: 20px;
-  font-weight: 500;
+  margin: 0 0 var(--space-400);
+  color: var(--color-text-brand);
+  font-size: var(--heading-font-size-s);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--heading-line-height-s);
 }
 
 .form-variations .form-variations-contact-links {
@@ -476,13 +482,13 @@ main .section.form-variations-backdrop .form-variations {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-300);
 }
 
 .form-variations .form-variations-contact-item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-300);
 }
 
 .form-variations .form-variations-contact-item a {
@@ -490,54 +496,26 @@ main .section.form-variations-backdrop .form-variations {
   text-decoration: none;
 }
 
-/* Submit Button Container & Pill */
+/* Submit Button Container & Pill (the shared button with the Figma form's grey fill until valid) */
 .form-variations .field-submit {
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
-  margin-top: 16px;
+  margin-top: var(--space-400);
   grid-column: 1 / -1;
 }
 
-.form-variations .field-submit button.button,
-.form-variations button.button.primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 115px !important;
-  max-width: 115px !important;
-  height: 50px !important;
-  min-height: 50px !important;
-  padding: 12px 24px;
-  gap: 8px;
-  border: none;
-  border-radius: 9999px;
+.form-variations .field-submit button.button {
+  min-width: 7.1875rem; /* design: 115px */
+  border-color: transparent;
   background-color: var(--form-variations-btn-bg);
-  color: var(--form-variations-btn-color) !important;
-  font-family: Inter, sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  text-align: center;
-  cursor: pointer;
-  flex: none;
-  transition: all 0.2s ease;
+  color: var(--form-variations-btn-color);
 }
 
-.form-variations .field-submit button.button::after {
-  content: '→';
-  display: inline-block;
-  font-size: 16px;
-  line-height: 1;
-  margin-left: 2px;
-}
-
-.form-variations .field-submit button.button:hover,
+.form-variations .field-submit button.button:is(:hover, :focus-visible),
 .form-variations form:valid .field-submit button.button {
   background-color: var(--form-variations-btn-active-bg);
-  color: var(--form-variations-btn-active-color) !important;
+  color: var(--form-variations-btn-active-color);
 }
 
 .form-variations .form-variations-required-note {
@@ -545,7 +523,13 @@ main .section.form-variations-backdrop .form-variations {
 }
 
 .form-variations .form-variations-status {
-  margin-top: 16px;
-  font-size: 14px;
-  color: #216ac3;
+  margin-top: var(--space-400);
+  font-size: var(--body-font-size-m);
+  color: var(--color-text-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-variations :is(.form-variations-back, .form-variations-control) {
+    transition: none;
+  }
 }

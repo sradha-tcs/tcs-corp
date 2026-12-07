@@ -53,6 +53,18 @@ const rootOf = (locale) => `/${locale.code}`;
 
 const startsWithFolder = (path, folder) => path === folder || path.startsWith(`${folder}/`);
 
+/**
+ * The path of the page the current document stands for: a helper page outside the content tree
+ * (the Canvas answers page, /canvas.html) declares the page the visitor came from in
+ * <meta name="context-path">, so its locale or review root, references (nav, footer), sheets and
+ * query index are that page's; any other page is its own path.
+ * @returns {string}
+ */
+export function pagePath() {
+  const context = document.querySelector('meta[name="context-path"]')?.content.trim() || '';
+  return /^\/(?!\/)[^?#\s]*$/.test(context) ? context : window.location.pathname;
+}
+
 /** the locale whose published root (/de-de) starts the path */
 const localeOfSitePath = (path) => LOCALES
   .find((locale) => startsWithFolder(path.toLowerCase(), rootOf(locale)));
@@ -78,7 +90,7 @@ const localeOfAemPath = (path) => LOCALES
  * @param {string} [pathname] defaults to the current page
  * @returns {Locale}
  */
-export function getLocale(pathname = window.location.pathname) {
+export function getLocale(pathname = pagePath()) {
   const contentRoot = pathname.match(CONTENT_ROOT)?.[0] || '';
   const path = pathname.slice(contentRoot.length);
   const locale = (contentRoot ? localeOfAemPath(path) : localeOfSitePath(path)) || DEFAULT_LOCALE;
@@ -139,7 +151,7 @@ const reviewRootOf = (pathname) => {
  * @param {string} [pathname] defaults to the current page
  * @returns {string}
  */
-export function indexRoot(pathname = window.location.pathname) {
+export function indexRoot(pathname = pagePath()) {
   return reviewRootOf(pathname) || getLocale(pathname).root;
 }
 
@@ -151,7 +163,7 @@ export function indexRoot(pathname = window.location.pathname) {
  * @param {string} [pathname] defaults to the current page
  * @returns {string[]}
  */
-export function getParentPages(pathname = window.location.pathname) {
+export function getParentPages(pathname = pagePath()) {
   const contentRoot = pathname.match(CONTENT_ROOT)?.[0] || '';
   const path = pathname.slice(contentRoot.length)
     .replace(/(\.plain)?\.html$/, '')
@@ -227,7 +239,7 @@ export function toAemPath(pathname, contentRoot) {
  * @param {string} [pathname] defaults to the current page
  * @returns {string}
  */
-export function pageLink(href, pathname = window.location.pathname) {
+export function pageLink(href, pathname = pagePath()) {
   const contentRoot = pathname.match(CONTENT_ROOT)?.[0] || '';
   if (!contentRoot || !href.startsWith('/') || href.startsWith('//') || CONTENT_ROOT.test(href)) {
     return href;
@@ -244,7 +256,7 @@ export function pageLink(href, pathname = window.location.pathname) {
  * @param {string} path relative to the locale root
  * @param {string} [pathname] a page of the locale to use, defaults to the current page
  */
-export function localePagePath(path, pathname = window.location.pathname) {
+export function localePagePath(path, pathname = pagePath()) {
   const { root, aemRoot, contentRoot } = getLocale(pathname);
   const relative = path.replace(/^\//, '');
   // a page under review uses its review root's references (its AEM path on author)
@@ -279,10 +291,10 @@ const siteRootPagePath = (path, pathname) => {
  * to fetch here: the AEM path when editing, the published path on the site.
  * @param {string} value the configured path, may be empty
  * @param {string} fallback the default page, relative to the locale root (e.g. references/nav)
- * @param {string} [pathname] the current page, defaults to the window's
+ * @param {string} [pathname] the current page, defaults to the page it stands for (pagePath)
  * @returns {string}
  */
-export function resolvePagePath(value, fallback, pathname = window.location.pathname) {
+export function resolvePagePath(value, fallback, pathname = pagePath()) {
   const configured = (value || '').trim();
   if (!configured) return localePagePath(fallback, pathname);
   if (!configured.startsWith('/') && !/^[a-z]+:/i.test(configured)) {
@@ -306,7 +318,7 @@ export function resolvePagePath(value, fallback, pathname = window.location.path
  * @param {string} name the sheet path relative to the locale root, without .json
  * @param {string} [pathname] defaults to the current page
  */
-export function localeSheetPath(name, pathname = window.location.pathname) {
+export function localeSheetPath(name, pathname = pagePath()) {
   const sheet = name.replace(/^\//, '');
   const review = REVIEW_SHEETS.includes(sheet) ? reviewRootOf(pathname) : '';
   return `${review || getLocale(pathname).root}/${sheet}.json`;

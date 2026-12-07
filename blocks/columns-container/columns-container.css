@@ -1,6 +1,6 @@
 /*
  * Columns Container: the columns of a Columns Container section, stacked on small screens and
- * side by side from Side by side from (Tablet 600px, Desktop 900px, Large desktop 1200px).
+ * side by side from Side by side from (Tablet 641px, Desktop 768px, Large desktop 1024px).
  * Each column holds default content and blocks as a section does.
  */
 .block.columns-container {
@@ -23,22 +23,22 @@
 .block.columns-container.bg-grey {
   background-color: var(--color-bg-secondary);
 }
- 
+
 .columns-container-section.fixed-width:has(> .columns-container-wrapper > .bg-dark),
 .block.columns-container.bg-dark {
   background-color: var(--color-bg-neutral);
 }
- 
+
 .columns-container-section.fixed-width:has(> .columns-container-wrapper > .bg-dark-green),
 .block.columns-container.bg-dark-green {
   background-color: var(--color-bg-dark-green);
 }
- 
+
 .columns-container-section.fixed-width:has(> .columns-container-wrapper > .bg-navy),
 .block.columns-container.bg-navy {
   background-color: var(--color-bg-brand-hover);
 }
- 
+
 /* on Dark and Dark Green: the theme contract of styles/styles.css (light text, links, buttons) */
 
 /* Gap */
@@ -51,6 +51,15 @@
 .block.columns-container.align-middle { align-items: center; }
 .block.columns-container.align-bottom { align-items: end; }
 .block.columns-container.align-stretch { align-items: stretch; }
+
+/*
+ * in a full-width section the block (and its BG Color) spans the screen and its columns take the
+ * page gutter, as the design's sections (.section: padding-inline --page-gutter); :where() keeps
+ * it below the Additional tab's padding classes (pl-* / pr-*)
+ */
+:where(main > .section:not(.fixed-width) > .columns-container-wrapper) > .block.columns-container {
+  padding-inline: var(--page-gutter);
+}
 
 /* a column: its content one under the other, as in a section */
 .block.columns-container .columns-container-column {
@@ -93,19 +102,19 @@ html.adobe-ue-edit .block.columns-container .columns-container-hint {
   font-size: var(--body-font-size-xs);
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .block.columns-container.from-tablet {
     grid-template-columns: var(--columns-container-template);
   }
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   .block.columns-container:not(.from-tablet, .from-large) {
     grid-template-columns: var(--columns-container-template);
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .block.columns-container.from-large {
     grid-template-columns: var(--columns-container-template);
   }

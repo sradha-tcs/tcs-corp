@@ -279,7 +279,7 @@ C = Second Column Break
 | A | Columns per row | 2 | Two columns side by side | `per-row-2` on the columns in the panel |
 | B / C | Column name (Column Break) | Image / Text | Editor labels | Labels in edit mode only |
 
-Author action: set Columns per row, add Column Breaks and their components after the Tab. Expected preview: two columns from 900px (after a reload for a changed Columns per row). Published: the same. Business rule: content between the Tab and the first Column Break stays above the columns. Validation: check at desktop and mobile widths. Common mistake: expecting Columns per row without Column Breaks to do anything; resolution: add Column Breaks.
+Author action: set Columns per row, add Column Breaks and their components after the Tab. Expected preview: two columns from 768px (after a reload for a changed Columns per row). Published: the same. Business rule: content between the Tab and the first Column Break stays above the columns. Validation: check at desktop and mobile widths. Common mistake: expecting Columns per row without Column Breaks to do anything; resolution: add Column Breaks.
 
 ## Variations
 
@@ -311,7 +311,7 @@ ID set: the panel's id is the ID, so `#id` links and Anchor List links open the 
 
 ### Tab with columns (Columns per row)
 
-With Column Breaks in its content, the tab's content from the first Column Break is laid out by a Columns Container block in the panel with the chosen Columns per row; gap medium, top alignment, side by side from 900px. See [Column Break](../column-break/README.md).
+With Column Breaks in its content, the tab's content from the first Column Break is laid out by a Columns Container block in the panel with the chosen Columns per row; gap medium, top alignment, side by side from 768px. See [Column Break](../column-break/README.md).
 
 ### Hidden Tab (Hide block)
 
@@ -331,7 +331,7 @@ Scenario: the Cloud tab of a services Tabs Container, linked from an email and s
 
 Steps: add the Tab after the Consulting tab's content (Step 1), enter Title and ID (Step 2), turn on Active tab (Step 3), add a Title "Cloud migration and operations", then Column Break, Image (with alt text), Column Break, Text (Step 4).
 
-Expected output: the tab button "Cloud" selected on load; `#cloud` opens it. Responsive: the two columns stack below 900px. Accessibility: the button is a `role="tab"` named "Cloud", its panel labelled by it. Analytics: the panel is a `tcs-corp/components/tabs/item` named "Cloud"; showing it later pushes `cmp:show`. Personalization fallback: none.
+Expected output: the tab button "Cloud" selected on load; `#cloud` opens it. Responsive: the two columns stack below 768px. Accessibility: the button is a `role="tab"` named "Cloud", its panel labelled by it. Analytics: the panel is a `tcs-corp/components/tabs/item` named "Cloud"; showing it later pushes `cmp:show`. Personalization fallback: none.
 
 Pre-publish checklist: Title entered; ID unique and used exactly in links; one Active tab in the container; the components sit after the Tab and before the next one.
 
@@ -499,7 +499,7 @@ The Title is set with `textContent`; the ID is normalized with `toClassName`. No
 |---|---|---|---|
 | ID, Active tab, Columns per row and Hide block changes apply only when the Tabs Container is rendered again (re-audit R-C-7, deferred) | No immediate feedback in the editor | Reload the editor | Not recorded |
 | A Tab outside a Tabs Container shows its chip on the page | Visible stray label | Keep Tabs in Tabs Containers (the filter offers it only there) | Not planned |
-| Gap, alignment and breakpoint of the columns in a tab aren't authorable | Fixed medium gap, top, from 900px | Use a Columns Container section | Not planned |
+| Gap, alignment and breakpoint of the columns in a tab aren't authorable | Fixed medium gap, top, from 768px | Use a Columns Container section | Not planned |
 
 ## Related Documentation
 

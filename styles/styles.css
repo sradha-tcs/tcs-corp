@@ -13,8 +13,8 @@
 /*
  * Design tokens of the TCS.com Design System: the Figma file, as exported to the design system
  * repository (sradha-tcs/tcs-corp-design, V4), which wins where the Word style guide differs
- * (KB-D-086). Mobile first, at the design's breakpoints (KB-D-088): mobile up to 640px, tablet
- * from 641px (the design's type steps up again from 768px), desktop from 1024px. The design's
+ * (KB-D-086). Mobile first, at the site's three breakpoints (KB-D-088, KB-D-104): mobile up to
+ * 640px, tablet 641 to 1023px, desktop from 1024px. The design's
  * light / dark site theme is not implemented.
  */
 :root {
@@ -33,13 +33,14 @@
   --error-500: #a32121;
   --error-200: #ff9a9a;
 
-  /* design palette: dark fills of cards, heroes and image placeholders */
+  /* design palette: dark fills of cards, heroes and image placeholders, and the design's neutral 100 */
   --palette-black: #000;
   --palette-blue-muted: #20293c;
   --palette-blue-deep: #001747;
   --palette-teal-deep: #00303e;
   --palette-hero: #202126;
   --palette-image-placeholder: #1a2841;
+  --palette-neutral-100: #1e2222;
 
   /* grey */
   --grey-100: #f5f5f5;
@@ -169,7 +170,7 @@
   --ds-brand-hover: var(--brand-600);
   --ds-neutral-white: var(--white-1000);
   --ds-neutral-default: var(--black-1000);
-  --ds-neutral-100: #1e2222;
+  --ds-neutral-100: var(--palette-neutral-100);
   --ds-neutral-text: var(--slate-900);
   --ds-neutral-muted: var(--slate-700);
   --ds-neutral-secondary: var(--slate-300);
@@ -181,10 +182,25 @@
   --palette-error: var(--error-500);
   --palette-error-light: var(--error-200);
 
-  /* design colours with no site equivalent: text and outline on the brand and media, shadows */
-  --color-on-brand-secondary: rgb(255 255 255 / 86%);
-  --color-outline-on-brand: rgb(255 255 255 / 92%);
+  /* the design's names of the text and outline colours on the brand and media (below) */
+  --color-on-brand-secondary: var(--color-text-on-brand-secondary);
+  --color-outline-on-brand: var(--color-border-on-brand);
+
+  /*
+   * text and outline on the brand and on media (design --color-on-brand-secondary,
+   * --color-outline-on-brand), shadows, and the design's glass and translucent surfaces (design
+   * --color-surface-glass, --color-prompt-glass, --color-surface-translucent)
+   */
+  --color-text-on-brand-secondary: rgb(255 255 255 / 86%);
+  --color-border-on-brand: rgb(255 255 255 / 92%);
   --color-shadow: rgb(0 0 0 / 12%);
+
+  /* elevation (the design system's Shadow 400, restored for the Conversation Canvas bar's shade,
+     KB-D-091): a tight edge and a soft 2rem drop */
+  --shadow-400: 0 0.25rem 0.25rem -0.25rem rgb(12 12 13 / 5%), 0 1rem 2rem -0.25rem rgb(12 12 13 / 10%);
+  --color-bg-glass: color-mix(in srgb, var(--color-bg-default) 72%, transparent);
+  --color-bg-prompt-glass: color-mix(in srgb, var(--color-bg-default) 50%, transparent);
+  --color-bg-translucent: color-mix(in srgb, var(--color-bg-default) 40%, transparent);
 
   /* ---------- typography ---------- */
 
@@ -318,7 +334,10 @@
   --label-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   --statistic-size: var(--statistic-font-size);
   --statistic-weight: var(--font-weight-medium);
-  --statistic-small-size: 2.75rem; /* design --type-statistic-small-card: 44px */
+  --statistic-small-size: var(--statistic-font-size-small);
+
+  /* the small statistic card (design --type-statistic-small-card: 44px) */
+  --statistic-font-size-small: 2.75rem;
 
   /* ---------- spacing ---------- */
   --space-0: 0rem; /* a length, so it also works in calc() */
@@ -348,7 +367,6 @@
   --page-max-width: 108rem;
   --content-max-width: 90rem;
   --section-padding-inline: var(--page-gutter);
-  --section-spacing: var(--page-block-padding);
 
   /*
    * design spacing and layout (desktop / tablet / mobile): page gutter 100 / 64 / 14px, full-width
@@ -444,17 +462,21 @@
   src: local('DejaVu Sans'), local('DejaVuSans');
 }
 
-/* the design's tablet steps: its 641-767px values from 641px, its 768-1023px values from 768px */
+/*
+ * tablet, 641 to 1023px: one step (KB-D-104); the type sizes are the design's 768-1023px values
+ * (its 641-767px step, 4 / 3 / 2.5 / 2.25 / 2rem and Heading XS 0.875rem, was dropped)
+ */
 @media (width > 640px) {
   :root {
-    --display-font-size-1: 4rem;
-    --display-font-size-2: 3rem;
-    --display-font-size-3: 2.5rem;
-    --heading-font-size-xxl: 2.25rem;
-    --heading-font-size-xl: 2rem;
+    --display-font-size-1: 5rem;
+    --display-font-size-2: 3.5rem;
+    --display-font-size-3: 2.75rem;
+    --heading-font-size-xxl: 2.5rem;
+    --heading-font-size-xl: 2.25rem;
     --heading-font-size-l: 1.75rem;
     --heading-font-size-m: 1.375rem;
     --heading-font-size-s: 1.25rem;
+    --heading-font-size-xs: 1rem;
     --body-small-line-height: 1.6;
     --statistic-font-size: 4rem;
     --page-gutter: var(--space-1600);
@@ -469,17 +491,6 @@
     --text-image-overlap-card-inline-padding: var(--space-600);
     --text-image-overlap-card-block-padding: var(--space-600);
     --page-inline-padding: var(--space-600);
-  }
-}
-
-@media (width >= 768px) {
-  :root {
-    --display-font-size-1: 5rem;
-    --display-font-size-2: 3.5rem;
-    --display-font-size-3: 2.75rem;
-    --heading-font-size-xxl: 2.5rem;
-    --heading-font-size-xl: 2.25rem;
-    --heading-font-size-xs: 1rem;
   }
 }
 
@@ -571,7 +582,7 @@ html[data-header-overlay='always'] body {
   --header-overlay-space: var(--header-height, var(--header-reserved));
 }
 
-html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) {
+html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.variation-article-case-study, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) {
   --header-overlay-space: var(--header-height, var(--header-reserved));
 }
 
@@ -581,7 +592,7 @@ html[data-header-overlay='always'] header {
   z-index: 20;
 }
 
-html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) header {
+html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.variation-article-case-study, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40)) header {
   position: absolute;
   inset: 0 0 auto;
   z-index: 20;
@@ -1091,7 +1102,7 @@ button.tag:focus-visible {
  */
 .tag-filter {
   --tag-color: var(--color-text-default);
-  --tag-bg: var(--color-surface-translucent);
+  --tag-bg: var(--color-bg-translucent);
   --tag-border: var(--color-border-neutral-secondary);
   --tag-hover-color: var(--color-text-default);
   --tag-hover-bg: var(--color-bg-secondary-hover);
@@ -1348,14 +1359,14 @@ main .section.light,
 main .section.highlight {
   background-color: var(--color-bg-secondary);
   margin: 0;
-  padding: var(--section-spacing) 0;
+  padding: var(--page-block-padding) 0;
 }
 
 main .section.dark {
   background-color: var(--color-bg-neutral);
   color: var(--color-text-on-neutral);
   margin: 0;
-  padding: var(--section-spacing) 0;
+  padding: var(--page-block-padding) 0;
 }
 
 /*
@@ -1365,7 +1376,7 @@ main .section.dark {
  */
 main .section:is(.bg-grey, .bg-dark, .bg-dark-green) {
   margin: 0;
-  padding: var(--section-spacing) 0;
+  padding: var(--page-block-padding) 0;
 }
 
 main .section.bg-grey {
@@ -1383,7 +1394,7 @@ main .section.bg-dark-green {
 main .section.brand {
   background-color: var(--color-bg-brand-secondary-hover);
   margin: 0;
-  padding: var(--section-spacing) 0;
+  padding: var(--page-block-padding) 0;
 }
 
 main .section.dark a:any-link:not(.button) {
@@ -1444,9 +1455,9 @@ main .block.columns-container.bg-navy {
   --color-surface-tertiary: var(--color-bg-tertiary);
   --color-surface-hover: var(--color-bg-secondary-hover);
   --color-surface-hover-subtle: var(--color-bg-hover-subtle);
-  --color-surface-glass: color-mix(in srgb, var(--color-bg-default) 72%, transparent);
-  --color-prompt-glass: color-mix(in srgb, var(--color-bg-default) 50%, transparent);
-  --color-surface-translucent: color-mix(in srgb, var(--color-bg-default) 40%, transparent);
+  --color-surface-glass: var(--color-bg-glass);
+  --color-prompt-glass: var(--color-bg-prompt-glass);
+  --color-surface-translucent: var(--color-bg-translucent);
   --color-text: var(--color-text-default);
   --color-text-muted: var(--color-text-neutral-tertiary);
   --color-text-muted-on-light: var(--slate-600);
@@ -1526,7 +1537,7 @@ main .section.has-background {
   position: relative;
   isolation: isolate;
   margin: 0;
-  padding: var(--section-spacing) 0;
+  padding: var(--page-block-padding) 0;
 }
 
 /* a fixed-width section box (and its background) is centered at the content width;
@@ -1870,116 +1881,189 @@ main .section :is(.block, .columns-container-column).pb-3000 {
   padding-bottom: var(--space-3000);
 }
 
+/*
+ * the authored side margins as properties of the block itself (not inherited, so a nested block
+ * never subtracts its parent's): blocks that fill their row with width: 100% subtract them, so a
+ * Margin Left / Right never pushes them past the page edge
+ */
+@property --block-margin-left {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --block-margin-right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
 main .section :is(.block, .columns-container-column).ml-0 {
-  margin-left: var(--space-0);
+  --block-margin-left: var(--space-0);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-100 {
-  margin-left: var(--space-100);
+  --block-margin-left: var(--space-100);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-200 {
-  margin-left: var(--space-200);
+  --block-margin-left: var(--space-200);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-300 {
-  margin-left: var(--space-300);
+  --block-margin-left: var(--space-300);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-400 {
-  margin-left: var(--space-400);
+  --block-margin-left: var(--space-400);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-500 {
-  margin-left: var(--space-500);
+  --block-margin-left: var(--space-500);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-600 {
-  margin-left: var(--space-600);
+  --block-margin-left: var(--space-600);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-800 {
-  margin-left: var(--space-800);
+  --block-margin-left: var(--space-800);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-1000 {
-  margin-left: var(--space-1000);
+  --block-margin-left: var(--space-1000);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-1200 {
-  margin-left: var(--space-1200);
+  --block-margin-left: var(--space-1200);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-1600 {
-  margin-left: var(--space-1600);
+  --block-margin-left: var(--space-1600);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-2000 {
-  margin-left: var(--space-2000);
+  --block-margin-left: var(--space-2000);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-2400 {
-  margin-left: var(--space-2400);
+  --block-margin-left: var(--space-2400);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).ml-3000 {
-  margin-left: var(--space-3000);
+  --block-margin-left: var(--space-3000);
+
+  margin-left: var(--block-margin-left);
 }
 
 main .section :is(.block, .columns-container-column).mr-0 {
-  margin-right: var(--space-0);
+  --block-margin-right: var(--space-0);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-100 {
-  margin-right: var(--space-100);
+  --block-margin-right: var(--space-100);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-200 {
-  margin-right: var(--space-200);
+  --block-margin-right: var(--space-200);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-300 {
-  margin-right: var(--space-300);
+  --block-margin-right: var(--space-300);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-400 {
-  margin-right: var(--space-400);
+  --block-margin-right: var(--space-400);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-500 {
-  margin-right: var(--space-500);
+  --block-margin-right: var(--space-500);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-600 {
-  margin-right: var(--space-600);
+  --block-margin-right: var(--space-600);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-800 {
-  margin-right: var(--space-800);
+  --block-margin-right: var(--space-800);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-1000 {
-  margin-right: var(--space-1000);
+  --block-margin-right: var(--space-1000);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-1200 {
-  margin-right: var(--space-1200);
+  --block-margin-right: var(--space-1200);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-1600 {
-  margin-right: var(--space-1600);
+  --block-margin-right: var(--space-1600);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-2000 {
-  margin-right: var(--space-2000);
+  --block-margin-right: var(--space-2000);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-2400 {
-  margin-right: var(--space-2400);
+  --block-margin-right: var(--space-2400);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mr-3000 {
-  margin-right: var(--space-3000);
+  --block-margin-right: var(--space-3000);
+
+  margin-right: var(--block-margin-right);
 }
 
 main .section :is(.block, .columns-container-column).mt-0 {

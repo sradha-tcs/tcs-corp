@@ -1,7 +1,9 @@
 import { fromCell } from '../../decorators/content-decorator.js';
 import { buildHeading } from '../../decorators/heading-decorator.js';
 import { pictureOf } from '../../decorators/image-decorator.js';
-import { optionOf, readProperties, textOf } from '../../utils/properties.js';
+import {
+  isOnByDefault, optionOf, readProperties, textOf,
+} from '../../utils/properties.js';
 
 /*
  * Quote (blocks/quote/_quote.json): a key-value block. Eyebrow and title above a quote card
@@ -33,6 +35,9 @@ export default function decorate(block) {
   // the quote and its author in a figure (figcaption belongs to a figure)
   const card = document.createElement('div');
   card.className = 'quote-card';
+  // Display Quotes: on by default, so Quotes authored before the field keep their marks
+  card.classList.toggle('no-quote-marks', !isOnByDefault(props.quotestyle));
+
   const text = document.createElement('figure');
   text.className = 'quote-card-text';
   if (textOf(props.quote)) text.append(fromCell(props.quote, 'blockquote', 'quote-text'));

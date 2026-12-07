@@ -5,20 +5,31 @@
  * Variation 3 (products): description | number and large title | diagonal arrow.
  * Variation 4 (segments, prototypes Figma "List Item - Industry"): wide title | narrow grey
  * description | arrow, stacked on mobile; the linked row is highlighted on hover and focus.
- * Mobile first; tablet from 600px, desktop from 1200px.
+ * Mobile first; tablet from 641px, desktop from 1024px. Spacing follows the design's collection
+ * section: the block padding (--page-block-padding), the header-to-content gap, the item gap and,
+ * in a full-width section, the page gutter (a Background colour still fills the section's width).
  */
 .table-list {
-  --table-list-header-spacing: var(--space-1000);
-  --table-list-item-gap: var(--space-400);
+  --table-list-header-spacing: var(--section-header-content-gap);
+  --table-list-item-gap: var(--collection-section-item-gap);
   --table-list-item-padding: var(--space-1000);
-  --table-list-divider: var(--border-width-100) solid var(--slate-400);
+  --table-list-divider: var(--border-width-100) solid var(--color-border-neutral-tertiary);
   --table-list-arrow-size: 3rem;
+  --table-list-heading-size: var(--heading-font-size-m);
+  --table-list-heading-line-height: var(--heading-line-height-m);
+  --table-list-title-size: var(--heading-font-size-s);
 
   box-sizing: border-box;
-  max-width: 25.125rem;
-  margin-inline: auto;
-  padding-block: var(--space-1000);
+  padding-block: var(--page-block-padding);
   color: var(--color-text-default);
+}
+
+/*
+ * in a full-width section (no section gutter, styles/styles.css): the page gutter; :where() keeps
+ * the Additional tab's Padding classes in front
+ */
+:where(main > .section:not(.fixed-width) > div) > .table-list {
+  padding-inline: var(--page-gutter);
 }
 
 /* header: heading and call to action, which goes below the heading when they don't fit */
@@ -31,14 +42,19 @@
   margin-bottom: var(--table-list-header-spacing);
 }
 
+/*
+ * the heading, shared by all variations: 20px mobile, 22px tablet (--heading-font-size-m), 28px
+ * desktop (--heading-font-size-l), regular
+ */
 .table-list .table-list-heading {
   flex: 1 1 50%;
   min-width: 0;
+  max-width: 37.5rem;
   margin: 0;
-  font-size: 2rem;
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.19;
-  letter-spacing: -0.06rem;
+  font-size: var(--table-list-heading-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--table-list-heading-line-height);
+  letter-spacing: normal;
 }
 
 .table-list .table-list-cta {
@@ -49,16 +65,12 @@
 /* Eyebrow: a short label on its own line above the heading */
 .table-list .table-list-eyebrow {
   flex-basis: 100%;
-  margin: 0;
-  font-size: 1rem;
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.625;
-  letter-spacing: calc(0.0125 * 1rem);
-}
-
-.table-list .table-list-cta .button:not(.tertiary) {
+  margin: 0 0 var(--space-400);
+  color: var(--color-text-secondary);
   font-size: var(--body-font-size-xs);
-  letter-spacing: calc(0.01 * var(--body-font-size-xs));
+  font-weight: var(--font-weight-regular);
+  line-height: 1.4;
+  letter-spacing: normal;
 }
 
 /* items */
@@ -87,6 +99,10 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   align-items: baseline;
   gap: 0.3rem;
   min-width: 0;
+
+  /* the title, shared by all variations: 18px mobile, 22px tablet, 24px desktop, medium */
+  font-size: var(--table-list-title-size);
+  font-weight: var(--font-weight-medium);
 }
 
 .table-list .table-list-number,
@@ -112,7 +128,20 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 
 .table-list .table-list-description {
   grid-area: description;
+  max-width: 38ch;
   margin: 0;
+  color: var(--color-text-secondary);
+
+  /* the description, shared by all variations: Body large (18px), regular, secondary */
+  font-size: var(--body-font-size-l);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-l));
+}
+
+.table-list .table-list-main,
+.table-list .table-list-description {
+  transition: transform 0.2s ease;
 }
 
 /* rich text: the description's paragraphs and lists keep its size */
@@ -163,30 +192,19 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 }
 
 .table-list a.table-list-arrow:focus-visible {
-  outline: var(--border-width-200) solid var(--color-border-brand);
-  outline-offset: 0.25rem;
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .table-list a.table-list-arrow:focus-visible,
 .table-list .table-list-item:hover a.table-list-arrow {
   color: var(--color-text-brand);
-  transform: translateX(var(--space-100));
+  transform: rotate(-45deg);
 }
 
 /* Variation 1: number and title above the description on mobile */
 .table-list.industries .table-list-main {
-  font-size: var(--body-font-size-m);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.375;
-  letter-spacing: calc(-0.02 * var(--body-font-size-m));
-  gap: calc(0.3 * var(--body-font-size-m));
-}
-
-.table-list.industries .table-list-description {
-  font-size: 1.5rem;
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.42;
-  letter-spacing: -0.015rem;
+  gap: var(--space-400);
 }
 
 /* Variation 2: description, large title and button stacked on mobile */
@@ -196,30 +214,15 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 
 .table-list.solutions .table-list-main {
   gap: 0.75rem;
-  font-size: 2.5rem;
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.2;
-  letter-spacing: -0.025rem;
-}
-
-.table-list.solutions .table-list-description {
-  color: var(--grey-900);
-  font-size: var(--body-font-size-m);
-  line-height: 1.39;
 }
 
 /* Variation 3: description above the number and large title on mobile */
 .table-list.products {
   --table-list-item-gap: var(--space-1000);
-  --table-list-divider: var(--border-width-200) solid var(--grey-200);
+  --table-list-divider: var(--border-width-200) solid var(--color-border-default);
   --table-list-arrow-size: var(--icon-size-m);
 
   color: var(--grey-900);
-}
-
-.table-list.products .table-list-heading {
-  font-weight: var(--font-weight-regular);
-  line-height: 1.4;
 }
 
 .table-list.products .table-list-cta .button.tertiary {
@@ -234,24 +237,14 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 .table-list.products .table-list-main {
   align-items: center;
   gap: var(--space-400);
-  font-size: 3rem;
-  line-height: 1.17;
-  letter-spacing: -0.075rem;
 }
 
 .table-list.products .table-list-number {
-  color: var(--slate-500); /* large text (1.5rem): 3:1, --slate-300 gave 1.6:1 */
-  font-size: 1.5rem;
-  letter-spacing: -0.0375rem;
+  color: var(--slate-500);
 }
 
 .table-list.products .table-list-trademark {
   margin-inline-start: 0.45rem;
-}
-
-.table-list.products .table-list-description {
-  font-size: var(--body-font-size-m);
-  line-height: 1.39;
 }
 
 .table-list.products .table-list-action {
@@ -267,6 +260,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   --color-text-secondary: var(--slate-700);
   --color-text-brand: var(--brand-400);
   --color-border-brand: var(--brand-500);
+  --color-focus: var(--brand-400);
   --link-color: var(--brand-400);
   --link-hover-color: var(--brand-600);
 
@@ -292,17 +286,14 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 
 .table-list:is(.background-black, .background-dark-green, .background-navy) {
   --color-text-default: var(--color-text-on-neutral);
-  --color-text-secondary: rgb(255 255 255 / 70%);
+  --color-text-secondary: var(--color-text-inverse-secondary);
   --color-text-brand: var(--brand-300);
   --color-border-brand: var(--brand-300);
+  --color-focus: var(--brand-300);
   --link-color: var(--brand-300);
   --link-hover-color: var(--color-text-on-neutral);
 
   color: var(--color-text-on-neutral);
-}
-
-.table-list:is(.background-black, .background-dark-green, .background-navy) .table-list-description {
-  color: var(--color-text-default);
 }
 
 .table-list:is(.background-black, .background-dark-green, .background-navy) .table-list-title {
@@ -310,7 +301,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 }
 
 .table-list:is(.background-black, .background-dark-green, .background-navy) .table-list-item {
-  border-bottom-color: var(--slate-600);
+  border-bottom-color: var(--color-border-neutral-secondary);
 }
 
 .table-list:is(.background-black, .background-dark-green, .background-navy) .table-list-arrow {
@@ -327,20 +318,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   background-color: var(--white-100);
 }
 
-.table-list:is(.background-black, .background-dark-green, .background-navy) .button.primary {
-  border-color: var(--color-text-on-neutral);
-  background-color: var(--color-text-on-neutral);
-  color: var(--black-1000);
-}
-
-.table-list:is(.background-black, .background-dark-green, .background-navy) .button.primary:is(:hover, :focus-visible) {
-  border-color: var(--grey-300);
-  background-color: var(--grey-300);
-}
-
-.table-list.gray-descriptions .table-list-description {
-  color: var(--color-text-secondary);
-}
+/* Primary keeps the brand fill on the dark backgrounds (white on #216ac3, 5.4:1), as in the design */
 
 /*
  * Variation 4: title, description and the arrow below it stacked on mobile, a divider below
@@ -364,6 +342,15 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   container: table-list-items / inline-size;
 }
 
+/* Shared typography across all six variations */
+.table-list:is(.industries, .solutions, .products, .segments, .approach, .platforms) .table-list-action .button.secondary {
+  color: var(--color-text-secondary);
+}
+
+.table-list:is(.industries, .solutions, .products, .segments, .approach, .platforms) .table-list-action .button.secondary:is(:hover, :focus-visible) {
+  color: var(--color-text-default);
+}
+
 /* the call to action: outline pill on the light grey background */
 .table-list.segments.background-white .table-list-cta .button.secondary:not(:hover, :focus-visible) {
   background-color: var(--color-bg-secondary);
@@ -376,22 +363,6 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   gap: var(--space-400);
   padding: var(--space-1000) var(--space-500) calc(var(--space-1000) + var(--space-100)); /* 40px 20px 44px */
   transition: background-color 0.2s;
-}
-
-.table-list.segments .table-list-main {
-  font-size: 1.75rem;
-  font-weight: var(--font-weight-medium);
-  line-height: 1.39;
-  letter-spacing: calc(-0.02 * 1.75rem);
-}
-
-/* --color-text-secondary: 6.9:1 on white (the Figma's 80% opacity would give 4.3:1) */
-.table-list.segments .table-list-description {
-  color: var(--color-text-secondary);
-  font-size: 1.125rem;
-  font-weight: var(--font-weight-medium);
-  line-height: 1.375;
-  letter-spacing: calc(-0.01 * 1rem);
 }
 
 .table-list.segments .table-list-action {
@@ -431,7 +402,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 
 /*
  * Heading position Beside (Figma What we do "Models & Data"): the eyebrow, a statement-style
- * heading and the call to action in a column next to the list from 900px, above it before;
+ * heading and the call to action in a column next to the list from 768px, above it before;
  * dividers 24px below the rows, none below the last
  */
 .table-list.header-beside {
@@ -462,23 +433,8 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   grid-template: 'main action' 'description action' / minmax(0, 1fr) auto;
 }
 
-.table-list.approach .table-list-main {
-  font-size: 1.25rem;
-  font-weight: var(--font-weight-medium);
-  line-height: 1.4;
-  letter-spacing: calc(-0.02 * 1.25rem);
-  text-transform: uppercase;
-}
-
 .table-list.approach.background-white .table-list-title {
   color: var(--color-text-secondary);
-}
-
-.table-list.approach .table-list-description {
-  font-size: 1.5rem;
-  font-weight: var(--font-weight-medium);
-  line-height: 1.39;
-  letter-spacing: calc(-0.01 * 1.5rem);
 }
 
 @container table-list-items (width >= 44rem) {
@@ -524,17 +480,22 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 .table-list.segments a.table-list-arrow:focus-visible,
 .table-list.segments .table-list-item:hover a.table-list-arrow {
   color: var(--color-text-default);
-  transform: none;
 }
 
-/* Variation 4 on a dark background (Figma "Models & Data"): white titles, 80% #cdcdcd
-   descriptions (7.7:1 on navy), 40% white arrows (3.8:1, white on hover and focus) */
+/* a row linked by its arrow (the whole row is clickable): its title and description move in */
+.table-list .table-list-item:has(a.table-list-arrow):hover .table-list-main,
+.table-list .table-list-item:has(a.table-list-arrow):hover .table-list-description,
+.table-list .table-list-item:has(a.table-list-arrow:focus-visible) .table-list-main,
+.table-list .table-list-item:has(a.table-list-arrow:focus-visible) .table-list-description {
+  transform: translateX(var(--space-200));
+}
+
+/*
+ * Variation 4 on a dark background (Figma "Models & Data"): white titles and 40% white arrows
+ * (3.8:1, white on hover and focus)
+ */
 .table-list.segments:is(.background-black, .background-dark-green, .background-navy) .table-list-title {
   color: var(--color-text-default);
-}
-
-.table-list.segments:is(.background-black, .background-dark-green, .background-navy) .table-list-description {
-  color: color-mix(in srgb, var(--slate-300) 80%, transparent);
 }
 
 .table-list.segments:is(.background-black, .background-dark-green, .background-navy) .table-list-arrow {
@@ -548,9 +509,6 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 /* the call to action goes below the heading on mobile */
 .table-list.segments .table-list-heading {
   flex-basis: 100%;
-  font-size: 1.75rem;
-  line-height: 1.39;
-  letter-spacing: calc(-0.025 * 1.75rem);
 }
 
 /* Heading position Beside: the header (after Variation 4's header rules) */
@@ -559,34 +517,31 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   align-content: start;
 }
 
+/* the H2 size (28 / 32 / 36 / 40px), medium, -0.03em (Figma What we do "Models & Data") */
 .table-list.header-beside .table-list-heading {
   flex-basis: 100%;
-  font-size: 1.75rem;
-  font-weight: var(--font-weight-medium);
-  line-height: 1.2;
-  letter-spacing: calc(-0.03 * 1.75rem);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .table-list .table-list-main,
+  .table-list .table-list-description,
   .table-list .table-list-arrow,
   .table-list.segments .table-list-item {
     transition: none;
   }
+
+  .table-list .table-list-item:has(a.table-list-arrow):hover .table-list-main,
+  .table-list .table-list-item:has(a.table-list-arrow):hover .table-list-description,
+  .table-list .table-list-item:has(a.table-list-arrow:focus-visible) .table-list-main,
+  .table-list .table-list-item:has(a.table-list-arrow:focus-visible) .table-list-description {
+    transform: none;
+  }
 }
 
-/* tablet: the parts side by side */
-@media (width >= 600px) {
+/* tablet: the parts side by side; titles 22px */
+@media (width > 640px) {
   .table-list {
-    --table-list-header-spacing: var(--space-2000);
-
-    max-width: 64rem;
-    padding-block: var(--space-3000);
-  }
-
-  .table-list .table-list-heading {
-    font-size: 2.5rem;
-    letter-spacing: -0.075rem;
-    line-height: 1.2;
+    --table-list-title-size: var(--heading-font-size-m);
   }
 
   .table-list .table-list-item,
@@ -614,12 +569,6 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
     display: none;
   }
 
-  .table-list.industries .table-list-description {
-    font-size: 1.25rem;
-    letter-spacing: -0.0125rem;
-    line-height: 1.4;
-  }
-
   .table-list.industries .table-list-arrow {
     color: var(--slate-400);
   }
@@ -630,24 +579,12 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
     text-align: end;
   }
 
-  .table-list.solutions .table-list-description,
-  .table-list.products .table-list-description {
-    font-size: 1.125rem;
-  }
-
   .table-list.products .table-list-item {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
   }
 
   .table-list.products .table-list-main {
     justify-content: space-between;
-    font-size: 3.5rem;
-    letter-spacing: -0.0875rem;
-  }
-
-  .table-list.products .table-list-number {
-    font-size: 1.505rem;
-    letter-spacing: -0.0376rem;
   }
 
   .table-list.products .table-list-trademark {
@@ -656,29 +593,11 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 
   .table-list.segments .table-list-heading {
     flex-basis: 50%;
-    font-size: 2.5rem;
-    line-height: 1.4;
-    letter-spacing: calc(-0.025 * 2.5rem);
-  }
-
-  .table-list.segments .table-list-description {
-    font-size: 1.25rem;
-    line-height: 1.4;
-    letter-spacing: calc(-0.01 * 1.25rem);
-  }
-
-  .table-list.approach .table-list-description {
-    font-size: 1.75rem;
-    letter-spacing: calc(-0.01 * 1.75rem);
   }
 
   .table-list.solutions.platforms .table-list-item {
     align-items: start;
     column-gap: var(--space-600);
-  }
-
-  .table-list.solutions.platforms .table-list-description {
-    letter-spacing: calc(-0.015 * 1.125rem);
   }
 
   /* the arrow centred on the first line of the title (2.5rem at 1.2) */
@@ -690,22 +609,14 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
     margin-inline-start: var(--space-400);
   }
 
+  /* Heading position Beside keeps its H2 size over Variation 4's (both on "Models & Data") */
   .table-list.header-beside .table-list-heading {
     flex-basis: 100%;
-    font-size: 2rem;
-    font-weight: var(--font-weight-medium);
-    line-height: 1.2;
-    letter-spacing: calc(-0.03 * 2rem);
   }
 
-  .table-list.header-beside .table-list-eyebrow {
-    font-size: 0.875rem;
-    line-height: 1.5714;
-    letter-spacing: calc(0.0125 * 0.875rem);
-  }
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   /* Heading position Beside: two equal columns, 24px apart (Figma 628 + 24 + 628px) */
   .table-list.header-beside:has(> .table-list-header) {
     display: grid;
@@ -720,22 +631,11 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 
 }
 
-/* desktop */
-@media (width >= 1200px) {
+/* desktop: heading 28px; titles 24px (--heading-font-size-m) */
+@media (width >= 1024px) {
   .table-list {
-    --table-list-item-gap: var(--space-600);
-
-    max-width: 90rem;
-  }
-
-  .table-list .table-list-heading {
-    font-size: 3rem;
-    letter-spacing: -0.09rem;
-  }
-
-  .table-list .table-list-cta .button:not(.tertiary) {
-    font-size: var(--button-font-size);
-    letter-spacing: calc(0.01 * var(--button-font-size));
+    --table-list-heading-size: var(--heading-font-size-l);
+    --table-list-heading-line-height: var(--heading-line-height-l);
   }
 
   .table-list .table-list-item {
@@ -749,21 +649,10 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 
   .table-list.industries .table-list-main {
     gap: 0.525rem;
-    font-size: 1.75rem;
-    letter-spacing: -0.035rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.39;
-  }
-
-  .table-list.industries .table-list-description {
-    font-weight: var(--font-weight-regular);
   }
 
   .table-list.solutions .table-list-main {
     gap: 1.2rem;
-    font-size: 4rem;
-    letter-spacing: -0.04rem;
-    line-height: 1.4;
   }
 
   .table-list.products {
@@ -776,39 +665,11 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
     column-gap: var(--space-1000);
   }
 
-  .table-list.products .table-list-main {
-    font-size: 5.625rem;
-    letter-spacing: -0.1406rem;
-    line-height: 1.4;
-  }
-
-  .table-list.products .table-list-number {
-    font-size: 2.4975rem;
-    letter-spacing: -0.0624rem;
-  }
-
   .table-list.products .table-list-trademark {
     margin-inline-start: 0.8438rem;
   }
 
-  .table-list.products .table-list-description {
-    font-size: 1.5rem;
-    line-height: 1.42;
-  }
-
   .table-list.solutions.platforms .table-list-action {
     min-height: 5.6rem;
-  }
-
-  .table-list.header-beside .table-list-heading {
-    font-size: 2.5rem;
-    line-height: 1.2;
-    letter-spacing: calc(-0.03 * 2.5rem);
-  }
-
-  .table-list.header-beside .table-list-eyebrow {
-    font-size: 1rem;
-    line-height: 1.625;
-    letter-spacing: calc(0.0125 * 1rem);
   }
 }

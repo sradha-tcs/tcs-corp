@@ -6,18 +6,32 @@
  *
  * The header over the first block (TCS Header option Header over the first block): the
  * mode is <html data-header-overlay> ('always', 'never'; none: automatic, over an opening light
- * Hero), which styles/styles.css needs before the header loads. It is remembered too, so the next
- * pages lay the page out for it from the start; a visitor's first page has the automatic layout
- * until the header loads, unless the page declares the mode (metadata header-overlay).
+ * Hero), which styles/styles.css needs before the header loads. It is remembered too ('auto' for
+ * automatic), so the next pages lay the page out for it from the start. On a visitor's first page
+ * (nothing remembered) the page starts in FIRST_VISIT_OVERLAY, the mode the site's Navigation
+ * pages use, unless the page declares one (metadata header-overlay); the header applies the
+ * nav's own mode when it loads, so a guess only decides the first paint (no layout shift when
+ * it matches).
  */
 import { currentBreakpoint } from './viewport.js';
 
 // v2: heights remembered before the header Canvas left the header's flow included the Canvas;
 // v3: tablet heights remembered before the tablet bar went from 124px to 90px
-const key = () => `header-height-v3-${currentBreakpoint()}`;
+const key = () => `header-height-v4-${currentBreakpoint()}`;
 const MIN_HEADER_HEIGHTS = { mobile: 5.625, tablet: 5.625, desktop: 7.75 };
 const OVERLAY_KEY = 'header-overlay-v1';
 const OVERLAYS = ['always', 'never'];
+
+/**
+ * the mode a visitor's first page starts in: Always, as every Navigation page sets Header over
+ * the first block today (language masters, block library); change it with the nav pages
+ */
+export const FIRST_VISIT_OVERLAY = 'always';
+
+// true while the page shows the first-visit guess and no header has set its own mode yet
+let overlayGuessed = false;
+
+const isKnownOverlay = (mode) => OVERLAYS.includes(mode) || mode === 'auto';
 const POSITION_KEY = 'header-position-v1';
 const POSITION_VIEWS_KEY = 'header-position-views-v1';
 const POSITION_VIEWS = ['desktop', 'tablet', 'mobile'];
@@ -51,6 +65,18 @@ const authoredOverlay = () => {
 };
 
 /**
+ * The overlay mode to lay the page out in before the header loads.
+ * @param {string} authored the page's metadata header-overlay ('always', 'never' or '')
+ * @param {string|null} remembered the last header's mode ('always', 'never', 'auto'; null: none)
+ * @returns {string} 'always', 'never' or 'auto'
+ */
+export function initialOverlay(authored, remembered) {
+  if (OVERLAYS.includes(authored)) return authored;
+  if (isKnownOverlay(remembered)) return remembered;
+  return FIRST_VISIT_OVERLAY;
+}
+
+/**
  * reserves the remembered header height (on <html>, --header-reserved), if there is one, and
  * applies the remembered header overlay mode
  */
@@ -62,7 +88,10 @@ export function reserveHeaderSpace() {
       const height = Math.max(rem, MIN_HEADER_HEIGHTS[breakpoint]);
       document.documentElement.style.setProperty('--header-reserved', `${height}rem`);
     }
-    applyOverlay(authoredOverlay() || localStorage.getItem(OVERLAY_KEY));
+    const authored = authoredOverlay();
+    const remembered = localStorage.getItem(OVERLAY_KEY);
+    overlayGuessed = !authored && !isKnownOverlay(remembered);
+    applyOverlay(initialOverlay(authored, remembered));
     const position = localStorage.getItem(POSITION_KEY);
     applyPosition(position);
     try {
@@ -71,7 +100,10 @@ export function reserveHeaderSpace() {
       localStorage.removeItem(POSITION_VIEWS_KEY);
     }
   } catch {
-    // no storage (private mode): the CSS default stays
+    // no storage (private mode): the first-visit mode
+    const authored = authoredOverlay();
+    overlayGuessed = !authored;
+    applyOverlay(initialOverlay(authored, null));
   }
 }
 
@@ -93,10 +125,10 @@ export function rememberHeaderSpace(header) {
  * @param {string} mode 'always', 'never', or anything else for automatic
  */
 export function setHeaderOverlay(mode) {
+  overlayGuessed = false;
   applyOverlay(mode);
   try {
-    if (OVERLAYS.includes(mode)) localStorage.setItem(OVERLAY_KEY, mode);
-    else localStorage.removeItem(OVERLAY_KEY);
+    localStorage.setItem(OVERLAY_KEY, OVERLAYS.includes(mode) ? mode : 'auto');
   } catch {
     // no storage: applied to this page only
   }
@@ -113,4 +145,15 @@ export function setHeaderPosition(mode, views = {}) {
   } catch {
     // no storage: applied to this page only
   }
+}
+
+/**
+ * Called once the header's Navigation page has loaded: if the page still shows the first-visit
+ * guess because no TCS Header set a mode (a nav without one, or no nav), it gets the automatic
+ * layout, as before the guess existed. A remembered or declared mode is never changed here.
+ */
+export function settleHeaderOverlay() {
+  if (!overlayGuessed) return;
+  overlayGuessed = false;
+  applyOverlay('auto');
 }

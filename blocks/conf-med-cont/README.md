@@ -14,7 +14,7 @@ The Configurable Media Contacts block (`conf-med-cont`, "configurable media cont
 ## Overview
 
 - **Business purpose:** one set of contacts and regions, maintained in sheets, shown in different combinations on different pages (press releases, newsroom, regional pages) without editing the pages.
-- **User experience:** the title (e.g. "TCS media contacts"); below it the regions in two columns from 900px, filled column by column (top to bottom, then the next column), one column below; each region's name in brand blue, then its contacts as its action shows them: e-mail addresses and phone numbers as underlined links, with the contact's name (and description) above them for the name actions.
+- **User experience:** the title (e.g. "TCS media contacts"); below it the regions in two columns from 768px, filled column by column (top to bottom, then the next column), one column below; each region's name in brand blue, then its contacts as its action shows them: e-mail addresses and phone numbers as underlined links, with the contact's name (and description) above them for the name actions.
 - **Templates / page types:** any; typically press releases and newsroom pages.
 - **Data source:** `/{root}/data/conf-med-cont/contacts.json`, `regions.json` and `media-contacts-config.json` (the sheets below `/content/tcs-corp/<root>/data/conf-med-cont/` on the author), read by `utils/data.js` `getConfMedCont`; pages below a review root (`/language-master/en`, `/language-masters/en`, `/design-block-master/en`) read their root's sheets, the locales their own (`REVIEW_SHEETS` in `utils/site.js`).
 - **Related blocks:** Media Contacts (`blocks/media-contacts`: contacts authored as items in the block), whose look and markup it shares (`decorators/contact-list-decorator.js`).
@@ -181,7 +181,7 @@ Each region of a config row has its own action (table above), so one block can s
 
 ## Complete Authoring Example
 
-Config row `media-contact-01`: `reg-001` = `C0013,C0002,C0003`, `reg-001-action` = `mail`; `reg-002` = `C0001`, `reg-002-action` = `mail-contact`. The block with Media contacts ID `media-contact-01` shows "Corporate Communications & India" with three e-mail addresses and "Europe" with roland.bagen@tcs.com and +46 70 3178024, side by side from 900px.
+Config row `media-contact-01`: `reg-001` = `C0013,C0002,C0003`, `reg-001-action` = `mail`; `reg-002` = `C0001`, `reg-002-action` = `mail-contact`. The block with Media contacts ID `media-contact-01` shows "Corporate Communications & India" with three e-mail addresses and "Europe" with roland.bagen@tcs.com and +46 70 3178024, side by side from 768px.
 
 ## Content and Asset Guidelines
 
@@ -206,8 +206,9 @@ None. Different pages show different contacts through different config rows.
 
 ## Responsive Behavior
 
-- Below 900px: one column; title 28px (`--heading-font-size-xl`), region names 16px (`--heading-font-size-s`).
-- From 900px: two columns filled **column by column**: the regions read top to bottom down the first column, then the second (the first column holds half the regions, rounded up: 3 of 5, 5 of 10; `--conf-med-cont-rows`, set by `conf-med-cont.js`), so the `order_contacts` order runs down each column; the rows of the two columns stay aligned; title 40px, region names 20px.
+- Below 768px: one column; title 28px (`--heading-font-size-xl`; 32px from 641px), region names 18px (`--heading-font-size-s`; 20px from 641px); the title is `--section-header-content-gap` above the regions (20px, 40px from 641px; KB-D-087).
+- In a full-width section the block keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
+- From 768px: two columns filled **column by column**: the regions read top to bottom down the first column, then the second (the first column holds half the regions, rounded up: 3 of 5, 5 of 10; `--conf-med-cont-rows`, set by `conf-med-cont.js`), so the `order_contacts` order runs down each column; the rows of the two columns stay aligned, 24px apart (`--collection-section-item-gap`); title 36px, 40px from 1024px, region names 20px.
 - Contact lines are 16px at every width; long addresses wrap anywhere.
 
 ## For Developers
@@ -341,4 +342,5 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 22 November 2026 | Created; KB-D-073 approved (product owner) |
 | 24 November 2026 | `order_contacts` column of the media-contacts-config sheet: the region order as region numbers (listed first, the others after in sheet order; blank: sheet order); never read as a region; author hint for numbers naming no region (placeholder `confMedContUnknownOrder`); branch Praneeth |
 | 24 November 2026 | Generic, independent of fixed column names: `order_contacts` takes the region column names (`reg-003, reg-001`), each bringing its action column; an action column's name counts as its region; numbers still work as positions among the region columns; separators commas, semicolons, new lines (names may hold spaces); action columns are any name ending in `action`, paired with their region by name, else the column right after it; branch Praneeth |
-| 24 November 2026 | From 900px the two columns are filled column by column (top to bottom, then the next column) instead of row by row, so the region order reads down each column; branch Praneeth |
+| 24 November 2026 | From 768px the two columns are filled column by column (top to bottom, then the next column) instead of row by row, so the region order reads down each column; branch Praneeth |
+| 1 December 2026 | Design system alignment (KB-D-087): the page gutter in full-width sections, the header-to-content gap below the title, the item gap between the columns, underline and focus offset tokens |

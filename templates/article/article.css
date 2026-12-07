@@ -5,8 +5,8 @@ main .template-author .author-bio {
   display: grid;
   gap: var(--space-500);
   padding: var(--space-600);
-  border: 0.0625rem solid var(--color-border-default);
-  border-radius: var(--radius-m);
+  border: var(--border-width-100) solid var(--color-border-default);
+  border-radius: var(--radius-image);
 }
 
 main .template-author .author-bio-image img {
@@ -23,7 +23,8 @@ main .template-author .author-bio-body > * {
 main .template-author .author-bio-heading {
   margin-block-end: var(--space-300);
   font-size: var(--heading-font-size-s);
-  letter-spacing: calc(-0.025 * var(--heading-font-size-s));
+  line-height: var(--heading-line-height-s);
+  letter-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s)); /* design Heading 5: -0.01em */
 }
 
 main .template-author .author-bio-name {
@@ -43,7 +44,7 @@ main .template-author .author-bio-linkedin {
   margin-block-start: var(--space-300);
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   main .template-author .author-bio {
     grid-template-columns: auto 1fr;
     align-items: start;

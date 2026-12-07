@@ -442,7 +442,7 @@ B = Layout
 | Callout | Field | Value | Reason | Expected result |
 | ------- | ----- | ----- | ------ | --------------- |
 | A | Add (+) | Page Header | Authored header (pages without a template header) | Header from metadata |
-| B | Layout | Secondary (title left, text right) | Title and description side by side | Eyebrow above two columns from 900px |
+| B | Layout | Secondary (title left, text right) | Title and description side by side | Eyebrow above two columns from 641px |
 
 Author action: select the first Section, Add (+) › Page Header, open Style, choose Layout. Expected preview: the chosen layout. Business rule: only one Page Header per page; the templates don't add another when one is authored. Validation: the block has the layout class. Common mistake: leaving Default on a page whose page-type is set by a sheet row to `landing`; resolution: choose the layout explicitly.
 
@@ -512,7 +512,7 @@ Purpose: the right layout without a choice: Landing for `landing` / `listing`, e
 
 ### Landing (`landing`)
 
-Purpose: landing and listing pages with a large title and, optionally, the featured image. Required: Title; optional Description, content-type, CTAs, featured-image (+ image-alt). Rendering: `div.page-header-intro` with eyebrow, title (`--display-font-size-1`, semibold; 6rem from 900px), description and CTAs; `div.page-header-media` with the featured image; with an image the block gets `page-header-has-image` and, from 900px, a two-column grid (`--space-2000` gap). The image is requested 1200px wide from 900px, 750px below, eager with high priority when it is same-origin site media (`/media_`). Without an image the text stacks on the left.
+Purpose: landing and listing pages with a large title and, optionally, the featured image. Required: Title; optional Description, content-type, CTAs, featured-image (+ image-alt). Rendering: `div.page-header-intro` with eyebrow, title (`--display-font-size-1`, semibold: 52 / 64 / 80 / 96px at 0 / 641 / 768 / 1024px, KB-D-087), description (`--body-font-size-m`, `--body-small-line-height`) and CTAs; `div.page-header-media` with the featured image; with an image the block gets `page-header-has-image` and, from 641px, a two-column grid (`--space-2000` gap). The image is requested 1200px wide from 768px, 750px below, eager with high priority when it is same-origin site media (`/media_`). Without an image the text stacks on the left.
 
 ```text
 [Screenshot Placeholder]
@@ -521,7 +521,7 @@ File name:
 page-header-landing-tablet.png
 
 Purpose:
-The Landing layout with a featured image at 768px: text and CTAs stacked, the image below them (two columns only from 900px).
+The Landing layout with a featured image at 768px: text and CTAs beside the image (two columns from 641px).
 
 Annotations:
 A = Intro column
@@ -530,11 +530,11 @@ B = Featured image
 
 ### Secondary (`secondary`)
 
-Purpose: title on one side, description and CTAs on the other. Rendering: the eyebrow above `div.page-header-columns` (intro: semibold title; summary: description and CTAs, `--space-300` lower from 900px); two columns from 900px.
+Purpose: title on one side, description and CTAs on the other. Rendering: the eyebrow above `div.page-header-columns` (intro: semibold title; summary: description and CTAs, `--space-300` lower from 641px); two columns from 641px.
 
 ### Article (`article`)
 
-Purpose: articles, blogs, insights, press releases. Rendering: `div.page-header-meta-row` (labels: tags and `p.page-header-collection`; info: date, reading time, `div.page-header-actions` with listen (only with listen-link), download (prints the page) and share (device share dialog, else copies the URL with a `role="status"` message for 3 seconds)), then the columns (intro: title at `--display-font-size-2` and the author lockup; summary: description and CTAs).
+Purpose: articles, blogs, insights, press releases. Rendering: `div.page-header-meta-row` (labels: tags and `p.page-header-collection`; info: date, reading time, `div.page-header-actions` with listen (only with listen-link), download (prints the page) and share (device share dialog, else copies the URL with a `role="status"` message for 3 seconds)), then the columns (intro: semibold title at `--heading-font-size-xxl`, 32 / 36 / 40 / 48px at 0 / 641 / 768 / 1024px as the design's L3 Header, KB-D-087, and the author lockup; summary: description and CTAs; side by side from 641px when each has 30rem; 80px above from 641px, 200px from 1024px).
 
 ```text
 [Screenshot Placeholder]
@@ -552,7 +552,7 @@ B = Meta row
 
 ### Display (`display`)
 
-Purpose: a very large statement title under the tags. Rendering: the tags separated by "|" as the eyebrow, the title at `--display-font-size-1` (6rem from 900px, medium weight, `--color-text-neutral`), the summary vertically centred from 900px.
+Purpose: a very large statement title under the tags. Rendering: the tags separated by "|" as the eyebrow, the title at `--display-font-size-1` (96px from 1024px, KB-D-087; medium weight, `--color-text-neutral`), the summary vertically centred from 641px.
 
 ### Automatic Page Header (templates)
 
@@ -583,7 +583,7 @@ Steps: set the page properties and the metadata row (Authoring Step 1); the arti
 
 Expected output: the meta row (tags, "Insight" | "Published 12/03/26", "6 min read", download and share), the H1 with the author lockup, the description and the CTA.
 
-Responsive: one column below 900px, two columns from 900px; the meta row wraps.
+Responsive: one column up to 640px, two columns from 641px; the meta row wraps.
 
 Accessibility: one H1, `<time datetime>`, named icon buttons, announced share status, LinkedIn new-tab hint.
 
@@ -624,7 +624,7 @@ Pre-publish checklist:
 - **Reduced motion.** Additional tab animations don't play for reduced motion or in the editor.
 - **Contrast.** Text uses the theme tokens (`--color-text-default`, `--color-text-secondary`).
 - **Empty states.** Parts without data are left out.
-- **Reflow.** One column below 900px; the meta row and CTAs wrap.
+- **Reflow.** One column up to 640px; the meta row and CTAs wrap; the text keeps the page gutter in full-width sections.
 
 Author responsibilities: meaningful Title, Description and tags, `image-alt` for informative featured images, one H1, CTA labels that make sense out of context.
 
@@ -661,8 +661,10 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| < 900px | One column; top padding `--space-1000`; parts stacked with `--space-1000` gaps | Landing image below the text, full width; `<picture>` source 750px | Meta row, tags, CTAs wrap |
-| >= 900px | Top padding `--space-3000`; title side and summary side in two equal columns; Landing with image a two-column grid (`--space-2000` gap); Landing and Display titles 6rem | Landing image beside the text; source 1200px | As above |
+| <= 640px | One column; top padding `--space-1000`; inline padding `--page-gutter` in a full-width section (KB-D-087); parts stacked with `--space-1000` gaps; title `--heading-font-size-xxl` (Landing and Display `--display-font-size-1`); eyebrow and tags 14px medium uppercase (`--body-font-size-s`); date line 14px | Landing image below the text, full width; `<picture>` source 750px | Meta row, tags, CTAs wrap |
+| > 640px | Title side and summary side in two equal columns (Article: when each has 30rem); Landing with image a two-column grid (`--space-2000` gap); Article top padding `--space-2000` | Landing image beside the text; source 750px | As above |
+| >= 768px | The title tokens grow (Landing and Display 80px) | Source 1200px | As above |
+| >= 1024px | Top padding `--space-3000` (Article `--space-5000`); date line 12px; Landing and Display titles 96px | As above | As above |
 
 ## For Developers
 
@@ -698,7 +700,7 @@ blocks/page-header/
 
 <!-- END GENERATED: files -->
 
-**Responsibilities.** `page-header.js` reads the Layout and the legacy CTA List (`readProperties`), the CTA items (`itemRows(block, ['page-header-cta'], KEY_VALUE_ITEM)`), the page metadata, the author and the tags, and builds the layout's DOM. `page-header.css` styles the four layouts, with one breakpoint (900px).
+**Responsibilities.** `page-header.js` reads the Layout and the legacy CTA List (`readProperties`), the CTA items (`itemRows(block, ['page-header-cta'], KEY_VALUE_ITEM)`), the page metadata, the author and the tags, and builds the layout's DOM. `page-header.css` styles the four layouts, mobile first with the 600 and 1200px queries (the Title Font options with the device ranges < 600, 600-1199 and >= 1024px).
 
 **Input DOM.** Key-value rows (`classes` → Layout; `ctas` → the legacy multifield cell); CTA item rows after them with five cells (link, link type, style, Button background, Button shape; `test/items/item-rows.test.mjs`). Older three- and four-cell CTA rows remain supported. The template-added block is an empty `div.page-header`.
 
@@ -724,7 +726,7 @@ div.page-header.<layout>[.page-header-has-image]
 
 **Error handling.** Missing sheets resolve to empty results (`.catch`), so the header renders without author and with ID-derived tag labels; missing metadata parts are omitted.
 
-**Exported functions.** Only the default `decorate`.
+**Exported functions.** The default `decorate`, and for the Hero variation Article and case study (`blocks/hero`, which renders the Page Header layouts with its own authored title, description and CTAs): `loadPageHeaderData()` (the page metadata, placeholders, tag labels and author), `renderPageHeader(el, { layout, timingLeft, title, description, ctas, data })` (the layout into an element with class `page-header`: parts, layout class, `page-header-has-image`), `pageTypeLayout(pageType)` (the default layout of a Page Type) and `STYLE_CLASSES` (the classes of the style options besides the Layout). `decorate` uses them itself, so both render the same markup with the same styles; a change to a layout changes both.
 
 **Parent / child contracts.** `decorators/template-decorator.js` `ensurePageHeader` checks `main .page-header` before adding one. Only the `section` filter offers the Page Header (not Columns Containers, Tabs Containers or Gen Carousels).
 
@@ -734,7 +736,7 @@ div.page-header.<layout>[.page-header-has-image]
 
 1. **Add a layout** to the Layout select in `_page-header.json` and to `LAYOUTS` in `page-header.js`, build its branch in `decorate` and its styles under `.page-header.<layout>`; run `npm run build:json` and `npm run lint`.
 2. **Show another metadata column**: read it in `utils/metadata.js` `getPageMetadata` (and index it in `helix-query.yaml` if listings need it), then render it in the layouts; text that isn't metadata belongs in placeholders.
-3. **Responsive and accessibility.** Mobile first with the 900px query (add 600 / 1200px only when needed), rem sizes, theme tokens for text; keep one H1.
+3. **Responsive and accessibility.** Mobile first with the 641 / 1024px queries (768px only when needed), rem sizes, theme tokens for text; keep one H1.
 4. **Data layer.** Use `data-cmp-interaction` for new actions.
 5. **Tests.** Keep `test/items/item-rows.test.mjs` passing for `page-header-cta` (cells `link`, `linkTarget`, `linkStyle`); animation fields are checked by `test/motion/motion.test.mjs`. Run `npm test`.
 6. **Backward compatibility.** Key-value block: don't use grouped (`prefix_name`) fields; fields ending in Text, Title, Type, Alt or MimeType collapse into their base field; keep reading the legacy `ctas` multifield and the empty style value.
@@ -795,7 +797,7 @@ graph LR
 | ------- | -------- | ------------- | --------------- |
 | PAGE-HEADER-QA-01 | Default on an article | Layout Default, page-type article | Article layout |
 | PAGE-HEADER-QA-02 | Default on a landing page | Layout Default, sheet-page-type landing (sheet) | Landing layout |
-| PAGE-HEADER-QA-03 | Landing with image | featured-image as site media, image-alt | Two columns from 900px; image eager, `fetchpriority="high"`, alt set |
+| PAGE-HEADER-QA-03 | Landing with image | featured-image as site media, image-alt | Two columns from 641px; image eager, `fetchpriority="high"`, alt set |
 | PAGE-HEADER-QA-04 | Landing without image | No featured-image | Text stacked, no `page-header-has-image` |
 | PAGE-HEADER-QA-05 | Secondary | Layout Secondary | Eyebrow above the title column and the summary column |
 | PAGE-HEADER-QA-06 | Article | publish-date, reading-time, author-id, tags, listen-link | Meta row with date dd/mm/yy, "{n} min read", three actions; author lockup |
@@ -808,7 +810,7 @@ graph LR
 | PAGE-HEADER-QA-13 | Share | Browser with and without `navigator.share` | Share dialog, or "Link copied to clipboard" for 3 s |
 | PAGE-HEADER-QA-14 | Keyboard | Tab through the header | Actions and links focusable with visible focus |
 | PAGE-HEADER-QA-15 | Data layer | Click CTA, download, share, listen | `cmp:click` with `link`, `download`, `share`, `listen` |
-| PAGE-HEADER-QA-16 | Viewports | 390, 768, 1024, 1440px | One column below 900px, two from 900px; no overflow |
+| PAGE-HEADER-QA-16 | Viewports | 390, 768, 1024, 1440, 1920px | One column up to 640px, two from 641px; the text in the page gutter; no overflow |
 | PAGE-HEADER-QA-17 | Legacy content | CTA List multifield with an empty style | CTAs render (Text link for the empty style) before CTA items |
 | PAGE-HEADER-QA-18 | One H1 | Page with a Page Header | Exactly one `h1` |
 
@@ -849,6 +851,7 @@ Evidence to collect (no secrets): URL, viewport, the page's `<meta>` tags, the r
 | Page Type offers home, article, blog, press-release; landing / listing only via the metadata sheet (F-12) | Default can't resolve to Landing from page properties | Set sheet-page-type in the sheet or choose Landing | Not recorded (open: one list of page types, O-11) |
 | Only the English taxonomy is published (F-09) | ID-derived tag labels in other locales | Publish each locale's taxonomy | Not recorded |
 | Date format dd/mm/yy in every locale | Not localised | — | Not recorded |
+| The eyebrow and tags stay 14px uppercase (Figma Eyebrow / Tag), the design export's Label is 12px, not uppercase (KB-D-087) | Differs from the design export | — | Design decision pending |
 | Metadata changes are read when the page loads | Editor shows old values until reloaded | Reload the editor | Not planned |
 
 ## Related Documentation
@@ -874,6 +877,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Type aligned with the design's styles (KB-D-087 type follow-up): display titles with the Display 1 tracking | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.10 | CTAs as CTA items (`page-header-cta`) instead of the CTA List multifield, which is still read (F-87: a Page Header with CTAs was left out on published pages) | docs/handover revision history | 17 October 2026 |
 | Handover 2.17 | Item children in the Page Header field specification | docs/handover revision history | 18 October 2026 |
@@ -881,3 +885,5 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Layout CTA Alignment Left (`cta-alignment-left`): the CTAs below the title on the left. CTA List: Primary CTA Text Color / Background (Primary only) and Secondary CTA Text Color / Background (Secondary only), always shown: Universal Editor doesn't evaluate conditions per entry inside the multi container (KB-D-062, confirmed); text White, Blue, Black (`cta-text-*`), background White, Blue, Translucent white (`button-bg-*`, the Teaser's colours); a CTA applies only its own style's values | fix/page-header-styles | 14 November 2026 |
 | — | Author LinkedIn and listen links only for http(s) or path values (isSafeUrl) | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
 | Not recorded | The listen action reads the metadata column `audio-file-path` (the migrated sheets' column), else `listen-link` (`utils/metadata.js`); Timing Alignment Left shows content type, published date and reading time as one line after the tags ("Insights \| Published 20/11/26 \| 5 min read", the date a `<time>`); date and reading time no longer uppercase | fix/pageheader-pub-time | 25 November 2026 |
+| Not recorded | Design system alignment (KB-D-087): mobile first with 641 / 1024px; `--page-gutter` inline padding in full-width sections; Article title `--heading-font-size-xxl` (32 / 36 / 40 / 48px; was `--display-font-size-2`, 40px tablet, 48px desktop); Landing and Display titles `--display-font-size-1` at every width (no fixed 6rem from 641px); description `--body-line-height`; eyebrow, tags, date line and Button shape Round label on the type tokens; Button background White on the colour tokens | feature/design-system-v4 | 1 December 2026 |
+| Not recorded | The layout rendering is exported for the Hero variation Article and case study (`loadPageHeaderData`, `renderPageHeader`, `pageTypeLayout`, `STYLE_CLASSES`); the Page Header's markup and behaviour are unchanged | feature/sravan | 3 December 2026 |

@@ -9,6 +9,15 @@
   scroll-margin-top: var(--nav-height);
 }
 
+/*
+ * in a full-width section (no section gutter, styles/styles.css; the Tabs Container's synthetic
+ * block too): the page gutter for the tab list and panels; :where() keeps the Additional tab's
+ * Padding classes in front
+ */
+:where(main > .section:not(.fixed-width) > div) > .tabs {
+  padding-inline: var(--page-gutter);
+}
+
 .tabs > .tabs-list {
   display: flex;
   max-width: 100%;
@@ -43,7 +52,7 @@
 }
 
 .tabs > .tabs-list > .tabs-tab:focus-visible {
-  outline: var(--border-width-200) solid var(--color-border-brand);
+  outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: -0.125rem;
 }
 
@@ -58,8 +67,17 @@
   gap: var(--space-100);
 }
 
+/*
+ * Pills: room around the pills for the focus ring outside them (the scrolling list clips what
+ * overflows it), the list moved out by as much so the pills stay aligned with the content
+ */
 .tabs.pills > .tabs-list {
-  gap: var(--space-200);
+  --tabs-ring-space: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+
+  gap: var(--space-300);
+  max-width: none;
+  margin-inline: calc(-1 * var(--tabs-ring-space));
+  padding: var(--tabs-ring-space);
   border-bottom: 0;
 }
 
@@ -73,11 +91,26 @@
   background-color: var(--color-bg-secondary);
 }
 
+/*
+ * the design's filter pill (Pill; the global .tag-filter in styles/styles.css): 2.75rem high on
+ * mobile and 3.125rem from 641px, a #767676 outline on a translucent surface, body medium; hover
+ * the grey surface; the selected tab the subtle brand tint with brand text and outline
+ */
 .tabs.pills > .tabs-list > .tabs-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 2.75rem;
   margin: 0;
-  border: var(--border-width-100) solid var(--color-border-default);
+  border: var(--border-width-100) solid var(--color-border-neutral-secondary);
   border-radius: var(--radius-full);
-  padding: var(--space-200) var(--space-600);
+  padding: 0.625rem var(--space-500);
+  background-color: var(--color-bg-translucent);
+  color: var(--color-text-default);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
 }
 
 .tabs.stretch > .tabs-list > .tabs-tab {
@@ -89,7 +122,11 @@
 }
 
 .tabs.pills > .tabs-list > .tabs-tab:hover {
-  background-color: var(--color-bg-default-hover);
+  background-color: var(--color-bg-secondary-hover);
+}
+
+.tabs.pills > .tabs-list > .tabs-tab:focus-visible {
+  outline-offset: var(--focus-ring-offset);
 }
 
 .tabs.boxed > .tabs-list > .tabs-tab[aria-selected='true'] {
@@ -100,9 +137,25 @@
 }
 
 .tabs.pills > .tabs-list > .tabs-tab[aria-selected='true'] {
-  border-color: var(--color-bg-brand);
-  background-color: var(--color-bg-brand);
-  color: var(--color-text-on-brand);
+  border-color: var(--brand-400);
+  background-color: var(--color-bg-brand-subtle);
+  color: var(--brand-400);
+  font-weight: var(--font-weight-medium);
+}
+
+/*
+ * pills on the dark colours (as the global filter pill): a 10% white surface with a #b2b2b2
+ * outline and white text; the selected tab keeps its light brand chip (#216ac3 on #edf3fa, 4.9:1)
+ */
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .tabs.pills > .tabs-list > .tabs-tab:not([aria-selected='true']) {
+  border-color: var(--slate-400);
+  background-color: var(--white-200);
+  color: var(--color-text-on-neutral);
+}
+
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .tabs.pills > .tabs-list > .tabs-tab:not([aria-selected='true']):hover {
+  border-color: var(--white-1000);
+  background-color: var(--white-300);
 }
 
 /* panels */
@@ -115,8 +168,8 @@
 }
 
 .tabs > .tabs-panel:focus-visible {
-  outline: var(--border-width-200) solid var(--color-border-brand);
-  outline-offset: 0.25rem;
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .tabs > .tabs-panel > div {
@@ -152,19 +205,27 @@ html.adobe-ue-edit .tabs > .tabs-panel > div:has(> .tab) {
   text-align: center;
 }
 
+@media (width > 640px) {
+  .tabs.pills > .tabs-list > .tabs-tab {
+    min-height: var(--button-height);
+    padding: var(--space-300) var(--space-800);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tabs > .tabs-list > .tabs-tab {
     transition: none;
   }
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   .tabs > .tabs-list > .tabs-tab {
     padding: var(--space-300) var(--space-1000);
   }
 
+  /* pills keep the design pill's padding */
   .tabs.pills > .tabs-list > .tabs-tab {
-    padding: var(--space-200) var(--space-800);
+    padding: var(--space-300) var(--space-800);
   }
 
   /* Orientation: Vertical, the tab list on the left of the panels */
@@ -210,12 +271,8 @@ html.adobe-ue-edit .tabs > .tabs-panel > div:has(> .tab) {
   }
 
   .tabs.vertical.pills > .tabs-list > .tabs-tab {
+    justify-content: flex-start;
     margin: 0;
-    border: var(--border-width-100) solid var(--color-border-default);
-  }
-
-  .tabs.vertical.pills > .tabs-list > .tabs-tab[aria-selected='true'] {
-    border-color: var(--color-bg-brand);
   }
 
   .tabs.vertical > .tabs-panel {
