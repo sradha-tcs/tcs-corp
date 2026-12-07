@@ -333,8 +333,12 @@ footer .footer .footer-social img {
     padding-top: 1rem;
   }
 
+  /* two lines at Display 1 (80px): wide enough for "future together" (520px, 6.5 times the size),
+     too narrow for "Let's build the future" (712px), as the page Canvas title on tablet; below
+     648px the gutters leave less than 520px, so the size eases down just enough */
   footer .footer-canvas .conversation-canvas .conversation-canvas-title {
-    max-width: 32rem;
+    max-width: 36.25rem;
+    font-size: min(var(--display-1-size), (100vw - 2 * var(--footer-gutter)) / 6.5);
   }
 
   footer .footer-canvas .conversation-canvas .conversation-canvas-search {
