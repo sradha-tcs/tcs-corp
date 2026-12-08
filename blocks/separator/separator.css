@@ -65,7 +65,7 @@
  * no semantic border tokens exist for the dark backgrounds, so the dark palette uses primitives
  */
 .separator.theme-dark,
-:where(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .separator.theme-auto,
+:where(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .separator.theme-auto,
 .section.dark .separator.theme-auto {
   --separator-default: var(--slate-600);
   --separator-subtle: var(--slate-800);

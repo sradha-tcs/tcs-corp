@@ -156,8 +156,10 @@
   pointer-events: none;
 }
 
-/* the bar's one prompt (Ask a follow-up) stays: no rotation animation */
-.canvas-page .conversation-canvas .conversation-canvas-search-form input::placeholder {
+/* the bar's one prompt (Ask a follow-up) stays: no rotation animation, and none on entering the
+   field (the prompt stays the same) */
+.canvas-page .conversation-canvas .conversation-canvas-search-form input::placeholder,
+.canvas-page .conversation-canvas .conversation-canvas-search-form input:focus::placeholder {
   animation: none;
 }
 

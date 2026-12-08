@@ -11,8 +11,9 @@
  * The arrow styles: where the previous / next buttons go (placement), their icons (/icons) and
  * button type. Placements: inline (in the pagination bar, beside the dots), overlay (on the left
  * and right edges of the slides), outside (in gutters outside the slide track), header (top
- * right, above the slides), none (no arrows). loop false: previous / next stop at the first and
- * last slide, where they are disabled, instead of wrapping around.
+ * right, above the slides), counter (a bar below the slides: the slide counter "01 / 05" on the
+ * left, the arrows on the right, no dots), none (no arrows). loop false: previous / next stop at
+ * the first and last slide, where they are disabled, instead of wrapping around.
  */
 export const ARROW_STYLES = {
   'arrows-default': {
@@ -31,6 +32,11 @@ export const ARROW_STYLES = {
   },
   'arrows-outside': {
     placement: 'outside', prev: 'chevron-bold-left', next: 'chevron-bold-right', type: 'tertiary',
+  },
+  // Arrow navigation style "01 / 05 Counter with Arrows": a bar with the slide counter and
+  // long-tail arrows in outline circles, which stop (disabled) at the first and last slide
+  'arrows-counter': {
+    placement: 'counter', prev: 'arrow-left', next: 'arrow-right', type: 'secondary', loop: false,
   },
   'arrows-triangle': {
     placement: 'overlay', prev: 'triangle-left', next: 'triangle-right', type: 'tertiary',

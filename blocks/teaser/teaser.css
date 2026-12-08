@@ -655,7 +655,7 @@
   }
 
   .teaser:where(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links .button.button-bg-white:is(:hover, :focus-visible),
-  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .teaser:not(.bg-grey) .teaser-links .button.button-bg-white:is(:hover, :focus-visible) {
+  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .teaser:not(.bg-grey) .teaser-links .button.button-bg-white:is(:hover, :focus-visible) {
     border-color: var(--color-border-on-neutral);
     background-color: transparent;
     color: var(--color-text-on-neutral);
@@ -1260,7 +1260,7 @@
   }
 
   .teaser .teaser-links a.button.teaser-cta-label-soft-gray:not(:hover, :focus-visible),
-  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .teaser .teaser-links a.button.teaser-cta-label-soft-gray:not(:hover, :focus-visible) {
+  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .teaser .teaser-links a.button.teaser-cta-label-soft-gray:not(:hover, :focus-visible) {
     color: var(--slate-100);
   }
 
@@ -1285,7 +1285,7 @@
    * edge (WCAG 1.4.11). Hover and focus keep the button's.
    */
   .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible),
-  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .teaser:not(.bg-grey) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible) {
+  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .teaser:not(.bg-grey) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible) {
     border-color: var(--color-border-on-neutral);
   }
 

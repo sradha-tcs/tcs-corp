@@ -179,7 +179,7 @@ Open the **Style** tab of the dialog. Screenshot: Not recorded.
 - **Alignment:** Center (`align-center`), Right (`align-right`).
 - **Maximum width:** 75% / 66% / 50% (`width-75`, `width-66`, `width-50`) from 768px, centred or right-aligned with the Alignment.
 - **Columns:** Two columns (`columns-2`) from 768px; headings stay with the text after them, list items and buttons aren't split.
-- **Second Text:** the Text's last paragraph and the Second Text's first run on as one line, joined by a space; Second Text Color Default (`second-text-default`, `--color-text-default` #0C0C0D, white on Dark and Dark Green backgrounds) or Gray (`second-text-gray`, `--slate-600` #767676, 4.5:1 on white; the light secondary text colour on Dark and Dark Green backgrounds); a block saved before the option had a value has neither class and takes the text colour, as Default. Without a Second Text the block renders as before.
+- **Second Text:** the Text's last paragraph and the Second Text's first run on as one line, joined by a space; Second Text Color Default (`second-text-default`, `--color-text-default` #0C0C0D, white on Dark, Dark Green and Navy backgrounds) or Gray (`second-text-gray`, `--slate-600` #767676, 4.5:1 on white; the light secondary text colour on Dark, Dark Green and Navy backgrounds); a block saved before the option had a value has neither class and takes the text colour, as Default. Without a Second Text the block renders as before.
 
 ## Complete Authoring Example
 
