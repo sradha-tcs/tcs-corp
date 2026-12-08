@@ -444,25 +444,12 @@ function buildMenuToggle(controls, label = t('menu', 'Menu')) {
 
 // the rotating prompt: the placeholder's own animation slides each prompt up into view and out
 // again (conversation-canvas.css placeholder-slide-up, 3s, repeating); the script only changes
-// the text, at the end of each cycle, when the prompt has faded out. The rotation waits while the
-// page scrolls (one listener for every Canvas)
+// the text, at the end of each cycle, when the prompt has faded out (also while the page scrolls:
+// the change itself doesn't show)
 const PROMPT_CYCLE = 3000;
 // the text changes in the last 80ms of a cycle, when the prompt has faded out above the field; a
 // timer later than that (e.g. in a background tab) waits for the next cycle
 const PROMPT_CHANGE_LEAD = 80;
-let pageScrolling = false;
-let scrollWatched = false;
-let scrollTimer;
-
-function watchScrolling() {
-  if (scrollWatched) return;
-  scrollWatched = true;
-  window.addEventListener('scroll', () => {
-    pageScrolling = true;
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => { pageScrolling = false; }, 250);
-  }, { passive: true });
-}
 
 function buildSearchForm(config, id) {
   const form = document.createElement('form');
@@ -509,10 +496,9 @@ function buildSearchForm(config, id) {
   // the prompt rotates in the placeholder only (the label, the field's name, stays the same so
   // screen readers don't announce a new name every few seconds), every 3s, in step with the
   // placeholder's animation (PROMPT_CYCLE): the next prompt at the end of each cycle, while it is
-  // transparent; none for reduced motion (WCAG 2.2.2), in a background tab, while the page
-  // scrolls or while the visitor uses the field (the prompt then slides in again as it is)
+  // transparent, also while the page scrolls; none for reduced motion (WCAG 2.2.2), in a
+  // background tab or while the visitor uses the field
   if (!prefersReducedMotion() && placeholders.length > 1) {
-    watchScrolling();
     const inUse = () => input.value.trim() || document.activeElement === input;
     // the animation (re)starts whenever its rule applies again: the field shown (it is in a hidden
     // section at first), left or emptied; its cycles count from the frame it starts in
@@ -527,7 +513,7 @@ function buildSearchForm(config, id) {
       let delay = changeAt - phase();
       if (delay < PROMPT_CHANGE_LEAD) delay += PROMPT_CYCLE;
       timer = setTimeout(() => {
-        if (phase() >= changeAt - 20 && !document.hidden && !pageScrolling && !inUse()) {
+        if (phase() >= changeAt - 20 && !document.hidden && !inUse()) {
           placeholderIndex = (placeholderIndex + 1) % placeholders.length;
           input.placeholder = placeholders[placeholderIndex];
         }
