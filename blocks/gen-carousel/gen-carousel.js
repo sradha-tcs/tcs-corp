@@ -2,7 +2,7 @@ import { createButton, decorateButton } from '../../decorators/button-decorator.
 import { createIconButton } from '../../decorators/icon-button-decorator.js';
 import { pushComponentEvent } from '../../utils/analytics.js';
 import {
-  isAuthor, isEditing, isInEditor, prefersReducedMotion, scrollBehavior,
+  isAuthor, isEditing, prefersReducedMotion, scrollBehavior,
 } from '../../utils/environment.js';
 import { isSafeUrl } from '../../utils/links.js';
 import { pauseMedia } from '../../utils/media.js';
@@ -26,7 +26,8 @@ import { CTA_STYLES, INTRO_KEYS, readIntro } from './gen-carousel-intro.js';
  * one step per slide; its stage (slides and controls) is pinned below the header while the page
  * scrolls through the runway, the step under the middle of the viewport is the current slide
  * (forwards and backwards), and after the last step the page scrolls on. On tablet and mobile,
- * for reduced motion, in Universal Editor and when hidden it is the standard carousel.
+ * for reduced motion, in Universal Editor's Edit mode and when hidden it is the standard
+ * carousel; the editor's Preview mode plays it.
  */
 
 /* Navigation block options: manual | auto | manual-auto */
@@ -480,8 +481,9 @@ export default async function decorate(block) {
         slides: slides.length,
         desktop: desktop.matches,
         reducedMotion: reducedMotion.matches,
-        // Universal Editor: the instrumented section, or edit mode (its class on <html>)
-        editor: isEditing() || isInEditor(block),
+        // Universal Editor: off in Edit mode (its class on <html>) so slides stay editable; the
+        // editor's Preview mode plays it
+        editor: isEditing(),
         hidden: block.classList.contains('hideblock'),
       });
       if (on === scrollDriven) return;
@@ -496,7 +498,7 @@ export default async function decorate(block) {
     };
     desktop.addEventListener('change', updateMode);
     reducedMotion.addEventListener('change', updateMode);
-    // the editor sets its edit mode class after the page has loaded
+    // the editor sets its Edit / Preview mode class after the page has loaded and on each switch
     new MutationObserver(updateMode).observe(document.documentElement, { attributeFilter: ['class'] });
     updateMode();
   }
