@@ -68,8 +68,12 @@
 /*
  * Carousel arrows: 4rem (64px) circles, white with a dark chevron, brand blue with a white chevron
  * under the pointer or keyboard focus, growing to 4.5rem (72px) in place (a scale: the arrows and
- * the cards don't move). The disabled arrows (`aria-disabled`, first / last card or all cards fit)
- * keep their grey look and size (styles/card-list.css, same breakpoints). The arrows are
+ * the cards don't move). An arrow with no cards in its direction (`aria-disabled`: the previous
+ * at the first card, the next at the last, both when all the cards fit) is hidden
+ * (`visibility`: it keeps its place, so the other arrow doesn't move, and leaves the tab order and
+ * the accessibility tree); while it still has keyboard focus (pressed until the last card) it
+ * stays shown in its grey look, so focus isn't lost (styles/card-list.css, same breakpoints).
+ * The arrows are
  * icons/arrow-left.svg and icons/arrow-right.svg (the design's arrows with a tail) in place of the
  * chevrons the shared card list code sets.
  */
@@ -92,6 +96,10 @@
     background-color: var(--color-bg-brand);
     color: var(--color-icon-on-brand);
     transform: scale(1.125);
+  }
+
+  .list.card-list.mobile-carousel .list-controls .button.icon-button[aria-disabled='true']:not(:focus-visible) {
+    visibility: hidden;
   }
 
   .list.card-list.mobile-carousel .list-controls .list-previous::after {
@@ -123,6 +131,10 @@
     transform: scale(1.125);
   }
 
+  .list.card-list.tablet-carousel .list-controls .button.icon-button[aria-disabled='true']:not(:focus-visible) {
+    visibility: hidden;
+  }
+
   .list.card-list.tablet-carousel .list-controls .list-previous::after {
     mask-image: url('../../icons/arrow-left.svg');
   }
@@ -150,6 +162,10 @@
     background-color: var(--color-bg-brand);
     color: var(--color-icon-on-brand);
     transform: scale(1.125);
+  }
+
+  .list.card-list.desktop-carousel .list-controls .button.icon-button[aria-disabled='true']:not(:focus-visible) {
+    visibility: hidden;
   }
 
   .list.card-list.desktop-carousel .list-controls .list-previous::after {
