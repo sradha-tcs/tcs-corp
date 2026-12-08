@@ -479,7 +479,7 @@ This block does not currently expose verified personalization behavior. There is
 
 ## Responsive Behavior
 
-The rows: a 1px divider above the first row and below each row, summaries with 24px above and below and 10px between the chevron and the edge, regular weight (`--font-weight-regular`); the body in `--body-font-size-m` (14px / 1.4) in `--color-text-secondary`, 16px above and 24px below, below a 1px divider. The block CSS has no width media query; the sizes come from tokens in `styles/styles.css`.
+The rows: a 1px divider below each row (none above the first), summaries with 24px above and below and 10px between the chevron and the edge, regular weight (`--font-weight-regular`); the body in `--body-font-size-m` (14px / 1.4) in `--color-text-secondary`, 16px above and 24px below, below a 1px divider. The block CSS has no width media query; the sizes come from tokens in `styles/styles.css`.
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
@@ -676,3 +676,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.31 | Re-audit fixes checked on the live pages, including the Accordion items | docs/handover revision history | 20 October 2026 |
 | — | Design system alignment: the ListShowcase accordion row (58px, H5 / H4 semibold summary, body large secondary body, no top divider), page gutter in full-width sections, focus offset token | KB-D-087 | 1 December 2026 |
 | — | Summary weight regular (was semibold), body `--body-font-size-m` 14px (was body large 18px) | Supplied stylesheet | 8 December 2026 |
+| — | No divider above the first row (`border-top: none`) | Requested change | 8 December 2026 |
