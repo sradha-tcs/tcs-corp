@@ -2,7 +2,7 @@
  * Filter List (TCS.com DS Figma "Explore the Agentic bank" / "Explore insights & opinions"):
  * title and description, the filters (outline pills and the advanced filter button and panel),
  * the result count, the hero spotlight, the cards in the layout (masonry, grid, list) and card
- * style (default, compact, featured, mixed), the featured spotlights; Load more below.
+ * style (default, compact, featured, mixed, combined data), the featured spotlights; Load more below.
  * Spacing follows the design's collection section (MixedGrid / FilteredGrid): the section's
  * header-to-content gap above the filters, the collection item gap between the filters, the
  * results and the cards, the page gutter in a full-width section.
@@ -341,6 +341,16 @@
 .filter-list .filter-list-card-meta {
   color: var(--color-text-neutral-secondary);
   font-weight: var(--font-weight-regular);
+}
+
+/* Combined data cards: the tags above the title (uppercase, the tag line), the content type and
+   the date below it in the grey meta line (Events | 03 Dec 2026) */
+.filter-list .filter-list-card-combined .filter-list-card-meta {
+  margin-top: var(--space-100);
+}
+
+.filter-list .filter-list-card-combined .filter-list-card-media {
+  aspect-ratio: 16 / 9;
 }
 
 /* standard cards: the content type and date above the title (Blog | 27 Oct 2026) */
@@ -826,7 +836,7 @@
   /* tablet (Figma, from 768px; two a row below, where four would be too narrow): 4 cards a row
      for Default, Compact and Mixed, with smaller panel padding for the narrow cards
      (the desktop sizes from 1024px) */
-  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
+  .filter-list:is(.card-default, .card-compact, .card-mixed, .card-combined-data):not(.layout-list) {
     --filter-list-columns: 4;
   }
 
@@ -844,7 +854,7 @@
 }
 
 @media (width >= 1024px) {
-  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
+  .filter-list:is(.card-default, .card-compact, .card-mixed, .card-combined-data):not(.layout-list) {
     --filter-list-columns: 4;
   }
 

@@ -399,7 +399,7 @@ Stored on a new component (definition template): `showResultCount` = `false`, `l
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Card style | `cardStyle` | select | No | `mixed` | Default (`default`), Compact (`compact`), Featured (`featured`), Mixed (`mixed`) | — | default |
+| Card style | `cardStyle` | select | No | `mixed` | Default (`default`), Compact (`compact`), Featured (`featured`), Mixed (`mixed`), Combined data (`combined-data`) | — | default |
 | Enable featured cards | `enableFeatured` | boolean | No | `true` | on / off | Large cards, one after each page of cards. | false |
 | Featured rule | `featuredRule` | select | No | `featured` | Marked as featured (featured metadata) (`featured`), Priority 1 to 3 (priority metadata) (`priority`), Manual (`manual`) | Shown when `enableFeatured` is `true`. | priority |
 | Featured pages (authored before Page items) | `featuredItems` | container (multiple) | No | — | — | Kept for lists authored before; add items with Add instead. Shown when `enableFeatured` is `true` and `featuredRule` is `manual`. | — |
@@ -809,6 +809,33 @@ Annotations:
 A = Image card
 B = Report panel with Download
 C = Dark panel with Explore
+```
+
+### Card style: Combined data
+
+| Aspect | Detail |
+| ------ | ------ |
+| Purpose | Event and listing cards: the tags above the title, the content type and the date below it, no description |
+| Fields / dialog | Card style = Combined data (`combined-data`) |
+| Rendering | `article.filter-list-card-combined`: 16:9 image, the tag line (`p.filter-list-card-tags`, the first two tags, uppercase, separated by bars), the title link (`h3`, covers the card), then the meta line (`p.filter-list-card-meta`: the content type label and the publish date as `dd-mmm-yyyy`, e.g. Events \| 03 Dec 2026); a line without values is left out |
+| Desktop / tablet / mobile | 4 columns from 768px (as Default and Mixed), 2 from 641px, 1 below |
+| Accessibility | One link per card (the title); images decorative (empty alt) |
+| Data layer | Card link `cmp:click` |
+| Personalization / fallback | No image: no media area; date ranges (e.g. 3 – 4 Dec 2026) are not supported, the index has only the publish date |
+
+```text
+[Screenshot Placeholder]
+
+File name:
+filter-list-card-combined-data-desktop.png
+
+Purpose:
+The Combined data style at 1440px: four cards a row with tags, title and the content type and date.
+
+Annotations:
+A = Tag line
+B = Title
+C = Content type and date
 ```
 
 ### Hero spotlight

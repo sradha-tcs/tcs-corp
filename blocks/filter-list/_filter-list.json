@@ -432,6 +432,10 @@
             {
               "name": "Mixed",
               "value": "mixed"
+            },
+            {
+              "name": "Combined data",
+              "value": "combined-data"
             }
           ]
         },
