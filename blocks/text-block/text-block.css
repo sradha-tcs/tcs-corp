@@ -50,7 +50,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * Enable Text Animation (text-block.js revealWords): the words rise into place out of a blur, one
+ * Enable Text Animation (text-block.js revealWords): the words fade in out of a blur in their place, one
  * after another. With scroll-driven animations they follow the scroll (below); elsewhere they
  * play each time the text comes into view (each 0.08s after the one before, at most 30 steps),
  * hidden only once the words are wrapped, while the text is out of view. A word keeps its link's
@@ -59,7 +59,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 .text-block {
   --text-block-word-duration: 1.2s;
   --text-block-word-stagger: 0.08s;
-  --text-block-word-rise: 0.75rem;
   --text-block-word-blur: 0.25rem;
   --text-block-word-start-opacity: 0;
 
@@ -91,13 +90,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 @keyframes text-block-word-reveal {
   0% {
     opacity: var(--text-block-word-start-opacity);
-    transform: translateY(var(--text-block-word-rise));
     filter: blur(var(--text-block-word-blur));
   }
 
   100% {
     opacity: 1;
-    transform: translateY(0);
     filter: blur(0);
   }
 }
