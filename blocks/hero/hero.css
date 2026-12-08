@@ -375,7 +375,7 @@
  * emblem spin. The icon's picture (the SVG, or the Icon color mask drawn over it), tilted 35° on
  * the X axis, turns 360° around its Y axis continuously, linear, one turn every
  * --hero-icon-rotate-duration (14s). Not in Universal Editor edit mode, not for reduced motion.
- * No pause button, as the user chose (KB-D-099, Proposed: WCAG 2.2.2 asks for one)
+ * No pause button, as the user chose (KB-D-105, Proposed: WCAG 2.2.2 asks for one)
  */
 html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
   display: block;

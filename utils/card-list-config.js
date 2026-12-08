@@ -208,6 +208,21 @@ export function showsCta(config, display = {}) {
 }
 
 /**
+ * The feature card's call to action (First card as feature), its one link: the card's own Call to
+ * action label, shown while the card has a link and shows its call to action (showsCta), in the
+ * card's CTA style (List Item), else Secondary. No label: no call to action, and the feature card
+ * has no link at all (its title isn't a link).
+ * @param {{ url?: string, ctaLabel?: string, ctaStyle?: string }} card
+ * @param {{ linkItems?: boolean, showCta?: boolean }} display the card's presentation (displayOf)
+ * @returns {{ label: string, type: string }|null}
+ */
+export function featureCta(card, display) {
+  const label = text(card.ctaLabel);
+  if (!label || !card.url || !display.linkItems || !display.showCta) return null;
+  return { label, type: ['primary', 'secondary', 'tertiary'].includes(card.ctaStyle) ? card.ctaStyle : 'secondary' };
+}
+
+/**
  * Normalizes the authored presentation properties (lower-case keys, text values): missing or
  * invalid values get their defaults, so a configuration never breaks rendering.
  * @param {Object<string, string>} raw

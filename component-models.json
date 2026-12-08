@@ -17856,31 +17856,31 @@
         "value": "h2",
         "options": [
           {
-            "name": "H1",
+            "name": "H1 (48px, 32px on mobile)",
             "value": "h1"
           },
           {
-            "name": "H2",
+            "name": "H2 (40px, 28px on mobile)",
             "value": "h2"
           },
           {
-            "name": "H3",
+            "name": "H3 (28px, 24px on mobile)",
             "value": "h3"
           },
           {
-            "name": "H4",
+            "name": "H4 (24px, 20px on mobile)",
             "value": "h4"
           },
           {
-            "name": "H5",
+            "name": "H5 (20px, 18px on mobile)",
             "value": "h5"
           },
           {
-            "name": "H6",
+            "name": "H6 (as H5)",
             "value": "h6"
           }
         ],
-        "description": "The heading level of the title. From 1024px it also sets the title's style (the design's headings): H1 48px, H2 40px, H3 28px, H4 24px, H5 and H6 14px; below 1024px the title is 40px (tablet) and 32px (mobile). Use one H1 per page."
+        "description": "The heading level of the title, which also sets its size and weight from the site heading styles (styles.css): the desktop size, smaller on tablet and mobile. Use one H1 per page."
       },
       {
         "component": "boolean",
@@ -20362,6 +20362,32 @@
                 true
               ]
             }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "linksLayout",
+        "label": "Links layout",
+        "value": "",
+        "options": [
+          {
+            "name": "Rows",
+            "value": ""
+          },
+          {
+            "name": "Cards",
+            "value": "cards"
+          }
+        ],
+        "description": "Rows (default): one link per line, as before. Cards: link cards (eyebrow, tag and date at the top, the title below, the arrow at the bottom right) in the List's columns per breakpoint.",
+        "condition": {
+          "===": [
+            {
+              "var": "displayAsTeaser"
+            },
+            false
           ]
         }
       },
@@ -32103,7 +32129,7 @@
         "value": "h2",
         "options": [
           {
-            "name": "H1 (64px, 43px on mobile)",
+            "name": "H1 (48px, 32px on mobile)",
             "value": "h1"
           },
           {
@@ -33444,7 +33470,7 @@
         "value": "",
         "options": [
           {
-            "name": "Default",
+            "name": "Default (14px)",
             "value": ""
           },
           {
@@ -33456,7 +33482,7 @@
             "value": "eyebrow-size-14"
           }
         ],
-        "description": "The same at every width. Default: the size of the Eyebrow Style."
+        "description": "The same at every width. Default: 14px."
       },
       {
         "component": "select",
@@ -35508,9 +35534,35 @@
         "value": ""
       },
       {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "textSecondary",
+        "label": "Second Text",
+        "description": "Optional: continues the Text's last paragraph on the same line, in the Second Text Color (Style tab).",
+        "value": ""
+      },
+      {
         "component": "tab",
         "name": "styleTab",
         "label": "Style"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_secondtextcolor",
+        "label": "Second Text Color",
+        "value": "second-text-gray",
+        "description": "Color applied only to the Second Text field.",
+        "options": [
+          {
+            "name": "Default",
+            "value": "second-text-default"
+          },
+          {
+            "name": "Gray",
+            "value": "second-text-gray"
+          }
+        ]
       },
       {
         "component": "select",

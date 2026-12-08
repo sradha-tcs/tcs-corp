@@ -11,6 +11,44 @@
   margin-bottom: 0;
 }
 
+/*
+ * Second Text: the two texts are part of one content (their wrappers don't make boxes); the
+ * Text's last paragraph and the Second Text's first run on as one line
+ */
+.text-block .text-block-content > :is(.primary-text, .second-text) {
+  display: contents;
+}
+
+.text-block .text-block-content > .primary-text > :first-child {
+  margin-top: 0;
+}
+
+.text-block .text-block-content > .second-text > :last-child {
+  margin-bottom: 0;
+}
+
+.text-block .primary-text > :last-child,
+.text-block .second-text > :first-child {
+  display: inline;
+  margin: 0;
+}
+
+/*
+ * Second Text Color: Default #0c0c0d (the text colour, white on the dark backgrounds); Gray
+ * #767676 (4.5:1 on white), the light secondary text on dark backgrounds
+ */
+.text-block.second-text-default .second-text {
+  color: var(--color-text-default);
+}
+
+.text-block.second-text-gray .second-text {
+  color: var(--slate-600);
+}
+
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .text-block.second-text-gray:not(:is(.teaser, .block.columns-container).bg-grey *) .second-text {
+  color: var(--color-text-secondary);
+}
+
 /* Text size: the lead and small body tokens */
 .text-block.size-large .text-block-content {
   font-size: var(--body-font-size-l);

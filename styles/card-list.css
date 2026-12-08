@@ -175,6 +175,11 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* List: Links layout Cards: link cards in the list's columns per breakpoint (as teaser cards) */
+.card-list.links-cards .list-items {
+  grid-template-columns: repeat(var(--list-columns), minmax(0, 1fr));
+}
+
 /* mobile scroll */
 .card-list.mobile-scroll .list-scroller {
   overflow-x: auto;
@@ -623,16 +628,21 @@
 }
 
 /*
- * the feature card (design featured-insight, editorial): the image behind tags, title and author;
- * 555px high on mobile, 650px from 641px (design), 1.25rem / 2.5rem padding
+ * the feature card (design featured-insight, editorial): the image behind tags, title,
+ * description, author and call to action, under a dark fade, the text light; 555px high on
+ * mobile, 650px from 641px (design), 1.25rem / 2.5rem padding; without an image a dark card.
+ * Only its call to action is a link (no card link, no title hover)
  */
 .card-list .list-feature {
+  --color-focus: var(--brand-300); /* the focus ring on the dark fade, as on Dark sections */
+
   position: relative;
   display: flex;
   overflow: hidden;
   min-height: 34.6875rem;
   border-radius: var(--radius-image);
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-neutral);
+  color: var(--color-text-on-neutral);
 }
 
 .card-list .list-feature > .list-card-media {
@@ -647,7 +657,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--white-800) 0%, var(--white-500) 55%, transparent 100%);
+  background: linear-gradient(90deg, var(--black-800) 0%, var(--black-500) 55%, transparent 100%);
 }
 
 .card-list .list-feature-content {
@@ -659,19 +669,68 @@
   padding: var(--space-500);
 }
 
-/* the feature card's kicker (Figma Text/Default/Secondary): #5a5a5a on its light image fade */
+/* the feature card's kicker: #cdcdcd (--color-text-inverse-secondary) on its dark image fade */
 .card-list .list-feature .list-card-kicker {
-  color: var(--color-text-neutral-secondary);
+  color: var(--color-text-inverse-secondary);
 }
 
 .card-list .list-feature-title {
   max-width: 37.5rem; /* design: featured-insight title 600px */
   margin: 0;
-  color: var(--black-1000);
+  color: var(--color-text-on-neutral);
   font-size: var(--heading-font-size-xxl);
   font-weight: var(--font-weight-regular);
   line-height: var(--heading-line-height-xxl);
   letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
+}
+
+/* the description (global body type: 14px / 19.6px, 400), white, without a hover effect */
+.card-list .list-feature-description {
+  max-width: 45rem;
+  margin: 0;
+  color: var(--color-text-on-neutral);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--body-line-height);
+}
+
+/*
+ * the call to action, the feature card's one link: at the bottom left (after the author, if
+ * any), its own size (no overlay over the card) with its own focus ring; 5rem (80px) from the
+ * left and bottom edges from 1024px (below)
+ */
+.card-list .list-feature .list-feature-action {
+  align-self: flex-start;
+}
+
+.card-list .list-feature .list-author + .list-feature-action {
+  margin-top: 0;
+}
+
+.card-list .list-feature .list-feature-action .list-card-link::before {
+  content: none;
+}
+
+.card-list .list-feature .list-feature-action .list-card-link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* the buttons on the dark fade: Text link and Secondary light, Secondary inverse when hovered */
+.card-list .list-feature .button.tertiary {
+  color: var(--color-text-on-neutral);
+}
+
+.card-list .list-feature .button.secondary {
+  border-color: var(--color-text-on-neutral);
+  background-color: transparent;
+  color: var(--color-text-on-neutral);
+}
+
+.card-list .list-feature .button.secondary:is(:hover, :focus-visible) {
+  border-color: var(--color-text-on-neutral);
+  background-color: var(--color-text-on-neutral);
+  color: var(--black-1000);
 }
 
 .card-list .list-author {
@@ -690,13 +749,13 @@
 }
 
 /*
- * the feature card's author name and role (design author: body 14px medium); dark on the card's
- * light fade, also on the dark section backgrounds
+ * the feature card's author name and role (design author: body 14px medium); light on the
+ * card's dark fade, also on the dark section backgrounds
  */
 .card-list .list-author-details {
   display: flex;
   flex-direction: column;
-  color: var(--black-1000);
+  color: var(--color-text-on-neutral);
   font-size: var(--body-font-size-m);
   font-weight: var(--font-weight-medium);
   line-height: var(--body-small-line-height);
@@ -871,6 +930,28 @@
 }
 
 /*
+ * link cards (List: Display as teaser off, Links layout Cards; design Three-column article list):
+ * the kicker (eyebrow | tag | date) and the title stacked at the top, 1rem apart, at most
+ * 18.75rem (300px) wide, the arrow at the bottom right; 15rem (240px) high at least and
+ * 1.25rem 0.625rem 1rem 0 inside on mobile, 18.5rem (296px) and 1.5rem 0.625rem 1.25rem 0 from
+ * 641px; a 1px --color-border-default (#e6e6e6) line below at every width. The hover is the rows'
+ * (tint, slide, arrow, below), the arrow 36px / 48px as theirs.
+ */
+.card-list.links-cards .list-row {
+  --list-row-title-size: 1.25rem;
+  --list-row-title-line: 1.3;
+  --list-row-title-tracking: -0.01;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-400);
+  box-sizing: border-box;
+  min-height: 15rem;
+  padding: var(--space-500) 0.625rem var(--space-400) 0;
+  border-bottom-color: var(--color-border-default);
+}
+
+/*
  * hover or focus anywhere on a linked row (design system News List): the row's background tints
  * --color-bg-secondary (#f5f5f5; the same colour as a Grey section, where it doesn't show), the
  * kicker, title and date slide 0.625rem (10px) to the right and the arrow turns
@@ -920,6 +1001,39 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 .card-list .list-row:is(:hover, :focus-within) .list-row-arrow {
   transform: rotate(-45deg);
   background-color: var(--color-text-default);
+}
+
+/* link cards (above, before the hover): the text */
+.card-list.links-cards .list-row > :not(.list-row-arrow) {
+  max-width: min(18.75rem, calc(100% - 1.25rem));
+  margin: 0;
+}
+
+/* the kicker: the label type of every card (12px / 1.4, +0.01em), as authored, | between */
+.card-list.links-cards .list-row .list-card-kicker {
+  gap: var(--space-100) var(--space-200);
+  text-transform: none;
+}
+
+.card-list.links-cards .list-row .list-card-kicker > * + * {
+  color: inherit;
+  font-size: inherit;
+}
+
+.card-list.links-cards .list-row .list-card-kicker > * + *::before {
+  content: '|' / '';
+}
+
+.card-list.links-cards .list-items .list-row-arrow {
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+/* the skeleton of link cards: as high as a card, so the section doesn't move when they arrive */
+.card-list.links-cards .skeleton .skeleton-stack {
+  box-sizing: border-box;
+  min-height: 15rem;
+  padding-block: var(--space-500) var(--space-400);
 }
 
 /*
@@ -994,11 +1108,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 }
 
 /*
- * hover: the title underlines when it is the card's link (report and statistic cards, the feature
- * card); image cards: below; panel cards and rows of links: never (an Explore, the revealed one of
- * the Card hover effect, or the row's arrow shows it)
+ * hover: the title underlines when it is the card's link (report and statistic cards); image
+ * cards: below; panel cards and rows of links: never (an Explore, the revealed one of the Card
+ * hover effect, or the row's arrow shows it); the feature card's title is no link
  */
-.card-list :is(.list-card:not(.list-card-image, .list-card-half-image, .list-card-panel) .list-card-title, .list-feature-title) .list-card-link:hover {
+.card-list .list-card:not(.list-card-image, .list-card-half-image, .list-card-panel) .list-card-title .list-card-link:hover {
   text-decoration: underline;
 }
 
@@ -1091,6 +1205,24 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
     align-self: center;
     width: var(--space-1200);
     height: var(--space-1200);
+  }
+
+  /* link cards from 641px (desktop and tablet): 18.5rem high, a 1.5rem title */
+  .card-list.links-cards .list-row {
+    --list-row-title-size: 1.5rem;
+
+    min-height: 18.5rem;
+    padding: var(--space-600) 0.625rem var(--space-500) 0;
+    border-bottom-color: var(--color-border-default);
+  }
+
+  .card-list.links-cards .list-items .list-row-arrow {
+    align-self: flex-end;
+  }
+
+  .card-list.links-cards .skeleton .skeleton-stack {
+    min-height: 18.5rem;
+    padding-block: var(--space-600) var(--space-500);
   }
 
   .card-list .list-feature {
@@ -1197,6 +1329,13 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
     --list-gap: var(--list-gap-desktop, var(--collection-section-item-gap));
     --list-visible: var(--list-visible-desktop, 4.2);
     --list-card-width: var(--list-card-width-desktop);
+  }
+
+  /* the feature card's call to action 5rem (80px) from the left and bottom: 2.5rem more than the
+     content's 2.5rem padding */
+  .card-list .list-feature .list-feature-action {
+    margin-inline-start: var(--space-1000);
+    margin-bottom: var(--space-1000);
   }
 
   .card-list.desktop-grid .list-scroller {
@@ -1789,7 +1928,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * - solid Card colours: the call to action is hidden until hover or keyboard focus, then fades in
  *   and slides up 0.75rem (12px, 300ms ease); eyebrow, title and description don't change
  * - Image background (Card colour Image): the description and the call to action are hidden until
- *   hover or focus; the image zooms in (1.04) under a 10% dark scrim
+ *   hover or focus (the description then at 0.78 opacity, below); the image zooms in 2.5%
+ *   (1.025, 400ms ease, as image cards) under a 10% dark scrim
  * Only on devices that hover (a mouse or trackpad; touch screens show everything), never in
  * Universal Editor edit mode (authors see and edit every part), no slide or zoom for reduced
  * motion; opacity and transform only, so the layout doesn't move and screen readers read it all.
@@ -1818,13 +1958,15 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
     transition: opacity var(--list-hover-duration) ease, transform var(--list-hover-duration) ease;
   }
 
+  /* shown: fully, apart from the description of Image background panels (0.78, below) */
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal:is(:hover, :focus-within) :is(.list-card-action, .list-card-description) {
-    opacity: 1;
+    opacity: var(--list-description-opacity, 1);
     transform: none;
   }
 
+  /* the image zoom as image cards': 400ms ease (the scale below) */
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media img {
-    transition: transform var(--list-hover-duration) ease;
+    transition: transform 400ms ease;
   }
 
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media::after {
@@ -1844,7 +1986,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 /* the image zoom only without reduced motion */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image:is(:hover, :focus-within) > .list-card-media img {
-    transform: scale(1.04);
+    transform: scale(1.025);
   }
 }
 
@@ -1860,10 +2002,15 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * Image background panel cards (Card colour Image): the description and the Explore call to
  * action (its text and arrow) are #0c0c0d (--black-1000) at rest and on hover, with or without
  * the Card hover effect; the title keeps the card's text colour; a List Item's Description colour
- * wins (the author colours below)
+ * wins (the author colours below). The description is shown at 0.78 opacity (Figma: 78% black),
+ * whenever it is visible: always without the Card hover effect, on hover or focus with Reveal on
+ * hover; an author's Description colour (White, #CDCDCD) too
  */
 .card-list .list-card-panel.theme-image .list-card-description {
+  --list-description-opacity: 0.78;
+
   color: var(--black-1000);
+  opacity: var(--list-description-opacity);
 }
 
 .card-list .list-card-panel.theme-image .list-card-action .button.tertiary {

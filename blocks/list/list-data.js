@@ -169,6 +169,10 @@ export function normalizeConfig(raw = {}) {
     showContentLabel: flag(get('showcontentlabel'), true),
     ...normalizePresentation(raw),
   };
+  // Links layout (Display as teaser off): rows, or link cards; a value saved before the teaser
+  // was turned on isn't read (lists authored before stay rows)
+  config.linksLayout = !config.displayAsTeaser && text(get('linkslayout')).toLowerCase() === 'cards'
+    ? 'cards' : 'rows';
   // Show call to action is in the dialog only for Child pages with Panel cards: elsewhere a value
   // saved before isn't read and the cards keep their call to action (a List Item's own Show
   // Action Label always decides for its card: showsCta)
