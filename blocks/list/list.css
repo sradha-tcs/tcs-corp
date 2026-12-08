@@ -66,12 +66,19 @@
 }
 
 /*
- * Carousel arrows: white with a dark chevron, brand blue with a white chevron under the pointer
- * or keyboard focus. The disabled arrows (`aria-disabled`, first / last card or all cards fit)
- * keep their grey look (styles/card-list.css, same breakpoints).
+ * Carousel arrows: 4rem (64px) circles, white with a dark chevron, brand blue with a white chevron
+ * under the pointer or keyboard focus, growing to 4.5rem (72px) in place (a scale: the arrows and
+ * the cards don't move). The disabled arrows (`aria-disabled`, first / last card or all cards fit)
+ * keep their grey look and size (styles/card-list.css, same breakpoints).
  */
 
 @media (width <= 640px) {
+  .list.card-list.mobile-carousel .list-controls .button.icon-button {
+    --icon-button-size: 4rem;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
   .list.card-list.mobile-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
     border-color: var(--color-bg-default);
     background-color: var(--color-bg-default);
@@ -82,10 +89,17 @@
     border-color: var(--color-bg-brand);
     background-color: var(--color-bg-brand);
     color: var(--color-icon-on-brand);
+    transform: scale(1.125);
   }
 }
 
 @media (640px < width < 1024px) {
+  .list.card-list.tablet-carousel .list-controls .button.icon-button {
+    --icon-button-size: 4rem;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
   .list.card-list.tablet-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
     border-color: var(--color-bg-default);
     background-color: var(--color-bg-default);
@@ -96,10 +110,17 @@
     border-color: var(--color-bg-brand);
     background-color: var(--color-bg-brand);
     color: var(--color-icon-on-brand);
+    transform: scale(1.125);
   }
 }
 
 @media (width >= 1024px) {
+  .list.card-list.desktop-carousel .list-controls .button.icon-button {
+    --icon-button-size: 4rem;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
   .list.card-list.desktop-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
     border-color: var(--color-bg-default);
     background-color: var(--color-bg-default);
@@ -110,5 +131,13 @@
     border-color: var(--color-bg-brand);
     background-color: var(--color-bg-brand);
     color: var(--color-icon-on-brand);
+    transform: scale(1.125);
+  }
+}
+
+/* reduced motion: the arrows change size and colour at once */
+@media (prefers-reduced-motion: reduce) {
+  .list.card-list:is(.mobile-carousel, .tablet-carousel, .desktop-carousel) .list-controls .button.icon-button {
+    transition: none;
   }
 }
