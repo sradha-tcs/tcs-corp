@@ -51,15 +51,22 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 /*
  * Enable Text Animation (text-block.js revealWords): the words rise into place out of a blur, one
- * after another (each 0.08s after the one before, at most 30 steps), each time the text comes
- * into view; hidden only once the words are wrapped, while the text is out of view. A word keeps its link's underline (an
- * inline-block doesn't get its parent's text decoration).
+ * after another. With scroll-driven animations they follow the scroll (below); elsewhere they
+ * play each time the text comes into view (each 0.08s after the one before, at most 30 steps),
+ * hidden only once the words are wrapped, while the text is out of view. A word keeps its link's
+ * underline (an inline-block doesn't get its parent's text decoration).
  */
 .text-block {
   --text-block-word-duration: 1.2s;
   --text-block-word-stagger: 0.08s;
   --text-block-word-rise: 0.75rem;
   --text-block-word-blur: 0.25rem;
+  --text-block-word-start-opacity: 0;
+
+  /* scroll-driven: the scroll (cover %) over which the words appear, and each word's share */
+  --text-block-scroll-start: 10%;
+  --text-block-scroll-span: 35%;
+  --text-block-scroll-word: 15%;
 }
 
 .text-block .text-block-word {
@@ -79,7 +86,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 @keyframes text-block-word-reveal {
   0% {
-    opacity: 0;
+    opacity: var(--text-block-word-start-opacity);
     transform: translateY(var(--text-block-word-rise));
     filter: blur(var(--text-block-word-blur));
   }
@@ -91,8 +98,31 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
+/*
+ * scroll-driven: as the text moves up into the viewport the words appear one by one, faint and
+ * blurred until their turn (from the bottom of the viewport up to its upper half); scrolling back
+ * fades them again
+ */
+@supports (animation-timeline: view()) {
+  .text-block .text-block-scroll-reveal {
+    --text-block-word-start-opacity: 0.15;
+
+    view-timeline-name: --text-block-words;
+    view-timeline-axis: block;
+  }
+
+  .text-block .text-block-scroll-reveal .text-block-word {
+    animation: text-block-word-reveal 1s linear both;
+    animation-timeline: --text-block-words;
+    animation-range:
+      cover calc(var(--text-block-scroll-start) + var(--text-block-word-progress, 0) * var(--text-block-scroll-span))
+      cover calc(var(--text-block-scroll-start) + var(--text-block-scroll-word) + var(--text-block-word-progress, 0) * var(--text-block-scroll-span));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .text-block .text-block-revealed .text-block-word {
+  .text-block .text-block-revealed .text-block-word,
+  .text-block .text-block-scroll-reveal .text-block-word {
     animation: none;
   }
 }
