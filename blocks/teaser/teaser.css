@@ -173,6 +173,12 @@
     font-weight: var(--font-weight-medium);
   }
 
+  /* Author designation size 14px (authorDesignationSize): 14px / 19.6px at every width (Body) */
+  .teaser.designation-size-14 .teaser-author-designation {
+    font-size: var(--body-font-size-m);
+    line-height: var(--body-line-height);
+  }
+
   .teaser .teaser-body {
     gap: var(--teaser-body-gap);
   }
@@ -1282,4 +1288,20 @@
   .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible),
   main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .teaser:not(.bg-grey) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible) {
     border-color: var(--color-border-on-neutral);
+  }
+
+  /*
+   * Outline (pill) CTAs on the Teaser's dark layouts (BG Color Dark / Dark green / Navy, Background
+   * image, Card, Theme Dark): white border and text, white with dark text on hover and focus, as
+   * the outline in the dark sections (styles/styles.css)
+   */
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.outline {
+    border-color: var(--white-1000);
+    color: var(--white-1000);
+  }
+
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.outline:is(:hover, :focus-visible) {
+    border-color: var(--white-1000);
+    background-color: var(--white-1000);
+    color: var(--black-1000);
   }

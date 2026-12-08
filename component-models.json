@@ -32781,8 +32781,35 @@
           {
             "name": "Secondary Button (no arrow)",
             "value": "secondary-no-arrow"
+          },
+          {
+            "name": "Outline (pill)",
+            "value": "outline"
           }
         ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "primaryCtaIcon",
+        "label": "Primary CTA Icon",
+        "value": "",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Mail",
+            "value": "mail"
+          }
+        ],
+        "description": "An icon before the label (16px, decorative). Mail fits the Outline (pill) style.",
+        "condition": {
+          "!": {
+            "var": "multiLinks"
+          }
+        }
       },
       {
         "component": "select",
@@ -33020,8 +33047,35 @@
           {
             "name": "Secondary Button (no arrow)",
             "value": "secondary-no-arrow"
+          },
+          {
+            "name": "Outline (pill)",
+            "value": "outline"
           }
         ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "secondaryCtaIcon",
+        "label": "Secondary CTA Icon",
+        "value": "",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Mail",
+            "value": "mail"
+          }
+        ],
+        "description": "An icon before the label (16px, decorative). Mail fits the Outline (pill) style.",
+        "condition": {
+          "!": {
+            "var": "multiLinks"
+          }
+        }
       },
       {
         "component": "select",
@@ -33455,6 +33509,24 @@
           }
         ],
         "description": "Default: 14px at every width. 12px: the design Label, at every width."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "authorDesignationSize",
+        "label": "Author designation size",
+        "value": "",
+        "options": [
+          {
+            "name": "Default (12px)",
+            "value": ""
+          },
+          {
+            "name": "0.875rem (14px)",
+            "value": "designation-size-14"
+          }
+        ],
+        "description": "The size of the author designation (below the author name), the same at every width. Default: 12px."
       },
       {
         "component": "select",

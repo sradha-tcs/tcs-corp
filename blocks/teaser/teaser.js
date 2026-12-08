@@ -13,6 +13,7 @@ import { pictureOf } from '../../decorators/image-decorator.js';
 import { announceNewTab, setLinkTarget } from '../../decorators/link-decorator.js';
 import { buildStats } from '../../decorators/stats-decorator.js';
 import { buildTagList } from '../../decorators/tag-decorator.js';
+import { BUTTON_LEADING_ICONS } from '../../utils/buttons.js';
 import { KEY_VALUE_ITEM, itemRows } from '../../utils/cells.js';
 import {
   NEW_WINDOW, linkOf, readLinkItems, readLinkRows,
@@ -62,6 +63,8 @@ const LINK_STYLES = [
   'secondary',
   'secondary-no-arrow',
   'tertiary',
+  // Outline (pill): the design's outline CTA (styles.css a.button.outline), no trailing arrow
+  'outline',
 ];
 const BUTTON_BACKGROUNDS = [
   'button-bg-white',
@@ -132,6 +135,10 @@ const OPTIONS = {
   // Eyebrow Font size: 12px or 14px at every width (teaser.css), else the Eyebrow Style's
   eyebrowfontsize: [
     'eyebrow-size-12',
+  ],
+  // Author designation size: 14px at every width (teaser.css), else the default 12px
+  authordesignationsize: [
+    'designation-size-14',
   ],
   topspacing: [
     'spacing-header',
@@ -270,6 +277,7 @@ function renderLinks(container, entries) {
     shape = '',
     shadow = '',
     border = '',
+    icon = '',
     labelClasses = [],
   }) => {
     if (style === 'list') {
@@ -305,6 +313,8 @@ function renderLinks(container, entries) {
       type: buttonStyle,
       newWindow,
       newTabHint,
+      // Primary / Secondary CTA Icon: a decorative icon before the label
+      leadingIcon: icon,
     });
 
     if (noArrow) {
@@ -358,6 +368,7 @@ function buildLinks(props, rows, hint) {
       props.primaryctalabelfont,
       props.primaryctalabelcolor,
       props.teaserctaprimaryborder,
+      props.primaryctaicon,
       'primary',
     ],
     [
@@ -371,6 +382,7 @@ function buildLinks(props, rows, hint) {
       props.secondaryctalabelfont,
       props.secondaryctalabelcolor,
       props.teaserctasecondaryborder,
+      props.secondaryctaicon,
       'secondary',
     ],
   ].map(([
@@ -384,6 +396,7 @@ function buildLinks(props, rows, hint) {
     labelFont,
     labelColor,
     borderColor,
+    iconCell,
     fallback,
   ]) => {
     const link = linkOf(cell);
@@ -406,6 +419,7 @@ function buildLinks(props, rows, hint) {
       shape: appearanceOf(shape, BUTTON_SHAPES),
       shadow: appearanceOf(shadow, BUTTON_SHADOWS),
       border: CTA_BORDERS[toClassName(textOf(borderColor))] || '',
+      icon: BUTTON_LEADING_ICONS.find((name) => name === toClassName(textOf(iconCell))) || '',
       labelClasses: [
         CTA_LABEL_FONTS[toClassName(textOf(labelFont))],
         CTA_LABEL_COLORS[toClassName(textOf(labelColor))],
