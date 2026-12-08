@@ -27,6 +27,7 @@
    */
   --hero-padding-block: var(--space-1600);
   --hero-icon-size: var(--icon-size-l);
+  --hero-icon-rotate-duration: 8s; /* Enable icon animation: one turn */
   --hero-gap-icon: 1.375rem; /* design: HeroHeader emblem 22px (mobile) */
   --hero-gap-eyebrow: var(--space-400);
   --hero-gap-content: 0.625rem; /* design: HeroHeader title to description 10px (mobile) */
@@ -365,6 +366,29 @@
   line-height: var(--label-line-height);
   letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   text-align: var(--hero-text-align);
+}
+
+/*
+ * Enable icon animation (classes_iconanimation, block class iconanimation): the icon's picture (the
+ * SVG, or the Icon color mask drawn over it) turns 360° continuously, linear, one turn every
+ * --hero-icon-rotate-duration. Not in Universal Editor edit mode, not for reduced motion. No pause
+ * button, as the user chose (KB-D-099, Proposed: WCAG 2.2.2 asks for one)
+ */
+html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
+  display: block;
+  animation: hero-icon-rotate var(--hero-icon-rotate-duration) linear infinite;
+}
+
+@keyframes hero-icon-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
+    animation: none;
+  }
 }
 
 /* the title: its Title size (Display 2 by default), regular, no tracking (design L1) */

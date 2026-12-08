@@ -62,6 +62,15 @@
           "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
         },
         {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "classes_iconanimation",
+          "label": "Enable icon animation",
+          "description": "The icon turns 360° continuously (one slow turn every 8 seconds). Off: the icon stays still. Not in the editor's edit mode, and never for visitors who reduce motion.",
+          "value": false,
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
+        },
+        {
           "component": "select",
           "valueType": "string",
           "name": "classes_media",
