@@ -38,8 +38,8 @@
 
   /*
    * the title's type: Display 2 (Title size Display 2, or none) from the styles/styles.css tokens;
-   * another Title size (title-size-<style>) points these at that style's --<style>-size,
-   * --<style>-line-height and --<style>-spacing (hero.js sizeTitle). Display 2 stays here, so the
+   * another Title size (title-size-STYLE, e.g. title-size-heading-1) points these at that style's
+   * --STYLE-size, --STYLE-line-height and --STYLE-spacing (hero.js sizeTitle). Display 2 stays here, so the
    * Home template can shrink it on short screens (templates/home: --display-font-size-2)
    */
   --hero-title-font-size: var(--display-font-size-2);
