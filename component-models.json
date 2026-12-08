@@ -32436,7 +32436,7 @@
             "value": "bottom"
           }
         ],
-        "description": "Image & Text: the image left or right of the text (from 641px wide; above it on smaller screens), or above or below the text on every screen."
+        "description": "Image & Text: the image left or right of the text (from tablet; above it on mobile), or above or below the text on every screen."
       },
       {
         "component": "select",
@@ -32458,7 +32458,7 @@
             "value": "mobile-image-bottom"
           }
         ],
-        "description": "Image above or below the text on mobile (up to 640px for Image & Text, narrower than 768px for Text split). Default: as the Image position (Left and Right: above), or in the text order for Text split.",
+        "description": "Image above or below the text on mobile (for Text split also on small tablets). Default: as the Image position (Left and Right: above), or in the text order for Text split.",
         "condition": {
           "or": [
             {
@@ -32493,15 +32493,15 @@
         "value": "",
         "options": [
           {
-            "name": "Default (10:9; 16:9 above or below the text; original in Text split)",
+            "name": "Default",
             "value": ""
           },
           {
-            "name": "Portrait (8:9)",
+            "name": "Portrait",
             "value": "ratio-8-9"
           },
           {
-            "name": "Square (1:1)",
+            "name": "Square",
             "value": "ratio-1-1"
           },
           {
@@ -32537,7 +32537,8 @@
               ]
             }
           ]
-        }
+        },
+        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio."
       },
       {
         "component": "select",
@@ -32734,11 +32735,11 @@
         "value": "",
         "options": [
           {
-            "name": "Default Color",
+            "name": "Default",
             "value": ""
           },
           {
-            "name": "Light Gray (#E3E3E3)",
+            "name": "Light Gray",
             "value": "label-light-gray"
           }
         ],
@@ -32846,7 +32847,7 @@
             "value": "mail"
           }
         ],
-        "description": "An icon before the label (16px, decorative). Mail fits the Outline (pill) style.",
+        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
         "condition": {
           "!": {
             "var": "multiLinks"
@@ -32870,7 +32871,7 @@
             "value": ""
           },
           {
-            "name": "0.875 rem (14px)",
+            "name": "Body",
             "value": "font-14"
           }
         ]
@@ -32964,7 +32965,7 @@
             "value": ""
           },
           {
-            "name": "Very Light Gray (#F3F3F3)",
+            "name": "Very Light Gray",
             "value": "primary-border-light-gray"
           }
         ],
@@ -33049,7 +33050,7 @@
             "value": ""
           },
           {
-            "name": "0.875 rem (14px)",
+            "name": "Body",
             "value": "font-14"
           }
         ]
@@ -33112,7 +33113,7 @@
             "value": "mail"
           }
         ],
-        "description": "An icon before the label (16px, decorative). Mail fits the Outline (pill) style.",
+        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
         "condition": {
           "!": {
             "var": "multiLinks"
@@ -33208,7 +33209,7 @@
             "value": ""
           },
           {
-            "name": "Very Light Gray (#F3F3F3)",
+            "name": "Very Light Gray",
             "value": "secondary-border-light-gray"
           }
         ],
@@ -33445,15 +33446,15 @@
             "value": ""
           },
           {
-            "name": "Display 2 (64px, 43px on mobile)",
+            "name": "Display 2",
             "value": "description-4rem"
           },
           {
-            "name": "Heading 1 (48px, 32px on mobile)",
+            "name": "Heading 1",
             "value": "description-3rem"
           },
           {
-            "name": "Heading 2 (40px, 28px on mobile)",
+            "name": "Heading 2",
             "value": "description-2.5rem"
           },
           {
@@ -33465,11 +33466,11 @@
             "value": "description-1.25rem"
           },
           {
-            "name": "16px (14px on mobile)",
+            "name": "Medium",
             "value": "text-normal"
           },
           {
-            "name": "Body large",
+            "name": "Body Large",
             "value": "text-large"
           },
           {
@@ -33542,15 +33543,15 @@
         "value": "",
         "options": [
           {
-            "name": "Default (14px)",
+            "name": "Default",
             "value": ""
           },
           {
-            "name": "0.75rem (12px)",
+            "name": "Label",
             "value": "eyebrow-size-12"
           }
         ],
-        "description": "Default: 14px at every width. 12px: the design Label, at every width."
+        "description": "The same at every width. Default: Body Small. Label: the design's Label style."
       },
       {
         "component": "select",
@@ -33560,15 +33561,15 @@
         "value": "",
         "options": [
           {
-            "name": "Default (12px)",
+            "name": "Default",
             "value": ""
           },
           {
-            "name": "0.875rem (14px)",
+            "name": "Body",
             "value": "designation-size-14"
           }
         ],
-        "description": "The size of the author designation (below the author name), the same at every width. Default: 12px."
+        "description": "The size of the author designation (below the author name), the same at every width. Default: the Label style, as the name. Body: the Body style."
       },
       {
         "component": "select",
@@ -33600,7 +33601,7 @@
             "value": ""
           },
           {
-            "name": "Fixed Width (824px)",
+            "name": "Fixed width",
             "value": "teaser-fixed-width"
           }
         ],
@@ -33885,7 +33886,7 @@
             "value": ""
           },
           {
-            "name": "1.5rem (24px)",
+            "name": "Narrow",
             "value": "cg-24"
           }
         ]
@@ -33902,59 +33903,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "pl-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "pl-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "pl-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "pl-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "pl-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "pl-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "pl-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "pl-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "pl-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "pl-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "pl-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "pl-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "pl-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "pl-3000"
           }
         ]
@@ -33971,59 +33972,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "pr-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "pr-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "pr-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "pr-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "pr-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "pr-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "pr-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "pr-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "pr-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "pr-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "pr-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "pr-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "pr-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "pr-3000"
           }
         ]
@@ -34040,59 +34041,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "pt-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "pt-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "pt-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "pt-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "pt-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "pt-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "pt-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "pt-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "pt-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "pt-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "pt-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "pt-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "pt-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "pt-3000"
           }
         ]
@@ -34109,59 +34110,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "pb-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "pb-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "pb-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "pb-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "pb-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "pb-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "pb-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "pb-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "pb-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "pb-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "pb-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "pb-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "pb-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "pb-3000"
           }
         ]
@@ -34178,59 +34179,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "ml-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "ml-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "ml-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "ml-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "ml-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "ml-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "ml-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "ml-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "ml-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "ml-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "ml-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "ml-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "ml-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "ml-3000"
           }
         ]
@@ -34247,59 +34248,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "mr-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "mr-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "mr-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "mr-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "mr-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "mr-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "mr-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "mr-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "mr-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "mr-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "mr-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "mr-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "mr-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "mr-3000"
           }
         ]
@@ -34316,59 +34317,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "mt-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "mt-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "mt-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "mt-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "mt-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "mt-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "mt-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "mt-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "mt-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "mt-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "mt-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "mt-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "mt-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "mt-3000"
           }
         ]
@@ -34385,59 +34386,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "mb-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "mb-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "mb-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "mb-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "mb-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "mb-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "mb-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "mb-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "mb-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "mb-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "mb-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "mb-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "mb-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "mb-3000"
           }
         ]
