@@ -311,7 +311,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-color: var(--hero-icon-color);
+
+  /* the default icon (hero.js addDefaultIcon) without an Icon color: the title's colour */
+  background-color: var(--hero-icon-color, var(--hero-title-color));
   mask: var(--hero-icon-src) center / contain no-repeat;
 }
 

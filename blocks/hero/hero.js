@@ -112,6 +112,9 @@ const PAGE_HEADER_LAYOUTS = ['landing', 'secondary', 'article', 'display', 'cta-
 const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
 // the Page Header's Title Font (Desktop / Tablet / Mobile), authored before Title size
 const TITLE_FONT = /^title-(desktop|tablet|mobile)-h\d$/;
+// Enable icon animation without an authored Icon: the default icon, a wireframe cube (decorative)
+const ICON_ANIMATION = 'iconanimation';
+const DEFAULT_ICON = 'hero-cube.svg';
 // Icon color values (the colours are in hero.css)
 const ICON_COLORS = ['icon-black', 'icon-white', 'icon-blue', 'icon-pale-blue'];
 
@@ -241,15 +244,39 @@ function buildContent(cell) {
 }
 
 /**
+ * The default icon: a Hero with Enable icon animation and no authored Icon gets the wireframe
+ * cube of icons/hero-cube.svg (decorative: empty alt), as the first part of its content, so it
+ * takes the icon's styles, Icon color and animation. Other heroes without an Icon stay without.
+ * @param {Element} block
+ * @param {Element} content the .hero-content
+ */
+function addDefaultIcon(block, content) {
+  if (!block.classList.contains(ICON_ANIMATION) || content.querySelector('.hero-icon')) return;
+  const img = document.createElement('img');
+  img.src = `${window.hlx.codeBasePath}/icons/${DEFAULT_ICON}`;
+  img.alt = '';
+  img.width = 48;
+  img.height = 48;
+  const picture = document.createElement('picture');
+  picture.append(img);
+  const icon = document.createElement('div');
+  icon.className = 'hero-icon hero-icon-default';
+  icon.append(picture);
+  content.prepend(icon);
+}
+
+/**
  * Icon color: an SVG shown as an img can't take a CSS colour, so the icon is drawn as a mask
  * over a coloured box (the img stays, invisible, for its size and alternative text). Without
- * an Icon color, or an icon, nothing changes.
+ * an Icon color, or an icon, nothing changes; the default icon is always drawn this way, so
+ * without an Icon color it takes the title's colour (dark on light, white on dark BG Colors).
  */
 function tintIcon(block, content) {
   const icon = content.querySelector('.hero-icon');
   const img = icon?.querySelector('img');
   const src = img?.getAttribute('src');
-  if (!src || !ICON_COLORS.some((color) => block.classList.contains(color))) return;
+  const colored = ICON_COLORS.some((color) => block.classList.contains(color));
+  if (!src || !(colored || icon.classList.contains('hero-icon-default'))) return;
   icon.style.setProperty('--hero-icon-src', `url("${img.src.replace(/["\\]/g, '\\$&')}")`);
   icon.classList.add('hero-icon-tinted');
 }
@@ -527,6 +554,7 @@ export default async function decorate(block) {
   if (contentType) content.prepend(contentType);
   const ctas = titleOnly ? null : buildCtas(cells.ctas, ctaRows, hint);
   if (ctas) content.append(ctas);
+  if (!titleOnly) addDefaultIcon(block, content);
   tintIcon(block, content);
   // keep Universal Editor instrumentation of the authored cells
   if (media) moveInstrumentation(cells.media, media);

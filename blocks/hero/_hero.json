@@ -66,7 +66,7 @@
           "valueType": "boolean",
           "name": "classes_iconanimation",
           "label": "Enable icon animation",
-          "description": "The icon spins continuously: tilted 35°, it turns 360° around its vertical axis, one turn every 14 seconds. Off: the icon stays still. Not in the editor's edit mode, and never for visitors who reduce motion.",
+          "description": "The icon spins continuously: tilted 35°, it turns 360° around its vertical axis, one turn every 14 seconds. Off: the icon stays still. Without an Icon, the toggle shows the default wireframe cube. Not in the editor's edit mode, and never for visitors who reduce motion.",
           "value": false,
           "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
         },
