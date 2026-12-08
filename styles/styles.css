@@ -281,59 +281,68 @@
 
   /*
    * the Word style guide's type tokens (--{style}-size / -weight / -spacing / -line-height), as
-   * lengths like its px values, computed from the site's type tokens: they follow every breakpoint
-   * (the design repository's values where the two sources differ: Heading 5 20px semibold, Body
-   * 14px on mobile, Display 2 line height 1.1). --body-line-height, --body-small-line-height,
-   * --label-line-height and --statistic-line-height are the site's own tokens (unitless ratios,
-   * the same result in line-height as the guide's px)
+   * lengths like its px values: sizes and spacing computed from the site's type tokens, line
+   * heights the revised type table's px in rem (mobile here, tablet from 641px and desktop from
+   * 1024px below), so they follow every breakpoint (the design repository's values where the two
+   * sources differ: Heading 5 20px, Body 14px on mobile, Display 2 line height 1.1). The site's
+   * --body-line-height, --body-small-line-height, --label-line-height and --statistic-line-height
+   * are unitless ratios (the same px in line-height, and they scale with the font size they are
+   * used with); the guide's Body, Body small, Label and Statistic line heights in rem are
+   * --body-text-line-height, --body-small-text-line-height, --label-text-line-height and
+   * --statistic-text-line-height. The global body and heading rules keep the ratios: a length
+   * line height would be inherited as a fixed value by text set at another size
    */
   --display-1-size: var(--display-font-size-1);
   --display-1-weight: var(--font-weight-regular);
   --display-1-spacing: calc(var(--display-letter-spacing-1) * var(--display-font-size-1));
-  --display-1-line-height: calc(var(--display-line-height) * var(--display-font-size-1));
+  --display-1-line-height: 3.575rem; /* 57.2px */
   --display-2-size: var(--display-font-size-2);
   --display-2-weight: var(--font-weight-regular);
   --display-2-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
-  --display-2-line-height: calc(var(--display-line-height) * var(--display-font-size-2));
+  --display-2-line-height: 2.9563rem; /* 47.3px */
   --display-3-size: var(--display-font-size-3);
   --display-3-weight: var(--font-weight-regular);
   --display-3-spacing: calc(var(--display-letter-spacing-3) * var(--display-font-size-3));
-  --display-3-line-height: calc(var(--display-line-height-3) * var(--display-font-size-3));
+  --display-3-line-height: 2.5875rem; /* 41.4px */
   --heading-1-size: var(--heading-font-size-xxl);
   --heading-1-weight: var(--font-weight-regular);
   --heading-1-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
-  --heading-1-line-height: calc(var(--heading-line-height-xxl) * var(--heading-font-size-xxl));
+  --heading-1-line-height: 2.3rem; /* 36.8px */
   --heading-2-size: var(--heading-font-size-xl);
   --heading-2-weight: var(--font-weight-regular);
   --heading-2-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
-  --heading-2-line-height: calc(var(--heading-line-height-xl) * var(--heading-font-size-xl));
+  --heading-2-line-height: 2.1rem; /* 33.6px */
   --heading-3-size: var(--heading-font-size-l);
   --heading-3-weight: var(--font-weight-medium);
   --heading-3-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
-  --heading-3-line-height: calc(var(--heading-line-height-l) * var(--heading-font-size-l));
+  --heading-3-line-height: 1.875rem; /* 30px */
   --heading-4-size: var(--heading-font-size-m);
   --heading-4-weight: var(--font-weight-regular);
   --heading-4-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
-  --heading-4-line-height: calc(var(--heading-line-height-m) * var(--heading-font-size-m));
+  --heading-4-line-height: 1.625rem; /* 26px */
   --heading-5-size: var(--heading-font-size-s);
-  --heading-5-weight: var(--font-weight-semibold);
+  --heading-5-weight: var(--font-weight-semibold); /* regular (400) from 1024px */
   --heading-5-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
-  --heading-5-line-height: calc(var(--heading-line-height-s) * var(--heading-font-size-s));
+  --heading-5-line-height: 1.5188rem; /* 24.3px */
   --body-large-size: var(--body-font-size-l);
   --body-large-weight: var(--font-weight-regular);
   --body-large-spacing: normal;
-  --body-large-line-height: calc(var(--body-line-height) * var(--body-font-size-l));
+  --body-large-line-height: 1.575rem; /* 25.2px at every width */
   --body-size: var(--body-font-size-m);
   --body-weight: var(--font-weight-regular);
   --body-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
+  --body-text-line-height: 1.225rem; /* 19.6px at every width */
   --body-small-size: var(--body-font-size-s);
   --body-small-weight: var(--font-weight-regular);
   --body-small-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-s));
+  --body-small-text-line-height: 1.225rem; /* 19.6px */
   --label-size: var(--label-font-size);
   --label-weight: var(--font-weight-regular);
   --label-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
+  --label-text-line-height: 1.05rem; /* 16.8px at every width */
   --statistic-size: var(--statistic-font-size);
   --statistic-weight: var(--font-weight-medium);
+  --statistic-text-line-height: 3.025rem; /* 48.4px */
   --statistic-small-size: var(--statistic-font-size-small);
 
   /* the small statistic card (design --type-statistic-small-card: 44px) */
@@ -479,6 +488,18 @@
     --heading-font-size-xs: 1rem;
     --body-small-line-height: 1.6;
     --statistic-font-size: 4rem;
+
+    /* the style guide's line heights (tablet) */
+    --display-1-line-height: 5.5rem; /* 88px */
+    --display-2-line-height: 3.85rem; /* 61.6px */
+    --display-3-line-height: 3.1625rem; /* 50.6px */
+    --heading-1-line-height: 2.875rem; /* 46px */
+    --heading-2-line-height: 2.7rem; /* 43.2px */
+    --heading-3-line-height: 2.1875rem; /* 35px, also on desktop */
+    --heading-4-line-height: 1.7875rem; /* 28.6px */
+    --heading-5-line-height: 1.6875rem; /* 27px, also on desktop */
+    --body-small-text-line-height: 1.4rem; /* 22.4px, also on desktop */
+    --statistic-text-line-height: 4.4rem; /* 70.4px */
     --page-gutter: var(--space-1600);
     --page-block-padding: var(--space-2000);
     --collection-section-block-padding: var(--space-2000);
@@ -504,6 +525,16 @@
     --heading-font-size-xl: 2.5rem;
     --heading-font-size-m: 1.5rem;
     --statistic-font-size: 6rem;
+
+    /* the style guide's line heights (desktop) and Heading 5's regular weight */
+    --display-1-line-height: 6.6rem; /* 105.6px */
+    --display-2-line-height: 4.4rem; /* 70.4px */
+    --display-3-line-height: 3.45rem; /* 55.2px */
+    --heading-1-line-height: 3.45rem; /* 55.2px */
+    --heading-2-line-height: 3rem; /* 48px */
+    --heading-4-line-height: 1.95rem; /* 31.2px */
+    --heading-5-weight: var(--font-weight-regular);
+    --statistic-text-line-height: 6.6rem; /* 105.6px */
     --page-gutter: 6.25rem;
     --page-block-padding: var(--space-3000);
     --collection-section-block-padding: var(--space-3000);
@@ -619,7 +650,10 @@ h6 {
   scroll-margin: 2.5rem;
 }
 
-/* weights and line heights per level as in the design: h3 medium, h5 and h6 semibold */
+/*
+ * weights and line heights per level as in the design: h3 medium, h5 semibold (regular from
+ * 1024px, --heading-5-weight), h6 semibold
+ */
 h1 {
   margin-top: calc(0.8 * var(--heading-font-size-xxl));
   margin-bottom: calc(0.25 * var(--heading-font-size-xxl));
@@ -657,7 +691,7 @@ h5 {
   margin-top: calc(0.8 * var(--heading-font-size-s));
   margin-bottom: calc(0.25 * var(--heading-font-size-s));
   font-size: var(--heading-font-size-s);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--heading-5-weight);
   line-height: var(--heading-line-height-s);
   letter-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
 }
