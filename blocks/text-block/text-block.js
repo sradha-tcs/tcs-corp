@@ -72,7 +72,9 @@ function revealWords(content) {
     node.replaceWith(...parts);
   });
   if (!index) return;
-  // where each word starts along the scroll (0 for the first word, 1 for the last)
+  // where each word starts along the scroll (0 for the first word, 1 for the last), and how many
+  // words share the scroll (each word's fade is sized by it)
+  content.style.setProperty('--text-block-word-count', index);
   content.querySelectorAll('.text-block-word').forEach((word, i) => {
     word.style.setProperty('--text-block-word-progress', i / Math.max(index - 1, 1));
   });

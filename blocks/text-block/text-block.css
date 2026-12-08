@@ -63,10 +63,14 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   --text-block-word-blur: 0.25rem;
   --text-block-word-start-opacity: 0;
 
-  /* scroll-driven: the scroll (cover %) over which the words appear, and each word's share */
+  /*
+   * scroll-driven: where the words start appearing (cover %), the scroll over which they appear,
+   * and how many words fade in at the same time (each word's fade is that many words' share of
+   * the span, so the reveal moves word by word whatever the length of the text)
+   */
   --text-block-scroll-start: 10%;
-  --text-block-scroll-span: 35%;
-  --text-block-scroll-word: 15%;
+  --text-block-scroll-span: 45%;
+  --text-block-scroll-overlap: 3;
 }
 
 .text-block .text-block-word {
@@ -112,11 +116,14 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 
   .text-block .text-block-scroll-reveal .text-block-word {
+    --text-block-word-from: calc(var(--text-block-scroll-start) + var(--text-block-word-progress, 0) * var(--text-block-scroll-span));
+
+    /* at most 20% of the scroll, so the words of a very short text still finish appearing */
+    --text-block-word-fade: min(calc(var(--text-block-scroll-span) * var(--text-block-scroll-overlap) / var(--text-block-word-count, 10)), 20%);
+
     animation: text-block-word-reveal 1s linear both;
     animation-timeline: --text-block-words;
-    animation-range:
-      cover calc(var(--text-block-scroll-start) + var(--text-block-word-progress, 0) * var(--text-block-scroll-span))
-      cover calc(var(--text-block-scroll-start) + var(--text-block-scroll-word) + var(--text-block-word-progress, 0) * var(--text-block-scroll-span));
+    animation-range: cover var(--text-block-word-from) cover calc(var(--text-block-word-from) + var(--text-block-word-fade));
   }
 }
 

@@ -182,7 +182,7 @@ Open the **Style** tab of the dialog. Screenshot: Not recorded.
 - **Maximum width:** 75% / 66% / 50% (`width-75`, `width-66`, `width-50`) from 768px, centred or right-aligned with the Alignment.
 - **Columns:** Two columns (`columns-2`) from 768px; headings stay with the text after them, list items and buttons aren't split.
 - **Second Text:** the Text's last paragraph and the Second Text's first run on as one line, joined by a space; Second Text Color Default (`second-text-default`, `--color-text-default` #0C0C0D, white on Dark, Dark Green and Navy backgrounds) or Gray (`second-text-gray`, `--slate-600` #767676, 4.5:1 on white; the light secondary text colour on Dark, Dark Green and Navy backgrounds); a block saved before the option had a value has neither class and takes the text colour, as Default. Without a Second Text the block renders as before.
-- **Enable Text Animation** (`textanimation`): the words of both texts rise into place out of a blur, one after another, following the visitor's scrolling: as the text moves up from the bottom of the viewport to its upper half the words appear one by one (faint, 15%, until their turn), and scrolling back fades them again (a scroll-driven view timeline, `--text-block-scroll-*`; no script while scrolling). Browsers without scroll-driven animations play the words in time instead (1.2s each, 0.08s apart, at most 30 steps) each time the text comes into view; the markup stays as authored (each word of the text nodes is wrapped in place); not in Universal Editor edit mode or for reduced motion.
+- **Enable Text Animation** (`textanimation`): the words of both texts rise into place out of a blur, one after another, following the visitor's scrolling: as the text moves up from the bottom of the viewport to its upper half the words appear one by one, about three fading in at a time whatever the length of the text (each word's fade is sized by the word count, `--text-block-word-count`, at most 20% of the scroll; faint, 15%, until their turn), and scrolling back fades them again (a scroll-driven view timeline, `--text-block-scroll-start` / `-span` / `-overlap`; no script while scrolling). Browsers without scroll-driven animations play the words in time instead (1.2s each, 0.08s apart, at most 30 steps) each time the text comes into view; the markup stays as authored (each word of the text nodes is wrapped in place); not in Universal Editor edit mode or for reduced motion.
 
 ## Complete Authoring Example
 
@@ -300,6 +300,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| 8 December 2026 | Enable Text Animation reveals word by word: about three words fade in at a time (each word's fade sized by the word count), instead of a line at a time | — |
 | 8 December 2026 | Enable Text Animation follows the scroll: the words appear one by one as the text moves up the viewport (scroll-driven view timeline; the time-based reveal stays for browsers without it) | — |
 | 8 December 2026 | Enable Text Animation: the reveal plays again each time the text comes back into view (scrolled away and back) | — |
 | 8 December 2026 | Enable Text Animation (`classes_textanimation`): word-by-word reveal of the text when it comes into view | — |
