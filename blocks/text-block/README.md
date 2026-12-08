@@ -50,7 +50,7 @@ The Content tab of the Text Block properties in Universal Editor, with the field
 
 Annotations:
 A = Text
-B = Second Text
+B = Highlighted Text
 ```
 
 ```text
@@ -64,7 +64,7 @@ The Style tab of the Text Block properties in Universal Editor, with the fields 
 
 Annotations:
 A = Enable Text Animation
-B = Second Text Color
+B = Highlighted Text Color
 C = Text size
 D = Alignment
 E = Maximum width
@@ -114,14 +114,14 @@ Model `text-block`; template name "Text Block" (the block class AEM renders); ke
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Text | `text` | richtext | No | "" | — | — | — |
-| Second Text | `textSecondary` | richtext | No | "" | — | Optional: continues the Text's last paragraph on the same line, in the Second Text Color (Style tab). | — |
+| Highlighted Text | `textSecondary` | richtext | No | "" | — | Optional: continues the Text's last paragraph on the same line, in the Second Text Color (Style tab). | — |
 
 #### Style tab — Text Block
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Enable Text Animation | `classes_textanimation` | boolean | No | `false` | on / off | Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion). Delivered as a block class. | — |
-| Second Text Color | `classes_secondtextcolor` | select | No | `second-text-gray` | Default (`second-text-default`), Gray (`second-text-gray`) | Color applied only to the Second Text field. Delivered as a block class. | — |
+| Highlighted Text Color | `classes_secondtextcolor` | select | No | `second-text-gray` | Default (`second-text-default`), Gray (`second-text-gray`) | Color applied only to the Second Text field. Delivered as a block class. | — |
 | Text size | `classes_textsize` | select | No | "" | Regular (""), Large (`size-large`), Small (`size-small`) | Large: the lead text size; Small: the small body size. Delivered as a block class. | — |
 | Alignment | `classes_textalign` | select | No | "" | Left (""), Center (`align-center`), Right (`align-right`) | Alignment of the text. Delivered as a block class. | — |
 | Maximum width | `classes_textwidth` | select | No | "" | Full width (""), 75% (`width-75`), 66% (`width-66`), 50% (`width-50`) | Limits the line length (from 768px; full width on smaller screens). Delivered as a block class. | — |

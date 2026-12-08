@@ -38,7 +38,7 @@
           "component": "richtext",
           "valueType": "string",
           "name": "textSecondary",
-          "label": "Second Text",
+          "label": "Highlighted Text",
           "description": "Optional: continues the Text's last paragraph on the same line, in the Second Text Color (Style tab).",
           "value": ""
         },
@@ -59,7 +59,7 @@
           "component": "select",
           "valueType": "string",
           "name": "classes_secondtextcolor",
-          "label": "Second Text Color",
+          "label": "Highlighted Text Color",
           "value": "second-text-gray",
           "description": "Color applied only to the Second Text field.",
           "options": [
