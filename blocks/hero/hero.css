@@ -688,17 +688,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 }
 
 /*
- * desktop: 76px (4.75rem, no space token) above its content instead of the Page Header's 120px
- * (page-header.css: .page-header padding-top var(--space-3000) from 1024px); the Article layout
- * keeps its own 200px, mobile and tablet keep the Page Header's 40px (80px for Article)
- */
-@media (width >= 1024px) {
-  .hero.variation-article-case-study .page-header:not(.article) {
-    padding-top: 4.75rem;
-  }
-}
-
-/*
  * Title effect, every variation: hero.js wraps each word (kept whole across lines); the words
  * wait hidden (hero-title-blur) and clear from a blur one after another, left to right
  * (--word-index is their delay step), once, when the title first comes into view
