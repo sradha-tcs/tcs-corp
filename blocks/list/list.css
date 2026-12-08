@@ -25,10 +25,12 @@
 
 /*
  * Carousel (the breakpoint's display, `{bp}-carousel`): previous / next are shown while the
- * pointer is over the cards (`.list-stage`, the cards and the buttons) or focus is inside them.
- * Only for a mouse or trackpad (touch keeps them always shown) and not in Universal Editor
- * edit mode. Only the opacity of `.list-controls` changes: the buttons keep their place,
- * focus and `aria-disabled` look (styles/card-list.css, same breakpoints).
+ * pointer is over the cards (`.list-stage`, the cards and the buttons) or keyboard focus is
+ * inside them (`:focus-visible`: a button clicked with the mouse keeps focus, but the arrows
+ * still go when the pointer leaves). Only for a mouse or trackpad (touch keeps them always
+ * shown) and not in Universal Editor edit mode. Only the opacity of `.list-controls` changes:
+ * the buttons keep their place, focus and `aria-disabled` look (styles/card-list.css, same
+ * breakpoints).
  */
 @media (hover: hover) and (pointer: fine) and (width <= 640px) {
   html:not(.adobe-ue-edit) .list.mobile-carousel .list-stage .list-controls {
@@ -36,7 +38,7 @@
     transition: opacity var(--list-hover-duration) ease;
   }
 
-  html:not(.adobe-ue-edit) .list.mobile-carousel .list-stage:is(:hover, :focus-within) .list-controls {
+  html:not(.adobe-ue-edit) .list.mobile-carousel .list-stage:is(:hover, :has(:focus-visible)) .list-controls {
     opacity: 1;
   }
 }
@@ -47,7 +49,7 @@
     transition: opacity var(--list-hover-duration) ease;
   }
 
-  html:not(.adobe-ue-edit) .list.tablet-carousel .list-stage:is(:hover, :focus-within) .list-controls {
+  html:not(.adobe-ue-edit) .list.tablet-carousel .list-stage:is(:hover, :has(:focus-visible)) .list-controls {
     opacity: 1;
   }
 }
@@ -58,7 +60,55 @@
     transition: opacity var(--list-hover-duration) ease;
   }
 
-  html:not(.adobe-ue-edit) .list.desktop-carousel .list-stage:is(:hover, :focus-within) .list-controls {
+  html:not(.adobe-ue-edit) .list.desktop-carousel .list-stage:is(:hover, :has(:focus-visible)) .list-controls {
     opacity: 1;
+  }
+}
+
+/*
+ * Carousel arrows: white with a dark chevron, brand blue with a white chevron under the pointer
+ * or keyboard focus. The disabled arrows (`aria-disabled`, first / last card or all cards fit)
+ * keep their grey look (styles/card-list.css, same breakpoints).
+ */
+
+@media (width <= 640px) {
+  .list.card-list.mobile-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
+    border-color: var(--color-bg-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-icon-default);
+  }
+
+  .list.card-list.mobile-carousel .list-controls .button.icon-button:is(:hover, :focus-visible):not([aria-disabled='true']) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-icon-on-brand);
+  }
+}
+
+@media (640px < width < 1024px) {
+  .list.card-list.tablet-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
+    border-color: var(--color-bg-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-icon-default);
+  }
+
+  .list.card-list.tablet-carousel .list-controls .button.icon-button:is(:hover, :focus-visible):not([aria-disabled='true']) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-icon-on-brand);
+  }
+}
+
+@media (width >= 1024px) {
+  .list.card-list.desktop-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
+    border-color: var(--color-bg-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-icon-default);
+  }
+
+  .list.card-list.desktop-carousel .list-controls .button.icon-button:is(:hover, :focus-visible):not([aria-disabled='true']) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-icon-on-brand);
   }
 }
