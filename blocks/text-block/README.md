@@ -19,7 +19,7 @@ Rich text with the built-in Text component's toolbar and output, plus a text siz
 
 **Inherited from the built-in Text.** The rich text field (same name and type) with the same toolbar as the Text component (its template names the Text's `richtext` filter: formats, headings, lists, links, images, superscript / subscript), rendered as the same paragraphs, headings, lists and links with the site's styles; authored buttons (bold / italic links on their own line) become buttons as in a Text (`scripts.js` `decorateButtons` runs over the page before the blocks); in-place editing of the rich text (`fromCell` keeps the editor instrumentation).
 
-**Added (custom features).** **Text size** (Regular, Large: the lead size `--body-font-size-l`, Small: `--body-font-size-s`); **Alignment** (left, center, right); **Maximum width** (75 / 66 / 50% from 768px); **Columns** (two columns from 768px); **Second Text** (`textSecondary`, optional rich text that continues the Text's last paragraph on the same line) with its **Second Text Color** (Default `second-text-default`: #0C0C0D, the text colour; Gray `second-text-gray`: #767676, the default for new blocks); the Additional tab.
+**Added (custom features).** **Text size** (Regular, Large: the lead size `--body-font-size-l`, Small: `--body-font-size-s`); **Alignment** (left, center, right); **Maximum width** (75 / 66 / 50% from 768px); **Columns** (two columns from 768px); **Second Text** (`textSecondary`, optional rich text that continues the Text's last paragraph on the same line) with its **Second Text Color** (Default `second-text-default`: #0C0C0D, the text colour; Gray `second-text-gray`: #767676, the default for new blocks); **Enable Text Animation** (`classes_textanimation`, off by default: the words reveal one after another as the visitor scrolls the text into view); the Additional tab.
 
 **Templates / page types.** Any page type.
 
@@ -50,7 +50,7 @@ The Content tab of the Text Block properties in Universal Editor, with the field
 
 Annotations:
 A = Text
-B = Second Text
+B = Highlighted Text
 ```
 
 ```text
@@ -63,11 +63,12 @@ Purpose:
 The Style tab of the Text Block properties in Universal Editor, with the fields of the table "Style tab — Text Block" in Authorable Fields below.
 
 Annotations:
-A = Second Text Color
-B = Text size
-C = Alignment
-D = Maximum width
-E = Columns
+A = Enable Text Animation
+B = Highlighted Text Color
+C = Text size
+D = Alignment
+E = Maximum width
+F = Columns
 ```
 
 ```text
@@ -113,13 +114,14 @@ Model `text-block`; template name "Text Block" (the block class AEM renders); ke
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Text | `text` | richtext | No | "" | — | — | — |
-| Second Text | `textSecondary` | richtext | No | "" | — | Optional: continues the Text's last paragraph on the same line, in the Second Text Color (Style tab). | — |
+| Highlighted Text | `textSecondary` | richtext | No | "" | — | Optional: continues the Text's last paragraph on the same line, in the Second Text Color (Style tab). | — |
 
 #### Style tab — Text Block
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Second Text Color | `classes_secondtextcolor` | select | No | `second-text-gray` | Default (`second-text-default`), Gray (`second-text-gray`) | Color applied only to the Second Text field. Delivered as a block class. | — |
+| Enable Text Animation | `classes_textanimation` | boolean | No | `false` | on / off | Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion). Delivered as a block class. | — |
+| Highlighted Text Color | `classes_secondtextcolor` | select | No | `second-text-gray` | Default (`second-text-default`), Gray (`second-text-gray`) | Color applied only to the Second Text field. Delivered as a block class. | — |
 | Text size | `classes_textsize` | select | No | "" | Regular (""), Large (`size-large`), Small (`size-small`) | Large: the lead text size; Small: the small body size. Delivered as a block class. | — |
 | Alignment | `classes_textalign` | select | No | "" | Left (""), Center (`align-center`), Right (`align-right`) | Alignment of the text. Delivered as a block class. | — |
 | Maximum width | `classes_textwidth` | select | No | "" | Full width (""), 75% (`width-75`), 66% (`width-66`), 50% (`width-50`) | Limits the line length (from 768px; full width on smaller screens). Delivered as a block class. | — |
@@ -180,6 +182,7 @@ Open the **Style** tab of the dialog. Screenshot: Not recorded.
 - **Maximum width:** 75% / 66% / 50% (`width-75`, `width-66`, `width-50`) from 768px, centred or right-aligned with the Alignment.
 - **Columns:** Two columns (`columns-2`) from 768px; headings stay with the text after them, list items and buttons aren't split.
 - **Second Text:** the Text's last paragraph and the Second Text's first run on as one line, joined by a space; Second Text Color Default (`second-text-default`, `--color-text-default` #0C0C0D, white on Dark, Dark Green and Navy backgrounds) or Gray (`second-text-gray`, `--slate-600` #767676, 4.5:1 on white; the light secondary text colour on Dark, Dark Green and Navy backgrounds); a block saved before the option had a value has neither class and takes the text colour, as Default. Without a Second Text the block renders as before.
+- **Enable Text Animation** (`textanimation`): the words of both texts fade in out of a blur in their place (on their line, without moving), one after another, following the visitor's scrolling: as the text moves up from the bottom of the viewport to its upper half the words appear one by one, about three fading in at a time whatever the length of the text (each word's fade is sized by the word count, `--text-block-word-count`, at most 20% of the scroll; hidden until their turn), and scrolling back hides them again (a scroll-driven view timeline, `--text-block-scroll-start` / `-span` / `-overlap`; no script while scrolling). Browsers without scroll-driven animations play the words in time instead (1.2s each, 0.08s apart, at most 30 steps) each time the text comes into view; the markup stays as authored (each word of the text nodes is wrapped in place); not in Universal Editor edit mode or for reduced motion.
 
 ## Complete Authoring Example
 
@@ -194,6 +197,7 @@ Short paragraphs; two columns only for longer text; headings in order (H2 then H
 - The text's own semantics (headings, lists, links) as authored; text alignment and width don't change the reading order.
 - Two columns read top to bottom, then the second column (CSS columns keep the DOM order).
 - Links and buttons as in a Text; the toolbar offers only published formats.
+- Enable Text Animation keeps the text's semantics (the words are spans inside the authored elements; links keep their underline) and doesn't play for visitors who prefer reduced motion.
 
 ## Data Layer and Analytics
 
@@ -222,17 +226,18 @@ blocks/text-block/
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `text-block.js`: { fromCell } |
-| [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `text-block.js`: { isEditing } |
+| [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `text-block.js`: { isEditing, prefersReducedMotion } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `text-block.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `text-block.js`: { readProperties, textOf } |
+| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop), `sectionProgress` (a section's progress through the viewport: -1 entering from the bottom, 0 centred, 1 leaving th | `text-block.js`: { watchVisibility } |
 
 <!-- END GENERATED: files -->
 
-- **JavaScript (`text-block.js`):** `readTextBlock` reads the rich text rows `text` and `textSecondary` (`readProperties`: the row name arrives as `textsecondary`; each null without content); `fromCell` moves the Text into `div.text-block-content` with its instrumentation, or, with a Second Text, both into `div.primary-text` and `div.second-text` inside it, joined by a space. Without either text: an empty block, and in the editor a hint (placeholder `textBlockEmpty`).
-- **CSS (`text-block.css`):** Text size, Alignment, Maximum width and Columns (from 768px), the Second Text (`display: contents` wrappers, the joined paragraphs inline) and its colour, and the editor hint; the text itself keeps styles/styles.css.
+- **JavaScript (`text-block.js`):** `readTextBlock` reads the rich text rows `text` and `textSecondary` (`readProperties`: the row name arrives as `textsecondary`; each null without content); `fromCell` moves the Text into `div.text-block-content` with its instrumentation, or, with a Second Text, both into `div.primary-text` and `div.second-text` inside it, joined by a space. Without either text: an empty block, and in the editor a hint (placeholder `textBlockEmpty`). With `textanimation`, `revealWords` wraps each word of the content's text nodes in `span.text-block-word` (numbered on across both texts, `--text-block-word`) and gives each word its place along the scroll (`--text-block-word-progress`, 0 to 1); with scroll-driven animations (`CSS.supports('animation-timeline: view()')`) the content gets `text-block-scroll-reveal` and the CSS view timeline does the rest; elsewhere it toggles `text-block-revealed` with the content's visibility, so the reveal plays again on every visit (`watchVisibility`, `utils/viewport.js`; skipped for `isEditing` and `prefersReducedMotion`, `utils/environment.js`).
+- **CSS (`text-block.css`):** Text size, Alignment, Maximum width and Columns (from 768px), the Second Text (`display: contents` wrappers, the joined paragraphs inline) and its colour, the word reveal (`--text-block-word-*` timing, `text-block-word-reveal` keyframes), and the editor hint; the text itself keeps styles/styles.css.
 - **Input DOM (what AEM delivers):** `<div class="text-block size-large width-66 align-center"><div><div>text</div><div><p>…</p><ul>…</ul></div></div></div>`.
 - **Rendered DOM:** `<div class="text-block …"><div class="text-block-content"><p>…</p><ul>…</ul><p class="button-wrapper"><a class="button primary">…</a></p></div></div>`.
-- **Model (`_text-block.json`):** Content: the built-in Text's rich text `text` and the Second Text `textSecondary` (not `second_text`: an underscore name is a grouped field, which key-value blocks don't deliver); Style: `classes_secondtextcolor`, `classes_textsize`, `classes_textalign`, `classes_textwidth`, `classes_textcolumns`; Additional (shared). The definition's template names the Text component's `richtext` filter (its RTE toolbar).
+- **Model (`_text-block.json`):** Content: the built-in Text's rich text `text` and the Second Text `textSecondary` (not `second_text`: an underscore name is a grouped field, which key-value blocks don't deliver); Style: `classes_textanimation`, `classes_secondtextcolor`, `classes_textsize`, `classes_textalign`, `classes_textwidth`, `classes_textcolumns`; Additional (shared). The definition's template names the Text component's `richtext` filter (its RTE toolbar).
 - **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Text with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (none), and offered next to the built-in in the `section`, `columns-container` and `tabs` filters.
 
 ## Extending the Block
@@ -295,6 +300,12 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| 8 December 2026 | Enable Text Animation: the words fade in on their line (no longer rise from below) | — |
+| 8 December 2026 | Enable Text Animation: words not reached yet are fully hidden (were faint, 15%) | — |
+| 8 December 2026 | Enable Text Animation reveals word by word: about three words fade in at a time (each word's fade sized by the word count), instead of a line at a time | — |
+| 8 December 2026 | Enable Text Animation follows the scroll: the words appear one by one as the text moves up the viewport (scroll-driven view timeline; the time-based reveal stays for browsers without it) | — |
+| 8 December 2026 | Enable Text Animation: the reveal plays again each time the text comes back into view (scrolled away and back) | — |
+| 8 December 2026 | Enable Text Animation (`classes_textanimation`): word-by-word reveal of the text when it comes into view | — |
 | 7 December 2026 | Second Text (`textSecondary`) and Second Text Color (`classes_secondtextcolor`: Default / Gray): an optional second rich text continuing the Text's last paragraph on the same line | — |
 | — | Design system V4 alignment on merge (KB-D-087, KB-D-088): in a Full Width section the block takes the page gutter (`--page-gutter`, 14 / 64 / 100px), its Maximum width and Columns from 768px (was 900px) | feature/design-system-v4 | 1 December 2026 |
 | 30 November 2026 | Created as a proxy of the built-in Text | KB-D-084 |
