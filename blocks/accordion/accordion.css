@@ -22,7 +22,7 @@
 }
 
 .accordion .accordion-item:first-child {
-  border-top: var(--border-width-100) solid var(--color-border);
+  border-top: none;
 }
 
 .accordion .accordion-item-label {
@@ -139,10 +139,6 @@
  */
 main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *) .accordion-item {
   border-bottom-color: rgb(255 255 255 / 24%);
-}
-
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *) .accordion-item:first-child {
-  border-top-color: rgb(255 255 255 / 24%);
 }
 
 main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *) .accordion-item-label {
