@@ -344,9 +344,9 @@
   /*
    * Title Type: the heading level sets the title's size, line height, tracking and weight from
    * the site's heading styles (styles.css tokens), desktop / tablet / mobile: H1 48 / 36 / 32px,
-   * H2 40 / 32 / 28px, H3 28 / 28 / 24px (medium), H4 24 / 22 / 20px, H5 20 / 20 / 18px
-   * (semibold); H6 (no longer offered) as H5. The tablet sizes of H1 and H2 are the Teaser's
-   * own (the tokens give 40 / 36px there). The rule below is H3's
+   * H2 40 / 36 / 28px, H3 28 / 28 / 24px (medium), H4 24 / 22 / 20px, H5 20 / 20 / 18px
+   * (semibold); H6 (no longer offered) as H5. The tablet size of H1 is the Teaser's own (the
+   * token gives 40px there). The rule below is H3's
    */
   .teaser .teaser-title {
     --teaser-title-size: var(--heading-font-size-l);
@@ -422,14 +422,10 @@
     --teaser-title-weight: var(--font-weight-semibold);
   }
 
-  /* tablet (641 to 1023px): the Teaser's H1 36px and H2 32px (the tokens give 40 / 36px) */
+  /* tablet (641 to 1023px): the Teaser's H1 36px (the token gives 40px); H2 follows the token, 36px */
   @media (640px < width < 1024px) {
     .teaser h1.teaser-title {
       --teaser-title-size: 2.25rem; /* 36px */
-    }
-
-    .teaser h2.teaser-title {
-      --teaser-title-size: 2rem; /* 32px */
     }
   }
 
