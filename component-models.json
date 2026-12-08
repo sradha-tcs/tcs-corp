@@ -35629,6 +35629,14 @@
         "label": "Style"
       },
       {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_textanimation",
+        "label": "Enable Text Animation",
+        "description": "Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion).",
+        "value": false
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "classes_secondtextcolor",

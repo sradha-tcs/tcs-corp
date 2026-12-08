@@ -49,6 +49,54 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   color: var(--color-text-secondary);
 }
 
+/*
+ * Enable Text Animation (text-block.js revealWords): the words rise into place out of a blur, one
+ * after another (each 0.08s after the one before, at most 30 steps); hidden only once the words
+ * are wrapped and until the text comes into view. A word keeps its link's underline (an
+ * inline-block doesn't get its parent's text decoration).
+ */
+.text-block {
+  --text-block-word-duration: 1.2s;
+  --text-block-word-stagger: 0.08s;
+  --text-block-word-rise: 0.75rem;
+  --text-block-word-blur: 0.25rem;
+}
+
+.text-block .text-block-word {
+  display: inline-block;
+  text-decoration: inherit;
+}
+
+.text-block .text-block-revealed .text-block-word {
+  animation: text-block-word-reveal var(--text-block-word-duration) ease backwards;
+  animation-delay: calc(min(var(--text-block-word, 0), 30) * var(--text-block-word-stagger));
+}
+
+/* waiting to come into view (never together with the rule above) */
+.text-block .text-block-reveal:not(.text-block-revealed) .text-block-word {
+  opacity: 0;
+}
+
+@keyframes text-block-word-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--text-block-word-rise));
+    filter: blur(var(--text-block-word-blur));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-block .text-block-revealed .text-block-word {
+    animation: none;
+  }
+}
+
 /* Text size: the lead and small body tokens */
 .text-block.size-large .text-block-content {
   font-size: var(--body-font-size-l);
