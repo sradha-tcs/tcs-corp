@@ -51,8 +51,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 /*
  * Enable Text Animation (text-block.js revealWords): the words rise into place out of a blur, one
- * after another (each 0.08s after the one before, at most 30 steps); hidden only once the words
- * are wrapped and until the text comes into view. A word keeps its link's underline (an
+ * after another (each 0.08s after the one before, at most 30 steps), each time the text comes
+ * into view; hidden only once the words are wrapped, while the text is out of view. A word keeps its link's underline (an
  * inline-block doesn't get its parent's text decoration).
  */
 .text-block {

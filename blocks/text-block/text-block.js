@@ -2,7 +2,7 @@ import { fromCell } from '../../decorators/content-decorator.js';
 import { isEditing, prefersReducedMotion } from '../../utils/environment.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { readProperties, textOf } from '../../utils/properties.js';
-import { onVisible } from '../../utils/viewport.js';
+import { watchVisibility } from '../../utils/viewport.js';
 
 /*
  * Text Block (blocks/text-block/_text-block.json, "Text Block" in Universal Editor): a proxy of
@@ -37,10 +37,11 @@ export function readTextBlock(block) {
 
 /**
  * Enable Text Animation: the words of the rich text (both texts, numbered on from one to the
- * other) reveal one after another when the text comes into view (text-block.css). Each word of
- * the text nodes is wrapped in place, so paragraphs, headings, lists, links, bold and buttons stay
- * as authored. None in Universal Editor edit mode (authors edit the text), for reduced motion or
- * without IntersectionObserver: the text shows as it is.
+ * other) reveal one after another each time the text comes into view (text-block.css): on the
+ * first view and again whenever the visitor scrolls away (the text fully out of view) and back.
+ * Each word of the text nodes is wrapped in place, so paragraphs, headings, lists, links, bold
+ * and buttons stay as authored. None in Universal Editor edit mode (authors edit the text), for
+ * reduced motion or without IntersectionObserver: the text shows as it is.
  * @param {Element} content the block's .text-block-content
  */
 function revealWords(content) {
@@ -67,7 +68,10 @@ function revealWords(content) {
   });
   if (!index) return;
   content.classList.add('text-block-reveal');
-  onVisible(content, () => content.classList.add('text-block-revealed'));
+  // in view: the words play; fully out of view: they hide again, ready to play on the next visit
+  watchVisibility(content, (visible) => {
+    content.classList.toggle('text-block-revealed', visible);
+  });
 }
 
 /**
