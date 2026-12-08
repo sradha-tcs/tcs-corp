@@ -103,14 +103,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * scroll-driven: as the text moves up into the viewport the words appear one by one, faint and
- * blurred until their turn (from the bottom of the viewport up to its upper half); scrolling back
- * fades them again
+ * scroll-driven: as the text moves up into the viewport the words appear one by one, hidden until
+ * their turn (from the bottom of the viewport up to its upper half); scrolling back hides them
+ * again
  */
 @supports (animation-timeline: view()) {
   .text-block .text-block-scroll-reveal {
-    --text-block-word-start-opacity: 0.15;
-
     view-timeline-name: --text-block-words;
     view-timeline-axis: block;
   }
