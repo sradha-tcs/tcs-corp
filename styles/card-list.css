@@ -375,9 +375,9 @@
   margin: 0;
   color: inherit;
   font-size: var(--list-card-title-size);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--list-card-title-weight, var(--font-weight-semibold));
   line-height: var(--list-card-title-line);
-  letter-spacing: calc(var(--heading-letter-spacing-s) * var(--list-card-title-size));
+  letter-spacing: calc(var(--list-card-title-tracking, var(--heading-letter-spacing-s)) * var(--list-card-title-size));
 }
 
 /*
@@ -1653,8 +1653,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * equal height. Image cards only: panel, report and statistic cards keep their own look.
  */
 .card-list.impact-cards {
+  /* the title in the global H4 type: size, line height, letter spacing and weight (20 / 22 /
+     24px, regular) */
   --list-card-title-size: var(--heading-font-size-m);
   --list-card-title-line: var(--heading-line-height-m);
+  --list-card-title-tracking: var(--heading-letter-spacing-m);
+  --list-card-title-weight: var(--font-weight-regular);
 }
 
 .card-list.impact-cards .list-card-image {
