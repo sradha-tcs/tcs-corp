@@ -1391,13 +1391,9 @@
     --image-collage-title-tracking: var(--heading-letter-spacing-s);
 }
 
-/* tablet (641 to 1023px): H1 36px and H2 32px, as the Teaser (the site tokens give 40 / 36px) */
+/* tablet (641 to 1023px): H1 36px, as the Teaser (the token gives 40px); H2 follows the token, 36px */
 @media (641px <= width < 1024px) {
     .image-collage .image-collage-heading-row > h1.image-collage-title {
         --image-collage-title-size: 2.25rem; /* 36px */
-    }
-
-    .image-collage .image-collage-heading-row > h2.image-collage-title {
-        --image-collage-title-size: 2rem; /* 32px */
     }
 }
