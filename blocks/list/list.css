@@ -69,7 +69,9 @@
  * Carousel arrows: 4rem (64px) circles, white with a dark chevron, brand blue with a white chevron
  * under the pointer or keyboard focus, growing to 4.5rem (72px) in place (a scale: the arrows and
  * the cards don't move). The disabled arrows (`aria-disabled`, first / last card or all cards fit)
- * keep their grey look and size (styles/card-list.css, same breakpoints).
+ * keep their grey look and size (styles/card-list.css, same breakpoints). The arrows are
+ * icons/arrow-left.svg and icons/arrow-right.svg (the design's arrows with a tail) in place of the
+ * chevrons the shared card list code sets.
  */
 
 @media (width <= 640px) {
@@ -90,6 +92,14 @@
     background-color: var(--color-bg-brand);
     color: var(--color-icon-on-brand);
     transform: scale(1.125);
+  }
+
+  .list.card-list.mobile-carousel .list-controls .list-previous::after {
+    mask-image: url('../../icons/arrow-left.svg');
+  }
+
+  .list.card-list.mobile-carousel .list-controls .list-next::after {
+    mask-image: url('../../icons/arrow-right.svg');
   }
 }
 
@@ -112,6 +122,14 @@
     color: var(--color-icon-on-brand);
     transform: scale(1.125);
   }
+
+  .list.card-list.tablet-carousel .list-controls .list-previous::after {
+    mask-image: url('../../icons/arrow-left.svg');
+  }
+
+  .list.card-list.tablet-carousel .list-controls .list-next::after {
+    mask-image: url('../../icons/arrow-right.svg');
+  }
 }
 
 @media (width >= 1024px) {
@@ -132,6 +150,14 @@
     background-color: var(--color-bg-brand);
     color: var(--color-icon-on-brand);
     transform: scale(1.125);
+  }
+
+  .list.card-list.desktop-carousel .list-controls .list-previous::after {
+    mask-image: url('../../icons/arrow-left.svg');
+  }
+
+  .list.card-list.desktop-carousel .list-controls .list-next::after {
+    mask-image: url('../../icons/arrow-right.svg');
   }
 }
 
