@@ -137,28 +137,37 @@
           "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
         },
         {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "classes_blockmetadata",
+          "label": "Block metadata",
+          "description": "On: the meta row (tags, content type, published date, reading time, Listen) comes from the page's metadata sheet; a value the sheet doesn't have isn't shown (the sheet doesn't apply in the author view). Off: the Content type, Published date and Reading time entered below.",
+          "value": false,
+          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }
+        },
+        {
           "component": "text",
           "valueType": "string",
           "name": "content_contentLabel",
           "label": "Content type",
-          "description": "The content type (e.g. Case study, Careers): in the meta row (Article and case study) or above the title (Minimal text). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
-          "condition": { "or": [{ "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "===": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
+          "description": "The content type (e.g. Case study, Careers). Article and case study: in the meta row, shown while Block metadata is off. Minimal text: above the title, used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
+          "condition": { "or": [{ "and": [{ "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!": { "var": "classes_blockmetadata" } }] }, { "===": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
         },
         {
           "component": "date-time",
           "valueType": "date",
           "name": "content_publishDate",
           "label": "Published date",
-          "description": "Used only when the page's metadata has no publish date (the publish-date column of the metadata sheet).",
-          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }
+          "description": "In the meta row while Block metadata is off.",
+          "condition": { "and": [{ "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!": { "var": "classes_blockmetadata" } }] }
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "content_readingTime",
           "label": "Reading time (minutes)",
-          "description": "A number of minutes, e.g. 15. Used only when the page's metadata has no reading time (the reading-time column of the metadata sheet).",
-          "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }
+          "description": "A number of minutes, e.g. 15. In the meta row while Block metadata is off.",
+          "condition": { "and": [{ "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!": { "var": "classes_blockmetadata" } }] }
         },
         {
           "component": "text",
@@ -464,7 +473,7 @@
               "value": "variation-minimal-text"
             }
           ],
-          "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: the Page Header's layouts and styles with this hero's Title, Description and CTAs; the eyebrow, tags, date, reading time, author and featured image come from the page's metadata, as in the Page Header."
+          "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: an article header (meta row, Title and Description side by side, CTAs); its meta row comes from the authored fields, or from the page's metadata sheet with Block metadata. Minimal text: the Image strip without media, the content type above the title."
         },
         {
           "component": "select",

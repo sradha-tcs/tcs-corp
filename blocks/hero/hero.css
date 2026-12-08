@@ -674,7 +674,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
   padding-inline: calc(var(--page-gutter) - var(--section-padding-inline, 0rem));
 }
 
-/* the meta row: tags and the publication line, the actions on the right (wrapping below) */
+/*
+ * the meta row: tags and the publication line, the actions on the right (wrapping below); 16px
+ * apart on mobile and tablet, 24px on desktop (Figma)
+ */
 .hero .hero-article-meta {
   display: flex;
   flex-wrap: wrap;
@@ -683,12 +686,13 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
   gap: var(--space-400);
 }
 
+/* the tags and the publication line 24px apart, also when wrapped (Figma Tag Container) */
 .hero .hero-article-labels {
   display: flex;
   flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-200) var(--space-600);
+  gap: var(--space-600);
   min-width: 0;
 }
 
@@ -819,7 +823,9 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
   .hero .hero-article {
     padding-top: 4.75rem;
   }
+}
 
+@media (width >= 1024px) {
   .hero .hero-article-meta {
     gap: var(--space-600);
   }

@@ -18,7 +18,7 @@ import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { resolveTags } from '../../utils/taxonomy.js';
 import { onVisible } from '../../utils/viewport.js';
-import { META_PROPS, mergeMeta, readAuthoredMeta } from './hero-meta.js';
+import { META_PROPS, readAuthoredMeta } from './hero-meta.js';
 
 // the new-tab hint of the links (placeholder opensInNewTab), set per decoration
 let newTabHint = '';
@@ -63,8 +63,9 @@ let newTabHint = '';
  * (Services page), drawn and styled by the Hero alone (decorateArticleCaseStudy, hero-article-*
  * classes in hero.css; nothing of blocks/page-header): a meta row (the page's tags, content type |
  * published date | reading time, listen / download / share), the Hero's authored title and
- * description side by side, its CTAs below. The tags come from the page metadata; content type,
- * date and reading time from the metadata sheet, else the authored fallback fields (hero-meta.js).
+ * description side by side, its CTAs below. The meta row comes from the authored Content type,
+ * Published date and Reading time, or, with Block metadata (blockmetadata), from the page's
+ * metadata sheet: its tags, content type, date, reading time and Listen.
  */
 
 // Motion Type, authored before the Additional tab's animations: its values as those animations
@@ -110,6 +111,8 @@ const MINIMAL_TEXT = 'variation-minimal-text';
 const ARTICLE_CASE_STUDY = 'variation-article-case-study';
 // its element and the class prefix of its parts (hero-article-meta, hero-article-title, ...)
 const ARTICLE = 'hero-article';
+// Block metadata (classes_blockmetadata): the meta row from the page's metadata sheet
+const BLOCK_METADATA = 'blockmetadata';
 // Title size (classes_titlesize): a block class title-size-<style>, a type style of
 // styles/styles.css (display-1 ... display-3, heading-1 ... heading-5) with its --<style>-size and
 // --<style>-line-height
@@ -478,7 +481,7 @@ function articlePart(tagName, part, children = []) {
  * The Article and case study meta row (Figma L3 Header "Container"): the page's tags and the
  * publication line (content type | Published date | reading time, the separators hidden from
  * screen readers) on the left, listen / download / share on the right.
- * @param {Object} meta the page metadata, with the authored fallback values (mergeMeta)
+ * @param {Object} meta the values: the page metadata (Block metadata), else the authored ones
  * @param {Array} tags the page's tags with their labels (resolveTags)
  * @param {Function} t placeholders lookup
  * @returns {Element|null}
@@ -517,18 +520,28 @@ function buildArticleMeta(meta, tags, t) {
  * Hero Variation Article and case study (Figma L3 Header, Services page), drawn by the Hero: a
  * div.hero-article with the meta row, the authored title (h1.hero-article-title, its size from
  * Title size) and description side by side (.hero-article-columns), and the authored CTAs below
- * (.hero-ctas.hero-article-ctas). Content type, Published date and Reading time come from the page
- * metadata (the metadata sheet), else the authored fallback fields; the tags from the page's tags.
+ * (.hero-ctas.hero-article-ctas). The meta row: with Block metadata the page's metadata sheet only
+ * (tags, content type, date, reading time, Listen; a value it doesn't have isn't shown), else the
+ * authored Content type, Published date and Reading time only. Download and Share always.
  * @param {Element} block
  * @param {{ content: Element|null, ctas: Element|null }} cells the hero's authored cells
  * @param {Element[]} ctaRows the CTA items
  * @param {string} hint the editor's placeholder text for empty CTA items
  */
 async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
-  // the authored Content type, Published date and Reading time: only where the page metadata
-  // (the metadata sheet) has no value
-  const meta = mergeMeta(getPageMetadata(), readAuthoredMeta(takeMetaParts(cells.content)));
-  const [t, tags] = await Promise.all([getPlaceholders(), resolveTags(meta.tags)]);
+  // the authored meta fields leave the content cell either way (they never become description)
+  const authored = readAuthoredMeta(takeMetaParts(cells.content));
+  const page = getPageMetadata();
+  const fromSheet = block.classList.contains(BLOCK_METADATA);
+  const meta = fromSheet ? page : {
+    title: page.title,
+    contentType: authored.contentType,
+    publishDate: authored.publishDate,
+    readingTime: authored.readingTime,
+  };
+  const [t, tags] = await Promise.all([
+    getPlaceholders(), fromSheet ? resolveTags(page.tags) : [],
+  ]);
   const content = buildContent(cells.content);
   const title = content.querySelector('.hero-title');
   title?.classList.replace('hero-title', `${ARTICLE}-title`);
