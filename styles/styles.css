@@ -859,6 +859,72 @@ button.button.tertiary:focus-visible {
 }
 
 /*
+ * outline: the design's pill outline CTA (Outline in the block dialogs): at least 180px wide
+ * (longer labels grow it) and 50px high, 12px / 8px padding, transparent with a 1px #303030
+ * border, a 14px medium label (line height 100%, 0.01em), no trailing arrow; hover and focus
+ * fill it #0c0c0d with white text and icon; the focus ring #4673db, 2px, offset 2px; disabled at
+ * 40%. Inside the dark backgrounds it is white (border and text) and turns white on hover.
+ */
+a.button.outline,
+button.button.outline {
+  min-width: 11.25rem; /* 180px */
+  min-height: var(--button-height); /* 50px, the touch target */
+  padding: var(--space-300) var(--space-200);
+  gap: var(--space-200);
+  border-color: var(--slate-900);
+  background-color: transparent;
+  color: var(--black-1000);
+  line-height: 1;
+  letter-spacing: calc(0.01 * var(--button-font-size));
+}
+
+a.button.outline::after,
+button.button.outline::after {
+  display: none;
+}
+
+a.button.outline:hover,
+a.button.outline:focus-visible,
+button.button.outline:hover,
+button.button.outline:focus-visible {
+  border-color: var(--black-1000);
+  background-color: var(--black-1000);
+  color: var(--white-1000);
+}
+
+a.button.outline:focus-visible,
+button.button.outline:focus-visible {
+  outline: var(--border-width-200) solid var(--brand-500);
+  outline-offset: var(--border-width-200);
+}
+
+a.button.outline[aria-disabled="true"],
+button.button.outline:disabled {
+  opacity: 0.4;
+}
+
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.outline:not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *) {
+  border-color: var(--white-1000);
+  color: var(--white-1000);
+}
+
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.outline:is(:hover, :focus-visible):not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *) {
+  border-color: var(--white-1000);
+  background-color: var(--white-1000);
+  color: var(--black-1000);
+}
+
+/* the leading icon of a button (decorators/button-decorator.js leadingIcon): 16px, decorative,
+   tinted with the text colour, before the label */
+:is(a:any-link, button).button .button-leading-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentcolor;
+  mask: var(--leading-icon-url) center / contain no-repeat;
+}
+
+/*
  * icon buttons: icon-only, the icon a mask that follows the text colour. Secondary is the design's
  * carousel arrow: a white circle with a brand outline and icon (fixed brand 400, so it reads the
  * same inside the dark backgrounds), the subtle brand tint on hover; disabled at 35% opacity.
