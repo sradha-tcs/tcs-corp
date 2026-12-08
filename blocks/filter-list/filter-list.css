@@ -12,6 +12,9 @@
   --filter-list-width: 25.125rem;
   --filter-list-pill-selected: #edf3fa;
 
+  /* the title (Figma): 28px on mobile (the h2 size), 40px from 600px (the desktop h2 size) */
+  --filter-list-title-size: var(--heading-font-size-xl);
+
   display: flex;
   flex-direction: column;
   gap: var(--space-1000);
@@ -39,10 +42,10 @@ main > .section > div:has(> .filter-list) {
 .filter-list .filter-list-title {
   margin: 0;
   color: var(--color-text-default);
-  font-size: var(--display-font-size-2);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--display-line-height);
-  letter-spacing: calc(-0.02 * var(--display-font-size-2));
+  font-size: var(--filter-list-title-size);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.2;
+  letter-spacing: calc(-0.02 * var(--filter-list-title-size));
 }
 
 .filter-list .filter-list-description {
@@ -734,6 +737,7 @@ main > .section > div:has(> .filter-list) {
 @media (width >= 600px) {
   .filter-list {
     --filter-list-width: 64rem;
+    --filter-list-title-size: 2.5rem;
 
     padding-inline: var(--space-600);
   }
@@ -836,11 +840,6 @@ main > .section > div:has(> .filter-list) {
 
   .filter-list.card-featured:not(.layout-list) {
     --filter-list-columns: 2;
-  }
-
-  .filter-list .filter-list-title {
-    font-size: var(--display-font-size-1);
-    letter-spacing: calc(-0.02 * var(--display-font-size-1));
   }
 
   .filter-list .filter-list-card-content {
