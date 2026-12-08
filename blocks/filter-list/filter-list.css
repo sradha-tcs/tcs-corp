@@ -12,6 +12,9 @@
   --filter-list-report: linear-gradient(160deg, var(--brand-200) 0%, var(--color-bg-default) 70%);
   --filter-list-columns: 1;
 
+  /* H2 (style guide): 28px on mobile (--heading-font-size-xl), 40px from 641px */
+  --filter-list-h2-size: var(--heading-font-size-xl);
+
   display: flex;
   flex-direction: column;
   gap: var(--collection-section-item-gap);
@@ -37,10 +40,10 @@
 .filter-list .filter-list-title {
   margin: 0;
   color: var(--color-text-default);
-  font-size: var(--display-font-size-2);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--display-line-height);
-  letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
+  font-size: var(--filter-list-h2-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--filter-list-h2-size));
 }
 
 .filter-list .filter-list-description {
@@ -311,7 +314,7 @@
   transition: transform 0.3s;
 }
 
-/* tags and reading time: uppercase grey, separated by bars */
+/* tags and reading time: uppercase grey, separated by bars; Label weight 400 (style guide) */
 .filter-list :is(.filter-list-card-tags, .filter-list-card-meta) {
   display: flex;
   flex-wrap: wrap;
@@ -319,7 +322,7 @@
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--label-font-size);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   line-height: var(--label-line-height);
 }
 
@@ -343,13 +346,15 @@
   color: var(--color-text-default);
 }
 
+/* content card titles (every card but the spotlights): 18px on mobile, 20px from 641px
+   (--heading-font-size-s), weight 600 at every width */
 .filter-list .filter-list-card-title {
   margin: 0;
   color: var(--color-text-default);
-  font-size: var(--heading-font-size-l);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--heading-line-height-l);
-  letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
+  font-size: var(--heading-font-size-s);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--heading-line-height-s);
+  letter-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
 }
 
 .filter-list .filter-list-card-description {
@@ -403,10 +408,6 @@
   background: var(--filter-list-report);
 }
 
-.filter-list :is(.filter-list-card-report, .filter-list-card-dark, .filter-list-card-large) .filter-list-card-title {
-  font-weight: var(--font-weight-semibold);
-}
-
 .filter-list .filter-list-card-dark {
   background: var(--filter-list-dark);
   color: var(--color-text-on-neutral);
@@ -433,11 +434,6 @@
   padding: var(--space-600);
   border: var(--border-width-100) solid var(--color-border-default);
   border-radius: var(--radius-image);
-}
-
-.filter-list .filter-list-card-compact .filter-list-card-title {
-  font-size: var(--heading-font-size-m);
-  letter-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
 }
 
 /*
@@ -490,6 +486,14 @@
   font-weight: var(--font-weight-semibold);
   line-height: var(--display-line-height);
   letter-spacing: calc(var(--display-letter-spacing-3) * var(--display-font-size-3));
+}
+
+/* the hero's title: H2 (style guide), weight 400 */
+.filter-list .filter-list-card-hero .filter-list-card-title {
+  font-size: var(--filter-list-h2-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--filter-list-h2-size));
 }
 
 .filter-list .filter-list-card-spotlight .filter-list-card-description {
@@ -713,6 +717,10 @@
 }
 
 @media (width > 640px) {
+  .filter-list {
+    --filter-list-h2-size: 2.5rem;
+  }
+
   .filter-list .filter-list-toolbar {
     flex-wrap: nowrap;
     column-gap: var(--space-400);
@@ -799,15 +807,10 @@
   }
 
   /* tablet (Figma, from 768px; two a row below, where four would be too narrow): 4 cards a row
-     for Default, Compact and Mixed, with a smaller title and panel padding for the narrow cards
+     for Default, Compact and Mixed, with smaller panel padding for the narrow cards
      (the desktop sizes from 1024px) */
   .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) {
     --filter-list-columns: 4;
-  }
-
-  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-standard, .filter-list-card-compact, .filter-list-card-report, .filter-list-card-dark) .filter-list-card-title {
-    font-size: var(--heading-font-size-s);
-    letter-spacing: calc(-0.015 * var(--heading-font-size-s));
   }
 
   .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-report, .filter-list-card-dark, .filter-list-card-compact) {
@@ -816,11 +819,6 @@
 
   .filter-list.card-featured:not(.layout-list) {
     --filter-list-columns: 2;
-  }
-
-  .filter-list .filter-list-title {
-    font-size: var(--display-font-size-1);
-    letter-spacing: calc(var(--display-letter-spacing-1) * var(--display-font-size-1));
   }
 
   .filter-list .filter-list-toggle.button.icon-button {
@@ -843,16 +841,6 @@
 
   .filter-list .filter-list-card-hero {
     min-height: 35rem;
-  }
-
-  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-standard, .filter-list-card-report, .filter-list-card-dark) .filter-list-card-title {
-    font-size: var(--heading-font-size-l);
-    letter-spacing: calc(-0.02 * var(--heading-font-size-l));
-  }
-
-  .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) .filter-list-card-compact .filter-list-card-title {
-    font-size: var(--heading-font-size-m);
-    letter-spacing: calc(-0.015 * var(--heading-font-size-m));
   }
 
   .filter-list:is(.card-default, .card-compact, .card-mixed):not(.layout-list) :is(.filter-list-card-report, .filter-list-card-dark) {
