@@ -19,7 +19,7 @@ Rich text with the built-in Text component's toolbar and output, plus a text siz
 
 **Inherited from the built-in Text.** The rich text field (same name and type) with the same toolbar as the Text component (its template names the Text's `richtext` filter: formats, headings, lists, links, images, superscript / subscript), rendered as the same paragraphs, headings, lists and links with the site's styles; authored buttons (bold / italic links on their own line) become buttons as in a Text (`scripts.js` `decorateButtons` runs over the page before the blocks); in-place editing of the rich text (`fromCell` keeps the editor instrumentation).
 
-**Added (custom features).** **Text size** (Regular, Large: the lead size `--body-font-size-l`, Small: `--body-font-size-s`); **Alignment** (left, center, right); **Maximum width** (75 / 66 / 50% from 768px); **Columns** (two columns from 768px); the Additional tab.
+**Added (custom features).** **Text size** (Regular, Large: the lead size `--body-font-size-l`, Small: `--body-font-size-s`); **Alignment** (left, center, right); **Maximum width** (75 / 66 / 50% from 768px); **Columns** (two columns from 768px); **Second Text** (`textSecondary`, optional rich text that continues the Text's last paragraph on the same line) with its **Second Text Color** (Default `second-text-default`: #0C0C0D, the text colour; Gray `second-text-gray`: #767676, the default for new blocks); the Additional tab.
 
 **Templates / page types.** Any page type.
 
@@ -50,6 +50,7 @@ The Content tab of the Text Block properties in Universal Editor, with the field
 
 Annotations:
 A = Text
+B = Second Text
 ```
 
 ```text
@@ -62,10 +63,11 @@ Purpose:
 The Style tab of the Text Block properties in Universal Editor, with the fields of the table "Style tab — Text Block" in Authorable Fields below.
 
 Annotations:
-A = Text size
-B = Alignment
-C = Maximum width
-D = Columns
+A = Second Text Color
+B = Text size
+C = Alignment
+D = Maximum width
+E = Columns
 ```
 
 ```text
@@ -111,11 +113,13 @@ Model `text-block`; template name "Text Block" (the block class AEM renders); ke
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Text | `text` | richtext | No | "" | — | — | — |
+| Second Text | `textSecondary` | richtext | No | "" | — | Optional: continues the Text's last paragraph on the same line, in the Second Text Color (Style tab). | — |
 
 #### Style tab — Text Block
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Second Text Color | `classes_secondtextcolor` | select | No | `second-text-gray` | Default (`second-text-default`), Gray (`second-text-gray`) | Color applied only to the Second Text field. Delivered as a block class. | — |
 | Text size | `classes_textsize` | select | No | "" | Regular (""), Large (`size-large`), Small (`size-small`) | Large: the lead text size; Small: the small body size. Delivered as a block class. | — |
 | Alignment | `classes_textalign` | select | No | "" | Left (""), Center (`align-center`), Right (`align-right`) | Alignment of the text. Delivered as a block class. | — |
 | Maximum width | `classes_textwidth` | select | No | "" | Full width (""), 75% (`width-75`), 66% (`width-66`), 50% (`width-50`) | Limits the line length (from 768px; full width on smaller screens). Delivered as a block class. | — |
@@ -175,6 +179,7 @@ Open the **Style** tab of the dialog. Screenshot: Not recorded.
 - **Alignment:** Center (`align-center`), Right (`align-right`).
 - **Maximum width:** 75% / 66% / 50% (`width-75`, `width-66`, `width-50`) from 768px, centred or right-aligned with the Alignment.
 - **Columns:** Two columns (`columns-2`) from 768px; headings stay with the text after them, list items and buttons aren't split.
+- **Second Text:** the Text's last paragraph and the Second Text's first run on as one line, joined by a space; Second Text Color Default (`second-text-default`, `--color-text-default` #0C0C0D, white on Dark, Dark Green and Navy backgrounds) or Gray (`second-text-gray`, `--slate-600` #767676, 4.5:1 on white; the light secondary text colour on Dark, Dark Green and Navy backgrounds); a block saved before the option had a value has neither class and takes the text colour, as Default. Without a Second Text the block renders as before.
 
 ## Complete Authoring Example
 
@@ -223,11 +228,11 @@ blocks/text-block/
 
 <!-- END GENERATED: files -->
 
-- **JavaScript (`text-block.js`):** `readTextBlock` reads the rich text row (`readProperties`, `textOf`); `fromCell` moves it into `div.text-block-content` with its instrumentation. Without text: an empty block, and in the editor a hint (placeholder `textBlockEmpty`).
-- **CSS (`text-block.css`):** Text size, Alignment, Maximum width and Columns (from 768px) and the editor hint; the text itself keeps styles/styles.css.
+- **JavaScript (`text-block.js`):** `readTextBlock` reads the rich text rows `text` and `textSecondary` (`readProperties`: the row name arrives as `textsecondary`; each null without content); `fromCell` moves the Text into `div.text-block-content` with its instrumentation, or, with a Second Text, both into `div.primary-text` and `div.second-text` inside it, joined by a space. Without either text: an empty block, and in the editor a hint (placeholder `textBlockEmpty`).
+- **CSS (`text-block.css`):** Text size, Alignment, Maximum width and Columns (from 768px), the Second Text (`display: contents` wrappers, the joined paragraphs inline) and its colour, and the editor hint; the text itself keeps styles/styles.css.
 - **Input DOM (what AEM delivers):** `<div class="text-block size-large width-66 align-center"><div><div>text</div><div><p>…</p><ul>…</ul></div></div></div>`.
 - **Rendered DOM:** `<div class="text-block …"><div class="text-block-content"><p>…</p><ul>…</ul><p class="button-wrapper"><a class="button primary">…</a></p></div></div>`.
-- **Model (`_text-block.json`):** Content: the built-in Text's rich text `text`; Style: `classes_textsize`, `classes_textalign`, `classes_textwidth`, `classes_textcolumns`; Additional (shared). The definition's template names the Text component's `richtext` filter (its RTE toolbar).
+- **Model (`_text-block.json`):** Content: the built-in Text's rich text `text` and the Second Text `textSecondary` (not `second_text`: an underscore name is a grouped field, which key-value blocks don't deliver); Style: `classes_secondtextcolor`, `classes_textsize`, `classes_textalign`, `classes_textwidth`, `classes_textcolumns`; Additional (shared). The definition's template names the Text component's `richtext` filter (its RTE toolbar).
 - **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Text with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (none), and offered next to the built-in in the `section`, `columns-container` and `tabs` filters.
 
 ## Extending the Block
@@ -290,5 +295,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| 7 December 2026 | Second Text (`textSecondary`) and Second Text Color (`classes_secondtextcolor`: Default / Gray): an optional second rich text continuing the Text's last paragraph on the same line | — |
 | — | Design system V4 alignment on merge (KB-D-087, KB-D-088): in a Full Width section the block takes the page gutter (`--page-gutter`, 14 / 64 / 100px), its Maximum width and Columns from 768px (was 900px) | feature/design-system-v4 | 1 December 2026 |
 | 30 November 2026 | Created as a proxy of the built-in Text | KB-D-084 |
