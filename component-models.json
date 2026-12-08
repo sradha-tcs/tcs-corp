@@ -14048,7 +14048,7 @@
         "valueType": "boolean",
         "name": "classes_iconanimation",
         "label": "Enable icon animation",
-        "description": "The Icon image becomes the six faces of a 3D cube that turns continuously (the design prototype's motion: a full turn about every 14 seconds, with a slow tilt and wobble); only its front edges show. Use a square image, e.g. a square outline. Off: the icon stays flat and still. Without an Icon, the toggle shows the default wireframe cube. Not in the editor's edit mode, and never for visitors who reduce motion.",
+        "description": "The icon spins continuously: tilted 35°, it turns 360° around its vertical axis, one turn every 14 seconds. Off: the icon stays still. Without an Icon, the toggle shows the default wireframe cube. Not in the editor's edit mode, and never for visitors who reduce motion.",
         "value": false,
         "condition": {
           "and": [
