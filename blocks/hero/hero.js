@@ -114,7 +114,10 @@ const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
 const TITLE_FONT = /^title-(desktop|tablet|mobile)-h\d$/;
 // Enable icon animation without an authored Icon: the default icon, a wireframe cube (decorative)
 const ICON_ANIMATION = 'iconanimation';
-const DEFAULT_ICON = 'hero-cube.svg';
+const DEFAULT_ICON = 'hero-cube-face.svg';
+// the 3D cube of Enable icon animation: its rotation wrappers (outer to inner) and faces
+const CUBE_AXES = ['tilt', 'spin', 'wobble'];
+const CUBE_FACES = ['front', 'back', 'right', 'left', 'top', 'bottom'];
 // Icon color values (the colours are in hero.css)
 const ICON_COLORS = ['icon-black', 'icon-white', 'icon-blue', 'icon-pale-blue'];
 
@@ -244,9 +247,10 @@ function buildContent(cell) {
 }
 
 /**
- * The default icon: a Hero with Enable icon animation and no authored Icon gets the wireframe
- * cube of icons/hero-cube.svg (decorative: empty alt), as the first part of its content, so it
- * takes the icon's styles, Icon color and animation. Other heroes without an Icon stay without.
+ * The default icon: a Hero with Enable icon animation and no authored Icon gets the square outline
+ * of icons/hero-cube-face.svg (decorative: empty alt) as its icon, the faces of the wireframe cube
+ * (buildIconCube), in the title's colour unless an Icon color is chosen. Other heroes without an
+ * Icon stay without.
  * @param {Element} block
  * @param {Element} content the .hero-content
  */
@@ -263,6 +267,52 @@ function addDefaultIcon(block, content) {
   icon.className = 'hero-icon hero-icon-default';
   icon.append(picture);
   content.prepend(icon);
+}
+
+/**
+ * Enable icon animation: the authored icon image (or the default face) becomes the six faces of
+ * a CSS 3D cube that turns with the design prototype's motion (hero.css): no geometry in
+ * JavaScript, only the elements: span.hero-icon-cube > .hero-icon-tilt > .hero-icon-spin >
+ * .hero-icon-wobble > 6 span.hero-icon-face. Each face shows the image (--hero-icon-src), drawn in
+ * the Icon color (or, for the default face, the title's colour) when there is one
+ * (hero-icon-cube-tinted). The cube is an image with the icon's alt text, or hidden from
+ * assistive technology when the icon is decorative; it takes the icon's editor instrumentation.
+ * @param {Element} block
+ * @param {Element} content the .hero-content
+ */
+function buildIconCube(block, content) {
+  if (!block.classList.contains(ICON_ANIMATION)) return;
+  const icon = content.querySelector('.hero-icon');
+  const picture = icon?.querySelector('picture');
+  const img = icon?.querySelector('img');
+  if (!img?.getAttribute('src')) return;
+  const cube = document.createElement('span');
+  cube.className = 'hero-icon-cube';
+  const alt = img.alt.trim();
+  if (alt) {
+    cube.setAttribute('role', 'img');
+    cube.setAttribute('aria-label', alt);
+  } else {
+    cube.setAttribute('aria-hidden', 'true');
+  }
+  const inner = CUBE_AXES.reduce((parent, axis) => {
+    const wrapper = document.createElement('span');
+    wrapper.className = `hero-icon-${axis}`;
+    parent.append(wrapper);
+    return wrapper;
+  }, cube);
+  inner.append(...CUBE_FACES.map((face) => {
+    const el = document.createElement('span');
+    el.className = `hero-icon-face hero-icon-face-${face}`;
+    return el;
+  }));
+  [picture, img].filter(Boolean).forEach((el) => moveInstrumentation(el, cube));
+  const colored = ICON_COLORS.some((color) => block.classList.contains(color))
+    || icon.classList.contains('hero-icon-default');
+  icon.style.setProperty('--hero-icon-src', `url("${img.src.replace(/["\\]/g, '\\$&')}")`);
+  icon.classList.add('hero-icon-cubed');
+  icon.classList.toggle('hero-icon-cube-tinted', colored);
+  icon.replaceChildren(cube);
 }
 
 /**
@@ -554,7 +604,10 @@ export default async function decorate(block) {
   if (contentType) content.prepend(contentType);
   const ctas = titleOnly ? null : buildCtas(cells.ctas, ctaRows, hint);
   if (ctas) content.append(ctas);
-  if (!titleOnly) addDefaultIcon(block, content);
+  if (!titleOnly) {
+    addDefaultIcon(block, content);
+    buildIconCube(block, content);
+  }
   tintIcon(block, content);
   // keep Universal Editor instrumentation of the authored cells
   if (media) moveInstrumentation(cells.media, media);
