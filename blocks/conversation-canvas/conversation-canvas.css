@@ -434,7 +434,9 @@
   outline: none;
 }
 
-/* the prompts rotate in the placeholder (conversation-canvas.js, every 3s: the animation's length) */
+/* the prompts rotate in the placeholder (conversation-canvas.js, every 2.8s): the prompt slides
+   up and out (prompt-out, 300ms, its full height: the field clips it), the text changes, the next
+   prompt slides up in from below (prompt-in); one animation, so the text never changes in view */
 .conversation-canvas .conversation-canvas-search-form input::placeholder {
   display: inline-block;
   color: var(--black-1000);
@@ -444,30 +446,33 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  animation: placeholder-slide-up 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.conversation-canvas .conversation-canvas-search-form input.conversation-canvas-prompt-out::placeholder {
+  animation: conversation-canvas-prompt-out 0.3s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+.conversation-canvas .conversation-canvas-search-form input.conversation-canvas-prompt-in::placeholder {
+  animation: conversation-canvas-prompt-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* still while the visitor is in the field or has typed */
-.conversation-canvas .conversation-canvas-search-form input:focus::placeholder,
-.conversation-canvas .conversation-canvas-search-form input:not(:placeholder-shown)::placeholder {
+.conversation-canvas .conversation-canvas-search-form input:is(:focus, :not(:placeholder-shown))::placeholder {
   animation: none;
-  transform: translateY(0);
+  transform: none;
   opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
 }
 
-@keyframes placeholder-slide-up {
-  0% {
-    transform: translateY(100%);
+@keyframes conversation-canvas-prompt-out {
+  to {
+    transform: translateY(-100%);
     opacity: 0;
   }
+}
 
-  15%, 85% {
-    transform: translateY(0);
-    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
-  }
-
-  100% {
-    transform: translateY(-100%);
+@keyframes conversation-canvas-prompt-in {
+  from {
+    transform: translateY(100%);
     opacity: 0;
   }
 }

@@ -445,8 +445,11 @@ function buildMenuToggle(controls, label = t('menu', 'Menu')) {
 // the rotating prompt (design FloatingPromptBar: a new prompt every 2.8s, rising 8px into place
 // in 0.35s); the rotation waits while the page scrolls (one listener for every Canvas)
 const PROMPT_INTERVAL = 2800;
-const PROMPT_IN = [{ opacity: 0, translate: '0 0.5rem' }, { opacity: 1, translate: '0 0' }];
-const PROMPT_IN_TIMING = { duration: 350, easing: 'ease' };
+// a prompt slides up and out (conversation-canvas.css prompt-out, 300ms), then the next one
+// slides up in (prompt-in): one animation, driven here, so the text changes while it is hidden
+const PROMPT_OUT_CLASS = 'conversation-canvas-prompt-out';
+const PROMPT_IN_CLASS = 'conversation-canvas-prompt-in';
+const PROMPT_OUT_DURATION = 300;
 let pageScrolling = false;
 let scrollWatched = false;
 let scrollTimer;
@@ -505,16 +508,25 @@ function buildSearchForm(config, id) {
 
   // the prompt rotates in the placeholder only (the label, the field's name, stays the same so
   // screen readers don't announce a new name every few seconds), every 2.8s as the design's
-  // prompt bar, each new prompt fading and rising in; none for reduced motion (WCAG 2.2.2), in a
-  // background tab, while the page scrolls or while the visitor uses the field
+  // prompt bar: the prompt slides up and out, the next slides up in (the text changes while
+  // neither shows); none for reduced motion (WCAG 2.2.2), in a background tab, while the page
+  // scrolls or while the visitor uses the field
   if (!prefersReducedMotion() && placeholders.length > 1) {
     watchScrolling();
+    const inUse = () => input.value.trim() || document.activeElement === input;
+    input.classList.add(PROMPT_IN_CLASS);
     setInterval(() => {
-      if (document.hidden || pageScrolling || input.value.trim()
-        || document.activeElement === input) return;
-      placeholderIndex = (placeholderIndex + 1) % placeholders.length;
-      input.placeholder = placeholders[placeholderIndex];
-      input.animate?.(PROMPT_IN, PROMPT_IN_TIMING);
+      if (document.hidden || pageScrolling || inUse()) return;
+      input.classList.remove(PROMPT_IN_CLASS);
+      input.classList.add(PROMPT_OUT_CLASS);
+      setTimeout(() => {
+        placeholderIndex = (placeholderIndex + 1) % placeholders.length;
+        input.classList.remove(PROMPT_OUT_CLASS);
+        // in the field meanwhile: its own prompt stays; leaving it shows this one (blur)
+        if (inUse()) return;
+        input.placeholder = placeholders[placeholderIndex];
+        input.classList.add(PROMPT_IN_CLASS);
+      }, PROMPT_OUT_DURATION);
     }, PROMPT_INTERVAL);
   }
 
