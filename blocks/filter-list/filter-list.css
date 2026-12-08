@@ -549,6 +549,20 @@
   text-decoration: underline;
 }
 
+/* content card titles (not the spotlights): a 3px underline and the brand text colour on hover,
+   faded in over 0.2s (the underline is there but transparent until then) */
+.filter-list .filter-list-card:not(.filter-list-card-spotlight) .filter-list-card-title .filter-list-card-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.1875rem;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.filter-list .filter-list-card:not(.filter-list-card-spotlight) .filter-list-card-title .filter-list-card-link:hover {
+  color: var(--color-text-brand);
+  text-decoration-color: currentcolor;
+}
+
 .filter-list .filter-list-card:hover .filter-list-card-media img {
   transform: scale(1.04);
 }
@@ -705,7 +719,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .filter-list .filter-list-card-media :is(picture, img) {
+  .filter-list .filter-list-card-media :is(picture, img),
+  .filter-list .filter-list-card:not(.filter-list-card-spotlight) .filter-list-card-title .filter-list-card-link {
     transition: none;
   }
 }
