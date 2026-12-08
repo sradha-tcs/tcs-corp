@@ -218,11 +218,6 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   mask-image: url('../../icons/arrow-right-circle.svg');
 }
 
-/* already diagonal / round: no turn on hover */
-.table-list .table-list-arrow:is(.arrow-up-right, .arrow-circle) {
-  --table-list-arrow-hover-rotation: 0deg;
-}
-
 .table-list a.table-list-arrow::after {
   content: '';
   position: absolute;
@@ -265,7 +260,6 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   --table-list-item-gap: var(--space-1000);
   --table-list-divider: var(--border-width-200) solid var(--color-border);
   --table-list-arrow-size: var(--icon-size-m);
-  --table-list-number-color: var(--slate-600); /* see the numbers below */
 
   color: var(--grey-900);
 }
@@ -284,22 +278,8 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   gap: var(--space-400);
 }
 
-/*
- * the numbers take the title's size (18 / 22px below 1024px), which needs 4.5:1: #767676 on
- * white (#949494 gives 3:1) and #5a5a5a on the grey background; from 1024px (24px, large text)
- * the design's #949494 (3:1); dark backgrounds keep #949494
- */
-.table-list.products.background-grey {
-  --table-list-number-color: var(--slate-700);
-}
-
-.table-list.products:is(.background-black, .background-dark-green, .background-navy),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .table-list.products:not(.background-white, .background-grey) {
-  --table-list-number-color: var(--slate-500);
-}
-
 .table-list.products .table-list-number {
-  color: var(--table-list-number-color);
+  color: var(--slate-500);
 }
 
 .table-list.products .table-list-trademark {
@@ -715,11 +695,9 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
     gap: var(--table-list-solutions-title-gap-desktop);
   }
 
-  /* the numbers are 24px (large text) from here: the design's #949494 on white (3:1) */
   .table-list.products {
     --table-list-item-gap: var(--space-1000);
     --table-list-arrow-size: var(--icon-size-l);
-    --table-list-number-color: var(--slate-500);
   }
 
   .table-list.products .table-list-item {
