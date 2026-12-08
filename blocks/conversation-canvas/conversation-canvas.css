@@ -236,15 +236,20 @@
   letter-spacing: -0.0438rem;
 }
 
-/* the default title (Figma): two lines, its size per device in section 12 */
+/* the default title: the global Display 1 style (styles/styles.css: 52px, 80px from 641px, 96px
+   from 1024px, regular, line height 1.1), on two balanced lines ("Let's build the" / "future
+   together"): its width per device in section 12 is wide enough for the second line and too
+   narrow for "Let's build the future" (mobile 354px, tablet 580px, desktop 984px) */
 .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
   box-sizing: border-box;
   color: var(--palette-neutral-100);
-  font-family: var(--body-font-family);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  font-family: var(--heading-font-family);
+  font-size: var(--display-1-size);
+  font-weight: var(--display-1-weight);
+  line-height: var(--display-line-height);
+  letter-spacing: var(--display-1-spacing);
   text-align: center;
+  text-wrap: balance;
 }
 
 .conversation-canvas .conversation-canvas-text {
@@ -442,8 +447,13 @@
   animation: placeholder-slide-up 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* still while the visitor is in the field or has typed */
-.conversation-canvas .conversation-canvas-search-form input:focus::placeholder,
+/* in the field its own prompt (Type your question...) slides up into place once, as each rotating
+   prompt does (placeholder-slide-up's 0-15%: 0.45s, the same easing), and stays: on entering the
+   field and on clearing what was typed; still while the visitor has typed */
+.conversation-canvas .conversation-canvas-search-form input:focus::placeholder {
+  animation: placeholder-slide-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .conversation-canvas .conversation-canvas-search-form input:not(:placeholder-shown)::placeholder {
   animation: none;
   transform: translateY(0);
@@ -464,6 +474,18 @@
   100% {
     transform: translateY(-100%);
     opacity: 0;
+  }
+}
+
+@keyframes placeholder-slide-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   }
 }
 
@@ -1647,10 +1669,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
     width: 22.125rem;
     max-width: 100%;
-    height: 6.625rem;
-    max-height: 6.625rem;
     margin: 0;
-    font-size: 2.75rem;
   }
 
   .conversation-canvas .conversation-canvas-search {
@@ -1726,9 +1745,28 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     max-width: 42.1875rem;
   }
 
+  /* the bar on tablet and desktop (Figma 1440): 37.5rem x 4.5rem (at most the gutters' room), the
+     field 28.9375rem in the light weight; the mic, the submit button and their icons at their
+     base sizes (2.25rem, the icons 1rem) */
+  .conversation-canvas .conversation-canvas-search-form {
+    width: auto;
+    max-width: 37.4375rem;
+    height: auto;
+    min-height: 4.5rem;
+  }
+
+  .conversation-canvas .conversation-canvas-search-form input {
+    flex: 0 0 28.9375rem;
+    width: 100%;
+    max-width: 28.9375rem;
+    font-weight: var(--font-weight-light);
+  }
+
   /* the bar's width through the journey (not the Primary dock): the field takes the room the
      icons leave */
   .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
+    flex: 0 1 auto;
+    width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
     max-width: none;
   }
 
@@ -1740,7 +1778,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* tablet: no menu toggle; the bar is as wide docked as floating (no shrinking) */
+/* tablet: no menu toggle; the bar is as wide docked as floating (no shrinking); the bar itself as
+   on desktop (tablet and desktop, above) */
 @media (640px < width < 1024px) {
   .conversation-canvas .conversation-canvas-menu-toggle {
     display: none !important;
@@ -1759,37 +1798,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
     width: 100%;
     max-width: 36.25rem;
-    height: 9.625rem;
-    max-height: 9.625rem;
     margin: 0 auto;
-    font-size: 4rem;
-  }
-
-  .conversation-canvas .conversation-canvas-search-form {
-    width: 42.1875rem;
-  }
-
-  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
-    width: min(42.1875rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
-  }
-
-  .conversation-canvas .conversation-canvas-search-form input {
-    flex: 0 0 33.6875rem;
-    width: 33.6875rem !important;
-    padding-left: 0.75rem;
-    line-height: 1.375rem;
-    letter-spacing: -0.005em;
-  }
-
-  .conversation-canvas .conversation-canvas-audio img,
-  .conversation-canvas .conversation-canvas-audio-default::before {
-    width: 1.5025rem;
-    height: 1.5025rem;
-  }
-
-  .conversation-canvas .conversation-canvas-search-form button[type='submit']::after {
-    width: 1.25rem;
-    height: 1.25rem;
   }
 
   /* the fifth quick action on a line of its own, centred */
@@ -1856,9 +1865,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* desktop: wide where the bar is docked (at the hero or page header and the footer), a bit
-   narrower while it floats, full width again while the visitor is in it; the width eases with
-   the hand-over */
+/* desktop: the bar a bit narrower while it floats, full width again while the visitor is in it
+   (tablet and desktop share its docked size, above); the width eases with the hand-over */
 @media (width >= 1024px) {
   .conversation-canvas .conversation-canvas-content {
     gap: 5rem;
@@ -1878,10 +1886,9 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   /* two lines: "Let's build the" / "future together" */
   .conversation-canvas:not(.conversation-canvas-title-bigger, .conversation-canvas-title-medium) h2.conversation-canvas-title {
     width: 100%;
-    max-width: 80rem;
+    max-width: 61.5rem;
     min-height: 14.375rem;
     margin: 0 auto;
-    font-size: 6rem;
   }
 
   .conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {
@@ -1900,31 +1907,12 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     height: 1rem;
   }
 
-  .conversation-canvas .conversation-canvas-search-form {
-    width: auto;
-    max-width: 37.4375rem;
-    height: auto;
-    min-height: 4.5rem;
-  }
-
-  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
-    flex: 0 1 auto;
-    width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
-  }
-
   .conversation-canvas:not(.primary) .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form {
     width: min(33.75rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
   }
 
   .conversation-canvas:not(.primary) .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form:focus-within {
     width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
-  }
-
-  .conversation-canvas .conversation-canvas-search-form input {
-    flex: 0 0 28.9375rem;
-    width: 100%;
-    max-width: 28.9375rem;
-    font-weight: var(--font-weight-light);
   }
 
   .conversation-canvas .conversation-canvas-buttons {
@@ -1964,7 +1952,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 
   .conversation-canvas .conversation-canvas-search.conversation-canvas-floating,
-  .conversation-canvas .conversation-canvas-search-form input::placeholder {
+  .conversation-canvas .conversation-canvas-search-form input::placeholder,
+  .conversation-canvas .conversation-canvas-search-form input:focus::placeholder {
     animation: none;
   }
 

@@ -4,7 +4,10 @@
  */
 
 export const BUTTON_VIEWS = ['button', 'icon', 'link'];
-export const BUTTON_TYPES = ['primary', 'secondary', 'tertiary'];
+// outline: the design's pill outline CTA (transparent, 1px border, no trailing arrow)
+export const BUTTON_TYPES = ['primary', 'secondary', 'tertiary', 'outline'];
+// leading icons (decorateButton leadingIcon): drawn from /icons/<name>.svg, before the label
+export const BUTTON_LEADING_ICONS = ['mail'];
 export const BUTTON_ALIGNMENTS = ['left', 'center', 'right'];
 
 /**

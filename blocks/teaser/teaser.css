@@ -98,11 +98,13 @@
     gap: var(--space-200) var(--space-1000);
   }
 
+  /* every 12px text of the Teaser is the global Label style (styles.css --label-*): 12px, weight
+     400, letter-spacing 0.12px, line height 16.8px, at every width */
   .teaser :is(.teaser-date, .teaser-reading-time) {
     margin: 0;
     color: var(--teaser-title-color);
     font-size: var(--label-font-size);
-    font-weight: var(--font-weight-light);
+    font-weight: var(--label-weight);
     line-height: var(--label-line-height);
     letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   }
@@ -130,6 +132,9 @@
     margin: var(--space-100) 0 0;
     color: var(--teaser-meta-color);
     font-size: var(--label-font-size);
+    font-weight: var(--label-weight);
+    line-height: var(--label-line-height);
+    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
     white-space: nowrap;
   }
 
@@ -157,20 +162,21 @@
     flex-direction: column;
     gap: 0.125rem;
     color: var(--teaser-title-color);
-    font-size: var(--body-font-size-s);
-    line-height: var(--body-small-line-height);
+    font-size: var(--label-font-size); /* the global Label style at every width */
+    font-weight: var(--label-weight);
+    line-height: var(--label-line-height);
+    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   }
 
   .teaser :is(.teaser-author-name, .teaser-author-designation) {
     margin: 0;
   }
 
-  .teaser .teaser-author-name {
-    font-weight: var(--font-weight-light);
-  }
-
-  .teaser .teaser-author-designation {
-    font-weight: var(--font-weight-medium);
+  /* Author designation size 14px (authorDesignationSize): 14px / 19.6px at every width (Body) */
+  .teaser.designation-size-14 .teaser-author-designation {
+    font-size: var(--body-font-size-m);
+    line-height: var(--body-line-height);
+    letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
   }
 
   .teaser .teaser-body {
@@ -259,15 +265,15 @@
     gap: var(--space-800);
   }
 
-  /* the eyebrow: 14px at every width (Body small, regular) in the brand colour; Eyebrow Font
-     size 12px (the design's Label) and the styles below win */
+  /* the eyebrow: 14px / 22.4px at every width (Body Small, regular) in the brand colour;
+     Eyebrow Font size 12px (the design's Label) and the styles below win */
   .teaser .teaser-eyebrow {
     flex: 1 0 100%;
     margin: 0;
     color: var(--teaser-eyebrow-color, var(--color-text-brand));
     font-size: var(--body-font-size-s);
     font-weight: var(--font-weight-regular);
-    line-height: var(--body-line-height);
+    line-height: 1.4rem; /* 22.4px at every width (Body Small's desktop line height) */
     letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-s));
   }
 
@@ -302,7 +308,7 @@
     gap: var(--space-200) var(--space-400);
     color: var(--teaser-meta-color);
     font-size: var(--label-font-size);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--label-weight);
     line-height: var(--label-line-height);
     letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   }
@@ -315,6 +321,10 @@
     margin: 0;
     padding: 0;
     list-style: none;
+    font-size: var(--label-font-size); /* the global Label style at every width */
+    font-weight: var(--label-weight);
+    line-height: var(--label-line-height);
+    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
     text-transform: uppercase;
   }
 
@@ -332,22 +342,24 @@
   }
 
   /*
-   * Title Type: the heading level sets the size, line height and tracking of the design's type
-   * scale (H1 Display 2, H2 Heading 1 ... H6 Heading 5: 64, 48, 40, 28, 24, 20px on desktop)
+   * Title Type: the heading level sets the title's size, line height, tracking and weight from
+   * the site's heading styles (styles.css tokens), desktop / tablet / mobile: H1 48 / 36 / 32px,
+   * H2 40 / 32 / 28px, H3 28 / 28 / 24px (medium), H4 24 / 22 / 20px, H5 20 / 20 / 18px
+   * (semibold); H6 (no longer offered) as H5. The tablet sizes of H1 and H2 are the Teaser's
+   * own (the tokens give 40 / 36px there). The rule below is H3's
    */
   .teaser .teaser-title {
-    --teaser-title-size: var(--heading-font-size-xl);
-    --teaser-title-line-height: var(--heading-line-height-xl);
-    --teaser-title-tracking: var(--heading-letter-spacing-xl);
-    --teaser-title-weight: var(--font-weight-regular);
+    --teaser-title-size: var(--heading-font-size-l);
+    --teaser-title-line-height: var(--heading-line-height-l);
+    --teaser-title-tracking: var(--heading-letter-spacing-l);
+    --teaser-title-weight: var(--font-weight-medium);
 
     flex: 1 1 auto;
     margin: 0;
     color: var(--teaser-title-color);
     font-size: var(--teaser-title-size);
 
-    /* the level's weight (design: Display and Headings 1, 2, 4 regular, 3 medium, 5 semibold);
-       an authored Title weight wins */
+    /* the level's weight (design: Headings 1, 2, 4 regular, 3 medium, 5 semibold) */
     font-weight: var(--teaser-title-weight);
     line-height: var(--teaser-title-line-height);
     letter-spacing: calc(var(--teaser-title-tracking) * var(--teaser-title-size));
@@ -377,32 +389,48 @@
     color: var(--slate-100);
   }
 
-  /* H1 and H2 (the default Title Type): Heading 1, 48px from 1024px (40px tablet, 32px mobile) */
-  .teaser h1.teaser-title,
-  .teaser h2.teaser-title {
+  /* H1: Heading 1, 48px from 1024px, 32px on mobile */
+  .teaser h1.teaser-title {
     --teaser-title-size: var(--heading-font-size-xxl);
     --teaser-title-line-height: var(--heading-line-height-xxl);
     --teaser-title-tracking: var(--heading-letter-spacing-xxl);
+    --teaser-title-weight: var(--font-weight-regular);
   }
 
+  /* H2 (the default Title Type): Heading 2, 40px from 1024px, 28px on mobile */
+  .teaser h2.teaser-title {
+    --teaser-title-size: var(--heading-font-size-xl);
+    --teaser-title-line-height: var(--heading-line-height-xl);
+    --teaser-title-tracking: var(--heading-letter-spacing-xl);
+    --teaser-title-weight: var(--font-weight-regular);
+  }
+
+  /* H4: Heading 4, 24px from 1024px, 22px tablet, 20px mobile */
   .teaser h4.teaser-title {
-    --teaser-title-size: var(--heading-font-size-l);
-    --teaser-title-line-height: var(--heading-line-height-l);
-    --teaser-title-tracking: var(--heading-letter-spacing-l);
-    --teaser-title-weight: var(--font-weight-medium);
-  }
-
-  .teaser h5.teaser-title {
     --teaser-title-size: var(--heading-font-size-m);
     --teaser-title-line-height: var(--heading-line-height-m);
     --teaser-title-tracking: var(--heading-letter-spacing-m);
+    --teaser-title-weight: var(--font-weight-regular);
   }
 
+  /* H5 (and H6, authored before): Heading 5, 20px, 18px on mobile */
+  .teaser h5.teaser-title,
   .teaser h6.teaser-title {
     --teaser-title-size: var(--heading-font-size-s);
     --teaser-title-line-height: var(--heading-line-height-s);
     --teaser-title-tracking: var(--heading-letter-spacing-s);
     --teaser-title-weight: var(--font-weight-semibold);
+  }
+
+  /* tablet (641 to 1023px): the Teaser's H1 36px and H2 32px (the tokens give 40 / 36px) */
+  @media (640px < width < 1024px) {
+    .teaser h1.teaser-title {
+      --teaser-title-size: 2.25rem; /* 36px */
+    }
+
+    .teaser h2.teaser-title {
+      --teaser-title-size: 2rem; /* 32px */
+    }
   }
 
   .teaser .teaser-view-all {
@@ -438,12 +466,12 @@
     gap: var(--space-100);
   }
 
-  /* the stat's title: Body, 14px at every width */
+  /* the stat's title: Body Large, 18px / 25.2px at every width */
   .teaser .teaser-stat-label {
     color: var(--teaser-title-color);
-    font-size: var(--body-font-size-m);
+    font-size: var(--body-font-size-l); /* 18px / 25.2px at every width (Body Large) */
     line-height: var(--body-line-height);
-    letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
+    letter-spacing: normal;
   }
 
   /* the stat's value: the design's Statistic (44 / 64 / 96px on mobile / tablet / desktop, medium) */
@@ -631,7 +659,7 @@
   }
 
   .teaser:where(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links .button.button-bg-white:is(:hover, :focus-visible),
-  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .teaser:not(.bg-grey) .teaser-links .button.button-bg-white:is(:hover, :focus-visible) {
+  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .teaser:not(.bg-grey) .teaser-links .button.button-bg-white:is(:hover, :focus-visible) {
     border-color: var(--color-border-on-neutral);
     background-color: transparent;
     color: var(--color-text-on-neutral);
@@ -1027,15 +1055,6 @@
     order: -1;
   }
 
-  /* Universal Editor: the retired Collage image items, placeholders below the content */
-  .teaser .teaser-collage-editor-items {
-    position: relative;
-    z-index: 3;
-    display: grid;
-    gap: var(--space-200);
-    width: 100%;
-  }
-
 /* mobile: a fixed-width Teaser's text takes the full width */
 @media (width <= 640px) {
   .teaser.teaser-fixed-width .teaser-content {
@@ -1245,16 +1264,18 @@
   }
 
   .teaser .teaser-links a.button.teaser-cta-label-soft-gray:not(:hover, :focus-visible),
-  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .teaser .teaser-links a.button.teaser-cta-label-soft-gray:not(:hover, :focus-visible) {
+  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .teaser .teaser-links a.button.teaser-cta-label-soft-gray:not(:hover, :focus-visible) {
     color: var(--slate-100);
   }
 
   /*
    * Eyebrow Font size (eyebrowFontSize), the same at every width: 0.75rem (12px), the design's
-   * Label (size, line height and tracking); 14px (eyebrow-size-14) is the default eyebrow
+   * Label (size, line height and tracking); without it the eyebrow is 14px (content saved with the
+   * former 14px option, eyebrow-size-14, looks the same)
    */
   .teaser.eyebrow-size-12 .teaser-eyebrow {
     font-size: var(--label-font-size);
+    font-weight: var(--label-weight);
     line-height: var(--label-line-height);
     letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   }
@@ -1268,6 +1289,22 @@
    * edge (WCAG 1.4.11). Hover and focus keep the button's.
    */
   .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible),
-  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .teaser:not(.bg-grey) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible) {
+  main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .teaser:not(.bg-grey) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible) {
     border-color: var(--color-border-on-neutral);
+  }
+
+  /*
+   * Outline (pill) CTAs on the Teaser's dark layouts (BG Color Dark / Dark green / Navy, Background
+   * image, Card, Theme Dark): white border and text, white with dark text on hover and focus, as
+   * the outline in the dark sections (styles/styles.css)
+   */
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.outline {
+    border-color: var(--white-1000);
+    color: var(--white-1000);
+  }
+
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.outline:is(:hover, :focus-visible) {
+    border-color: var(--white-1000);
+    background-color: var(--white-1000);
+    color: var(--black-1000);
   }

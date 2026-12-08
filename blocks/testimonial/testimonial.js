@@ -70,8 +70,10 @@ export default async function decorate(block) {
     if (text.startsWith('“') || text.startsWith('"')) {
       description.classList.add('has-quote');
 
-      // the quote marks as decorative images around the authored text, which stays text (an
-      // authored < or & is never parsed as markup)
+      // the quote marks as decorative images around the authored text, inside its own elements:
+      // the Text plugin's formatting (an H2, a paragraph, bold) stays, and only the typed quote
+      // characters are removed from the first and last text (text nodes: nothing is parsed as
+      // markup)
       const quoteMark = (className, src) => {
         const img = document.createElement('img');
         img.className = className;
@@ -79,11 +81,17 @@ export default async function decorate(block) {
         img.alt = '';
         return img;
       };
-      description.textContent = text
-        .replace(/^[“"]\s*/, '')
-        .replace(/\s*[”"]$/, '');
-      description.prepend(quoteMark('quote-open', '/icons/quote-open.svg'), ' ');
-      description.append(' ', quoteMark('quote-close', '/icons/quote-close.svg'));
+      const walker = document.createTreeWalker(description, NodeFilter.SHOW_TEXT);
+      const texts = [];
+      while (walker.nextNode()) {
+        if (walker.currentNode.textContent.trim()) texts.push(walker.currentNode);
+      }
+      const first = texts[0];
+      const last = texts[texts.length - 1];
+      first.textContent = first.textContent.replace(/^\s*[“"]\s*/, '');
+      last.textContent = last.textContent.replace(/\s*[”"]\s*$/, '');
+      first.before(quoteMark('quote-open', '/icons/quote-open.svg'), ' ');
+      last.after(' ', quoteMark('quote-close', '/icons/quote-close.svg'));
     }
   }
 

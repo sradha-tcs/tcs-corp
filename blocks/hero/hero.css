@@ -27,20 +27,24 @@
    */
   --hero-padding-block: var(--space-1600);
   --hero-icon-size: var(--icon-size-l);
+  --hero-icon-rotate-duration: 14s; /* Enable icon animation: one turn (design prototype .emblem) */
   --hero-gap-icon: 1.375rem; /* design: HeroHeader emblem 22px (mobile) */
   --hero-gap-eyebrow: var(--space-400);
   --hero-gap-content: 0.625rem; /* design: HeroHeader title to description 10px (mobile) */
   --hero-gap-ctas: 1.875rem; /* design: HeroHeader description to CTAs 30px */
   --hero-cta-gap: var(--space-600);
-  --hero-title-max-width: 61.875rem; /* design: HeroHeader h1 990px */
+  --hero-title-max-width: 62.5rem; /* 1000px in every variation but Article and case study */
   --hero-title-color: var(--color-text-default);
 
   /*
-   * the title's type: Display 2 by default; a Title size (title-size-<style>) points these at the
-   * style's tokens in styles/styles.css (--<style>-size, --<style>-line-height; hero.js sizeTitle)
+   * the title's type: Display 2 (Title size Display 2, or none) from the styles/styles.css tokens;
+   * another Title size (title-size-<style>) points these at that style's --<style>-size,
+   * --<style>-line-height and --<style>-spacing (hero.js sizeTitle). Display 2 stays here, so the
+   * Home template can shrink it on short screens (templates/home: --display-font-size-2)
    */
   --hero-title-font-size: var(--display-font-size-2);
   --hero-title-line-height: var(--display-line-height);
+  --hero-title-letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
   --hero-eyebrow-color: var(--white-1000); /* #FFFFFF, the same on every BG Color */
   --hero-description-color: var(--color-text-secondary);
   --hero-description-max-width: 42.5rem; /* design: HeroHeader description 680px */
@@ -115,10 +119,6 @@
 .hero.text-right {
   --hero-text-align: end;
   --hero-align: flex-end;
-}
-
-.hero:is(.align-left, .align-right) {
-  --hero-content-max-width: 47.5rem;
 }
 
 /* BG Color: Light, no overlay shows the image as is (e.g. a light gradient) */
@@ -311,7 +311,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-color: var(--hero-icon-color);
+
+  /* the default icon (hero.js addDefaultIcon) without an Icon color: the title's colour */
+  background-color: var(--hero-icon-color, var(--hero-title-color));
   mask: var(--hero-icon-src) center / contain no-repeat;
 }
 
@@ -351,8 +353,8 @@
 }
 
 /*
- * the eyebrow follows the Text Alignment (centred by default); the design's Eyebrow: Label 12px /
- * 1.4, +0.01em, at every width
+ * the eyebrow follows the Text Alignment (centred by default); Body small of styles/styles.css at
+ * every width: 14px, regular, +0.01em, line height 1.4 (1.6 from 641px)
  */
 .hero .hero-eyebrow {
   display: flex;
@@ -361,11 +363,40 @@
   width: 100%;
   margin: 0 0 var(--hero-gap-eyebrow);
   color: var(--hero-eyebrow-color);
-  font-size: var(--label-font-size);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--label-line-height);
-  letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
+  font-size: var(--body-small-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: var(--body-small-spacing);
   text-align: var(--hero-text-align);
+}
+
+/*
+ * Enable icon animation (classes_iconanimation, block class iconanimation): the design prototype's
+ * emblem spin. The icon's picture (the SVG, or the Icon color mask drawn over it), tilted 35° on
+ * the X axis, turns 360° around its Y axis continuously, linear, one turn every
+ * --hero-icon-rotate-duration (14s). Not in Universal Editor edit mode, not for reduced motion.
+ * No pause button, as the user chose (KB-D-105, approved exception to WCAG 2.2.2)
+ */
+html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
+  display: block;
+  animation: hero-icon-rotate var(--hero-icon-rotate-duration) linear infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes hero-icon-rotate {
+  from {
+    transform: rotateX(35deg) rotateY(0deg) rotateZ(0deg);
+  }
+
+  to {
+    transform: rotateX(35deg) rotateY(360deg) rotateZ(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
+    animation: none;
+  }
 }
 
 /* the title: its Title size (Display 2 by default), regular, no tracking (design L1) */
@@ -477,7 +508,7 @@
  * it wins; the focus ring is an outline and stays
  */
 .hero .hero-ctas a.button.secondary.secondary-border-none,
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.secondary.secondary-border-none {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.secondary.secondary-border-none {
   border-color: transparent;
 }
 
@@ -486,7 +517,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * section too, where Primary buttons are otherwise inverted (styles/styles.css)
  */
 .hero .hero-ctas a.button.primary.primary-bg-azure:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-bg-azure:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-bg-azure:not(:hover, :focus-visible) {
   border-color: var(--color-bg-brand);
   background-color: var(--color-bg-brand);
   color: var(--color-text-on-neutral);
@@ -497,13 +528,13 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * Black) and the Primary border; hover and focus stay the Primary button's (filled)
  */
 .hero .hero-ctas a.button.primary.primary-bg-transparent:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-bg-transparent:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-bg-transparent:not(:hover, :focus-visible) {
   background-color: transparent;
 }
 
 /* Primary CTA BG Color Black 40% (CTA List): the Secondary one's 40% black; hover as Transparent */
 .hero .hero-ctas a.button.primary.primary-bg-black-40:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-bg-black-40:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-bg-black-40:not(:hover, :focus-visible) {
   background-color: var(--black-400);
 }
 
@@ -513,23 +544,23 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * section too), so it wins; hover and focus stay the Primary button's
  */
 .hero .hero-ctas a.button.primary.primary-border-black:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-black:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-black:not(:hover, :focus-visible) {
   border-color: var(--black-1000);
 }
 
 .hero .hero-ctas a.button.primary.primary-border-white:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-white:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-white:not(:hover, :focus-visible) {
   border-color: var(--white-1000);
 }
 
 .hero .hero-ctas a.button.primary.primary-border-slate-100:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-slate-100:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-slate-100:not(:hover, :focus-visible) {
   border-color: var(--slate-100);
 }
 
 /* Primary CTA Border color No border: transparent in every state (the button keeps its size) */
 .hero .hero-ctas a.button.primary.primary-border-none,
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-none {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-none {
   border-color: transparent;
 }
 
@@ -539,12 +570,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * specific as them (in a dark section too), so it wins; hover and focus keep the button's style
  */
 .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-black:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-black:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-black:not(:hover, :focus-visible) {
   color: var(--black-1000);
 }
 
 .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-white:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-white:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-white:not(:hover, :focus-visible) {
   color: var(--white-1000);
 }
 
@@ -609,6 +640,17 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
   .hero:is(.variation-image-strip, .variation-minimal-text).align-bottom .hero-content {
     padding-bottom: var(--space-1000);
   }
+}
+
+/*
+ * Title size in Article and case study (hero.js sizeTitle marks the title hero-title-sized): the
+ * chosen styles.css type style wins over the Page Header layout's title and its Title Font
+ * (desktop / tablet / mobile) authored before: size, line height and letter spacing
+ */
+.hero.variation-article-case-study .page-header-title.hero-title-sized {
+  font-size: var(--hero-title-font-size);
+  line-height: var(--hero-title-line-height);
+  letter-spacing: var(--hero-title-letter-spacing);
 }
 
 /*

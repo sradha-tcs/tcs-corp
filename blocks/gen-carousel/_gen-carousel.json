@@ -195,6 +195,10 @@
             {
               "name": "❮ ❯ Outside Edge Bold Chevrons",
               "value": "arrows-outside"
+            },
+            {
+              "name": "01 / 05 Counter with Arrows",
+              "value": "arrows-counter"
             }
           ],
           "condition": {

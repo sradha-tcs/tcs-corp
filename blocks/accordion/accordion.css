@@ -35,7 +35,7 @@
   padding: var(--space-600) 0.625rem var(--space-600) 0;
   color: var(--color-text-default);
   font-size: var(--heading-font-size-m);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-regular);
   line-height: var(--heading-line-height-m);
   letter-spacing: calc(-0.015 * var(--heading-font-size-m));
   list-style: none;
@@ -116,7 +116,7 @@
   padding: var(--space-400) 0 var(--space-600);
   border-top: var(--border-width-100) solid var(--color-border);
   color: var(--color-text-secondary);
-  font-size: var(--body-font-size-l);
+  font-size: var(--body-font-size-m);
   line-height: var(--body-line-height);
 }
 
@@ -137,36 +137,36 @@
  * Dark section backgrounds: white titles and icons, softer grey lines and body text; not inside a
  * Columns Container with BG Color Grey, which sets the light tokens back
  */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *) .accordion-item {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *) .accordion-item {
   border-bottom-color: rgb(255 255 255 / 24%);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *) .accordion-item:first-child {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *) .accordion-item:first-child {
   border-top-color: rgb(255 255 255 / 24%);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *) .accordion-item-label {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *) .accordion-item-label {
   color: var(--color-text-on-neutral);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *) .accordion-item-label:hover,
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *) .accordion-item-label:focus-visible {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *) .accordion-item-label:hover,
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *) .accordion-item-label:focus-visible {
   background-color: rgb(255 255 255 / 8%);
   color: var(--color-text-on-neutral);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *).icon-plus-minus .accordion-item-label::after {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *).icon-plus-minus .accordion-item-label::after {
   border-color: var(--color-text-on-neutral);
   color: var(--color-text-on-neutral);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *).icon-plus-minus .accordion-item-label:hover::after,
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *).icon-plus-minus .accordion-item-label:focus-visible::after {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *).icon-plus-minus .accordion-item-label:hover::after,
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *).icon-plus-minus .accordion-item-label:focus-visible::after {
   border-color: var(--color-text-on-neutral);
   color: var(--color-text-on-neutral);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .accordion:not(.block.columns-container.bg-grey *) .accordion-item-body {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .accordion:not(.block.columns-container.bg-grey *) .accordion-item-body {
   border-top-color: rgb(255 255 255 / 24%);
   color: var(--color-inverse-secondary);
 }

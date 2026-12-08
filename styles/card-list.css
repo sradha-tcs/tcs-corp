@@ -995,7 +995,7 @@
 }
 
 /* on the dark backgrounds of the theme contract: no tint (its light colour is for light rows) */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-row:has(.list-card-link):is(:hover, :focus-within):not(:is(.teaser, .block.columns-container).bg-grey *) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-row:has(.list-card-link):is(:hover, :focus-within):not(:is(.teaser, .block.columns-container).bg-grey *) {
   background-color: transparent;
 }
 
@@ -1791,20 +1791,20 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * Dark / Dark Green, styles/styles.css): image cards, which have no Card colour of their own,
  * turn light; panel, report and statistic cards keep their Card colour.
  */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image {
   color: var(--color-text-on-neutral);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
   color: var(--color-text-secondary);
 }
 
 /* on the dark backgrounds of the theme contract: the white card keeps its dark text */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list.impact-cards .list-card-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list.impact-cards .list-card-image {
   color: var(--color-text-neutral);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list.impact-cards .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list.impact-cards .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
   color: var(--color-text-secondary);
 }
 
@@ -1924,7 +1924,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * On the dark backgrounds of the theme contract (styles/styles.css): the white card keeps its
  * dark text, link and focus colours (the values the Grey Teaser and Columns Container set back)
  */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-half-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-half-image {
   --color-text-default: var(--black-1000);
   --color-text-secondary: var(--slate-700);
   --color-text-brand: var(--brand-400);
@@ -2063,6 +2063,174 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   color: var(--list-card-description-color);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card:is(.description-color-white, .description-color-cdcdcd) .list-card-description {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card:is(.description-color-white, .description-color-cdcdcd) .list-card-description {
   color: var(--list-card-description-color);
+}
+
+/*
+ * Carousel arrows of the List and the Cards block (`{bp}-carousel`, Desktop / Tablet / Mobile
+ * display Carousel (buttons on the cards)): shown on hover or keyboard focus, white / brand blue,
+ * 4rem growing to 4.5rem, arrows with a tail, hidden without cards in their direction. They
+ * follow and override the carousel rules above; the scroll and grid displays are unchanged.
+ */
+
+/*
+ * Carousel (the breakpoint's display, `{bp}-carousel`): previous / next are shown while the
+ * pointer is over the cards (`.list-stage`, the cards and the buttons) or keyboard focus is
+ * inside them (`:focus-visible`: a button clicked with the mouse keeps focus, but the arrows
+ * still go when the pointer leaves). Only for a mouse or trackpad (touch keeps them always
+ * shown) and not in Universal Editor edit mode. Only the opacity of `.list-controls` changes:
+ * the buttons keep their place, focus and `aria-disabled` look (the rules above, same
+ * breakpoints).
+ */
+@media (hover: hover) and (pointer: fine) and (width <= 640px) {
+  html:not(.adobe-ue-edit) .card-list.mobile-carousel .list-stage .list-controls {
+    opacity: 0;
+    transition: opacity var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .card-list.mobile-carousel .list-stage:is(:hover, :has(:focus-visible)) .list-controls {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (640px < width < 1024px) {
+  html:not(.adobe-ue-edit) .card-list.tablet-carousel .list-stage .list-controls {
+    opacity: 0;
+    transition: opacity var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .card-list.tablet-carousel .list-stage:is(:hover, :has(:focus-visible)) .list-controls {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (width >= 1024px) {
+  html:not(.adobe-ue-edit) .card-list.desktop-carousel .list-stage .list-controls {
+    opacity: 0;
+    transition: opacity var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .card-list.desktop-carousel .list-stage:is(:hover, :has(:focus-visible)) .list-controls {
+    opacity: 1;
+  }
+}
+
+/*
+ * Carousel arrows: 4rem (64px) circles, white with a dark chevron, brand blue with a white chevron
+ * under the pointer or keyboard focus, growing to 4.5rem (72px) in place (a scale: the arrows and
+ * the cards don't move). An arrow with no cards in its direction (`aria-disabled`: the previous
+ * at the first card, the next at the last, both when all the cards fit) is hidden
+ * (`visibility`: it keeps its place, so the other arrow doesn't move, and leaves the tab order and
+ * the accessibility tree); while it still has keyboard focus (pressed until the last card) it
+ * stays shown in its grey look, so focus isn't lost (the rules above, same breakpoints).
+ * The arrows are
+ * icons/arrow-left.svg and icons/arrow-right.svg (the design's arrows with a tail) in place of the
+ * chevrons the shared card list code sets.
+ */
+
+@media (width <= 640px) {
+  .card-list.mobile-carousel .list-controls .button.icon-button {
+    --icon-button-size: 4rem;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card-list.mobile-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
+    border-color: var(--color-bg-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-icon-default);
+  }
+
+  .card-list.mobile-carousel .list-controls .button.icon-button:is(:hover, :focus-visible):not([aria-disabled='true']) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-icon-on-brand);
+    transform: scale(1.125);
+  }
+
+  .card-list.mobile-carousel .list-controls .button.icon-button[aria-disabled='true']:not(:focus-visible) {
+    visibility: hidden;
+  }
+
+  .card-list.mobile-carousel .list-controls .list-previous::after {
+    mask-image: url('../icons/arrow-left.svg');
+  }
+
+  .card-list.mobile-carousel .list-controls .list-next::after {
+    mask-image: url('../icons/arrow-right.svg');
+  }
+}
+
+@media (640px < width < 1024px) {
+  .card-list.tablet-carousel .list-controls .button.icon-button {
+    --icon-button-size: 4rem;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card-list.tablet-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
+    border-color: var(--color-bg-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-icon-default);
+  }
+
+  .card-list.tablet-carousel .list-controls .button.icon-button:is(:hover, :focus-visible):not([aria-disabled='true']) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-icon-on-brand);
+    transform: scale(1.125);
+  }
+
+  .card-list.tablet-carousel .list-controls .button.icon-button[aria-disabled='true']:not(:focus-visible) {
+    visibility: hidden;
+  }
+
+  .card-list.tablet-carousel .list-controls .list-previous::after {
+    mask-image: url('../icons/arrow-left.svg');
+  }
+
+  .card-list.tablet-carousel .list-controls .list-next::after {
+    mask-image: url('../icons/arrow-right.svg');
+  }
+}
+
+@media (width >= 1024px) {
+  .card-list.desktop-carousel .list-controls .button.icon-button {
+    --icon-button-size: 4rem;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card-list.desktop-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
+    border-color: var(--color-bg-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-icon-default);
+  }
+
+  .card-list.desktop-carousel .list-controls .button.icon-button:is(:hover, :focus-visible):not([aria-disabled='true']) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-icon-on-brand);
+    transform: scale(1.125);
+  }
+
+  .card-list.desktop-carousel .list-controls .button.icon-button[aria-disabled='true']:not(:focus-visible) {
+    visibility: hidden;
+  }
+
+  .card-list.desktop-carousel .list-controls .list-previous::after {
+    mask-image: url('../icons/arrow-left.svg');
+  }
+
+  .card-list.desktop-carousel .list-controls .list-next::after {
+    mask-image: url('../icons/arrow-right.svg');
+  }
+}
+
+/* reduced motion: the arrows change size and colour at once */
+@media (prefers-reduced-motion: reduce) {
+  .card-list:is(.mobile-carousel, .tablet-carousel, .desktop-carousel) .list-controls .button.icon-button {
+    transition: none;
+  }
 }
