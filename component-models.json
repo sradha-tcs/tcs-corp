@@ -14044,6 +14044,42 @@
         }
       },
       {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_iconanimation",
+        "label": "Enable icon animation",
+        "description": "The icon spins continuously: tilted 35°, it turns 360° around its vertical axis, one turn every 14 seconds. Off: the icon stays still. Without an Icon, the toggle shows the default wireframe cube. Not in the editor's edit mode, and never for visitors who reduce motion.",
+        "value": false,
+        "condition": {
+          "and": [
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "classes_media",
@@ -14284,10 +14320,8 @@
         "value": "h1",
         "condition": {
           "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
+            true,
+            false
           ]
         },
         "options": [
@@ -14306,16 +14340,8 @@
         "valueType": "string",
         "name": "classes_titlesize",
         "label": "Title size",
-        "description": "The title's size from the site's type styles (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
-        "value": "",
-        "condition": {
-          "!==": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        },
+        "description": "The title's size from the site's type styles (Display 2 by default, also for heroes without a Title size). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Every variation (in Article and case study it replaces the Page Header's Title Font).",
+        "value": "title-size-display-2",
         "options": [
           {
             "name": "Display 1",
@@ -14323,7 +14349,7 @@
           },
           {
             "name": "Display 2 (default)",
-            "value": ""
+            "value": "title-size-display-2"
           },
           {
             "name": "Display 3",
@@ -14704,10 +14730,8 @@
         "value": "title-desktop-h2",
         "condition": {
           "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
+            true,
+            false
           ]
         },
         "options": [
@@ -14746,10 +14770,8 @@
         "value": "title-tablet-h2",
         "condition": {
           "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
+            true,
+            false
           ]
         },
         "options": [
@@ -14788,10 +14810,8 @@
         "value": "title-mobile-h2",
         "condition": {
           "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
+            true,
+            false
           ]
         },
         "options": [
@@ -17836,31 +17856,27 @@
         "value": "h2",
         "options": [
           {
-            "name": "H1 (48px, 32px on mobile)",
+            "name": "H1 (48px, tablet 36px, mobile 32px)",
             "value": "h1"
           },
           {
-            "name": "H2 (40px, 28px on mobile)",
+            "name": "H2 (40px, tablet 32px, mobile 28px)",
             "value": "h2"
           },
           {
-            "name": "H3 (28px, 24px on mobile)",
+            "name": "H3 (28px, mobile 24px)",
             "value": "h3"
           },
           {
-            "name": "H4 (24px, 20px on mobile)",
+            "name": "H4 (24px, tablet 22px, mobile 20px)",
             "value": "h4"
           },
           {
-            "name": "H5 (20px, 18px on mobile)",
+            "name": "H5 (20px, mobile 18px)",
             "value": "h5"
-          },
-          {
-            "name": "H6 (as H5)",
-            "value": "h6"
           }
         ],
-        "description": "The heading level of the title, which also sets its size and weight from the site heading styles (styles.css): the desktop size, smaller on tablet and mobile. Use one H1 per page."
+        "description": "The heading level of the title, which also sets its size and weight (desktop / tablet / mobile), as the Teaser. Use one H1 per page."
       },
       {
         "component": "boolean",
@@ -18114,19 +18130,19 @@
         "value": "",
         "options": [
           {
-            "name": "Default (16px)",
+            "name": "Default (14px)",
             "value": ""
+          },
+          {
+            "name": "16px",
+            "value": "title-16"
           },
           {
             "name": "Body Large (18px)",
             "value": "title-18"
-          },
-          {
-            "name": "Body Standard (14px)",
-            "value": "title-14"
           }
         ],
-        "description": "The description text at every width: Default 16px; Body Large 18px (line height 25.2px); Body Standard 14px (line height 19.6px)."
+        "description": "The description text at every width: Default 14px (line height 19.6px, as the Teaser); 16px (22.4px); Body Large 18px (25.2px)."
       },
       {
         "component": "select",
@@ -18194,6 +18210,28 @@
           }
         ],
         "description": "How the collage images move. Disable: still. Enable: they float up and down in a zig-zag, with a pause / play button. Zig-zag + parallax: the float, and the images move at different speeds as the page scrolls. Parallax: only the scroll movement (not in Firefox). Nothing moves in the editor or when the visitor prefers reduced motion."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "imageColour",
+        "label": "Image colour",
+        "value": "",
+        "options": [
+          {
+            "name": "Per image (each item's Image treatment)",
+            "value": ""
+          },
+          {
+            "name": "All in colour (Normal)",
+            "value": "images-normal"
+          },
+          {
+            "name": "All black and white",
+            "value": "images-black-white"
+          }
+        ],
+        "description": "The colour of all collage images at once. Per image: each Collage image item's Image treatment decides. All in colour / All black and white: every image, whatever its own Image treatment."
       },
       {
         "component": "tab",
