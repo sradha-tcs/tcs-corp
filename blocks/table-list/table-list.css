@@ -74,11 +74,6 @@
   letter-spacing: normal;
 }
 
-.table-list h1.table-list-heading {
-  font-size: var(--heading-1-size);
-  line-height: var(--heading-1-line-height);
-}
-
 .table-list h2.table-list-heading {
   font-size: var(--heading-2-size);
   line-height: var(--heading-2-line-height);
@@ -137,9 +132,34 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   gap: var(--table-list-title-gap);
   min-width: var(--space-0);
 
-  /* the title, shared by all variations: 18px mobile, 22px tablet, 24px desktop, medium */
+  /* an H2 title (a list without a heading), shared by all variations: 18px mobile, 20px tablet and desktop, medium */
   font-size: var(--table-list-title-size);
   font-weight: var(--font-weight-medium);
+}
+
+/*
+ * H3 to H5 titles (a level below the heading) take their semantic heading tokens: size, weight,
+ * line height and letter spacing; the number and trademark beside the title inherit them
+ */
+.table-list .table-list-main:where(:has(> h3.table-list-title)) {
+  font-size: var(--heading-3-size);
+  font-weight: var(--heading-3-weight);
+  line-height: var(--heading-3-line-height);
+  letter-spacing: var(--heading-3-spacing);
+}
+
+.table-list .table-list-main:where(:has(> h4.table-list-title)) {
+  font-size: var(--heading-4-size);
+  font-weight: var(--heading-4-weight);
+  line-height: var(--heading-4-line-height);
+  letter-spacing: var(--heading-4-spacing);
+}
+
+.table-list .table-list-main:where(:has(> h5.table-list-title)) {
+  font-size: var(--heading-5-size);
+  font-weight: var(--heading-5-weight);
+  line-height: var(--heading-5-line-height);
+  letter-spacing: var(--heading-5-spacing);
 }
 
 .table-list .table-list-number,
@@ -581,12 +601,8 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
   }
 }
 
-/* tablet: the parts side by side; titles 22px */
+/* tablet: the parts side by side */
 @media (width > 640px) {
-  .table-list {
-    --table-list-title-size: var(--heading-font-size-m);
-  }
-
   .table-list .table-list-item,
   .table-list.solutions .table-list-item,
   .table-list.products .table-list-item {
@@ -676,7 +692,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 
 }
 
-/* desktop: item titles 24px (--heading-font-size-m); heading sizes follow their semantic level */
+/* desktop: heading sizes follow their semantic level */
 @media (width >= 1024px) {
   .table-list .table-list-item {
     column-gap: var(--space-600);
