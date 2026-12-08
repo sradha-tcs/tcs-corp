@@ -343,9 +343,7 @@
         "label": "Show description",
         "description": "On image cards and link rows; panel, report and statistic cards always show theirs.",
         "value": true
-      }
-    ],
-    "cardsShowDate": [
+      },
       {
         "component": "boolean",
         "valueType": "boolean",

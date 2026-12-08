@@ -167,8 +167,6 @@ export function normalizeConfig(raw = {}) {
     featureShowAuthor: flag(get('featureshowauthor'), true),
     // the content type on image cards (Show content type); lists authored before show it
     showContentLabel: flag(get('showcontentlabel'), true),
-    // Show 3-line ellipsis: every card's description cut to three lines; off unless authored on
-    descriptionEllipsis: flag(get('descriptionellipsis'), false),
     ...normalizePresentation(raw),
   };
   // Links layout (Display as teaser off): rows, or link cards; a value saved before the teaser

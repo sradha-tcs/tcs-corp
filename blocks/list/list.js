@@ -56,7 +56,7 @@ ITEM_MATCHERS.hoverEffect = (cell) => /^(none|reveal)$/i.test(textOf(cell));
 const PROPERTIES = new Set([...PRESENTATION_PROPERTIES, 'source', 'pageitems', 'pages', 'parentpath',
   'parentusecurrentpage', 'directchildrenonly', 'childdepth', 'rootpath', 'tagsusecurrentpage',
   'tags', 'tagmatch', 'includedescendants', 'maxdepth', 'orderby', 'sortorder', 'maxitems',
-  'featureshowauthor', 'showcontentlabel', 'linkslayout', 'descriptionellipsis']);
+  'featureshowauthor', 'showcontentlabel', 'linkslayout']);
 const PATH_PROPERTIES = ['parentpath', 'rootpath'];
 const LIST_PROPERTIES = ['tags', 'classes'];
 /** the list's variant in the data layer: its Card style, else links (rows) or links-cards */

@@ -169,34 +169,6 @@ describe('content type on image cards (Show content type)', () => {
   });
 });
 
-describe('description ellipsis (Show 3-line ellipsis)', () => {
-  it('lists authored before show the full description: off by default', () => {
-    assert.equal(config().descriptionEllipsis, false);
-    assert.equal(config({ descriptionellipsis: '' }).descriptionEllipsis, false);
-  });
-  it('on clamps the descriptions, off keeps them full', () => {
-    assert.equal(config({ descriptionellipsis: 'true' }).descriptionEllipsis, true);
-    assert.equal(config({ descriptionellipsis: 'false' }).descriptionEllipsis, false);
-  });
-  it('the dialog field: List only, below Show description, off, shown while it is on', async () => {
-    const models = JSON.parse(await readFile(new URL('../../component-models.json', import.meta.url), 'utf8'));
-    const fields = (id) => models.find((m) => m.id === id).fields;
-    const names = fields('list').map((f) => f.name);
-    assert.equal(names[names.indexOf('showDescription') + 1], 'descriptionEllipsis');
-    assert.equal(names[names.indexOf('descriptionEllipsis') + 1], 'showDate');
-    const field = fields('list').find((f) => f.name === 'descriptionEllipsis');
-    assert.equal(field.component, 'boolean');
-    assert.equal(field.label, 'Show 3-line ellipsis');
-    assert.equal(field.value, false);
-    assert.deepEqual(field.condition, { '!==': [{ var: 'showDescription' }, false] });
-    // the Cards block and the List Item have no such field: their dialogs are unchanged
-    const cards = fields('cards').map((f) => f.name);
-    assert.ok(!cards.includes('descriptionEllipsis'));
-    assert.equal(cards[cards.indexOf('showDescription') + 1], 'showDate');
-    assert.ok(!fields('list-item').some((f) => f.name === 'descriptionEllipsis'));
-  });
-});
-
 describe('parent / child pages', () => {
   it('lists the direct children of an explicit parent, not the parent or hidden pages', () => {
     const cards = buildCards(config({ source: 'parent', parentpath: '/en/insights' }), { pages: PAGES });

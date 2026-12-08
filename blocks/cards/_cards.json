@@ -117,9 +117,6 @@
           "...": "../../models/_card-list.json#/fields/cardsShow"
         },
         {
-          "...": "../../models/_card-list.json#/fields/cardsShowDate"
-        },
-        {
           "...": "../../models/_card-list.json#/fields/cta"
         },
         {

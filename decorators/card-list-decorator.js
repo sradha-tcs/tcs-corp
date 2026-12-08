@@ -134,22 +134,16 @@ const readingTimeOf = (card, t) => {
   return value ? element('span', 'list-card-reading-time', value) : '';
 };
 
-/**
- * the description: the card's rich text (Cards) or its text; with the List's Show 3-line
- * ellipsis (ellipsis) cut to three lines (list-description-ellipsis, blocks/list/list.css)
- */
-function descriptionOf(card, className, ellipsis = false) {
-  let description = null;
+/** the description: the card's rich text (Cards) or its text */
+function descriptionOf(card, className) {
   if (card.body?.textContent.trim()) {
-    description = element('div', `${className} list-card-body`);
+    const body = element('div', `${className} list-card-body`);
     // the rich text stays editable in place in Universal Editor
-    moveInstrumentation(card.body, description);
-    description.append(...card.body.childNodes);
-  } else if (card.description) {
-    description = element('p', className, card.description);
+    moveInstrumentation(card.body, body);
+    body.append(...card.body.childNodes);
+    return body;
   }
-  if (description && ellipsis) description.classList.add('list-description-ellipsis');
-  return description;
+  return card.description ? element('p', className, card.description) : null;
 }
 
 function mediaOf(card, config, breakpoints) {
@@ -288,7 +282,7 @@ export function renderCard(card, listConfig, { t, level, kind }) {
   // Show description hides it on image and half-image cards; text cards (panel, report, stat)
   // show it unless the card's own Show Description is off
   const description = (config.showDescription || !imageKind) && config.ownDescription
-    ? descriptionOf(card, 'list-card-description', config.descriptionEllipsis) : null;
+    ? descriptionOf(card, 'list-card-description') : null;
   const date = config.showDate ? timeOf(card) : null;
   const contentType = card.contentTypeLabel || card.contentType;
 
@@ -384,8 +378,7 @@ export function renderRow(card, listConfig, { t, level }) {
       ? card.eyebrow || card.contentTypeLabel || card.contentType : '',
     config.showTags ? card.tags[0] : '', cardLayout ? date : '']),
     title,
-    config.showDescription
-      ? descriptionOf(card, 'list-row-description', config.descriptionEllipsis) : null,
+    config.showDescription ? descriptionOf(card, 'list-row-description') : null,
     cardLayout ? null : labelRow('list-card-meta', [date]),
   ].filter(Boolean));
   if (linked && title) {
@@ -416,7 +409,7 @@ export function renderFeature(card, listConfig, { t, level, authors = new Map() 
   hiddenTitle(title, config);
   // the description as on image cards: the List's Show description and the card's own
   const description = config.showDescription && config.ownDescription
-    ? descriptionOf(card, 'list-feature-description', config.descriptionEllipsis) : null;
+    ? descriptionOf(card, 'list-feature-description') : null;
   const cta = featureCta(card, config);
   let action = null;
   if (cta) {
