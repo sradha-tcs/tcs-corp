@@ -27,7 +27,7 @@
    */
   --hero-padding-block: var(--space-1600);
   --hero-icon-size: var(--icon-size-l);
-  --hero-icon-rotate-duration: 8s; /* Enable icon animation: one turn */
+  --hero-icon-rotate-duration: 14s; /* Enable icon animation: one turn (design prototype .emblem) */
   --hero-gap-icon: 1.375rem; /* design: HeroHeader emblem 22px (mobile) */
   --hero-gap-eyebrow: var(--space-400);
   --hero-gap-content: 0.625rem; /* design: HeroHeader title to description 10px (mobile) */
@@ -369,19 +369,25 @@
 }
 
 /*
- * Enable icon animation (classes_iconanimation, block class iconanimation): the icon's picture (the
- * SVG, or the Icon color mask drawn over it) turns 360° continuously, linear, one turn every
- * --hero-icon-rotate-duration. Not in Universal Editor edit mode, not for reduced motion. No pause
- * button, as the user chose (KB-D-099, Proposed: WCAG 2.2.2 asks for one)
+ * Enable icon animation (classes_iconanimation, block class iconanimation): the design prototype's
+ * emblem spin. The icon's picture (the SVG, or the Icon color mask drawn over it), tilted 35° on
+ * the X axis, turns 360° around its Y axis continuously, linear, one turn every
+ * --hero-icon-rotate-duration (14s). Not in Universal Editor edit mode, not for reduced motion.
+ * No pause button, as the user chose (KB-D-099, Proposed: WCAG 2.2.2 asks for one)
  */
 html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
   display: block;
   animation: hero-icon-rotate var(--hero-icon-rotate-duration) linear infinite;
+  transform-style: preserve-3d;
 }
 
 @keyframes hero-icon-rotate {
+  from {
+    transform: rotateX(35deg) rotateY(0deg) rotateZ(0deg);
+  }
+
   to {
-    transform: rotate(360deg);
+    transform: rotateX(35deg) rotateY(360deg) rotateZ(0deg);
   }
 }
 
