@@ -447,8 +447,13 @@
   animation: placeholder-slide-up 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* still while the visitor is in the field or has typed */
-.conversation-canvas .conversation-canvas-search-form input:focus::placeholder,
+/* in the field its own prompt (Type your question...) slides up into place once, as each rotating
+   prompt does (placeholder-slide-up's 0-15%: 0.45s, the same easing), and stays: on entering the
+   field and on clearing what was typed; still while the visitor has typed */
+.conversation-canvas .conversation-canvas-search-form input:focus::placeholder {
+  animation: placeholder-slide-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .conversation-canvas .conversation-canvas-search-form input:not(:placeholder-shown)::placeholder {
   animation: none;
   transform: translateY(0);
@@ -469,6 +474,18 @@
   100% {
     transform: translateY(-100%);
     opacity: 0;
+  }
+}
+
+@keyframes placeholder-slide-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   }
 }
 
@@ -1962,7 +1979,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 
   .conversation-canvas .conversation-canvas-search.conversation-canvas-floating,
-  .conversation-canvas .conversation-canvas-search-form input::placeholder {
+  .conversation-canvas .conversation-canvas-search-form input::placeholder,
+  .conversation-canvas .conversation-canvas-search-form input:focus::placeholder {
     animation: none;
   }
 
