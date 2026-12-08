@@ -36,12 +36,16 @@ describe('Hero Title size', () => {
     });
   });
 
-  it('is offered in every variation; Title heading level and Title Font are hidden', () => {
+  it('is offered in every variation; Title heading level is hidden', () => {
     assert.equal(field.condition, undefined);
-    ['content_titleType', 'classes_titlefontdesktop', 'classes_titlefonttablet', 'classes_titlefontmobile']
-      .forEach((name) => {
-        const hidden = model.fields.find((f) => f.name === name);
-        assert.deepEqual(hidden.condition, { '===': [true, false] }, `${name} hidden`);
-      });
+    const titleType = model.fields.find((f) => f.name === 'content_titleType');
+    assert.deepEqual(titleType.condition, { '===': [true, false] });
+  });
+
+  it('has no Page Header style options (Article and case study is the Hero\'s own, KB-D-106)', () => {
+    const pageHeaderOptions = ['classes_layout', 'classes_timingalignment', 'classes_titlefontdesktop',
+      'classes_titlefonttablet', 'classes_titlefontmobile', 'classes_titleweight',
+      'classes_descriptionfont', 'classes_descriptionweight'];
+    assert.deepEqual(model.fields.filter((f) => pageHeaderOptions.includes(f.name)), []);
   });
 });

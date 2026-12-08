@@ -1,12 +1,14 @@
 /**
- * Article meta decorator: the parts of an article header shared by page-header and teaser
- * (Figma "L3 Header"): the published date, the reading time, the listen / download / share
- * actions and the author lockup. Class names take the block's prefix, e.g. page-header-date.
+ * Article meta decorator: the parts of an article header shared by page-header, hero (variation
+ * Article and case study) and teaser (Figma "L3 Header"): the published date, the reading time,
+ * the listen button, the listen / download / share actions and the author lockup. Class names
+ * take the block's prefix, e.g. page-header-date.
  */
 import { decorateButton } from './button-decorator.js';
 import { buildTime } from './date-decorator.js';
 import { createIconButton } from './icon-button-decorator.js';
 import { uniqueId } from '../utils/ids.js';
+import { isSafeUrl } from '../utils/links.js';
 
 /**
  * The date with its label, e.g. "Published 01/12/26".
@@ -38,6 +40,37 @@ export function buildReadingTime(value, t, prefix) {
   p.className = `${prefix}-reading-time`;
   p.textContent = /^\d+$/.test(text) ? t('minRead', '{n} min read', { n: text }) : text;
   return p;
+}
+
+/**
+ * The Listen button: plays the page's audio (the listen-link metadata) in place, for an http(s)
+ * or path link (never javascript:); the audio is created on the first click (nothing is
+ * downloaded before), aria-pressed and .is-playing tell whether it plays. For buildPageActions.
+ * @param {string} link the audio URL
+ * @returns {HTMLButtonElement|null}
+ */
+export function buildListenButton(link) {
+  const url = (link || '').trim();
+  if (!url || !isSafeUrl(url)) return null;
+  const listen = document.createElement('button');
+  listen.type = 'button';
+  listen.setAttribute('aria-pressed', 'false');
+  let audio = null;
+  const setPlaying = (playing) => {
+    listen.classList.toggle('is-playing', playing);
+    listen.setAttribute('aria-pressed', String(playing));
+  };
+  listen.addEventListener('click', () => {
+    if (!audio) {
+      audio = new Audio(url);
+      audio.addEventListener('play', () => setPlaying(true));
+      audio.addEventListener('pause', () => setPlaying(false));
+      audio.addEventListener('ended', () => setPlaying(false));
+    }
+    if (audio.paused) audio.play().catch(() => setPlaying(false));
+    else audio.pause();
+  });
+  return listen;
 }
 
 /**

@@ -643,20 +643,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 }
 
 /*
- * Title size in Article and case study (hero.js sizeTitle marks the title hero-title-sized): the
- * chosen styles.css type style wins over the Page Header layout's title and its Title Font
- * (desktop / tablet / mobile) authored before: size, line height and letter spacing
- */
-.hero.variation-article-case-study .page-header-title.hero-title-sized {
-  font-size: var(--hero-title-font-size);
-  line-height: var(--hero-title-line-height);
-  letter-spacing: var(--hero-title-letter-spacing);
-}
-
-/*
- * Hero Variation Article and case study: a Page Header layout in .page-header (hero.js), styled by
- * blocks/page-header/page-header.css (loaded with it); the hero's own box (fixed heights,
- * padding, overlay, centring) doesn't apply. After the BG Color rules, so it wins over them.
+ * Hero Variation Article and case study: the Figma L3 Header (Services page, "L2
+ * services-hypervault"), drawn by hero.js (div.hero-article) and styled here alone; the hero's
+ * own box (fixed heights, padding, overlay, centring) doesn't apply. After the BG Color rules, so
+ * it wins over them. Like a page header it follows the section width (the wrapper rule at the top
+ * of this file) and sits below the header, not under it
  */
 .hero.variation-article-case-study {
   display: block;
@@ -670,21 +661,168 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 }
 
 /*
- * its meta row text (tags, content type, published date, reading time and the separators) in the
- * secondary text colour (#5a5a5a), as in the design; the listen / download / share icons keep
- * theirs. More specific than page-header.css (loaded after this file), which sets the default text
- * colour
+ * the header block: 70px below the header bar on mobile, 76px from 641px (Figma: content 160px
+ * from the top under a 90px logo bar on mobile, 200px under the 124px bar on desktop; no space
+ * tokens for these), in the page gutter; the meta row, the title and description and the CTAs
+ * 40px apart
  */
-.hero.variation-article-case-study .page-header-meta-row :is(.page-header-tags, .page-header-collection, .page-header-meta-line, .page-header-date, .page-header-reading-time) {
-  color: var(--color-text-secondary);
+.hero .hero-article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1000);
+  padding-top: 4.375rem;
+  padding-inline: calc(var(--page-gutter) - var(--section-padding-inline, 0rem));
 }
 
-/* its CTAs: the Hero's CTA buttons, placed as the Page Header's (.page-header-ctas) */
-.hero.variation-article-case-study .hero-ctas {
+/* the meta row: tags and the publication line, the actions on the right (wrapping below) */
+.hero .hero-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+}
+
+.hero .hero-article-labels {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-200) var(--space-600);
+  min-width: 0;
+}
+
+/*
+ * the tags: Figma Tag, 14px medium, uppercase, +0.01em; the publication line 14px medium; both in
+ * the secondary text colour (#5a5a5a), as asked for the meta row
+ */
+.hero .hero-article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--body-small-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--body-small-line-height);
+  letter-spacing: var(--body-small-spacing);
+  text-transform: uppercase;
+}
+
+.hero .hero-article-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-200);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--body-small-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--body-line-height);
+  letter-spacing: 0;
+}
+
+/* listen / download / share: 24px buttons with an 18px icon, 19px apart, dark, brand on hover */
+.hero .hero-article-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.1875rem; /* design: 19px */
+  margin-inline-start: auto;
+}
+
+.hero .hero-article-actions :is(a, button).button.icon-button {
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
+  min-height: 0;
+  border-radius: var(--radius-full);
+  padding: 0;
+}
+
+.hero .hero-article-actions :is(a, button).button.icon-button::after {
+  display: block;
+  width: 1.125rem; /* design: 18px icon */
+  height: 1.125rem;
+}
+
+.hero .hero-article-actions :is(a, button).button.icon-button.tertiary {
+  color: var(--color-icon-default);
+}
+
+.hero .hero-article-actions :is(a, button).button.icon-button.tertiary:is(:hover, :focus-visible) {
+  color: var(--color-icon-brand);
+}
+
+/* "Link copied to clipboard" under the actions, announced (role status) */
+.hero .hero-article-status {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin: var(--space-100) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-xs);
+  white-space: nowrap;
+}
+
+.hero .hero-article-status:empty {
+  display: none;
+}
+
+/* the title and the description side by side once both have 30rem (480px, Figma), else stacked */
+.hero .hero-article-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: var(--space-1000);
+}
+
+/*
+ * the title: its Title size (Display 2 by default; hero.js sizeTitle), semibold and the style's
+ * tracking (Figma L3 Header title)
+ */
+.hero .hero-article-title {
+  margin: 0;
+  color: var(--color-text-default);
+  font-size: var(--hero-title-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--hero-title-line-height);
+  letter-spacing: var(--hero-title-letter-spacing);
+  overflow-wrap: break-word;
+}
+
+/* the description: 18px, 12px lower than the title's top (Figma), paragraphs 24px apart */
+.hero .hero-article-description {
+  padding-top: var(--space-300);
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-l);
+  line-height: var(--body-line-height);
+}
+
+.hero .hero-article-description > * {
+  margin: 0;
+}
+
+.hero .hero-article-description > * + * {
+  margin-top: var(--space-600);
+}
+
+/* the CTAs: the Hero's CTA buttons, on their own row at the start */
+.hero .hero-article .hero-ctas {
   width: auto;
   max-width: none;
   margin-top: 0;
   justify-content: flex-start;
+}
+
+@media (width > 640px) {
+  .hero .hero-article {
+    padding-top: 4.75rem;
+  }
+
+  .hero .hero-article-meta {
+    gap: var(--space-600);
+  }
 }
 
 /*

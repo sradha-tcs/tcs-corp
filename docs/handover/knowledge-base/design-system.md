@@ -26,7 +26,7 @@ The design source is the TCS.com Design System in Figma. The code and the block 
 | --- | --- | --- |
 | "L1 Header" variations | [Hero](../../../blocks/hero/README.md) | `blocks/hero/hero.js`, `hero.css` |
 | "Text & Image", "2 Slot Section", "Text Section - 2 Columns", "Secondary Page Header", "Careers", "Media Coverage", "Media Kit", "L3 Header" | [Teaser](../../../blocks/teaser/README.md) (one block, several layouts) | `blocks/teaser/teaser.js`, `teaser.css` |
-| "Secondary Page Header" / "L3 Header" | [Page Header](../../../blocks/page-header/README.md) | `blocks/page-header/page-header.css` |
+| "Secondary Page Header" / "L3 Header" | [Page Header](../../../blocks/page-header/README.md); the Hero variation Article and case study (its own L3 Header, KB-D-106) | `blocks/page-header/page-header.css`; `blocks/hero/hero.css` (`.hero-article`) |
 | "Text & Image Overlap" | [Quote](../../../blocks/quote/README.md) | `blocks/quote/quote.css`, `quote.js` |
 | "Testimonial Block" | [Testimonial](../../../blocks/testimonial/README.md) | `blocks/testimonial/testimonial.css`, `testimonial.js` |
 | "List" variations | [List](../../../blocks/list/README.md), [Cards](../../../blocks/cards/README.md), [Table List](../../../blocks/table-list/README.md) | `blocks/list/list.js`, `cards.js`, `table-list.js`; 14 Figma screenshots `list-figma-01` … `list-figma-14` in [`../screenshots/`](https://github.com/sradha-tcs/tcs-corp-delivery/tree/main/archive/docs-before-role-docs-2026-11-08/docs/handover/screenshots) |
