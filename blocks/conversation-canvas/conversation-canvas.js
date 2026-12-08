@@ -3,7 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import { buildImage } from '../../decorators/responsive-image-decorator.js';
 import { getPageTags } from '../../utils/metadata.js';
 import { getPages } from '../../utils/query-index.js';
-import { getLocale, pagePath } from '../../utils/site.js';
+import { getLocale, indexRoot, pagePath } from '../../utils/site.js';
 import { resolveTags } from '../../utils/taxonomy.js';
 import { hideVisually } from '../../decorators/a11y-decorator.js';
 import { createButton } from '../../decorators/button-decorator.js';
@@ -43,14 +43,21 @@ const TITLE_SIZES = ['bigger', 'medium'];
 const MENU_COLUMNS_FROM = 6;
 const MENU_WINDOW_MARGIN = 24;
 
-const L1_ORDER = [
-  'What we do',
-  'Who we are',
-  'Insights',
-  'Careers',
-  'News & Events',
-  'Investors',
-].map((s) => s.toLowerCase());
+// the menu's first level (the design's pills): a Menu root path that is a site's root (a locale's
+// Home or a review root, e.g. /content/tcs-corp/language-master/en) and has any of these pages
+// (by page name) shows only these, in this order, with these labels (placeholders, English
+// fallbacks); a page without a published page of its own (Insights, News and Events) still leads
+// to its pages. Any other root (e.g. a folder such as curated-design-pages) lists all its pages
+const L1_PAGES = [
+  { name: 'what-we-do', key: 'canvasMenuWhatWeDo', label: 'What we do' },
+  { name: 'who-we-are', key: 'canvasMenuWhoWeAre', label: 'Who We are' },
+  { name: 'insights', key: 'canvasMenuInsights', label: 'Insights' },
+  { name: 'careers', key: 'canvasMenuCareers', label: 'Careers' },
+  { name: 'news-and-events', key: 'canvasMenuNewsAndEvents', label: 'News & Events' },
+  { name: 'investor', key: 'canvasMenuInvestors', label: 'Investors' },
+];
+
+const L1_ORDER = L1_PAGES.map(({ label }) => label.toLowerCase());
 
 const L2_ORDER = [
   'Industries',
@@ -161,12 +168,29 @@ async function loadMenuTree(root, depth) {
 
   try {
     const data = await getPages();
-    const levelOf = (path) => path.slice(base.length).split('/').filter(Boolean).length;
+    const segments = (path) => path.slice(base.length).split('/').filter(Boolean);
+    const levelOf = (path) => segments(path).length;
     const nodes = new Map([[tree.path, tree]]);
+    let rows = data.filter(({ path }) => path.startsWith(`${base}/`)
+      && levelOf(path) >= 1 && levelOf(path) <= depth);
 
-    // Filter valid paths and process parent-first (by level ascending)
-    data
-      .filter(({ path }) => path.startsWith(`${base}/`) && levelOf(path) >= 1 && levelOf(path) <= depth)
+    // the design's first level at a site's root (L1_PAGES): only those of its pages, in order
+    const names = new Set(rows.map(({ path }) => segments(path)[0]));
+    const siteRoot = Boolean(base) && base === indexRoot(base);
+    const l1 = siteRoot ? L1_PAGES.filter(({ name }) => names.has(name)) : [];
+    if (l1.length) {
+      l1.forEach(({ name, key, label }) => {
+        const node = {
+          path: `${base}/${name}`, title: t(key, label), parent: tree, children: [], level: 1,
+        };
+        tree.children.push(node);
+        nodes.set(node.path, node);
+      });
+      rows = rows.filter(({ path }) => levelOf(path) > 1 && nodes.has(`${base}/${segments(path)[0]}`));
+    }
+
+    // parent-first (by level ascending)
+    rows
       .sort((x, y) => levelOf(x.path) - levelOf(y.path))
       .forEach(({ path, title }) => {
         const parentPath = path.slice(0, path.lastIndexOf('/')) || '/';
@@ -184,10 +208,10 @@ async function loadMenuTree(root, depth) {
         nodes.set(path, node);
       });
 
-    // Recursively sort children at each level
+    // Recursively sort children at each level (the design's first level keeps its order)
     const applySorting = (node) => {
       if (!node.children.length) return;
-      sortChildren(node.children, node.children[0].level);
+      if (!(node === tree && l1.length)) sortChildren(node.children, node.children[0].level);
       node.children.forEach(applySorting);
     };
 
