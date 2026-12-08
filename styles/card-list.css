@@ -1936,7 +1936,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 /*
  * Card hover effect Reveal on hover (the Display tab's hoverEffect: reveal, or a List Item's own;
  * revealsOnHover in utils/card-list-config.js; decision log KB-D-081), Panel cards only:
- * - the description in the card's text colour at 0.7 opacity (Figma React, KB-D-105; was 78%),
+ * - the description in the card's text colour at 0.7 opacity (Figma React, KB-D-108; was 78%),
  *   static; Brand and Blue keep theirs at full opacity (WCAG 1.4.3 AA); a List Item's Description
  *   colour wins (at 0.7 too); the title is the card's link, the call to action only its visual
  *   (aria-hidden, without an overlay of its own: card-list-decorator.js)
@@ -1944,7 +1944,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  *   and slides up 0.75rem (12px, 300ms ease); eyebrow, title and description don't change
  * - Image background (Card colour Image): the description and the call to action are hidden until
  *   hover or focus (the description then at 0.78 opacity, below); the image zooms in 3.5%
- *   (1.035, 450ms ease, Figma React, KB-D-105; image cards 1.025 / 400ms) under a 10% dark scrim
+ *   (1.035, 450ms ease, Figma React, KB-D-108; image cards 1.025 / 400ms) under a 10% dark scrim
  * Only on devices that hover (a mouse or trackpad; touch screens show everything), never in
  * Universal Editor edit mode (authors see and edit every part), no slide or zoom for reduced
  * motion; opacity and transform only, so the layout doesn't move and screen readers read it all.
@@ -1985,7 +1985,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
     transform: none;
   }
 
-  /* the image zoom (Figma React, KB-D-105): 450ms ease (the scale below; image cards: 400ms) */
+  /* the image zoom (Figma React, KB-D-108): 450ms ease (the scale below; image cards: 400ms) */
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media img {
     transition: transform 450ms ease;
   }
