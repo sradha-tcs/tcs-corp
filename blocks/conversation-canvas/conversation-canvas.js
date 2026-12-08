@@ -442,14 +442,14 @@ function buildMenuToggle(controls, label = t('menu', 'Menu')) {
   return toggle;
 }
 
-// the rotating prompt (design FloatingPromptBar: a new prompt every 2.8s, rising 8px into place
-// in 0.35s); the rotation waits while the page scrolls (one listener for every Canvas)
-const PROMPT_INTERVAL = 2800;
-// a prompt slides up and out (conversation-canvas.css prompt-out, 300ms), then the next one
-// slides up in (prompt-in): one animation, driven here, so the text changes while it is hidden
-const PROMPT_OUT_CLASS = 'conversation-canvas-prompt-out';
-const PROMPT_IN_CLASS = 'conversation-canvas-prompt-in';
-const PROMPT_OUT_DURATION = 300;
+// the rotating prompt: the placeholder's own animation slides each prompt up into view and out
+// again (conversation-canvas.css placeholder-slide-up, 3s, repeating); the script only changes
+// the text, at the end of each cycle, when the prompt has faded out. The rotation waits while the
+// page scrolls (one listener for every Canvas)
+const PROMPT_CYCLE = 3000;
+// the text changes in the last 80ms of a cycle, when the prompt has faded out above the field; a
+// timer later than that (e.g. in a background tab) waits for the next cycle
+const PROMPT_CHANGE_LEAD = 80;
 let pageScrolling = false;
 let scrollWatched = false;
 let scrollTimer;
@@ -507,27 +507,45 @@ function buildSearchForm(config, id) {
   input.addEventListener('blur', () => { input.placeholder = placeholders[placeholderIndex]; });
 
   // the prompt rotates in the placeholder only (the label, the field's name, stays the same so
-  // screen readers don't announce a new name every few seconds), every 2.8s as the design's
-  // prompt bar: the prompt slides up and out, the next slides up in (the text changes while
-  // neither shows); none for reduced motion (WCAG 2.2.2), in a background tab, while the page
-  // scrolls or while the visitor uses the field
+  // screen readers don't announce a new name every few seconds), every 3s, in step with the
+  // placeholder's animation (PROMPT_CYCLE): the next prompt at the end of each cycle, while it is
+  // transparent; none for reduced motion (WCAG 2.2.2), in a background tab, while the page
+  // scrolls or while the visitor uses the field (the prompt then slides in again as it is)
   if (!prefersReducedMotion() && placeholders.length > 1) {
     watchScrolling();
     const inUse = () => input.value.trim() || document.activeElement === input;
-    input.classList.add(PROMPT_IN_CLASS);
-    setInterval(() => {
-      if (document.hidden || pageScrolling || inUse()) return;
-      input.classList.remove(PROMPT_IN_CLASS);
-      input.classList.add(PROMPT_OUT_CLASS);
-      setTimeout(() => {
-        placeholderIndex = (placeholderIndex + 1) % placeholders.length;
-        input.classList.remove(PROMPT_OUT_CLASS);
-        // in the field meanwhile: its own prompt stays; leaving it shows this one (blur)
-        if (inUse()) return;
-        input.placeholder = placeholders[placeholderIndex];
-        input.classList.add(PROMPT_IN_CLASS);
-      }, PROMPT_OUT_DURATION);
-    }, PROMPT_INTERVAL);
+    // the animation (re)starts whenever its rule applies again: the field shown (it is in a hidden
+    // section at first), left or emptied; its cycles count from the frame it starts in
+    let cycleStart = 0;
+    let timer;
+    const changeAt = PROMPT_CYCLE - PROMPT_CHANGE_LEAD;
+    const phase = () => (performance.now() - cycleStart) % PROMPT_CYCLE;
+    // the next change point at least PROMPT_CHANGE_LEAD ahead: once per cycle, even if a timer
+    // fires a little early
+    const schedule = () => {
+      clearTimeout(timer);
+      let delay = changeAt - phase();
+      if (delay < PROMPT_CHANGE_LEAD) delay += PROMPT_CYCLE;
+      timer = setTimeout(() => {
+        if (phase() >= changeAt - 20 && !document.hidden && !pageScrolling && !inUse()) {
+          placeholderIndex = (placeholderIndex + 1) % placeholders.length;
+          input.placeholder = placeholders[placeholderIndex];
+        }
+        schedule();
+      }, delay);
+    };
+    const restart = () => requestAnimationFrame((time) => {
+      cycleStart = time;
+      schedule();
+    });
+    let shown = false;
+    new ResizeObserver(([entry]) => {
+      const visible = entry.contentRect.width > 0;
+      if (visible && !shown) restart();
+      shown = visible;
+    }).observe(input);
+    input.addEventListener('blur', () => { if (!input.value) restart(); });
+    input.addEventListener('input', () => { if (!input.value) restart(); });
   }
 
   const audio = document.createElement('button');
