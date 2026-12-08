@@ -74,44 +74,18 @@ export function animationLabel(link) {
 }
 
 /**
- * The postMessage command that pauses or plays a YouTube or Vimeo player (youtubeEmbedUrl
- * enables YouTube's API).
- * @param {string} src the player URL
- * @param {'pause'|'play'} command
- * @returns {string}
- */
-export function frameCommand(src, command) {
-  if (isVimeo(src)) return JSON.stringify({ method: command });
-  return JSON.stringify({ event: 'command', func: `${command}Video`, args: '' });
-}
-
-/**
- * Pauses or plays a YouTube or Vimeo player through its postMessage API.
- * @param {HTMLIFrameElement} frame
- * @param {'pause'|'play'} command
- */
-export function commandFrame(frame, command) {
-  let origin = '';
-  try {
-    ({ origin } = new URL(frame.src));
-  } catch {
-    return;
-  }
-  // only to the player's own origin (an about:blank frame has none)
-  if (!origin || origin === 'null') return;
-  frame.contentWindow?.postMessage(frameCommand(frame.src, command), origin);
-}
-
-/**
  * Pauses the media of content that is no longer shown (WCAG 1.4.2): video elements, and YouTube
  * and Vimeo players through their postMessage API (youtubeEmbedUrl enables YouTube's). Used for
- * hidden tab panels (blocks/tabs), inactive carousel slides (blocks/gen-carousel) and videos
- * scrolled out of view (blocks/video).
+ * hidden tab panels (blocks/tabs) and inactive carousel slides (blocks/gen-carousel).
  * @param {Element} container
  */
 export function pauseMedia(container) {
   container.querySelectorAll('video').forEach((video) => video.pause());
-  container.querySelectorAll('iframe').forEach((frame) => commandFrame(frame, 'pause'));
+  container.querySelectorAll('iframe').forEach((frame) => {
+    const message = isVimeo(frame.src) ? '{"method":"pause"}'
+      : '{"event":"command","func":"pauseVideo","args":""}';
+    frame.contentWindow?.postMessage(message, '*');
+  });
 }
 
 /** the MIME type of a video file URL, e.g. video/mp4 */

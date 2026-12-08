@@ -68,17 +68,15 @@ export const createVimeoFrame = (url, params = {}, className = '', options = {})
  * @param {{
  *   autoplay?: boolean, background?: boolean, muted?: boolean, loop?: boolean,
  *   controls?: boolean, poster?: string, start?: number, end?: number, title?: string,
- *   tracks?: { src: string, srclang: string, label: string }[], contextMenu?: boolean
+ *   tracks?: { src: string, srclang: string, label: string }[]
  * }} [options] background: muted, looping, inline, without controls; muted: defaults to
- *   autoplay; start / end: seconds (a media fragment); tracks: WebVTT captions; contextMenu:
- *   keeps the browser's right-click menu (picture-in-picture, loop, "Save video as"), off by
- *   default. A refused autoplay dispatches video:autoplayblocked on the element.
+ *   autoplay; start / end: seconds (a media fragment); tracks: WebVTT captions
  * @returns {HTMLVideoElement}
  */
 export function createVideoElement(source, options = {}) {
   const {
     autoplay = false, background = false, poster = '', start = 0, end = 0, title = '',
-    tracks = [], contextMenu = false,
+    tracks = [],
   } = options;
   // muted by default when it plays on its own (browsers only autoplay muted videos)
   const muted = background || (options.muted ?? autoplay);
@@ -86,7 +84,7 @@ export function createVideoElement(source, options = {}) {
   video.controls = !background && options.controls !== false;
   // no Download in the player's menu (Chrome, Edge), nor "Save video as" on right-click
   video.setAttribute('controlslist', 'nodownload');
-  if (!contextMenu) video.addEventListener('contextmenu', (e) => e.preventDefault());
+  video.addEventListener('contextmenu', (e) => e.preventDefault());
   video.loop = background || !!options.loop;
   video.muted = muted;
   // the muted attribute too: browsers only autoplay videos that are muted from the start
@@ -111,12 +109,7 @@ export function createVideoElement(source, options = {}) {
     if (i === 0) track.default = true;
     video.append(track);
   });
-  if (autoplay) {
-    video.addEventListener('canplay', () => video.play().catch(() => {
-      // e.g. the browser allows no autoplay: a pause / play button shows it isn't playing
-      video.dispatchEvent(new CustomEvent('video:autoplayblocked'));
-    }), { once: true });
-  }
+  if (autoplay) video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
   return video;
 }
 
