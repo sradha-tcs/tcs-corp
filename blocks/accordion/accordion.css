@@ -35,7 +35,7 @@
   padding: var(--space-600) 0.625rem var(--space-600) 0;
   color: var(--color-text-default);
   font-size: var(--heading-font-size-m);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-regular);
   line-height: var(--heading-line-height-m);
   letter-spacing: calc(-0.015 * var(--heading-font-size-m));
   list-style: none;
@@ -116,7 +116,7 @@
   padding: var(--space-400) 0 var(--space-600);
   border-top: var(--border-width-100) solid var(--color-border);
   color: var(--color-text-secondary);
-  font-size: var(--body-font-size-l);
+  font-size: var(--body-font-size-m);
   line-height: var(--body-line-height);
 }
 
