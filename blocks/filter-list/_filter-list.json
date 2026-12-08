@@ -442,6 +442,22 @@
         {
           "component": "boolean",
           "valueType": "boolean",
+          "name": "hideReadMore",
+          "label": "Hide Read more link",
+          "description": "Featured cards without the Read more link; the card title is the link instead.",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "cardStyle"
+              },
+              "featured"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
           "name": "enableFeatured",
           "label": "Enable featured cards",
           "description": "Large cards, one after each page of cards.",

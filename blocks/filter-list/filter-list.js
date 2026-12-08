@@ -166,6 +166,8 @@ function readConfig(block) {
     logic: pick(props.filterlogic, ['and', 'or'], 'and'),
     style: pick(props.cardstyle, STYLES, 'mixed'),
     featured: flag(props.enablefeatured, true),
+    // Card style Featured: Hide Read more link (the title becomes the card's link)
+    hideReadMore: flag(props.hidereadmore, false),
     featuredRule: pick(props.featuredrule, FEATURED_RULES, 'featured'),
     featuredPages: [
       ...pathsOf(props.featureditems), ...pathsOf(props.featuredpages), ...items.featuredPages,
@@ -426,9 +428,13 @@ export default async function decorate(block) {
           return card('compact', [tagRow(page), titleLink(page), meta(page)]);
         }
         if (style === 'featured') {
+          // Hide Read more link: the title is the card's link instead of the call to action
+          const { hideReadMore } = config;
           return card('large', [
-            media(page, CARD_IMAGE), tagRow(page), element('h3', 'filter-list-card-title', titleOf(page)),
-            description(page), meta(page), action(page, t('readMore', 'Read more'), 'tertiary'),
+            media(page, CARD_IMAGE), tagRow(page),
+            hideReadMore ? titleLink(page) : element('h3', 'filter-list-card-title', titleOf(page)),
+            description(page), meta(page),
+            hideReadMore ? null : action(page, t('readMore', 'Read more'), 'tertiary'),
           ]);
         }
         // Combined data: the tags above the title, the content type and the date below it
