@@ -968,8 +968,15 @@ the caption and the transcript paragraph, then wires the playback:
 `createVideoElement` (`decorators/media-decorator.js`, URLs from `utils/media.js`). `whenLoaded`
 sets `data-embed-loaded="true"` on `canplay` / iframe `load`. The module exports only `decorate`.
 
-**CSS (`video.css`).** Sizes and radius through `--video-max-width`, `--video-radius`
-(`--radius-image` with Rounded Corners), `--video-aspect-ratio`; the Play button restyles the
+**CSS (`video.css`).** Every value comes from a design token of `styles/styles.css` (`--space-*`,
+`--radius-image`, `--overlay-image-strong`, the colour and type tokens) or, without a shared token,
+from a block variable declared at the top of the file on `.video` and the pop-up player
+(`.modal .video-modal-player`, outside the block): `--video-size-large` / `-medium` / `-small`
+(56.25 / 40 / 26.25rem), `--video-play-size` / `-tablet` (3.5 / 4.5rem), `--video-play-overlay`,
+`--video-play-hover-scale`, `--video-transition-duration` / `-easing`, `--video-toggle-z-index`,
+`--video-fill` (100%), `--video-modal-max-width` / `-height` (75rem / 80vh) and
+`--video-aspect-ratio`. Sizes and radius through `--video-max-width`, `--video-radius`
+(`--radius-image` with Rounded Corners, else `--space-0`); the Play button restyles the
 primary icon button (`--icon-button-size`, overlay background, KB-D-087); the poster stays until `data-embed-loaded="true"`, the player is hidden
 until then; the modal player styles (`.modal .video-modal-player`) live here too.
 
@@ -1176,3 +1183,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.27 | Block audit: the poster field renamed `poster` (the grouped field wasn't delivered in a key-value block) | docs/handover revision history | 19 October 2026 |
 | Handover 2.29 | Re-audit: Vimeo URLs, the Video pop-up (name, focus, double click), sample content removed from templates; non-image DAM assets to be published | docs/handover revision history | 20 October 2026 |
 | Not recorded | Design system alignment (KB-D-087): Rounded Corners use `--radius-image`; the Play button is the design's video card play button (56px, 72px from 641px, translucent dark overlay, hover scale off for reduced motion) instead of a black icon button scaled 1.4×; the caption takes the body small line height | feature/design-system-v4 | 1 December 2026 |
+| — | CSS: every value from a `styles/styles.css` token, else a block variable (`--video-size-*`, `--video-play-*`, `--video-transition-*`, `--video-toggle-z-index`, `--video-fill`, `--video-modal-max-*`); the transcript paragraph selected by its link (`p:has(> .video-transcript)`) instead of its place after the media or caption, so it also matches in the DA editor; no visual change | feature/video-g | 8 December 2026 |

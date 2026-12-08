@@ -1,15 +1,35 @@
 /*
  * Video (Block Collection based), site styles: a media block, edge to edge in full-width sections
  * up to its Size; Rounded takes the design's image corners, the Play button the design's video
- * card play button (Cards: 72px, 56px on mobile, on a translucent image overlay)
+ * card play button (Cards: 72px, 56px on mobile, on a translucent image overlay).
+ * Values come from the design tokens of styles/styles.css; the Video values without a shared
+ * token are the block variables below (also on the pop-up player, which is outside the block).
  */
-.video {
+.video,
+.modal .video-modal-player {
+  /* Video values without a shared design token */
   --video-aspect-ratio: 16 / 9;
-  --video-radius: 0;
-  --video-max-width: 56.25rem;
+  --video-fill: 100%;
+  --video-size-large: 56.25rem;
+  --video-size-medium: 40rem;
+  --video-size-small: 26.25rem;
+  --video-toggle-z-index: 2;
+  --video-play-size: 3.5rem;
+  --video-play-size-tablet: 4.5rem;
+  --video-play-overlay: color-mix(in srgb, var(--overlay-image-strong) 72%, transparent);
+  --video-play-hover-scale: 1.06;
+  --video-transition-duration: 0.2s;
+  --video-transition-easing: ease;
+  --video-modal-max-width: 75rem;
+  --video-modal-max-height: 80vh;
+}
+
+.video {
+  --video-radius: var(--space-0);
+  --video-max-width: var(--video-size-large);
 
   max-width: var(--video-max-width);
-  margin: 0 auto;
+  margin: var(--space-0) auto;
 }
 
 .video.video-rounded {
@@ -22,20 +42,20 @@
 }
 
 .video.video-size-medium {
-  --video-max-width: 40rem;
+  --video-max-width: var(--video-size-medium);
 }
 
 .video.video-size-small {
-  --video-max-width: 26.25rem;
+  --video-max-width: var(--video-size-small);
 }
 
 /* Alignment (sizes other than full width) */
 .video.video-align-left {
-  margin-inline: 0 auto;
+  margin-inline: var(--space-0) auto;
 }
 
 .video.video-align-right {
-  margin-inline: auto 0;
+  margin-inline: auto var(--space-0);
 }
 
 /* the player area keeps the aspect ratio, so the page doesn't shift while it loads */
@@ -50,7 +70,7 @@
 /* pause / stop for a video playing without controls (WCAG 2.2.2) */
 .video .video-media > .video-toggle {
   position: absolute;
-  z-index: 2;
+  z-index: var(--video-toggle-z-index);
   inset-block-end: var(--space-300);
   inset-inline-end: var(--space-300);
 }
@@ -59,9 +79,9 @@
 .video .video-media > .video-frame,
 .video .video-media > .video-placeholder {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: var(--space-0);
+  width: var(--video-fill);
+  height: var(--video-fill);
 }
 
 .video .video-media > .video-placeholder {
@@ -77,37 +97,39 @@
 .video .video-frame iframe,
 .modal .video-modal-player .video-frame iframe {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
+  inset: var(--space-0);
+  width: var(--video-fill);
+  height: var(--video-fill);
+  border: var(--space-0);
 }
 
 .video .video-placeholder picture {
   position: absolute;
-  inset: 0;
+  inset: var(--space-0);
 }
 
 .video .video-placeholder img {
-  width: 100%;
-  height: 100%;
+  width: var(--video-fill);
+  height: var(--video-fill);
   object-fit: cover;
 }
 
 .video .video-placeholder button.video-placeholder-play {
-  --icon-button-size: 3.5rem;
+  --icon-button-size: var(--video-play-size);
 
   position: relative;
   border-color: transparent;
-  background-color: color-mix(in srgb, var(--overlay-image-strong) 72%, transparent);
+  background-color: var(--video-play-overlay);
   color: var(--color-icon-on-brand);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color var(--video-transition-duration) var(--video-transition-easing),
+    transform var(--video-transition-duration) var(--video-transition-easing);
 }
 
 .video .video-placeholder button.video-placeholder-play:is(:hover, :focus-visible) {
   background-color: var(--overlay-image-strong);
   color: var(--color-icon-on-brand);
-  transform: scale(1.06);
+  transform: scale(var(--video-play-hover-scale));
 }
 
 /* the poster stays until the video can play, then gives way to it */
@@ -125,39 +147,39 @@
 }
 
 .video .video-caption > :first-child {
-  margin-top: 0;
+  margin-top: var(--space-0);
 }
 
 .video .video-caption > :last-child {
-  margin-bottom: 0;
+  margin-bottom: var(--space-0);
 }
 
-.video .video-caption + p,
-.video .video-media + p {
-  margin: var(--space-200) 0 0;
+/* the transcript link's paragraph (by its link, not its place: the editor wraps each element) */
+.video p:has(> .video-transcript) {
+  margin: var(--space-200) var(--space-0) var(--space-0);
   font-size: var(--body-font-size-s);
 }
 
 /* Play in a Pop-up: the player in the modal dialog */
 .modal .video-modal-player {
   position: relative;
-  width: min(100%, 75rem, calc(80vh * (var(--video-aspect-ratio))));
+  width: min(var(--video-fill), var(--video-modal-max-width), calc(var(--video-modal-max-height) * (var(--video-aspect-ratio))));
   aspect-ratio: var(--video-aspect-ratio);
 }
 
 .modal .video-modal-player > video {
-  width: 100%;
-  height: 100%;
+  width: var(--video-fill);
+  height: var(--video-fill);
 }
 
 .modal .video-modal-player > .video-frame {
   position: absolute;
-  inset: 0;
+  inset: var(--space-0);
 }
 
 @media (width > 640px) {
   .video .video-placeholder button.video-placeholder-play {
-    --icon-button-size: 4.5rem;
+    --icon-button-size: var(--video-play-size-tablet);
   }
 }
 
