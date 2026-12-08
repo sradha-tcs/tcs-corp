@@ -361,7 +361,7 @@ The Accordion has one option, **Accordion Icon** in the Display tab (`classes_ic
 | Optional fields | Text (recommended), Additional tab |
 | Dialog configuration | Accordion Icon Chevron (empty value) |
 | Rendering | `details.accordion-item` per item with `summary.accordion-item-label` and `div.accordion-item-body`; native marker hidden, chevron drawn by `summary::after` and rotated 180 degrees when open; the items share a `name` (exclusive) |
-| Desktop / tablet / mobile | Same layout at every width; the summary is the H5 size up to 640px and the H4 size from 641px (semibold), the body body large; the token sizes step at 641 / 768 / 1024px |
+| Desktop / tablet / mobile | Same layout at every width; the summary in `--heading-font-size-m` (20 / 22 / 24px at mobile / from 641px / from 1024px), regular; the body in `--body-font-size-m` (14px); the token sizes step at 641 / 1024px |
 | Accessibility | Native disclosure semantics and keyboard support; visible focus outline; decorative chevron |
 | Data layer | `cmp:show` / `cmp:hide` per toggle, `dc:title` = summary |
 | Personalization and fallback | None; the authored items render |
@@ -411,7 +411,7 @@ Scenario: a careers FAQ on a careers page, below a Title "Frequently asked quest
 Steps: add a Title above the block, add the Accordion, add four Accordion Items, fill Summary and Text of each, set the Anchor ID, preview, publish.
 
 - **Expected output:** four closed rows with a 1px divider below each and chevrons; each opens to its answer; several can be open at once.
-- **Responsive:** the same stack at every width; summaries 18px up to 640px, 22px from 641px and 24px from 1024px; bodies 18px.
+- **Responsive:** the same stack at every width; summaries 20px up to 640px, 22px from 641px and 24px from 1024px (regular); bodies 14px.
 - **Accessibility:** each summary is a keyboard-operable disclosure named by its text; the Title gives the FAQ a heading.
 - **Analytics / data layer:** the block is `component.anchor-careers-faq` (`@type` `tcs-corp/components/accordion`); opening item 1 pushes `cmp:show` with `dc:title` "How do I apply for a role at TCS?"; the "Graduate careers" link pushes `cmp:click`.
 - **Personalization fallback:** none; the authored items render for every visitor.
@@ -479,12 +479,12 @@ This block does not currently expose verified personalization behavior. There is
 
 ## Responsive Behavior
 
-The rows follow the design's ListShowcase accordion (KB-D-087): a 1px divider below each row (none above the first), summaries at least 58px high with 8px above and below and 10px between the chevron and the edge, semibold; the body in body large (`--body-font-size-l`, 18px / 1.4) in `--color-text-secondary`, 30px from the end and 12px below. The block CSS has one media query (641px); the sizes come from tokens in `styles/styles.css`.
+The rows: a 1px divider above the first row and below each row, summaries with 24px above and below and 10px between the chevron and the edge, regular weight (`--font-weight-regular`); the body in `--body-font-size-m` (14px / 1.4) in `--color-text-secondary`, 16px above and 24px below, below a 1px divider. The block CSS has no width media query; the sizes come from tokens in `styles/styles.css`.
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Up to 640px | Full-width rows; summary 18px (`--heading-font-size-s`, -0.01em), body 18px; long summaries wrap | No images | Tap or keyboard toggles an item |
-| 641px to 1023px | Same rows; summary 22px (`--heading-font-size-m`, -0.015em) | No images | Hover and focus colour the summary brand blue |
+| Up to 640px | Full-width rows; summary 20px (`--heading-font-size-m`, -0.015em, regular), body 14px; long summaries wrap | No images | Tap or keyboard toggles an item |
+| 641px to 1023px | Same rows; summary 22px | No images | Hover and focus give the summary a light fill and move it in by 8px |
 | 1024px and wider | Same rows; summary 24px | No images | As above |
 
 In a full-width section the Accordion keeps the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page), as the text around it; in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
@@ -600,7 +600,7 @@ graph LR
 | ACCORDION-QA-07 | Hide block | Hide block on | Hidden on the page; faded and outlined in edit mode |
 | ACCORDION-QA-08 | Animation | Animation Type Fade left | Items appear one after another on scroll; nothing plays in edit mode or with reduced motion |
 | ACCORDION-QA-09 | Multiple instances | Two Accordions on one page | Independent; data-layer ids `accordion-1`, `accordion-2` (without Anchor IDs) |
-| ACCORDION-QA-10 | Viewports | 375px, 768px, 1440px | Same layout; summary 18px up to 640px, 22px from 641px, 24px from 1024px; page gutter in a full-width section |
+| ACCORDION-QA-10 | Viewports | 375px, 768px, 1440px | Same layout; summary 20px up to 640px, 22px from 641px, 24px from 1024px, regular; body 14px; page gutter in a full-width section |
 | ACCORDION-QA-11 | Keyboard | Tab, Enter, Space | Focus outline visible; Enter and Space toggle |
 | ACCORDION-QA-12 | Data layer | Open, then close item 1 | `cmp:show` then `cmp:hide` with `dc:title` = summary; no `cmp:click` for the summary |
 | ACCORDION-QA-13 | Link in an answer | Click a link in an open body | `cmp:click` with `xdm:linkURL` |
@@ -675,3 +675,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.27 | Block ecosystem audit: the Accordion no longer renders an empty item from the dialog tab row | docs/handover revision history | 19 October 2026 |
 | Handover 2.31 | Re-audit fixes checked on the live pages, including the Accordion items | docs/handover revision history | 20 October 2026 |
 | — | Design system alignment: the ListShowcase accordion row (58px, H5 / H4 semibold summary, body large secondary body, no top divider), page gutter in full-width sections, focus offset token | KB-D-087 | 1 December 2026 |
+| — | Summary weight regular (was semibold), body `--body-font-size-m` 14px (was body large 18px) | Supplied stylesheet | 8 December 2026 |
