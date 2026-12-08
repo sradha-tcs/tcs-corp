@@ -903,12 +903,12 @@ button.button.outline:disabled {
   opacity: 0.4;
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.outline:not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) a.button.outline:not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *) {
   border-color: var(--white-1000);
   color: var(--white-1000);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.outline:is(:hover, :focus-visible):not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) a.button.outline:is(:hover, :focus-visible):not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *) {
   border-color: var(--white-1000);
   background-color: var(--white-1000);
   color: var(--black-1000);
@@ -1436,11 +1436,12 @@ main .section.dark {
 }
 
 /*
- * Section Style (models/_section.json): Default, Grey, Dark, Dark Green, as the Teaser's BG Color:
- * only the background colour; the section's own spacing moves inside the colour (margin -> padding,
- * no space added). On Dark and Dark Green the text tokens turn light for everything in the section.
+ * Section Style (models/_section.json): Default, Grey, Dark, Dark Green, Navy, as the Teaser's BG
+ * Color: only the background colour; the section's own spacing moves inside the colour (margin ->
+ * padding, no space added). On Dark, Dark Green and Navy the text tokens turn light for everything
+ * in the section.
  */
-main .section:is(.bg-grey, .bg-dark, .bg-dark-green) {
+main .section:is(.bg-grey, .bg-dark, .bg-dark-green, .bg-navy-color) {
   margin: 0;
   padding: var(--page-block-padding) 0;
 }
@@ -1455,6 +1456,11 @@ main .section.bg-dark {
 
 main .section.bg-dark-green {
   background-color: var(--color-bg-dark-green);
+}
+
+/* Navy: the site's navy (#011627, as the Teaser's and Columns Container's BG Color Navy) */
+main .section.bg-navy-color {
+  background-color: var(--color-bg-brand-hover);
 }
 
 main .section.brand {
@@ -1472,13 +1478,13 @@ main .section.dark a:hover:not(.button) {
 }
 
 /*
- * Theme contract of the dark backgrounds (Section Style and Columns Container BG Color Dark /
- * Dark Green): the text, link and focus tokens turn light for everything inside, so blocks that
- * use the tokens follow; a block with its own light background inside (Teaser or Columns
+ * Theme contract of the dark backgrounds (Section Style Dark / Dark Green / Navy and Columns
+ * Container BG Color Dark / Dark Green): the text, link and focus tokens turn light for
+ * everything inside, so blocks that use the tokens follow; a block with its own light background inside (Teaser or Columns
  * Container BG Color Grey) sets them back. Blocks with their own dark theme (Teaser Dark, cards
  * with a Card colour) keep their own colours.
  */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) {
   --color-text-default: var(--color-text-on-neutral);
   --color-text-secondary: var(--color-text-inverse-secondary);
   --color-text-brand: var(--brand-300);
@@ -1492,7 +1498,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) {
   color: var(--color-text-on-neutral);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) :is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) :is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) {
   --color-text-default: var(--black-1000);
   --color-text-secondary: var(--slate-700);
   --color-text-brand: var(--brand-400);
@@ -1513,8 +1519,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) :is(.t
  * light inside the dark backgrounds and dark again in their light islands, as the site's tokens.
  */
 :root,
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) :is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote),
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color),
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) :is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote),
 main .block.columns-container.bg-navy {
   --color-surface: var(--color-bg-default);
   --color-surface-secondary: var(--color-bg-secondary);
@@ -1562,7 +1568,7 @@ main .block.columns-container.bg-navy {
  * filter pills on the dark colours: a 10% white surface with a #b2b2b2 outline and white text
  * (white on Dark green + 10% white 6.4:1; outline 5.9:1); a selected pill keeps its light brand chip
  */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .tag-filter:not(.active, [aria-current], [aria-pressed='true']) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .tag-filter:not(.active, [aria-current], [aria-pressed='true']) {
   --tag-color: var(--color-text-on-neutral);
   --tag-bg: var(--white-200);
   --tag-border: var(--slate-400);
@@ -1572,7 +1578,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .tag-f
 }
 
 /* links in running text: underlined on the dark colours (not told apart by colour alone) */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) p a:any-link:not(.button) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) p a:any-link:not(.button) {
   text-decoration: underline;
 }
 
@@ -1582,19 +1588,19 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) p a:an
  * Buttons with an authored background or text colour option (button-bg-*, secondary-bg-*,
  * cta-text-*: Teaser, Page Header, Hero, Image Collage) keep the authored colours.
  */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.secondary:not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *, [class*='bg-'], [class*='cta-text-']) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) a.button.secondary:not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *, [class*='bg-'], [class*='cta-text-']) {
   border-color: var(--color-border-neutral-secondary);
   background-color: var(--grey-900);
   color: var(--color-text-on-neutral);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.secondary:is(:hover, :focus-visible):not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *, [class*='bg-'], [class*='cta-text-']) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) a.button.secondary:is(:hover, :focus-visible):not(:is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *, [class*='bg-'], [class*='cta-text-']) {
   background-color: var(--slate-900);
   color: var(--color-text-on-neutral);
 }
 
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) a.button.tertiary:not(:hover, :focus-visible, :is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) a.button.tertiary:not(:hover, :focus-visible, :is(.teaser.bg-grey, .block.columns-container.bg-grey, .testimonial.bg-grey, .quote) *) {
   color: var(--color-text-on-neutral);
 }
 

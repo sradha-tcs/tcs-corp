@@ -147,13 +147,13 @@
  * pills on the dark colours (as the global filter pill): a 10% white surface with a #b2b2b2
  * outline and white text; the selected tab keeps its light brand chip (#216ac3 on #edf3fa, 4.9:1)
  */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .tabs.pills > .tabs-list > .tabs-tab:not([aria-selected='true']) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .tabs.pills > .tabs-list > .tabs-tab:not([aria-selected='true']) {
   border-color: var(--slate-400);
   background-color: var(--white-200);
   color: var(--color-text-on-neutral);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .tabs.pills > .tabs-list > .tabs-tab:not([aria-selected='true']):hover {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .tabs.pills > .tabs-list > .tabs-tab:not([aria-selected='true']):hover {
   border-color: var(--white-1000);
   background-color: var(--white-300);
 }

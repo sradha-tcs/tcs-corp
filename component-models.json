@@ -367,9 +367,13 @@
           {
             "name": "Dark Green",
             "value": "bg-dark-green"
+          },
+          {
+            "name": "Navy",
+            "value": "bg-navy-color"
           }
         ],
-        "description": "The background colour of the section, as the Teaser's BG Color: only the colour (the section keeps its own spacing, inside the colour); text, links and buttons turn light on Dark and Dark Green."
+        "description": "The background colour of the section, as the Teaser's BG Color: only the colour (the section keeps its own spacing, inside the colour); text, links and buttons turn light on Dark, Dark Green and Navy."
       },
       {
         "component": "select",
@@ -28306,10 +28310,6 @@
         "value": "h2",
         "options": [
           {
-            "name": "H1",
-            "value": "h1"
-          },
-          {
             "name": "H2",
             "value": "h2"
           },
@@ -28336,7 +28336,7 @@
         "valueType": "string",
         "name": "headerPosition",
         "label": "Heading position",
-        "description": "Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 768px wide (above it on smaller screens), with a larger statement-style heading.",
+        "description": "Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 1024px wide; above the list on tablet and mobile.",
         "value": "",
         "options": [
           {

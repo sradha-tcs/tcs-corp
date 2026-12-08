@@ -976,7 +976,7 @@
 }
 
 /* on the dark backgrounds of the theme contract: no tint (its light colour is for light rows) */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-row:has(.list-card-link):is(:hover, :focus-within):not(:is(.teaser, .block.columns-container).bg-grey *) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-row:has(.list-card-link):is(:hover, :focus-within):not(:is(.teaser, .block.columns-container).bg-grey *) {
   background-color: transparent;
 }
 
@@ -1777,20 +1777,20 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * Dark / Dark Green, styles/styles.css): image cards, which have no Card colour of their own,
  * turn light; panel, report and statistic cards keep their Card colour.
  */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image {
   color: var(--color-text-on-neutral);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
   color: var(--color-text-secondary);
 }
 
 /* on the dark backgrounds of the theme contract: the white card keeps its dark text */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list.impact-cards .list-card-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list.impact-cards .list-card-image {
   color: var(--color-text-neutral);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list.impact-cards .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list.impact-cards .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
   color: var(--color-text-secondary);
 }
 
@@ -1910,7 +1910,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * On the dark backgrounds of the theme contract (styles/styles.css): the white card keeps its
  * dark text, link and focus colours (the values the Grey Teaser and Columns Container set back)
  */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-half-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-half-image {
   --color-text-default: var(--black-1000);
   --color-text-secondary: var(--slate-700);
   --color-text-brand: var(--brand-400);
@@ -2042,6 +2042,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   color: var(--list-card-description-color);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card:is(.description-color-white, .description-color-cdcdcd) .list-card-description {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card:is(.description-color-white, .description-color-cdcdcd) .list-card-description {
   color: var(--list-card-description-color);
 }

@@ -45,7 +45,7 @@
   color: var(--slate-600);
 }
 
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .text-block.second-text-gray:not(:is(.teaser, .block.columns-container).bg-grey *) .second-text {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .text-block.second-text-gray:not(:is(.teaser, .block.columns-container).bg-grey *) .second-text {
   color: var(--color-text-secondary);
 }
 
