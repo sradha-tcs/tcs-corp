@@ -135,7 +135,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Eyebrow | `eyebrow` | text | No | — | — | Optional short label above the title. | — |
 | Title | `title` | text | No | — | — | — | — |
-| Title Type | `titleType` | select | No | `h2` | H1 (48px, tablet 36px, mobile 32px) (`h1`), H2 (40px, tablet 32px, mobile 28px) (`h2`), H3 (28px, mobile 24px) (`h3`), H4 (24px, tablet 22px, mobile 20px) (`h4`), H5 (20px, mobile 18px) (`h5`) | The heading level of the title, which also sets its size and weight (desktop / tablet / mobile), as the Teaser. Use one H1 per page. Delivered with `title` (field collapse). | — |
+| Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`) | The heading level of the title, which also sets its size and weight (desktop / tablet / mobile), as the Teaser. Use one H1 per page. Delivered with `title` (field collapse). | — |
 | Hide Title | `titleHidden` | boolean | No | `false` | on / off | The title stays available to screen readers. | — |
 | Description | `description` | richtext | No | "" | — | — | — |
 | Show Description | `showDescription` | boolean | No | `true` | on / off | — | — |
@@ -157,7 +157,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Title weight | `titleWeight` | select | No | "" | Layout default (""), Regular (`title-regular`), Semibold (`title-semibold`) | — | — |
-| Description size | `descriptionSize` | select | No | "" | Default (14px) (""), 16px (`title-16`), Body Large (18px) (`title-18`) | The description text at every width: Default 14px (line height 19.6px, as the Teaser); 16px (22.4px); Body Large 18px (25.2px). | — |
+| Description size | `descriptionSize` | select | No | "" | Default (""), Medium (`title-16`), Body Large (`title-18`) | The description text at every width: Default 14px (line height 19.6px, as the Teaser); Medium 16px (22.4px); Body Large 18px (25.2px). | — |
 | Background color | `backgroundColor` | select | No | "" | Dark (""), Navy (`bg-navy`) | Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39). | — |
 | Background image | `backgroundImage` | reference | No | — | — | Optional. Fills the block behind the collage images, under a dark overlay that keeps the text readable; the background colour shows while it loads. It doesn't move. | — |
 | Background image alt text | `backgroundImageAlt` | text | No | — | — | Describe the image for screen readers. Leave empty if the image is decorative. Delivered with `backgroundImage` (field collapse). | — |
@@ -262,20 +262,20 @@ The title takes the heading style of its Title Type at every width, the same as 
 | Title Type | Desktop (1024px+) | Tablet (641-1023px) | Mobile (up to 640px) | Weight |
 | --- | --- | --- | --- | --- |
 | H1 | 48px | 36px | 32px | 400 |
-| H2 (default) | 40px | 32px | 28px | 400 |
+| H2 (default) | 40px | 36px | 28px | 400 |
 | H3 | 28px | 28px | 24px | 500 |
 | H4 | 24px | 22px | 20px | 400 |
 | H5 | 20px | 20px | 18px | 600 |
 
-H1 and H2 on tablet (36 / 32px) are the block's own, as the Teaser's (the site tokens give 40 / 36px there). H6 is no longer offered; titles authored as H6 look like H5.
+H1 on tablet (36px) is the block's own, as the Teaser's (the site token gives 40px there); H2 follows the global Heading 2 token at every width. H6 is no longer offered; titles authored as H6 look like H5.
 
 Description size applies at every width (the former Description size (Tablet) and (Mobile) fields are removed):
 
 | Option | Class | The description |
 | --- | --- | --- |
-| Default (14px) | `""` | Body: 14px, weight 400, letter-spacing -0.07px, line height 19.6px, as the Teaser's description |
-| 16px | `title-16` | 16px, weight 400, line height 22.4px (the former default) |
-| Body Large (18px) | `title-18` | 18px, weight 400, letter-spacing normal, line height 25.2px (the global `--body-large-*`) |
+| Default | `""` | Body: 14px, weight 400, letter-spacing -0.07px, line height 19.6px, as the Teaser's description |
+| Medium | `title-16` | 16px, weight 400, line height 22.4px (the former default) |
+| Body Large | `title-18` | 18px, weight 400, letter-spacing normal, line height 25.2px (the global `--body-large-*`) |
 
 The former Body Standard option (`title-14`) gives the default size and is read for blocks authored before.
 
@@ -586,6 +586,9 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Description size options named Default, Medium and Body Large (before Default (14px), 16px and Body Large (18px)); the sizes stay in the field's help text | User request (feature/image-collage) | 8 December 2026 |
+| — | Title Type options labelled H1 to H5 only (the sizes are in the README's title table, not in the dialog) | User request (feature/image-collage) | 8 December 2026 |
+| — | Title Type H2 on tablet 36px (before 32px): H2 follows the global Heading 2 token at every width (40 / 36 / 28px), as the Teaser | User request (feature/image-collage) | 8 December 2026 |
 | — | Image colour (Style tab, `imageColour`): Per image (default), All in colour (`images-normal`) or All black and white (`images-black-white`), for every image whatever its own Image treatment; the depth look of Zig-zag + parallax below 1024px no longer blurs the photos (before 0.4–3.6px), its opacity and scale stay | User request (feature/image-collage) | 7 December 2026 |
 | — | Desktop photos (1024px and above) at the design's "Background / independent photos" frame in every Image animation: positions and sizes in % of the block (before fixed rem sizes, and photos 3 and 7 moved left up to 1175px), photo 9 197.82px wide 233.97px from the right, Figma opacity, 24px corners, images filling their boxes; Zig-zag + parallax no longer uses its own positions and depth look (opacity, blur, scale) there, only its movement differs; tablet, mobile and the texture image unchanged | User request (feature/image-collage) | 7 December 2026 |
 | — | Text spacing: 20px between title and description, 16px between description and CTAs at every width (before 30-63px and 62-188px of visible space); the fixed heights of the content, text area, title and description removed (they sized to the Figma frame and clipped two-line titles on tablet and desktop), so the boxes size to their text; the block's height is unchanged | User request (feature/image-collage) | 7 December 2026 |

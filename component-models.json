@@ -17864,23 +17864,23 @@
         "value": "h2",
         "options": [
           {
-            "name": "H1 (48px, tablet 36px, mobile 32px)",
+            "name": "H1",
             "value": "h1"
           },
           {
-            "name": "H2 (40px, tablet 32px, mobile 28px)",
+            "name": "H2",
             "value": "h2"
           },
           {
-            "name": "H3 (28px, mobile 24px)",
+            "name": "H3",
             "value": "h3"
           },
           {
-            "name": "H4 (24px, tablet 22px, mobile 20px)",
+            "name": "H4",
             "value": "h4"
           },
           {
-            "name": "H5 (20px, mobile 18px)",
+            "name": "H5",
             "value": "h5"
           }
         ],
@@ -18138,19 +18138,19 @@
         "value": "",
         "options": [
           {
-            "name": "Default (14px)",
+            "name": "Default",
             "value": ""
           },
           {
-            "name": "16px",
+            "name": "Medium",
             "value": "title-16"
           },
           {
-            "name": "Body Large (18px)",
+            "name": "Body Large",
             "value": "title-18"
           }
         ],
-        "description": "The description text at every width: Default 14px (line height 19.6px, as the Teaser); 16px (22.4px); Body Large 18px (25.2px)."
+        "description": "The description text at every width: Default 14px (line height 19.6px, as the Teaser); Medium 16px (22.4px); Body Large 18px (25.2px)."
       },
       {
         "component": "select",
