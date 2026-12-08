@@ -664,13 +664,14 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * the header block: 70px below the header bar on mobile, 76px from 641px (Figma: content 160px
  * from the top under a 90px logo bar on mobile, 200px under the 124px bar on desktop; no space
  * tokens for these), in the page gutter; the meta row, the title and description and the CTAs
- * 40px apart
+ * 40px apart. Below the header bar also when the header lies over the first block (Header over
+ * the first block Always: --header-overlay-space is the header's height, styles/styles.css)
  */
 .hero .hero-article {
   display: flex;
   flex-direction: column;
   gap: var(--space-1000);
-  padding-top: 4.375rem;
+  padding-top: calc(var(--header-overlay-space, 0rem) + 4.375rem);
   padding-inline: calc(var(--page-gutter) - var(--section-padding-inline, 0rem));
 }
 
@@ -795,9 +796,18 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
   overflow-wrap: break-word;
 }
 
-/* the description: 18px, 12px lower than the title's top (Figma), paragraphs 24px apart */
+/*
+ * the title and the description start on the same line: the space above their first line's
+ * letters is trimmed (text-box), so their tops align at any Title size (Figma's fixed 12px offset
+ * only fits a 48px title); browsers without text-box keep the line boxes aligned instead
+ */
+.hero .hero-article-title,
+.hero .hero-article-description > :first-child {
+  text-box: trim-start cap alphabetic;
+}
+
+/* the description: 18px, paragraphs 24px apart */
 .hero .hero-article-description {
-  padding-top: var(--space-300);
   color: var(--color-text-default);
   font-size: var(--body-font-size-l);
   line-height: var(--body-line-height);
@@ -821,7 +831,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 
 @media (width > 640px) {
   .hero .hero-article {
-    padding-top: 4.75rem;
+    padding-top: calc(var(--header-overlay-space, 0rem) + 4.75rem);
   }
 }
 
