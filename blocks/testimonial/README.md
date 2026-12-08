@@ -571,7 +571,7 @@ Pre-publish checklist: the quote is approved; the name appears once; the stats h
 
 ## Content and Asset Guidelines
 
-- **Title:** short. **Eyebrow:** a few words. **Description:** the approved quote (the block adds no quotation marks of its own).
+- **Title:** short. **Eyebrow:** a few words. **Description:** the approved quote (the block adds no quotation marks of its own; typed quotation marks become the quote icons). A heading chosen in the Text plugin (e.g. H2) keeps its global typography, with or without quotation marks.
 - **Author:** the name only. **Designation & Location:** role, organisation and city on one or two lines.
 - **Stats:** Stats Value a single line (for example 40%); Stats Title a short label. No verified technical limit on the number of stats was identified; the columns wrap automatically.
 - **CTAs / links:** no CTA field. A standalone link in the rich text becomes a button (`decorators/content-buttons-decorator.js`).
@@ -649,7 +649,7 @@ blocks/testimonial/
 
 <!-- END GENERATED: files -->
 
-- **JavaScript (`testimonial.js`):** an async `decorate(block)`. It reads the properties (`readProperties`) and the Stat item rows (`itemRows(block, ['testimonial-stat'], KEY_VALUE_ITEM)`: by `data-aue-model` in the editor, else rows with other than two cells). It builds the title, the figure and the stats, then replaces the children.
+- **JavaScript (`testimonial.js`):** an async `decorate(block)`. It reads the properties (`readProperties`) and the Stat item rows (`itemRows(block, ['testimonial-stat'], KEY_VALUE_ITEM)`: by `data-aue-model` in the editor, else rows with other than two cells). It builds the title, the figure and the stats, then replaces the children. A quote that starts with a quotation mark (“ or ") gets the decorative quote icons (`quote-open`, `quote-close`) inside its own first and last text, and only the typed quotation marks are removed: the Text plugin's formatting stays (an H2 keeps the global H2 typography, 28 / 36 / 40px; bold and links stay); a plain-text quote looks as before.
 - **CSS (`testimonial.css`):** the column layout with the page block padding and gutter, the centred figure, the quote marks (scoped to `.testimonial-description`), the author row, the stats grid with its divider, the Grey and Navy row colours (Navy also sets the light text, brand and focus tokens), and the 641 / 768 / 1024px changes (type tokens, KB-D-087).
 - **Input DOM:** key-value rows (`eyebrow`, `title`, `titleType`, `description`, `authorName`, `authorImage`, `authorImageAlt`, `designationLocation`, `stats`, `bgColor`, `hideEyebrow`, `titleHidden`, `showDescription`, `hideAuthor`), then Stat item rows of three cells: an empty cell for the item's Stat tab, Stats Title, Stats Value (`test/items/item-rows.test.mjs`).
 - **Rendered DOM:**
@@ -824,3 +824,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.27 | Block ecosystem audit: the Quote / Testimonial Style field removed | docs/handover revision history | 19 October 2026 |
 | — | The quote is rendered as text between the two quote-mark images (it was parsed as HTML) | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
 | Not recorded | Design system alignment (KB-D-087): the page block padding and gutter (one padding instead of the row's and the block's), the section header gap between title, quote and stats, the title in Heading 2 regular, the quote in Heading 4 on mobile and Heading 2 from 641px (medium), eyebrow and author in Body small; Navy sets the light tokens (stats and focus legible); the quote marks scoped to the block, in rem; a Grey Testimonial in a dark Section is a light island (`styles/styles.css`) | feature/design-system-v4 | 1 December 2026 |
+| Not recorded | Quote marks keep the Text plugin's formatting: `testimonial.js` no longer replaces a quote that starts with a quotation mark with plain text; the quote icons go inside its first and last text and only the typed quotation marks are removed, so an H2 (or bold, links) stays and gets the global H2 typography (28 / 36 / 40px, weight, line height, letter spacing); plain-text quotes unchanged; `testimonial.css` unchanged | Branch feature/bala | 8 December 2026 |
