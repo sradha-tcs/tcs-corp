@@ -69,7 +69,7 @@ J = Margin left
 
 <!-- END GENERATED: screenshots -->
 
-Figma: [TCS Designs - Prototypes, Media contacts](https://www.figma.com/design/ymzA1VSmMIyb1wkF2DFbJj/TCS-Designs---Prototypes?node-id=5834-16648&m=dev). Measured on the local preview at 1440px: title 40px / 56px, letter-spacing -1px; region names 20px / 28px light, brand blue, -0.2px; contact lines 16px / 26px, underlined, -0.08px; 24px between a region name and its contacts and between the two columns; 40px between the title and the regions and between rows of regions (the values of the design).
+Figma: [TCS Designs - Prototypes, Media contacts](https://www.figma.com/design/ymzA1VSmMIyb1wkF2DFbJj/TCS-Designs---Prototypes?node-id=5834-16648&m=dev). Measured on the local preview at 1440px: title 40px / 48px (the global h2 line height), letter-spacing -1px; region names in the global H5 style, 20px / 27px semibold, brand blue, -0.2px; contact lines in the global Body style, 14px / 19.6px, underlined, -0.07px; 24px between a region name and its contacts and between the two columns; 40px between the title and the regions and between rows of regions (the values of the design).
 
 ## For Content Authors
 
@@ -206,7 +206,7 @@ None. Different pages show different contacts through different config rows.
 
 ## Responsive Behavior
 
-- Below 768px: one column; title 28px (`--heading-font-size-xl`; 32px from 641px), region names 18px (`--heading-font-size-s`; 20px from 641px); the title is `--section-header-content-gap` above the regions (20px, 40px from 641px; KB-D-087).
+- Below 768px: one column; title 28px (`--heading-font-size-xl`; 32px from 641px), region names 18px (the global H5 style, `--heading-5-*`; 20px from 641px); the title is `--section-header-content-gap` above the regions (20px, 40px from 641px; KB-D-087).
 - In a full-width section the block keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
 - From 768px: two columns filled **column by column**: the regions read top to bottom down the first column, then the second (the first column holds half the regions, rounded up: 3 of 5, 5 of 10; `--conf-med-cont-rows`, set by `conf-med-cont.js`), so the `order_contacts` order runs down each column; the rows of the two columns stay aligned, 24px apart (`--collection-section-item-gap`); title 36px, 40px from 1024px, region names 20px.
 - Contact lines are 16px at every width; long addresses wrap anywhere.
@@ -344,3 +344,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 24 November 2026 | Generic, independent of fixed column names: `order_contacts` takes the region column names (`reg-003, reg-001`), each bringing its action column; an action column's name counts as its region; numbers still work as positions among the region columns; separators commas, semicolons, new lines (names may hold spaces); action columns are any name ending in `action`, paired with their region by name, else the column right after it; branch Praneeth |
 | 24 November 2026 | From 768px the two columns are filled column by column (top to bottom, then the next column) instead of row by row, so the region order reads down each column; branch Praneeth |
 | 1 December 2026 | Design system alignment (KB-D-087): the page gutter in full-width sections, the header-to-content gap below the title, the item gap between the columns, underline and focus offset tokens |
+| 8 December 2026 | Typography on the global styles: the title's own line height removed (the global heading's: 1.2 for the h2, 40px / 48px at 1440px; it was 1.4); the region names in the H5 style (`--heading-5-*`: semibold, 1.35; they were light, 1.4); the contact details (name, description, email, phone) in the Body style (`--body-*`: 14px, 1.4; they were 16px / 26px); branch Praneeth |

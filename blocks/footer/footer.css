@@ -312,6 +312,11 @@ footer .footer .footer-social img {
     width: 42.1875rem;
   }
 
+  /* the bar's parts 1rem apart on tablet and desktop */
+  footer .footer-canvas .conversation-canvas .conversation-canvas-search-form {
+    gap: 1rem;
+  }
+
   footer .footer-bar {
     max-width: 100%;
     margin: 0 auto;
@@ -395,10 +400,6 @@ footer .footer .footer-social img {
     width: 100%;
     max-width: 61.5rem;
     min-height: 14.375rem;
-  }
-
-  footer .footer-canvas .conversation-canvas .conversation-canvas-search-form {
-    gap: 1rem;
   }
 
   footer .footer-canvas .conversation-canvas a.button.secondary {
