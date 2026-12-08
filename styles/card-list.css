@@ -470,7 +470,7 @@
 }
 
 /* panel, report and statistic cards: the focus ring inside their edge */
-.card-list :is(.list-card-panel, .list-card-report, .list-card-stat, .list-card-half-image) .list-card-link:focus-visible::before {
+.card-list :is(.list-card-panel, .list-card-report, .list-card-stat, .list-card-half-image, .list-card-coloured) .list-card-link:focus-visible::before {
   outline-offset: calc(-2 * var(--border-width-200));
 }
 
@@ -1788,14 +1788,14 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 /*
  * On the dark backgrounds of the theme contract (Section Style and Columns Container BG Color
- * Dark / Dark Green, styles/styles.css): image cards, which have no Card colour of their own,
- * turn light; panel, report and statistic cards keep their Card colour.
+ * Dark / Dark Green, styles/styles.css): image cards without a Card colour turn light; cards with
+ * a Card colour (any style, list-card-coloured on image cards) keep it.
  */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image:not(.list-card-coloured) {
   color: var(--color-text-on-neutral);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image:not(.list-card-coloured) :is(.list-card-kicker, .list-card-description, .list-card-meta) {
   color: var(--color-text-secondary);
 }
 
@@ -1924,13 +1924,64 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * On the dark backgrounds of the theme contract (styles/styles.css): the white card keeps its
  * dark text, link and focus colours (the values the Grey Teaser and Columns Container set back)
  */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-half-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-half-image:not(.list-card-coloured) {
   --color-text-default: var(--black-1000);
   --color-text-secondary: var(--slate-700);
   --color-text-brand: var(--brand-400);
   --color-border-brand: var(--brand-500);
   --link-color: var(--brand-400);
   --link-hover-color: var(--brand-600);
+}
+
+/*
+ * Card colour on image and half image cards (KB-D-109; list-card-coloured, set with a theme-*
+ * class by the card list decorator): the whole card takes the colour, behind its image too, in
+ * the theme's text colours (the theme-* tokens above). An image card becomes a coloured card: its
+ * image across the top, edge to edge under the rounded corners, and its text padded below; a half
+ * image card keeps its layout on the colour, without its light border. The title keeps the
+ * card's text colour on hover (its underline shows the hover): brand blue isn't legible on every
+ * colour. Image background isn't offered to these cards (they show their own image).
+ */
+.card-list .list-card.list-card-image.list-card-coloured {
+  padding-bottom: var(--list-card-padding);
+  border-radius: var(--radius-image);
+  background: var(--list-card-bg);
+  color: var(--list-card-fg);
+}
+
+.card-list .list-card.list-card-image.list-card-coloured > .list-card-media {
+  border-radius: var(--radius-image) var(--radius-image) 0 0;
+}
+
+.card-list .list-card.list-card-image.list-card-coloured > :not(.list-card-media) {
+  padding-inline: var(--list-card-padding);
+}
+
+/* an image card without its image (none, or Show image off): the text padded at the top too */
+.card-list .list-card.list-card-image.list-card-coloured:not(:has(> .list-card-media)) {
+  padding-top: var(--list-card-padding);
+}
+
+.card-list .list-card.list-card-half-image.list-card-coloured {
+  border-color: transparent;
+  background: var(--list-card-bg);
+  color: var(--list-card-fg);
+}
+
+.card-list .list-card.list-card-coloured :is(.list-card-description, .list-card-meta) {
+  color: var(--list-card-muted);
+}
+
+.card-list .list-card.list-card-coloured .list-card-kicker {
+  color: var(--list-card-kicker, var(--list-card-muted));
+}
+
+.card-list .list-card.list-card-coloured .list-card-kicker .list-card-reading-time {
+  color: inherit;
+}
+
+.card-list .list-card.list-card-coloured:has(.list-card-link):is(:hover, :focus-within) .list-card-title {
+  color: var(--list-card-fg);
 }
 
 /*

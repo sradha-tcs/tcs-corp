@@ -179,6 +179,23 @@ export function themeOf(card, cardTheme) {
   return [card.theme, cardTheme, card.pageTheme].find((theme) => CARD_THEMES.includes(theme)) || '';
 }
 
+/** the card kinds that show their own image (at the top, or across the lower half) */
+export const IMAGE_KINDS = ['image', 'half-image'];
+
+/**
+ * The Card colour a card of a kind is painted in (KB-D-109): themeOf for every card style; an
+ * image or half-image card is coloured as a whole, behind its image too, but not with Image
+ * background (it already shows its own image), which leaves it its default look.
+ * @param {Object} card { theme, pageTheme }
+ * @param {string} cardTheme the list's Card colour
+ * @param {string} kind the card's style (kindOf)
+ * @returns {string} one of CARD_THEMES, or ''
+ */
+export function paintedThemeOf(card, cardTheme, kind) {
+  const theme = themeOf(card, cardTheme);
+  return theme === 'image' && IMAGE_KINDS.includes(kind) ? '' : theme;
+}
+
 /**
  * Whether a card reveals on hover (Card hover effect Reveal on hover), the first that applies:
  * 1. the item's own Card hover effect (List Item: None or Reveal on hover; empty: the list's)

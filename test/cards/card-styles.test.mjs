@@ -6,7 +6,9 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CARD_KINDS, CARD_STYLES } from '../../utils/card-list-config.js';
+import {
+  CARD_KINDS, CARD_STYLES, CARD_THEMES, IMAGE_KINDS, paintedThemeOf,
+} from '../../utils/card-list-config.js';
 
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const fieldsOf = (node) => (Array.isArray(node) ? node.flatMap(fieldsOf) : [node]);
@@ -30,5 +32,34 @@ describe('Card style options', () => {
       const [, values] = readFileSync(file, 'utf8').match(/kind: \(cell\) => \/\^\(([^)]+)\)\$\/i/) || [];
       assert.deepEqual(values?.split('|'), CARD_KINDS, `${file} kind matcher`);
     });
+  });
+});
+
+describe('Card colour on every card style (paintedThemeOf, KB-D-109)', () => {
+  const solid = CARD_THEMES.filter((theme) => theme !== 'image');
+
+  it('paints image and half image cards in every solid colour, as text cards', () => {
+    CARD_KINDS.forEach((kind) => {
+      solid.forEach((theme) => {
+        assert.equal(paintedThemeOf({ theme }, '', kind), theme, `${kind} ${theme}`);
+      });
+    });
+  });
+
+  it('follows the Card colour precedence: the card, else the list, else the page', () => {
+    assert.equal(paintedThemeOf({ theme: 'navy' }, 'dark', 'image'), 'navy');
+    assert.equal(paintedThemeOf({}, 'dark', 'image'), 'dark');
+    assert.equal(paintedThemeOf({ pageTheme: 'grey' }, '', 'half-image'), 'grey');
+    assert.equal(paintedThemeOf({}, '', 'image'), '');
+  });
+
+  it('leaves Image background out on cards that show their own image', () => {
+    IMAGE_KINDS.forEach((kind) => assert.equal(paintedThemeOf({ theme: 'image' }, '', kind), ''));
+    assert.equal(paintedThemeOf({}, 'image', 'image'), '');
+    assert.equal(paintedThemeOf({ theme: 'image' }, '', 'panel'), 'image');
+  });
+
+  it('skips unknown colours', () => {
+    assert.equal(paintedThemeOf({ theme: 'purple' }, '', 'image'), '');
   });
 });

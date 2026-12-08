@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {
   buildCards, kindOf, normalizeConfig, normalizePageToCard, themeOf,
 } from '../../blocks/list/list-data.js';
-import { revealsOnHover } from '../../utils/card-list-config.js';
+import { paintedThemeOf, revealsOnHover } from '../../utils/card-list-config.js';
 
 // an index page (utils/query-index.js): columns by their index name (card-style -> cardStyle)
 const page = (path, row = {}) => ({
@@ -146,10 +146,10 @@ describe('Card style Half image (Figma "Theme Card: Half Image")', () => {
     const { cfg, cards } = fixed({ cardstyle: 'mixed' }, [{ href: '/en/news/d' }, { href: '/en/news' }]);
     assert.deepEqual(styles(cfg, cards), ['image', 'panel']);
   });
-  it('has no Card colour of its own: the colour is kept but not painted (as image cards)', () => {
-    // themeOf still resolves it; the decorator leaves it out for image and half-image cards
+  it('takes the Card colour as a whole card, as image cards (KB-D-109)', () => {
     const { cfg, cards } = fixed({ cardstyle: 'half-image', cardtheme: 'navy' }, [{ href: '/en/news/d' }]);
     assert.deepEqual(colours(cfg, cards), ['navy']);
+    assert.deepEqual(cards.map((card) => paintedThemeOf(card, cfg.cardTheme, 'half-image')), ['navy']);
   });
 });
 

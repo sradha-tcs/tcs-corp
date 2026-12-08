@@ -1464,7 +1464,7 @@
               "value": "image"
             }
           ],
-          "description": "Panel, report and statistic cards (image cards keep their image); overrides the List's Card colour and the page's card-theme metadata."
+          "description": "Every card style; image and half image cards are coloured as a whole card, behind their image too (Image background: panel, report and statistic cards only); overrides the List's Card colour and the page's card-theme metadata."
         },
         {
           "component": "text",

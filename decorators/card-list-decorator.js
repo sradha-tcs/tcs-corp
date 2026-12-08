@@ -24,17 +24,14 @@ import { moveInstrumentation } from '../scripts/scripts.js';
 import { pushComponents } from '../utils/analytics.js';
 import { readButtonOptions } from '../utils/buttons.js';
 import {
-  BREAKPOINTS, HEADINGS, featureCta, kindOf, revealsOnHover, showsCta, themeOf,
-  visibleTags,
+  BREAKPOINTS, HEADINGS, IMAGE_KINDS, featureCta, kindOf, paintedThemeOf, revealsOnHover,
+  showsCta, visibleTags,
 } from '../utils/card-list-config.js';
 import { uniqueId } from '../utils/ids.js';
 import { textOf } from '../utils/properties.js';
 import { currentBreakpoint } from '../utils/viewport.js';
 
 const MAX_CARD_TAGS = 3;
-// the card kinds whose picture is their own image: no Card colour; Show description and Show
-// content type apply to them
-const IMAGE_KINDS = ['image', 'half-image'];
 const IMAGE_BREAKPOINTS = [{ media: '(min-width: 641px)', width: '750' }, { width: '600' }];
 const FEATURE_BREAKPOINTS = [{ media: '(min-width: 768px)', width: '1600' }, { width: '750' }];
 
@@ -228,10 +225,12 @@ export function renderCard(card, listConfig, { t, level, kind }) {
   const config = displayOf(card, listConfig);
   const article = element('article', `list-card list-card-${kind}`);
   const imageKind = IMAGE_KINDS.includes(kind);
-  // Card colour paints panel, report and statistic cards; image and half-image cards have their
-  // image
-  const theme = imageKind ? '' : themeOf(card, config.cardTheme);
+  // Card colour paints every card style (KB-D-109); an image or half-image card is coloured as a
+  // whole, behind its image too (list-card-coloured, styles/card-list.css), but not with Image
+  // background (paintedThemeOf); Show description and Show content type apply to these kinds
+  const theme = paintedThemeOf(card, config.cardTheme, kind);
   if (theme) article.classList.add(`theme-${theme}`);
+  if (theme && imageKind) article.classList.add('list-card-coloured');
   // Cards: the Title size (96px, 48px, H1 to H6)
   if (card.titleSize) article.classList.add(`title-size-${card.titleSize}`);
   // List Item: the title and description colours
