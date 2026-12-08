@@ -18138,19 +18138,19 @@
         "value": "",
         "options": [
           {
-            "name": "Default (14px)",
+            "name": "Default",
             "value": ""
           },
           {
-            "name": "16px",
+            "name": "Medium",
             "value": "title-16"
           },
           {
-            "name": "Body Large (18px)",
+            "name": "Body Large",
             "value": "title-18"
           }
         ],
-        "description": "The description text at every width: Default 14px (line height 19.6px, as the Teaser); 16px (22.4px); Body Large 18px (25.2px)."
+        "description": "The description text at every width: Default 14px (line height 19.6px, as the Teaser); Medium 16px (22.4px); Body Large 18px (25.2px)."
       },
       {
         "component": "select",

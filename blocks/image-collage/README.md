@@ -157,7 +157,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Title weight | `titleWeight` | select | No | "" | Layout default (""), Regular (`title-regular`), Semibold (`title-semibold`) | — | — |
-| Description size | `descriptionSize` | select | No | "" | Default (14px) (""), 16px (`title-16`), Body Large (18px) (`title-18`) | The description text at every width: Default 14px (line height 19.6px, as the Teaser); 16px (22.4px); Body Large 18px (25.2px). | — |
+| Description size | `descriptionSize` | select | No | "" | Default (""), Medium (`title-16`), Body Large (`title-18`) | The description text at every width: Default 14px (line height 19.6px, as the Teaser); Medium 16px (22.4px); Body Large 18px (25.2px). | — |
 | Background color | `backgroundColor` | select | No | "" | Dark (""), Navy (`bg-navy`) | Sets the Image Collage background. Dark uses rgb(12 12 13). Navy uses rgb(1 22 39). | — |
 | Background image | `backgroundImage` | reference | No | — | — | Optional. Fills the block behind the collage images, under a dark overlay that keeps the text readable; the background colour shows while it loads. It doesn't move. | — |
 | Background image alt text | `backgroundImageAlt` | text | No | — | — | Describe the image for screen readers. Leave empty if the image is decorative. Delivered with `backgroundImage` (field collapse). | — |
@@ -273,9 +273,9 @@ Description size applies at every width (the former Description size (Tablet) an
 
 | Option | Class | The description |
 | --- | --- | --- |
-| Default (14px) | `""` | Body: 14px, weight 400, letter-spacing -0.07px, line height 19.6px, as the Teaser's description |
-| 16px | `title-16` | 16px, weight 400, line height 22.4px (the former default) |
-| Body Large (18px) | `title-18` | 18px, weight 400, letter-spacing normal, line height 25.2px (the global `--body-large-*`) |
+| Default | `""` | Body: 14px, weight 400, letter-spacing -0.07px, line height 19.6px, as the Teaser's description |
+| Medium | `title-16` | 16px, weight 400, line height 22.4px (the former default) |
+| Body Large | `title-18` | 18px, weight 400, letter-spacing normal, line height 25.2px (the global `--body-large-*`) |
 
 The former Body Standard option (`title-14`) gives the default size and is read for blocks authored before.
 
@@ -586,6 +586,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Description size options named Default, Medium and Body Large (before Default (14px), 16px and Body Large (18px)); the sizes stay in the field's help text | User request (feature/image-collage) | 8 December 2026 |
 | — | Title Type options labelled H1 to H5 only (the sizes are in the README's title table, not in the dialog) | User request (feature/image-collage) | 8 December 2026 |
 | — | Title Type H2 on tablet 36px (before 32px): H2 follows the global Heading 2 token at every width (40 / 36 / 28px), as the Teaser | User request (feature/image-collage) | 8 December 2026 |
 | — | Image colour (Style tab, `imageColour`): Per image (default), All in colour (`images-normal`) or All black and white (`images-black-white`), for every image whatever its own Image treatment; the depth look of Zig-zag + parallax below 1024px no longer blurs the photos (before 0.4–3.6px), its opacity and scale stay | User request (feature/image-collage) | 7 December 2026 |
