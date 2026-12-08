@@ -9,9 +9,7 @@ import { buildTagList } from '../../decorators/tag-decorator.js';
 import { readButtonOptions } from '../../utils/buttons.js';
 import { FIELD_ROW_ITEM, itemRows } from '../../utils/cells.js';
 import { isEditing, prefersReducedMotion } from '../../utils/environment.js';
-import {
-  NEW_WINDOW, isSafeUrl, readLinkItems, readLinkRows,
-} from '../../utils/links.js';
+import { NEW_WINDOW, readLinkItems, readLinkRows } from '../../utils/links.js';
 import { getPageMetadata } from '../../utils/metadata.js';
 import { addLegacyMotion } from '../../utils/motion.js';
 import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
@@ -62,10 +60,10 @@ let newTabHint = '';
  * variation-article-case-study (Hero Variation Article and case study): the Figma L3 Header
  * (Services page), drawn and styled by the Hero alone (decorateArticleCaseStudy, hero-article-*
  * classes in hero.css; nothing of blocks/page-header): a meta row (the page's tags, content type |
- * published date | reading time, listen / download / share), the Hero's authored title and
+ * published date | reading time, download / share), the Hero's authored title and
  * description side by side, its CTAs below. The meta row comes from the authored Content type,
  * Published date and Reading time, or, with Block metadata (blockmetadata), from the page's
- * metadata sheet: its tags, content type, date, reading time and Listen.
+ * metadata sheet: its tags, content type, date and reading time.
  */
 
 // Motion Type, authored before the Additional tab's animations: its values as those animations
@@ -478,40 +476,9 @@ function articlePart(tagName, part, children = []) {
 }
 
 /**
- * The Article and case study Listen button: plays the page's audio (the listen-link metadata) in
- * place, for an http(s) or path link (never javascript:); the audio is created on the first click
- * (nothing is downloaded before), aria-pressed and .is-playing tell whether it plays.
- * @param {string} link the audio URL
- * @returns {HTMLButtonElement|null}
- */
-function buildListenButton(link) {
-  const url = (link || '').trim();
-  if (!url || !isSafeUrl(url)) return null;
-  const listen = document.createElement('button');
-  listen.type = 'button';
-  listen.setAttribute('aria-pressed', 'false');
-  let audio = null;
-  const setPlaying = (playing) => {
-    listen.classList.toggle('is-playing', playing);
-    listen.setAttribute('aria-pressed', String(playing));
-  };
-  listen.addEventListener('click', () => {
-    if (!audio) {
-      audio = new Audio(url);
-      audio.addEventListener('play', () => setPlaying(true));
-      audio.addEventListener('pause', () => setPlaying(false));
-      audio.addEventListener('ended', () => setPlaying(false));
-    }
-    if (audio.paused) audio.play().catch(() => setPlaying(false));
-    else audio.pause();
-  });
-  return listen;
-}
-
-/**
  * The Article and case study meta row (Figma L3 Header "Container"): the page's tags and the
  * publication line (content type | Published date | reading time, the separators hidden from
- * screen readers) on the left, listen / download / share on the right.
+ * screen readers) on the left, download and share on the right.
  * @param {Object} meta the values: the page metadata (Block metadata), else the authored ones
  * @param {Array} tags the page's tags with their labels (resolveTags)
  * @param {Function} t placeholders lookup
@@ -536,7 +503,6 @@ function buildArticleMeta(meta, tags, t) {
   });
   const labels = articlePart('div', 'labels', [buildTagList(tags, `${ARTICLE}-tags`), info]);
   const actions = buildPageActions({
-    listen: buildListenButton(meta.listenLink),
     download: true,
     share: true,
     title: meta.title,
@@ -552,7 +518,7 @@ function buildArticleMeta(meta, tags, t) {
  * div.hero-article with the meta row, the authored title (h1.hero-article-title, its size from
  * Title size) and description side by side (.hero-article-columns), and the authored CTAs below
  * (.hero-ctas.hero-article-ctas). The meta row: with Block metadata the page's metadata sheet only
- * (tags, content type, date, reading time, Listen; a value it doesn't have isn't shown), else the
+ * (tags, content type, date, reading time; a value it doesn't have isn't shown), else the
  * authored Content type, Published date and Reading time only. Download and Share always.
  * @param {Element} block
  * @param {{ content: Element|null, ctas: Element|null }} cells the hero's authored cells

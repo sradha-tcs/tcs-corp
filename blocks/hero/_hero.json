@@ -141,7 +141,7 @@
           "valueType": "boolean",
           "name": "classes_blockmetadata",
           "label": "Block metadata",
-          "description": "On: the meta row (tags, content type, published date, reading time, Listen) comes from the page's metadata sheet; a value the sheet doesn't have isn't shown (the sheet doesn't apply in the author view). Off: the Content type, Published date and Reading time entered below.",
+          "description": "On: the meta row (tags, content type, published date, reading time) comes from the page's metadata sheet; a value the sheet doesn't have isn't shown (the sheet doesn't apply in the author view). Off: the Content type, Published date and Reading time entered below.",
           "value": false,
           "condition": { "===": [{ "var": "classes_variation" }, "variation-article-case-study"] }
         },
