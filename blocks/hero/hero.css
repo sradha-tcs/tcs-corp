@@ -38,8 +38,8 @@
 
   /*
    * the title's type: Display 2 (Title size Display 2, or none) from the styles/styles.css tokens;
-   * another Title size (title-size-<style>) points these at that style's --<style>-size,
-   * --<style>-line-height and --<style>-spacing (hero.js sizeTitle). Display 2 stays here, so the
+   * another Title size (title-size-\3c style>) points these at that style's --\3c style>-size,
+   * --\3c style>-line-height and --\3c style>-spacing (hero.js sizeTitle). Display 2 stays here, so the
    * Home template can shrink it on short screens (templates/home: --display-font-size-2)
    */
   --hero-title-font-size: var(--display-font-size-2);
@@ -508,7 +508,7 @@ html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
  * it wins; the focus ring is an outline and stays
  */
 .hero .hero-ctas a.button.secondary.secondary-border-none,
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.secondary.secondary-border-none {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.secondary.secondary-border-none {
   border-color: transparent;
 }
 
@@ -517,7 +517,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * section too, where Primary buttons are otherwise inverted (styles/styles.css)
  */
 .hero .hero-ctas a.button.primary.primary-bg-azure:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-bg-azure:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-bg-azure:not(:hover, :focus-visible) {
   border-color: var(--color-bg-brand);
   background-color: var(--color-bg-brand);
   color: var(--color-text-on-neutral);
@@ -528,13 +528,13 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * Black) and the Primary border; hover and focus stay the Primary button's (filled)
  */
 .hero .hero-ctas a.button.primary.primary-bg-transparent:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-bg-transparent:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-bg-transparent:not(:hover, :focus-visible) {
   background-color: transparent;
 }
 
 /* Primary CTA BG Color Black 40% (CTA List): the Secondary one's 40% black; hover as Transparent */
 .hero .hero-ctas a.button.primary.primary-bg-black-40:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-bg-black-40:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-bg-black-40:not(:hover, :focus-visible) {
   background-color: var(--black-400);
 }
 
@@ -544,23 +544,23 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * section too), so it wins; hover and focus stay the Primary button's
  */
 .hero .hero-ctas a.button.primary.primary-border-black:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-black:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-black:not(:hover, :focus-visible) {
   border-color: var(--black-1000);
 }
 
 .hero .hero-ctas a.button.primary.primary-border-white:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-white:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-white:not(:hover, :focus-visible) {
   border-color: var(--white-1000);
 }
 
 .hero .hero-ctas a.button.primary.primary-border-slate-100:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-slate-100:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-slate-100:not(:hover, :focus-visible) {
   border-color: var(--slate-100);
 }
 
 /* Primary CTA Border color No border: transparent in every state (the button keeps its size) */
 .hero .hero-ctas a.button.primary.primary-border-none,
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-none {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-none {
   border-color: transparent;
 }
 
@@ -570,12 +570,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * specific as them (in a dark section too), so it wins; hover and focus keep the button's style
  */
 .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-black:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-black:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-black:not(:hover, :focus-visible) {
   color: var(--black-1000);
 }
 
 .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-white:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-white:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-white:not(:hover, :focus-visible) {
   color: var(--white-1000);
 }
 

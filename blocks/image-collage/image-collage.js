@@ -23,75 +23,17 @@ import {
 } from '../../utils/properties.js';
 import { prefersReducedMotion } from '../../utils/environment.js';
 import { sectionProgress, watchVisibility } from '../../utils/viewport.js';
-
-const COLLAGE_IMAGE_LIMIT = 9;
-
-/*
- * The Collage image item is delivered as positional cells:
- *
- * 1. Dialog tab
- * 2. Image, with alt text collapsed into the image cell
- * 3. Image treatment
- */
-
-const COLLAGE_TREATMENTS = [
-  'black-white',
-  'normal',
-];
-
-const BUTTON_STYLES = [
-  'primary',
-  'primary-no-arrow',
-  'secondary',
-  'secondary-no-arrow',
-];
-
-const BUTTON_BACKGROUNDS = [
-  'button-bg-white',
-  'button-bg-blue',
-  'button-bg-translucent',
-];
-
-const BUTTON_SHAPES = [
-  'button-rectangle',
-];
-
-const OPTIONS = {
-  titleweight: [
-    'title-regular',
-    'title-semibold',
-  ],
-  // Description size, at every width: Body Large (18px), Body Standard (14px); none is the
-  // default (16px). text-regular (18px) and text-large (24px) are no longer offered and read
-  // for blocks authored before
-  descriptionsize: [
-    'title-18',
-    'title-14',
-    'text-regular',
-    'text-large',
-  ],
-  backgroundcolor: [
-    'bg-navy',
-  ],
-  // Image animation: none (still) is the default
-  imageanimation: [
-    'images-float',
-    'images-zigzag-parallax',
-    'images-parallax',
-  ],
-};
-
-/** the Image animation values in which the images float on their own (WCAG 2.2.2: pausable) */
-const FLOATING = [
-  'images-float',
-  'images-zigzag-parallax',
-];
-
-/** the Image animation values with the scroll parallax */
-const PARALLAX = [
-  'images-parallax',
-  'images-zigzag-parallax',
-];
+import {
+  BUTTON_BACKGROUNDS,
+  BUTTON_SHAPES,
+  BUTTON_STYLES,
+  OPTIONS,
+  collageItemClasses,
+  hasRoomForImage,
+  imageAnimationOf,
+  isImagePropertyRow,
+  treatmentOf,
+} from './image-collage-data.js';
 
 /**
  * The scroll parallax: the block's progress through the viewport (sectionProgress: -1 entering
@@ -415,7 +357,7 @@ function buildCollageImages(rows) {
   const rendered = new Set();
 
   rows.forEach((row) => {
-    if (collage.children.length >= COLLAGE_IMAGE_LIMIT) {
+    if (!hasRoomForImage(collage.children.length)) {
       return;
     }
 
@@ -431,26 +373,12 @@ function buildCollageImages(rows) {
 
     if (!picture) return;
 
-    const treatmentCell = cells.find((cell) => {
-      const value = toClassName(textOf(cell));
-
-      return COLLAGE_TREATMENTS.includes(value);
-    });
-
-    const treatment = treatmentCell
-      ? toClassName(textOf(treatmentCell))
-      : 'black-white';
+    const treatment = treatmentOf(cells.map((cell) => toClassName(textOf(cell))));
 
     const slot = collage.children.length + 1;
     const item = document.createElement('div');
 
-    item.className = [
-      'image-collage-item',
-      `image-collage-item-${slot}`,
-      treatment === 'normal'
-        ? 'image-normal'
-        : 'image-black-white',
-    ].join(' ');
+    item.className = collageItemClasses(slot, treatment);
 
     moveInstrumentation(row, item);
 
@@ -465,17 +393,16 @@ function buildCollageImages(rows) {
   };
 }
 
-/** the block's own image properties: their rows are properties, not Collage image items */
-const IMAGE_PROPERTIES = ['backgroundimage', 'textureimage'];
-
 /**
  * Whether a row is one of the block's image properties (a key cell and a value cell).
  * @param {Element} row
  * @returns {boolean}
  */
 function isImageProperty(row) {
-  return row.children.length === 2
-    && IMAGE_PROPERTIES.includes(normalizeKey(row.children[0].textContent));
+  return isImagePropertyRow(
+    row.children.length,
+    normalizeKey(row.children[0]?.textContent || ''),
+  );
 }
 
 /**
@@ -641,10 +568,11 @@ export default async function decorate(block) {
   // aria-hidden image layer; image-collage.css hides it where nothing moves (reduced motion,
   // Universal Editor edit mode)
   block.classList.remove('images-paused');
-  const parallax = collage && PARALLAX.some((name) => block.classList.contains(name))
+  const animation = imageAnimationOf([...block.classList]);
+  const parallax = collage && animation.parallax
     ? followParallax(block)
     : null;
-  const toggle = collage && FLOATING.some((name) => block.classList.contains(name))
+  const toggle = collage && animation.floating
     ? createAnimationToggle({ paused: false }, (paused) => {
       block.classList.toggle('images-paused', paused);
       // the parallax catches up with the scroll position when the images play again

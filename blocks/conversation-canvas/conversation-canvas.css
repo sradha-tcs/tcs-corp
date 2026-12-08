@@ -34,9 +34,11 @@
      the design system stylesheet (14px, styles/styles.css) */
   --conversation-canvas-text-size: 1rem;
 
-  /* the search bar's controls (floating prompt bar, light background) */
+  /* the search bar's controls (floating prompt bar, light background; the dark ones: section 10):
+     the submit button's surface and arrow while nothing is typed */
   --conversation-canvas-secondary: var(--slate-700);
   --conversation-canvas-control-surface: #e8e8e8;
+  --conversation-canvas-control-icon: var(--conversation-canvas-secondary);
 
   /* the search bar's light glass (the dark one: section 10) */
   --conversation-canvas-surface: rgb(255 255 255 / 60%);
@@ -447,8 +449,13 @@
   animation: placeholder-slide-up 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* still while the visitor is in the field or has typed */
-.conversation-canvas .conversation-canvas-search-form input:focus::placeholder,
+/* in the field its own prompt (Type your question...) slides up into place once, as each rotating
+   prompt does (placeholder-slide-up's 0-15%: 0.45s, the same easing), and stays: on entering the
+   field and on clearing what was typed; still while the visitor has typed */
+.conversation-canvas .conversation-canvas-search-form input:focus::placeholder {
+  animation: placeholder-slide-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .conversation-canvas .conversation-canvas-search-form input:not(:placeholder-shown)::placeholder {
   animation: none;
   transform: translateY(0);
@@ -469,6 +476,18 @@
   100% {
     transform: translateY(-100%);
     opacity: 0;
+  }
+}
+
+@keyframes placeholder-slide-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: var(--conversation-canvas-placeholder-opacity, 0.8);
   }
 }
 
@@ -513,8 +532,8 @@
   mask: url('../../icons/mic.svg') center / contain no-repeat;
 }
 
-/* the submit button: the arrow in --conversation-canvas-secondary on the control surface, blue once
-   something is typed; its text settings as the global buttons before the design system stylesheet
+/* the submit button: the arrow (--conversation-canvas-control-icon) on the control surface, both
+   following the bar's tone (section 10), blue once something is typed; its text settings as the global buttons before the design system stylesheet
    (14px, weight 500 on a 22.4px line there), so the icon's box stays the same */
 .conversation-canvas .conversation-canvas-search-form button[type='submit'],
 .conversation-canvas .conversation-canvas-search-submit {
@@ -529,7 +548,7 @@
   border-radius: var(--radius-full);
   padding: 0.5rem;
   background-color: var(--conversation-canvas-control-surface);
-  color: var(--conversation-canvas-secondary);
+  color: var(--conversation-canvas-control-icon);
   font-size: 1rem;
   font-weight: var(--font-weight-regular);
   line-height: 1rem;
@@ -1547,8 +1566,27 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
       the glow stays behind it. Light glass by default; the floating row and the header Canvas row
       on the opening section take the tone of what is behind them (canvas-controller.js
       applyTones, canvas-tone.js: data-background light or dark on the row), dark glass on a dark
-      background. The submit button keeps its control surface on both
+      background. The submit button follows the tone while nothing is typed (a light grey control
+      with a grey arrow on light, a translucent white control with a white arrow on dark, as a
+      Primary Canvas on a dark background), brand blue once something is typed on both
    ========================================================================== */
+
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'],
+.conversation-canvas.primary.conversation-canvas-bg-dark {
+  --conversation-canvas-control-surface: rgb(255 255 255 / 16%);
+  --conversation-canvas-control-icon: var(--white-1000);
+}
+
+/* the Secondary and Tertiary types (no surface) on a dark background: a white arrow, the Secondary
+   outline translucent white */
+:is(.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'], .conversation-canvas.primary.conversation-canvas-bg-dark) .conversation-canvas-search-form:not(.has-value) .conversation-canvas-search-submit:is(.secondary, .tertiary) {
+  border-color: rgb(255 255 255 / 40%);
+  color: var(--white-1000);
+}
+
+:is(.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'], .conversation-canvas.primary.conversation-canvas-bg-dark) .conversation-canvas-search-form:not(.has-value) .conversation-canvas-search-submit.tertiary {
+  border-color: transparent;
+}
 
 .conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'] {
   --conversation-canvas-surface: rgb(12 12 13 / 55%);
@@ -1728,9 +1766,28 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     max-width: 42.1875rem;
   }
 
+  /* the bar on tablet and desktop (Figma 1440): 37.5rem x 4.5rem (at most the gutters' room), the
+     field 28.9375rem in the light weight; the mic, the submit button and their icons at their
+     base sizes (2.25rem, the icons 1rem) */
+  .conversation-canvas .conversation-canvas-search-form {
+    width: auto;
+    max-width: 37.4375rem;
+    height: auto;
+    min-height: 4.5rem;
+  }
+
+  .conversation-canvas .conversation-canvas-search-form input {
+    flex: 0 0 28.9375rem;
+    width: 100%;
+    max-width: 28.9375rem;
+    font-weight: var(--font-weight-light);
+  }
+
   /* the bar's width through the journey (not the Primary dock): the field takes the room the
      icons leave */
   .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
+    flex: 0 1 auto;
+    width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
     max-width: none;
   }
 
@@ -1742,7 +1799,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* tablet: no menu toggle; the bar is as wide docked as floating (no shrinking) */
+/* tablet: no menu toggle; the bar is as wide docked as floating (no shrinking); the bar itself as
+   on desktop (tablet and desktop, above) */
 @media (640px < width < 1024px) {
   .conversation-canvas .conversation-canvas-menu-toggle {
     display: none !important;
@@ -1762,33 +1820,6 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     width: 100%;
     max-width: 36.25rem;
     margin: 0 auto;
-  }
-
-  .conversation-canvas .conversation-canvas-search-form {
-    width: 42.1875rem;
-  }
-
-  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
-    width: min(42.1875rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
-  }
-
-  .conversation-canvas .conversation-canvas-search-form input {
-    flex: 0 0 33.6875rem;
-    width: 33.6875rem !important;
-    padding-left: 0.75rem;
-    line-height: 1.375rem;
-    letter-spacing: -0.005em;
-  }
-
-  .conversation-canvas .conversation-canvas-audio img,
-  .conversation-canvas .conversation-canvas-audio-default::before {
-    width: 1.5025rem;
-    height: 1.5025rem;
-  }
-
-  .conversation-canvas .conversation-canvas-search-form button[type='submit']::after {
-    width: 1.25rem;
-    height: 1.25rem;
   }
 
   /* the fifth quick action on a line of its own, centred */
@@ -1855,9 +1886,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* desktop: wide where the bar is docked (at the hero or page header and the footer), a bit
-   narrower while it floats, full width again while the visitor is in it; the width eases with
-   the hand-over */
+/* desktop: the bar a bit narrower while it floats, full width again while the visitor is in it
+   (tablet and desktop share its docked size, above); the width eases with the hand-over */
 @media (width >= 1024px) {
   .conversation-canvas .conversation-canvas-content {
     gap: 5rem;
@@ -1898,31 +1928,12 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     height: 1rem;
   }
 
-  .conversation-canvas .conversation-canvas-search-form {
-    width: auto;
-    max-width: 37.4375rem;
-    height: auto;
-    min-height: 4.5rem;
-  }
-
-  .conversation-canvas:not(.primary) .conversation-canvas-search .conversation-canvas-search-form {
-    flex: 0 1 auto;
-    width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
-  }
-
   .conversation-canvas:not(.primary) .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form {
     width: min(33.75rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
   }
 
   .conversation-canvas:not(.primary) .conversation-canvas-search.conversation-canvas-floating .conversation-canvas-search-form:focus-within {
     width: min(37.5rem, calc(100vw - 2 * var(--conversation-canvas-gutter)));
-  }
-
-  .conversation-canvas .conversation-canvas-search-form input {
-    flex: 0 0 28.9375rem;
-    width: 100%;
-    max-width: 28.9375rem;
-    font-weight: var(--font-weight-light);
   }
 
   .conversation-canvas .conversation-canvas-buttons {
@@ -1962,7 +1973,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 
   .conversation-canvas .conversation-canvas-search.conversation-canvas-floating,
-  .conversation-canvas .conversation-canvas-search-form input::placeholder {
+  .conversation-canvas .conversation-canvas-search-form input::placeholder,
+  .conversation-canvas .conversation-canvas-search-form input:focus::placeholder {
     animation: none;
   }
 

@@ -196,6 +196,65 @@
 }
 
 /*
+ * Arrow navigation style 01 / 05 Counter with Arrows (arrows-counter): a dark navy bar below the
+ * slides (the navy of the Columns Container), the slide counter on the left, long-tail arrows in
+ * white outline circles on the right; at the first / last slide the arrow is disabled
+ * (aria-disabled) and faded. With autoplay the pause / play button sits before the counter.
+ * Hover and disabled states in :where() keep one specificity for the bar's buttons (the disabled
+ * rule comes last, so it also wins on hover).
+ */
+.gen-carousel .gen-carousel-controls.gen-carousel-controls-counter {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: var(--space-400);
+  padding: var(--space-300) var(--space-400);
+  background-color: var(--color-bg-brand-hover);
+  color: var(--color-text-on-neutral);
+}
+
+.gen-carousel .gen-carousel-counter {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  letter-spacing: calc(0.0125 * var(--body-font-size-s));
+}
+
+.gen-carousel .gen-carousel-counter-arrows {
+  display: flex;
+  gap: var(--space-200);
+  margin-left: auto;
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-color: var(--color-text-on-neutral);
+  background-color: transparent;
+  color: var(--color-text-on-neutral);
+  outline-color: var(--color-text-on-neutral);
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button::after {
+  width: var(--space-600);
+  height: var(--space-600);
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button:where(:hover, :focus-visible) {
+  border-color: var(--color-text-on-neutral);
+  background-color: var(--white-200);
+  color: var(--color-text-on-neutral);
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button:where([aria-disabled='true']) {
+  border-color: var(--color-text-on-neutral);
+  background-color: transparent;
+  color: var(--color-text-on-neutral);
+  opacity: 0.35;
+  cursor: default;
+}
+
+/*
  * Arrows on the slides. Default and Minimal Outline Triangles have a white backing so they read
  * over any image (non-text contrast, WCAG 1.4.11): Default as circles with a brand border and
  * chevrons, Triangles without a border. Overlay Circle Chevrons (Arrow navigation style): royal
@@ -276,6 +335,10 @@
 @media (width > 640px) {
   .gen-carousel .gen-carousel-arrows {
     padding: 0 var(--space-600);
+  }
+
+  .gen-carousel .gen-carousel-controls.gen-carousel-controls-counter {
+    padding: var(--space-400) var(--space-800);
   }
 
   .gen-carousel .gen-carousel-arrows-outside {

@@ -42,7 +42,7 @@ describe('Hero Title size', () => {
     assert.deepEqual(titleType.condition, { '===': [true, false] });
   });
 
-  it('has no Page Header style options (Article and case study is the Hero\'s own, KB-D-106)', () => {
+  it('has no Page Header style options (Article and case study is the Hero\'s own, KB-D-109)', () => {
     const pageHeaderOptions = ['classes_layout', 'classes_timingalignment', 'classes_titlefontdesktop',
       'classes_titlefonttablet', 'classes_titlefontmobile', 'classes_titleweight',
       'classes_descriptionfont', 'classes_descriptionweight'];

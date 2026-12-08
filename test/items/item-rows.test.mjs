@@ -18,7 +18,7 @@ const ITEMS = [
   ['teaser', 'teaser-stat', KEY_VALUE_ITEM, [null, 'statLabel', 'statValue']],
   // the retired Teaser layout (KB-D-102): teaser.js still recognises these rows
   ['teaser', 'teaser-collage-image', KEY_VALUE_ITEM, [null, 'image', 'imageTreatment']],
-  // the Image alt text collapses into the image (image-collage.js COLLAGE_LAYOUT)
+  // the Image alt text collapses into the image (image-collage-data.js COLLAGE_TREATMENTS)
   ['image-collage', 'image-collage-item', KEY_VALUE_ITEM, [null, 'image', 'imageTreatment']],
   // the Image alt text and the CTA text collapse into the image and the link (history-timeline.js MILESTONE_LAYOUT)
   ['history-timeline', 'history-timeline-item', KEY_VALUE_ITEM, [null, 'year', 'title', 'description', 'image', 'link']],

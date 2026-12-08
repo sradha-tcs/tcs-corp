@@ -3,7 +3,8 @@
  * so any block can render buttons the same way (TCS.com DS Figma "Buttons" page).
  *
  * Views: button | icon | link
- * Types (button and icon views): primary | secondary | tertiary
+ * Types (button and icon views): primary | secondary | tertiary | outline (the pill outline CTA)
+ * Leading icon (button view): a decorative icon before the label (leadingIcon option)
  * States: default and hover are styled in styles/styles.css; disabled is set in code with
  * setButtonDisabled() or the `disabled` option, and styled for every view and type.
  * Alignment: left | center | right, applied to the element containing the button.
@@ -12,7 +13,7 @@
  * (authored links in content), utils/buttons.js (vocabulary and reading options).
  */
 import {
-  BUTTON_ALIGNMENTS, BUTTON_TYPES, BUTTON_VIEWS, pick,
+  BUTTON_ALIGNMENTS, BUTTON_LEADING_ICONS, BUTTON_TYPES, BUTTON_VIEWS, pick,
 } from '../utils/buttons.js';
 import { announceNewTab, setLinkTarget } from './link-decorator.js';
 
@@ -68,6 +69,7 @@ export function removeButtonDecoration(button) {
   if (!button) return;
   button.classList.remove(...BUTTON_CLASSES);
   button.style.removeProperty('--icon-url');
+  button.querySelector(':scope > .button-leading-icon')?.remove();
   if (!button.classList.length) button.removeAttribute('class');
   const wrapper = button.closest('.button-wrapper');
   if (wrapper) {
@@ -102,12 +104,32 @@ function applyIcon(button, iconName) {
 }
 
 /**
+ * Puts a decorative icon before the button's label (or removes it): a span drawn from
+ * /icons/<name>-16.svg with the text colour (styles.css .button-leading-icon), hidden from
+ * assistive technology, so the label stays the accessible name.
+ * @param {HTMLAnchorElement|HTMLButtonElement} button
+ * @param {string} [name] one of BUTTON_LEADING_ICONS, else no icon
+ */
+function applyLeadingIcon(button, name) {
+  button.querySelector(':scope > .button-leading-icon')?.remove();
+  const icon = pick(name, BUTTON_LEADING_ICONS);
+  if (!icon) return;
+  const span = document.createElement('span');
+  span.className = `button-leading-icon button-leading-icon-${icon}`;
+  span.setAttribute('aria-hidden', 'true');
+  span.style.setProperty('--leading-icon-url', `url('${window.hlx.codeBasePath}/icons/${icon}-16.svg')`);
+  button.prepend(span);
+}
+
+/**
  * Applies a view, type and state to an existing link or button element.
  * @param {HTMLAnchorElement|HTMLButtonElement} button
  * @param {Object} [options]
  * @param {string} [options.view] button (default) | icon | link
- * @param {string} [options.type] primary (default) | secondary | tertiary; ignored for link
+ * @param {string} [options.type] primary (default) | secondary | tertiary | outline; ignored
+ *   for link
  * @param {string} [options.icon] icon name for the icon view, e.g. "search"
+ * @param {string} [options.leadingIcon] an icon before the label (button view), e.g. "mail"
  * @param {string} [options.title] tooltip / title
  * @param {boolean} [options.newWindow] open the link in a new tab
  * @param {string} [options.newTabHint] the text telling screen reader users it opens a new tab
@@ -126,6 +148,7 @@ export function decorateButton(button, options = {}) {
   } else {
     button.classList.add('button', type);
     if (view === 'icon') applyIcon(button, options.icon);
+    else applyLeadingIcon(button, options.leadingIcon);
   }
 
   if (options.title) button.title = options.title;
