@@ -193,6 +193,9 @@ export default async function decorate(block) {
   const arrowStyle = readArrowStyle(block.classList);
   const layout = controlsLayout({ nav, arrowStyle });
   const dotSets = [];
+  // the slide counter of the Counter with Arrows bar ("01 / 05")
+  let counter = null;
+  const twoDigits = (n) => String(n).padStart(2, '0');
   // previous / next buttons; without wrap-around (Overlay Circle Chevrons) disabled at the ends
   const arrowButtons = [];
   const clamp = (index) => Math.max(0, Math.min(slides.length - 1, index));
@@ -213,6 +216,7 @@ export default async function decorate(block) {
       if (!active) pauseMedia(slide);
     });
     dotSets.forEach((set) => set.forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false')));
+    if (counter) counter.textContent = `${twoDigits(index + 1)} / ${twoDigits(slides.length)}`;
     if (!layout.loop) {
       // aria-disabled (not disabled): a focused arrow keeps the focus at the first / last slide
       arrowButtons.forEach((button) => {
@@ -354,7 +358,16 @@ export default async function decorate(block) {
     const bar = document.createElement('div');
     bar.className = 'gen-carousel-controls gen-carousel-controls-bottom';
     if (nav.auto) bar.append(createToggle());
-    if (layout.arrows === 'inline') {
+    if (layout.arrows === 'counter') {
+      // Counter with Arrows: the counter on the left, the arrows on the right, no dots
+      counter = document.createElement('p');
+      counter.className = 'gen-carousel-counter';
+      const arrows = document.createElement('div');
+      arrows.className = 'gen-carousel-counter-arrows';
+      arrows.append(...createArrows());
+      bar.classList.add('gen-carousel-controls-counter');
+      bar.append(counter, arrows);
+    } else if (layout.arrows === 'inline') {
       const [prev, next] = createArrows();
       bar.append(prev, createDots(), next);
     } else {
