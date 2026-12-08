@@ -1414,11 +1414,11 @@
               "value": "description-2.5rem"
             },
             {
-              "name": "Heading 3 (28px, 24px on mobile)",
+              "name": "Heading 3",
               "value": "description-1.75rem"
             },
             {
-              "name": "Heading 5 (20px, 18px on mobile)",
+              "name": "Heading 5",
               "value": "description-1.25rem"
             },
             {
@@ -1426,11 +1426,11 @@
               "value": "text-normal"
             },
             {
-              "name": "Body large (18px)",
+              "name": "Body large",
               "value": "text-large"
             },
             {
-              "name": "Body (14px)",
+              "name": "Body",
               "value": "text-regular"
             }
           ],
