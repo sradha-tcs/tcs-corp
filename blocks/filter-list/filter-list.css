@@ -12,7 +12,7 @@
   --filter-list-report: linear-gradient(160deg, var(--brand-200) 0%, var(--color-bg-default) 70%);
   --filter-list-columns: 1;
 
-  /* H2 (style guide): 28px on mobile (--heading-font-size-xl), 40px from 641px */
+  /* the hero's title, H2 (style guide): 28px on mobile (--heading-font-size-xl), 40px from 641px */
   --filter-list-h2-size: var(--heading-font-size-xl);
 
   display: flex;
@@ -37,13 +37,15 @@
   gap: var(--space-300);
 }
 
+/* the title, H2 (style guide, --heading-font-size-xl): 28px on mobile, 36px on tablet, 40px from
+   1024px, weight 400 */
 .filter-list .filter-list-title {
   margin: 0;
   color: var(--color-text-default);
-  font-size: var(--filter-list-h2-size);
+  font-size: var(--heading-font-size-xl);
   font-weight: var(--font-weight-regular);
   line-height: var(--heading-line-height-xl);
-  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--filter-list-h2-size));
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
 
 .filter-list .filter-list-description {
