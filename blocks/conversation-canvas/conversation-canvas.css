@@ -34,9 +34,11 @@
      the design system stylesheet (14px, styles/styles.css) */
   --conversation-canvas-text-size: 1rem;
 
-  /* the search bar's controls (floating prompt bar, light background) */
+  /* the search bar's controls (floating prompt bar, light background; the dark ones: section 10):
+     the submit button's surface and arrow while nothing is typed */
   --conversation-canvas-secondary: var(--slate-700);
   --conversation-canvas-control-surface: #e8e8e8;
+  --conversation-canvas-control-icon: var(--conversation-canvas-secondary);
 
   /* the search bar's light glass (the dark one: section 10) */
   --conversation-canvas-surface: rgb(255 255 255 / 60%);
@@ -530,8 +532,8 @@
   mask: url('../../icons/mic.svg') center / contain no-repeat;
 }
 
-/* the submit button: the arrow in --conversation-canvas-secondary on the control surface, blue once
-   something is typed; its text settings as the global buttons before the design system stylesheet
+/* the submit button: the arrow (--conversation-canvas-control-icon) on the control surface, both
+   following the bar's tone (section 10), blue once something is typed; its text settings as the global buttons before the design system stylesheet
    (14px, weight 500 on a 22.4px line there), so the icon's box stays the same */
 .conversation-canvas .conversation-canvas-search-form button[type='submit'],
 .conversation-canvas .conversation-canvas-search-submit {
@@ -546,7 +548,7 @@
   border-radius: var(--radius-full);
   padding: 0.5rem;
   background-color: var(--conversation-canvas-control-surface);
-  color: var(--conversation-canvas-secondary);
+  color: var(--conversation-canvas-control-icon);
   font-size: 1rem;
   font-weight: var(--font-weight-regular);
   line-height: 1rem;
@@ -1564,8 +1566,27 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
       the glow stays behind it. Light glass by default; the floating row and the header Canvas row
       on the opening section take the tone of what is behind them (canvas-controller.js
       applyTones, canvas-tone.js: data-background light or dark on the row), dark glass on a dark
-      background. The submit button keeps its control surface on both
+      background. The submit button follows the tone while nothing is typed (a light grey control
+      with a grey arrow on light, a translucent white control with a white arrow on dark, as a
+      Primary Canvas on a dark background), brand blue once something is typed on both
    ========================================================================== */
+
+.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'],
+.conversation-canvas.primary.conversation-canvas-bg-dark {
+  --conversation-canvas-control-surface: rgb(255 255 255 / 16%);
+  --conversation-canvas-control-icon: var(--white-1000);
+}
+
+/* the Secondary and Tertiary types (no surface) on a dark background: a white arrow, the Secondary
+   outline translucent white */
+:is(.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'], .conversation-canvas.primary.conversation-canvas-bg-dark) .conversation-canvas-search-form:not(.has-value) .conversation-canvas-search-submit:is(.secondary, .tertiary) {
+  border-color: rgb(255 255 255 / 40%);
+  color: var(--white-1000);
+}
+
+:is(.conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'], .conversation-canvas.primary.conversation-canvas-bg-dark) .conversation-canvas-search-form:not(.has-value) .conversation-canvas-search-submit.tertiary {
+  border-color: transparent;
+}
 
 .conversation-canvas:not(.primary) .conversation-canvas-search[data-background='dark'] {
   --conversation-canvas-surface: rgb(12 12 13 / 55%);
