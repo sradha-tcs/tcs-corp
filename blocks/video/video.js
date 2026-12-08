@@ -10,8 +10,10 @@
  * - Captions: a WebVTT file with its language and name (video files)
  * - Display: Aspect Ratio, Size, Alignment, Rounded Corners
  * - Privacy: privacy-enhanced mode (youtube-nocookie.com, Vimeo do not track)
- * Videos never autoplay for visitors who prefer reduced motion. Blocks authored before the
- * key-value model (link, poster, "autoplay" option) still work.
+ * Videos never autoplay for visitors who prefer reduced motion (a background video stays still).
+ * A player without its own controls gets the block's pause / play button. Blocks authored
+ * before the key-value model (link, poster, "autoplay" option) still work. The configuration
+ * rules without the DOM are in video-config.js (unit tested).
  */
 import { toClassName } from '../../scripts/aem.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
@@ -23,40 +25,30 @@ import {
 } from '../../decorators/media-decorator.js';
 import { prefersReducedMotion } from '../../utils/environment.js';
 import { linkOf } from '../../utils/links.js';
-import { isVimeo, isYoutube, youtubeId } from '../../utils/media.js';
+import {
+  commandFrame, isVimeo, isYoutube, youtubeId,
+} from '../../utils/media.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import {
   isOn, normalizeKey, optionOf, readProperties, textOf,
 } from '../../utils/properties.js';
 import { getLocale } from '../../utils/site.js';
 import { onVisible, watchVisibility } from '../../utils/viewport.js';
+import {
+  ALIGNMENTS, ASPECT_RATIOS, FIELDS, PLAYBACKS, SIZES, modelOf, needsPlaybackToggle,
+  playbackFor, secondsOf, showsControls, timeRange,
+} from './video-config.js';
 
 const FRAME_CLASS = 'video-frame';
-const PLAYBACKS = ['click', 'autoplay', 'background'];
-const ASPECT_RATIOS = {
-  '16-9': '16 / 9', '4-3': '4 / 3', '1-1': '1 / 1', '21-9': '21 / 9', '9-16': '9 / 16',
-};
-const SIZES = ['full', 'large', 'medium', 'small'];
-const ALIGNMENTS = ['center', 'left', 'right'];
 
 /** a toggle with a default for when it isn't authored */
 const flag = (cell, fallback) => (cell ? isOn(cell) : fallback);
 
 /** a number of seconds, 0 when empty */
-const seconds = (cell) => Math.max(0, parseFloat(textOf(cell)) || 0);
+const seconds = (cell) => secondsOf(textOf(cell));
 
 /** the URL of a link or path property */
 const urlOf = (cell) => linkOf(cell)?.href || textOf(cell);
-
-// the model fields in dialog order; poster / posterAlt (the alt text collapses into the image)
-// were placeholder_image / placeholder_imageAlt, an element group AEM doesn't deliver in
-// key-value blocks
-const FIELDS = [
-  'uri', 'label', 'caption', 'transcript', 'poster', 'playback', 'muted', 'loop',
-  'controls', 'starttime', 'endtime', 'openinmodal', 'pauseoffscreen', 'captions',
-  'captionslanguage', 'captionslabel', 'aspectratio', 'size', 'alignment', 'rounded',
-  'privacymode',
-];
 
 /**
  * The block's property cells, by normalized field name. AEM delivers a block added with the
@@ -66,12 +58,13 @@ const FIELDS = [
  */
 function readFields(block) {
   const rows = [...block.children];
-  const keyed = rows.some((row) => row.children.length === 2
-    && FIELDS.includes(normalizeKey(row.children[0].textContent)));
-  if (keyed) return readProperties(block);
-  // one row per field: the playback row tells it apart from the first model
-  const playback = toClassName(textOf(rows[FIELDS.indexOf('playback')]));
-  if (!PLAYBACKS.includes(playback)) return {};
+  const model = modelOf({
+    keys: rows.filter((row) => row.children.length === 2)
+      .map((row) => normalizeKey(row.children[0].textContent)),
+    rowTexts: rows.map((row) => toClassName(textOf(row))),
+  });
+  if (model === 'key-value') return readProperties(block);
+  if (model === 'legacy') return {};
   const props = {};
   FIELDS.forEach((field, i) => {
     if (rows[i]) props[field] = rows[i].firstElementChild || rows[i];
@@ -96,6 +89,7 @@ function readConfig(block) {
   const link = legacy ? block.querySelector('a[href]')?.href : urlOf(props.uri);
   const captions = urlOf(props.captions);
   const language = textOf(props.captionslanguage) || getLocale().language;
+  const { start, end } = timeRange(seconds(props.starttime), seconds(props.endtime));
   return {
     link,
     poster,
@@ -109,8 +103,8 @@ function readConfig(block) {
     muted: flag(props.muted, false),
     loop: flag(props.loop, false),
     controls: flag(props.controls, true),
-    start: seconds(props.starttime),
-    end: seconds(props.endtime),
+    start,
+    end,
     modal: flag(props.openinmodal, false),
     pauseOffscreen: flag(props.pauseoffscreen, true),
     tracks: captions
@@ -178,11 +172,20 @@ function buildPlayer(config, { autoplay, background, started = false }) {
     end: config.end,
     title,
     tracks: config.tracks,
+    // a player with controls keeps the browser's menu (picture-in-picture, loop)
+    contextMenu: controls,
   });
 }
 
-/** moves keyboard focus into a player once it shows (the focused Play button is gone) */
-function focusWhenLoaded(player) {
+/**
+ * moves keyboard focus once the player shows (the focused Play button is gone): to the block's
+ * pause / play button when the player has no controls of its own, else into the player
+ */
+function focusWhenLoaded(player, toggle) {
+  if (toggle) {
+    toggle.focus();
+    return;
+  }
   if (player.tagName === 'VIDEO') {
     player.addEventListener('canplay', () => player.focus(), { once: true });
     return;
@@ -192,14 +195,15 @@ function focusWhenLoaded(player) {
 }
 
 /**
- * Pause / play (a video file) or stop / play (a YouTube or Vimeo frame) for a video playing on
- * its own without controls (WCAG 2.2.2).
- * @param {Element} media
+ * Pause / play (a video file) or stop / play (a YouTube or Vimeo frame) for a player without
+ * controls of its own (WCAG 1.4.2, 2.2.2).
+ * @param {Element} container where the player is (the block's media area or the pop-up's)
  * @param {Element} player
  * @param {() => Element} rebuild a new player (frames restart when played again)
  * @param {Function} t placeholders
+ * @returns {{ button: HTMLButtonElement, isPlaying: () => boolean }}
  */
-function addPlaybackToggle(media, player, rebuild, t) {
+function addPlaybackToggle(container, player, rebuild, t) {
   let current = player;
   let playing = true;
   const file = player.tagName === 'VIDEO';
@@ -216,11 +220,11 @@ function addPlaybackToggle(media, player, rebuild, t) {
   button.addEventListener('click', () => {
     playing = !playing;
     if (file) {
-      if (playing) current.play();
+      if (playing) current.play().catch(() => {});
       else current.pause();
     } else if (playing) {
       current = rebuild();
-      media.prepend(current);
+      container.prepend(current);
     } else {
       current.remove();
     }
@@ -229,9 +233,17 @@ function addPlaybackToggle(media, player, rebuild, t) {
   if (file) {
     current.addEventListener('pause', () => { playing = false; update(); });
     current.addEventListener('play', () => { playing = true; update(); });
+    // the browser refused to start it: the button offers Play
+    current.addEventListener('video:autoplayblocked', () => { playing = false; update(); });
+    // the file doesn't load (e.g. a DAM video not published): nothing to pause or play
+    current.querySelector('source')?.addEventListener('error', () => {
+      playing = false;
+      button.hidden = true;
+    });
   }
   update();
-  media.append(button);
+  container.append(button);
+  return { button, isPlaying: () => playing };
 }
 
 /** marks the block loaded once the player can play, so the poster gives way to it */
@@ -242,27 +254,43 @@ function whenLoaded(block, player) {
 }
 
 /**
- * Pauses an autoplaying video file while it is off screen and resumes it when it is back,
- * unless the visitor paused it.
+ * Pauses a video playing on its own while it is off screen and resumes it when it is back: a
+ * file unless the visitor paused it; a YouTube or Vimeo frame (their postMessage API) only when
+ * the block's pause / play button knows it was playing (a frame's own controls don't tell).
+ * @param {Element} media the block's media area (a stopped frame is replaced in it)
+ * @param {{ isPlaying: () => boolean }} [toggle] the block's pause / play button
  */
-function pauseOffscreen(video) {
+function pauseOffscreen(media, toggle) {
   let pausedByScroll = false;
-  watchVisibility(video, (visible) => {
-    if (!visible && !video.paused) {
-      // an automatic pause, not a visitor's (decorators/data-layer-decorator.js)
-      video.dataset.cmpAuto = 'true';
-      pausedByScroll = true;
-      video.pause();
-    } else if (visible && pausedByScroll) {
+  watchVisibility(media, (visible) => {
+    const video = media.querySelector(':scope > video');
+    const frame = media.querySelector(':scope > .video-frame iframe');
+    if (video) {
+      if (!visible && !video.paused) {
+        // an automatic pause, not a visitor's (decorators/data-layer-decorator.js)
+        video.dataset.cmpAuto = 'true';
+        pausedByScroll = true;
+        video.pause();
+      } else if (visible && pausedByScroll) {
+        pausedByScroll = false;
+        video.dataset.cmpAuto = 'true';
+        video.play().catch(() => {});
+      }
+      return;
+    }
+    if (!frame) return;
+    if (!visible) {
+      pausedByScroll = !toggle || toggle.isPlaying();
+      if (pausedByScroll) commandFrame(frame, 'pause');
+    } else if (pausedByScroll) {
       pausedByScroll = false;
-      video.dataset.cmpAuto = 'true';
-      video.play().catch(() => {});
+      if (toggle?.isPlaying()) commandFrame(frame, 'play');
     }
   });
 }
 
 /** plays the video in a dialog over the page */
-async function playInModal(config, opener) {
+async function playInModal(config, opener, { toggle: withToggle, t }) {
   // a double click opens one dialog
   if (opener?.dataset.opening) return;
   if (opener) opener.dataset.opening = 'true';
@@ -275,10 +303,11 @@ async function playInModal(config, opener) {
     const heading = document.createElement('h2');
     heading.className = 'visually-hidden';
     heading.textContent = config.title;
-    wrapper.append(
-      heading,
-      buildPlayer(config, { autoplay: true, background: false, started: true }),
-    );
+    const build = () => buildPlayer(config, { autoplay: true, background: false, started: true });
+    const player = build();
+    wrapper.append(heading, player);
+    // a player without controls: the block's pause / play button in the dialog
+    if (withToggle) addPlaybackToggle(wrapper, player, build, t);
     const { showModal } = await createModal([wrapper]);
     // focus returns to the poster's play button (Safari doesn't focus clicked buttons)
     showModal(opener);
@@ -302,6 +331,23 @@ function buildPoster(config, label, onPlay) {
     }));
   }
   return wrapper;
+}
+
+/**
+ * A background video for visitors who prefer reduced motion: decorative and still, its poster
+ * or else a file's first frame (at Start At); nothing plays
+ */
+function buildStill(block, media, config) {
+  if (config.poster) {
+    block.classList.add('placeholder');
+    media.append(buildPoster(config, '', null));
+    return;
+  }
+  onVisible(media, () => {
+    const still = buildPlayer(config, { autoplay: false, background: true });
+    still.setAttribute('aria-hidden', 'true');
+    media.append(still);
+  });
 }
 
 /**
@@ -339,33 +385,50 @@ export default async function decorate(block) {
 
   const playLabel = config.title === t('video', 'Video')
     ? t('playVideo', 'Play video') : t('playVideoTitle', 'Play video: {title}', { title: config.title });
-  // visitors who prefer reduced motion start videos themselves
-  const playback = prefersReducedMotion() ? 'click' : config.playback;
+  // visitors who prefer reduced motion start videos themselves; background videos stay still
+  const playback = playbackFor(config.playback, {
+    reducedMotion: prefersReducedMotion(),
+    poster: !!config.poster,
+    file: !isYoutube(config.link) && !isVimeo(config.link),
+  });
+  const controls = showsControls({
+    playback, controls: config.controls, poster: !!config.poster, modal: config.modal,
+  });
+  const player = { ...config, controls };
+  const withToggle = needsPlaybackToggle({ playback, controls });
+
+  if (playback === 'still') {
+    buildStill(block, media, player);
+    return;
+  }
 
   if (playback === 'click') {
     if (config.poster || config.modal) {
       block.classList.add('placeholder');
       const poster = buildPoster(config, playLabel, (e) => {
         if (config.modal) {
-          playInModal(config, e?.currentTarget);
+          playInModal(player, e?.currentTarget, { toggle: withToggle, t });
           return;
         }
-        const player = buildPlayer(config, { autoplay: true, background: false, started: true });
-        whenLoaded(block, player);
-        media.append(player);
-        focusWhenLoaded(player);
+        const build = () => buildPlayer(player, {
+          autoplay: true, background: false, started: true,
+        });
+        const started = build();
+        whenLoaded(block, started);
+        media.append(started);
+        // no controls of its own: the visitor can still pause it (and its sound)
+        const toggle = withToggle ? addPlaybackToggle(media, started, build, t) : null;
+        focusWhenLoaded(started, toggle?.button);
       });
       media.append(poster);
     } else {
       // no poster: the player shows its own first frame and play button; its controls are the
       // only way to start (and pause) it, so they stay even with Show Player Controls off
+      // (showsControls)
       onVisible(media, () => {
-        const player = buildPlayer(
-          { ...config, controls: true },
-          { autoplay: false, background: false },
-        );
-        whenLoaded(block, player);
-        media.append(player);
+        const started = buildPlayer(player, { autoplay: false, background: false });
+        whenLoaded(block, started);
+        media.append(started);
       });
     }
     return;
@@ -378,16 +441,16 @@ export default async function decorate(block) {
   }
   onVisible(media, () => {
     const background = playback === 'background';
-    const build = () => buildPlayer(config, { autoplay: true, background });
-    const player = build();
-    whenLoaded(block, player);
+    const build = () => buildPlayer(player, { autoplay: true, background });
+    const started = build();
+    whenLoaded(block, started);
     // a background video is decorative: not announced, not a stop for the keyboard
     if (background) {
-      player.setAttribute('aria-hidden', 'true');
-      player.querySelector('iframe')?.setAttribute('tabindex', '-1');
+      started.setAttribute('aria-hidden', 'true');
+      started.querySelector('iframe')?.setAttribute('tabindex', '-1');
     }
-    media.append(player);
-    if (player.tagName === 'VIDEO' && config.pauseOffscreen) pauseOffscreen(player);
-    if (background || !config.controls) addPlaybackToggle(media, player, build, t);
+    media.append(started);
+    const toggle = withToggle ? addPlaybackToggle(media, started, build, t) : null;
+    if (config.pauseOffscreen) pauseOffscreen(media, toggle);
   });
 }

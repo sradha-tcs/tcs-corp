@@ -106,7 +106,7 @@ Fixes of the review of 22 November 2026 (KB-D-075): the TCS Header's open tablet
 | Media | Control | Reference |
 | --- | --- | --- |
 | Lottie (Hero, Teaser) | Pause / play button (`pauseAnimation` / `playAnimation` placeholders, WCAG 2.2.2); paused off screen; first frame only for reduced motion | `decorators/animation-decorator.js` |
-| Video (DAM, YouTube, Vimeo) | Named player and Play button; pause / stop toggle for background and autoplay (WCAG 2.2.2); captions `track` (Captions, language, label fields); transcript link; never autoplays for reduced motion | [video](../../../blocks/video/README.md#accessibility) |
+| Video (DAM, YouTube, Vimeo) | Named player and Play button; pause / stop toggle on every player without controls (background, autoplay, a poster video after Play, the pop-up; WCAG 1.4.2, 2.2.2), focused after Play; captions `track` (Captions, language, label fields); transcript link; never autoplays for reduced motion (a background video is its poster or first frame) | [video](../../../blocks/video/README.md#accessibility) |
 | Embed | A placeholder with a named Play button when a placeholder image is authored; privacy-enhanced players (youtube-nocookie, Vimeo dnt) | [embed](../../../blocks/embed/README.md#accessibility) |
 | Gen Carousel Auto | Pause / play button | above |
 

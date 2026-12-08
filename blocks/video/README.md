@@ -24,9 +24,10 @@ performance (poster first, the player loads on demand).
 
 **User experience.** By default visitors see a poster image with a round Play button; the player
 loads only when they press Play (in place, or in a dialog over the page with Play in a Pop-up).
-Autoplay and background videos start muted when they come into view; when they play without
-controls a pause / stop button sits in the bottom-right corner. Visitors who prefer reduced motion
-always get the Play button instead of autoplay. A caption and a transcript link can follow the
+Autoplay and background videos start muted when they come into view; every player without its
+own controls (autoplay, background, a poster video or the pop-up with Show Player Controls off)
+gets a pause / stop button in the bottom-right corner. Visitors who prefer reduced motion get the
+Play button instead of autoplay, and a still background (the poster or the first frame). A caption and a transcript link can follow the
 video.
 
 **Templates / page types.** Any page type; the block has no template-specific behaviour.
@@ -412,11 +413,11 @@ Stored on a new component (definition template): `playback` = `"click"`, `contro
 | Playback | `playback` | select | No | `click` | Play button (on the poster image) (`click`), Autoplay when in view (muted) (`autoplay`), Background video (autoplay, muted, loop, no controls) (`background`) | — | background |
 | Muted | `muted` | boolean | No | `false` | on / off | Start without sound (always on for autoplay and background videos) | — |
 | Loop | `loop` | boolean | No | `false` | on / off | — | — |
-| Show Player Controls | `controls` | boolean | No | `true` | on / off | Background videos never show controls | false |
+| Show Player Controls | `controls` | boolean | No | `true` | on / off | Off: the block adds a pause / play button. Background videos never show controls | false |
 | Start At (seconds) | `startTime` | number | No | — | — | Optional, e.g. 30 | — |
-| End At (seconds) | `endTime` | number | No | — | — | Optional | — |
+| End At (seconds) | `endTime` | number | No | — | — | Optional; ignored unless after Start At | — |
 | Play in a Pop-up | `openInModal` | boolean | No | `false` | on / off | The play button opens the video in a dialog over the page Shown when `playback` is `click`. | true |
-| Pause When Out of View | `pauseOffscreen` | boolean | No | `true` | on / off | Autoplay and background video files pause when scrolled away and resume when back | — |
+| Pause When Out of View | `pauseOffscreen` | boolean | No | `true` | on / off | Autoplay and background videos pause when scrolled away and resume when back (YouTube / Vimeo with player controls stay paused) | — |
 | Aspect Ratio | `aspectRatio` | select | No | `16-9` | 16:9 (widescreen) (`16-9`), 4:3 (`4-3`), 1:1 (square) (`1-1`), 21:9 (cinema) (`21-9`), 9:16 (vertical) (`9-16`) | — | 9-16 |
 | Size | `size` | select | No | `large` | Full width (`full`), Large (900px) (`large`), Medium (640px) (`medium`), Small (420px) (`small`) | — | full |
 | Alignment | `alignment` | select | No | `center` | Center (`center`), Left (`left`), Right (`right`) | For sizes other than full width | left |
@@ -464,16 +465,22 @@ What the tables don't show:
   `dnt=1`. Off: `www.youtube.com` and no `dnt`.
 - **Playback** values: Play button (`click`, default), Autoplay when in view (`autoplay`), Background
   video (`background`: muted, looping, no controls, hidden from screen readers and the keyboard).
-  With reduced motion the code always uses Play button.
+  With reduced motion autoplay uses Play button and a background video stays still (see Reduced
+  motion).
 - **Muted** applies to Play button playback; autoplay and background videos are always muted
-  (browsers only autoplay muted videos). **Show Player Controls** off with autoplay adds the pause /
-  stop button; Play button playback without a poster keeps the controls even when off (they are
-  the only way to start the video).
+  (browsers only autoplay muted videos). **Show Player Controls** off adds the pause / stop button
+  to every player that plays without controls: autoplay, a poster video after Play and the
+  pop-up (so a video playing with sound can be paused, WCAG 1.4.2); Play button playback without
+  a poster keeps the controls even when off (they are the only way to start the video).
 - **Start At / End At** (seconds): files use a media fragment (`#t=start,end`), YouTube `start` /
-  `end` (whole seconds), Vimeo only the start time (`#t=Ns`); End At is ignored for Vimeo.
+  `end` (whole seconds), Vimeo only the start time (`#t=Ns`); End At is ignored for Vimeo, and
+  for every source when it isn't after Start At (the video plays from Start At to its end).
 - **Play in a Pop-up** is shown only for Play button playback; the Play button opens a dialog
   (`blocks/modal/modal.js`, loaded on demand).
-- **Pause When Out of View** (default on) applies to autoplay and background video **files** only.
+- **Pause When Out of View** (default on) applies to autoplay and background videos. Files and
+  YouTube / Vimeo players without controls resume when back (unless the visitor paused or
+  stopped them); YouTube / Vimeo players with their own controls are paused and stay paused
+  (their state isn't known, so a visitor's pause is never undone).
 - **Aspect Ratio** sets the media area (`--video-aspect-ratio`); files and posters are cropped to
   it (`object-fit: cover`). **Size**: Full width (no maximum), Large 56.25rem (900px), Medium 40rem
   (640px), Small 26.25rem (420px). **Alignment** places sizes other than Full width; the
@@ -693,7 +700,8 @@ A = Play button with the focus outline
 - **Rendering:** the player is built when the block comes into view, muted and autoplaying; a poster
   shows until it can play. With Show Player Controls off a pause / stop button (`button.video-toggle`)
   is added: pause / play for files, stop / play for YouTube and Vimeo (the frame is removed and
-  rebuilt, so it restarts). Files pause off screen and resume when back (Pause When Out of View).
+  rebuilt, so it restarts). It offers Play when the browser refuses to autoplay and is hidden when
+  the file doesn't load. Videos pause off screen and resume when back (Pause When Out of View).
 - **Accessibility:** the toggle meets WCAG 2.2.2; reduced motion turns this into Play button playback.
 - **Data layer:** toggle clicks are `cmp:click` with interaction `playback`; file play / pause are
   `cmp:media`, except the pauses and resumes of Pause When Out of View.
@@ -737,7 +745,8 @@ B = Pause button
 
 ### Sources: AEM Assets file, YouTube, Vimeo
 
-- **File:** native `video` with `controlslist="nodownload"`, no context menu, `playsinline`,
+- **File:** native `video` with `controlslist="nodownload"`, `playsinline`, the browser's context
+  menu (picture-in-picture, loop) only on players with controls (KB-D-107),
   `preload` `auto` when autoplaying else `metadata`, WebVTT captions, start / end media fragment.
 - **YouTube:** watch, `youtu.be`, `/embed/`, `/shorts/` and `/live/` URLs; `rel=0`, `enablejsapi=1`
   (Tabs can pause it), `playsinline`; loop through `playlist`.
@@ -771,9 +780,14 @@ Screenshots of every value exist (see the generated table above).
 
 ### Reduced motion (automatic)
 
-Visitors whose system asks for reduced motion get Play button playback for every Autoplay and
-Background video: the poster with the Play button, or the player with controls when there is no
-poster. No author setting.
+Visitors whose system asks for reduced motion get no video that starts on its own. No author
+setting.
+
+- **Autoplay when in view:** Play button playback: the poster with the Play button, or the player
+  with controls when there is no poster.
+- **Background video:** stays decorative and still, as the Hero's: the poster, or else a file's
+  first frame (at Start At), hidden from screen readers, without a button. A YouTube or Vimeo
+  background video without a poster has no still to show and gets Play button playback.
 
 ### Blocks authored with an earlier model (compatibility)
 
@@ -855,10 +869,12 @@ Anchor ID); Play pushes `cmp:click`; play / pause / ended of the file push `cmp:
 - **Keyboard and focus:** Play, the toggle and the player controls are reachable with Tab; after
   Play focus moves into the player (on `canplay` for files, on the iframe's `load`); the pop-up
   returns focus to the Play button on close.
-- **Moving content:** autoplay and background videos without controls always get a pause / stop
-  button (WCAG 2.2.2); background players are `aria-hidden` and their iframe has `tabindex="-1"`.
-- **Reduced motion:** no autoplay at all (`prefersReducedMotion`); the Additional tab animation
-  doesn't play either.
+- **Moving content and sound:** every player without its own controls gets a pause / stop button
+  (WCAG 1.4.2, 2.2.2): autoplay, background, a poster video after Play and the pop-up; after Play
+  the button takes the focus. Background players are `aria-hidden` and their iframe has
+  `tabindex="-1"`.
+- **Reduced motion:** no autoplay at all (`prefersReducedMotion`); a background video is a still
+  (poster or first frame); the Additional tab animation doesn't play either.
 - **Captions and transcript:** one WebVTT track for files; platform captions for YouTube / Vimeo.
 - **Contrast:** the caption uses `--color-text-secondary` (slate-700, 6.9:1 on white per
   `styles/styles.css`).
@@ -927,6 +943,7 @@ every viewport, capped by its Size, edge to edge in a full-width section.
 blocks/video/
 ├── README.md
 ├── _video.json
+├── video-config.js
 ├── video.css
 └── video.js
 ```
@@ -938,10 +955,10 @@ blocks/video/
 | [`decorators/icon-button-decorator.js`](../../decorators/icon-button-decorator.js) | `createIconButton` | `video.js`: { createIconButton } |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `video.js`: { fromCell } |
 | [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `video.js`: { pictureOf } |
-| [`decorators/media-decorator.js`](../../decorators/media-decorator.js) | `createFrame`, `createYoutubeFrame`, `createVimeoFrame`, `createVideoElement`, `createBackgroundVideo` (a muted, looping background video loaded near the viewport in idle time, paused off screen and for reduced motion, i | `video.js`: { createVideoElement, createVimeoFrame, createYoutubeFrame, } |
+| [`decorators/media-decorator.js`](../../decorators/media-decorator.js) | `createFrame`, `createYoutubeFrame`, `createVimeoFrame`, `createVideoElement` (`contextMenu: true` keeps the browser's right-click menu, off by default; a refused autoplay dispatches `video:autoplayblocked` on the elemen | `video.js`: { createVideoElement, createVimeoFrame, createYoutubeFrame, } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `video.js`: { prefersReducedMotion } |
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `video.js`: { linkOf } |
-| [`utils/media.js`](../../utils/media.js) | `isYoutube`, `isVimeo`, `isAnimation`, `isVideoFile` (a video file URL: .mp4, .webm, .ogv, .mov, .m4v), `youtubeEmbedUrl`, `vimeoEmbedUrl`, `videoType`, `deliveryAsset` (reads a Dynamic Media with OpenAPI delivery URL of | `video.js`: { isVimeo, isYoutube, youtubeId } |
+| [`utils/media.js`](../../utils/media.js) | `isYoutube`, `isVimeo`, `isAnimation`, `isVideoFile` (a video file URL: .mp4, .webm, .ogv, .mov, .m4v), `youtubeEmbedUrl`, `vimeoEmbedUrl`, `videoType`, `deliveryAsset` (reads a Dynamic Media with OpenAPI delivery URL of | `video.js`: { commandFrame, isVimeo, isYoutube, youtubeId, } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `video.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `video.js`: { isOn, normalizeKey, optionOf, readProperties, textOf, } |
 | [`utils/site.js`](../../utils/site.js) | `LOCALES`, `DEFAULT_LOCALE`, `getLocale`, `indexRoot`, `REVIEW_ROOTS` and `REVIEW_SHEETS` (the three review roots, KB-D-068: /language-master/en for testing, /language-masters/en the language master, /design-block-master | `video.js`: { getLocale } |
@@ -958,11 +975,18 @@ on, pause off screen on, 16:9, large, center, rounded, privacy on) and the legac
 `video-align-{alignment}`, `video-rounded` and `--video-aspect-ratio`, appends `div.video-media`,
 the caption and the transcript paragraph, then wires the playback:
 
+- The rules without the DOM are in `video-config.js` (unit tested in `test/video`): `modelOf`
+  (key-value, one row per field or the first model), `timeRange` (End At after Start At),
+  `playbackFor` (reduced motion: `click` or `still`), `showsControls` and `needsPlaybackToggle`
+  (every player without controls).
 - `click`: with a poster or the pop-up, `buildPoster` with the Play button (`playInModal` or an
-  inline `buildPlayer` + `focusWhenLoaded`); else `onVisible` builds a player with controls.
+  inline `buildPlayer` + `focusWhenLoaded`, with `addPlaybackToggle` when the player has no
+  controls); else `onVisible` builds a player with controls.
+- `still` (reduced motion, background): `buildStill`, the poster or a file's first frame.
 - `autoplay` / `background`: the poster (no button) until `onVisible` builds the autoplaying player;
-  background players get `aria-hidden` (iframe `tabindex="-1"`); `pauseOffscreen` (files) uses
-  `watchVisibility`; `addPlaybackToggle` when background or controls off.
+  background players get `aria-hidden` (iframe `tabindex="-1"`); `addPlaybackToggle` when the
+  player has no controls; `pauseOffscreen` uses `watchVisibility` on the media area (files pause
+  and resume; frames get `commandFrame` pause / play from `utils/media.js`).
 
 `buildPlayer` maps the configuration to `createYoutubeFrame`, `createVimeoFrame` or
 `createVideoElement` (`decorators/media-decorator.js`, URLs from `utils/media.js`). `whenLoaded`
@@ -1074,14 +1098,17 @@ graph LR
 | VIDEO-QA-03 | Pop-up | Play in a Pop-up on | Dialog opens and plays; Escape closes; focus returns to Play; double click opens one dialog |
 | VIDEO-QA-04 | Autoplay | Autoplay, controls off, poster | Muted autoplay when in view; pause button pauses / plays |
 | VIDEO-QA-05 | Background | Background video | Muted loop, no controls, `aria-hidden`; pause button present |
-| VIDEO-QA-06 | Pause off screen | Autoplay file, Pause When Out of View on | Pauses when scrolled away, resumes when back; no `cmp:media` for these |
+| VIDEO-QA-06 | Pause off screen | Autoplay file / YouTube / Vimeo, Pause When Out of View on | Pauses when scrolled away; files and players without controls resume when back, players with controls stay paused; no `cmp:media` for these |
 | VIDEO-QA-07 | YouTube privacy | YouTube URL, privacy on / off | `www.youtube-nocookie.com` / `www.youtube.com` iframe |
 | VIDEO-QA-08 | Vimeo URL forms | `vimeo.com/{id}`, channel, unlisted hash | Valid `player.vimeo.com/video/{id}` (with `h`) |
 | VIDEO-QA-09 | Start / End | 10 / 20 seconds on file, YouTube, Vimeo | File and YouTube excerpt; Vimeo starts at 10 s, plays on |
 | VIDEO-QA-10 | Captions | MP4 with VTT, language and name | One default captions track; YouTube / Vimeo ignore it |
 | VIDEO-QA-11 | Display | Each Aspect Ratio, Size, Alignment, corners | Matches the Display table; Margin left / right override Alignment |
-| VIDEO-QA-12 | Reduced motion | OS reduce motion on, Autoplay / Background | Play button instead of autoplay |
+| VIDEO-QA-12 | Reduced motion | OS reduce motion on, Autoplay / Background | Play button instead of autoplay; a background video is its poster or first frame, without a button |
 | VIDEO-QA-13 | Missing Video | Video empty | Nothing rendered |
+| VIDEO-QA-15 | Poster, controls off | Play button, poster, Show Player Controls off (inline and pop-up) | After Play the pause / play button shows and has the focus; it pauses the video and its sound |
+| VIDEO-QA-16 | Autoplay refused | Autoplay, controls off, browser refuses autoplay | The button offers Play; pressing it starts the video |
+| VIDEO-QA-17 | End before start | Start At 30, End At 10 | Plays from 30 s to the end |
 | VIDEO-QA-14 | Multiple instances | Two Videos on a page | Ids `video-1`, `video-2`; each plays independently |
 | VIDEO-QA-15 | Viewports | 1440 / 768 / 390 px | Fluid, capped by Size; no horizontal scrolling |
 | VIDEO-QA-16 | Keyboard | Tab / Enter / Escape | As in the key table |
@@ -1115,8 +1142,8 @@ player requests, and the block's `window.adobeDataLayer` entries.
 - `blocks/modal/modal.js` is imported only for Play in a Pop-up.
 - The media area's `aspect-ratio` reserves the space: no layout shift when the player arrives.
 - A poster in the first section may be the LCP image (loaded eagerly by `waitForFirstImage`).
-- One IntersectionObserver per block (disconnected after first sight), plus one per autoplay file for
-  Pause When Out of View.
+- One IntersectionObserver per block (disconnected after first sight), plus one per autoplay or
+  background video for Pause When Out of View.
 - High-cost configurations: several autoplay or background files on one page, large unoptimised
   files, 21:9 / Full width posters at large sizes.
 
@@ -1128,8 +1155,11 @@ player requests, and the block's `window.adobeDataLayer` entries.
 - Privacy-enhanced Mode (default on) uses `www.youtube-nocookie.com` and Vimeo `dnt=1`; no consent
   mechanism is implemented.
 - The data layer gets the media URL and playback position only; no personal data.
-- `controlslist="nodownload"` and the suppressed context menu discourage casual downloads; they don't
-  protect the file.
+- `controlslist="nodownload"` and the suppressed context menu (players without controls)
+  discourage casual downloads; they don't protect the file, and players with controls keep the
+  browser's menu, "Save video as" included (KB-D-107).
+- The pause / play commands to YouTube and Vimeo players go only to the player's own origin
+  (`commandFrame`).
 
 ## Known Limitations
 
@@ -1139,6 +1169,8 @@ player requests, and the block's `window.adobeDataLayer` entries.
 | Captions file ignored for YouTube / Vimeo | No CC from the VTT | Add captions on the platform | Not planned |
 | End At not applied to Vimeo | Video plays on | Edit on Vimeo or use a file | Not recorded |
 | Stop / play restarts YouTube and Vimeo | Visitors lose their position | Keep controls on | Not recorded |
+| YouTube / Vimeo with controls stay paused after scrolling back | Visitors press play again | Turn Pause When Out of View off | Not planned (the player state isn't read) |
+| Autoplay refusal not detected for YouTube / Vimeo | The button may say Stop while the frame waits | The frame's own play button | Not recorded |
 | Files cropped to the Aspect Ratio | Edges cut off | Match the ratio | Not planned |
 | Interactions inside YouTube / Vimeo not tracked | No provider play data | None | Not recorded |
 | Autoplay start of a file (not muted + looping + without controls) pushed as `cmp:media` | Inflated play counts | Filter in reporting | Deferred (D-D-13, needs the measurement plan) |
@@ -1176,3 +1208,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.27 | Block audit: the poster field renamed `poster` (the grouped field wasn't delivered in a key-value block) | docs/handover revision history | 19 October 2026 |
 | Handover 2.29 | Re-audit: Vimeo URLs, the Video pop-up (name, focus, double click), sample content removed from templates; non-image DAM assets to be published | docs/handover revision history | 20 October 2026 |
 | Not recorded | Design system alignment (KB-D-087): Rounded Corners use `--radius-image`; the Play button is the design's video card play button (56px, 72px from 641px, translucent dark overlay, hover scale off for reduced motion) instead of a black icon button scaled 1.4×; the caption takes the body small line height | feature/design-system-v4 | 1 December 2026 |
+| Not recorded | Fixes (branch feature/video-1): a pause / play button on every player without controls (a poster video after Play and the pop-up too, WCAG 1.4.2 / 2.2.2) with the focus after Play; the button offers Play when autoplay is refused and hides when the file fails; Pause When Out of View for YouTube / Vimeo (`commandFrame`); a still background for reduced motion; End At ignored unless after Start At; the browser's context menu on players with controls (KB-D-107, Proposed); CSS values in block variables; the rules in `video-config.js` with unit tests | feature/video-1 | 8 December 2026 |

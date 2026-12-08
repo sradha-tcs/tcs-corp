@@ -153,7 +153,7 @@
           "valueType": "boolean",
           "name": "controls",
           "label": "Show Player Controls",
-          "description": "Background videos never show controls",
+          "description": "Off: the block adds a pause / play button. Background videos never show controls",
           "value": true
         },
         {
@@ -168,7 +168,7 @@
           "valueType": "number",
           "name": "endTime",
           "label": "End At (seconds)",
-          "description": "Optional"
+          "description": "Optional; ignored unless after Start At"
         },
         {
           "component": "boolean",
@@ -191,7 +191,7 @@
           "valueType": "boolean",
           "name": "pauseOffscreen",
           "label": "Pause When Out of View",
-          "description": "Autoplay and background video files pause when scrolled away and resume when back",
+          "description": "Autoplay and background videos pause when scrolled away and resume when back (YouTube / Vimeo with player controls stay paused)",
           "value": true
         },
         {
