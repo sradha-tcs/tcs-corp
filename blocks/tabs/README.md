@@ -15,7 +15,7 @@ Tabs show one of several related views at a time, under a tab list. The block ha
 
 **Business purpose.** Related views of one topic (service lines, industries, regions, reporting periods) share one area of the page: visitors switch between them without scrolling past the others, and every view stays one selection or one `#id` link away.
 
-**User experience.** A row of tab buttons (or, from 900px, a column on the left with Orientation Vertical) above the panel of the selected tab. Clicking a tab or using the arrow keys shows its panel; links to a tab's ID (or to anything inside a tab) open that tab and scroll to it.
+**User experience.** A row of tab buttons (or, from 768px, a column on the left with Orientation Vertical) above the panel of the selected tab. Clicking a tab or using the arrow keys shows its panel; links to a tab's ID (or to anything inside a tab) open that tab and scroll to it.
 
 **The two forms.**
 
@@ -287,7 +287,7 @@ Keyboard focus: the focus outline on a tab button after moving with the arrow ke
 
 Annotations:
 A = Focused tab button (brand outline)
-B = Focused panel (brand outline, 0.25rem offset)
+B = Focused panel (brand outline, 3px offset)
 ```
 
 ```text
@@ -338,7 +338,7 @@ C = Inner panel
 
 ### Tabs Container (`tabs`)
 
-Model `tabs`; template name "Tabs" (the block class AEM renders); children: `tab`, `column-break`, `text`, `image`, `button-block`, `title`, `hero`, `teaser`, `image-collage`, `history-timeline`, `quote`, `media-contacts`, `conf-med-cont`, `testimonial`, `anchor-list`, `accordion`, `table`, `table-list`, `list`, `separator`, `embed`, `video`, `modal`, `form-variations`, `filter-list`, `cards`, `fragment`, `tabs-block`.
+Model `tabs`; template name "Tabs" (the block class AEM renders); children: `tab`, `column-break`, `text`, `text-block`, `image`, `image-block`, `button-block`, `title`, `title-block`, `hero`, `teaser`, `image-collage`, `history-timeline`, `quote`, `media-contacts`, `conf-med-cont`, `testimonial`, `anchor-list`, `accordion`, `table`, `table-list`, `list`, `separator`, `embed`, `video`, `modal`, `form-variations`, `filter-list`, `cards`, `fragment`, `tabs-block`.
 
 Stored on a new component (definition template): `style` = `"tabs-section"`, `tabsStyle` = `"underline"`, `tabsAlignment` = `"left"`, `tabsOrientation` = `"horizontal"`.
 
@@ -438,7 +438,7 @@ Notes on the fields (see the tables above for labels, values and defaults):
 - **Component** (`style`, Tabs Container): its only value `tabs-section` makes the section a Tabs Container (`scripts.js` `buildTabsSections` looks for the class `tabs-section`). Keep it.
 - **Label** (`tabsAriaLabel`): the tab list's `aria-label`; empty: the placeholder `tabs` ("Tabs"). Screen readers announce it with the tab list.
 - **Anchor name** (`anchorName`, Tabs Container) and **Tab ID prefix** (`tabsId`, Tabs block): the base of the panel ids of tabs without an ID (`{base}-item-{n}`); without it the base is `tabs-{n}`. Anchor name is also the section id (`#our-services` scrolls to the section but doesn't change the tab).
-- **Style**, **Alignment**, **Orientation** (`tabsStyle`, `tabsAlignment`, `tabsOrientation`): block classes (`underline` / `boxed` / `pills`, `left` / `center` / `stretch`, `horizontal` / `vertical`). The Tabs block accepts only these values (`pick`); the Tabs Container adds the delivered value as a class. Orientation Vertical also sets `aria-orientation="vertical"` on the tab list at every width; the layout is vertical only from 900px.
+- **Style**, **Alignment**, **Orientation** (`tabsStyle`, `tabsAlignment`, `tabsOrientation`): block classes (`underline` / `boxed` / `pills`, `left` / `center` / `stretch`, `horizontal` / `vertical`). The Tabs block accepts only these values (`pick`); the Tabs Container adds the delivered value as a class. Orientation Vertical also sets `aria-orientation="vertical"` on the tab list at every width; the layout is vertical only from 768px.
 - **Width Type** (`sectionWidth`, Tabs Container): the section option (`fixed-width` class), as on sections.
 - **Tab item Title / ID / Active tab** (`tabs-item`): the tab label (empty: placeholder `tabNumber`, "Tab {n}"), the panel id (normalized to lower case with hyphens; a taken id gets `-2`, `-3`) and the tab shown first (only the value `true` counts; the first active tab wins).
 - **Fragment** (`tabs-item`): the page whose content the panel shows; it must be a site path (starting with `/`). The Tab of a Tabs Container has no Fragment.
@@ -557,7 +557,7 @@ D = Second Column Break and its column
 | C | Column name (Column Break) | Image | Tells the columns apart in the editor | Label "Image" in edit mode only |
 | D | Column name (Column Break) | Text | — | Label "Text" in edit mode only |
 
-Author action: after the Tab and the heading, add a Column Break, an Image, a Column Break, a Text. Expected preview: two columns from 900px, stacked below. Published: the same; Column Break labels are hidden. Business rule: in a tab, Gap, Vertical alignment and Side by side from aren't offered (medium gap, top, from Desktop 900px). Validation: the columns sit side by side at desktop width. Common mistake: expecting the Columns Container's Layout fields on the Tab; resolution: use a Columns Container section when those options are needed.
+Author action: after the Tab and the heading, add a Column Break, an Image, a Column Break, a Text. Expected preview: two columns from 768px, stacked below. Published: the same; Column Break labels are hidden. Business rule: in a tab, Gap, Vertical alignment and Side by side from aren't offered (medium gap, top, from Large tablet 768px). Validation: the columns sit side by side at desktop width. Common mistake: expecting the Columns Container's Layout fields on the Tab; resolution: use a Columns Container section when those options are needed.
 
 ### Authoring Step 5: Style, preview and publish
 
@@ -585,7 +585,7 @@ D = Preview of the tab list
 | B | Alignment | Left | Default | Tabs start at the left |
 | C | Orientation | Horizontal | Default | Tab list above the panel |
 
-Author action: choose the styles, switch to Preview, click each tab, publish. Expected published result: the selected style at every width; tabs that don't fit scroll horizontally. Validation: arrow keys move between tabs; `#cloud` opens Cloud. Common mistake: Vertical tested in a narrow editor canvas (vertical only from 900px); resolution: check at desktop width.
+Author action: choose the styles, switch to Preview, click each tab, publish. Expected published result: the selected style at every width; tabs that don't fit scroll horizontally. Validation: arrow keys move between tabs; `#cloud` opens Cloud. Common mistake: Vertical tested in a narrow editor canvas (vertical only from 768px); resolution: check at desktop width.
 
 ## Variations
 
@@ -628,7 +628,7 @@ B = Panel with the fragment's sections
 
 ### Style: Underline, Boxed, Pills
 
-Underline (default): plain labels on a divider, the selected tab semibold with a brand bottom border. Boxed: grey boxes with rounded top corners; the selected one white with a border and brand text. Pills: outlined pills, no divider; the selected one filled with the brand colour. Available on both forms. **Accessibility:** state is shown by colour and border and by `aria-selected`. Choose the style that fits the surrounding design.
+Underline (default): plain labels on a divider, the selected tab semibold with a brand bottom border. Boxed: grey boxes with rounded top corners; the selected one white with a border and brand text. Pills: the design's filter pill (the global `.tag-filter` of `styles/styles.css`, KB-D-087): 44px high up to 640px and 50px from 641px, a 1px #767676 outline on a translucent white surface, body 14px medium, 12px apart, no divider; hover the grey surface (#e6e6e6); the selected one the subtle brand tint (#edf3fa) with brand text and outline (#216ac3, 4.9:1); on Dark / Dark green sections the other pills take a 10% white surface with a #b2b2b2 outline and white text, the selected one keeps its light chip. Available on both forms. **Accessibility:** state is shown by colour and border and by `aria-selected`. Choose the style that fits the surrounding design.
 
 ```text
 [Screenshot Placeholder]
@@ -666,7 +666,7 @@ C = Full width (stretch)
 
 ### Orientation: Horizontal, Vertical
 
-Horizontal (default): the tab list above the panel. Vertical: from 900px a grid with the tab list on the left (`minmax(12.5rem, 1fr)`) and the panel on the right (`3fr`), labels wrapping; below 900px the list stays above the panel. Use Vertical for many or long labels (for example translated labels). `aria-orientation="vertical"` is set at every width, so Arrow Up / Down and Left / Right all work.
+Horizontal (default): the tab list above the panel. Vertical: from 768px a grid with the tab list on the left (`minmax(12.5rem, 1fr)`) and the panel on the right (`3fr`), labels wrapping; below 768px the list stays above the panel. Use Vertical for many or long labels (for example translated labels). `aria-orientation="vertical"` is set at every width, so Arrow Up / Down and Left / Right all work.
 
 ```text
 [Screenshot Placeholder]
@@ -675,7 +675,7 @@ File name:
 tabs-vertical-tablet.png
 
 Purpose:
-Orientation Vertical below 900px: the tab list stays above the panel.
+Orientation Vertical below 768px: the tab list stays above the panel.
 
 Annotations:
 A = Tab list above the panel
@@ -701,7 +701,7 @@ A = Tabs and panel at the content width
 
 ### Columns in a tab (Column Breaks)
 
-**Purpose:** columns of components inside a tab (a section can't hold a Columns Container section). **Required:** a Column Break after the Tab, then that column's components; more Column Breaks for more columns. **Optional:** the Tab's Columns per row (Automatic: as many as there are Column Breaks, at most 4). **Rendering:** `columnsOf` builds a `columns-container` block in the panel (decorated while empty, then loaded with `loadBlock`); content before the first Column Break stays above it; the columns get the data-layer id `{panel id}-columns`. Gap, alignment and breakpoint are the Columns Container defaults (medium, top, side by side from 900px). See [Columns Container](../columns-container/README.md) and [Column Break](../column-break/README.md).
+**Purpose:** columns of components inside a tab (a section can't hold a Columns Container section). **Required:** a Column Break after the Tab, then that column's components; more Column Breaks for more columns. **Optional:** the Tab's Columns per row (Automatic: as many as there are Column Breaks, at most 4). **Rendering:** `columnsOf` builds a `columns-container` block in the panel (decorated while empty, then loaded with `loadBlock`); content before the first Column Break stays above it; the columns get the data-layer id `{panel id}-columns`. Gap, alignment and breakpoint are the Columns Container defaults (medium, top, side by side from 768px). See [Columns Container](../columns-container/README.md) and [Column Break](../column-break/README.md).
 
 ### Nested Tabs
 
@@ -723,7 +723,7 @@ Scenario: a services page shows three service lines in a Tabs Container; Cloud i
 
 Steps: add the Tabs Container (Step 1), add the Tabs and their content (Steps 2–4), choose the styles (Step 5), preview, publish.
 
-Expected output: three tab buttons, Cloud selected on load; `/page#consulting` opens Consulting and scrolls the Tabs below the fixed header. Responsive: the list scrolls horizontally if it doesn't fit; the Cloud columns sit side by side from 900px and stack below. Accessibility: tab list named "Our services", arrow keys move between tabs. Analytics: a tab change pushes `cmp:show` for its panel; clicks on the tab buttons push `cmp:click` (see below). Personalization fallback: none; the authored content shows.
+Expected output: three tab buttons, Cloud selected on load; `/page#consulting` opens Consulting and scrolls the Tabs below the fixed header. Responsive: the list scrolls horizontally if it doesn't fit; the Cloud columns sit side by side from 768px and stack below. Accessibility: tab list named "Our services", arrow keys move between tabs. Analytics: a tab change pushes `cmp:show` for its panel; clicks on the tab buttons push `cmp:click` (see below). Personalization fallback: none; the authored content shows.
 
 Pre-publish checklist:
 
@@ -749,7 +749,7 @@ Pre-publish checklist:
 
 - **Semantics:** WAI-ARIA tabs pattern: `role="tablist"` (named by the Label or "Tabs"), `role="tab"` `<button>`s with `aria-selected` and `aria-controls`, `role="tabpanel"` panels with `aria-labelledby` and `hidden` when not shown.
 - **Keyboard:** roving tabindex (only the selected tab is in the tab order); automatic activation (moving with the keys selects the tab); the panel is focusable (`tabIndex = 0`) so keyboard users reach its start.
-- **Focus:** a visible brand outline on tab buttons (`:focus-visible`, inset) and on panels (0.25rem offset).
+- **Focus:** a visible 2px brand outline on tab buttons (`:focus-visible`: inset on Underline and Boxed tabs, which the scrolling list would clip; on Pills 3px outside, with room kept around the pills) and on panels (3px offset, `--focus-ring-offset`).
 - **Headings:** the tab list adds no heading; authors start each panel with one.
 - **Moving content:** when a panel is hidden its videos are paused and YouTube / Vimeo iframes get a pause command (WCAG 1.4.2).
 - **Reduced motion:** the colour and border transitions of the tabs are switched off.
@@ -793,10 +793,12 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 |---|---|---|---|
-| Below 900px | Tab list above the panels (also with Orientation Vertical); horizontal scrolling (scrollbar hidden) when the tabs don't fit; tab padding `--space-300` / `--space-600` | Images limited to the panel width | Tap or keys; scroll the tab list sideways |
-| 900px and wider | Larger tab padding (`--space-1000`, pills `--space-800`); Orientation Vertical: grid with the tab list on the left (`minmax(12.5rem, 1fr)`) and the panel on the right (`3fr`), labels wrap | As above | Click or keys |
+| Below 768px | Tab list above the panels (also with Orientation Vertical); horizontal scrolling (scrollbar hidden) when the tabs don't fit; tab padding `--space-300` / `--space-600`; pills 44px high with `0.625rem` / `--space-500` padding up to 640px, 50px with `--space-300` / `--space-800` from 641px | Images limited to the panel width | Tap or keys; scroll the tab list sideways |
+| 768px and wider | Larger tab padding (`--space-1000`; pills keep `--space-800`); Orientation Vertical: grid with the tab list on the left (`minmax(12.5rem, 1fr)`) and the panel on the right (`3fr`), labels wrap | As above | Click or keys |
 
-Columns built from Column Breaks in a tab stack below 900px and sit side by side from 900px (the Columns Container default).
+In a full-width section the tab list and panels keep the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page) (the Tabs Container's synthetic block too, so its components, media blocks included, sit inside the gutter; KB-D-087); in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
+
+Columns built from Column Breaks in a tab stack below 768px and sit side by side from 768px (the Columns Container default).
 
 ## For Developers
 
@@ -816,10 +818,11 @@ blocks/tabs/
 | [`utils/analytics.js`](../../utils/analytics.js) | `pushToDataLayer`, `pushComponents`, `pushComponentEvent` (Adobe Client Data Layer, Core Components schema; never throws); since KB-D-074 `pushDataLayerEvent`, `createDataLayerEvent`, `generateEventId`, `sanitizeDataLaye | `tabs.js`: { pushComponentEvent, pushComponents } |
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `tabs.js`: { decorateBlock, loadBlock, toClassName } |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `tabs.js`: { moveInstrumentation } |
-| [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES`, `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `tabs.js`: { pick } |
+| [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES` (primary, secondary, tertiary, outline), `BUTTON_LEADING_ICONS` (mail), `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `tabs.js`: { pick } |
 | [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `tabs.js`: { withoutTabCells } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `tabs.js`: { isEditing } |
 | [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `tabs.js`: { availableId, uniqueId } |
+| [`utils/media.js`](../../utils/media.js) | `isYoutube`, `isVimeo`, `isAnimation`, `isVideoFile` (a video file URL: .mp4, .webm, .ogv, .mov, .m4v), `youtubeEmbedUrl`, `vimeoEmbedUrl`, `videoType`, `deliveryAsset` (reads a Dynamic Media with OpenAPI delivery URL of | `tabs.js`: { pauseMedia } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `tabs.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `tabs.js`: { isOn, normalizeKey, textOf } |
 | [`blocks/fragment/fragment.js`](../../blocks/fragment/fragment.js) | — | `tabs.js`: { loadFragment } |
@@ -927,8 +930,8 @@ graph LR
 | TABS-QA-04 | Deep link into a hidden tab | Link to an anchor inside a non-selected tab (Anchor List or `#id`) | Its tab opens, then the target scrolls into view |
 | TABS-QA-05 | Styles | Underline, Boxed, Pills | Styles as described; selected state visible |
 | TABS-QA-06 | Alignment | Left, Center, Full width (stretch) | Tabs aligned / stretched |
-| TABS-QA-07 | Vertical | Orientation Vertical at 1440px and 390px | Left column from 900px; above the panel below |
-| TABS-QA-08 | Column Breaks in a tab | Heading, 2 Column Breaks, Columns per row 2 | Heading above two columns from 900px; stacked below |
+| TABS-QA-07 | Vertical | Orientation Vertical at 1440px and 390px | Left column from 768px; above the panel below |
+| TABS-QA-08 | Column Breaks in a tab | Heading, 2 Column Breaks, Columns per row 2 | Heading above two columns from 768px; stacked below |
 | TABS-QA-09 | Content before the first Tab | A Text before the first Tab | An extra first tab "Tab 1" |
 | TABS-QA-10 | Hidden Tab | Hide block on one Tab | Tab and its content absent on the page; dimmed chip in edit mode |
 | TABS-QA-11 | Tabs block | 2 Tab items with published fragments | Each panel shows its fragment |
@@ -951,7 +954,7 @@ graph LR
 | Tabs block panel empty | No Fragment, fragment not published, not a site path | Open `{fragment}.plain.html` on the same host; check the network panel | Choose and publish the fragment | Panel shows the fragment |
 | Deep link opens the first tab | ID differs (normalized), de-duplicated (`-2`), or the link targets the button or section id | Inspect the panel `id` / `data-tab-id` | Use the exact Tab ID after `#` | The tab opens |
 | Wrong tab on load | Several Active tabs, a `#hash`, or the editor keeps the tab shown before a re-render | Check Active tab on every Tab; load without hash | One Active tab | Correct tab on a fresh load |
-| Vertical tabs horizontal | Below 900px (by design) or value not delivered | Check width; inspect for the `vertical` class | Test at 900px or wider; re-save | Left column from 900px |
+| Vertical tabs horizontal | Below 768px (by design) or value not delivered | Check width; inspect for the `vertical` class | Test at 768px or wider; re-save | Left column from 768px |
 | Tab option change without effect in the editor | Tab ID, Active tab, Columns per row, Hide block apply after a re-render of the container (R-C-7) | Reload the editor | Reload | Option applied |
 | Tab chip visible on the page | A Tab outside a Tabs Container | Check the section class | Move or delete the Tab | No chip |
 
@@ -979,7 +982,7 @@ Evidence to collect (no secrets): page URL, viewport width, the section's classe
 | Limitation | Impact | Workaround | Planned correction |
 |---|---|---|---|
 | Changing a Tab's ID, Active tab, Columns per row or Hide block in Universal Editor applies only after the container is rendered again (re-audit R-C-7, deferred) | Authors don't see the change at once | Reload the editor | Not recorded |
-| Gap, Vertical alignment and Side by side from aren't offered for columns in a tab | Columns in tabs always use the medium gap, top alignment and 900px breakpoint | Use a Columns Container section outside the tabs | Not planned |
+| Gap, Vertical alignment and Side by side from aren't offered for columns in a tab | Columns in tabs always use the medium gap, top alignment and 768px breakpoint | Use a Columns Container section outside the tabs | Not planned |
 | A Conversation Canvas isn't offered inside a Tabs Container | No Canvas in a tab | Place the Canvas outside the Tabs | Not planned |
 | The tab shown on load pushes no `cmp:show` | The first view isn't counted as a tab view | Use the component state | Not recorded |
 | `decodeURIComponent` of the address hash has no error handling | A malformed percent-encoded hash may stop the Tabs from being built | Avoid malformed links | Not recorded |
@@ -1015,3 +1018,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.29 | Re-audit: nested Tabs styling, Canvas in tabs, deep links into hidden tabs, media paused in hidden tabs, panels in the data layer | docs/handover revision history | 20 October 2026 |
 | Handover 2.30 | The Tabs Container's Additional tab uses `container*` fields (AEM doesn't deliver a section's `classes_*`) | docs/handover revision history | 20 October 2026 |
 | — | A malformed URL fragment no longer breaks the block (safeDecode) | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
+| — | Pills as the design's filter pill (`.tag-filter` look, dark-section variant, focus ring outside), page gutter in full-width sections, panel focus offset token | KB-D-087 | 1 December 2026 |

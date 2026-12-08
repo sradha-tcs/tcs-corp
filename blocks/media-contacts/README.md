@@ -14,7 +14,7 @@ The Media Contacts block lists the media relations contacts of the locale's **Me
 ## Overview
 
 - **Business purpose:** journalists find the right press contact for their region at the end of every press release, from one list maintained in one place (the sheet).
-- **User experience:** the title (e.g. "TCS media contacts"), then the groups: the brand-blue group heading and, below it, each e-mail address and phone number as an underlined link with its icon. Two columns from 900px (filled top to bottom), one column below.
+- **User experience:** the title (e.g. "TCS media contacts"), then the groups: the brand-blue group heading and, below it, each e-mail address and phone number as an underlined link with its icon. Two columns from 768px (filled top to bottom), one column below.
 - **Templates / page types:** press releases (Page Type `press-release`). The Press Release template no longer adds the contacts by itself: authors add this block (KB-D-054 in the knowledge base decision log).
 - **Data source:** the Media Contacts sheet of the page's locale (`utils/data.js` `getMediaContacts`): the rows whose `region` is the page's `region` metadata, else all rows. Placeholders `mediaContacts`, `email`, `phone`, `mediaContactsEditorHint`.
 - **Related blocks:** Page Header (the press release's header), Teaser and List (the other press release sections).
@@ -157,7 +157,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`.
 | Title | `title` | text | No | — | — | The heading above the contacts, e.g. "TCS media contacts". Empty: "Media contacts" (placeholder mediaContacts). Add Media Contact items to author the contact details. | Media contacts |
 | Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | Heading level of the Title; each Media Contact label is one level below. Delivered with `title` (field collapse). | h2 |
 | Title color | `titleColor` | select | No | "" | Style default (""), Black (`title-black`), Dark (`title-dark`), White (`title-white`), Light blue (`title-light-blue`) | Overrides the title color using the Teaser title-color variants. | — |
-| Columns on desktop | `columns` | select | No | `2` | 1 (`1`), 2 (`2`), 3 (`3`) | Choose the number of columns from desktop width. The entries stack into one column below 900px. | — |
+| Columns on desktop | `columns` | select | No | `2` | 1 (`1`), 2 (`2`), 3 (`3`) | Choose the number of columns from desktop width. The entries stack into one column below 768px. | — |
 | Territory title color | `regionColor` | select | No | "" | Style default (""), Black (`black`), Dark (`dark`), Brand blue (`brand`), Light blue (`light-blue`) | — | — |
 | Email color | `emailColor` | select | No | "" | Style default (""), Black (`black`), Dark (`dark`), Brand blue (`brand`), Light blue (`light-blue`) | — | — |
 | Phone color | `phoneColor` | select | No | "" | Style default (""), Black (`black`), Dark (`dark`), Brand blue (`brand`), Light blue (`light-blue`) | — | — |
@@ -261,7 +261,7 @@ Scenario: the migrated press release "TCS BaNCS for Treasury marks its entry int
 | Page metadata `region` | Global | All contacts |
 | Sheet rows | 12 rows: Corporate Communications / India × 3 e-mail addresses; Asia Pacific, Canada, Latin America, Australia and New Zealand, Europe, Japan, Middle East & Africa, UK, USA with an e-mail address and a phone number each | One row per contact |
 
-- **Expected output:** "TCS media contacts", then 10 groups in two columns (5 + 5) from 900px.
+- **Expected output:** "TCS media contacts", then 10 groups in two columns (5 + 5) from 768px.
 - **Accessibility:** an `<h2>`, ten `<h3>` group headings, lists of links named "Email: …" / "Phone: …".
 - **Analytics / data layer:** a `tcs-corp/components/media-contacts` entry; clicks as `cmp:click` with `interaction` email / phone and the group as `value`, without the address.
 - **Personalization fallback:** all contacts when the page's region has none.
@@ -282,7 +282,7 @@ Pre-publish checklist: the sheet is published; the designations and regions are 
 - **Link names:** each link starts with a visually hidden "Email:" / "Phone:" (placeholders `email`, `phone`), so its purpose is clear out of context; the icons are CSS backgrounds without text.
 - **Keyboard and focus:** links are reachable with Tab and have a visible focus outline.
 - **Contrast:** text in `--color-text-default`, headings and icons in `--color-text-brand` (5.4:1 on white).
-- **Reflow:** one column below 900px; long addresses wrap (`overflow-wrap: anywhere`).
+- **Reflow:** one column below 768px; long addresses wrap (`overflow-wrap: anywhere`).
 - **Reduced motion:** the Additional tab's animations don't play for visitors who prefer reduced motion or in the editor.
 - **Loading:** while the sheet loads for longer than 150ms, a skeleton marked `aria-busy` (hidden from assistive technology) holds the place.
 
@@ -310,8 +310,11 @@ The page's `region` metadata selects the contacts (`utils/data.js` `inRegion`); 
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 900px (mobile, tablet) | One column; group headings at `--heading-font-size-l`, links at `--heading-font-size-m` | Icons 1.5rem | Tap a link to write or call |
-| 900px and wider (desktop) | Two columns (`columns: 2`, gap 4rem), filled top to bottom, a group never split | Icons 1.5rem | As above |
+| Below 768px (mobile, tablet) | One column, groups 40px apart; title the H2 size (28px, 32px from 641px), 20px above the groups (40px from 641px); group headings the H4 size (20px, 22px from 641px), light; links 16px / 1.6 | Icons 1.5rem (`--icon-size-s`) | Tap a link to write or call |
+| 768px and wider | Contact columns 2 or 3 (`contact-columns-*`, CSS columns 24px apart, `--collection-section-item-gap`), filled top to bottom, a group never split; title 36px | Icons 1.5rem | As above |
+| 1024px and wider (desktop) | 5rem padding above and below (and at the sides in a fixed-width section); title 40px, group headings 24px | — | As above |
+
+Sizes, gaps and colours follow the design tokens (KB-D-087): the default title, group and link colours are the text tokens (`--color-text-default`, `--color-text-brand`), so they follow the dark backgrounds' theme contract; the colour options are the palette (Black #000, Dark #303030, Light blue #a7c8f1). In a full-width section the block keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); the Additional tab's Padding left / right replace it.
 
 ## For Developers
 
@@ -328,7 +331,6 @@ blocks/media-contacts/
 
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
-| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `media-contacts-data.js`: { telHref } |
 | [`decorators/contact-list-decorator.js`](../../decorators/contact-list-decorator.js) | `buildContactList` (contacts, each with its heading and its mail / phone links one below the other, or its `people`: name and description above each person's links; the links carry `data-cmp-interaction` email / phone) | `media-contacts.js`: { buildContactList } |
 | [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `media-contacts.js`: { buildEditorItems, editorItemHint } |
 | [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `media-contacts.js`: { buildHeading, HEADINGS } |
@@ -341,7 +343,7 @@ blocks/media-contacts/
 
 - **JavaScript (`media-contacts.js`):** an async `decorate(block)`. It reads Title and Title Type (`readProperties`), requests the sheet and the placeholders, and renders through `renderWhenLoaded` (a skeleton when the sheet takes longer than 150ms). It selects the page region's rows (`inRegion`, else all), groups them (`media-contacts-data.js` `groupContacts`, `telHref`) and builds the list with `decorators/contact-list-decorator.js` `buildContactGroups`.
 - **Pure logic (`media-contacts-data.js`):** `groupHeading`, `groupContacts`, `telHref`; unit tested in `test/media-contacts/media-contacts-data.test.mjs`.
-- **CSS (`media-contacts.css`):** headings, links with `::before` icons (CSS masks of `icons/mail.svg` / `icons/phone.svg`), underlined text, two columns from 900px.
+- **CSS (`media-contacts.css`):** headings, links with `::before` icons (CSS masks of `icons/mail.svg` / `icons/phone.svg`), underlined text, two columns from 768px.
 - **Input DOM:** key-value rows for `title` (with Title Type collapsed into it as the heading level) and `titleType`; the `classes_*` fields arrive as block classes.
 - **Rendered DOM:**
 
@@ -419,7 +421,7 @@ graph LR
 | MC-QA-06 | Region fallback | Page `region` Global | All rows |
 | MC-QA-07 | Empty sheet | No rows | Block hidden on the page; hint in Universal Editor |
 | MC-QA-08 | Links | E-mail and phone | `mailto:` with the address; `tel:` with digits and a leading + |
-| MC-QA-09 | Layout | 375 / 768 / 1440px | One column below 900px; two columns filled top to bottom from 900px |
+| MC-QA-09 | Layout | 375 / 768 / 1440px | One column below 768px; two columns filled top to bottom from 768px |
 | MC-QA-10 | Data layer | Click an e-mail address | `cmp:click` with `interaction` email, `xdm:linkURL` `mailto:`, no address |
 | MC-QA-11 | Screen reader | Read a link | "Email: address" / "Phone: number" |
 
@@ -477,3 +479,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
 | 1.0 | New block: the media contacts of the Media Contacts sheet as an authorable block, grouped by designation and region; the Press Release template no longer appends them | Feature branch feature/media-contacts-block | 22 October 2026 |
+| — | Design system alignment: H2 / H4 heading tokens, header-to-content and item gaps, colour tokens instead of fixed RGB values, page gutter in full-width sections, focus offset token | KB-D-087 | 1 December 2026 |

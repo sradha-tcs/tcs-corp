@@ -54,8 +54,8 @@ const ITEM_MODELS = ['filter-list-tag', 'filter-list-category', 'filter-list-pag
 const CATEGORY_LAYOUT = [null, 'categoryLabel', 'taxonomyRoot'];
 const PAGE_LAYOUT = [null, 'page', 'pageRole'];
 const MAX_CARD_TAGS = 2;
-const CARD_IMAGE = [{ media: '(min-width: 900px)', width: '600' }, { width: '750' }];
-const SPOTLIGHT_IMAGE = [{ media: '(min-width: 900px)', width: '1600' }, { width: '750' }];
+const CARD_IMAGE = [{ media: '(min-width: 768px)', width: '600' }, { width: '750' }];
+const SPOTLIGHT_IMAGE = [{ media: '(min-width: 768px)', width: '1600' }, { width: '750' }];
 
 const pick = (cell, allowed, fallback) => {
   const value = toClassName(textOf(cell));
@@ -649,7 +649,7 @@ export default async function decorate(block) {
         ...primary,
       ];
       const pillButtons = pillList.map((filter) => {
-        const button = element('button', 'filter-list-filter', filter.label);
+        const button = element('button', 'filter-list-filter tag tag-filter', filter.label);
         button.dataset.cmpInteraction = 'filter';
         button.dataset.cmpValue = filter.id || 'all';
         button.type = 'button';

@@ -428,7 +428,7 @@ Scenario: a "Contact our team" dialog with a form on the Get in touch page.
 
 Steps: author and publish the modal page, add the Modal to the host page, fill in the fields, publish.
 
-Expected output: a primary button; the dialog with the form opens over the page. Responsive: 1.5rem from the screen edges below 900px, at most 56.25rem wide from 900px. Accessibility: named by the form page's heading, Escape closes, focus back on the button. Analytics: `cmp:click` on `anchor-g01b-modal`, `cmp:show` / `cmp:hide` on `anchor-g01b-modal-dialog`, the form's own `cmp:submit`. Personalization fallback: none.
+Expected output: a primary button; the dialog with the form opens over the page. Responsive: 1.5rem from the screen edges below 768px, at most 56.25rem wide from 768px. Accessibility: named by the form page's heading, Escape closes, focus back on the button. Analytics: `cmp:click` on `anchor-g01b-modal`, `cmp:show` / `cmp:hide` on `anchor-g01b-modal-dialog`, the form's own `cmp:submit`. Personalization fallback: none.
 
 Pre-publish checklist:
 
@@ -491,8 +491,8 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 900px | Dialog `calc(100vw - 3rem)` wide, gap 1.5rem above and below, content padding 0 1.5rem 1.5rem | As the content's blocks | Opener button; scroll inside the dialog; Escape, close button, backdrop close |
-| 900px and above | Dialog `calc(100vw - 4rem)` wide, at most 56.25rem, gap 2.5rem, content padding 0 2rem 2rem | As above | As above |
+| Below 768px | Dialog `calc(100vw - 3rem)` wide, gap 1.5rem above and below, content padding 0 1.5rem 1.5rem | As the content's blocks | Opener button; scroll inside the dialog; Escape, close button, backdrop close |
+| 768px and above | Dialog `calc(100vw - 4rem)` wide, at most 56.25rem, gap 2.5rem, content padding 0 2rem 2rem | As above | As above |
 
 The dialog is centred in the visible area (`--modal-top`, `--modal-height` in a frame, else the viewport) and never taller than it.
 
@@ -513,7 +513,7 @@ blocks/modal/
 | [`blocks/fragment/fragment.js`](../../blocks/fragment/fragment.js) | — | `modal.js`: { loadFragment } |
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `modal.js`: { buildBlock, decorateBlock, loadBlock, loadCSS, toClassName, } |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `modal.js`: { moveInstrumentation } |
-| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `modal.js`: { decorateButton } |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `modal.js`: { decorateButton } |
 | [`decorators/icon-button-decorator.js`](../../decorators/icon-button-decorator.js) | `createIconButton` | `modal.js`: { createIconButton } |
 | [`decorators/data-layer-decorator.js`](../../decorators/data-layer-decorator.js) | `trackPage`, `trackBlocks`, `trackInteractions`, `componentIdOf` (Adobe Client Data Layer for every block, Core Components schema, read by Adobe Tags / Web SDK; see "Data layer" below); `getComponentContext`; events page | `modal.js`: { componentIdOf } |
 | [`utils/analytics.js`](../../utils/analytics.js) | `pushToDataLayer`, `pushComponents`, `pushComponentEvent` (Adobe Client Data Layer, Core Components schema; never throws); since KB-D-074 `pushDataLayerEvent`, `createDataLayerEvent`, `generateEventId`, `sanitizeDataLaye | `modal.js`: { pushComponentEvent } |
@@ -552,7 +552,7 @@ blocks/modal/
 
 - **A field (e.g. a button style).** Add it to `_modal.json` (Additional tab last), `npm run build:json`, `npm run lint`. The block isn't key-value: each dialog tab adds an empty row, so read by `data-aue-prop` in the editor and skip empty rows; a field ending in Text, Title, Type or Alt collapses into its base field (use e.g. `buttonVariant`, as the Button Block does).
 - **Rendering.** Keep the opener a `<button>` with `aria-haspopup`; pass a stable `id` to `openModal` / `createModal` from new callers.
-- **Responsive.** `modal.css` uses the 900px breakpoint and `--modal-top` / `--modal-height`.
+- **Responsive.** `modal.css` uses the 768px breakpoint and `--modal-top` / `--modal-height`.
 - **Accessibility.** Keep `showModal()`, the name, focus return and the close button.
 - **Data layer.** Keep `cmp:show` here and `cmp:hide` from the central `close` listener.
 - **Tests.** No unit test covers the block; `test/motion/motion.test.mjs` checks it has no animation fields.

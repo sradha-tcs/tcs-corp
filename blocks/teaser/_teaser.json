@@ -104,127 +104,31 @@
           "component": "select",
           "valueType": "string",
           "name": "titleType",
-          "label": "Title Type (Desktop)",
+          "label": "Title Type",
           "value": "h2",
           "options": [
             {
-              "name": "H1 (64px)",
+              "name": "H1 (48px, tablet 36px, mobile 32px)",
               "value": "h1"
             },
             {
-              "name": "H2 (48px)",
+              "name": "H2 (40px, tablet 32px, mobile 28px)",
               "value": "h2"
             },
             {
-              "name": "H3 (40px)",
+              "name": "H3 (28px, mobile 24px)",
               "value": "h3"
             },
             {
-              "name": "H4 (28px)",
+              "name": "H4 (24px, tablet 22px, mobile 20px)",
               "value": "h4"
             },
             {
-              "name": "H5 (24px)",
+              "name": "H5 (20px, mobile 18px)",
               "value": "h5"
-            },
-            {
-              "name": "H6 (20px)",
-              "value": "h6"
-            },
-            {
-              "name": "2.25rem (36px)",
-              "value": "title-2.25rem"
-            },
-            {
-              "name": "3.125rem (50px)",
-              "value": "title-3.125rem"
             }
           ],
-          "description": "The heading level of the title, which also sets its size (desktop sizes; smaller on mobile). Use one H1 per page."
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "titleTypeTablet",
-          "label": "Title Type (Tablet)",
-          "value": "h2",
-          "options": [
-            {
-              "name": "H1 (40px)",
-              "value": "h1"
-            },
-            {
-              "name": "H2 (32px)",
-              "value": "h2"
-            },
-            {
-              "name": "H3 (28px)",
-              "value": "h3"
-            },
-            {
-              "name": "H4 (24px)",
-              "value": "h4"
-            },
-            {
-              "name": "H5 (18px)",
-              "value": "h5"
-            },
-            {
-              "name": "H6 (16px)",
-              "value": "h6"
-            },
-            {
-              "name": "2.25rem (36px)",
-              "value": "title-2.25rem"
-            },
-            {
-              "name": "3.125rem (50px)",
-              "value": "title-3.125rem"
-            }
-          ],
-          "description": "The title's size from 600 to 1199px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "titleTypeMobile",
-          "label": "Title Type (Mobile)",
-          "value": "h2",
-          "options": [
-            {
-              "name": "H1 (40px)",
-              "value": "h1"
-            },
-            {
-              "name": "H2 (32px)",
-              "value": "h2"
-            },
-            {
-              "name": "H3 (28px)",
-              "value": "h3"
-            },
-            {
-              "name": "H4 (24px)",
-              "value": "h4"
-            },
-            {
-              "name": "H5 (18px)",
-              "value": "h5"
-            },
-            {
-              "name": "H6 (16px)",
-              "value": "h6"
-            },
-            {
-              "name": "2.25rem (36px)",
-              "value": "title-2.25rem"
-            },
-            {
-              "name": "3.125rem (50px)",
-              "value": "title-3.125rem"
-            }
-          ],
-          "description": "The title's size below 600px; the heading level (H1 to H6) stays the Title Type (Desktop)'s."
+          "description": "The heading level of the title, which also sets its size and weight (desktop / tablet / mobile). Use one H1 per page."
         },
         {
           "component": "boolean",
@@ -489,7 +393,7 @@
               "value": "bottom"
             }
           ],
-          "description": "Image & Text: the image left or right of the text (from 600px wide; above it on smaller screens), or above or below the text on every screen."
+          "description": "Image & Text: the image left or right of the text (from 641px wide; above it on smaller screens), or above or below the text on every screen."
         },
         {
           "component": "select",
@@ -511,7 +415,7 @@
               "value": "mobile-image-bottom"
             }
           ],
-          "description": "Image above or below the text on mobile (narrower than 600px for Image & Text, 900px for Text split). Default: as the Image position (Left and Right: above), or in the text order for Text split.",
+          "description": "Image above or below the text on mobile (up to 640px for Image & Text, narrower than 768px for Text split). Default: as the Image position (Left and Right: above), or in the text order for Text split.",
           "condition": {
             "or": [
               {
@@ -876,8 +780,35 @@
             {
               "name": "Secondary Button (no arrow)",
               "value": "secondary-no-arrow"
+            },
+            {
+              "name": "Outline (pill)",
+              "value": "outline"
             }
           ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "primaryCtaIcon",
+          "label": "Primary CTA Icon",
+          "value": "",
+          "options": [
+            {
+              "name": "None",
+              "value": ""
+            },
+            {
+              "name": "Mail",
+              "value": "mail"
+            }
+          ],
+          "description": "An icon before the label (16px, decorative). Mail fits the Outline (pill) style.",
+          "condition": {
+            "!": {
+              "var": "multiLinks"
+            }
+          }
         },
         {
           "component": "select",
@@ -1115,8 +1046,35 @@
             {
               "name": "Secondary Button (no arrow)",
               "value": "secondary-no-arrow"
+            },
+            {
+              "name": "Outline (pill)",
+              "value": "outline"
             }
           ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "secondaryCtaIcon",
+          "label": "Secondary CTA Icon",
+          "value": "",
+          "options": [
+            {
+              "name": "None",
+              "value": ""
+            },
+            {
+              "name": "Mail",
+              "value": "mail"
+            }
+          ],
+          "description": "An icon before the label (16px, decorative). Mail fits the Outline (pill) style.",
+          "condition": {
+            "!": {
+              "var": "multiLinks"
+            }
+          }
         },
         {
           "component": "select",
@@ -1290,10 +1248,6 @@
             {
               "name": "Card",
               "value": "card"
-            },
-            {
-              "name": "Image collage",
-              "value": "image-collage"
             }
           ],
           "description": "Image & Text: image and text side by side. Text split: title left, text, links and stats right. Background image: the image behind centered text. Card: a rounded card with the image behind its text."
@@ -1327,6 +1281,24 @@
             }
           ],
           "description": "Only the background colour; set the space around the content with the Padding fields of the Additional tab."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "classes_theme",
+          "label": "Theme",
+          "value": "",
+          "options": [
+            {
+              "name": "Light",
+              "value": ""
+            },
+            {
+              "name": "Dark",
+              "value": "theme-dark"
+            }
+          ],
+          "description": "The text colours only; the background is BG Color. Light (default): the colours of the background, dark text on light ones. Dark: light text, links and buttons, for a Teaser on a dark background such as a dark section image; no effect with BG Color Grey."
         },
         {
           "component": "select",
@@ -1387,105 +1359,6 @@
         {
           "component": "select",
           "valueType": "string",
-          "name": "titleWeight",
-          "label": "Title weight (Desktop)",
-          "value": "",
-          "options": [
-            {
-              "name": "Layout default",
-              "value": ""
-            },
-            {
-              "name": "Light (300)",
-              "value": "title-light"
-            },
-            {
-              "name": "Regular (400)",
-              "value": "title-regular"
-            },
-            {
-              "name": "Medium (500)",
-              "value": "title-medium"
-            },
-            {
-              "name": "Semibold (600)",
-              "value": "title-semibold"
-            },
-            {
-              "name": "Bold (700)",
-              "value": "title-bold"
-            }
-          ]
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "titleWeightTablet",
-          "label": "Title weight (Tablet)",
-          "value": "",
-          "options": [
-            {
-              "name": "Layout default",
-              "value": ""
-            },
-            {
-              "name": "Light (300)",
-              "value": "title-light"
-            },
-            {
-              "name": "Regular (400)",
-              "value": "title-regular"
-            },
-            {
-              "name": "Medium (500)",
-              "value": "title-medium"
-            },
-            {
-              "name": "Semibold (600)",
-              "value": "title-semibold"
-            },
-            {
-              "name": "Bold (700)",
-              "value": "title-bold"
-            }
-          ]
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "titleWeightMobile",
-          "label": "Title weight (Mobile)",
-          "value": "",
-          "options": [
-            {
-              "name": "Layout default",
-              "value": ""
-            },
-            {
-              "name": "Light (300)",
-              "value": "title-light"
-            },
-            {
-              "name": "Regular (400)",
-              "value": "title-regular"
-            },
-            {
-              "name": "Medium (500)",
-              "value": "title-medium"
-            },
-            {
-              "name": "Semibold (600)",
-              "value": "title-semibold"
-            },
-            {
-              "name": "Bold (700)",
-              "value": "title-bold"
-            }
-          ]
-        },
-        {
-          "component": "select",
-          "valueType": "string",
           "name": "titleColor",
           "label": "Title color",
           "value": "",
@@ -1520,110 +1393,8 @@
         {
           "component": "select",
           "valueType": "string",
-          "name": "CtaLabelFontWeightDesktop",
-          "label": "CTA Label Font weight (Desktop)",
-          "value": "",
-          "options": [
-            {
-              "name": "Default",
-              "value": ""
-            },
-            {
-              "name": "Light (300)",
-              "value": "title-light"
-            },
-            {
-              "name": "Regular (400)",
-              "value": "title-regular"
-            },
-            {
-              "name": "Medium (500)",
-              "value": "title-medium"
-            },
-            {
-              "name": "Semibold (600)",
-              "value": "title-semibold"
-            },
-            {
-              "name": "Bold (700)",
-              "value": "title-bold"
-            }
-          ],
-          "description": "CTA Label Font weight for Desktop"
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "CtaLabelFontWeightTablet",
-          "label": "CTA Label Font weight (Tablet)",
-          "value": "",
-          "options": [
-            {
-              "name": "Default",
-              "value": ""
-            },
-            {
-              "name": "Light (300)",
-              "value": "title-light"
-            },
-            {
-              "name": "Regular (400)",
-              "value": "title-regular"
-            },
-            {
-              "name": "Medium (500)",
-              "value": "title-medium"
-            },
-            {
-              "name": "Semibold (600)",
-              "value": "title-semibold"
-            },
-            {
-              "name": "Bold (700)",
-              "value": "title-bold"
-            }
-          ],
-          "description": "CTA Label Font weight for Tablet"
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "CtaLabelFontWeightMobile",
-          "label": "CTA Label Font weight (Mobile)",
-          "value": "",
-          "options": [
-            {
-              "name": "Default",
-              "value": ""
-            },
-            {
-              "name": "Light (300)",
-              "value": "title-light"
-            },
-            {
-              "name": "Regular (400)",
-              "value": "title-regular"
-            },
-            {
-              "name": "Medium (500)",
-              "value": "title-medium"
-            },
-            {
-              "name": "Semibold (600)",
-              "value": "title-semibold"
-            },
-            {
-              "name": "Bold (700)",
-              "value": "title-bold"
-            }
-          ],
-          "description": "CTA Label Font weight for Mobile"
-        },
-        {
-          "component": "select",
-          "valueType": "string",
           "name": "descriptionSize",
-          "label": "Description size (Desktop)",
+          "label": "Description size",
           "value": "",
           "options": [
             {
@@ -1631,200 +1402,39 @@
               "value": ""
             },
             {
-              "name": "4rem (64px)",
+              "name": "Display 2 (64px, 43px on mobile)",
               "value": "description-4rem"
             },
             {
-              "name": "3rem (48px)",
+              "name": "Heading 1 (48px, 32px on mobile)",
               "value": "description-3rem"
             },
             {
-              "name": "2.5rem (40px)",
+              "name": "Heading 2 (40px, 28px on mobile)",
               "value": "description-2.5rem"
             },
             {
-              "name": "2rem (32px)",
-              "value": "description-2rem"
-            },
-            {
-              "name": "1.75rem (28px)",
+              "name": "Heading 3 (28px, 24px on mobile)",
               "value": "description-1.75rem"
             },
             {
-              "name": "1.25rem (20px)",
+              "name": "Heading 5 (20px, 18px on mobile)",
               "value": "description-1.25rem"
             },
             {
-              "name": "1rem (16px)",
+              "name": "16px (14px on mobile)",
               "value": "text-normal"
             },
             {
-              "name": "0.875rem (14px)",
-              "value": "description-0-875rem"
-            },
-            {
-              "name": "Regular (18px)",
-              "value": "text-regular"
-            },
-            {
-              "name": "Large (24px)",
+              "name": "Body large (18px)",
               "value": "text-large"
             },
             {
-              "name": "2.25rem (36px)",
-              "value": "description-2.25rem"
-            }
-          ],
-          "description": "The description's size from 1200px; also on tablet and mobile unless Description size (Tablet) / (Mobile) say otherwise."
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "descriptionSizeTablet",
-          "label": "Description size (Tablet)",
-          "value": "",
-          "options": [
-            {
-              "name": "Same as Desktop",
-              "value": ""
-            },
-            {
-              "name": "4rem (64px)",
-              "value": "description-4rem"
-            },
-            {
-              "name": "3rem (48px)",
-              "value": "description-3rem"
-            },
-            {
-              "name": "2.5rem (40px)",
-              "value": "description-2.5rem"
-            },
-            {
-              "name": "2rem (32px)",
-              "value": "description-2rem"
-            },
-            {
-              "name": "1.75rem (28px)",
-              "value": "description-1.75rem"
-            },
-            {
-              "name": "1.25rem (20px)",
-              "value": "description-1.25rem"
-            },
-            {
-              "name": "1rem (16px)",
-              "value": "text-normal"
-            },
-            {
-              "name": "14px",
-              "value": "description-0.875rem"
-            },
-            {
-              "name": "Regular (18px)",
+              "name": "Body (14px)",
               "value": "text-regular"
-            },
-            {
-              "name": "Large (24px)",
-              "value": "text-large"
-            },
-            {
-              "name": "2.25rem (36px)",
-              "value": "description-2.25rem"
             }
           ],
-          "description": "The description's size from 600 to 1199px. Same as Desktop: the Description size (Desktop)."
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "descriptionSizeMobile",
-          "label": "Description size (Mobile)",
-          "value": "",
-          "options": [
-            {
-              "name": "Same as Desktop",
-              "value": ""
-            },
-            {
-              "name": "4rem (64px)",
-              "value": "description-4rem"
-            },
-            {
-              "name": "3rem (48px)",
-              "value": "description-3rem"
-            },
-            {
-              "name": "2.5rem (40px)",
-              "value": "description-2.5rem"
-            },
-            {
-              "name": "2rem (32px)",
-              "value": "description-2rem"
-            },
-            {
-              "name": "1.75rem (28px)",
-              "value": "description-1.75rem"
-            },
-            {
-              "name": "1.25rem (20px)",
-              "value": "description-1.25rem"
-            },
-            {
-              "name": "1rem (16px)",
-              "value": "text-normal"
-            },
-            {
-              "name": "14px",
-              "value": "description-0.875rem"
-            },
-            {
-              "name": "Regular (18px)",
-              "value": "text-regular"
-            },
-            {
-              "name": "Large (24px)",
-              "value": "text-large"
-            },
-            {
-              "name": "2.25rem (36px)",
-              "value": "description-2.25rem"
-            }
-          ],
-          "description": "The description's size below 600px. Same as Desktop: the Description size (Desktop)."
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "descriptionWeight",
-          "label": "Description weight",
-          "value": "",
-          "options": [
-            {
-              "name": "Layout default",
-              "value": ""
-            },
-            {
-              "name": "Light (300)",
-              "value": "description-light"
-            },
-            {
-              "name": "Regular (400)",
-              "value": "description-regular"
-            },
-            {
-              "name": "Medium (500)",
-              "value": "description-medium"
-            },
-            {
-              "name": "Semibold (600)",
-              "value": "description-semibold"
-            },
-            {
-              "name": "Bold (700)",
-              "value": "description-bold"
-            }
-          ]
+          "description": "The description size from the site type scale (styles.css): the desktop size, smaller on tablet and mobile. Layout default: the layout's body size."
         },
         {
           "component": "select",
@@ -1885,67 +1495,37 @@
           "component": "select",
           "valueType": "string",
           "name": "eyebrowFontSize",
-          "label": "Eyebrow Font size (Desktop)",
+          "label": "Eyebrow Font size",
           "value": "",
           "options": [
             {
-              "name": "Default",
+              "name": "Default (14px)",
               "value": ""
             },
             {
               "name": "0.75rem (12px)",
               "value": "eyebrow-size-12"
-            },
-            {
-              "name": "0.875rem (14px)",
-              "value": "eyebrow-size-14"
             }
           ],
-          "description": "From 1200px, and on tablet and mobile unless Eyebrow Font size (Tablet) / (Mobile) say otherwise. Default: the size of the Eyebrow Style."
+          "description": "Default: 14px at every width. 12px: the design Label, at every width."
         },
         {
           "component": "select",
           "valueType": "string",
-          "name": "eyebrowFontSizeTablet",
-          "label": "Eyebrow Font size (Tablet)",
+          "name": "authorDesignationSize",
+          "label": "Author designation size",
           "value": "",
           "options": [
             {
-              "name": "Same as Desktop",
+              "name": "Default (12px)",
               "value": ""
             },
             {
-              "name": "0.75rem (12px)",
-              "value": "eyebrow-size-12"
-            },
-            {
               "name": "0.875rem (14px)",
-              "value": "eyebrow-size-14"
+              "value": "designation-size-14"
             }
           ],
-          "description": "From 600 to 1199px. Same as Desktop: the Eyebrow Font size (Desktop)."
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "eyebrowFontSizeMobile",
-          "label": "Eyebrow Font size (Mobile)",
-          "value": "",
-          "options": [
-            {
-              "name": "Same as Desktop",
-              "value": ""
-            },
-            {
-              "name": "0.75rem (12px)",
-              "value": "eyebrow-size-12"
-            },
-            {
-              "name": "0.875rem (14px)",
-              "value": "eyebrow-size-14"
-            }
-          ],
-          "description": "Below 600px. Same as Desktop: the Eyebrow Font size (Desktop)."
+          "description": "The size of the author designation (below the author name), the same at every width. Default: 12px."
         },
         {
           "component": "select",
@@ -2016,23 +1596,6 @@
             "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
             "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
           }
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "classes_theme",
-          "label": "Theme",
-          "value": "",
-          "options": [
-            {
-              "name": "Light",
-              "value": ""
-            },
-            {
-              "name": "Dark",
-              "value": "theme-dark"
-            }
-          ]
         },
         {
           "component": "boolean",
@@ -3023,8 +2586,7 @@
       "id": "teaser",
       "components": [
         "teaser-link",
-        "teaser-stat",
-        "teaser-collage-image"
+        "teaser-stat"
       ]
     }
   ]

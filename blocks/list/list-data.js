@@ -7,8 +7,8 @@
  * Pages come from the query index (helix-query.yaml); redirects from the redirects sheets.
  */
 import {
-  CARD_KINDS, CARD_THEMES, flag, hash, integer, isExternal, isSafeUrl, isYes, normalizePath,
-  normalizePresentation, pickValue as pick, text, toISODate,
+  CARD_KINDS, CARD_THEMES, HOVER_EFFECTS, flag, hash, integer, isExternal, isSafeUrl, isYes,
+  normalizePath, normalizePresentation, pickValue as pick, text, toISODate,
 } from '../../utils/card-list-config.js';
 import { formatDate } from '../../utils/dates.js';
 import { columnOf, listOf } from '../../utils/query-index.js';
@@ -30,13 +30,19 @@ export const ITEM_STYLE = ['titleSize', 'titleColor', 'descriptionColor'];
 export const ITEM_LAYOUT = [null, 'link', 'newTab', 'ctaStyle', null, 'headline', 'summary', 'image',
   'eyebrow', 'tags', 'subtitle', 'ctaLabel', null, 'kind', 'theme', 'analyticsLabel', 'ariaLabel',
   'titleHidden', 'showDescription', 'showImage', 'showEyebrow', 'showLabel', 'showActionLabel',
-  ...ITEM_STYLE];
+  ...ITEM_STYLE, 'hoverEffect'];
 export const ITEM_FIELDS = ITEM_LAYOUT.filter(Boolean);
+/** the Card hover effect of a List Item (its Display tab's last field, KB-D-081) */
+export const ITEM_HOVER = ['hoverEffect'];
+/** the List Item rendered before its Card hover effect (26 cells, 23 without tabs) */
+export const ITEM_LAYOUT_BEFORE_HOVER = ITEM_LAYOUT.filter((field) => !ITEM_HOVER.includes(field));
+const ITEM_FIELDS_BEFORE_HOVER = ITEM_LAYOUT_BEFORE_HOVER.filter(Boolean);
 /** the Display toggles of a List Item (appended to the model: older rows have fewer cells) */
 export const ITEM_DISPLAY = ['titleHidden', 'showDescription', 'showImage', 'showEyebrow', 'showLabel',
   'showActionLabel'];
 /** the List Item rendered before its title and description style (23 cells, 20 without tabs) */
-export const ITEM_LAYOUT_BEFORE_STYLE = ITEM_LAYOUT.filter((field) => !ITEM_STYLE.includes(field));
+export const ITEM_LAYOUT_BEFORE_STYLE = ITEM_LAYOUT_BEFORE_HOVER
+  .filter((field) => !ITEM_STYLE.includes(field));
 const ITEM_FIELDS_BEFORE_STYLE = ITEM_LAYOUT_BEFORE_STYLE.filter(Boolean);
 /** the List Item rendered before CTA style was added to its Link tab (22 cells, 19 without tabs) */
 export const ITEM_LAYOUT_BEFORE_CTA = ITEM_LAYOUT_BEFORE_STYLE.filter((field) => field !== 'ctaStyle');
@@ -44,7 +50,8 @@ const ITEM_FIELDS_BEFORE_CTA = ITEM_LAYOUT_BEFORE_CTA.filter(Boolean);
 
 /**
  * The layout of a List Item row of `count` cells: the model's, with or without its tab cells
- * (AEM delivers a cell per field); a row rendered before the title and description style (23 or 20
+ * (AEM delivers a cell per field: 27 or 24 cells); a row rendered before the Card hover effect (26
+ * or 23 cells); before the title and description style (23 or 20
  * cells; startsWithTab tells a 23-cell row's two layouts apart), before CTA style (22 or 19
  * cells); or before the Display toggles were added (ariaLabel its last cell: 16 or 13 cells), the
  * layout up to that cell.
@@ -53,9 +60,11 @@ const ITEM_FIELDS_BEFORE_CTA = ITEM_LAYOUT_BEFORE_CTA.filter(Boolean);
  */
 export function itemLayoutFor(count, startsWithTab = true) {
   if (count === ITEM_LAYOUT.length) return ITEM_LAYOUT;
-  // 23 cells: the current fields without tab cells, or a row rendered before the title style with
-  // its tab cells (it starts with the empty Link tab cell)
-  if (count === ITEM_FIELDS.length && !startsWithTab) return ITEM_FIELDS;
+  if (count === ITEM_FIELDS.length) return ITEM_FIELDS;
+  if (count === ITEM_LAYOUT_BEFORE_HOVER.length) return ITEM_LAYOUT_BEFORE_HOVER;
+  // 23 cells: the fields before the Card hover effect without tab cells, or a row rendered before
+  // the title style with its tab cells (it starts with the empty Link tab cell)
+  if (count === ITEM_FIELDS_BEFORE_HOVER.length && !startsWithTab) return ITEM_FIELDS_BEFORE_HOVER;
   if (count === ITEM_LAYOUT_BEFORE_STYLE.length) return ITEM_LAYOUT_BEFORE_STYLE;
   if (count === ITEM_FIELDS_BEFORE_STYLE.length) return ITEM_FIELDS_BEFORE_STYLE;
   if (count === ITEM_FIELDS_BEFORE_CTA.length) return ITEM_FIELDS_BEFORE_CTA;
@@ -160,6 +169,10 @@ export function normalizeConfig(raw = {}) {
     showContentLabel: flag(get('showcontentlabel'), true),
     ...normalizePresentation(raw),
   };
+  // Links layout (Display as teaser off): rows, or link cards; a value saved before the teaser
+  // was turned on isn't read (lists authored before stay rows)
+  config.linksLayout = !config.displayAsTeaser && text(get('linkslayout')).toLowerCase() === 'cards'
+    ? 'cards' : 'rows';
   // Show call to action is in the dialog only for Child pages with Panel cards: elsewhere a value
   // saved before isn't read and the cards keep their call to action (a List Item's own Show
   // Action Label always decides for its card: showsCta)
@@ -389,6 +402,9 @@ export function applyOverrides(card, item) {
   if (text(item.newTab) !== '') out.openInNewTab = isYes(item.newTab);
   // the item's Display toggles: what the card leaves out (renderCard applies them)
   out.display = itemDisplay(item);
+  // the item's Card hover effect (empty: the list's, revealsOnHover)
+  const hover = text(item.hoverEffect).toLowerCase();
+  if (HOVER_EFFECTS.includes(hover)) out.hoverEffect = hover;
   // opaque references the renderer uses: the authored image element and the item's row
   if (item.picture) out.picture = item.picture;
   if (item.ref) out.ref = item.ref;

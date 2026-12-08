@@ -477,7 +477,8 @@ What the tables don't show:
 - **Aspect Ratio** sets the media area (`--video-aspect-ratio`); files and posters are cropped to
   it (`object-fit: cover`). **Size**: Full width (no maximum), Large 56.25rem (900px), Medium 40rem
   (640px), Small 26.25rem (420px). **Alignment** places sizes other than Full width; the
-  Additional tab's Margin left / right override it. **Rounded Corners** uses `--radius-l` (1rem).
+  Additional tab's Margin left / right override it. **Rounded Corners** uses the design's image
+  corners, `--radius-image` (0.5rem to 1rem (8 to 16px) with the screen width, KB-D-087).
 - **Accessibility impact:** Title, poster alt text, captions and transcript are the author's part
   (see [Accessibility](#accessibility)).
 - **Data-layer impact:** none of the fields adds tracking attributes; the Play and pause / stop
@@ -631,8 +632,12 @@ Large is taller than the screen: use Size Small.
 - **Rendering:** `div.video-placeholder` with the poster and the Play button (`button.video-placeholder-play`);
   after Play the player is built with autoplay (sound on unless Muted) and focus moves into it once
   it has loaded. Without a poster (and no pop-up) the player itself loads when the block comes into
-  view, with its controls, and isn't autoplayed.
+  view, with its controls, and isn't autoplayed. The Play button is the design's video card play
+  button (KB-D-087): a 3.5rem (56px) circle up to 640px, 4.5rem (72px) from 641px, white icon on a
+  translucent dark overlay (`--overlay-image-strong` at 72%), the full overlay and a 1.06 scale on
+  hover and focus (no scale with reduced motion).
 - **Responsive:** the media area scales with the content width at every viewport; the Size caps it.
+  Video is a media block: in a full-width section it runs edge to edge up to its Size (no page gutter).
 - **Accessibility:** a native `button` named "Play video: {title}"; focus continues in the player.
 - **Data layer:** the Play click is a `cmp:click` (interaction `button`); file playback pushes
   `cmp:media`.
@@ -760,7 +765,7 @@ A = Vimeo player frame
 | Aspect Ratio | 16:9 (default), 4:3, 1:1, 21:9, 9:16 | `aspect-ratio` of `.video-media`; files and posters cropped (`object-fit: cover`) |
 | Size | Full width, Large (default), Medium, Small | `max-width` none, 56.25rem, 40rem, 26.25rem |
 | Alignment | Center (default), Left, Right | `margin-inline` auto on one or both sides |
-| Rounded Corners | On (default), Off | `border-radius: var(--radius-l)` (1rem) or 0 |
+| Rounded Corners | On (default), Off | `border-radius: var(--radius-image)` (0.5rem to 1rem with the width, KB-D-087) or 0 |
 
 Screenshots of every value exist (see the generated table above).
 
@@ -905,12 +910,14 @@ or Journey Optimizer integration in the repository; every visitor sees the autho
 
 ## Responsive Behavior
 
-`video.css` has no media queries: the block is fluid at every viewport, capped by its Size.
+`video.css` has one media query, for the Play button size (641px); otherwise the block is fluid at
+every viewport, capped by its Size, edge to edge in a full-width section.
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| All viewports | Width up to the Size's `max-width` (Full width: none), aligned by Alignment; the media area keeps the Aspect Ratio | Poster and file cover the area (`object-fit: cover`) | Same controls everywhere; the pop-up is `min(90vw, 75rem, 80vh × ratio)` wide |
-| Below 900px | As above | As above | Caption and transcript text use `--body-font-size-s` (0.75rem below 900px, 1rem from 900px, `styles/styles.css`) |
+| All viewports | Width up to the Size's `max-width` (Full width: none), aligned by Alignment; the media area keeps the Aspect Ratio | Poster and file cover the area (`object-fit: cover`) | Same controls everywhere; the pop-up is `min(90vw, 75rem, 80vh × ratio)` wide; caption and transcript text in `--body-font-size-s` (0.875rem (14px)) with the body small line height (1.4, 1.6 from 641px) |
+| Up to 640px | As above | As above | Play button 3.5rem (56px) |
+| 641px and wider | As above | As above | Play button 4.5rem (72px) |
 
 ## For Developers
 
@@ -927,7 +934,7 @@ blocks/video/
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `video.js`: { toClassName } |
-| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `video.js`: { decorateButton } |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `video.js`: { decorateButton } |
 | [`decorators/icon-button-decorator.js`](../../decorators/icon-button-decorator.js) | `createIconButton` | `video.js`: { createIconButton } |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `video.js`: { fromCell } |
 | [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `video.js`: { pictureOf } |
@@ -938,7 +945,7 @@ blocks/video/
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `video.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `video.js`: { isOn, normalizeKey, optionOf, readProperties, textOf, } |
 | [`utils/site.js`](../../utils/site.js) | `LOCALES`, `DEFAULT_LOCALE`, `getLocale`, `indexRoot`, `REVIEW_ROOTS` and `REVIEW_SHEETS` (the three review roots, KB-D-068: /language-master/en for testing, /language-masters/en the language master, /design-block-master | `video.js`: { getLocale } |
-| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop: the project's 600 / 1200px), `gutterBreakpoint` (the page gutter's devices, KB-D-077: mobile up to 640px, tablet 64 | `video.js`: { onVisible, watchVisibility } |
+| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop), `sectionProgress` (a section's progress through the viewport: -1 entering from the bottom, 0 centred, 1 leaving th | `video.js`: { onVisible, watchVisibility } |
 | [`blocks/modal/modal.js`](../../blocks/modal/modal.js) | — | `video.js`: (dynamic import) |
 
 <!-- END GENERATED: files -->
@@ -961,8 +968,9 @@ the caption and the transcript paragraph, then wires the playback:
 `createVideoElement` (`decorators/media-decorator.js`, URLs from `utils/media.js`). `whenLoaded`
 sets `data-embed-loaded="true"` on `canplay` / iframe `load`. The module exports only `decorate`.
 
-**CSS (`video.css`).** Sizes and radius through `--video-max-width`, `--video-radius`,
-`--video-aspect-ratio`; the poster stays until `data-embed-loaded="true"`, the player is hidden
+**CSS (`video.css`).** Sizes and radius through `--video-max-width`, `--video-radius`
+(`--radius-image` with Rounded Corners), `--video-aspect-ratio`; the Play button restyles the
+primary icon button (`--icon-button-size`, overlay background, KB-D-087); the poster stays until `data-embed-loaded="true"`, the player is hidden
 until then; the modal player styles (`.modal .video-modal-player`) live here too.
 
 **Input DOM.** Key-value rows `name | value` (names normalised: `uri`, `label`, `caption`,
@@ -1167,3 +1175,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.18 | Additional tab content animation (Animation Type, Motion Speed, Animation Trigger) | docs/handover revision history | 18 October 2026 |
 | Handover 2.27 | Block audit: the poster field renamed `poster` (the grouped field wasn't delivered in a key-value block) | docs/handover revision history | 19 October 2026 |
 | Handover 2.29 | Re-audit: Vimeo URLs, the Video pop-up (name, focus, double click), sample content removed from templates; non-image DAM assets to be published | docs/handover revision history | 20 October 2026 |
+| Not recorded | Design system alignment (KB-D-087): Rounded Corners use `--radius-image`; the Play button is the design's video card play button (56px, 72px from 641px, translucent dark overlay, hover scale off for reduced motion) instead of a black icon button scaled 1.4×; the caption takes the body small line height | feature/design-system-v4 | 1 December 2026 |

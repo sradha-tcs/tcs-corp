@@ -1,6 +1,7 @@
 import { toClassName } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { hideVisually } from '../../decorators/a11y-decorator.js';
+import { createAnimationToggle } from '../../decorators/animation-decorator.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
 import { fromCell } from '../../decorators/content-decorator.js';
 import {
@@ -15,56 +16,74 @@ import { getPlaceholders } from '../../utils/placeholders.js';
 import {
   isOn,
   isOnByDefault,
+  normalizeKey,
   optionOf as option,
   readProperties,
   textOf,
 } from '../../utils/properties.js';
+import { prefersReducedMotion } from '../../utils/environment.js';
+import { sectionProgress, watchVisibility } from '../../utils/viewport.js';
+import {
+  BUTTON_BACKGROUNDS,
+  BUTTON_SHAPES,
+  BUTTON_STYLES,
+  OPTIONS,
+  collageItemClasses,
+  hasRoomForImage,
+  imageAnimationOf,
+  isImagePropertyRow,
+  treatmentOf,
+} from './image-collage-data.js';
 
-const COLLAGE_IMAGE_LIMIT = 9;
-
-/*
- * The Collage image item is delivered as positional cells:
+/**
+ * The scroll parallax: the block's progress through the viewport (sectionProgress: -1 entering
+ * from the bottom, 0 centred, 1 leaving through the top) as --parallax-progress on the block,
+ * which image-collage.css turns into each image's translate. Only while the block is on screen,
+ * one read of its box per animation frame after a scroll or resize (no layout read while
+ * decorating), written only when it changes; not while paused, not for reduced motion.
  *
- * 1. Dialog tab
- * 2. Image, with alt text collapsed into the image cell
- * 3. Image treatment
+ * @param {Element} block Block element
+ * @returns {Function|null} schedules an update (after the images play again)
  */
+function followParallax(block) {
+  if (prefersReducedMotion()) return null;
 
-const COLLAGE_TREATMENTS = [
-  'black-white',
-  'normal',
-];
+  let frame = 0;
+  let last = '';
 
-const BUTTON_STYLES = [
-  'primary',
-  'primary-no-arrow',
-  'secondary',
-  'secondary-no-arrow',
-];
+  const update = () => {
+    frame = 0;
 
-const BUTTON_BACKGROUNDS = [
-  'button-bg-white',
-  'button-bg-blue',
-  'button-bg-translucent',
-];
+    if (block.classList.contains('images-paused')) return;
 
-const BUTTON_SHAPES = [
-  'button-rectangle',
-];
+    const progress = sectionProgress(
+      block.getBoundingClientRect(),
+      window.innerHeight,
+    ).toFixed(4);
 
-const OPTIONS = {
-  titleweight: [
-    'title-regular',
-    'title-semibold',
-  ],
-  descriptionsize: [
-    'text-regular',
-    'text-large',
-  ],
-  backgroundcolor: [
-    'bg-navy',
-  ],
-};
+    if (progress !== last) {
+      last = progress;
+      block.style.setProperty('--parallax-progress', progress);
+    }
+  };
+
+  const schedule = () => {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  };
+
+  watchVisibility(block, (visible) => {
+    if (visible) {
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      schedule();
+    } else {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    }
+  });
+
+  return schedule;
+}
 
 /**
  * Returns an authored CSS class when the value is allowed.
@@ -258,6 +277,11 @@ function buildContent(props, newTabHint) {
 
   intro.className = 'image-collage-intro';
 
+  // Eyebrow: a short label above the title
+  if (textOf(props.eyebrow)) {
+    intro.append(fromCell(props.eyebrow, 'p', 'image-collage-eyebrow'));
+  }
+
   const headingRow = document.createElement('div');
 
   headingRow.className = 'image-collage-heading-row';
@@ -333,7 +357,7 @@ function buildCollageImages(rows) {
   const rendered = new Set();
 
   rows.forEach((row) => {
-    if (collage.children.length >= COLLAGE_IMAGE_LIMIT) {
+    if (!hasRoomForImage(collage.children.length)) {
       return;
     }
 
@@ -349,26 +373,12 @@ function buildCollageImages(rows) {
 
     if (!picture) return;
 
-    const treatmentCell = cells.find((cell) => {
-      const value = toClassName(textOf(cell));
-
-      return COLLAGE_TREATMENTS.includes(value);
-    });
-
-    const treatment = treatmentCell
-      ? toClassName(textOf(treatmentCell))
-      : 'black-white';
+    const treatment = treatmentOf(cells.map((cell) => toClassName(textOf(cell))));
 
     const slot = collage.children.length + 1;
     const item = document.createElement('div');
 
-    item.className = [
-      'image-collage-item',
-      `image-collage-item-${slot}`,
-      treatment === 'normal'
-        ? 'image-normal'
-        : 'image-black-white',
-    ].join(' ');
+    item.className = collageItemClasses(slot, treatment);
 
     moveInstrumentation(row, item);
 
@@ -381,6 +391,75 @@ function buildCollageImages(rows) {
     collage: collage.children.length ? collage : null,
     rendered,
   };
+}
+
+/**
+ * Whether a row is one of the block's image properties (a key cell and a value cell).
+ * @param {Element} row
+ * @returns {boolean}
+ */
+function isImageProperty(row) {
+  return isImagePropertyRow(
+    row.children.length,
+    normalizeKey(row.children[0]?.textContent || ''),
+  );
+}
+
+/**
+ * Builds the Background image layer: the block's whole area behind the collage images (under the
+ * overlay). Decorative without alt text; the LCP candidate when the block opens the page, as
+ * the Hero's image.
+ *
+ * @param {Element} block Block element
+ * @param {Object} props Parent block properties
+ * @returns {HTMLElement|null}
+ */
+function buildBackground(block, props) {
+  const picture = pictureOf(props.backgroundimage, props.backgroundimagealt);
+
+  if (!picture) return null;
+
+  const img = picture.querySelector('img');
+
+  if (img && block.closest('main > .section:first-of-type')) {
+    img.loading = 'eager';
+    img.fetchPriority = 'high';
+  }
+
+  const background = document.createElement('div');
+
+  background.className = 'image-collage-background';
+
+  if (!img?.alt) background.setAttribute('aria-hidden', 'true');
+
+  background.append(picture);
+
+  return background;
+}
+
+/**
+ * Builds the Texture image layer: over the background colour, the Background image and its
+ * overlay, under the collage images, at 6% opacity (image-collage.css). Always decorative.
+ *
+ * @param {Object} props Parent block properties
+ * @returns {HTMLElement|null}
+ */
+function buildTexture(props) {
+  const picture = pictureOf(props.textureimage);
+
+  if (!picture) return null;
+
+  const img = picture.querySelector('img');
+
+  if (img) img.alt = '';
+
+  const texture = document.createElement('div');
+
+  texture.className = 'image-collage-texture';
+  texture.setAttribute('aria-hidden', 'true');
+  texture.append(picture);
+
+  return texture;
 }
 
 /**
@@ -430,8 +509,9 @@ export default async function decorate(block) {
     KEY_VALUE_ITEM,
   );
 
+  // (not the Background image property, whose row has a picture too)
   const pictureRows = [...block.children].filter(
-    (row) => row.querySelector('picture'),
+    (row) => row.querySelector('picture') && !isImageProperty(row),
   );
 
   const collageRows = [
@@ -484,24 +564,42 @@ export default async function decorate(block) {
   block.classList.remove(...optionClasses);
   block.classList.add(...styles);
 
-  // Description size (Tablet) and (Mobile): Regular (18px) on that width, else the Description
-  // size (Desktop)'s (image-collage.css description-tablet-* / description-mobile-*)
-  const descriptionSizes = OPTIONS.descriptionsize;
-  const desktopSize = descriptionSizes.find((size) => block.classList.contains(size));
-  const widths = { tablet: props.descriptionsizetablet, mobile: props.descriptionsizemobile };
-  block.classList.remove(...Object.keys(widths)
-    .flatMap((width) => descriptionSizes.map((size) => `description-${width}-${size}`)));
-  Object.entries(widths).forEach(([width, cell]) => {
-    const value = toClassName(textOf(cell));
-    const size = value === 'text-regular' ? value : desktopSize;
-    if (size) block.classList.add(`description-${width}-${size}`);
-  });
+  // the images float on their own for ever: a pause / play button (WCAG 2.2.2), outside the
+  // aria-hidden image layer; image-collage.css hides it where nothing moves (reduced motion,
+  // Universal Editor edit mode)
+  block.classList.remove('images-paused');
+  const animation = imageAnimationOf([...block.classList]);
+  const parallax = collage && animation.parallax
+    ? followParallax(block)
+    : null;
+  const toggle = collage && animation.floating
+    ? createAnimationToggle({ paused: false }, (paused) => {
+      block.classList.toggle('images-paused', paused);
+      // the parallax catches up with the scroll position when the images play again
+      if (!paused) parallax?.();
+    })
+    : null;
+  toggle?.classList.add('image-collage-toggle');
+
+  // Background image: behind the collage images, under the overlay (image-collage.css)
+  const background = buildBackground(block, props);
+
+  block.classList.toggle('image-collage-has-background', !!background);
+
+  // Texture image: over the background (and its overlay), under the collage images
+  const texture = buildTexture(props);
+
+  // the text area grows with an eyebrow instead of keeping the layout's fixed heights
+  block.classList.toggle('image-collage-has-eyebrow', !!content?.querySelector('.image-collage-eyebrow'));
 
   block.replaceChildren(
     ...[
+      background,
+      texture,
       collage,
       content,
       pendingItems,
+      toggle,
     ].filter(Boolean),
   );
 }

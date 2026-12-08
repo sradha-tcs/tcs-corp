@@ -214,7 +214,7 @@ File name:
 button-block-dark-section-desktop.png
 
 Purpose:
-Primary, secondary and tertiary Buttons in a Dark section: the inverted button colours of the theme contract.
+Primary, secondary and tertiary Buttons in a Dark section: the button colours of the theme contract (screenshot before KB-D-086: Primary is now the brand fill, Secondary a dark grey fill).
 
 Annotations:
 A = Primary (white)
@@ -532,7 +532,8 @@ publish.
   the icon name with spaces).
 - **Link purpose:** the label should describe the destination.
 - **Contrast:** the button types and the dark-section theme contract (`styles/styles.css`: on Dark
-  and Dark green sections buttons are inverted, Primary white).
+  and Dark green sections Primary keeps the brand fill and Secondary takes a dark grey fill with
+  white text, KB-D-086).
 - **Reduced motion:** the Additional tab animation doesn't play.
 - **Reflow:** labels don't wrap; long labels are clipped at narrow widths (see Known Limitations).
 - **Empty state:** editor-only hint; nothing on the page.
@@ -589,8 +590,8 @@ blocks/button-block/
 
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
-| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `button-block.js`: { decorateButton, setButtonAlignment } |
-| [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES`, `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `button-block.js`: { BUTTON_ALIGNMENTS, BUTTON_TYPES, BUTTON_VIEWS, pick, } |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `button-block.js`: { decorateButton, setButtonAlignment } |
+| [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES` (primary, secondary, tertiary, outline), `BUTTON_LEADING_ICONS` (mail), `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `button-block.js`: { BUTTON_ALIGNMENTS, BUTTON_TYPES, BUTTON_VIEWS, pick, } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `button-block.js`: { isEditing } |
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `button-block.js`: { linkOf } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `button-block.js`: { getPlaceholders } |

@@ -1,21 +1,25 @@
 /*
  * Image Collage
  *
- * Breakpoints:
- * - Mobile: less than 600px
- * - Tablet: 600px to 1199px
- * - Desktop: 1200px and above
+ * Breakpoints (this block only, KB-D-097, Proposed; the site's are 600 / 900 / 1200px):
+ * - Mobile: 640px and below
+ * - Tablet: 641px to 1023px
+ * - Desktop: 1024px and above
  */
 
 .image-collage {
     --image-collage-content-width: 37.5rem;
-    --image-collage-bg: #011627;
+
+    /* Background color Dark (the default): rgb(12 12 13), #0c0c0d; Navy below */
+    --image-collage-bg: var(--color-bg-neutral);
     --image-collage-overlay-start: rgb(12 12 13 / 45%);
-    --image-collage-title-color: #fff;
+    --image-collage-title-color: var(--color-text-on-neutral); /* #fff */
     --image-collage-text-color: #9e9fa3;
-    --image-collage-button-color: #f3f3f3;
+    --image-collage-button-color: var(--slate-100); /* #f3f3f3 */
     --image-collage-button-bg: rgb(12 12 13 / 90%);
-    --image-collage-button-border: #f3f3f3;
+    --image-collage-button-border: var(--color-border-on-neutral); /* #f3f3f3 */
+    --image-collage-parallax-range: 4rem; /* the prototype's --parallax-range */
+
 
     position: relative;
     isolation: isolate;
@@ -34,10 +38,11 @@
     color: var(--image-collage-title-color);
 }
 
+/* Background color Navy: rgb(1 22 39), #011627 */
 .image-collage.bg-navy {
-    --image-collage-bg: #011627;
+    --image-collage-bg: var(--brand-600);
     --image-collage-overlay-start: rgb(1 22 39 / 45%);
-    --image-collage-button-bg: #011627;
+    --image-collage-button-bg: var(--brand-600);
 }
 
 .image-collage :is(.image-collage-content,
@@ -50,20 +55,81 @@
 }
 
 /*
- * Overlay above the photographs and below the content.
+ * Overlay: over the Background image, below the collage images and the content
+ * (image-collage-has-background, image-collage.js). Blocks without a background image have none
+ * (as before: the gradient's end colour was never defined, so it didn't render).
  */
 .image-collage::before {
     content: '';
     position: absolute;
     z-index: 1;
     inset: 0;
+    pointer-events: none;
+}
+
+/*
+ * Background image: the whole block behind the overlay; still (the Additional tab's Background
+ * animation reveals it with the collage images). The overlay (70% to 85% of the block colour,
+ * Dark or Navy) and light description text keep the text at 4.5:1 or more over any image, a
+ * white one too.
+ */
+.image-collage.image-collage-has-background {
+    --image-collage-overlay-start: color-mix(in srgb, var(--image-collage-bg) 70%, transparent);
+    --image-collage-overlay-end: color-mix(in srgb, var(--image-collage-bg) 85%, transparent);
+    --image-collage-text-color: rgb(255 255 255 / 85%);
+}
+
+.image-collage.image-collage-has-background::before {
     background:
         radial-gradient(circle at center,
             rgb(255 255 255 / 4%),
             transparent 55%),
         linear-gradient(var(--image-collage-overlay-start),
             var(--image-collage-overlay-end));
+}
+
+.image-collage .image-collage-background {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
     pointer-events: none;
+}
+
+.image-collage .image-collage-background :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.image-collage .image-collage-background img {
+    object-fit: cover;
+    object-position: center;
+}
+
+/*
+ * Layers, bottom to top: the background colour, the Background image (0), its overlay
+ * (::before, 1), the Texture image (1, at 6%), the collage images (1, after them in the block),
+ * the content (2) and the pause / play button (3): the text and the buttons are always above the
+ * images. Texture image: decorative, centred and covering the block, 6% opaque (the Background
+ * animation fades it in up to its own opacity).
+ */
+.image-collage .image-collage-texture {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    opacity: 0.06;
+    pointer-events: none;
+}
+
+.image-collage .image-collage-texture :is(picture, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.image-collage .image-collage-texture img {
+    object-fit: cover;
+    object-position: center;
 }
 
 /* Content */
@@ -76,7 +142,7 @@
     align-items: center;
     width: min(100%, var(--image-collage-content-width));
     margin-inline: auto;
-    gap: 1.5rem;
+    gap: var(--space-400); /* 16px: description to CTAs */
     text-align: center;
 }
 
@@ -85,8 +151,8 @@
     flex-direction: column;
     align-items: center;
     width: 100%;
-    padding-block: 0.625rem;
-    gap: 1.25rem;
+    padding-block: 0;
+    gap: var(--space-500);
 }
 
 .image-collage .image-collage-heading-row {
@@ -96,16 +162,33 @@
     width: 100%;
 }
 
+/* Eyebrow: a short label above the title, in the description's colour */
+
+.image-collage .image-collage-eyebrow {
+    width: 100%;
+    margin: 0;
+    color: var(--image-collage-text-color);
+    font-size: var(--body-font-size-s); /* 14px / 22.4px at every width, as the Teaser's eyebrow */
+    font-weight: var(--font-weight-regular);
+    line-height: 1.4rem;
+    letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-s));
+    text-align: center;
+}
+
 /* Title */
 
 .image-collage .image-collage-title {
     width: 100%;
     margin: 0;
     color: var(--image-collage-title-color);
-    font-size: 2rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
-    letter-spacing: -0.03em;
+
+    /* the Title Type's heading style (H1 by default), see the level rules at the end of the file */
+    --image-collage-title-size: var(--heading-font-size-xxl);
+
+    font-size: var(--image-collage-title-size);
+    font-weight: var(--image-collage-title-weight, var(--font-weight-regular));
+    line-height: var(--image-collage-title-line-height, var(--heading-line-height-xxl));
+    letter-spacing: calc(var(--image-collage-title-tracking, var(--heading-letter-spacing-xxl)) * var(--image-collage-title-size));
     text-align: center;
 }
 
@@ -122,10 +205,14 @@
 .image-collage .image-collage-description {
     width: 100%;
     color: var(--image-collage-text-color);
-    font-size: 1.125rem;
+
+    /* Default: Body, 14px / 19.6px at every width, as the Teaser's description */
+    --image-collage-description-size: var(--body-font-size-m);
+
+    font-size: var(--image-collage-description-size);
     font-weight: var(--font-weight-regular);
-    line-height: 1.6;
-    letter-spacing: -0.005em;
+    line-height: var(--body-line-height);
+    letter-spacing: calc(-0.005 * var(--image-collage-description-size));
     text-align: center;
 }
 
@@ -134,7 +221,7 @@
 }
 
 .image-collage .image-collage-description>*+* {
-    margin-top: 1rem;
+    margin-top: var(--space-400);
 }
 
 /* CTA row */
@@ -152,7 +239,7 @@
     max-width: 100%;
     height: 3rem;
     padding: 0;
-    gap: 1rem;
+    gap: var(--space-400);
 }
 
 /* Primary and secondary outlined-pill CTAs */
@@ -171,16 +258,16 @@
     min-height: 3rem;
     max-height: 3rem;
     margin: 0;
-    padding: 0.75rem 1rem 0.75rem 1.5rem;
-    gap: 0.5rem;
-    border: 1px solid var(--image-collage-button-border);
-    border-radius: 9999px;
+    padding: var(--space-300) var(--space-400) var(--space-300) var(--space-600);
+    gap: var(--space-200);
+    border: var(--border-width-100) solid var(--image-collage-button-border);
+    border-radius: var(--radius-full);
     background-color: var(--image-collage-button-bg);
     color: var(--image-collage-button-color);
-    font-size: 1rem;
+    font-size: var(--button-font-size); /* 14px at every width (the global button text) */
     font-weight: var(--font-weight-medium);
     line-height: 1;
-    letter-spacing: 0.01em;
+    letter-spacing: calc(0.01 * var(--button-font-size));
     text-align: center;
     text-decoration: none;
     white-space: nowrap;
@@ -202,7 +289,7 @@
 
 .image-collage .image-collage-media {
     position: absolute;
-    z-index: 0;
+    z-index: 1;
     top: 0;
     left: 50%;
     width: 64rem;
@@ -215,9 +302,7 @@
 .image-collage .image-collage-item {
     position: absolute;
     overflow: hidden;
-    border-radius: 1.5rem;
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
+    border-radius: 1.5rem; /* the design's photo corners (no global 1.5rem radius token) */
 }
 
 .image-collage .image-collage-item[data-aue-resource] {
@@ -227,7 +312,7 @@
 .image-collage .image-collage-item :is(picture, img) {
     display: block;
     width: 100%;
-    border-radius: 1.5rem;
+    border-radius: 1.5rem; /* the design's photo corners (no global 1.5rem radius token) */
 }
 
 .image-collage .image-collage-item img {
@@ -241,6 +326,18 @@
 
 .image-collage .image-collage-item.image-normal img {
     filter: none;
+}
+
+/*
+ * Image colour (the block's option): every collage image in colour (images-normal) or black and
+ * white (images-black-white), whatever its own Image treatment; after the item rules, so it wins
+ */
+.image-collage.images-normal .image-collage-item img {
+    filter: none;
+}
+
+.image-collage.images-black-white .image-collage-item img {
+    filter: grayscale(1);
 }
 
 /* Slots and Figma opacity */
@@ -293,66 +390,312 @@
     opacity: 1;
 }
 
-@keyframes image-collage-zig {
-    0%,
-    100% {
-        transform: translate3d(0, -0.5rem, 0);
-    }
+/*
+ * Image animation (image-collage.js imageanimation; still by default), as the prototype:
+ * - images-float (Enable animation): the float, every image up and down by
+ *   0.25rem + 0.5rem x depth (4px + 8px x depth), its own duration and delay, alternate
+ * - images-zigzag-parallax: the float, and the parallax on scroll
+ * - images-parallax: only the parallax on scroll
+ * The parallax: image-collage.js writes the block's progress through the viewport as
+ * --parallax-progress (-1 entering from the bottom, 0 centred, 1 leaving through the top) and
+ * each image moves by progress x --image-collage-parallax-range x (1 - 2 x depth): images
+ * deeper than 0.5 one way, shallower ones the other way, depth 0.5 not at all.
+ * Individual transform properties, so the effects add up: the float on `transform`, the parallax
+ * on `translate`, the depth look on `scale`.
+ * Defined for no motion preference only: reduced motion moves nothing. Universal Editor edit
+ * mode moves nothing either (end of file); images-paused (the pause / play button) stops both.
+ */
 
-    50% {
-        transform: translate3d(0, 0.5rem, 0);
-    }
-}
-
-@keyframes image-collage-zag {
-    0%,
-    100% {
-        transform: translate3d(0, 0.5rem, 0);
-    }
-
-    50% {
-        transform: translate3d(0, -0.5rem, 0);
-    }
-}
-
-.image-collage .image-collage-item:nth-child(odd) {
-    animation: image-collage-zig 7s ease-in-out infinite;
-}
-
-.image-collage .image-collage-item:nth-child(even) {
-    animation: image-collage-zag 8s ease-in-out infinite;
+/*
+ * Per image (the design's image inventory and animation settings; the image of the design in
+ * the comment, authored as the Collage image items in this order): the depth (0 to 1: the float's
+ * distance, the parallax's direction and distance, the depth look), the float's duration and its start in its cycle, and the image's
+ * position in Zig-zag animation + parallax movement (% of the whole block: left, top, width,
+ * height; the other modes keep the slot positions below)
+ */
+.image-collage .image-collage-item:nth-child(1) {
+    /* people-04.png */
+    --image-collage-depth: 0.75;
+    --image-collage-duration: 9s;
+    --image-collage-delay: 0s;
+    --image-collage-layer: 8;
+    --image-collage-left: 34%;
+    --image-collage-top: -2%;
+    --image-collage-width: 17%;
+    --image-collage-height: 30%;
 }
 
 .image-collage .image-collage-item:nth-child(2) {
-    animation-delay: -1s;
+    /* career-02.png */
+    --image-collage-depth: 0.2;
+    --image-collage-duration: 10.7s;
+    --image-collage-delay: -2.3s;
+    --image-collage-layer: 2;
+    --image-collage-left: 70%;
+    --image-collage-top: 4%;
+    --image-collage-width: 24%;
+    --image-collage-height: 25%;
 }
 
 .image-collage .image-collage-item:nth-child(3) {
-    animation-delay: -2.5s;
+    /* career-03.png */
+    --image-collage-depth: 0.9;
+    --image-collage-duration: 12.4s;
+    --image-collage-delay: -4.6s;
+    --image-collage-layer: 9;
+    --image-collage-left: 1%;
+    --image-collage-top: 70%;
+    --image-collage-width: 22%;
+    --image-collage-height: 28%;
 }
 
 .image-collage .image-collage-item:nth-child(4) {
-    animation-delay: -4s;
+    /* career-04.png */
+    --image-collage-depth: 0.5;
+    --image-collage-duration: 9.1s;
+    --image-collage-delay: -6.9s;
+    --image-collage-layer: 5;
+    --image-collage-left: 25%;
+    --image-collage-top: 74%;
+    --image-collage-width: 24%;
+    --image-collage-height: 24%;
 }
 
 .image-collage .image-collage-item:nth-child(5) {
-    animation-delay: -1.75s;
+    /* career-05.png */
+    --image-collage-depth: 0.1;
+    --image-collage-duration: 10.8s;
+    --image-collage-delay: -2.2s;
+    --image-collage-layer: 1;
+    --image-collage-left: 2%;
+    --image-collage-top: 3%;
+    --image-collage-width: 22%;
+    --image-collage-height: 24%;
 }
 
 .image-collage .image-collage-item:nth-child(6) {
-    animation-delay: -3.25s;
+    /* career-02.png */
+    --image-collage-depth: 0.35;
+    --image-collage-duration: 12.5s;
+    --image-collage-delay: -4.5s;
+    --image-collage-layer: 4;
+    --image-collage-left: 86%;
+    --image-collage-top: 40%;
+    --image-collage-width: 17%;
+    --image-collage-height: 26%;
 }
 
 .image-collage .image-collage-item:nth-child(7) {
-    animation-delay: -5s;
+    /* career-03.png */
+    --image-collage-depth: 0.6;
+    --image-collage-duration: 9.2s;
+    --image-collage-delay: -6.8s;
+    --image-collage-layer: 6;
+    --image-collage-left: -2%;
+    --image-collage-top: 38%;
+    --image-collage-width: 15%;
+    --image-collage-height: 26%;
 }
 
 .image-collage .image-collage-item:nth-child(8) {
-    animation-delay: -2s;
+    /* career-08.png */
+    --image-collage-depth: 0.15;
+    --image-collage-duration: 10.9s;
+    --image-collage-delay: -2.1s;
+    --image-collage-layer: 2;
+    --image-collage-left: 52%;
+    --image-collage-top: 76%;
+    --image-collage-width: 22%;
+    --image-collage-height: 24%;
 }
 
 .image-collage .image-collage-item:nth-child(9) {
-    animation-delay: -4.5s;
+    /* career-09.png */
+    --image-collage-depth: 0.85;
+    --image-collage-duration: 12.6s;
+    --image-collage-delay: 0s;
+    --image-collage-layer: 9;
+    --image-collage-left: 77%;
+    --image-collage-top: 68%;
+    --image-collage-width: 18%;
+    --image-collage-height: 17.625rem; /* 282px */
+}
+
+/*
+ * Depth look (Zig-zag animation + parallax movement, below 1024px only; from 1024px every mode
+ * has the design's photo look): each image's parallax depth also sets
+ * how near it looks: far images (depth 0.1) smaller, more transparent and behind, near ones
+ * (0.9) almost full size, more opaque and in front (no blur). Scale and opacity add to the
+ * float (transform) and the parallax (translate); a look, not motion, so also with reduced motion
+ * and in the editor.
+ *
+ * Zig-zag animation + parallax movement also places the 9 images at the design's positions
+ * (the per-image --image-collage-left / -top / -width / -height above), in % of the whole block
+ * at every width: the image layer covers the block (not the 64rem composition of the other modes
+ * below 1024px). More specific than the widths' slot rules; the images fill their box and are
+ * cropped (cover). The float, the parallax and the depth look move and scale them from there;
+ * the text stays above them (layer 2).
+ */
+.image-collage.images-zigzag-parallax .image-collage-media {
+    inset: 0;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    transform: none;
+}
+
+.image-collage.images-zigzag-parallax .image-collage-item :is(picture, img) {
+    height: 100%;
+}
+
+/*
+ * Phones (640px and below): the design's mobile positions of the 9 images in Zig-zag animation +
+ * parallax movement (% of the whole block), clear of the text above and below it; more specific
+ * than the per-image positions above
+ */
+@media (width <= 640px) {
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(1) {
+        --image-collage-left: 35%;
+        --image-collage-top: -1%;
+        --image-collage-width: 24%;
+        --image-collage-height: 17%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(2) {
+        --image-collage-left: 66%;
+        --image-collage-top: 3%;
+        --image-collage-width: 32%;
+        --image-collage-height: 14%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(3) {
+        --image-collage-left: -4%;
+        --image-collage-top: 80%;
+        --image-collage-width: 34%;
+        --image-collage-height: 18%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(4) {
+        --image-collage-left: 28%;
+        --image-collage-top: 84%;
+        --image-collage-width: 32%;
+        --image-collage-height: 15%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(5) {
+        --image-collage-left: 2%;
+        --image-collage-top: 1%;
+        --image-collage-width: 30%;
+        --image-collage-height: 14%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(6) {
+        --image-collage-left: 94%;
+        --image-collage-top: 38%;
+        --image-collage-width: 20%;
+        --image-collage-height: 17%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(7) {
+        --image-collage-left: -14%;
+        --image-collage-top: 36%;
+        --image-collage-width: 20%;
+        --image-collage-height: 17%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(8) {
+        --image-collage-left: 62%;
+        --image-collage-top: 80%;
+        --image-collage-width: 34%;
+        --image-collage-height: 18%;
+    }
+
+    .image-collage.images-zigzag-parallax .image-collage-item:nth-child(9) {
+        --image-collage-left: 92%;
+        --image-collage-top: 60%;
+        --image-collage-width: 20%;
+        --image-collage-height: 14%;
+    }
+}
+
+/*
+ * Below 1024px only: from 1024px Zig-zag animation + parallax movement uses the design's photo
+ * positions, sizes, opacity and corners as every other mode (the desktop rules), and differs only
+ * in its movement (the float and the parallax)
+ */
+@media (width < 1024px) {
+    .image-collage.images-zigzag-parallax .image-collage-item {
+        inset: var(--image-collage-top) auto auto var(--image-collage-left);
+        width: var(--image-collage-width);
+        height: var(--image-collage-height);
+        z-index: var(--image-collage-layer);
+        scale: calc(0.9 + 0.1 * var(--image-collage-depth));
+
+        /*
+         * the design's depth of each image (its career-photo values): opacity 0.35 + 0.55 x
+         * depth (0.405 for depth 0.1 to 0.845 for 0.9; instead of the slot's Figma opacity); no
+         * blur (removed on 7 December 2026: the photos are sharp at every width)
+         */
+        opacity: calc(0.35 + 0.55 * var(--image-collage-depth));
+    }
+}
+
+/* the prototype's career-float (4px + 8px x depth, in rem) */
+@keyframes image-collage-float {
+    from {
+        transform: translateY(calc(-0.25rem - 0.5rem * var(--image-collage-depth, 0.5)));
+    }
+
+    to {
+        transform: translateY(calc(0.25rem + 0.5rem * var(--image-collage-depth, 0.5)));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* the float: Enable animation and Zig-zag + parallax */
+    .image-collage:is(.images-float, .images-zigzag-parallax) .image-collage-item {
+        will-change: transform;
+        animation:
+            image-collage-float var(--image-collage-duration, 11s) ease-in-out
+            var(--image-collage-delay, 0s) infinite alternate;
+    }
+
+    /* the parallax: Parallax movement and Zig-zag + parallax (--parallax-progress: image-collage.js) */
+    .image-collage:is(.images-parallax, .images-zigzag-parallax) .image-collage-item {
+        translate: 0 calc(
+            var(--parallax-progress, 0)
+            * var(--image-collage-parallax-range)
+            * (1 - 2 * var(--image-collage-depth, 0.5))
+        );
+    }
+
+    /* the pause / play button: the float stops where it is (image-collage.js stops the parallax) */
+    .image-collage.images-paused:is(.images-float, .images-zigzag-parallax) .image-collage-item:nth-child(n) {
+        animation-play-state: paused;
+    }
+}
+
+/*
+ * The pause / play button of the float (WCAG 2.2.2; decorators/animation-decorator.js, the site's
+ * secondary icon button): in the block's corner above the images, on the block's colour so it
+ * stays legible over an image; not shown where nothing moves
+ */
+.image-collage .image-collage-toggle {
+    position: absolute;
+    z-index: 3;
+    inset-block-end: var(--space-400);
+    inset-inline-end: var(--space-400);
+}
+
+.image-collage button.image-collage-toggle.icon-button,
+.image-collage button.image-collage-toggle.icon-button:is(:hover, :focus-visible) {
+    background-color: var(--image-collage-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image-collage .image-collage-toggle {
+        display: none;
+    }
 }
 
 /* Universal Editor placeholders */
@@ -366,7 +709,7 @@
     margin-top: var(--space-600);
 }
 
-@media (width < 600px) {
+@media (width <= 640px) {
     /*
      * Shared mobile frame
      *
@@ -379,7 +722,7 @@
         width: 100%;
         height: 50rem; /* 800px */
         min-height: 50rem;
-        padding-inline: 2rem; /* 32px */
+        padding-inline: var(--space-800); /* 32px */
     }
 
     .image-collage .image-collage-media {
@@ -402,9 +745,7 @@
         width: 100%;
         min-width: 0;
         max-width: 37.5rem;
-        height: 22.625rem; /* 362px */
-        min-height: 22.625rem;
-        gap: 1.5rem; /* 24px */
+        gap: var(--space-400); /* 16px: description to CTAs */
     }
 
     .image-collage .image-collage-intro {
@@ -413,10 +754,8 @@
         width: 100%;
         min-width: 0;
         max-width: 100%;
-        height: 18.125rem; /* 290px */
-        min-height: 18.125rem;
-        padding-block: 0.625rem; /* 10px */
-        gap: 1.25rem; /* 20px */
+        padding-block: 0;
+        gap: var(--space-500); /* 20px */
     }
 
     .image-collage .image-collage-heading-row {
@@ -424,7 +763,6 @@
         width: 100%;
         min-width: 0;
         max-width: 100%;
-        height: 4.75rem; /* 76px */
     }
 
     .image-collage .image-collage-title {
@@ -432,11 +770,7 @@
         width: 100%;
         min-width: 0;
         max-width: 100%;
-        height: 4.75rem; /* 76px */
         margin: 0;
-        overflow: hidden;
-        font-size: 2rem; /* 32px */
-        line-height: 1.2;
     }
 
     .image-collage .image-collage-description {
@@ -444,11 +778,10 @@
         width: 100%;
         min-width: 0;
         max-width: 100%;
-        height: 10.875rem; /* 174px */
-        min-height: 10.875rem;
-        overflow: hidden;
-        font-size: 1rem; /* 16px */
-        line-height: 1.6;
+
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
+
+        line-height: var(--body-line-height);
     }
 
     .image-collage .image-collage-links {
@@ -456,7 +789,7 @@
         min-width: 0;
         max-width: 100%;
         height: 3rem;
-        gap: 1rem;
+        gap: var(--space-400);
     }
 
 .image-collage .image-collage-links
@@ -468,7 +801,6 @@
         height: 3rem;
         min-height: 3rem;
         max-height: 3rem;
-    font-size: 0.75rem; /* 12px */
     }
 
     /*
@@ -480,31 +812,14 @@
      * Description: 338 × 104
      */
 
-    .image-collage.bg-navy .image-collage-content {
-        height: 18.25rem; /* 292px */
-        min-height: 18.25rem;
-    }
 
-    .image-collage.bg-navy .image-collage-intro {
-        height: 13.75rem; /* 220px */
-        min-height: 13.75rem;
-    }
 
-    .image-collage.bg-navy .image-collage-heading-row {
-        height: 4.75rem; /* 76px */
-    }
 
-    .image-collage.bg-navy .image-collage-title {
-        height: 4.75rem; /* 76px */
-        font-size: 2rem; /* 32px */
-        line-height: 1.2;
-    }
 
     .image-collage.bg-navy .image-collage-description {
-        height: 6.5rem; /* 104px */
-        min-height: 6.5rem;
-        font-size: 1rem; /* 16px */
-        line-height: 1.6;
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
+
+        line-height: var(--body-line-height);
     }
 
     /*
@@ -522,7 +837,7 @@
     }
 }
 
-@media (width >=600px) and (width < 1200px) {
+@media (641px <= width < 1024px) {
     .image-collage {
         height: 46.875rem;
         min-height: 46.875rem;
@@ -542,9 +857,7 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 15.4375rem;
-        min-height: 15.4375rem;
-        gap: 1.5rem;
+        gap: var(--space-400); /* 16px: description to CTAs */
     }
 
     .image-collage .image-collage-intro {
@@ -553,10 +866,8 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 10.9375rem;
-        min-height: 10.9375rem;
-        padding-block: 0.625rem;
-        gap: 1.25rem;
+        padding-block: 0;
+        gap: var(--space-500);
     }
 
     .image-collage .image-collage-heading-row {
@@ -564,7 +875,6 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 3rem;
     }
 
     .image-collage .image-collage-title {
@@ -572,10 +882,7 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 3rem;
         margin: 0;
-        font-size: 2.5rem;
-        line-height: 1.2;
     }
 
     .image-collage .image-collage-description {
@@ -583,11 +890,10 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 5.4375rem;
-        min-height: 5.4375rem;
-        overflow: hidden;
-        font-size: 1rem;
-        line-height: 1.6;
+
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
+
+        line-height: var(--body-line-height);
     }
 
     .image-collage .image-collage-links {
@@ -595,7 +901,7 @@
         min-width: 0;
         max-width: 100%;
         height: 3rem;
-        gap: 1rem;
+        gap: var(--space-400);
     }
 
     .image-collage .image-collage-links> :is(a, button).image-collage-cta {
@@ -609,7 +915,6 @@
         border-color: var(--image-collage-button-border);
         background-color: var(--image-collage-button-bg);
         color: var(--image-collage-button-color);
-        font-size: 0.875rem;
         backdrop-filter: none;
     }
 
@@ -632,31 +937,14 @@
         height: 50rem; /* 800px */
     }
 
-    .image-collage.bg-navy .image-collage-content {
-        height: 13.25rem; /* 212px */
-        min-height: 13.25rem;
-    }
 
-    .image-collage.bg-navy .image-collage-intro {
-        height: 8.75rem; /* 140px */
-        min-height: 8.75rem;
-    }
 
-    .image-collage.bg-navy .image-collage-heading-row {
-        height: 3rem; /* 48px */
-    }
 
-    .image-collage.bg-navy .image-collage-title {
-        height: 3rem; /* 48px */
-        font-size: 2.5rem; /* 40px */
-        line-height: 1.2;
-    }
 
     .image-collage.bg-navy .image-collage-description {
-        height: 3.25rem; /* 52px */
-        min-height: 3.25rem;
-        font-size: 1rem; /* 16px */
-        line-height: 1.6;
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
+
+        line-height: var(--body-line-height);
     }
 
     .image-collage.bg-navy .image-collage-links {
@@ -725,7 +1013,7 @@
 
 }
 
-@media (width >=1200px) {
+@media (width >= 1024px) {
     .image-collage {
         height: 64rem;
         min-height: 64rem;
@@ -745,9 +1033,7 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 16.0625rem;
-        min-height: 16.0625rem;
-        gap: 1.5rem;
+        gap: var(--space-400); /* 16px: description to CTAs */
     }
 
     .image-collage .image-collage-intro {
@@ -756,10 +1042,8 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 11.5625rem;
-        min-height: 11.5625rem;
-        padding-block: 0.625rem;
-        gap: 1.25rem;
+        padding-block: 0;
+        gap: var(--space-500);
     }
 
     .image-collage .image-collage-heading-row {
@@ -767,7 +1051,6 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 3.625rem;
     }
 
     .image-collage .image-collage-title {
@@ -775,10 +1058,7 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 3.625rem;
         margin: 0;
-        font-size: 3rem;
-        line-height: 1.2;
     }
 
     .image-collage .image-collage-description {
@@ -786,11 +1066,10 @@
         width: 37.5rem;
         min-width: 37.5rem;
         max-width: 37.5rem;
-        height: 5.4375rem;
-        min-height: 5.4375rem;
-        overflow: hidden;
-        font-size: 1rem;
-        line-height: 1.6;
+
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
+
+        line-height: var(--body-line-height);
     }
 
     .image-collage .image-collage-links {
@@ -798,7 +1077,7 @@
         min-width: 0;
         max-width: 100%;
         height: 3rem;
-        gap: 1rem;
+        gap: var(--space-400);
     }
 
     .image-collage .image-collage-links> :is(a, button).image-collage-cta {
@@ -812,7 +1091,6 @@
         border-color: var(--image-collage-button-border);
         background-color: var(--image-collage-button-bg);
         color: var(--image-collage-button-color);
-        font-size: 1rem;
         backdrop-filter: none;
     }
 
@@ -826,31 +1104,14 @@
      * Description: 600 × 58
      */
 
-    .image-collage.bg-navy .image-collage-content {
-        height: 17.875rem; /* 286px */
-        min-height: 17.875rem;
-    }
 
-    .image-collage.bg-navy .image-collage-intro {
-        height: 13.375rem; /* 214px */
-        min-height: 13.375rem;
-    }
 
-    .image-collage.bg-navy .image-collage-heading-row {
-        height: 7.25rem; /* 116px */
-    }
 
-    .image-collage.bg-navy .image-collage-title {
-        height: 7.25rem; /* 116px */
-        font-size: 3rem; /* 48px */
-        line-height: 1.2;
-    }
 
     .image-collage.bg-navy .image-collage-description {
-        height: 3.625rem; /* 58px */
-        min-height: 3.625rem;
-        font-size: 1rem; /* 16px */
-        line-height: 1.6;
+        --image-collage-description-size: var(--body-font-size-m); /* 14px */
+
+        line-height: var(--body-line-height);
     }
 
     .image-collage.bg-navy .image-collage-links {
@@ -859,62 +1120,52 @@
     }
 
     /*
-     * Photos at fixed sizes
+     * The photos (the design's "Background / independent photos", the 1440 x 1024 frame, from
+     * 1024px): every Image animation the same, positions and sizes in % of the block (they follow
+     * its width), photo 9 at its fixed size; opacity and the 24px corners in the slot rules above;
+     * each image fills its box (cover). The modes differ only in their movement
      */
+    .image-collage .image-collage-item :is(picture, img) {
+        height: 100%;
+    }
+
     .image-collage .image-collage-item-1 {
         inset: -31.25% 17.43% 79.79% 52.15%;
-        width: 27.375rem; /* 438px */
-        height: 32.9375rem; /* 527px */
     }
 
     .image-collage .image-collage-item-2 {
         inset: -5.57% -23.06% 54.1% 92.64%;
-        width: 27.375rem; /* 438px */
-        height: 32.9375rem; /* 527px */
     }
 
     .image-collage .image-collage-item-3 {
         inset: 60.94% 84.58% 16.11% -16.11%;
-        width: 28.375rem; /* 454px */
-        height: 14.6875rem; /* 235px */
     }
 
     .image-collage .image-collage-item-4 {
         inset: 73.05% 53.54% -27.05% 18.89%;
-        width: 24.8125rem; /* 397px */
-        height: 34.5625rem; /* 553px */
     }
 
     .image-collage .image-collage-item-5 {
         inset: -14.26% 53.4% 74.61% 22.01%;
-        width: 22.125rem; /* 354px */
-        height: 25.375rem; /* 406px */
     }
 
     .image-collage .image-collage-item-6 {
         inset: 50% -23.06% 16.11% 88.06%;
-        width: 31.5rem; /* 504px */
-        height: 21.6875rem; /* 347px */
     }
 
     .image-collage .image-collage-item-7 {
         inset: 14.16% 82.15% 50% -11.88%;
-        width: 26.75rem; /* 428px */
-        height: 22.9375rem; /* 367px */
     }
 
     .image-collage .image-collage-item-8 {
         inset: 80.08% 33.33% -5.66% 49.93%;
-        width: 15.0625rem; /* 241px */
-        height: 16.375rem; /* 262px */
     }
 
     .image-collage .image-collage-item-9 {
-        right: 14.6231rem; /* 233.97px */
         top: 69.71%;
+        right: 14.6231rem; /* 233.97px */
         bottom: 18.88%;
-        width: 12.3625rem; /* 197.8px */
-        height: 7.3rem; /* 116.8px */
+        width: 12.3638rem; /* 197.82px */
     }
 }
 
@@ -936,76 +1187,217 @@
     height: auto;
     min-height: 0;
     overflow: visible;
-    font-size: 1.5rem;
+
+    --image-collage-description-size: 1.5rem;
+
     line-height: 1.4;
+}
+
+/*
+ * Primary and Secondary: the site's buttons on its dark backgrounds (styles/styles.css theme
+ * contract): Primary the brand fill, Secondary the dark grey fill with a grey outline, white
+ * text. Set as the block's button colours, so the per-width rules and the authored Background
+ * options below keep working
+ */
+.image-collage .image-collage-links > :is(a, button).image-collage-cta.primary {
+    --image-collage-button-border: var(--color-bg-brand);
+    --image-collage-button-bg: var(--color-bg-brand);
+    --image-collage-button-color: var(--color-text-on-brand);
+}
+
+.image-collage .image-collage-links > :is(a, button).image-collage-cta.secondary {
+    --image-collage-button-border: var(--color-border-neutral-secondary);
+    --image-collage-button-bg: var(--grey-900);
+    --image-collage-button-color: var(--color-text-on-neutral);
 }
 
 /* Authored button options */
 
 .image-collage .image-collage-links .image-collage-cta.button-bg-white {
-    border-color: #e3e3e3;
-    background-color: #fff;
-    color: #303030;
+    border-color: var(--slate-200);
+    background-color: var(--color-bg-default);
+    color: var(--color-text-neutral);
 }
 
 .image-collage .image-collage-links .image-collage-cta.button-bg-blue {
-    border-color: #216ac3;
-    background-color: #216ac3;
-    color: #fff;
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-text-on-brand);
 }
 
 .image-collage .image-collage-links .image-collage-cta.button-bg-translucent {
     border-color: rgb(255 255 255 / 30%);
     background-color: rgb(255 255 255 / 15%);
-    color: #fff;
+    color: var(--color-text-on-neutral);
 }
 
 .image-collage .image-collage-links .image-collage-cta.button-rectangle {
     border-radius: 0.3125rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .image-collage .image-collage-item {
-        animation: none;
-        transform: none;
-        will-change: auto;
-    }
+/*
+ * CTA hover and keyboard focus, as the site's buttons on its dark backgrounds (styles/styles.css;
+ * the colours fade with the site button transition): Primary the navy brand hover (on the Navy
+ * background its blue border stays, so it doesn't disappear), Secondary #303030. The authored
+ * Backgrounds: White light grey; Blue navy fill, blue border kept; Translucent brighter. The
+ * arrow follows the text colour; the site focus outline stays.
+ */
+.image-collage .image-collage-links > :is(a, button).image-collage-cta.primary:not(.button-bg-white, .button-bg-blue, .button-bg-translucent):is(:hover, :focus-visible) {
+    border-color: var(--color-bg-brand-hover);
+    background-color: var(--color-bg-brand-hover);
+    color: var(--color-text-on-brand);
+}
+
+.image-collage.bg-navy .image-collage-links > :is(a, button).image-collage-cta.primary:not(.button-bg-white, .button-bg-blue, .button-bg-translucent):is(:hover, :focus-visible) {
+    border-color: var(--color-bg-brand);
+}
+
+.image-collage .image-collage-links > :is(a, button).image-collage-cta.secondary:not(.button-bg-white, .button-bg-blue, .button-bg-translucent):is(:hover, :focus-visible) {
+    border-color: var(--color-border-neutral-secondary);
+    background-color: var(--slate-900);
+    color: var(--color-text-on-neutral);
+}
+
+.image-collage .image-collage-links .image-collage-cta.button-bg-white:is(:hover, :focus-visible) {
+    border-color: var(--color-bg-secondary);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-neutral);
+}
+
+.image-collage .image-collage-links .image-collage-cta.button-bg-blue:is(:hover, :focus-visible) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand-hover);
+    color: var(--color-text-on-brand);
+}
+
+.image-collage .image-collage-links .image-collage-cta.button-bg-translucent:is(:hover, :focus-visible) {
+    border-color: rgb(255 255 255 / 45%);
+    background-color: rgb(255 255 255 / 25%);
+    color: var(--color-text-on-neutral);
 }
 
 /*
- * Description size (Desktop) Regular (18px): last in the file with Large above, so a chosen
- * size wins over the widths' and the navy style's own sizes
+ * Universal Editor edit mode: the images stay at their Figma positions and the pause / play
+ * button isn't shown (they move again when the editor switches to Preview); as specific as the
+ * Image animation rules and after them
+ */
+.adobe-ue-edit .image-collage .image-collage-item:nth-child(n) {
+    translate: none;
+    animation: none;
+    will-change: auto;
+}
+
+.adobe-ue-edit .image-collage .image-collage-toggle {
+    display: none;
+}
+
+/*
+ * Description size, at every width (image-collage-data.js descriptionsize): Body Large (title-18,
+ * 18px / 25.2px) and 16px (title-16, 16px / 22.4px); none: Body, 14px / 19.6px (title-14, the
+ * former Body Standard option, gives the same). Text of these sizes grows its box instead of being cut at the layout's fixed
+ * heights (the block keeps its height; the content stays centred). Last in the file, so they win
+ * over the widths' and the navy style's sizes.
+ */
+.image-collage.title-18 .image-collage-description {
+    font-size: var(--body-large-size);
+    font-weight: var(--body-large-weight);
+    line-height: var(--body-large-line-height);
+    letter-spacing: var(--body-large-spacing);
+}
+
+.image-collage.title-14 .image-collage-description {
+    font-size: var(--body-size);
+    font-weight: var(--body-weight);
+    line-height: var(--body-line-height);
+    letter-spacing: var(--body-spacing);
+}
+
+.image-collage.title-16 .image-collage-description {
+    font-size: 1rem; /* 16px: no site token of this size at every width */
+    font-weight: var(--font-weight-regular);
+    line-height: var(--body-line-height);
+    letter-spacing: calc(var(--body-letter-spacing) * 1rem);
+}
+
+.image-collage:is(.title-18, .title-16, .title-14) :is(.image-collage-content, .image-collage-intro) {
+    height: auto;
+    min-height: 0;
+}
+
+.image-collage:is(.title-18, .title-16, .title-14) .image-collage-description {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+}
+
+/*
+ * Description sizes no longer offered, for blocks authored before: Regular (text-regular, 18px;
+ * Body Large replaces it) and Large (text-large, 24px, above)
  */
 .image-collage.text-regular .image-collage-description {
-    font-size: 1.125rem;
-    line-height: 1.6;
+    --image-collage-description-size: 1.125rem;
+
+    line-height: var(--body-line-height);
 }
 
 /*
- * Description size (Tablet) from 600 to 1199px and (Mobile) below 600px (image-collage.js
- * description-tablet-* / description-mobile-*: Regular (18px), else the Desktop size): after
- * the Desktop sizes, so they win on those widths
+ * With an Eyebrow the text area grows with it instead of keeping the layout's fixed heights, so
+ * the eyebrow, title and description never run into the buttons (the block keeps its height; the
+ * content stays centred)
  */
-@media (width >=600px) and (width < 1200px) {
-    .image-collage.description-tablet-text-regular .image-collage-description {
-        font-size: 1.125rem;
-        line-height: 1.6;
-    }
-
-    .image-collage.description-tablet-text-large .image-collage-description {
-        font-size: 1.5rem;
-        line-height: 1.4;
-    }
+.image-collage.image-collage-has-eyebrow :is(.image-collage-content, .image-collage-intro) {
+    height: auto;
+    min-height: 0;
 }
 
-@media (width < 600px) {
-    .image-collage.description-mobile-text-regular .image-collage-description {
-        font-size: 1.125rem;
-        line-height: 1.6;
+/*
+ * Title by its Title Type, at every width: the site's h1 to h5 styles (styles/styles.css tokens:
+ * size, line height, tracking and weight; H1 48px, H2 40px, H3 28px, H4 24px, H5 20px on desktop,
+ * smaller on tablet and mobile; H6, no longer offered, as H5). An authored Title weight (title-regular,
+ * title-semibold) still wins.
+ */
+.image-collage .image-collage-heading-row > h1.image-collage-title {
+    --image-collage-title-size: var(--heading-font-size-xxl);
+    --image-collage-title-weight: var(--font-weight-regular);
+    --image-collage-title-line-height: var(--heading-line-height-xxl);
+    --image-collage-title-tracking: var(--heading-letter-spacing-xxl);
+}
+
+.image-collage .image-collage-heading-row > h2.image-collage-title {
+    --image-collage-title-size: var(--heading-font-size-xl);
+    --image-collage-title-weight: var(--font-weight-regular);
+    --image-collage-title-line-height: var(--heading-line-height-xl);
+    --image-collage-title-tracking: var(--heading-letter-spacing-xl);
+}
+
+.image-collage .image-collage-heading-row > h3.image-collage-title {
+    --image-collage-title-size: var(--heading-font-size-l);
+    --image-collage-title-weight: var(--font-weight-medium);
+    --image-collage-title-line-height: var(--heading-line-height-l);
+    --image-collage-title-tracking: var(--heading-letter-spacing-l);
+}
+
+.image-collage .image-collage-heading-row > h4.image-collage-title {
+    --image-collage-title-size: var(--heading-font-size-m);
+    --image-collage-title-weight: var(--font-weight-regular);
+    --image-collage-title-line-height: var(--heading-line-height-m);
+    --image-collage-title-tracking: var(--heading-letter-spacing-m);
+}
+
+.image-collage .image-collage-heading-row > :is(h5, h6).image-collage-title {
+    --image-collage-title-size: var(--heading-font-size-s);
+    --image-collage-title-weight: var(--font-weight-semibold);
+    --image-collage-title-line-height: var(--heading-line-height-s);
+    --image-collage-title-tracking: var(--heading-letter-spacing-s);
+}
+
+/* tablet (641 to 1023px): H1 36px and H2 32px, as the Teaser (the site tokens give 40 / 36px) */
+@media (641px <= width < 1024px) {
+    .image-collage .image-collage-heading-row > h1.image-collage-title {
+        --image-collage-title-size: 2.25rem; /* 36px */
     }
 
-    .image-collage.description-mobile-text-large .image-collage-description {
-        font-size: 1.5rem;
-        line-height: 1.4;
+    .image-collage .image-collage-heading-row > h2.image-collage-title {
+        --image-collage-title-size: 2rem; /* 32px */
     }
 }

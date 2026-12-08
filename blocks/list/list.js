@@ -36,7 +36,7 @@ const ITEM_MATCHERS = {
   link: (cell) => !!cell.querySelector('a[href]'),
   image: (cell) => !!cell.querySelector('picture, img'),
   newTab: (cell) => /^(true|false)$/i.test(textOf(cell)),
-  kind: (cell) => /^(image|panel|report|stat)$/i.test(textOf(cell)),
+  kind: (cell) => /^(image|half-image|panel|report|stat)$/i.test(textOf(cell)),
   theme: (cell) => /^(dark|navy|brand|brand-light|grey|mid-grey|gradient|image)$/i.test(textOf(cell)),
 };
 ['headline', 'summary', 'eyebrow', 'tags', 'subtitle', 'ctaLabel', 'analyticsLabel', 'ariaLabel']
@@ -48,14 +48,22 @@ ITEM_MATCHERS.ctaStyle = (cell) => /^(tertiary|primary|secondary)$/i.test(textOf
 ITEM_MATCHERS.titleSize = (cell) => /^h[1-6]$/i.test(textOf(cell));
 ITEM_MATCHERS.titleColor = (cell) => /^(black|white)$/i.test(textOf(cell));
 ITEM_MATCHERS.descriptionColor = (cell) => /^(white|cdcdcd)$/i.test(textOf(cell));
+// the Card hover effect: none / reveal (empty: the list's)
+ITEM_MATCHERS.hoverEffect = (cell) => /^(none|reveal)$/i.test(textOf(cell));
 
 /** the block's property names (normalized), to tell property rows from item rows */
+// (Card hover effect, hovereffect, is a presentation property: PRESENTATION_PROPERTIES)
 const PROPERTIES = new Set([...PRESENTATION_PROPERTIES, 'source', 'pageitems', 'pages', 'parentpath',
   'parentusecurrentpage', 'directchildrenonly', 'childdepth', 'rootpath', 'tagsusecurrentpage',
   'tags', 'tagmatch', 'includedescendants', 'maxdepth', 'orderby', 'sortorder', 'maxitems',
-  'featureshowauthor', 'showcontentlabel']);
+  'featureshowauthor', 'showcontentlabel', 'linkslayout']);
 const PATH_PROPERTIES = ['parentpath', 'rootpath'];
 const LIST_PROPERTIES = ['tags', 'classes'];
+/** the list's variant in the data layer: its Card style, else links (rows) or links-cards */
+const linkVariant = (config) => {
+  if (config.displayAsTeaser) return config.cardStyle;
+  return config.linksLayout === 'cards' ? 'links-cards' : 'links';
+};
 const debug = (...args) => {
   if (/[?&]debug=list\b/.test(window.location.search)) console.debug('[list]', ...args); // eslint-disable-line no-console
 };
@@ -148,6 +156,7 @@ export function readBlockConfig(block) {
       titleSize: get('titleSize').toLowerCase(),
       titleColor: get('titleColor').toLowerCase(),
       descriptionColor: get('descriptionColor').toLowerCase(),
+      hoverEffect: get('hoverEffect').toLowerCase(),
       ref: row,
     };
   }).filter((item) => item.href);
@@ -288,7 +297,7 @@ export default async function decorate(block) {
           cards,
           state: {
             'xdm:listSource': config.source,
-            'xdm:variant': config.displayAsTeaser ? config.cardStyle : 'links',
+            'xdm:variant': linkVariant(config),
           },
         });
       } else {

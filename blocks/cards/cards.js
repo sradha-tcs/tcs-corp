@@ -36,7 +36,7 @@ const CARD_MATCHERS = {
   date: (cell) => /^\d{4}-\d{2}-\d{2}/.test(textOf(cell)),
   link: (cell) => !!cell.querySelector('a[href]'),
   newTab: (cell) => /^(true|false)$/i.test(textOf(cell)),
-  kind: (cell) => /^(image|panel|report|stat)$/i.test(textOf(cell)),
+  kind: (cell) => /^(image|half-image|panel|report|stat)$/i.test(textOf(cell)),
   theme: (cell) => /^(dark|navy|brand|brand-light|grey|mid-grey|gradient|image)$/i.test(textOf(cell)),
   titleSize: (cell) => /^(96|48|h[1-6])$/i.test(textOf(cell)),
 };

@@ -5,8 +5,9 @@
  */
 import { isSafeUrl } from './links.js';
 
-export const CARD_STYLES = ['image', 'panel', 'report', 'stat', 'mixed'];
-export const CARD_KINDS = ['image', 'panel', 'report', 'stat'];
+// half-image: Figma "Theme Card: Half Image", the text on a white card above its image
+export const CARD_STYLES = ['image', 'half-image', 'panel', 'report', 'stat', 'mixed'];
+export const CARD_KINDS = ['image', 'half-image', 'panel', 'report', 'stat'];
 export const CARD_THEMES = ['dark', 'navy', 'brand', 'blue', 'brand-light', 'grey', 'mid-grey', 'gradient', 'image'];
 export const IMAGE_RATIOS = ['16-9', '1-1', '4-3', '3-2'];
 export const PANEL_HEIGHTS = ['auto', 'portrait', 'compact'];
@@ -17,6 +18,11 @@ export const BREAKPOINTS = ['desktop', 'tablet', 'mobile'];
 // carousel: a horizontal scroll of Columns cards per view, previous / next on the images
 export const DISPLAY_MODES = ['grid', 'horizontal-scroll', 'carousel'];
 export const STYLE_OPTIONS = ['stat-compact', 'dividers', 'header-center', 'impact-cards'];
+/**
+ * Card hover effect (Display tab, KB-D-081): none, or reveal (Panel cards: the call to action,
+ * and on an Image background the description, shown on hover and keyboard focus)
+ */
+export const HOVER_EFFECTS = ['none', 'reveal'];
 
 /**
  * Impact cards (Style option impact-cards, "Proven impact and outcomes"): three image cards per
@@ -43,7 +49,7 @@ export const PRESENTATION_PROPERTIES = [
   // header
   'title', 'titletype', 'description', 'link', 'linktext', 'linktype', 'listlabel', 'componentid',
   // cards
-  'displayasteaser', 'cardstyle', 'cardtheme', 'imageratio', 'panelheight', 'featurefirst',
+  'displayasteaser', 'cardstyle', 'cardtheme', 'imageratio', 'panelheight', 'hovereffect', 'featurefirst',
   'linkitems', 'openinnewtab', 'showimage', 'showeyebrow', 'showtags', 'showdescription',
   'showdate', 'dateformat', 'showcta', 'imageloading',
   // layout and scroll
@@ -174,6 +180,22 @@ export function themeOf(card, cardTheme) {
 }
 
 /**
+ * Whether a card reveals on hover (Card hover effect Reveal on hover), the first that applies:
+ * 1. the item's own Card hover effect (List Item: None or Reveal on hover; empty: the list's)
+ * 2. the list's (or Cards') Card hover effect
+ * Only Panel cards have the effect; other card styles ignore it.
+ * @param {{ hoverEffect?: string }} card
+ * @param {{ hoverEffect?: string }} config the normalized presentation
+ * @param {string} kind the card's kind (kindOf)
+ * @returns {boolean}
+ */
+export function revealsOnHover(card, config, kind) {
+  if (kind !== 'panel') return false;
+  const own = text(card.hoverEffect).toLowerCase();
+  return (HOVER_EFFECTS.includes(own) ? own : config.hoverEffect) === 'reveal';
+}
+
+/**
  * Whether a card shows its call to action: a List Item's own Show Action Label (the List's Show
  * call to action never applies to it), else the configuration's Show call to action (Cards; the
  * List's applies to Child pages with Panel cards only, on for its other cards: ctaToggleApplies).
@@ -183,6 +205,21 @@ export function themeOf(card, cardTheme) {
  */
 export function showsCta(config, display = {}) {
   return typeof display.showActionLabel === 'boolean' ? display.showActionLabel : !!config.showCta;
+}
+
+/**
+ * The feature card's call to action (First card as feature), its one link: the card's own Call to
+ * action label, shown while the card has a link and shows its call to action (showsCta), in the
+ * card's CTA style (List Item), else Secondary. No label: no call to action, and the feature card
+ * has no link at all (its title isn't a link).
+ * @param {{ url?: string, ctaLabel?: string, ctaStyle?: string }} card
+ * @param {{ linkItems?: boolean, showCta?: boolean }} display the card's presentation (displayOf)
+ * @returns {{ label: string, type: string }|null}
+ */
+export function featureCta(card, display) {
+  const label = text(card.ctaLabel);
+  if (!label || !card.url || !display.linkItems || !display.showCta) return null;
+  return { label, type: ['primary', 'secondary', 'tertiary'].includes(card.ctaStyle) ? card.ctaStyle : 'secondary' };
 }
 
 /**
@@ -236,6 +273,8 @@ export function normalizePresentation(raw = {}, { idPrefix = 'list' } = {}) {
     cardTheme: pickValue(get('cardtheme'), ['', ...CARD_THEMES], ''),
     imageRatio: pickValue(get('imageratio'), IMAGE_RATIOS, '16-9'),
     panelHeight: pickValue(get('panelheight'), PANEL_HEIGHTS, 'portrait'),
+    // opt-in: blocks authored before have no hover effect
+    hoverEffect: pickValue(get('hovereffect'), HOVER_EFFECTS, 'none'),
     featureFirst: flag(get('featurefirst'), false),
     styleOptions,
     // responsive

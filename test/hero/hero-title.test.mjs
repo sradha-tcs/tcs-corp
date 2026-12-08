@@ -1,0 +1,47 @@
+/*
+ * Hero Title size: every option of the dialog (blocks/hero/_hero.json, classes_titlesize) names a
+ * type style of styles/styles.css that has the tokens hero.js sizeTitle points the title at
+ * (--<style>-size, --<style>-line-height). npm test
+ */
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const root = new URL('../../', import.meta.url);
+const model = JSON.parse(readFileSync(new URL('blocks/hero/_hero.json', root), 'utf8'))
+  .models.find(({ id }) => id === 'hero');
+const field = model.fields.find(({ name }) => name === 'classes_titlesize');
+const styles = readFileSync(new URL('styles/styles.css', root), 'utf8');
+const defined = (token) => new RegExp(`${token}\\s*:`).test(styles);
+// hero.js TITLE_SIZE
+const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
+
+describe('Hero Title size', () => {
+  it('offers Display 1 to 3 and H1 to H5, each with its own value, Display 2 by default', () => {
+    assert.deepEqual(field.options.map(({ value }) => value), [
+      'title-size-display-1', 'title-size-display-2', 'title-size-display-3', 'title-size-heading-1',
+      'title-size-heading-2', 'title-size-heading-3', 'title-size-heading-4', 'title-size-heading-5',
+    ]);
+    assert.equal(field.value, 'title-size-display-2');
+  });
+
+  it('names a styles.css type style with a size and a line height for every option', () => {
+    field.options.forEach(({ value }) => {
+      const [, kind, step] = value.match(TITLE_SIZE) || [];
+      assert.ok(kind, `${value} is title-size-<display|heading>-<n>`);
+      assert.ok(defined(`--${kind}-${step}-size`), `--${kind}-${step}-size in styles.css`);
+      assert.ok(defined(`--${kind}-${step}-line-height`), `--${kind}-${step}-line-height in styles.css`);
+      // Article and case study also takes the style's letter spacing
+      assert.ok(defined(`--${kind}-${step}-spacing`), `--${kind}-${step}-spacing in styles.css`);
+    });
+  });
+
+  it('is offered in every variation; Title heading level and Title Font are hidden', () => {
+    assert.equal(field.condition, undefined);
+    ['content_titleType', 'classes_titlefontdesktop', 'classes_titlefonttablet', 'classes_titlefontmobile']
+      .forEach((name) => {
+        const hidden = model.fields.find((f) => f.name === name);
+        assert.deepEqual(hidden.condition, { '===': [true, false] }, `${name} hidden`);
+      });
+  });
+});

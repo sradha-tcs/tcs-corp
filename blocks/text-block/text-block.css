@@ -1,0 +1,121 @@
+/*
+ * Text Block: the rich text keeps the site's text styles (paragraphs, headings, lists, links and
+ * buttons of styles/styles.css), as the built-in Text; the Style tab's block classes set its size,
+ * alignment, maximum width and columns.
+ */
+.text-block .text-block-content > :first-child {
+  margin-top: 0;
+}
+
+.text-block .text-block-content > :last-child {
+  margin-bottom: 0;
+}
+
+/*
+ * Second Text: the two texts are part of one content (their wrappers don't make boxes); the
+ * Text's last paragraph and the Second Text's first run on as one line
+ */
+.text-block .text-block-content > :is(.primary-text, .second-text) {
+  display: contents;
+}
+
+.text-block .text-block-content > .primary-text > :first-child {
+  margin-top: 0;
+}
+
+.text-block .text-block-content > .second-text > :last-child {
+  margin-bottom: 0;
+}
+
+.text-block .primary-text > :last-child,
+.text-block .second-text > :first-child {
+  display: inline;
+  margin: 0;
+}
+
+/*
+ * Second Text Color: Default #0c0c0d (the text colour, white on the dark backgrounds); Gray
+ * #767676 (4.5:1 on white), the light secondary text on dark backgrounds
+ */
+.text-block.second-text-default .second-text {
+  color: var(--color-text-default);
+}
+
+.text-block.second-text-gray .second-text {
+  color: var(--slate-600);
+}
+
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .text-block.second-text-gray:not(:is(.teaser, .block.columns-container).bg-grey *) .second-text {
+  color: var(--color-text-secondary);
+}
+
+/* Text size: the lead and small body tokens */
+.text-block.size-large .text-block-content {
+  font-size: var(--body-font-size-l);
+  letter-spacing: calc(-0.005 * var(--body-font-size-l));
+}
+
+.text-block.size-small .text-block-content {
+  font-size: var(--body-font-size-s);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-s));
+}
+
+/* Alignment */
+.text-block.align-center {
+  text-align: center;
+}
+
+.text-block.align-right {
+  text-align: right;
+}
+
+/* Maximum width and Columns: from 768px (full width and one column on smaller screens) */
+@media (width >= 768px) {
+  .text-block.width-75 .text-block-content {
+    max-width: 75%;
+  }
+
+  .text-block.width-66 .text-block-content {
+    max-width: 66.6667%;
+  }
+
+  .text-block.width-50 .text-block-content {
+    max-width: 50%;
+  }
+
+  .text-block.align-center .text-block-content {
+    margin-inline: auto;
+  }
+
+  .text-block.align-right .text-block-content {
+    margin-inline-start: auto;
+  }
+
+  .text-block.columns-2 .text-block-content {
+    column-count: 2;
+    column-gap: var(--space-1200);
+  }
+
+  .text-block.columns-2 .text-block-content :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
+  }
+
+  .text-block.columns-2 .text-block-content :is(li, img, picture, .button-wrapper) {
+    break-inside: avoid;
+  }
+}
+
+/* Universal Editor: a Text Block without text yet */
+.text-block .text-block-empty {
+  margin: 0;
+  padding: var(--space-300) var(--space-400);
+  border: var(--border-width-100) dashed var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-s);
+}
+
+/* in a Full Width section: the page gutter, as the default content this block proxies (KB-D-087);
+   :where() keeps the Additional tab padding classes winning */
+:where(main > .section:not(.fixed-width) > div) > .text-block {
+  padding-inline: var(--page-gutter);
+}

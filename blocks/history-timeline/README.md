@@ -14,7 +14,7 @@ The History Timeline block tells the company's history as a horizontal strip of 
 ## Overview
 
 - **Business purpose:** presents the company's history (or any chronology: a programme, a partnership, a product) as a story the visitor moves through, with a picture for each step.
-- **User experience:** the strip scrolls sideways (swipe, mouse drag, the previous / next buttons, or the arrow keys, Home and End on the focused strip). The line above it shows how far along the timeline the visitor is. On desktop (900px and wider) the cards take the Figma sizes (eight sizes, repeated for more milestones) and line up at the bottom; on mobile and tablet the cards share one width and height.
+- **User experience:** the strip scrolls sideways (swipe, mouse drag, the previous / next buttons, or the arrow keys, Home and End on the focused strip). The line above it shows how far along the timeline the visitor is. At every width the cards take the Figma sizes of that device (eight sizes, repeated for more milestones) and line up at the bottom; mobile from the Figma mobile frame, tablet (641px and wider) from the tablet frame, desktop (1024px and wider) from the desktop frame.
 - **Templates / page types:** any page, typically an About or History page. No template adds the block.
 - **Data source:** authored fields only. UI text (the strip's label, the button labels, the default closing panel text) comes from the placeholders.
 - **Related blocks:** Cards (`blocks/cards`) for cards without a chronology, in a grid or horizontal scroll; Gen Carousel (`blocks/gen-carousel`) for full-width slides.
@@ -255,8 +255,8 @@ The test page `drafts/history-timeline.html` holds the Figma content (eight mile
 - The milestones are an ordered list (`<ol>`) inside a region labelled with the placeholder `historyTimeline` ("History timeline"); each title is a heading of the authored level.
 - The year row (the two labels and the progress line) is `aria-hidden`: the list and the buttons convey the same information.
 - Previous / next are `<button>`s with accessible names (placeholders `historyTimelinePrevious`, `historyTimelineNext`) and `aria-controls` pointing at the strip; at the start / end they are `aria-disabled` (not `disabled`, so focus isn't lost) (`decorators/scroller-decorator.js`).
-- While the strip scrolls it is keyboard focusable (`tabindex="0"`), with the arrow keys, Home and End; links and CTAs inside are reached with Tab. Focus is shown by the site's focus ring (`--color-border-brand`), drawn inside the strip's edge.
-- Contrast: text `--color-text-default` and `--color-text-secondary` (6.9:1) on the block background `#f9f9f9`; the buttons' brand 400 outline and chevron (5.4:1 on white, per `styles/styles.css`). Inside a Dark / Dark green section the block takes the section's colour and the theme contract's light tokens.
+- While the strip scrolls it is keyboard focusable (`tabindex="0"`), with the arrow keys, Home and End; links and CTAs inside are reached with Tab. Focus is shown by the site's focus ring (`--focus-ring-width` in `--color-focus`), drawn inside the strip's edge.
+- Contrast: text `--color-text-default` and `--color-text-secondary` (6.3:1) on the block background `--color-bg-secondary` (#f5f5f5, KB-D-087); the buttons are the site's secondary icon buttons (44px, brand 400 outline and chevron, 5.4:1 on white; hover the brand-subtle fill, per `styles/styles.css`). Inside a Dark / Dark green section the block takes the section's colour and the theme contract's light tokens.
 - Nothing moves on its own; smooth scrolling is turned off for reduced motion.
 
 ## Data Layer and Analytics
@@ -269,14 +269,15 @@ None. No personalization is implemented on the site (see the knowledge base page
 
 ## Responsive Behavior
 
+Mobile first (KB-D-087): the base styles are the mobile layout, `@media (width > 640px)` the tablet one and `@media (width >= 1024px)` the desktop one. At every width the cards have staggered sizes (eight, repeated for more milestones) and sit on the bottom of the strip; on lower screens the space above the tallest card shrinks (down to the tallest card), so the cards keep their Figma sizes.
+
 | Width | Layout |
 | --- | --- |
-| < 600px | Cards 17.5rem wide (narrower on phones under 370px, so about 2rem of the next card shows), of equal height (the tallest card's), image at least 12.5rem; gutter 1rem; closing panel 12.5rem |
-| 600–899px | Cards 22.5rem; gutter 2.5rem; closing panel 15rem |
-| 900–1199px | The Figma cards: eight widths and heights (Article-1 … Article-8: 420 × 669, 380 × 549, 387 × 489, 400 × 579, 450 × 519, 410 × 459, 440 × 559, 420 × 499px), repeated for more milestones, aligned at the bottom of the strip. The strip is a screen high: 49.8125rem (797px, the Figma 1024px frame) on screens 1024px high or more; on lower screens the space above the tallest card shrinks (down to the tallest card, 669px), so the cards keep their Figma sizes; closing panel 16.875rem (270px); gutter 2.5rem |
-| ≥ 1200px | As above with the Figma gutter of 5rem (80px) |
+| <= 640px | The Figma mobile cards (559-52780: 240 × 560, 220 × 500, 230 × 560, 210 × 460, 220 × 430, 210 × 440, 220 × 460, 210 × 440px), each at most the strip's width minus 2rem, so the next card peeks in; strip up to 38.575rem; closing panel 16.875rem (270px); strip padding 2.5rem above |
+| 641–1023px | The Figma tablet cards (559-51717: 320 × 580, 300 × 480, 310 × 500, 290 × 510, 310 × 450, 290 × 400, 310 × 490, 300 × 430px); strip up to 43.575rem; strip padding 5rem above |
+| ≥ 1024px | The Figma desktop cards (Article-1 … Article-8: 420 × 669, 380 × 549, 387 × 489, 400 × 579, 450 × 519, 410 × 459, 440 × 559, 420 × 499px); the strip is a screen high: 49.8125rem (797px, the Figma 1024px frame) on screens 1024px high or more |
 
-In a Fixed Width section the section's own gutter replaces the block's (the block adds only what the section doesn't give). Type follows the site tokens: the year `--heading-font-size-xl` (40px from 900px), the title `--heading-font-size-s` (20px), the year labels `--heading-font-size-m` (24px), the description `--label-font-size` (14px).
+The year row, the strip's content and the buttons take the page gutter, `--page-gutter` (14 / 64 / 100px; from 1024px, in full-width sections, at least 100px and wider on screens over 1728px so the content stays 1528px wide, KB-D-087); in a Fixed Width section the section's own gutter replaces it (the block adds only what the section doesn't give). The strip and the background run edge to edge. Type follows the design's levels (KB-D-087), with the tokens' sizes per breakpoint: the year labels Heading 4 (`--heading-font-size-m`, 20 / 22 / 24px), the year Heading 2 (`--heading-font-size-xl`, semibold, 28 / 32 / 36 / 40px), the title Heading 5 (`--heading-font-size-s`, 18 / 20px), the description Label (`--label-font-size`, 12px), the closing panel Heading 5 italic.
 
 ## For Developers
 
@@ -293,7 +294,7 @@ blocks/history-timeline/
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `history-timeline.js`: { moveInstrumentation } |
-| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `history-timeline.js`: { decorateButton } |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `history-timeline.js`: { decorateButton } |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `history-timeline.js`: { fromCell } |
 | [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `history-timeline.js`: { buildEditorItems, editorItemHint } |
 | [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `history-timeline.js`: { buildHeading } |
@@ -316,7 +317,7 @@ blocks/history-timeline/
 
 ## Extending the Block
 
-- More card sizes: add `:nth-child()` rules (and change the `8n` cycle) in the `width >= 900px` query of `history-timeline.css`.
+- More card sizes: add `:nth-child()` rules (and change the `8n` cycle) in the `width >= 768px` query of `history-timeline.css`.
 - A new Milestone field: add it to the item model, `MILESTONE_LAYOUT`, `MATCHERS` and `test/items/item-rows.test.mjs`, and raise the `history-timeline-item` entry of `xwalk/max-cells` in `.eslintrc.js`.
 
 ## For Site Administrators
@@ -351,9 +352,10 @@ No personal data, no external requests; links are the authored ones.
 
 ## Known Limitations
 
-- Figma has only a desktop frame: the mobile and tablet layouts are derived from it.
+- The mobile and tablet card sizes come from the Figma mobile (559-52780) and tablet (559-51717) frames; the design export's own HistoryTimeline (380 × 580px cards, 84vw on mobile) isn't followed.
 - In Figma the progress line is a static 149px of 1278px; the block fills it by the scroll position (one milestone's share at the start).
-- Figma shows both buttons in their default state; at the start / end the block shows the site's disabled button state (grey), as the List and Cards scrollers do.
+- Figma shows both buttons in their default state; at the start / end the block shows the site's disabled icon button state (35% opacity), as the List and Cards scrollers do.
+- The design export draws a top border on each card and rounds its image (`--radius-image`); the block keeps the Figma frame's inside stroke around the whole card and square images.
 - Card sizes repeat every eight milestones; they don't adapt to the text length (a card grows only when its text doesn't fit).
 
 ## Related Documentation
@@ -374,5 +376,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change |
 | --- | --- |
+| — | Type aligned with the design's styles (KB-D-087 type follow-up): year and title without tracking, as the design | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | 17 November 2026 | New block from the Figma "Match · History timeline" frame |
 | 17 November 2026 | Start label and End label fields (Figma year row); desktop strip follows the screen height; mobile cards narrow so the next one peeks in |
+| 1 December 2026 | Design system alignment (KB-D-087): mobile-first breakpoints (641 / 1024px), page gutter, `--color-bg-secondary` background, design type levels (closing panel italic), the shared secondary icon buttons |

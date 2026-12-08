@@ -21,7 +21,7 @@ export const BACKGROUND_MOTIONS = ['fade-in', 'reveal', 'wipe-right', 'wipe-left
  * content animation in ms (styles/motion.css --motion-duration; the background animation and the
  * stagger scale with it)
  */
-export const MOTION_SPEEDS = { fast: 500, medium: 1000, slow: 2000 };
+export const MOTION_SPEEDS = { fast: 280, medium: 560, slow: 1120 };
 
 /** Animation Trigger: the block class motion-on-load (On Scroll / Viewport Entry: no class) */
 export const MOTION_TRIGGERS = ['scroll', 'load'];

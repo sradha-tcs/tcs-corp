@@ -4,16 +4,16 @@
   * split (.no-image), Background image (.background), Card (.card); Style options as classes.
   */
   .teaser {
-    /* Figma value with no site token: list dividers */
-    --teaser-divider: #b2b2b2;
+    /* design: list dividers #b2b2b2 */
+    --teaser-divider: var(--color-border-neutral-tertiary);
     --teaser-title-color: var(--color-text-default);
     --teaser-text-color: var(--color-text-secondary);
     --teaser-meta-color: var(--color-text-secondary);
     --teaser-link-color: var(--color-text-default);
     --teaser-stat-color: var(--color-text-brand);
     --teaser-overlay: rgb(12 12 13 / 0%);
-    --teaser-gap: var(--space-1000);
-    --teaser-body-gap: var(--space-800);
+    --teaser-gap: var(--space-600);
+    --teaser-body-gap: var(--space-600);
     --teaser-aligned-content-width: 37.5rem;
 
     display: grid;
@@ -21,10 +21,14 @@
     align-items: center;
   }
 
-  .teaser.theme-dark {
-    --teaser-overlay: rgb(12 12 13 / 80%);
-
-    background-color: var(--color-bg-neutral);
+  /*
+   * a Teaser directly in a full-width section (not in a column, tab or fixed-width section, where
+   * the section gutter applies) keeps its text inside the page gutter, as the design's text
+   * sections; its BG Color still runs edge to edge. :where() keeps the specificity low, so the
+   * layouts' own padding and the Padding Left / Right fields win
+   */
+  :where(main > .section > div) > .teaser {
+    padding-inline: max(0rem, calc(var(--page-gutter) - var(--section-padding-inline, 0rem)));
   }
 
   /* BG Color: only the background colour (the space around the content: the Padding fields) */
@@ -35,19 +39,28 @@
   .teaser.bg-navy {
     --teaser-overlay: rgb(1 22 39 / 80%);
 
-    background-color: rgb(1 22 39);
+    background-color: var(--color-bg-brand-hover);
   }
 
+  /*
+   * Theme Dark (classes_theme, KB-D-103) only switches the text colours below: the background is
+   * BG Color's (teaser.js drops Theme Dark with BG Color Grey).
+   * the dark layouts: light text (design --color-inverse-secondary for the secondary text), the
+   * light brand (design --palette-blue-light) for eyebrow, stats, links and the focus ring (the
+   * brand text colour is too dark on dark, 2.3:1), as the dark sections' theme contract
+   */
   .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) {
-    --teaser-divider: #767676;
+    --teaser-divider: var(--color-border-neutral-secondary);
     --teaser-title-color: var(--color-text-on-neutral);
-    --teaser-text-color: rgb(255 255 255 / 70%);
-    --teaser-meta-color: rgb(255 255 255 / 70%);
+    --teaser-text-color: var(--color-text-inverse-secondary);
+    --teaser-meta-color: var(--color-text-inverse-secondary);
     --teaser-link-color: var(--color-text-on-neutral);
     --teaser-stat-color: var(--brand-300);
     --teaser-eyebrow-color: var(--brand-300);
-
-    /* the brand text colour is too dark on dark (2.3:1) */
+    --color-text-brand: var(--brand-300);
+    --color-focus: var(--brand-300);
+    --link-color: var(--brand-300);
+    --link-hover-color: var(--color-text-on-neutral);
 
     color: var(--color-text-on-neutral);
   }
@@ -85,13 +98,15 @@
     gap: var(--space-200) var(--space-1000);
   }
 
+  /* every 12px text of the Teaser is the global Label style (styles.css --label-*): 12px, weight
+     400, letter-spacing 0.12px, line height 16.8px, at every width */
   .teaser :is(.teaser-date, .teaser-reading-time) {
     margin: 0;
     color: var(--teaser-title-color);
-    font-size: var(--body-font-size-xs);
-    font-weight: var(--font-weight-light);
-    line-height: 1.21;
-    letter-spacing: calc(0.005 * var(--body-font-size-xs));
+    font-size: var(--label-font-size);
+    font-weight: var(--label-weight);
+    line-height: var(--label-line-height);
+    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   }
 
   .teaser .teaser-actions {
@@ -116,7 +131,10 @@
     right: 0;
     margin: var(--space-100) 0 0;
     color: var(--teaser-meta-color);
-    font-size: var(--body-font-size-xs);
+    font-size: var(--label-font-size);
+    font-weight: var(--label-weight);
+    line-height: var(--label-line-height);
+    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
     white-space: nowrap;
   }
 
@@ -144,20 +162,21 @@
     flex-direction: column;
     gap: 0.125rem;
     color: var(--teaser-title-color);
-    font-size: var(--heading-font-size-xs);
-    line-height: 1.375;
+    font-size: var(--label-font-size); /* the global Label style at every width */
+    font-weight: var(--label-weight);
+    line-height: var(--label-line-height);
+    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   }
 
   .teaser :is(.teaser-author-name, .teaser-author-designation) {
     margin: 0;
   }
 
-  .teaser .teaser-author-name {
-    font-weight: var(--font-weight-light);
-  }
-
-  .teaser .teaser-author-designation {
-    font-weight: var(--font-weight-medium);
+  /* Author designation size 14px (authorDesignationSize): 14px / 19.6px at every width (Body) */
+  .teaser.designation-size-14 .teaser-author-designation {
+    font-size: var(--body-font-size-m);
+    line-height: var(--body-line-height);
+    letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
   }
 
   .teaser .teaser-body {
@@ -188,7 +207,7 @@
   .teaser .teaser-animation {
     height: auto;
     aspect-ratio: 10 / 9;
-    border-radius: var(--radius-l);
+    border-radius: var(--radius-image);
     object-fit: cover;
   }
 
@@ -246,28 +265,27 @@
     gap: var(--space-800);
   }
 
+  /* the eyebrow: 14px / 22.4px at every width (Body Small, regular) in the brand colour;
+     Eyebrow Font size 12px (the design's Label) and the styles below win */
   .teaser .teaser-eyebrow {
     flex: 1 0 100%;
     margin: 0;
     color: var(--teaser-eyebrow-color, var(--color-text-brand));
-    font-size: var(--body-font-size-l);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.625;
+    font-size: var(--body-font-size-s);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.4rem; /* 22.4px at every width (Body Small's desktop line height) */
+    letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-s));
   }
 
-  /* Eyebrow style: Label, small uppercase grey (like the tags) */
+  /* Eyebrow style: Label, uppercase grey (like the tags), 14px as every eyebrow */
   .teaser.eyebrow-label .teaser-eyebrow {
     color: var(--teaser-meta-color);
-    font-size: var(--body-font-size-xs);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.57;
-    letter-spacing: calc(0.01 * var(--body-font-size-xs));
     text-transform: uppercase;
   }
 
-  /* Authored eyebrow colors */
+  /* Authored eyebrow colors: Grey, #5A5A5A */
   .teaser.eyebrow-grey .teaser-eyebrow {
-    color: rgb(90 90 90);
+    color: var(--slate-700);
   }
 
   .teaser.eyebrow-white .teaser-eyebrow {
@@ -289,10 +307,10 @@
     align-items: center;
     gap: var(--space-200) var(--space-400);
     color: var(--teaser-meta-color);
-    font-size: var(--body-font-size-xs);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.57;
-    letter-spacing: calc(0.01 * var(--body-font-size-xs));
+    font-size: var(--label-font-size);
+    font-weight: var(--label-weight);
+    line-height: var(--label-line-height);
+    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   }
 
   /* tags: uppercase, separated by a bar (Figma "BANKING | AI NATIVE") */
@@ -303,6 +321,10 @@
     margin: 0;
     padding: 0;
     list-style: none;
+    font-size: var(--label-font-size); /* the global Label style at every width */
+    font-weight: var(--label-weight);
+    line-height: var(--label-line-height);
+    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
     text-transform: uppercase;
   }
 
@@ -319,37 +341,45 @@
     gap: var(--space-400) var(--space-600);
   }
 
-  /* Title Type: the heading level sets the size (H1 64px, H2 48px ... H6 20px on desktop) */
+  /*
+   * Title Type: the heading level sets the title's size, line height, tracking and weight from
+   * the site's heading styles (styles.css tokens), desktop / tablet / mobile: H1 48 / 36 / 32px,
+   * H2 40 / 32 / 28px, H3 28 / 28 / 24px (medium), H4 24 / 22 / 20px, H5 20 / 20 / 18px
+   * (semibold); H6 (no longer offered) as H5. The tablet sizes of H1 and H2 are the Teaser's
+   * own (the tokens give 40 / 36px there). The rule below is H3's
+   */
   .teaser .teaser-title {
-    --teaser-title-size: var(--heading-font-size-xl);
+    --teaser-title-size: var(--heading-font-size-l);
+    --teaser-title-line-height: var(--heading-line-height-l);
+    --teaser-title-tracking: var(--heading-letter-spacing-l);
+    --teaser-title-weight: var(--font-weight-medium);
 
     flex: 1 1 auto;
     margin: 0;
     color: var(--teaser-title-color);
     font-size: var(--teaser-title-size);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
-    letter-spacing: calc(-0.03 * var(--teaser-title-size));
+
+    /* the level's weight (design: Headings 1, 2, 4 regular, 3 medium, 5 semibold) */
+    font-weight: var(--teaser-title-weight);
+    line-height: var(--teaser-title-line-height);
+    letter-spacing: calc(var(--teaser-title-tracking) * var(--teaser-title-size));
   }
 
-  .teaser :is(h4, h5, h6).teaser-title {
-    line-height: 1.3;
-    letter-spacing: calc(-0.015 * var(--teaser-title-size));
-  }
-
-  /* Authored title colors */
+  /* Authored title colors: Dark, #303030 */
   .teaser.title-dark .teaser-title {
-    color: rgb(48 48 48);
+    color: var(--slate-900);
   }
 
   .teaser.title-white .teaser-title {
     color: var(--color-text-on-neutral);
   }
 
+  /* Light blue, #A7C8F1 (design --palette-blue-light) */
   .teaser.title-light-blue .teaser-title {
-    color: rgb(167 200 241);
+    color: var(--brand-300);
   }
 
+  /* Royal blue, #216AC3 */
   .teaser.title-royal-blue .teaser-title {
     color: var(--brand-400);
   }
@@ -359,31 +389,48 @@
     color: var(--slate-100);
   }
 
+  /* H1: Heading 1, 48px from 1024px, 32px on mobile */
   .teaser h1.teaser-title {
-    --teaser-title-size: var(--display-font-size-2);
-  }
-
-  /* H2 (the default Title Type): 48px from 900px, as the dialog says (before: the base 40px of H3) */
-  .teaser h2.teaser-title {
     --teaser-title-size: var(--heading-font-size-xxl);
+    --teaser-title-line-height: var(--heading-line-height-xxl);
+    --teaser-title-tracking: var(--heading-letter-spacing-xxl);
+    --teaser-title-weight: var(--font-weight-regular);
   }
 
-  .teaser h3.teaser-title {
+  /* H2 (the default Title Type): Heading 2, 40px from 1024px, 28px on mobile */
+  .teaser h2.teaser-title {
     --teaser-title-size: var(--heading-font-size-xl);
-
-    letter-spacing: calc(-0.03 * var(--teaser-title-size));
+    --teaser-title-line-height: var(--heading-line-height-xl);
+    --teaser-title-tracking: var(--heading-letter-spacing-xl);
+    --teaser-title-weight: var(--font-weight-regular);
   }
 
+  /* H4: Heading 4, 24px from 1024px, 22px tablet, 20px mobile */
   .teaser h4.teaser-title {
-    --teaser-title-size: var(--heading-font-size-l);
-  }
-
-  .teaser h5.teaser-title {
     --teaser-title-size: var(--heading-font-size-m);
+    --teaser-title-line-height: var(--heading-line-height-m);
+    --teaser-title-tracking: var(--heading-letter-spacing-m);
+    --teaser-title-weight: var(--font-weight-regular);
   }
 
+  /* H5 (and H6, authored before): Heading 5, 20px, 18px on mobile */
+  .teaser h5.teaser-title,
   .teaser h6.teaser-title {
     --teaser-title-size: var(--heading-font-size-s);
+    --teaser-title-line-height: var(--heading-line-height-s);
+    --teaser-title-tracking: var(--heading-letter-spacing-s);
+    --teaser-title-weight: var(--font-weight-semibold);
+  }
+
+  /* tablet (641 to 1023px): the Teaser's H1 36px and H2 32px (the tokens give 40 / 36px) */
+  @media (640px < width < 1024px) {
+    .teaser h1.teaser-title {
+      --teaser-title-size: 2.25rem; /* 36px */
+    }
+
+    .teaser h2.teaser-title {
+      --teaser-title-size: 2rem; /* 32px */
+    }
   }
 
   .teaser .teaser-view-all {
@@ -393,7 +440,7 @@
   .teaser :is(.teaser-description, .teaser-short-description) {
     color: var(--teaser-text-color);
     font-size: var(--body-font-size-m);
-    line-height: 1.39;
+    line-height: var(--body-line-height);
   }
 
   .teaser :is(.teaser-description, .teaser-short-description)>* {
@@ -419,17 +466,21 @@
     gap: var(--space-100);
   }
 
+  /* the stat's title: Body Large, 18px / 25.2px at every width */
   .teaser .teaser-stat-label {
     color: var(--teaser-title-color);
-    font-size: var(--heading-font-size-s);
-    line-height: 1.417;
+    font-size: var(--body-font-size-l); /* 18px / 25.2px at every width (Body Large) */
+    line-height: var(--body-line-height);
+    letter-spacing: normal;
   }
 
+  /* the stat's value: the design's Statistic (44 / 64 / 96px on mobile / tablet / desktop, medium) */
   .teaser .teaser-stat-value {
     margin: 0;
     color: var(--teaser-stat-color);
-    font-size: var(--display-font-size-1);
-    line-height: 1.2;
+    font-size: var(--statistic-font-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--statistic-line-height);
     white-space: nowrap;
   }
 
@@ -494,8 +545,8 @@
     gap: var(--space-2000);
     color: var(--teaser-link-color);
     font-size: var(--heading-font-size-m);
-    line-height: 1.417;
-    letter-spacing: calc(-0.015 * var(--heading-font-size-m));
+    line-height: var(--heading-line-height-m);
+    letter-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
     text-decoration: none;
   }
 
@@ -544,7 +595,7 @@
   }
 
   .teaser.no-image:is(.bg-dark, .bg-dark-green, .bg-navy, .theme-dark) {
-    --teaser-text-color: rgb(255 255 255 / 70%);
+    --teaser-text-color: var(--color-text-inverse-secondary);
   }
 
   /* Buttons on dark backgrounds and images */
@@ -582,15 +633,29 @@
     .button-bg-translucent,
     :hover,
     :focus-visible) {
-    border-color: var(--color-text-on-neutral);
+    border-color: var(--color-border-on-brand);
+    background-color: var(--overlay-button);
     color: var(--color-text-on-neutral);
+  }
+
+  /* the design's outline button over dark backgrounds and media: white on hover and focus */
+  .teaser:where(.bg-dark,
+    .bg-dark-green,
+    .bg-navy,
+    .background,
+    .card) a.button.secondary:not(.button-bg-white,
+    .button-bg-blue,
+    .button-bg-translucent):is(:hover, :focus-visible) {
+    border-color: var(--white-1000);
+    background-color: var(--white-1000);
+    color: var(--black-1000);
   }
 
   /* Authored white CTA background */
   .teaser .teaser-links .button.button-bg-white {
-    border-color: var(--grey-200);
-    background-color: #fff;
-    color: rgb(48 48 48);
+    border-color: var(--color-border-default);
+    background-color: var(--white-1000);
+    color: var(--slate-900);
   }
 
   .teaser:where(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links .button.button-bg-white:is(:hover, :focus-visible),
@@ -602,9 +667,9 @@
 
   /* Authored blue CTA background */
   .teaser .teaser-links .button.button-bg-blue {
-    border-color: rgb(33 106 195);
-    background-color: rgb(33 106 195);
-    color: #fff;
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-text-on-brand);
   }
 
   /* Authored translucent CTA background for dark and image backgrounds */
@@ -623,8 +688,8 @@
 
   /* Authored rectangular CTA shape */
   .teaser .teaser-links .button.button-rectangle {
-    border: var(--border-width-100) solid var(--grey-200);
-    border-radius: 0.3125rem;
+    border: var(--border-width-100) solid var(--color-border-default);
+    border-radius: 0.3125rem; /* design: rectangular CTA 5px */
   }
 
   /* Authored button arrows inherit the button text color */
@@ -669,7 +734,7 @@
   .teaser.no-image :is(.teaser-description, .teaser-short-description) {
     color: var(--teaser-text-color);
     font-size: var(--body-font-size-l);
-    line-height: 1.417;
+    line-height: var(--body-line-height);
   }
 
   .teaser.no-image .teaser-media :is(img, .teaser-animation) {
@@ -702,15 +767,6 @@
     max-width: min(100%, 31.25rem);
   }
 
-  .teaser.image-collage .teaser-title {
-    width: 100%;
-    font-size: var(--teaser-title-size);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
-    letter-spacing: calc(-0.03 * var(--teaser-title-size));
-    text-align: center;
-  }
-
   .teaser.card.text-left .teaser-title {
     max-width: min(100%, 37.5rem);
   }
@@ -731,16 +787,6 @@
     flex: 1;
     justify-content: space-between;
     gap: var(--space-200);
-  }
-
-  .teaser.image-collage .teaser-content {
-    position: relative;
-    z-index: 2;
-    align-items: center;
-    width: min(100%, var(--teaser-aligned-content-width));
-    margin-inline: auto;
-    gap: var(--space-600);
-    text-align: center;
   }
 
   .teaser.card.valign-top .teaser-content {
@@ -797,11 +843,12 @@
     border-radius: 0;
   }
 
+  /* the image edge to edge, the text in the page block padding and gutter (design Hero / Careers) */
   .teaser.background {
     align-items: center;
     justify-content: center;
     min-height: 35rem;
-    padding: var(--space-2000) var(--space-600);
+    padding: var(--page-block-padding) var(--page-gutter);
   }
 
   /* Card: rounded, the header at the top and the links at the bottom (Figma "Media Kit") */
@@ -810,8 +857,8 @@
 
     align-items: stretch;
     min-height: 25rem;
-    border-radius: var(--radius-l);
-    padding: var(--space-600);
+    border-radius: var(--radius-image);
+    padding: var(--space-400);
   }
 
   /*
@@ -914,10 +961,6 @@
     align-items: flex-start;
   }
 
-  .teaser.image-collage .teaser-links {
-    align-items: center;
-  }
-
   .teaser:not(.no-image,
     .teaser-has-media,
     .card,
@@ -1012,373 +1055,24 @@
     order: -1;
   }
 
-  /* Image collage: centered content surrounded by nine animated images */
-  .teaser.image-collage {
-    /* Figma value with no site token: the collage description */
-    --teaser-collage-text-color: #9e9fa3;
-    --teaser-title-color: var(--color-text-on-neutral);
-    --teaser-text-color: var(--teaser-collage-text-color);
-    --teaser-meta-color: rgb(255 255 255 / 70%);
-    --teaser-link-color: var(--color-text-on-neutral);
-    --teaser-eyebrow-color: var(--brand-300);
-    --teaser-aligned-content-width: 37.5rem;
-
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    min-height: 40rem;
-    overflow: hidden;
-    padding-inline: var(--space-800);
-    background-color: var(--black-1000);
-    color: var(--color-text-on-neutral);
-  }
-
-  .teaser.image-collage::before {
-    content: '';
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    background:
-      radial-gradient(circle at center,
-        rgb(255 255 255 / 4%),
-        transparent 55%),
-      var(--black-1000);
-    pointer-events: none;
-  }
-
-  .teaser.image-collage .teaser-intro {
-    align-items: center;
-    width: 100%;
-    padding-block: 0.625rem;
-    gap: var(--space-500);
-  }
-
-  .teaser.image-collage .teaser-heading-row {
-    justify-content: center;
-    width: 100%;
-  }
-
-  .teaser.image-collage :is(.teaser-description, .teaser-short-description) {
-    width: 100%;
-    color: var(--teaser-collage-text-color);
-    font-size: 1.125rem;
-    font-weight: var(--font-weight-regular);
-    line-height: 1.6;
-    letter-spacing: calc(-0.005 * 1.125rem);
-    text-align: center;
-  }
-
-  .teaser.image-collage :is(.teaser-kicker,
-    .teaser-meta,
-    .teaser-tags,
-    .teaser-heading-row,
-    .teaser-author) {
-    justify-content: center;
-  }
-
-  .teaser.image-collage.buttons-inline .teaser-links {
-    flex-flow: row wrap;
-    justify-content: center;
-    gap: var(--space-400);
-  }
-
-  .teaser.image-collage .teaser-links> :is(a, button).button {
-    flex: 0 0 auto;
-    width: auto;
-    min-height: 3rem;
-    padding: 0.75rem 1rem 0.75rem 1.5rem;
-    gap: var(--space-200);
-    border-color: var(--slate-100);
-    border-radius: var(--radius-full);
-    background-color: var(--black-800);
-    color: var(--slate-100);
-    font-size: 1rem;
-    font-weight: var(--font-weight-medium);
-    line-height: 1;
-    letter-spacing: 0.01rem;
-  }
-
-  .teaser.image-collage .teaser-links> :is(a, button).button::after {
-    width: 1.5rem;
-    height: 1.5rem;
-    background-color: currentcolor;
-  }
-
-  .teaser.image-collage .teaser-collage {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .teaser.image-collage .teaser-collage-item {
-    position: absolute;
-    overflow: hidden;
-    border-radius: 1.5rem;
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
-  }
-
-  /* Universal Editor: instrumented collage images remain selectable */
-  .teaser.image-collage .teaser-collage-item[data-aue-resource] {
-    pointer-events: auto;
-  }
-
-  /* Universal Editor: pending collage items appear below the content */
-  .teaser .teaser-collage-editor-items {
-    position: relative;
-    z-index: 3;
-    display: grid;
-    gap: var(--space-200);
-    width: 100%;
-  }
-
-  .teaser.image-collage .teaser-collage-item :is(picture, img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .teaser.image-collage .teaser-collage-item img {
-    object-fit: cover;
-    object-position: center;
-  }
-
-  .teaser.image-collage .teaser-collage-item.image-black-white img {
-    filter: grayscale(1);
-  }
-
-  .teaser.image-collage .teaser-collage-item.image-normal img {
-    filter: none;
-  }
-
-  @keyframes teaser-collage-zig {
-    0%,
-    100% {
-      transform: translate3d(0, -0.5rem, 0);
-    }
-
-    50% {
-      transform: translate3d(0, 0.5rem, 0);
-    }
-  }
-
-  @keyframes teaser-collage-zag {
-    0%,
-    100% {
-      transform: translate3d(0, 0.5rem, 0);
-    }
-
-    50% {
-      transform: translate3d(0, -0.5rem, 0);
-    }
-  }
-
-  .teaser.image-collage .teaser-collage-item:nth-child(odd) {
-    animation: teaser-collage-zig 7s ease-in-out infinite;
-  }
-
-  .teaser.image-collage .teaser-collage-item:nth-child(even) {
-    animation: teaser-collage-zag 8s ease-in-out infinite;
-  }
-
-  .teaser.image-collage .teaser-collage-item:nth-child(2) {
-    animation-delay: -1s;
-  }
-
-  .teaser.image-collage .teaser-collage-item:nth-child(3) {
-    animation-delay: -2.5s;
-  }
-
-  .teaser.image-collage .teaser-collage-item:nth-child(4) {
-    animation-delay: -4s;
-  }
-
-  .teaser.image-collage .teaser-collage-item:nth-child(5) {
-    animation-delay: -1.75s;
-  }
-
-  .teaser.image-collage .teaser-collage-item:nth-child(6) {
-    animation-delay: -3.25s;
-  }
-
-  .teaser.image-collage .teaser-collage-item:nth-child(7) {
-    animation-delay: -5s;
-  }
-
-  .teaser.image-collage .teaser-collage-item:nth-child(8) {
-    animation-delay: -2s;
-  }
-
-  .teaser.image-collage .teaser-collage-item:nth-child(9) {
-    animation-delay: -4.5s;
-  }
-
-  /* ==========================================================================
-   MOBILE (< 600px)
-   ========================================================================== */
-
-@media (width < 640px) {
-  .teaser {
-    --teaser-gap: var(--space-600);
-    --teaser-body-gap: var(--space-600);
-  }
-
+/* mobile: a fixed-width Teaser's text takes the full width */
+@media (width <= 640px) {
   .teaser.teaser-fixed-width .teaser-content {
     width: 100%;
     max-width: 100%;
   }
-
-  .teaser.background {
-    min-height: 35rem;
-    padding: var(--space-1000) var(--space-400);
-  }
-
-  .teaser.card {
-    min-height: 25rem;
-    padding: var(--space-400);
-  }
-
-  .teaser.no-image .teaser-content {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .teaser.image-collage {
-    min-height: 64rem;
-    padding-inline: var(--space-400);
-  }
-
-  .teaser.image-collage .teaser-content {
-    width: 100%;
-    max-width: 37.5rem;
-    gap: var(--space-600);
-  }
-
-  .teaser.image-collage .teaser-intro {
-    width: 100%;
-    padding-block: 0.625rem;
-    gap: var(--space-500);
-  }
-
-  .teaser.image-collage .teaser-title {
-    width: 100%;
-    font-size: var(--teaser-title-size);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
-    letter-spacing: calc(-0.03 * var(--teaser-title-size));
-    text-align: center;
-  }
-
-  .teaser.image-collage :is(.teaser-description, .teaser-short-description) {
-    width: 100%;
-    font-size: 1.125rem;
-    font-weight: var(--font-weight-regular);
-    line-height: 1.6;
-    letter-spacing: calc(-0.005 * 1.125rem);
-    text-align: center;
-  }
-
-  .teaser.image-collage .teaser-collage {
-    top: 0;
-    bottom: auto;
-    left: 50%;
-    width: 64rem;
-    min-width: 64rem;
-    height: 64rem;
-    transform: translateX(-50%);
-  }
-
-  .teaser.image-collage .teaser-collage-item {
-    display: block;
-    border-radius: 1.5rem;
-  }
-
-  .teaser.image-collage.buttons-inline .teaser-links {
-    flex-flow: row wrap;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    gap: var(--space-400);
-  }
-
-  .teaser.image-collage .teaser-links > :is(a, button).button {
-    flex: 1 0 100%;
-    width: 100%;
-    min-height: 3.125rem;
-    padding: 0.75rem 0.75rem 0.75rem 1rem;
-    gap: var(--space-200);
-    font-size: 0.75rem;
-    letter-spacing: calc(0.01 * 0.75rem);
-  }
-
-  .teaser.image-collage .teaser-links > :is(a, button).button::after {
-    flex: 0 0 1.5rem;
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  /* collage positioning */
-
-  .teaser.image-collage .teaser-collage-item-1 {
-    inset: -31.25% 17.43% 79.79% 52.15%;
-    opacity: 1;
-  }
-
-  .teaser.image-collage .teaser-collage-item-2 {
-    inset: -5.57% -23.06% 54.1% 92.64%;
-    opacity: 0.7;
-  }
-
-  .teaser.image-collage .teaser-collage-item-3 {
-    inset: 60.94% 84.58% 16.11% -16.11%;
-    opacity: 0.6;
-  }
-
-  .teaser.image-collage .teaser-collage-item-4 {
-    inset: 73.05% 53.54% -27.05% 18.89%;
-    opacity: 1;
-  }
-
-  .teaser.image-collage .teaser-collage-item-5 {
-    inset: -14.26% 53.4% 74.61% 22.01%;
-    opacity: 0.4;
-  }
-
-  .teaser.image-collage .teaser-collage-item-6 {
-    inset: 50% -23.06% 16.11% 88.06%;
-    opacity: 0.5;
-  }
-
-  .teaser.image-collage .teaser-collage-item-7 {
-    inset: 14.16% 82.15% 50% -11.88%;
-    opacity: 1;
-  }
-
-  .teaser.image-collage .teaser-collage-item-8 {
-    inset: 80.08% 33.33% -5.66% 49.93%;
-    opacity: 1;
-  }
-
-  .teaser.image-collage .teaser-collage-item-9 {
-    top: 69.71%;
-    right: 16.2479%;
-    bottom: 18.88%;
-    width: 13.7375%;
-    opacity: 1;
-  }
 }
 
-
 /* ==========================================================================
-   TABLET AND ABOVE (>= 600px)
+   TABLET AND ABOVE (> 640px)
    ========================================================================== */
 
-@media (width >= 640px) {
+@media (width > 640px) {
+  .teaser {
+    --teaser-gap: var(--space-1000);
+    --teaser-body-gap: var(--space-800);
+  }
+
   .teaser.teaser-has-media:not(.image-top, .image-bottom) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1394,144 +1088,14 @@
   .teaser.teaser-fixed-width .teaser-content {
     width: min(100%, 51.5rem);
   }
-}
 
-
-/* ==========================================================================
-   TABLET ONLY (600px - 1199px)
-   ========================================================================== */
-
-@media (641px <= width < 1024px) {
-  .teaser.image-collage {
-    min-height: 64rem;
-    padding-inline: var(--space-800);
-  }
-
-  .teaser.image-collage .teaser-content {
-    width: 100%;
-    max-width: 37.5rem;
-    gap: var(--space-600);
-  }
-
-  .teaser.image-collage .teaser-intro {
-    width: 100%;
-    padding-block: 0.625rem;
-    gap: var(--space-500);
-  }
-
-  .teaser.image-collage .teaser-title {
-    width: 100%;
-    font-size: var(--teaser-title-size);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
-    letter-spacing: calc(-0.03 * var(--teaser-title-size));
-    text-align: center;
-  }
-
-  .teaser.image-collage :is(.teaser-description, .teaser-short-description) {
-    width: 100%;
-    font-size: 1.125rem;
-    font-weight: var(--font-weight-regular);
-    line-height: 1.6;
-    letter-spacing: calc(-0.005 * 1.125rem);
-    text-align: center;
-  }
-
-  .teaser.image-collage .teaser-collage {
-    top: 0;
-    bottom: auto;
-    left: 50%;
-    width: 64rem;
-    min-width: 64rem;
-    height: 64rem;
-    transform: translateX(-50%);
-  }
-
-  .teaser.image-collage .teaser-collage-item {
-    display: block;
-    border-radius: 1.5rem;
-  }
-
-  .teaser.image-collage.buttons-inline .teaser-links {
-    flex-flow: row wrap;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    gap: var(--space-400);
-  }
-
-  .teaser.image-collage .teaser-links > :is(a, button).button {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
-    min-height: 3.125rem;
-    padding: 0.75rem 0.75rem 0.75rem 1rem;
-    gap: var(--space-200);
-    font-size: 0.75rem;
-    letter-spacing: calc(0.01 * 0.75rem);
-    white-space: nowrap;
-  }
-
-  .teaser.image-collage .teaser-links > :is(a, button).button::after {
-    flex: 0 0 1.5rem;
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  /* keep collage item positions exactly same as existing <900px block */
-
-  .teaser.image-collage .teaser-collage-item-1 {
-    inset: -31.25% 17.43% 79.79% 52.15%;
-    opacity: 1;
-  }
-
-  .teaser.image-collage .teaser-collage-item-2 {
-    inset: -5.57% -23.06% 54.1% 92.64%;
-    opacity: 0.7;
-  }
-
-  .teaser.image-collage .teaser-collage-item-3 {
-    inset: 60.94% 84.58% 16.11% -16.11%;
-    opacity: 0.6;
-  }
-
-  .teaser.image-collage .teaser-collage-item-4 {
-    inset: 73.05% 53.54% -27.05% 18.89%;
-    opacity: 1;
-  }
-
-  .teaser.image-collage .teaser-collage-item-5 {
-    inset: -14.26% 53.4% 74.61% 22.01%;
-    opacity: 0.4;
-  }
-
-  .teaser.image-collage .teaser-collage-item-6 {
-    inset: 50% -23.06% 16.11% 88.06%;
-    opacity: 0.5;
-  }
-
-  .teaser.image-collage .teaser-collage-item-7 {
-    inset: 14.16% 82.15% 50% -11.88%;
-    opacity: 1;
-  }
-
-  .teaser.image-collage .teaser-collage-item-8 {
-    inset: 80.08% 33.33% -5.66% 49.93%;
-    opacity: 1;
-  }
-
-  .teaser.image-collage .teaser-collage-item-9 {
-    top: 69.71%;
-    right: 16.2479%;
-    bottom: 18.88%;
-    width: 13.7375%;
-    opacity: 1;
+  .teaser.card {
+    padding: var(--space-600);
   }
 }
 
-
 /* ==========================================================================
-   LAPTOP / DESKTOP (>= 1200px)
+   LAPTOP / DESKTOP (>= 1024px)
    ========================================================================== */
 
 @media (width >= 1024px) {
@@ -1542,14 +1106,6 @@
 
   .teaser.spacing-header {
     padding-top: var(--space-5000);
-  }
-
-  .teaser .teaser-eyebrow {
-    font-size: var(--body-font-size-s);
-  }
-
-  .teaser .teaser-stat-value {
-    font-size: 6rem;
   }
 
   .teaser.no-image {
@@ -1589,96 +1145,17 @@
 
   .teaser.background {
     min-height: 48.75rem;
-    padding: var(--space-3000) var(--space-2000);
   }
 
   .teaser.card {
     min-height: 40.625rem;
     padding: var(--space-1000);
   }
-
-    /* Image collage: 1440 × 1024 Figma reference */
-    .teaser.image-collage {
-      min-height: 64rem;
-      padding-inline: var(--space-800);
-    }
-
-    /* Restore images hidden by the narrow-screen treatment */
-    .teaser.image-collage .teaser-collage-item {
-      display: block;
-      border-radius: 1.5rem;
-    }
-
-    /* Photo 01: approximately 438 × 527px */
-    .teaser.image-collage .teaser-collage-item-1 {
-      inset: -31.25% 17.43% 79.79% 52.15%;
-      opacity: 1;
-    }
-
-    /* Photo 02: approximately 438 × 527px */
-    .teaser.image-collage .teaser-collage-item-2 {
-      inset: -5.57% -23.06% 54.1% 92.64%;
-      opacity: 0.7;
-    }
-
-    /* Photo 03: approximately 454 × 235px */
-    .teaser.image-collage .teaser-collage-item-3 {
-      inset: 60.94% 84.58% 16.11% -16.11%;
-      opacity: 0.6;
-    }
-
-    /* Photo 04: approximately 397 × 553px */
-    .teaser.image-collage .teaser-collage-item-4 {
-      inset: 73.05% 53.54% -27.05% 18.89%;
-      opacity: 1;
-    }
-
-    /* Photo 05: approximately 354 × 406px */
-    .teaser.image-collage .teaser-collage-item-5 {
-      inset: -14.26% 53.4% 74.61% 22.01%;
-      opacity: 0.4;
-    }
-
-    /* Photo 06: approximately 504 × 347px */
-    .teaser.image-collage .teaser-collage-item-6 {
-      inset: 50% -23.06% 16.11% 88.06%;
-      opacity: 0.5;
-    }
-
-    /* Photo 07: approximately 428 × 367px */
-    .teaser.image-collage .teaser-collage-item-7 {
-      inset: 14.16% 82.15% 50% -11.88%;
-      opacity: 1;
-    }
-
-    /* Photo 08: approximately 241 × 262px */
-    .teaser.image-collage .teaser-collage-item-8 {
-      inset: 80.08% 33.33% -5.66% 49.93%;
-      opacity: 1;
-    }
-
-    /* Photo 09: approximately 198 × 117px */
-    .teaser.image-collage .teaser-collage-item-9 {
-      top: 69.71%;
-      right: 16.2479%;
-      bottom: 18.88%;
-      width: 13.7375%;
-      opacity: 1;
-    }
 }
-
-
-  @media (prefers-reduced-motion: reduce) {
-    .teaser.image-collage .teaser-collage-item {
-      animation: none;
-      transform: none;
-      will-change: auto;
-    }
-  }
 
   /*
    * Description Color (descriptionColor): Black or White whatever the layout and BG Color; last
-   * in the file, so it wins over the layouts' own description colours (Image collage too)
+   * in the file, so it wins over the layouts' own description colours
    */
   .teaser.description-black :is(.teaser-description, .teaser-short-description) {
     color: var(--black-1000);
@@ -1689,338 +1166,84 @@
   }
 
   /*
-   * Title Type (Mobile) below 600px and Title Type (Tablet) from 600 to 1199px: the title's size
-   * there (teaser.js title-mobile-h1 ... title-tablet-h6; H1 40, H2 32, H3 28, H4 24, H5 18, H6 16px);
-   * from 1200px the Title Type (Desktop) sizes above (64, 48, 40, 28, 24, 20px)
+   * Description size (teaser.js OPTIONS descriptionsize): the site type scale (styles.css tokens:
+   * size, line height and tracking of the style), so the size follows the breakpoints as the
+   * headings do; last in the file, so the chosen option wins over every layout's own; Layout
+   * default keeps it. 2.25rem and 2rem (no longer offered, KB-D-103) take Heading 2, 0.875rem Body
    */
-  @media (width < 640px) {
-    .teaser.title-mobile-h1 .teaser-content .teaser-title {
-      --teaser-title-size: 2.5rem;
-    }
-
-    .teaser.title-mobile-h2 .teaser-content .teaser-title {
-      --teaser-title-size: 2rem;
-    }
-
-    .teaser.title-mobile-h3 .teaser-content .teaser-title {
-      --teaser-title-size: 1.75rem;
-    }
-
-    .teaser.title-mobile-h4 .teaser-content .teaser-title {
-      --teaser-title-size: 1.5rem;
-    }
-
-    .teaser.title-mobile-h5 .teaser-content .teaser-title {
-      --teaser-title-size: 1.125rem;
-    }
-
-    .teaser.title-mobile-h6 .teaser-content .teaser-title {
-      --teaser-title-size: 1rem;
-    }
-  }
-
-  @media (641px <= width < 1024px) {
-    .teaser.title-tablet-h1 .teaser-content .teaser-title {
-      --teaser-title-size: 2.5rem;
-    }
-
-    .teaser.title-tablet-h2 .teaser-content .teaser-title {
-      --teaser-title-size: 2rem;
-    }
-
-    .teaser.title-tablet-h3 .teaser-content .teaser-title {
-      --teaser-title-size: 1.75rem;
-    }
-
-    .teaser.title-tablet-h4 .teaser-content .teaser-title {
-      --teaser-title-size: 1.5rem;
-    }
-
-    .teaser.title-tablet-h5 .teaser-content .teaser-title {
-      --teaser-title-size: 1.125rem;
-    }
-
-    .teaser.title-tablet-h6 .teaser-content .teaser-title {
-      --teaser-title-size: 1rem;
-    }
-  }
-
-  /*
-   * Title weight, Description size and Description weight (teaser.js OPTIONS: title-light ...
-   * title-bold, text-normal / text-regular / text-large and description-4rem ...
-   * description-1-25rem, description-light ... description-bold): last in the file, so the
-   * chosen option wins over every layout's own (Image collage too); Layout default keeps it.
-   * The sizes are the same at every width.
-   */
-  .teaser.title-light .teaser-content .teaser-title {
-    font-weight: var(--font-weight-light);
-  }
-
-  .teaser.title-regular .teaser-content .teaser-title {
-    font-weight: var(--font-weight-regular);
-  }
-
-  .teaser.title-medium .teaser-content .teaser-title {
-    font-weight: var(--font-weight-medium);
-  }
-
-  .teaser.title-semibold .teaser-content .teaser-title {
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .teaser.title-bold .teaser-content .teaser-title {
-    font-weight: var(--font-weight-bold);
-  }
-
   .teaser.description-4rem :is(.teaser-description, .teaser-short-description) {
-    font-size: 4rem;
-    line-height: 1.2;
+    font-size: var(--display-font-size-2);
+    line-height: var(--display-line-height);
+    letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
   }
 
   .teaser.description-3rem :is(.teaser-description, .teaser-short-description) {
-    font-size: 3rem;
-    line-height: 1.2;
+    font-size: var(--heading-font-size-xxl);
+    line-height: var(--heading-line-height-xxl);
+    letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
   }
 
-  .teaser.description-2-5rem :is(.teaser-description, .teaser-short-description) {
-    font-size: 2.5rem;
-    line-height: 1.2;
-  }
-
-  .teaser.description-2-25rem :is(.teaser-description, .teaser-short-description) {
-    font-size: 2.25rem;
-    line-height: 1.2;
-  }
-
-  .teaser.description-2rem :is(.teaser-description, .teaser-short-description) {
-    font-size: 2rem;
-    line-height: 1.25;
+  .teaser:is(.description-2-5rem, .description-2-25rem, .description-2rem) :is(.teaser-description, .teaser-short-description) {
+    font-size: var(--heading-font-size-xl);
+    line-height: var(--heading-line-height-xl);
+    letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
   }
 
   .teaser.description-1-75rem :is(.teaser-description, .teaser-short-description) {
-    font-size: 1.75rem;
-    line-height: 1.25;
+    font-size: var(--heading-font-size-l);
+    line-height: var(--heading-line-height-l);
+    letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
+  }
+
+  .teaser.description-1-25rem :is(.teaser-description, .teaser-short-description) {
+    font-size: var(--heading-font-size-s);
+    line-height: var(--heading-line-height-s);
+    letter-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
+  }
+
+  .teaser.text-normal :is(.teaser-description, .teaser-short-description) {
+    font-size: var(--heading-font-size-xs);
+    line-height: var(--heading-line-height-xs);
+    letter-spacing: calc(var(--heading-letter-spacing-xs) * var(--heading-font-size-xs));
   }
 
   .teaser.text-large :is(.teaser-description, .teaser-short-description) {
     font-size: var(--body-font-size-l);
-    line-height: 1.417;
+    line-height: var(--body-line-height);
   }
 
-  .teaser.description-1-25rem :is(.teaser-description, .teaser-short-description) {
-    font-size: 1.25rem;
-    line-height: 1.5;
-  }
-
-  .teaser.text-regular :is(.teaser-description, .teaser-short-description) {
+  .teaser:is(.text-regular, .description-0-875rem) :is(.teaser-description, .teaser-short-description) {
     font-size: var(--body-font-size-m);
-    line-height: 1.61;
+    line-height: var(--body-line-height);
+    letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
   }
 
-  .teaser.text-normal :is(.teaser-description, .teaser-short-description) {
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-
-  .teaser.description-0-875rem :is(.teaser-description, .teaser-short-description) {
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-
-  .teaser.description-light :is(.teaser-description, .teaser-short-description) {
-    font-weight: var(--font-weight-light);
-  }
-
-  .teaser.description-regular :is(.teaser-description, .teaser-short-description) {
-    font-weight: var(--font-weight-regular);
-  }
-
-  .teaser.description-medium :is(.teaser-description, .teaser-short-description) {
-    font-weight: var(--font-weight-medium);
-  }
-
-  .teaser.description-semibold :is(.teaser-description, .teaser-short-description) {
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .teaser.description-bold :is(.teaser-description, .teaser-short-description) {
-    font-weight: var(--font-weight-bold);
+  /* a description authored as headings (h1 to h6 in its rich text) takes the chosen size too */
+  .teaser:is(.text-normal, .text-regular, .text-large, .description-0-875rem, .description-4rem, .description-3rem, .description-2-5rem, .description-2-25rem, .description-2rem, .description-1-75rem, .description-1-25rem) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
   }
 
   /*
-   * A description authored as headings (h1 to h6 in its rich text: styles/styles.css gives them
-   * their own size, weight and spacing) takes the chosen Description size and weight too
+   * Title Type 2.25rem and 3.125rem (Teasers authored before, no longer offered, KB-D-103): the
+   * nearest size of the type scale, Heading 2 and Heading 1, at every width
    */
-  @media (width >= 1024px) {
-    .teaser:is(.text-normal, .text-regular, .text-large, .description-0-875rem, .description-4rem, .description-3rem, .description-2-5rem, .description-2-25rem, .description-2rem, .description-1-75rem, .description-1-25rem) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
-      font-size: inherit;
-      line-height: inherit;
-      letter-spacing: inherit;
-    }
+  .teaser.title-2-25rem .teaser-content .teaser-title {
+    --teaser-title-size: var(--heading-font-size-xl);
+    --teaser-title-line-height: var(--heading-line-height-xl);
+    --teaser-title-tracking: var(--heading-letter-spacing-xl);
   }
 
-  .teaser:is(.description-light, .description-regular, .description-medium, .description-semibold, .description-bold) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
-    font-weight: inherit;
-  }
-
-  /*
-   * Description size (Tablet) from 600 to 1199px and (Mobile) below 600px (teaser.js
-   * description-tablet-* / description-mobile-*: the Description size (Desktop)'s unless set):
-   * after the Description size (Desktop) rules above, so they win on those widths; a description
-   * authored as headings takes the size too
-   */
-  @media (641px <= width < 1024px) {
-    .teaser.description-tablet-4rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 4rem;
-      line-height: 1.2;
-    }
-
-    .teaser.description-tablet-3rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 3rem;
-      line-height: 1.2;
-    }
-
-    .teaser.description-tablet-2-5rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 2.5rem;
-      line-height: 1.2;
-    }
-
-    .teaser.description-tablet-2-25rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 2.25rem;
-      line-height: 1.2;
-    }
-
-    .teaser.description-tablet-2rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 2rem;
-      line-height: 1.25;
-    }
-
-    .teaser.description-tablet-1-75rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 1.75rem;
-      line-height: 1.25;
-    }
-
-    .teaser.description-tablet-text-large :is(.teaser-description, .teaser-short-description) {
-      font-size: var(--body-font-size-l);
-      line-height: 1.417;
-    }
-
-    .teaser.description-tablet-1-25rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 1.25rem;
-      line-height: 1.5;
-    }
-
-    .teaser.description-tablet-text-regular :is(.teaser-description, .teaser-short-description) {
-      font-size: var(--body-font-size-m);
-      line-height: 1.61;
-    }
-
-    .teaser.description-tablet-text-normal :is(.teaser-description, .teaser-short-description) {
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    .teaser.description-tablet-0-875rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 0.875rem;
-      line-height: 1.6;
-    }
-
-    .teaser:is(.description-tablet-0-875rem, .description-tablet-4rem, .description-tablet-3rem, .description-tablet-2-5rem, .description-tablet-2-25rem, .description-tablet-2rem, .description-tablet-1-75rem, .description-tablet-text-large, .description-tablet-1-25rem, .description-tablet-text-regular, .description-tablet-text-normal) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
-      font-size: inherit;
-      line-height: inherit;
-      letter-spacing: inherit;
-    }
-  }
-
-  @media (width < 640px) {
-    .teaser.description-mobile-4rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 4rem;
-      line-height: 1.2;
-    }
-
-    .teaser.description-mobile-3rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 3rem;
-      line-height: 1.2;
-    }
-
-    .teaser.description-mobile-2-5rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 2.5rem;
-      line-height: 1.2;
-    }
-
-    .teaser.description-mobile-2-25rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 2.25rem;
-      line-height: 1.2;
-    }
-
-    .teaser.description-mobile-2rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 2rem;
-      line-height: 1.25;
-    }
-
-    .teaser.description-mobile-1-75rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 1.75rem;
-      line-height: 1.25;
-    }
-
-    .teaser.description-mobile-text-large :is(.teaser-description, .teaser-short-description) {
-      font-size: var(--body-font-size-l);
-      line-height: 1.417;
-    }
-
-    .teaser.description-mobile-1-25rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 1.25rem;
-      line-height: 1.5;
-    }
-
-    .teaser.description-mobile-text-regular :is(.teaser-description, .teaser-short-description) {
-      font-size: var(--body-font-size-m);
-      line-height: 1.61;
-    }
-
-    .teaser.description-mobile-text-normal :is(.teaser-description, .teaser-short-description) {
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    .teaser.description-mobile-0-875rem :is(.teaser-description, .teaser-short-description) {
-      font-size: 0.875rem;
-      line-height: 1.6;
-    }
-
-    .teaser:is(.description-mobile-0-875rem, .description-mobile-4rem, .description-mobile-3rem, .description-mobile-2-5rem, .description-mobile-2-25rem, .description-mobile-2rem, .description-mobile-1-75rem, .description-mobile-text-large, .description-mobile-1-25rem, .description-mobile-text-regular, .description-mobile-text-normal) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
-      font-size: inherit;
-      line-height: inherit;
-      letter-spacing: inherit;
-    }
-  }
-
-  /*
-   * Title Type 2.25rem (36px), a size without a heading level (teaser.js title-2-25rem: the title
-   * stays the authored heading, else an H2): from 1200px; Title Type (Tablet) / (Mobile)
-   * 2.25rem (title-tablet-2-25rem, title-mobile-2-25rem) on those widths
-   */
-  @media (width >= 1024px) {
-    .teaser.title-2-25rem .teaser-content .teaser-title {
-      --teaser-title-size: 2.25rem;
-    }
-  }
-
-  @media (641px <= width < 1024px) {
-    .teaser.title-tablet-2-25rem .teaser-content .teaser-title {
-      --teaser-title-size: 2.25rem;
-    }
-  }
-
-  @media (width < 640px) {
-    .teaser.title-mobile-2-25rem .teaser-content .teaser-title {
-      --teaser-title-size: 2.25rem;
-    }
+  .teaser.title-3-125rem .teaser-content .teaser-title {
+    --teaser-title-size: var(--heading-font-size-xxl);
+    --teaser-title-line-height: var(--heading-line-height-xxl);
+    --teaser-title-tracking: var(--heading-letter-spacing-xxl);
   }
 
   /* Column gap 1.5rem (24px, Additional tab cg-24): between the image and the text, every width */
   .teaser.cg-24 {
-    --teaser-gap: 1.5rem;
+    --teaser-gap: var(--space-600);
   }
 
   /*
@@ -2033,12 +1256,11 @@
 
   /*
    * Primary / Secondary CTA Label Font 0.875rem (14px) and Label Color Soft Gray (#F3F3F3), on
-   * that CTA whatever its Link Style: last in the file, so they win over the layouts' own (Image
-   * collage too) and, for the colour, over dark sections; hover and focus keep the button's
+   * that CTA whatever its Link Style: last in the file, so they win over the layouts' own and, for the colour, over dark sections; hover and focus keep the button's
    */
   .teaser .teaser-links a.button.teaser-cta-font-14 {
-    font-size: var(--label-font-size);
-    letter-spacing: calc(0.01 * var(--label-font-size));
+    font-size: var(--body-font-size-s);
+    letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-s));
   }
 
   .teaser .teaser-links a.button.teaser-cta-label-soft-gray:not(:hover, :focus-visible),
@@ -2047,212 +1269,16 @@
   }
 
   /*
-   * Eyebrow Font size (Desktop) 0.75rem (12px) and 0.875rem (14px) (eyebrowFontSize, from 1200px;
-   * also below unless Eyebrow Font size (Tablet) / (Mobile) say otherwise): last in the file, so
-   * it wins over the Eyebrow Style's size; Default keeps it. The Label style's letter-spacing
-   * follows the size
+   * Eyebrow Font size (eyebrowFontSize), the same at every width: 0.75rem (12px), the design's
+   * Label (size, line height and tracking); without it the eyebrow is 14px (content saved with the
+   * former 14px option, eyebrow-size-14, looks the same)
    */
   .teaser.eyebrow-size-12 .teaser-eyebrow {
-    font-size: 0.75rem;
-  }
-
-  .teaser.eyebrow-size-14 .teaser-eyebrow {
     font-size: var(--label-font-size);
+    font-weight: var(--label-weight);
+    line-height: var(--label-line-height);
+    letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   }
-
-  .teaser.eyebrow-label.eyebrow-size-12 .teaser-eyebrow {
-    letter-spacing: calc(0.01 * 0.75rem);
-  }
-
-  .teaser.eyebrow-label.eyebrow-size-14 .teaser-eyebrow {
-    letter-spacing: calc(0.01 * var(--label-font-size));
-  }
-
-  /*
-   * Eyebrow Font size (Tablet) from 600 to 1199px and (Mobile) below 600px (teaser.js
-   * eyebrow-tablet-size-* / eyebrow-mobile-size-*: the Desktop size unless set): after the Desktop
-   * rules, so they win on those widths
-   */
-  @media (641px <= width < 1024px) {
-    .teaser.eyebrow-tablet-size-12 .teaser-eyebrow {
-      font-size: 0.75rem;
-    }
-
-    .teaser.eyebrow-tablet-size-14 .teaser-eyebrow {
-      font-size: var(--label-font-size);
-    }
-
-    .teaser.eyebrow-label.eyebrow-tablet-size-12 .teaser-eyebrow {
-      letter-spacing: calc(0.01 * 0.75rem);
-    }
-
-    .teaser.eyebrow-label.eyebrow-tablet-size-14 .teaser-eyebrow {
-      letter-spacing: calc(0.01 * var(--label-font-size));
-    }
-  }
-
-  @media (width < 640px) {
-    .teaser.eyebrow-mobile-size-12 .teaser-eyebrow {
-      font-size: 0.75rem;
-    }
-
-    .teaser.eyebrow-mobile-size-14 .teaser-eyebrow {
-      font-size: var(--label-font-size);
-    }
-
-    .teaser.eyebrow-label.eyebrow-mobile-size-12 .teaser-eyebrow {
-      letter-spacing: calc(0.01 * 0.75rem);
-    }
-
-    .teaser.eyebrow-label.eyebrow-mobile-size-14 .teaser-eyebrow {
-      letter-spacing: calc(0.01 * var(--label-font-size));
-    }
-  }
-
-  /*
-   * Title Type 3.125rem (50px), a size without a heading level (teaser.js title-3-125rem: the
-   * title stays the authored heading, else an H2): from 1200px; Tablet / Mobile on those widths
-   */
-  @media (width >= 1024px) {
-    .teaser.title-3-125rem .teaser-content .teaser-title {
-      --teaser-title-size: 3.125rem;
-    }
-  }
-
-  @media (641px <= width < 1024px) {
-    .teaser.title-tablet-3-125rem .teaser-content .teaser-title {
-      --teaser-title-size: 3.125rem;
-    }
-  }
-
-  @media (width < 640px) {
-    .teaser.title-mobile-3-125rem .teaser-content .teaser-title {
-      --teaser-title-size: 3.125rem;
-    }
-  }
-
-  /*
-   * Title weight (Tablet) from 600 to 1199px and (Mobile) below 600px (teaser.js
-   * title-weight-tablet-* / title-weight-mobile-*: the Desktop weight unless set), after the
-   * Title weight (Desktop) rules above, so they win on those widths
-   */
-  @media (641px <= width < 1024px) {
-    .teaser.title-weight-tablet-light .teaser-content .teaser-title {
-      font-weight: var(--font-weight-light);
-    }
-
-    .teaser.title-weight-tablet-regular .teaser-content .teaser-title {
-      font-weight: var(--font-weight-regular);
-    }
-
-    .teaser.title-weight-tablet-medium .teaser-content .teaser-title {
-      font-weight: var(--font-weight-medium);
-    }
-
-    .teaser.title-weight-tablet-semibold .teaser-content .teaser-title {
-      font-weight: var(--font-weight-semibold);
-    }
-
-    .teaser.title-weight-tablet-bold .teaser-content .teaser-title {
-      font-weight: var(--font-weight-bold);
-    }
-  }
-
-  @media (width < 640px) {
-    .teaser.title-weight-mobile-light .teaser-content .teaser-title {
-      font-weight: var(--font-weight-light);
-    }
-
-    .teaser.title-weight-mobile-regular .teaser-content .teaser-title {
-      font-weight: var(--font-weight-regular);
-    }
-
-    .teaser.title-weight-mobile-medium .teaser-content .teaser-title {
-      font-weight: var(--font-weight-medium);
-    }
-
-    .teaser.title-weight-mobile-semibold .teaser-content .teaser-title {
-      font-weight: var(--font-weight-semibold);
-    }
-
-    .teaser.title-weight-mobile-bold .teaser-content .teaser-title {
-      font-weight: var(--font-weight-bold);
-    }
-  }
-
-  /*
-   * CTA Label Font weight (Desktop / Tablet / Mobile): the weight of the CTA labels (buttons and
-   * Text links in the links row), at every width from the Desktop one, Tablet / Mobile on their
-   * widths; last in the file, so it wins over the layouts' own (Image collage too).
-   * no-descending-specificity is off here: the earlier, more specific a.button rules (e.g. the
-   * spacing above the buttons without a description) set other properties, not font-weight
-   */
-  /* stylelint-disable no-descending-specificity */
-  .teaser.cta-weight-light .teaser-links a.button {
-    font-weight: var(--font-weight-light);
-  }
-
-  .teaser.cta-weight-regular .teaser-links a.button {
-    font-weight: var(--font-weight-regular);
-  }
-
-  .teaser.cta-weight-medium .teaser-links a.button {
-    font-weight: var(--font-weight-medium);
-  }
-
-  .teaser.cta-weight-semibold .teaser-links a.button {
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .teaser.cta-weight-bold .teaser-links a.button {
-    font-weight: var(--font-weight-bold);
-  }
-
-  @media (641px <= width < 1024px) {
-    .teaser.cta-weight-tablet-light .teaser-links a.button {
-      font-weight: var(--font-weight-light);
-    }
-
-    .teaser.cta-weight-tablet-regular .teaser-links a.button {
-      font-weight: var(--font-weight-regular);
-    }
-
-    .teaser.cta-weight-tablet-medium .teaser-links a.button {
-      font-weight: var(--font-weight-medium);
-    }
-
-    .teaser.cta-weight-tablet-semibold .teaser-links a.button {
-      font-weight: var(--font-weight-semibold);
-    }
-
-    .teaser.cta-weight-tablet-bold .teaser-links a.button {
-      font-weight: var(--font-weight-bold);
-    }
-  }
-
-  @media (width < 640px) {
-    .teaser.cta-weight-mobile-light .teaser-links a.button {
-      font-weight: var(--font-weight-light);
-    }
-
-    .teaser.cta-weight-mobile-regular .teaser-links a.button {
-      font-weight: var(--font-weight-regular);
-    }
-
-    .teaser.cta-weight-mobile-medium .teaser-links a.button {
-      font-weight: var(--font-weight-medium);
-    }
-
-    .teaser.cta-weight-mobile-semibold .teaser-links a.button {
-      font-weight: var(--font-weight-semibold);
-    }
-
-    .teaser.cta-weight-mobile-bold .teaser-links a.button {
-      font-weight: var(--font-weight-bold);
-    }
-  }
-
-  /* stylelint-enable no-descending-specificity */
 
   /*
    * Primary / Secondary CTA Border color Very Light Gray (#F3F3F3, teaser-cta-border-light-gray):
@@ -2265,4 +1291,20 @@
   .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible),
   main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .teaser:not(.bg-grey) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible) {
     border-color: var(--color-border-on-neutral);
+  }
+
+  /*
+   * Outline (pill) CTAs on the Teaser's dark layouts (BG Color Dark / Dark green / Navy, Background
+   * image, Card, Theme Dark): white border and text, white with dark text on hover and focus, as
+   * the outline in the dark sections (styles/styles.css)
+   */
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.outline {
+    border-color: var(--white-1000);
+    color: var(--white-1000);
+  }
+
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.outline:is(:hover, :focus-visible) {
+    border-color: var(--white-1000);
+    background-color: var(--white-1000);
+    color: var(--black-1000);
   }

@@ -380,7 +380,7 @@ frame. **Common mistakes:** relying on the frame name alone.
 ### YouTube
 
 - **Purpose:** public, embeddable YouTube videos. **Fields:** URI; optional placeholder.
-- **Rendering:** `div.embed-frame > iframe` (16:9, rounded `--radius-l`), block classes
+- **Rendering:** `div.embed-frame > iframe` (16:9, the design's image corners `--radius-image`), block classes
   `embed-youtube embed-is-loaded`; privacy-enhanced host always (no option).
 - **Accessibility:** iframe title "Content from youtube-nocookie.com"; captions are the video's own.
 - **Data layer:** player interactions aren't tracked; Play is a `cmp:click` (`play`).
@@ -435,7 +435,10 @@ A = Vimeo player frame
 
 - **Purpose:** branded first view and no provider request until Play; recommended for videos.
 - **Rendering:** `div.embed-placeholder` (picture + `button.embed-placeholder-play`); Play replaces it
-  with the embed (with autoplay for YouTube / Vimeo) and focuses the iframe (or the X link).
+  with the embed (with autoplay for YouTube / Vimeo) and focuses the iframe (or the X link). The
+  Play button is the design's video card play button (KB-D-087): a 3.5rem (56px) circle up to
+  640px, 4.5rem (72px) from 641px, white icon on a translucent dark overlay, the full overlay and a
+  1.06 scale on hover and focus (no scale with reduced motion).
 - **Accessibility:** native `button`, named from the alt text; focus moves into the player.
 - **Data layer:** `cmp:click` with `interaction` `play`.
 
@@ -503,7 +506,7 @@ the heading names the content; captions come from YouTube.
 - **Moving content:** videos start only after Play (click-to-load) or not at all; a video in a
   hidden tab of a Tabs Container is paused (YouTube / Vimeo pause commands).
 - **Reduced motion:** the Additional tab animation doesn't play; embeds never autoplay without Play.
-- **Contrast and reflow:** the block is fluid; the Play button uses the primary icon button styles.
+- **Contrast and reflow:** the block is fluid; the Play button is a white icon on a dark translucent overlay over the image, with the site's focus ring.
 - **Empty / loading / error states:** empty without a URL; the reserved area while loading; provider
   error pages inside the frame.
 
@@ -541,11 +544,17 @@ or Journey Optimizer integration in the repository; every visitor sees the autho
 
 ## Responsive Behavior
 
-`embed.css` has no media queries.
+`embed.css` has one media query, for the Play button size (641px). Placed directly in a full-width
+section, the Embed keeps the page gutter at the sides (`--page-gutter`: 0.875rem (14px), 4rem (64px)
+from 641px, at least 6.25rem (100px) from 1024px); in a fixed-width section, a column or a tab the
+section's own gutter applies (KB-D-087; before, `.embed-container` padded the whole section, its
+default content included, by 1.5rem / 2.5rem below 1024px).
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| All viewports | Up to 56.25rem wide, centred; 16:9 frames and placeholder with `--radius-l` corners; X posts at the widget's size, centred | Placeholder image covers the 16:9 area (`object-fit: cover`) | Play (scaled 1.4×) centred on the image; same behaviour everywhere |
+| All viewports | Up to 56.25rem wide, centred, inside the page gutter in a full-width section; 16:9 frames and placeholder with `--radius-image` corners; X posts at the widget's size, centred | Placeholder image covers the 16:9 area (`object-fit: cover`) | Play centred on the image; same behaviour everywhere |
+| Up to 640px | Gutter 0.875rem (14px) | As above | Play button 3.5rem (56px) |
+| 641px and wider | Gutter 4rem (64px), at least 6.25rem (100px) from 1024px | As above | Play button 4.5rem (72px) |
 
 ## For Developers
 
@@ -565,7 +574,7 @@ blocks/embed/
 | [`decorators/icon-button-decorator.js`](../../decorators/icon-button-decorator.js) | `createIconButton` | `embed.js`: { createIconButton } |
 | [`decorators/media-decorator.js`](../../decorators/media-decorator.js) | `createFrame`, `createYoutubeFrame`, `createVimeoFrame`, `createVideoElement`, `createBackgroundVideo` (a muted, looping background video loaded near the viewport in idle time, paused off screen and for reduced motion, i | `embed.js`: { createFrame, createVimeoFrame, createYoutubeFrame, } |
 | [`utils/media.js`](../../utils/media.js) | `isYoutube`, `isVimeo`, `isAnimation`, `isVideoFile` (a video file URL: .mp4, .webm, .ogv, .mov, .m4v), `youtubeEmbedUrl`, `vimeoEmbedUrl`, `videoType`, `deliveryAsset` (reads a Dynamic Media with OpenAPI delivery URL of | `embed.js`: { isVimeo, isYoutube } |
-| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop: the project's 600 / 1200px), `gutterBreakpoint` (the page gutter's devices, KB-D-077: mobile up to 640px, tablet 64 | `embed.js`: { onVisible } |
+| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop), `sectionProgress` (a section's progress through the viewport: -1 entering from the bottom, 0 centred, 1 leaving th | `embed.js`: { onVisible } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `embed.js`: { getPlaceholders } |
 
 <!-- END GENERATED: files -->
@@ -579,9 +588,11 @@ icon button (`createIconButton`, `data-cmp-interaction="play"`) calling
 matching entry of `EMBEDS` (`youtube`, `vimeo`, `twitter`) or `createFrame`, replaces the block's
 children and adds `embed-{name}` and `embed-is-loaded`. The module exports only `decorate`.
 
-**CSS (`embed.css`).** `max-width: 56.25rem`, centred; the block reserves 16:9 while it has neither
-a placeholder nor a loaded embed; `.embed-frame` and `.embed-placeholder` are 16:9 with
-`--radius-l`.
+**CSS (`embed.css`).** `max-width: 56.25rem`, centred, with the page gutter as side padding when it
+is a direct block of a full-width section (`:where(main > .section > div) > .embed`); the block
+reserves 16:9 while it has neither a placeholder nor a loaded embed; `.embed-frame` and
+`.embed-placeholder` are 16:9 with `--radius-image`; the Play button restyles the primary icon
+button (`--icon-button-size`, overlay background, KB-D-087).
 
 **Input DOM.** Not key-value: AEM delivers an empty row per dialog tab (Content, Additional) and one
 cell with the grouped fields (picture with the collapsed alt text, then the URI as a link or text).
@@ -756,3 +767,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.18 | Additional tab content animation (Animation Type, Motion Speed, Animation Trigger) | docs/handover revision history | 18 October 2026 |
 | Handover 2.27 | Block audit: Play named after the placeholder alt text (D-D-8), bare URLs rendered (D-D-9), privacy-enhanced players (D-D-10) | docs/handover revision history; docs/audit/BLOCK-ECOSYSTEM-AUDIT.md | 19 October 2026 |
 | Handover 2.29 | Re-audit: Vimeo player / channel / unlisted URLs (R-D-5); embeds paused in hidden tabs (R-C-8) | docs/handover revision history; docs/audit/REAUDIT-2026-10-20.md | 20 October 2026 |
+| Not recorded | Design system alignment (KB-D-087): frame and placeholder corners `--radius-image`; the Play button is the design's video card play button (56px, 72px from 641px, translucent dark overlay) instead of a brand icon button scaled 1.4×; the page gutter on the block in full-width sections replaces the `.embed-container` section padding | feature/design-system-v4 | 1 December 2026 |

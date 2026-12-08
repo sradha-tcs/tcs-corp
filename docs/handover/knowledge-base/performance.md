@@ -80,12 +80,12 @@ flowchart LR
 | `styles/motion.css` | Only on pages with an animated block (`prepareMotion`) |
 | Non-visual modules on demand (28 November 2026) | The data layer, the SEO decorator and the motion decorator (with analytics, page-context, privacy, objects, keywords, motion, environment) are imported when needed instead of by `scripts.js`: head.html preloads 18 modules instead of 28. Measured on `/language-master/en/` (mobile, 4x CPU, median of 6): blocking time 162 → 134 ms, longest task 109 → 99 ms, scripts 101 → 91; article pages 93 → 83 scripts |
 | Sections one task each (28 November 2026) | `loadMainSections` yields between sections (`scheduler.yield`), so long tasks are split; every section still loads, in order |
-| `styles/fonts.css` | Eager on viewports ≥ 900px or when the session flag is set, else end of the lazy phase |
+| `styles/fonts.css` | Eager on viewports ≥ 768px or when the session flag is set, else end of the lazy phase |
 | `styles/lazy-styles.css` | End of the lazy phase (currently only the Universal Editor item placeholder styles) |
 
 ## Images
 
-- Authored images are optimised `/media_…` renditions served as `<picture>` with WebP and fallback sources (`createOptimizedPicture`: 2000px from 600px, 750px below; `format=webply&optimize=medium`).
+- Authored images are optimised `/media_…` renditions served as `<picture>` with WebP and fallback sources (`createOptimizedPicture`: 2000px from 641px, 750px below; `format=webply&optimize=medium`).
 - The first image of the first section is the LCP candidate: `waitForFirstImage` sets `loading="eager"` on it and waits for it before the lazy phase. The Hero sets `loading="eager"` and `fetchPriority="high"` on its image when it opens the page; the Page Header does the same for its featured image; List / Cards "Image loading" Eager gives only the first image a high fetch priority (`decorators/card-list-decorator.js`).
 - `buildImage` (`decorators/responsive-image-decorator.js`) optimises same-origin media URLs and lazy-loads other URLs; section backgrounds use 2000px / 750px. Open: a featured image that isn't site media stays lazy (handover F-14).
 - Icons are lazy `<img>` (16 × 16 attributes). Images committed to git must be optimised (AGENTS.md "Performance"); the only font file is 48,256 bytes.
@@ -100,7 +100,7 @@ flowchart LR
 
 | Source of shift | Prevention |
 | --- | --- |
-| Header (lazy phase) | `header:not(:has(.nav-wrapper))` keeps `--header-reserved` (the logo bar `--nav-height`: 4rem, 7.75rem from 1200px) or the height remembered for the breakpoint (`utils/header-space.js`, `localStorage` key `header-height-v2-<breakpoint>`); from 1200px the header lies over a light first hero out of the flow; the header Canvas lies on the hero and takes no header space |
+| Header (lazy phase) | `header:not(:has(.nav-wrapper))` keeps `--header-reserved` (the logo bar `--nav-height`: 4rem, 7.75rem from 1024px) or the height remembered for the breakpoint (`utils/header-space.js`, `localStorage` key `header-height-v2-<breakpoint>`); from 1024px the header lies over a light first hero out of the flow; the header Canvas lies on the hero and takes no header space |
 | Header / footer content | `header .header` and `footer .footer` stay `visibility: hidden` until `data-block-status="loaded"` |
 | Footer | `display: none` until all main sections have loaded |
 | Fonts | Metric-matched fallback faces |

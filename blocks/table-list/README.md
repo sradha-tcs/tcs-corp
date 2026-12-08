@@ -238,7 +238,7 @@ File name:
 table-list-focus-desktop.png
 
 Purpose:
-Keyboard focus on an item arrow (outline, arrow turned diagonal and brand coloured) and on an item button.
+Keyboard focus on an item arrow (outline, arrow moved and brand coloured) and on an item button.
 
 Annotations:
 A = Focused arrow
@@ -284,7 +284,7 @@ C = Diagonal arrow
 5. **Set the item options (Items tab).** Numbers, Item link and, for buttons, the Button text (default "Explore" in the page language).
 6. **Add items.** Select the Table List and use **Add (+)** → **Table List Item**. Fill Title, Description and Link; Number (blank for automatic 01, 02, …), Trademark and Button text are optional. Drag items in the content tree to reorder them.
 7. **Raise Maximum items** when you add more than 4 items; items above it aren't shown on the page (dimmed in the editor).
-8. **Preview** in Universal Editor Preview or on aem.page, at mobile (640px and below), tablet (641–1023px) and desktop (1024px and wider).
+8. **Preview** in Universal Editor Preview or on aem.page, at mobile (up to 640px), tablet (641–1023px) and desktop (1024px and wider).
 9. **Publish** the page from AEM; make sure the linked pages are published.
 10. **Validate the published output:** every arrow or button opens its page, the call to action renders, numbers and trademark signs are right.
 
@@ -549,7 +549,7 @@ Personalization and fallback are the same for all: no personalization; the autho
 - **Fields:** Title, Description, Link per item; Heading and call to action.
 - **Dialog:** Variation 1; defaults: Style filled button, Numbers on mobile only, Item link Arrow.
 - **Rendering:** rows `main | description | action`; no divider below the last row.
-- **Responsive:** to 640px number and title above the description; from 641px three columns; titles 1.125rem, 1.375rem from 641px, 1.5rem from 1024px (medium).
+- **Responsive:** up to 640px number and title above the description; from 641px three columns; the shared typography (see Responsive Behavior). (The former 5rem desktop inset is no longer in the CSS: the block takes the page gutter in a full-width section, KB-D-087.)
 - **Accessibility:** arrow link "Explore {title}" covers the row.
 - **Data layer:** clicks `interaction: link`.
 
@@ -574,7 +574,7 @@ C = Arrow
 - **Fields:** Title (up to about 25 characters recommended), Description, Link; Button text optional.
 - **Dialog:** Variation 2; defaults: Style outline button, Numbers hidden, Item link Button.
 - **Rendering:** `description | main | action`; title right-aligned from 641px; outline button `secondary`.
-- **Responsive:** stacked to 640px; titles 1.125rem, 1.375rem from 641px, 1.5rem from 1024px.
+- **Responsive:** stacked up to 640px; the shared typography (see Responsive Behavior).
 - **Accessibility:** button named "{text}: {title}".
 - **Data layer:** button clicks `interaction: link`, `dc:title` the accessible name.
 
@@ -598,8 +598,8 @@ C = Explore button
 - **Purpose / when to use:** products and platforms with numbers and trademark signs.
 - **Fields:** Title (up to about 15 characters recommended), Trademark, Description, Link; Number optional.
 - **Dialog:** Variation 3; defaults: Style text link, Numbers shown, Item link Diagonal arrow.
-- **Rendering:** `description | main | action` with 2px light grey dividers; the number in `--slate-600` (#767676, 4.5:1) below 1024px and `--slate-500` (#949494, 3:1 for its 24px large text) from 1024px; `--slate-700` on the grey background, `--slate-500` on dark ones.
-- **Responsive:** titles 1.125rem, 1.375rem from 641px, 1.5rem from 1024px; columns 2 : 3 : auto from 641px, 476 : 695 : auto from 1024px.
+- **Rendering:** `description | main | action` with 2px light grey dividers; the number in `--slate-500` (3:1 for large text).
+- **Responsive:** the shared typography (see Responsive Behavior); desktop columns 476 : 695 : auto.
 - **Accessibility:** diagonal arrow link "Explore {title}" (the trademark sign isn't part of the name).
 - **Data layer:** clicks `interaction: link`.
 
@@ -650,7 +650,7 @@ Scenario: Products & Platforms showcase (Variation 3, handover 6.18.17).
 Steps: add the Table List; choose Variation 3; fill the heading and call to action; add four items; preview at 375, 768 and 1440px; publish.
 
 - **Expected output:** the heading with the text link; rows 01 TwinX™, 02 ignio®, 03 TCS BaNCS®, 04 Quartz™ with descriptions and diagonal arrows; item titles H3; AEM paths in links become published paths.
-- **Responsive:** stacked description above number and title to 640px; side by side from 641px.
+- **Responsive:** stacked description above number and title up to 640px; side by side from 641px.
 - **Accessibility:** arrows named "Explore TwinX", …; the list is `role="list"`.
 - **Analytics / data layer:** `table-list-1` (or the Anchor ID) in the data layer; arrow clicks `cmp:click` with `interaction: link`.
 - **Personalization fallback:** none; the authored rows render.
@@ -671,13 +671,13 @@ Steps: add the Table List; choose Variation 3; fill the heading and call to acti
 
 - **Semantic HTML:** the items container is `role="list"`, each row `role="listitem"`; item titles are headings one level below the list heading.
 - **Headings:** the list heading at Heading Type (H2–H4); items one level lower (`h2` without a heading).
-- **Keyboard and focus:** arrows are links with a visible focus outline; on focus and hover the plain arrow turns diagonal (on focus also brand coloured); buttons follow the button decorator; links inside descriptions stay reachable and clickable.
+- **Keyboard and focus:** arrows are links with a visible focus outline; on focus and hover the arrow turns brand coloured and moves; buttons follow the button decorator; links inside descriptions stay reachable and clickable.
 - **Accessible names:** arrows "Explore {title}" (else "Explore"); item buttons "{text}: {title}"; the call to action uses its text. The name uses the title, else the description, else the link text.
 - **Unlinked states:** an arrow without a Link is `aria-hidden`; button and call to action previews without a Link (editor only) are `aria-hidden` with `tabindex="-1"`.
 - **Reduced motion:** the arrow transition is off; the Additional tab animation doesn't play.
-- **Contrast:** the products number takes the title's size, so it uses `--slate-600` (4.5:1) below 1024px, where it is under 24px, and `--slate-500` (3:1 for large text) from 1024px; `--slate-700` on the grey background (`--table-list-number-color`); text uses the theme tokens (`--color-text-default`).
+- **Contrast:** the products number uses `--slate-500` (3:1 for large text, per the CSS comment); text uses the theme tokens (`--color-text-default`).
 - **Empty states:** no empty headings on the page; no loading state (authored content).
-- **Reflow:** single column stacks to 640px.
+- **Reflow:** single column stacks up to 640px.
 
 **Author responsibilities:** a Link on every item; Heading Type without skipped levels; Trademark instead of typed signs; descriptions meaningful on their own; specific call to action text.
 
@@ -710,9 +710,11 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Mobile (640px and below) | Heading 1.25rem regular, eyebrow 0.75rem grey; row titles 1.125rem medium; call to action wraps below the heading when it doesn't fit; Variation 1: number and title above the description, arrow on the right; Variation 2: description, title and button stacked; Variation 3: description above number and title, arrow on the right | No images; SVG arrow masks | Numbers shown with Show and Show on mobile only |
-| Tablet (641–1023px) | Heading 1.375rem, row titles 1.375rem; rows side by side: `main description action` (Variation 1) or `description main action` (Variations 2 and 3, title right-aligned) | — | Show on mobile only hides the numbers |
-| Desktop (1024px and wider) | Heading 1.75rem, row titles 1.5rem in every variation; Variation 3 in 476 : 695 : auto columns | — | Hover on a row (any width) moves its title and description in by 0.5rem and turns the plain arrow diagonal (-45 degrees); the variations keep their own arrow colour on hover, keyboard focus turns it brand coloured |
+| Mobile (up to 640px) | Heading 20px regular; titles 18px medium; descriptions 18px; block padding 40px above and below; heading 20px above the rows; call to action wraps below the heading when it doesn't fit; Variation 1: number and title above the description, arrow on the right; Variation 2: description, title and button stacked; Variation 3: description above number and title, arrow on the right | No images; SVG arrow masks | Numbers shown with Show and Show on mobile only |
+| Tablet (641–1023px) | Heading 22px; titles 22px; block padding 80px; heading 40px above the rows; rows side by side: `main description action` (Variation 1) or `description main action` (Variations 2 and 3, title right-aligned) | — | Show on mobile only hides the numbers |
+| Desktop (1024px and wider) | Heading 28px; titles 24px; block padding 120px; Variation 3 in 476 : 695 : auto columns | — | Hover or focus on a row linked by its arrow (any width): the arrow turns 45 degrees and takes the hover colour, the title and description move in by 8px (not for reduced motion); rows without a link don't move |
+
+Spacing follows the design's collection section (KB-D-087): the block padding is `--page-block-padding` (40 / 80 / 120px; Variation 4 has none), the heading `--section-header-content-gap` above the rows (Variation 4 keeps 40px, Heading position Beside 24px), the rows `--collection-section-item-gap` apart (16px up to 640px, 24px from 641px). **Shared typography (PR #23):** all six variations use one scale, from the type tokens: the heading `--heading-font-size-m` (20 / 22px), `--heading-font-size-l` from 1024px (28px), regular, at most 37.5rem wide (Heading position Beside included); the eyebrow `--body-font-size-xs` (12px), regular, secondary, 16px above the heading; the titles `--heading-font-size-s` (18px), `--heading-font-size-m` from 641px (22 / 24px), medium; the descriptions Body large `--body-font-size-l` (18px), regular, `--color-text-secondary` (also on the dark backgrounds, #cdcdcd), at most 38ch wide; secondary buttons in the rows in the secondary text colour, the default text colour on hover. The heading stays the element of its Heading Type (H2 by default) and the eyebrow a paragraph. The former per-variation sizes (Variation 2 4rem, Variation 3 5.625rem, Approach uppercase titles) are no longer applied. **Gray descriptions** has no visible effect any more: descriptions are always secondary grey (the option stays for the Table Lists authored with it). The call to action takes the button type (14px) at every width. Dividers are `--color-border-neutral-tertiary` (#b2b2b2; Variation 3 `--color-border-default`, `--color-border-neutral-secondary` on the dark backgrounds, whose secondary text is #cdcdcd). The block no longer has its own maximum widths (402 / 1024 / 1440px): in a full-width section it fills the section (with its Background colour) and keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
 
 ## For Developers
 
@@ -729,8 +731,8 @@ blocks/table-list/
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `table-list.js`: { moveInstrumentation } |
-| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `table-list.js`: { decorateButton } |
-| [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES`, `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `table-list.js`: { pick } |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `table-list.js`: { decorateButton } |
+| [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES` (primary, secondary, tertiary, outline), `BUTTON_LEADING_ICONS` (mail), `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `table-list.js`: { pick } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `table-list.js`: { isEditing } |
 | [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `table-list.js`: { matchCells } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `table-list.js`: { isOn, normalizeKey, textOf } |
@@ -741,7 +743,7 @@ blocks/table-list/
 <!-- END GENERATED: files -->
 
 - **JavaScript (`table-list.js`):** `decorate` loads the placeholders, reads the block (`readBlock`), adds the classes `{variation}` and `numbers-{value}`, maps a stored Motion Type (`addLegacyMotion`), builds the header (`buildHeader`) and the items (`decorateItem`), and replaces the block's children with the header and `div.table-list-items`.
-- **CSS (`table-list.css`):** grid areas per variation, mobile first with `min-width` 600px and 1200px; arrows as CSS masks; the arrow link's `::after` covers the row; description links raised above it.
+- **CSS (`table-list.css`):** grid areas per variation, mobile first with `min-width` 641px and 1024px; arrows as CSS masks; the arrow link's `::after` covers the row; description links raised above it.
 - **Input DOM:** key-value rows (`name | value`, keys compared by `normalizeKey` against `FIELDS`); when no row is keyed, single-cell rows are matched to the fields in model order by content (`matchCells` with `PROPERTY_MATCHERS`). Item rows: in the editor `data-aue-model="table-list-card"`; on the page rows with more than two cells. Item cells (number, title, trademark, description, link) are matched by content (`ITEM_MATCHERS`: a 1–3 digit number, `tm` / `r`, a link), so fields AEM leaves out don't shift the others. A two-cell row that isn't a property (or `data-aue-model="table-list-header"`) is the legacy header.
 - **Rendered DOM:** `div.table-list.{variation}.numbers-{show|mobile|hide}` > `div.table-list-header` (`h2|h3|h4.table-list-heading`, `p.table-list-cta > a.button`) and `div.table-list-items[role=list]` > `div.table-list-item[role=listitem]` (the authored row, kept for its instrumentation) > `div.table-list-main` (`span.table-list-number`, `hN.table-list-title` with `sup.table-list-trademark`), `div.table-list-description`, `div.table-list-action` (`a.table-list-arrow.{arrow|arrow-up-right}`, `span.table-list-arrow` or `a.button.secondary`). Editor only: `table-list-item-hidden`.
 - **Decoration flow:** synchronous after the placeholders are loaded; no observers or listeners besides the click guard on editor-only previews.
@@ -806,7 +808,7 @@ graph LR
 
 | Test ID | Scenario | Configuration | Expected result |
 | ------- | -------- | ------------- | --------------- |
-| TABLE-LIST-QA-01 | Default | New block, 4 items with title, description, link | Variation 1: filled call to action (with a Link), arrows, numbers only below 600px |
+| TABLE-LIST-QA-01 | Default | New block, 4 items with title, description, link | Variation 1: filled call to action (with a Link), arrows, numbers only up to 640px |
 | TABLE-LIST-QA-02 | Variation 2 | Variation 2 | Outline call to action, no numbers, outline Explore buttons |
 | TABLE-LIST-QA-03 | Variation 3 | Variation 3, trademarks | Text link, numbers 01–04, diagonal arrows, ™ / ® after titles |
 | TABLE-LIST-QA-04 | Option overrides | Style Text link, Numbers Hide, Item link Button on Variation 1 | Overrides applied |
@@ -895,3 +897,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.18 | Additional tab Content animation; Table List Motion Type kept, replaced by the new fields when set | docs/handover revision history | 18 October 2026 |
 | Handover 2.27 | Block ecosystem audit: Table List Motion Type removed from the dialog (it duplicated Animation Type); library content migrated | docs/handover revision history | 19 October 2026 |
 | Handover 2.31 | Verified on aem.live: Table List items without sample text | docs/handover revision history | 20 October 2026 |
+| — | Design system alignment: page gutter instead of the fixed 402 / 1024 / 1440px widths, `--page-block-padding`, header-to-content and item gaps, H1 / H2 heading tokens, button-type call to action, divider and dark secondary text tokens | KB-D-087 | 1 December 2026 |
