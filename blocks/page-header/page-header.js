@@ -1,7 +1,7 @@
 import { toClassName } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import {
-  buildAuthorLockup, buildListenButton, buildPageActions, buildPublished, buildReadingTime,
+  buildAuthorLockup, buildPageActions, buildPublished, buildReadingTime,
 } from '../../decorators/article-meta-decorator.js';
 import { buildTime } from '../../decorators/date-decorator.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
@@ -212,8 +212,30 @@ function buildMetaRow(metadata, tags, t, timingLeft) {
   const prefix = 'page-header';
   const info = document.createElement('div');
   info.className = 'page-header-info';
-  // Listen: plays the page's audio in place (decorators/article-meta-decorator.js)
-  const listen = buildListenButton(metadata.listenLink);
+  // Listen: plays the page's audio in place, for an http(s) or path link (never javascript:);
+  // the audio is created on the first click (nothing is downloaded before), aria-pressed and
+  // .is-playing tell whether it plays
+  const listenLink = (metadata.listenLink || '').trim();
+  const listen = listenLink && isSafeUrl(listenLink) ? document.createElement('button') : null;
+  if (listen) {
+    listen.type = 'button';
+    listen.setAttribute('aria-pressed', 'false');
+    let audio = null;
+    const setPlaying = (playing) => {
+      listen.classList.toggle('is-playing', playing);
+      listen.setAttribute('aria-pressed', String(playing));
+    };
+    listen.addEventListener('click', () => {
+      if (!audio) {
+        audio = new Audio(listenLink);
+        audio.addEventListener('play', () => setPlaying(true));
+        audio.addEventListener('pause', () => setPlaying(false));
+        audio.addEventListener('ended', () => setPlaying(false));
+      }
+      if (audio.paused) audio.play().catch(() => setPlaying(false));
+      else audio.pause();
+    });
+  }
 
   // When timing-left: show contentType | Published Date | Reading Time with pipe separators
   // (the date stays a <time> element, the labels come from the placeholders)

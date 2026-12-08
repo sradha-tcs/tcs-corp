@@ -1,8 +1,6 @@
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { createAnimation } from '../../decorators/animation-decorator.js';
-import {
-  buildListenButton, buildPageActions, buildReadingTime,
-} from '../../decorators/article-meta-decorator.js';
+import { buildPageActions, buildReadingTime } from '../../decorators/article-meta-decorator.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
 import { buildTime } from '../../decorators/date-decorator.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
@@ -11,7 +9,9 @@ import { buildTagList } from '../../decorators/tag-decorator.js';
 import { readButtonOptions } from '../../utils/buttons.js';
 import { FIELD_ROW_ITEM, itemRows } from '../../utils/cells.js';
 import { isEditing, prefersReducedMotion } from '../../utils/environment.js';
-import { NEW_WINDOW, readLinkItems, readLinkRows } from '../../utils/links.js';
+import {
+  NEW_WINDOW, isSafeUrl, readLinkItems, readLinkRows,
+} from '../../utils/links.js';
 import { getPageMetadata } from '../../utils/metadata.js';
 import { addLegacyMotion } from '../../utils/motion.js';
 import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
@@ -475,6 +475,37 @@ function articlePart(tagName, part, children = []) {
   el.className = `${ARTICLE}-${part}`;
   el.append(...children.filter(Boolean));
   return el;
+}
+
+/**
+ * The Article and case study Listen button: plays the page's audio (the listen-link metadata) in
+ * place, for an http(s) or path link (never javascript:); the audio is created on the first click
+ * (nothing is downloaded before), aria-pressed and .is-playing tell whether it plays.
+ * @param {string} link the audio URL
+ * @returns {HTMLButtonElement|null}
+ */
+function buildListenButton(link) {
+  const url = (link || '').trim();
+  if (!url || !isSafeUrl(url)) return null;
+  const listen = document.createElement('button');
+  listen.type = 'button';
+  listen.setAttribute('aria-pressed', 'false');
+  let audio = null;
+  const setPlaying = (playing) => {
+    listen.classList.toggle('is-playing', playing);
+    listen.setAttribute('aria-pressed', String(playing));
+  };
+  listen.addEventListener('click', () => {
+    if (!audio) {
+      audio = new Audio(url);
+      audio.addEventListener('play', () => setPlaying(true));
+      audio.addEventListener('pause', () => setPlaying(false));
+      audio.addEventListener('ended', () => setPlaying(false));
+    }
+    if (audio.paused) audio.play().catch(() => setPlaying(false));
+    else audio.pause();
+  });
+  return listen;
 }
 
 /**
