@@ -17,7 +17,8 @@ export const HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
 export const BREAKPOINTS = ['desktop', 'tablet', 'mobile'];
 // carousel: a horizontal scroll of Columns cards per view, previous / next on the images
 export const DISPLAY_MODES = ['grid', 'horizontal-scroll', 'carousel'];
-export const STYLE_OPTIONS = ['stat-compact', 'dividers', 'header-center', 'impact-cards'];
+export const STYLE_OPTIONS = ['stat-compact', 'dividers', 'header-center', 'impact-cards',
+  'elevated-cards'];
 /**
  * Card hover effect (Display tab, KB-D-081): none, or reveal (Panel cards: the call to action,
  * and on an Image background the description, shown on hover and keyboard focus)
@@ -231,8 +232,12 @@ export function featureCta(card, display) {
  */
 export function normalizePresentation(raw = {}, { idPrefix = 'list' } = {}) {
   const get = (key) => raw[key];
-  const styleOptions = text(get('classes')).split(',').map(text)
+  let styleOptions = text(get('classes')).split(',').map(text)
     .filter((name) => STYLE_OPTIONS.includes(name));
+  // Elevated cards and Impact cards are two looks of the same white card: Elevated cards wins
+  if (styleOptions.includes('elevated-cards')) {
+    styleOptions = styleOptions.filter((name) => name !== 'impact-cards');
+  }
   const impact = styleOptions.includes('impact-cards');
   const responsive = {};
   BREAKPOINTS.forEach((bp) => {
