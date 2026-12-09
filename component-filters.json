@@ -313,6 +313,7 @@
   {
     "id": "time-line",
     "components": [
+      "time-line-item",
       "time-line-image",
       "time-line-cta"
     ]

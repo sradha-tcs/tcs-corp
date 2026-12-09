@@ -1,137 +1,31 @@
-function buildPeopleVariation(block) {
-  const rows = [...block.children];
+import { readProperties } from '../../utils/properties.js';
+import renderMilestones from './time-line-milestones.js';
+import renderPeople from './time-line-people.js';
 
-  const data = {
-    title: '',
-    description: '',
-    photos: [],
-    actions: [],
-  };
+/*
+ * Time Line (blocks/time-line/_time-line.json): a key-value block in one of two variations,
+ * chosen with its Variation field (classes_variation, delivered as a block class):
+ * - Default (no class): a horizontal timeline of Time Line Milestone items (time-line-item):
+ *   the year row with the progress line, cards with the image above the year, title and
+ *   description, and previous / next arrows over the strip (time-line-milestones.js).
+ * - People (class people): a title, a description and Time Line Button items (time-line-cta)
+ *   centred on a blue background, framed by up to nine Time Line Photo items (time-line-image)
+ *   (time-line-people.js).
+ * Each variation reads the rows it needs; its styles are scoped in time-line.css.
+ */
 
-  rows.forEach((row, index) => {
-    const cols = [...row.children];
+/** the renderer of each variation's block class ('' is the default) */
+const VARIATIONS = {
+  people: renderPeople,
+};
 
-    if (!cols.length) return;
-
-    const firstPicture = row.querySelector('picture');
-    const firstLink = row.querySelector('a');
-
-    // First row = title
-    if (index === 0) {
-      data.title = row.textContent.trim();
-      return;
-    }
-
-    // Second row = description
-    if (index === 1) {
-      data.description = row.textContent.trim();
-      return;
-    }
-
-    // Pictures
-    if (firstPicture) {
-      data.photos.push(firstPicture.cloneNode(true));
-      return;
-    }
-
-    // Actions
-    if (firstLink) {
-      data.actions.push({
-        href: firstLink.href,
-        label: firstLink.textContent.trim(),
-      });
-    }
-  });
-
-  block.innerHTML = '';
-
-  block.classList.add('people');
-
-  const section = document.createElement('section');
-  section.className = 'timeline-people';
-
-  /* collage */
-
-  const collage = document.createElement('div');
-  collage.className = 'timeline-people__collage';
-  collage.setAttribute('aria-hidden', 'true');
-
-  data.photos.forEach((picture) => {
-    const photo = document.createElement('div');
-
-    photo.className = 'timeline-people__photo';
-
-    photo.append(picture);
-
-    collage.append(photo);
-  });
-
-  /* content */
-
-  const content = document.createElement('div');
-  content.className = 'timeline-people__content';
-
-  if (data.title) {
-    const heading = document.createElement('h2');
-
-    heading.className = 'timeline-people__heading';
-    heading.textContent = data.title;
-
-    content.append(heading);
-  }
-
-  if (data.description) {
-    const description = document.createElement('p');
-
-    description.className = 'timeline-people__description';
-    description.textContent = data.description;
-
-    content.append(description);
-  }
-
-  if (data.actions.length) {
-    const actions = document.createElement('div');
-
-    actions.className = 'timeline-people__actions';
-
-    data.actions.forEach((item) => {
-      const action = document.createElement('a');
-
-      action.className = 'timeline-people__action';
-      action.href = item.href;
-      action.textContent = item.label;
-
-      if (
-        item.href.startsWith('http')
-        || item.href.startsWith('https')
-      ) {
-        action.target = '_blank';
-        action.rel = 'noopener noreferrer';
-      }
-
-      actions.append(action);
-    });
-
-    content.append(actions);
-  }
-
-  section.append(collage);
-  section.append(content);
-
-  block.append(section);
-}
-
-export default function decorate(block) {
-  const variation = block.classList.contains('people');
-
-  if (variation) {
-    buildPeopleVariation(block);
-  }
-
-  /*
-   * Existing timeline variations continue below
-   * DO NOT REMOVE EXISTING CODE
-   */
-
-  // existing timeline logic...
+/**
+ * loads and decorates the block
+ * @param {Element} block The block element
+ */
+export default async function decorate(block) {
+  const props = readProperties(block);
+  const variation = Object.keys(VARIATIONS).find((name) => block.classList.contains(name));
+  const render = VARIATIONS[variation] || renderMilestones;
+  await render(block, props);
 }

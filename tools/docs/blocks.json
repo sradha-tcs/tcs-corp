@@ -417,9 +417,10 @@
       "type": "Container",
       "category": "content",
       "status": "Active (Proposed, KB-D-110)",
-      "purpose": "A centred title, description and buttons on a blue background framed by up to nine decorative photos (the PeopleSection design)",
-      "variations": "Title heading level; buttons opening in a new window",
+      "purpose": "Default: a horizontal timeline of milestone cards (image, year, title, description) with a progress line and round arrows; People: a centred title, description and buttons framed by up to nine decorative photos",
+      "variations": "Variation Default or People; milestone and title heading levels; buttons opening in a new window",
       "children": [
+        "time-line-item (Time Line Milestone)",
         "time-line-image (Time Line Photo)",
         "time-line-cta (Time Line Button)"
       ]

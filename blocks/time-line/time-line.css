@@ -1,278 +1,568 @@
+/*
+ * Time Line: the styles of its two variations (time-line.js), each scoped to its own block class:
+ * Default (.time-line:not(.people)) and People (.time-line.people). Mobile first, the site's
+ * breakpoints: @media (width > 640px) tablet, @media (width >= 1024px) desktop (KB-D-087).
+ */
+
 /* -------------------------------------
-   Timeline - People Variation
+   Default: the horizontal timeline
 -------------------------------------- */
 
-.timeline.people {
-  --people-background: #064b83;
-  --people-text: #fff;
-  --people-muted-text: rgb(255 255 255 / 84%);
-  --people-border: rgb(255 255 255 / 85%);
-  --people-gutter: clamp(16px, 6.25vw, 100px);
+.time-line:not(.people) {
+  /* design (the approved screenshot, 9 December 2026): #1e2223, the site's dark hero fill */
+  --time-line-bg: var(--palette-hero);
+  --time-line-line-color: var(--slate-800);
+
+  /* the gutter the section doesn't give already (full-width sections have none) */
+  --time-line-inset: max(0rem, calc(var(--page-gutter) - var(--section-padding-inline)));
+  --time-line-card: 17.5rem;
+  --time-line-arrow-size: var(--icon-button-size);
+
+  /* the theme contract's light tokens, for content on the block's own dark background */
+  --color-text-default: var(--color-text-on-neutral);
+  --color-text-secondary: var(--color-text-inverse-secondary);
+  --color-focus: var(--brand-300);
+
+  padding: var(--space-1000) var(--time-line-inset) var(--space-2000);
+  background-color: var(--time-line-bg);
+  color: var(--color-text-default);
+}
+
+/* the year row: the first and last milestone's year, joined by the progress line */
+.time-line:not(.people) .time-line-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-300);
+  margin-bottom: var(--space-500);
+}
+
+.time-line:not(.people) .time-line-label {
+  flex: 0 0 auto;
+  font-size: var(--heading-font-size-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-m);
+  white-space: nowrap;
+}
+
+.time-line:not(.people) .time-line-line {
+  flex: 1 1 auto;
+  overflow: hidden;
+  height: var(--border-width-100);
+  background-color: var(--time-line-line-color);
+}
+
+/* one milestone's share at the start, all of it at the end (scroll offset from the scroller) */
+.time-line:not(.people) .time-line-progress {
+  display: block;
+  width: calc((1 + var(--scroller-thumb-offset, 0) * (var(--time-line-count, 1) - 1)) / var(--time-line-count, 1) * 100%);
+  height: 100%;
+  background-color: var(--color-text-default);
+}
+
+.time-line:not(.people):has(.time-line-viewport:not([data-overflow='true'])) .time-line-progress {
+  width: 100%;
+}
+
+/* the strip: a horizontal scroller, the arrows over it */
+.time-line:not(.people) .time-line-strip {
+  position: relative;
+}
+
+.time-line:not(.people) .time-line-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.time-line:not(.people) .time-line-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.time-line:not(.people) .time-line-viewport[data-overflow='true'] {
+  cursor: grab;
+}
+
+.time-line:not(.people) .time-line-viewport.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+/* inside the scroller, so the ring isn't clipped */
+.time-line:not(.people) .time-line-viewport:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.time-line:not(.people) .time-line-list {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-300);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* a milestone: the image, then the year, title and description */
+.time-line:not(.people) .time-line-list > li {
+  display: flex;
+  flex: 0 0 var(--time-line-card);
+  flex-direction: column;
+  width: var(--time-line-card);
+  scroll-snap-align: start;
+}
+
+.time-line:not(.people) .time-line-media {
+  overflow: hidden;
+  aspect-ratio: var(--time-line-ratio, 317 / 314);
+  border-radius: var(--radius-m);
+  background-color: var(--palette-image-placeholder);
+}
+
+.time-line:not(.people) .time-line-media picture,
+.time-line:not(.people) .time-line-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.time-line:not(.people) .time-line-media img {
+  object-fit: cover;
+}
+
+/* the design's staggered image heights (317px wide: 314, 328, 314, 342, 342, 342px) */
+.time-line:not(.people) .time-line-list > li:nth-child(6n + 2) {
+  --time-line-ratio: 317 / 328;
+}
+
+.time-line:not(.people) .time-line-list > li:is(:nth-child(6n + 4), :nth-child(6n + 5), :nth-child(6n)) {
+  --time-line-ratio: 317 / 342;
+}
+
+.time-line:not(.people) .time-line-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+  padding: var(--space-400) var(--space-200) 0;
+}
+
+/* the year: Heading 2 semibold */
+.time-line:not(.people) .time-line-year {
+  margin: 0;
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: 0;
+}
+
+/* the title: Heading 5 medium */
+.time-line:not(.people) .time-line-item-title {
+  margin: 0;
+  color: var(--color-text-default);
+  font-size: var(--heading-font-size-s);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--heading-line-height-s);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+/* the description: Label, secondary text */
+.time-line:not(.people) .time-line-item-description {
+  margin-top: var(--space-100);
+  color: var(--color-text-secondary);
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+  overflow-wrap: anywhere;
+}
+
+.time-line:not(.people) .time-line-item-description > * {
+  margin: 0;
+}
+
+.time-line:not(.people) .time-line-item-description > * + * {
+  margin-top: var(--space-200);
+}
+
+/* previous / next: round dark arrows over the strip, shown while it scrolls */
+.time-line:not(.people) button.button.icon-button:is(.time-line-previous, .time-line-next) {
+  --icon-button-size: var(--time-line-arrow-size);
+
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  border-color: transparent;
+  background-color: var(--black-1000);
+  color: var(--white-1000);
+  translate: 0 -50%;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.time-line:not(.people) .time-line-previous {
+  left: var(--space-400);
+}
+
+.time-line:not(.people) .time-line-next {
+  right: var(--space-400);
+}
+
+.time-line:not(.people) button.button.icon-button:is(.time-line-previous, .time-line-next):is(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--slate-900);
+  color: var(--white-1000);
+}
+
+.time-line:not(.people) button.button.icon-button:is(.time-line-previous, .time-line-next):focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--border-width-200);
+}
+
+/* at the start / end the arrow fades out (it stays reachable by keyboard while focused) */
+.time-line:not(.people) button.button.icon-button:is(.time-line-previous, .time-line-next)[aria-disabled='true']:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.time-line:not(.people) .time-line-viewport:not([data-overflow='true']) ~ button.button.icon-button {
+  display: none;
+}
+
+@media (width > 640px) {
+  .time-line:not(.people) {
+    --time-line-card: 18.75rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .time-line:not(.people) {
+    --time-line-card: 19.8125rem; /* design: 317px */
+    --time-line-arrow-size: 3.125rem; /* design: 50px */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-line:not(.people) button.button.icon-button:is(.time-line-previous, .time-line-next) {
+    transition: none;
+  }
+}
+
+/* -------------------------------------
+   People: the photo collage
+-------------------------------------- */
+
+.time-line.people {
+  /* the design's colours; #064b83 has no palette token (white text on it: 8.9:1) */
+  --time-line-bg: #064b83;
+  --time-line-text: var(--color-text-on-brand); /* #fff */
+  --time-line-muted-text: rgb(255 255 255 / 84%);
+  --time-line-border: rgb(255 255 255 / 85%);
+  --time-line-overlay-edge: rgb(0 25 55 / 46%);
+  --time-line-overlay-centre: rgb(0 25 55 / 24%);
+  --time-line-photo-radius: 0.75rem; /* design: 12px (no radius token has it) */
+
+  /* the gutter the section doesn't give already (full-width sections have none) */
+  --time-line-inset: max(0rem, calc(var(--page-gutter) - var(--section-padding-inline)));
+
+  /* the theme contract's light tokens, for content on the block's own dark background */
+  --color-text-default: var(--time-line-text);
+  --color-text-secondary: var(--time-line-muted-text);
+  --color-focus: var(--white-1000);
+  --link-color: var(--time-line-text);
+  --link-hover-color: var(--time-line-text);
 
   position: relative;
   isolation: isolate;
-  min-height: 640px;
-  padding: 80px var(--people-gutter);
   display: grid;
   place-items: center;
+  box-sizing: border-box;
+  min-height: 37.5rem; /* design mobile: 600px */
   overflow: hidden;
-  color: var(--people-text);
-  background: var(--people-background);
+  padding: var(--space-1600) var(--time-line-inset); /* design mobile: 64px */
+  background-color: var(--time-line-bg);
+  color: var(--time-line-text);
 }
 
-/* Collage */
-
-.timeline.people .timeline-people__collage {
+/* the photos: behind the content, decorative, under the gradient */
+.time-line.people .time-line-people-collage {
   position: absolute;
+  z-index: -1;
   inset: 0;
-  z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }
 
-.timeline.people .timeline-people__collage::after {
-  content: '';
+.time-line.people .time-line-people-collage::after {
   position: absolute;
   inset: 0;
+  content: "";
   background: linear-gradient(
     90deg,
-    rgb(0 25 55 / 46%),
-    rgb(0 25 55 / 24%),
-    rgb(0 25 55 / 46%)
+    var(--time-line-overlay-edge),
+    var(--time-line-overlay-centre),
+    var(--time-line-overlay-edge)
   );
 }
 
-/* Photos */
-
-.timeline.people .timeline-people__photo {
+.time-line.people .time-line-people-photo {
   position: absolute;
-  width: 30%;
-  height: 40%;
-  opacity: 0.66;
+  overflow: hidden;
+  width: 40%;
+  height: 24%;
+  border-radius: var(--time-line-photo-radius);
+  opacity: 0.42;
 }
 
-.timeline.people .timeline-people__photo picture,
-.timeline.people .timeline-people__photo img {
+/* Universal Editor: the photos can be selected (and edited) */
+.time-line.people .time-line-people-photo[data-aue-resource] {
+  pointer-events: auto;
+}
+
+.time-line.people .time-line-people-photo picture,
+.time-line.people .time-line-people-photo img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
 }
 
-.timeline.people .timeline-people__photo img {
-  border-radius: 12px;
+.time-line.people .time-line-people-photo img {
   object-fit: cover;
 }
 
-/* Image Positions */
-
-.timeline.people .timeline-people__photo:nth-child(1) {
-  top: -18%;
-  left: 52%;
+/* mobile: the design's nine positions */
+.time-line.people .time-line-people-photo:nth-child(1) {
+  top: -4%;
+  left: 56%;
   height: 48%;
 }
 
-.timeline.people .timeline-people__photo:nth-child(2) {
-  top: 0;
-  right: -15%;
+.time-line.people .time-line-people-photo:nth-child(2) {
+  top: 7%;
+  right: -18%;
 }
 
-.timeline.people .timeline-people__photo:nth-child(3) {
-  bottom: 12%;
-  left: -12%;
+.time-line.people .time-line-people-photo:nth-child(3) {
+  bottom: 10%;
+  left: -18%;
   width: 31%;
   height: 28%;
 }
 
-.timeline.people .timeline-people__photo:nth-child(4) {
-  bottom: -20%;
-  left: 19%;
-  width: 28%;
-  height: 48%;
+.time-line.people .time-line-people-photo:nth-child(4) {
+  bottom: -5%;
+  left: 16%;
+  width: 48%;
 }
 
-.timeline.people .timeline-people__photo:nth-child(5) {
-  top: -12%;
-  left: 23%;
+.time-line.people .time-line-people-photo:nth-child(5) {
+  top: -8%;
+  left: 10%;
   width: 25%;
   height: 38%;
   opacity: 0.4;
 }
 
-.timeline.people .timeline-people__photo:nth-child(6) {
-  top: 50%;
+.time-line.people .time-line-people-photo:nth-child(6) {
+  top: 69%;
   right: -18%;
   width: 35%;
   height: 34%;
 }
 
-.timeline.people .timeline-people__photo:nth-child(7) {
-  top: 14%;
-  left: -12%;
+.time-line.people .time-line-people-photo:nth-child(7) {
+  top: 17%;
+  left: -20%;
 }
 
-.timeline.people .timeline-people__photo:nth-child(8) {
-  bottom: -6%;
-  left: 50%;
+.time-line.people .time-line-people-photo:nth-child(8) {
+  bottom: -5%;
+  left: 58%;
   width: 17%;
   height: 26%;
 }
 
-.timeline.people .timeline-people__photo:nth-child(9) {
-  top: 70%;
-  right: 16%;
-  width: 198px;
-  height: 24%;
+.time-line.people .time-line-people-photo:nth-child(9) {
+  top: 72%;
+  right: 36%;
+  width: 30%;
 }
 
-/* Content */
-
-.timeline.people .timeline-people__content {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 600px);
+/* the content: centred, above the photos */
+.time-line.people .time-line-people-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: var(--space-600);
+  box-sizing: border-box;
+  width: 100%;
   text-align: center;
 }
 
-.timeline.people .timeline-people__content h1,
-.timeline.people .timeline-people__content h2,
-.timeline.people .timeline-people__content h3,
-.timeline.people .timeline-people__content h4,
-.timeline.people .timeline-people__content h5,
-.timeline.people .timeline-people__content h6 {
+.time-line.people .time-line-people-title {
   margin: 0;
-  color: var(--people-text);
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.12;
+  color: var(--time-line-text);
+  font-size: var(--heading-font-size-xxl); /* 32 / 40 / 48px */
+  font-weight: var(--font-weight-bold);
+  line-height: var(--heading-line-height-xxl);
+  letter-spacing: 0; /* design: normal */
+  overflow-wrap: anywhere;
 }
 
-.timeline.people .timeline-people__content p {
-  margin: 0;
-  max-width: 560px;
-  color: var(--people-muted-text);
+.time-line.people .time-line-people-description {
+  max-width: 35rem; /* design: 560px */
+  color: var(--time-line-muted-text);
   font-size: 1rem;
   line-height: 1.6;
 }
 
-/* Actions */
+.time-line.people .time-line-people-description > * {
+  margin: 0;
+}
 
-.timeline.people .timeline-people__actions {
+.time-line.people .time-line-people-description > * + * {
+  margin-top: var(--space-300);
+}
+
+/* mobile: the buttons stacked, as wide as their column */
+.time-line.people .time-line-people-actions {
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: center;
+  gap: var(--space-400);
+  width: min(100%, 17.5rem); /* design mobile: 280px */
+}
+
+.time-line.people .time-line-people-action-item {
+  display: flex;
+  justify-content: center;
+}
+
+/* the site's outline button (decorators/button-decorator.js) in the design's look */
+.time-line.people a.button.outline.time-line-people-action {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem; /* design: 48px */
+  border-color: var(--time-line-border);
+  border-radius: var(--radius-s); /* 4px */
+  padding: var(--space-300) var(--space-500);
+  background-color: transparent;
+  color: var(--time-line-text);
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--button-line-height);
+  letter-spacing: 0;
+  white-space: normal;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.time-line.people a.button.outline.time-line-people-action:hover,
+.time-line.people a.button.outline.time-line-people-action:focus-visible {
+  border-color: var(--time-line-border);
+  background-color: var(--time-line-text);
+  color: var(--time-line-bg);
+}
+
+.time-line.people a.button.outline.time-line-people-action:focus-visible {
+  outline: 0.1875rem solid var(--white-1000); /* design: 3px */
+  outline-offset: var(--space-100); /* design: 4px */
+}
+
+/* Universal Editor: items without content yet */
+.time-line.people .time-line-people-editor-items {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: var(--space-200);
 }
 
-.timeline.people .timeline-people__action {
-  min-height: 48px;
-  padding: 12px 20px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--people-border);
-  border-radius: 4px;
-  color: var(--people-text);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    color 160ms ease,
-    background-color 160ms ease;
-}
-
-.timeline.people .timeline-people__action:hover {
-  background: #fff;
-  color: var(--people-background);
-}
-
-.timeline.people .timeline-people__action:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 4px;
-}
-
-/* Mobile */
-
-@media (width <= 640px) {
-  .timeline.people {
-    min-height: 600px;
-    padding: 64px 16px;
+/* tablet and desktop: the design's desktop layout */
+@media (width > 640px) {
+  .time-line.people {
+    min-height: 40rem; /* design: 640px */
+    padding-block: var(--space-2000); /* design: 80px */
   }
 
-  .timeline.people .timeline-people__photo {
-    width: 40%;
-    height: 24%;
-    opacity: 0.42;
-  }
-
-  .timeline.people .timeline-people__photo:nth-child(1) {
-    top: -4%;
-    left: 56%;
-  }
-
-  .timeline.people .timeline-people__photo:nth-child(2) {
-    top: 7%;
-    right: -18%;
-  }
-
-  .timeline.people .timeline-people__photo:nth-child(3) {
-    bottom: 10%;
-    left: -18%;
-  }
-
-  .timeline.people .timeline-people__photo:nth-child(4) {
-    bottom: -5%;
-    left: 16%;
-    width: 48%;
-    height: 24%;
-  }
-
-  .timeline.people .timeline-people__photo:nth-child(5) {
-    top: -8%;
-    left: 10%;
-  }
-
-  .timeline.people .timeline-people__photo:nth-child(6) {
-    top: 69%;
-    right: -18%;
-  }
-
-  .timeline.people .timeline-people__photo:nth-child(7) {
-    top: 17%;
-    left: -20%;
-  }
-
-  .timeline.people .timeline-people__photo:nth-child(8) {
-    bottom: -5%;
-    left: 58%;
-  }
-
-  .timeline.people .timeline-people__photo:nth-child(9) {
-    top: 72%;
-    right: 36%;
+  .time-line.people .time-line-people-photo {
     width: 30%;
+    height: 40%;
+    opacity: 0.66;
   }
 
-  .timeline.people .timeline-people__content {
-    width: 100%;
+  .time-line.people .time-line-people-photo:nth-child(1) {
+    top: -18%;
+    left: 52%;
+    height: 48%;
   }
 
-  .timeline.people .timeline-people__actions {
-    width: min(100%, 280px);
-    flex-direction: column;
+  .time-line.people .time-line-people-photo:nth-child(2) {
+    top: 0;
+    right: -15%;
   }
 
-  .timeline.people .timeline-people__action {
-    width: 100%;
+  .time-line.people .time-line-people-photo:nth-child(3) {
+    bottom: 12%;
+    left: -12%;
+    width: 31%;
+    height: 28%;
+  }
+
+  .time-line.people .time-line-people-photo:nth-child(4) {
+    bottom: -20%;
+    left: 19%;
+    width: 28%;
+    height: 48%;
+  }
+
+  .time-line.people .time-line-people-photo:nth-child(5) {
+    top: -12%;
+    left: 23%;
+    width: 25%;
+    height: 38%;
+    opacity: 0.4;
+  }
+
+  .time-line.people .time-line-people-photo:nth-child(6) {
+    top: 50%;
+    right: -18%;
+    width: 35%;
+    height: 34%;
+  }
+
+  .time-line.people .time-line-people-photo:nth-child(7) {
+    top: 14%;
+    left: -12%;
+  }
+
+  .time-line.people .time-line-people-photo:nth-child(8) {
+    bottom: -6%;
+    left: 50%;
+    width: 17%;
+    height: 26%;
+  }
+
+  .time-line.people .time-line-people-photo:nth-child(9) {
+    top: 70%;
+    right: 16%;
+    width: 12.375rem; /* design: 198px */
+    height: 24%;
+  }
+
+  .time-line.people .time-line-people-content {
+    width: min(100%, 37.5rem); /* design: 600px */
+  }
+
+  .time-line.people .time-line-people-actions {
+    flex-direction: row;
+    width: auto;
+  }
+
+  .time-line.people a.button.outline.time-line-people-action {
+    width: auto;
   }
 }
-
-/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .timeline.people .timeline-people__action {
+  .time-line.people a.button.outline.time-line-people-action {
     transition: none;
   }
 }

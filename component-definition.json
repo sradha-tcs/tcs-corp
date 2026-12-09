@@ -1371,8 +1371,25 @@
                   "name": "Time Line",
                   "model": "time-line",
                   "key-value": true,
+                  "classes_variation": "",
+                  "headingLevel": "h3",
                   "titleType": "h2",
                   "filter": "time-line"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Time Line Milestone",
+          "id": "time-line-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Time Line Milestone",
+                  "model": "time-line-item"
                 }
               }
             }

@@ -1,26 +1,30 @@
 # Time Line
 
-The Time Line block centres a title, a description and buttons on a blue background, framed by up to nine decorative photos under a dark gradient. It implements the PeopleSection React component ("Progress starts with people"). It is a key-value block with item children: each photo is a **Time Line Photo** item (`time-line-image`) and each button a **Time Line Button** item (`time-line-cta`), added to the block with Add.
+The Time Line block has two variations, chosen with its **Variation** field:
+
+- **Default:** a horizontal timeline on a dark background. A year row ("1968 —— Today") with a progress line sits above a strip of milestone cards, each with its image above a large year, a title and a description. Round arrows over the strip move it. The design is the screenshot approved on 9 December 2026.
+- **People:** a title, a description and buttons centred on a blue background, framed by up to nine decorative photos under a dark gradient (the PeopleSection React component).
+
+It is a key-value block with item children, added with Add: **Time Line Milestone** items (`time-line-item`) for Default, **Time Line Photo** (`time-line-image`) and **Time Line Button** (`time-line-cta`) items for People.
 
 | Attribute | Value |
 | --------- | ----- |
-| Technical name | `time-line` (model `time-line`, template name "Time Line"); items `time-line-image` (template name "Time Line Photo") and `time-line-cta` (template name "Time Line Button") |
+| Technical name | `time-line` (model `time-line`, template name "Time Line"); items `time-line-item` ("Time Line Milestone"), `time-line-image` ("Time Line Photo"), `time-line-cta` ("Time Line Button") |
 | Display name | Time Line |
 | Block type | Key-value block (`key-value: true`) with item children |
-| Status | Active (new block; its overlap with Image Collage is decision KB-D-110, Proposed) |
-| Parent / children | Parents: Section, Columns Container, Tabs Container (filters `section`, `columns-container`, `tabs`). Children: Time Line Photo (`time-line-image`), Time Line Button (`time-line-cta`) (filter `time-line`) |
+| Status | Active (new block; its overlap with History Timeline and Image Collage is decision KB-D-110, Proposed) |
+| Parent / children | Parents: Section, Columns Container, Tabs Container (filters `section`, `columns-container`, `tabs`). Children: Time Line Milestone, Time Line Photo, Time Line Button (filter `time-line`) |
 | Owner / version / date | Not recorded / Not recorded / 9 December 2026 |
 
 ## Overview
 
-- **Business purpose:** one message about people or culture (for example "Progress starts with people") with the actions that follow from it (meet our people, explore careers), set among photos of the team.
-- **User experience:** a blue block at least 37.5rem high (40rem from 641px) with the title, the description and the buttons in a centred column (at most 37.5rem wide); the photos sit around and behind it, faded and darkened at the sides so the text stays readable. On mobile the buttons are stacked, at most 17.5rem wide.
-- **Templates / page types:** any page, typically an About, People or Careers page. No template adds the block.
-- **Data source:** authored fields and items only. Placeholders: `opensInNewTab` (buttons opening a new window) and `itemEditorHint` (items without content in Universal Editor).
-- **Related blocks:** Image Collage (`blocks/image-collage`), the same kind of design with more options (eyebrow, background and texture images, image animation, black-and-white images; see KB-D-110); Hero (`blocks/hero`) for the opening banner of a page.
-- **When to use:** one message with up to a few buttons, framed by photos that set the mood.
-- **When not to use:** when the photos carry information (they are decorative and hidden from assistive technology; use Cards or a List); for a chronology (use History Timeline); for the page's opening banner (use a Hero).
-- **Realistic use cases:** the people section of the About page; a careers teaser; a culture or community section.
+- **Business purpose:** Default tells a chronology (the company's history, a programme, a partnership) as cards the visitor scrolls through; People sets one message about people or culture among team photos, with the actions that follow from it.
+- **User experience:** Default: the strip scrolls sideways (swipe, mouse drag, the arrows, or the arrow keys, Home and End on the focused strip); the line above it fills as the visitor moves along; the previous arrow appears once the strip has moved, the next one fades out at the end. People: a blue block at least 37.5rem high (40rem from 641px) with a centred column; the photos sit around and behind it.
+- **Templates / page types:** any page, typically an About, History, People or Careers page. No template adds the block.
+- **Data source:** authored fields and items only. Placeholders: `timeLine` (the strip's label), `timeLinePrevious` / `timeLineNext` (the arrows), `opensInNewTab` (People buttons opening a new window), `itemEditorHint` (items without content in Universal Editor).
+- **Related blocks:** History Timeline (`blocks/history-timeline`), a timeline with the text above the image and outlined cards; Image Collage (`blocks/image-collage`), a collage like People with more options (see KB-D-110).
+- **When to use:** Default for three or more dated milestones read in order; People for one message with a few buttons, framed by photos that set the mood.
+- **When not to use:** unrelated cards (use Cards); photos that carry information (People hides them from assistive technology); the page's opening banner (use a Hero).
 
 ## Visual Reference
 
@@ -40,9 +44,13 @@ Purpose:
 The Content tab of the Time Line properties in Universal Editor, with the fields of the table "Content tab — Time Line" in Authorable Fields below.
 
 Annotations:
-A = Title
-B = Title Type
-C = Description
+A = Variation
+B = Start label
+C = End label
+D = Milestone heading level
+E = Title
+F = Title Type
+G = Description
 ```
 
 ```text
@@ -65,6 +73,23 @@ G = Padding right
 H = Padding top
 I = Padding bottom
 J = Margin left
+```
+
+```text
+[Screenshot Placeholder]
+
+File name:
+time-line-item-dialog-milestone-desktop.png
+
+Purpose:
+The Milestone tab of the Time Line Milestone properties in Universal Editor, with the fields of the table "Milestone tab — Time Line Milestone" in Authorable Fields below.
+
+Annotations:
+A = Year
+B = Title
+C = Description
+D = Image
+E = Image Alt Text
 ```
 
 ```text
@@ -97,11 +122,15 @@ C = Open in
 
 <!-- END GENERATED: screenshots -->
 
-The design is the PeopleSection React component (`PeopleSection.jsx`, `PeopleSection.css`) provided on 9 December 2026: a desktop layout and a mobile layout below 641px.
+Default: the approved screenshot of 9 December 2026 (1855px wide: cards 317px wide, 13px apart, images 314 / 328 / 314 / 342 / 342 / 342px high with 8px corners, background #1e2223). People: the PeopleSection React component (`PeopleSection.jsx`, `PeopleSection.css`) of 9 December 2026, desktop and mobile (below 641px).
 
 ## For Content Authors
 
-Add a Time Line to a section and fill in its Title and Description. Then add the photos with Add (**Time Line Photo**, one photo each, up to nine) and the buttons (**Time Line Button**: the link, its label and whether it opens in a new window). The photos take nine fixed places around the text in the order they are added; a tenth photo and the ones after it aren't shown (in the editor they show as placeholders so they can be selected and removed). An item just added shows as a placeholder in the editor until it has a photo or a link.
+1. Add a Time Line to a section and choose its **Variation** (Content tab). The dialog shows only the fields of that variation.
+2. **Default:** optionally fill in **Start label** and **End label** (left empty, the first and the last milestone's Year), and choose the **Milestone heading level**. Then add one **Time Line Milestone** per step, in order: Year, Title, Description, Image and Image Alt Text.
+3. **People:** fill in **Title** (and **Title Type**) and **Description**. Then add the **Time Line Photo** items (one photo each, up to nine) and the **Time Line Button** items (link, label, Open in).
+
+Items of the other variation aren't shown (Milestones in People, Photos and Buttons in Default). An item just added shows as a placeholder in the editor until it has content.
 
 ## Authorable Fields
 
@@ -109,17 +138,21 @@ Add a Time Line to a section and fill in its Title and Description. Then add the
 
 ### Time Line (`time-line`)
 
-Model `time-line`; template name "Time Line" (the block class AEM renders); key-value block (one row per property); children: `time-line-image`, `time-line-cta`.
+Model `time-line`; template name "Time Line" (the block class AEM renders); key-value block (one row per property); children: `time-line-item`, `time-line-image`, `time-line-cta`.
 
-Stored on a new component (definition template): `titleType` = `"h2"`.
+Stored on a new component (definition template): `classes_variation` = `""`, `headingLevel` = `"h3"`, `titleType` = `"h2"`.
 
 #### Content tab — Time Line
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Title | `title` | text | No | — | — | The heading in the centre of the block, e.g. Progress starts with people. | — |
-| Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | The heading level of the title; choose the level after the heading above the block. Delivered with `title` (field collapse). | — |
-| Description | `description` | richtext | No | "" | — | The text under the title. Add the photos and the buttons with Add. | — |
+| Variation | `classes_variation` | select | No | "" | Default (""), People (`people`) | Default: a horizontal timeline of milestones (add Time Line Milestone items). People: a title, description and buttons framed by decorative photos (add Time Line Photo and Time Line Button items). Delivered as a block class. Delivered as a block class. | — |
+| Start label | `startLabel` | text | No | — | — | The left end of the timeline line, e.g. 1968. Leave empty for the first milestone's year. Shown when `classes_variation` is not `people`. | — |
+| End label | `endLabel` | text | No | — | — | The right end of the timeline line, e.g. Today. Leave empty for the last milestone's year. Shown when `classes_variation` is not `people`. | — |
+| Milestone heading level | `headingLevel` | select | No | `h3` | H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | The heading level of each milestone title; choose the level after the heading above the timeline. Shown when `classes_variation` is not `people`. | — |
+| Title | `title` | text | No | — | — | The heading in the centre of the block, e.g. Progress starts with people. Shown when `classes_variation` is `people`. | — |
+| Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | The heading level of the title; choose the level after the heading above the block. Shown when `classes_variation` is `people`. Delivered with `title` (field collapse). | — |
+| Description | `description` | richtext | No | "" | — | The text under the title. Shown when `classes_variation` is `people`. | — |
 
 #### Additional tab — Time Line
 
@@ -139,6 +172,20 @@ Stored on a new component (definition template): `titleType` = `"h2"`.
 | Margin top | `classes_margintop` | select | No | "" | Default (""), 0 (none) (`mt-0`), 0.25rem (space-100) (`mt-100`), 0.5rem (space-200) (`mt-200`), 0.75rem (space-300) (`mt-300`), 1rem (space-400) (`mt-400`), 1.25rem (space-500) (`mt-500`), 1.5rem (space-600) (`mt-600`), 2rem (space-800) (`mt-800`), 2.5rem (space-1000) (`mt-1000`), 3rem (space-1200) (`mt-1200`), 4rem (space-1600) (`mt-1600`), 5rem (space-2000) (`mt-2000`), 6rem (space-2400) (`mt-2400`), 7.5rem (space-3000) (`mt-3000`) | Delivered as a block class. | — |
 | Margin bottom | `classes_marginbottom` | select | No | "" | Default (""), 0 (none) (`mb-0`), 0.25rem (space-100) (`mb-100`), 0.5rem (space-200) (`mb-200`), 0.75rem (space-300) (`mb-300`), 1rem (space-400) (`mb-400`), 1.25rem (space-500) (`mb-500`), 1.5rem (space-600) (`mb-600`), 2rem (space-800) (`mb-800`), 2.5rem (space-1000) (`mb-1000`), 3rem (space-1200) (`mb-1200`), 4rem (space-1600) (`mb-1600`), 5rem (space-2000) (`mb-2000`), 6rem (space-2400) (`mb-2400`), 7.5rem (space-3000) (`mb-3000`) | Delivered as a block class. | — |
 
+### Time Line Milestone (`time-line-item`)
+
+Model `time-line-item`; template name "Time Line Milestone" (the block class AEM renders).
+
+#### Milestone tab — Time Line Milestone
+
+| Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
+| ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Year | `year` | text | No | — | — | e.g. 1968 or Today. The first and last milestones' years label the timeline line. | — |
+| Title | `title` | text | No | — | — | — | — |
+| Description | `description` | richtext | No | "" | — | — | — |
+| Image | `image` | reference | No | — | — | — | — |
+| Image Alt Text | `imageAlt` | text | No | — | — | Describe the image; leave empty when it is decorative. Delivered with `image` (field collapse). | — |
+
 ### Time Line Photo (`time-line-image`)
 
 Model `time-line-image`; template name "Time Line Photo" (the block class AEM renders).
@@ -147,7 +194,7 @@ Model `time-line-image`; template name "Time Line Photo" (the block class AEM re
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Photo | `image` | reference | No | — | — | A decorative photo around the text (hidden from screen readers). Up to nine photos have a place; the first nine are shown. | — |
+| Photo | `image` | reference | No | — | — | People variation: a decorative photo around the text (hidden from screen readers). Up to nine photos have a place; the first nine are shown. | — |
 
 ### Time Line Button (`time-line-cta`)
 
@@ -165,10 +212,11 @@ Model `time-line-cta`; template name "Time Line Button" (the block class AEM ren
 
 Notes:
 
-- **Title Type** collapses into the Title (AEM delivery rules): the title is delivered as a heading of that level (H2 by default). Choose the level after the heading above the block so the page's heading hierarchy doesn't skip a level.
-- **Button Label** collapses into the Button Link: it is delivered as the link's text. Left empty, the button shows the link.
-- The photos have no alt text field: they are decorative (`aria-hidden`), as in the design.
-- React property → field: `title` → Title (and Title Type), `description` → Description, `photos[]` → Time Line Photo items, `actions[]` (`label`, `href`) → Time Line Button items (Button Label, Button Link), `id` → Anchor ID (Additional tab, e.g. `anchor-our-people`).
+- **Variation** is a `classes_*` field: it is delivered as the block class `people` (Default has none), which picks the rendering and the styles.
+- **Title Type** collapses into the Title, **Image Alt Text** into the Milestone image and **Button Label** into the Button Link (AEM delivery rules).
+- A milestone needs at least a year, a title, a description or an image to be shown. The year row needs both ends: Start / End label, or two milestones with a Year.
+- People photos have no alt text field: they are decorative (`aria-hidden`), as in the design. A tenth photo and the ones after it aren't shown (placeholders in the editor so they can be removed).
+- A People button opens a new window only with **Open in: New window**, and then says so to screen reader users.
 
 ## Screenshot-Based Authoring Steps
 
@@ -181,63 +229,68 @@ Not recorded: no Universal Editor screenshots were taken (Blocked: author access
 | Field | Value |
 | --- | --- |
 | Component | Time Line (in the section's Add menu) |
-| Title | Progress starts with people |
-| Title Type | H2 |
-| Description | Different perspectives make better possibilities. We bring together curious minds, deep expertise and a culture of continuous learning. |
+| Variation | Default |
+| Start label / End label | Empty (1968 and Today from the milestones) |
+| Milestone heading level | H3 (a heading H2 above the block) |
 
-### Authoring Step 2: Add the photos and the buttons
+### Authoring Step 2: Add the milestones
 
 Not recorded: no Universal Editor screenshots were taken (Blocked: author access).
 
 ### Values to Enter
 
-| Item | Field | Value |
-| --- | --- | --- |
-| Time Line Photo (×9) | Photo | Nine photos from the DAM |
-| Time Line Button | Button Link / Button Label / Open in | /people, Meet our people, Same window |
-| Time Line Button | Button Link / Button Label / Open in | /careers, Explore careers, Same window |
+| Year | Title | Description | Image |
+| --- | --- | --- | --- |
+| 1968 | An idea takes shape | Mr. Fakir Chand Kohli, fondly known as the Father of Indian IT, … | A portrait from the DAM |
+| 1971 | Beyond borders | TCS wins its first external contract … | A photo from the DAM |
+| Today | Building what comes next | Our history is still being written. … | A photo from the DAM |
 
 ## Variations
 
 ### Default
 
-The design: title, description, two buttons and nine photos.
+The timeline of the approved screenshot: year row, cards with the image on top (staggered heights in a cycle of six), round arrows.
 
-### Fewer photos or buttons
+### People
 
-Fewer photos leave their places empty (the blue background shows); without buttons the column ends with the description. A button opening a new window says so to screen reader users (placeholder `opensInNewTab`).
+The PeopleSection design: title, description, up to two or more buttons, nine photo places per layout.
 
 ## Complete Authoring Example
 
-The test page `drafts/time-line.html` holds the design's content (with placeholder photos) and a second block with a title, one photo and a button opening a new window. As delivered by AEM (a row per property; a row per Time Line Photo: the photo; a row per Time Line Button: the tab cell, the link with its label, Open in):
+The test page `drafts/time-line.html` holds a Default timeline (eight milestones) and two People blocks (the design's content, and one with a title, one photo and a button opening a new window); the images are placeholders. As delivered by AEM:
 
 ```html
 <div class="time-line">
+  <div><div>headingLevel</div><div>h3</div></div>
+  <div><div></div><div><p>1968</p></div><div><p>An idea takes shape</p></div><div><p>Mr. Fakir Chand Kohli …</p></div><div><picture><img src="…" alt="Portrait of F. C. Kohli"></picture></div></div>
+</div>
+
+<div class="time-line people">
   <div><div>title</div><div><h2>Progress starts with people</h2></div></div>
   <div><div>description</div><div><p>Different perspectives make better possibilities. …</p></div></div>
   <div><div><picture><img src="…" alt=""></picture></div></div>
   <div><div></div><div><p><a href="/people">Meet our people</a></p></div><div></div></div>
-  <div><div></div><div><p><a href="/careers">Explore careers</a></p></div><div>new-window</div></div>
 </div>
 ```
 
+On the page the rows are told apart by their cells: properties 2, Photo 1, Button 3, Milestone 4 or more (in Universal Editor, by their model).
+
 ## Content and Asset Guidelines
 
-- Photos are cropped to fill their place (`object-fit: cover`), from about 17% to 48% of the block's width: keep the subject in the centre; at least 900px wide.
-- The photos are shown at 40% to 66% opacity under a dark gradient: they set the mood and never need to be read.
-- Keep the description to two or three lines (at most 35rem wide) and the button labels short.
+- Default: images are cropped to fill their card (`object-fit: cover`, about square): keep the subject in the centre; at least 640px wide. Keep descriptions to about 40 words.
+- Default: a four-digit Year is marked up as `<time datetime="YYYY">`; other values (Today, 1990s) are plain text.
+- People: photos are shown at 40% to 66% opacity under a dark gradient; they set the mood and never need to be read. Keep the description to two or three lines.
 
 ## Accessibility
 
-- The block is a region named by its title (`role="region"`, `aria-labelledby`, as the design's `<section aria-labelledby>`); the title is a heading of the authored level.
-- The photos are decorative: the collage is `aria-hidden` and the images have an empty alt.
-- The buttons are links (`a.button`), at least 3rem high; a button opening a new window says so (`announceNewTab` through `decorateButton`). Focus: a 3px white outline, 4px away from the button.
-- Contrast: white on #064b83 is 8.9:1; the description (white at 84%) and the button border (white at 85%) stay above 4.5:1 and 3:1 on the blue. Over the photos it depends on the photos (they are faded and darkened): Not recorded.
-- Nothing moves on its own; the button's colour transition is turned off for reduced motion.
+- Default: the milestones are an ordered list inside a region labelled with the placeholder `timeLine` ("Timeline"); each title is a heading of the authored level. The year row is `aria-hidden` (the list gives the same information). The arrows are `<button>`s with accessible names and `aria-controls`; at the start / end they are `aria-disabled` and fade out, but stay visible while focused. The focused strip scrolls with the arrow keys, Home and End.
+- People: the block is a region named by its title; the photos are decorative (`aria-hidden`, empty alt); the buttons are links at least 3rem high and announce a new window.
+- Contrast: Default white (#fff) and the description (#cdcdcd) on #202126: 16.07:1 and 10.11:1 (the text never sits on the images); People white on #064b83 8.97:1, the description 6.82:1.
+- Nothing moves on its own; transitions are off for reduced motion.
 
 ## Data Layer and Analytics
 
-The block is added to the Adobe Client Data Layer by `decorators/data-layer-decorator.js` like every block. The buttons carry `data-cmp-interaction="cta"`; clicks are captured centrally. The block pushes no events itself.
+The block is added to the Adobe Client Data Layer by `decorators/data-layer-decorator.js` like every block. The arrows carry `data-cmp-interaction="previous"` / `"next"`, the People buttons `data-cmp-interaction="cta"`; clicks are captured centrally. The block pushes no events itself.
 
 ## Personalization
 
@@ -245,14 +298,15 @@ None. No personalization is implemented on the site (see the knowledge base page
 
 ## Responsive Behavior
 
-Mobile first: the base styles are the design's mobile layout, `@media (width > 640px)` its desktop layout (the design's 640px breakpoint is the site's, KB-D-087).
+Mobile first, the site's breakpoints (KB-D-087): `@media (width > 640px)` tablet, `@media (width >= 1024px)` desktop.
 
-| Width | Layout |
-| --- | --- |
-| <= 640px | At least 37.5rem high, 4rem above and below; photos 40% × 24% at 42% opacity (with the design's per-photo sizes), in the mobile places; buttons stacked, as wide as the column (at most 17.5rem) |
-| > 640px | At least 40rem high, 5rem above and below; photos 30% × 40% at 66% opacity (with the design's per-photo sizes), in the desktop places; the column at most 37.5rem wide; buttons side by side |
+| Width | Default | People |
+| --- | --- | --- |
+| <= 640px | Cards 17.5rem wide (the next one peeks in), arrows 2.75rem | At least 37.5rem high; photos in the mobile places; buttons stacked (at most 17.5rem) |
+| 641–1023px | Cards 18.75rem wide | At least 40rem high; photos in the desktop places; buttons side by side |
+| >= 1024px | Cards 19.8125rem (317px) wide, arrows 3.125rem (50px) | As tablet |
 
-The content takes the page gutter (`--page-gutter`); in a section that already has it the block adds none. The title is Heading 1 size (`--heading-font-size-xxl`: 32 / 40 / 48px), bold; the description 1rem with a 1.6 line height.
+Default takes the page gutter (`--page-gutter`; in a section that already has it, the block adds none) and the design's type levels: the year labels Heading 4 (`--heading-font-size-m`), the year Heading 2 semibold (`--heading-font-size-xl`), the title Heading 5 (`--heading-font-size-s`), the description Label (`--label-font-size`).
 
 ## For Developers
 
@@ -262,59 +316,78 @@ The content takes the page gutter (`--page-gutter`); in a section that already h
 blocks/time-line/
 ├── README.md
 ├── _time-line.json
+├── time-line-milestones.js
+├── time-line-people.js
 ├── time-line.css
 └── time-line.js
 ```
 
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
-| [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `time-line.js`: { moveInstrumentation } |
-| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `time-line.js`: { decorateButton } |
-| [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `time-line.js`: { fromCell } |
-| [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `time-line.js`: { buildEditorItems, editorItemHint } |
-| [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `time-line.js`: { buildHeading } |
-| [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `time-line.js`: { pictureOf } |
-| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `time-line.js`: { KEY_VALUE_ITEM, itemRows, withoutTabCells } |
-| [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `time-line.js`: { uniqueId } |
-| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `time-line.js`: { NEW_WINDOW, linkOf } |
-| [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `time-line.js`: { getPlaceholders } |
-| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `time-line.js`: { readProperties, textOf } |
+| [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `time-line-milestones.js`: { moveInstrumentation } |
+| [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `time-line-milestones.js`: { fromCell } |
+| [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `time-line-milestones.js`: { buildEditorItems, editorItemHint } |
+| [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `time-line-milestones.js`: { buildHeading } |
+| [`decorators/icon-button-decorator.js`](../../decorators/icon-button-decorator.js) | `createIconButton` | `time-line-milestones.js`: { createIconButton } |
+| [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `time-line-milestones.js`: { pictureOf } |
+| [`decorators/scroller-decorator.js`](../../decorators/scroller-decorator.js) | `createScroller` (previous / next, scroll indicator, mouse drag, keyboard, loop and initial item for a CSS horizontal scroller; active only while it scrolls) | `time-line-milestones.js`: { createScroller } |
+| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `time-line-milestones.js`: { itemRows, matchCells, withoutTabCells } |
+| [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `time-line-milestones.js`: { uniqueId } |
+| [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `time-line-milestones.js`: { getPlaceholders } |
+| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `time-line-milestones.js`: { textOf } |
+| [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `time-line-people.js`: { moveInstrumentation } |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `time-line-people.js`: { decorateButton } |
+| [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `time-line-people.js`: { fromCell } |
+| [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `time-line-people.js`: { buildEditorItems, editorItemHint } |
+| [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `time-line-people.js`: { buildHeading } |
+| [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `time-line-people.js`: { pictureOf } |
+| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `time-line-people.js`: { itemRows, withoutTabCells } |
+| [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `time-line-people.js`: { uniqueId } |
+| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `time-line-people.js`: { NEW_WINDOW, linkOf } |
+| [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `time-line-people.js`: { getPlaceholders } |
+| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `time-line-people.js`: { textOf } |
+| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `time-line.js`: { readProperties } |
 
 <!-- END GENERATED: files -->
 
-- `time-line.js` reads the properties (`readProperties`), the Photo rows (`itemRows`, `KEY_VALUE_ITEM` rows without a link) and the Button rows (rows with a link; `withoutTabCells` against `CTA_LAYOUT`: tab, link, Open in), then builds `.time-line-collage` (`aria-hidden`, a `.time-line-photo` per photo, the first nine) and `.time-line-content` (`.time-line-title`, `.time-line-description`, `.time-line-actions`).
-- The buttons are the site's outline buttons (`decorateButton`, type `outline`), restyled in `time-line.css` (white outline, `--radius-s` corners, white fill on hover).
-- Editor: rows without content (and photos beyond the ninth) render as placeholders (`buildEditorItems`); photos keep their instrumentation and can be selected (`pointer-events: auto` on `[data-aue-resource]`).
-- Animation: registered in `decorators/motion-decorator.js` (`CONTENT_TARGETS`: the content column; the photos stay).
+- `time-line.js` reads the properties (`readProperties`) and hands the block to the renderer of its variation class: `time-line-people.js` for `people`, else `time-line-milestones.js`. Add a variation there (`VARIATIONS`), as an option of `classes_variation`, and as a section of `time-line.css` scoped to its class.
+- `time-line-milestones.js`: Milestone rows (`itemRows`, 4+ cells; `withoutTabCells` / `matchCells` against `MILESTONE_LAYOUT`: tab, year, title, description, image), the year row (`.time-line-header`, its line the scroller's indicator), the strip (`.time-line-strip` > `.time-line-viewport` > `ol.time-line-list` + the arrows) and `createScroller` (`decorators/scroller-decorator.js`). The progress width is `(1 + offset × (count − 1)) / count` from `--scroller-thumb-offset` and `--time-line-count`.
+- `time-line-people.js`: Photo rows (1 cell) and Button rows (3 cells), the collage (`.time-line-people-collage`, the first nine) and the content (`.time-line-people-content`); the buttons are the site's outline buttons (`decorateButton`, type `outline`) in the design's look.
+- `time-line.css`: Default under `.time-line:not(.people)`, People under `.time-line.people`; neither variation's rules reach the other.
+- Editor: rows without content render as placeholders (`buildEditorItems`); every rendered element keeps its instrumentation (`moveInstrumentation`, `fromCell`, `buildHeading`, `pictureOf`).
+- Animation: registered in `decorators/motion-decorator.js` (`CONTENT_TARGETS`: the year row and the milestones one after another, or the People content).
 
 ## Extending the Block
 
-- More photo places: add `:nth-child()` rules to both layouts of `time-line.css` and raise `PHOTO_SLOTS` in `time-line.js`.
-- A new Button field: add it to the `time-line-cta` model, `CTA_LAYOUT` and `test/items/item-rows.test.mjs`.
+- A new variation: see For Developers.
+- More Default image heights: add `:nth-child()` ratios (and change the `6n` cycle) in `time-line.css`.
+- A new Milestone field: add it to the `time-line-item` model, `MILESTONE_LAYOUT`, `MATCHERS` and `test/items/item-rows.test.mjs`, and raise `time-line-item` in `xwalk/max-cells` (`.eslintrc.js`).
 
 ## For Site Administrators
 
-Placeholders used (add them to each locale's placeholders sheet to translate): `opensInNewTab` ((opens in a new tab)), `itemEditorHint` (editor only). Images are delivered with the page; nothing else needs publishing.
+Placeholders used (add them to each locale's placeholders sheet to translate): `timeLine` (Timeline), `timeLinePrevious` (Previous milestones), `timeLineNext` (Next milestones), `opensInNewTab` ((opens in a new tab)), `itemEditorHint` (editor only). Images are delivered with the page; nothing else needs publishing.
 
 ## For Architects
 
-A new block requested next to Image Collage, which has the same purpose (KB-D-110, Proposed): it reuses the button, heading, image, content and editor item decorators and the cells, links, ids, placeholders and properties utils, and imports nothing from Image Collage. Content model: item children (decision log: item children instead of composite multifields).
+A new block requested by the user (KB-D-110, Proposed): its Default variation overlaps History Timeline and its People variation Image Collage. It reuses the scroller, button, icon button, heading, image, content and editor item decorators and the cells, ids, links, placeholders and properties utils, and imports nothing from the other blocks. Content model: item children (decision log: item children instead of composite multifields).
 
 ## For QA and Support Teams
 
-Check on `drafts/time-line.html` at 1440, 800 and 390px: the nine photos in their places, the gradient, the centred column; the buttons side by side above 640px and stacked below; hover and focus of the buttons; the second block's new-window hint; no horizontal page scroll on mobile.
+Check on `drafts/time-line.html` at 1855, 1440, 800 and 390px. Default: the card sizes and image heights, the progress line at the start (one milestone's share) and the end (full), the previous arrow hidden at the start and the next one at the end, the arrow keys, Home and End on the focused strip. People: the nine photos in their places, the centred column, the buttons side by side above 640px and stacked below, the second block's new-window hint. No horizontal page scroll on mobile.
 
 ## Troubleshooting
 
 | Symptom | Cause | Resolution |
 | --- | --- | --- |
-| A photo isn't shown | It has no image, or it is the tenth or later | Add an image, or remove photos beyond the ninth |
-| A button isn't shown | It has no link | Fill in Button Link |
+| A milestone isn't shown | It has no year, title, description or image | Fill in at least one of them |
+| The year row is missing | No Start / End label and fewer than two milestones with a Year | Fill in Start label and End label |
+| Photos or buttons don't show in a Default block (or milestones in People) | Items of the other variation | Change the Variation, or use the items of this one |
+| The arrows are missing | The strip doesn't scroll (all cards fit) | Expected |
 | Time Line isn't in the editor's Add menu | Universal Editor reads the component definitions from the branch the site is configured with (`main`) | Merge the pull request into `main` |
 
 ## Performance Considerations
 
-No dependencies and no layout reads while decorating. The photos are the authored, optimized `<picture>`s, lazy loaded and decoded asynchronously (decorative, never the LCP element).
+No dependencies and no layout reads while decorating: the scroller measures in a shared animation frame. Images are the authored, optimized `<picture>`s (People photos lazy and decoded asynchronously). The progress line is a CSS width from one custom property.
 
 ## Security and Privacy
 
@@ -322,15 +395,15 @@ No personal data, no external requests; links are the authored ones.
 
 ## Known Limitations
 
-- The title uses the site's Heading 1 size (32 / 40 / 48px); the design's `clamp(2rem, 4vw, 3.25rem)` reaches 52px on wide screens.
-- Inside a Dark, Dark green or Navy section the site's theme contract styles the outline buttons too: on hover their text turns black instead of the block's blue.
-- The photo places are fixed (nine per layout); they don't adapt to the photos' shapes.
+- Default: the image heights repeat every six milestones; they don't follow the images' own shapes. The approved screenshot is a desktop design: the tablet and mobile card widths (18.75rem, 17.5rem) are derived from it.
+- People: the title uses the site's Heading 1 size (32 / 40 / 48px); the design's `clamp(2rem, 4vw, 3.25rem)` reaches 52px on wide screens. Inside a Dark, Dark green or Navy section the site's theme contract styles its outline buttons too (on hover their text turns black instead of blue).
 
 ## Related Documentation
 
 - [blocks/README.md](../README.md)
+- [History Timeline](../history-timeline/README.md)
 - [Image Collage](../image-collage/README.md)
-- [decorators/README.md](../../decorators/README.md) (button and editor item decorators)
+- [decorators/README.md](../../decorators/README.md) (scroller, button, icon button and editor item decorators)
 
 <!-- BEGIN GENERATED: usage (npm run build:docs) -->
 
@@ -345,3 +418,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Date | Change |
 | --- | --- |
 | 9 December 2026 | New block from the PeopleSection React component |
+| 9 December 2026 | Variations Default (the approved timeline screenshot) and People (the PeopleSection design); the model, styles and script supplied as People drafts made to build, render and pass lint and tests |

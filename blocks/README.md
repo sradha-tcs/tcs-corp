@@ -55,7 +55,7 @@ The project-wide rules, architecture and standards are in the [project knowledge
 | [Teaser](./teaser/README.md) (`teaser`) | Container | Title, text, image and links in one of four layouts | Layouts (Image & Text, Text split, Background image, Card), image positions, BG Color, styles | Yes | Active | [README](./teaser/README.md) |
 | [Testimonial](./testimonial/README.md) (`testimonial`) | Container | A client testimonial with author, image and stats | BG Color, show / hide options | Yes | Active | [README](./testimonial/README.md) |
 | [Text Block](./text-block/README.md) (`text-block`) | Independent | Proxy of the built-in Text: the same rich text and toolbar plus text size, alignment, maximum width and columns | Text size (regular, large, small), alignment, maximum width (75 / 66 / 50%), two columns | Yes | Active | [README](./text-block/README.md) |
-| [Time Line](./time-line/README.md) (`time-line`) | Container | A centred title, description and buttons on a blue background framed by up to nine decorative photos (the PeopleSection design) | Title heading level; buttons opening in a new window | Yes | Active (Proposed, KB-D-110) | [README](./time-line/README.md) |
+| [Time Line](./time-line/README.md) (`time-line`) | Container | Default: a horizontal timeline of milestone cards (image, year, title, description) with a progress line and round arrows; People: a centred title, description and buttons framed by up to nine decorative photos | Variation Default or People; milestone and title heading levels; buttons opening in a new window | Yes | Active (Proposed, KB-D-110) | [README](./time-line/README.md) |
 | [Title Block](./title-block/README.md) (`title-block`) | Independent | Proxy of the built-in Title: the same heading plus the core Title's link, an eyebrow, size, alignment and colour | Size (Display 1–3, H1–H6 sizes), alignment, colour (default, secondary, brand), eyebrow, link | Yes | Active | [README](./title-block/README.md) |
 | [Video](./video/README.md) (`video`) | Independent | A DAM, YouTube or Vimeo video inline or in a pop-up, with poster and captions | Inline or pop-up, autoplay / loop options | Yes | Active | [README](./video/README.md) |
 
@@ -114,7 +114,7 @@ Default content (Text, Title, Image) is authored with AEM's built-in components,
 | [Teaser](./teaser/README.md) (`teaser`) | `teaser` | Link (`teaser-link`), Stat (`teaser-stat`) |
 | [Testimonial](./testimonial/README.md) (`testimonial`) | `testimonial` | Stat (`testimonial-stat`) |
 | [Text Block](./text-block/README.md) (`text-block`) | `richtext` | richtext (`richtext`) |
-| [Time Line](./time-line/README.md) (`time-line`) | `time-line` | Time Line Photo (`time-line-image`), Time Line Button (`time-line-cta`) |
+| [Time Line](./time-line/README.md) (`time-line`) | `time-line` | Time Line Milestone (`time-line-item`), Time Line Photo (`time-line-image`), Time Line Button (`time-line-cta`) |
 
 <!-- END GENERATED: relationships -->
 
