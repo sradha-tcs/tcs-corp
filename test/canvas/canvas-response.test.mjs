@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   answerFor, contextMessages, detectTopic, pageImage, refinementsFor, relatedPages, revealTiming,
-  validatePrompt, wordsOf,
+  storedTurns, validatePrompt, wordsOf,
 } from '../../scripts/canvas/canvas-response.js';
 import { parseInline, parseMarkdown } from '../../scripts/canvas/canvas-markdown.js';
 import {
@@ -40,9 +40,10 @@ describe('contextMessages', () => {
 });
 
 describe('the dummy answers (canvas-answers.json)', () => {
-  it('every topic has an answer and refinements, and its pattern is valid', () => {
+  it('every topic has an answer, refinements and a type label, and its pattern is valid', () => {
     Object.entries(answers.topics).forEach(([name, topic]) => {
       assert.ok(topic.answer?.length > 50, `${name} answer`);
+      assert.ok(topic.label?.trim(), `${name} label`);
       assert.ok(topic.refinements?.length >= 3, `${name} refinements`);
       if (topic.pattern) assert.doesNotThrow(() => new RegExp(topic.pattern, 'i'), name);
     });
@@ -70,6 +71,11 @@ describe('the dummy answers (canvas-answers.json)', () => {
     assert.equal(blocks.find((b) => b.type === 'heading')?.inline[0].text, 'Frame the opportunity');
     assert.equal(blocks.find((b) => b.type === 'list')?.items.length, 4);
     assert.deepEqual(refinements, ['Explore AI and data', 'Modernise our cloud', 'Show me industry examples', 'Create a phased roadmap']);
+  });
+
+  it('says what kind of answer it is (the topic\'s label)', () => {
+    assert.equal(answerFor(ask('Agentic AI'), answers).type, 'AI and data');
+    assert.equal(answerFor(ask('Hello'), answers).type, 'Overview');
   });
 
   it('after a thumbs down the first refinement offers an expert', () => {
@@ -138,5 +144,24 @@ describe('revealTiming', () => {
 describe('parseInline', () => {
   it('bold, emphasis and links', () => {
     assert.deepEqual(parseInline('**Start:** go').map((p) => p.type), ['strong', 'text']);
+  });
+});
+
+describe('storedTurns (the conversation a reload restores)', () => {
+  it('keeps a question still waiting as stopped (Retry), a streaming answer as complete', () => {
+    const turns = [
+      { prompt: 'a', answer: 'A', status: 'complete' },
+      { prompt: 'b', answer: 'B', status: 'typing', stage: 'writing' },
+      { prompt: 'c', status: 'loading', stage: 'searching' },
+      { prompt: '', status: 'complete' },
+    ];
+    const stored = storedTurns(turns, 20);
+    assert.deepEqual(stored.map((t) => t.status), ['complete', 'complete', 'stopped']);
+    assert.ok(stored.every((t) => !('stage' in t)));
+  });
+
+  it('keeps the last turns only', () => {
+    const turns = Array.from({ length: 5 }, (_, i) => ({ prompt: `q${i}`, status: 'complete' }));
+    assert.deepEqual(storedTurns(turns, 2).map((t) => t.prompt), ['q3', 'q4']);
   });
 });

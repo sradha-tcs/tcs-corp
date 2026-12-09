@@ -6,10 +6,13 @@
  * the bars while an answer is pending (conversation-canvas:busy) so they offer Stop
  * (conversation-canvas:stop).
  *
- * A turn: the question (in quotes), the source (Local preview), the answer streaming in, the
- * actions (N related items, thumbs up / down, copy, regenerate), the related website content
- * (the list the related items button opens), More from TCS (cards of the same pages) and
- * Where next? (follow-up questions). New conversation (in the header) starts again.
+ * A turn: the question (in quotes), the stage while it is generated (understanding, searching,
+ * writing), then the source and type of the answer (Local preview · AI and data), the answer
+ * streaming in, the actions (N related items, thumbs up / down, copy, regenerate), the related
+ * website content (the list the related items button opens), More from TCS (cards of the same
+ * pages) and Where next? (follow-up questions, Ask your own question). New conversation (in the
+ * header) starts again. One live region announces the stages, the outcome, copy and feedback;
+ * Escape stops an answer being generated.
  * Answers come from canvas-model.js (a dummy model until an AI model is connected); the related
  * pages are the site's own (the query index, canvas-response.js relatedPages).
  */
@@ -22,10 +25,10 @@ import { getPages } from '../../utils/query-index.js';
 import { indexRoot, pageLink } from '../../utils/site.js';
 import {
   CANVAS_PAGE_CLASS, CARDS_LIMIT, COPIED_DURATION, MAX_CONVERSATION_TURNS, PROMPT_PARAM,
-  RELATED_LIMIT, STORAGE_KEY,
+  RELATED_LIMIT, RESPONSE_STAGES, STAGE_SEARCHING_AFTER, STORAGE_KEY,
 } from './canvas-config.js';
 import {
-  contextMessages, pageImage, relatedPages, revealTiming, validatePrompt,
+  contextMessages, pageImage, relatedPages, revealTiming, storedTurns, validatePrompt,
 } from './canvas-response.js';
 import { askModel, loadAnswers } from './canvas-model.js';
 import { renderMarkdown, wrapWords } from './canvas-markdown.js';
@@ -37,10 +40,11 @@ const state = {
   t: (key, fallback) => fallback,
   root: null,
   ids: 0,
+  announcer: null,
 };
 
 // what the turns' buttons call (set once ask and regenerateFrom are defined, below)
-const on = { ask: () => {}, regenerate: () => {} };
+const on = { ask: () => {}, regenerate: () => {}, newConversation: () => {} };
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -68,11 +72,9 @@ const wait = (ms, signal) => new Promise((resolve) => {
 
 /* ---------- storage ---------- */
 
-/** the stored turns: not loading or typing (a reload shows them complete or stopped) */
+/** the stored turns: a reload shows them complete, or stopped (with Retry) if still waiting */
 function save() {
-  const turns = state.turns.filter((turn) => turn.status !== 'loading').map((turn) => ({
-    ...turn, status: turn.status === 'typing' ? 'complete' : turn.status,
-  })).slice(-MAX_CONVERSATION_TURNS);
+  const turns = storedTurns(state.turns, MAX_CONVERSATION_TURNS);
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(turns));
   } catch {
@@ -90,7 +92,37 @@ function restore() {
   }
 }
 
+/* ---------- announcements ---------- */
+
+/**
+ * Says something to screen readers through the page's one live region (made at start, so every
+ * message is announced: a region added with its text often isn't); the same message again is
+ * announced again
+ */
+function announce(message) {
+  const region = state.announcer;
+  if (!region || !message) return;
+  region.textContent = '';
+  requestAnimationFrame(() => { region.textContent = message; });
+}
+
 /* ---------- the bars ---------- */
+
+/** the Canvas bar in view (the floating one, else the first shown): where the visitor types */
+function barInput() {
+  const inputs = [...document.querySelectorAll('.conversation-canvas-search-form input')]
+    .filter((input) => input.getClientRects().length && !input.closest('[inert]'));
+  return inputs.find((input) => input.closest('.conversation-canvas-floating')) || inputs[0] || null;
+}
+
+/** empties every Canvas bar (New conversation) */
+function clearBars() {
+  document.querySelectorAll('.conversation-canvas-search-form input').forEach((input) => {
+    if (!input.value) return;
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+  });
+}
 
 /**
  * Tells every Canvas bar whether an answer is pending (they show Stop then): an event for the
@@ -112,6 +144,8 @@ const pageSummary = (page) => ({
   image: pageImage(page),
   imageAlt: page.row?.cardImageAlt || '',
   eyebrow: page.row?.eyebrow || page.row?.category || page.contentType || '',
+  // the kind of page (Article, Case study, Insight, ...): on the related list
+  type: page.contentType || page.row?.category || '',
   readingTime: page.readingTime || '',
 });
 
@@ -130,15 +164,28 @@ const readingTimeOf = (value) => (/^\d+$/.test(String(value).trim()) ? `${String
 
 /* ---------- rendering ---------- */
 
-const statusText = (turn) => {
+/** a stage of an answer being generated, as shown and announced */
+const stageText = (stage) => {
   const { t } = state;
   return {
-    loading: t('canvasGenerating', 'Generating a response'),
-    typing: t('canvasGenerating', 'Generating a response'),
+    understanding: t('canvasStageUnderstanding', 'Understanding your question'),
+    searching: t('canvasStageSearching', 'Searching TCS content'),
+    writing: t('canvasStageWriting', 'Writing the answer'),
+  }[stage] || t('canvasGenerating', 'Generating a response');
+};
+
+/** the outcome of an answer, as announced */
+const outcomeText = (turn) => {
+  const { t } = state;
+  return {
     error: t('canvasError', 'Something went wrong. Please try again.'),
     stopped: t('canvasStopped', 'Response stopped'),
   }[turn.status] || t('canvasAnswered', 'Response ready');
 };
+
+/** where an answer comes from and what kind it is: Local preview · AI and data */
+const sourceText = (turn) => [turn.source || state.t('canvasSource', 'Local preview'), turn.type]
+  .filter(Boolean).join(' · ');
 
 /** the related website content: the list the related items button opens */
 function buildRelatedList(turn, level) {
@@ -154,7 +201,9 @@ function buildRelatedList(turn, level) {
     const link = el('a', 'canvas-sources-item');
     link.href = pageLink(page.path);
     link.dataset.cmpInteraction = 'canvas-related';
-    link.append(el('span', 'canvas-sources-text', page.title), icon('arrow-right'));
+    const text = el('span', 'canvas-sources-text', page.title);
+    if (page.type) text.prepend(el('span', 'canvas-sources-type', page.type));
+    link.append(text, icon('arrow-right'));
     li.append(link);
     list.append(li);
   });
@@ -250,7 +299,7 @@ function buildCards(turn, level) {
 }
 
 /** the actions of an answer: related items, feedback, copy, regenerate */
-function buildActions(turn, index, body, related, live) {
+function buildActions(turn, index, body, related) {
   const { t } = state;
   const actions = el('div', 'canvas-answer-actions');
   if (related) {
@@ -281,7 +330,7 @@ function buildActions(turn, index, body, related, live) {
         onClick: () => {
           turn.feedback = turn.feedback === value ? '' : value;
           feedback.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === turn.feedback)));
-          live.textContent = turn.feedback ? t('canvasThanks', 'Thanks for your feedback') : '';
+          if (turn.feedback) announce(t('canvasThanks', 'Thanks for your feedback'));
           save();
         },
       });
@@ -291,23 +340,30 @@ function buildActions(turn, index, body, related, live) {
       button.setAttribute('aria-pressed', String(turn.feedback === value));
       feedback.append(button);
     });
+  // the confirmation shows next to the button for a moment (and is announced)
+  const confirmation = el('span', 'canvas-copy-confirmation', t('canvasCopiedShort', 'Copied'));
+  confirmation.setAttribute('aria-hidden', 'true');
+  let copiedTimer = 0;
   const copy = createIconButton({
     label: t('canvasCopy', 'Copy response'),
     icon: 'copy',
     type: 'tertiary',
     className: 'canvas-icon-button canvas-copy',
     onClick: async () => {
+      clearTimeout(copiedTimer);
       try {
         await navigator.clipboard.writeText(body.innerText.trim());
-        live.textContent = t('canvasCopied', 'Response copied');
+        announce(t('canvasCopied', 'Response copied'));
         copy.classList.add('is-done');
+        copiedTimer = setTimeout(() => copy.classList.remove('is-done'), COPIED_DURATION);
       } catch {
-        live.textContent = t('canvasCopyFailed', 'Copy failed: select the text to copy it');
+        announce(t('canvasCopyFailed', 'Copy failed: select the text to copy it'));
       }
-      setTimeout(() => copy.classList.remove('is-done'), COPIED_DURATION);
     },
   });
   copy.dataset.cmpInteraction = 'canvas-copy';
+  const copyWrap = el('span', 'canvas-copy-wrap');
+  copyWrap.append(copy, confirmation);
   const regenerate = createIconButton({
     label: t('canvasRegenerate', 'Regenerate response'),
     icon: 'refresh',
@@ -317,7 +373,7 @@ function buildActions(turn, index, body, related, live) {
   });
   regenerate.dataset.cmpInteraction = 'canvas-regenerate';
   regenerate.disabled = !!state.pending;
-  actions.append(feedback, copy, regenerate);
+  actions.append(feedback, copyWrap, regenerate);
   return actions;
 }
 
@@ -338,14 +394,44 @@ function buildPills(questions, className) {
   return list;
 }
 
-/** "Where next?": the follow-up questions of an answer */
+/** puts the cursor in the Canvas bar (to type a question of one's own) */
+function focusBar() {
+  const input = barInput();
+  if (!input) return;
+  input.focus({ preventScroll: true });
+}
+
+/** "Where next?": the follow-up questions of an answer, then Ask your own question (the bar) */
 function buildWhereNext(turn, level) {
   const section = el('section', 'canvas-where-next');
   const title = el(`h${level}`, 'canvas-section-label', state.t('canvasWhereNext', 'Where next?'));
   title.id = `canvas-where-next-${turn.id}`;
   section.setAttribute('aria-labelledby', title.id);
-  section.append(title, buildPills(turn.refinements, 'canvas-refinements'));
+  const pills = buildPills(turn.refinements || [], 'canvas-refinements');
+  const own = el('button', 'canvas-ask-own', state.t('canvasAskOwn', 'Ask your own question'));
+  own.type = 'button';
+  own.dataset.cmpInteraction = 'canvas-ask-own';
+  own.addEventListener('click', focusBar);
+  const li = el('li', 'canvas-ask-own-item');
+  li.append(own);
+  pills.append(li);
+  section.append(title, pills);
   return section;
+}
+
+/** what can be done after a failed or stopped answer: Retry, or start a new conversation */
+function buildRecovery(index) {
+  const list = el('div', 'canvas-recovery');
+  const retry = el('button', 'tag tag-filter canvas-pill canvas-retry', state.t('canvasRetry', 'Retry'));
+  retry.type = 'button';
+  retry.disabled = !!state.pending;
+  retry.addEventListener('click', () => on.regenerate(index));
+  const fresh = el('button', 'canvas-ask-own canvas-recovery-new', state.t('canvasNewConversation', 'New conversation'));
+  fresh.type = 'button';
+  fresh.dataset.cmpInteraction = 'canvas-new-conversation';
+  fresh.addEventListener('click', () => on.newConversation());
+  list.append(retry, fresh);
+  return list;
 }
 
 /** the DOM of a turn */
@@ -355,28 +441,22 @@ function buildTurn(turn, index) {
   // the first question is the page's h1, the later ones h2; the answer's headings one below
   const level = index === 0 ? 2 : 3;
   const question = el(index === 0 ? 'h1' : 'h2', 'canvas-question', turn.prompt);
-  // the source of the answer; while it is generating its icon twinkles (sparkles)
+  // while it is generated: the stage, the icon twinkling (sparkles); after: the source and type
   const generating = turn.status === 'loading' || turn.status === 'typing';
   const source = el('p', 'canvas-answer-status');
   const sourceIcon = icon(generating ? 'sparkles' : 'database');
   if (generating) sourceIcon.classList.add('canvas-answer-status-activity');
-  source.append(sourceIcon, el('span', '', state.t('canvasSource', 'Local preview')));
-  // the turn's state for screen readers (the visible parts don't say it)
-  const live = el('p', 'canvas-turn-status', statusText(turn));
-  live.setAttribute('role', 'status');
-  hideVisually(live);
-  article.append(question, source, live);
+  source.append(sourceIcon, el('span', 'canvas-answer-status-text', generating ? stageText(turn.stage) : sourceText(turn)));
+  article.append(question, source);
   if (turn.status === 'loading') return article;
-  // failed, or stopped before an answer came: what happened, and Retry
+  // failed, or stopped before an answer came: what happened, Retry or a new conversation
   if (turn.status === 'error' || (turn.status === 'stopped' && !turn.answer)) {
     const message = turn.status === 'error'
       ? el('p', 'canvas-error', state.t('canvasError', 'Something went wrong. Please try again.'))
       : el('p', 'canvas-stopped', state.t('canvasStopped', 'Response stopped'));
-    const retry = el('button', 'tag tag-filter canvas-pill canvas-retry', state.t('canvasRetry', 'Retry'));
-    retry.type = 'button';
-    retry.disabled = !!state.pending;
-    retry.addEventListener('click', () => on.regenerate(index));
-    article.append(message, retry);
+    if (turn.status === 'error') message.setAttribute('role', 'alert');
+    source.replaceChildren(icon('database'), el('span', 'canvas-answer-status-text', state.t('canvasSource', 'Local preview')));
+    article.append(message, buildRecovery(index));
     return article;
   }
   const body = el('div', 'canvas-prose');
@@ -385,10 +465,10 @@ function buildTurn(turn, index) {
   if (turn.status === 'typing') return article;
   if (turn.status === 'stopped') article.append(el('p', 'canvas-stopped', state.t('canvasStopped', 'Response stopped')));
   const related = turn.related?.length ? buildRelatedList(turn, level + 1) : null;
-  article.append(buildActions(turn, index, body, related, live));
+  article.append(buildActions(turn, index, body, related));
   if (related) article.append(related);
   if (turn.related?.length) article.append(buildCards(turn, level));
-  if (turn.refinements?.length) article.append(buildWhereNext(turn, level));
+  article.append(buildWhereNext(turn, level));
   return article;
 }
 
@@ -430,6 +510,16 @@ function setPendingControls(pending) {
   });
 }
 
+/** the stage of an answer being generated: shown in its turn and announced (once a stage) */
+function setStage(turn, stage) {
+  if (turn.stage === stage) return;
+  // eslint-disable-next-line no-param-reassign
+  turn.stage = stage;
+  const text = state.root.querySelector(`[data-turn="${turn.id}"] .canvas-answer-status-text`);
+  if (text) text.textContent = stageText(stage);
+  announce(stageText(stage));
+}
+
 /* ---------- asking ---------- */
 
 /** streams an answer in word by word (resolves when done or stopped) */
@@ -457,7 +547,10 @@ async function ask(prompt) {
   const controller = new AbortController();
   const previous = state.turns.at(-1);
   state.ids += 1;
-  const turn = { id: `${Date.now().toString(36)}-${state.ids}`, prompt: question, status: 'loading' };
+  const [understanding, searching, writing] = RESPONSE_STAGES;
+  const turn = {
+    id: `${Date.now().toString(36)}-${state.ids}`, prompt: question, status: 'loading', stage: understanding,
+  };
   const messages = contextMessages(state.turns, question);
   state.turns.push(turn);
   const trimmed = state.turns.length > MAX_CONVERSATION_TURNS;
@@ -467,26 +560,42 @@ async function ask(prompt) {
   // the whole list when the turns changed places (first turn, oldest dropped: h1 / h2)
   render(state.turns.length === 1 || trimmed ? undefined : turn);
   setPendingControls(true);
+  // kept at once: a reload before the answer arrives shows the question as stopped (Retry)
+  save();
   const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
   state.root.querySelector(`[data-turn="${turn.id}"]`)?.scrollIntoView({ block: 'start', behavior });
+  announce(stageText(understanding));
+  // understanding the question, then searching the site's content while the model answers
+  const searchingTimer = setTimeout(() => setStage(turn, searching), STAGE_SEARCHING_AFTER);
   try {
     const { signal } = controller;
     const result = await askModel({ messages, feedback: previous?.feedback, signal });
+    setStage(turn, searching);
     const related = await findRelated(question, result.keywords);
     if (controller.signal.aborted) throw new DOMException('stopped', 'AbortError');
     Object.assign(turn, {
-      answer: result.answer, refinements: result.refinements, related, status: 'typing',
+      answer: result.answer,
+      refinements: result.refinements,
+      related,
+      source: result.source || '',
+      type: result.type || '',
+      status: 'typing',
     });
+    turn.stage = writing;
     render(turn);
+    announce(stageText(writing));
     await reveal(turn, controller.signal);
     turn.status = controller.signal.aborted ? 'stopped' : 'complete';
   } catch (error) {
     turn.status = error.name === 'AbortError' ? 'stopped' : 'error';
   }
+  clearTimeout(searchingTimer);
+  delete turn.stage;
   state.pending = null;
   render(turn);
   setPendingControls(false);
   announceBusy(false);
+  announce(outcomeText(turn));
   save();
 }
 
@@ -507,15 +616,19 @@ function stop() {
   state.pending?.controller.abort();
 }
 
-/** New conversation: stops any answer, forgets the turns, back to the starters */
+/** New conversation: stops any answer, forgets the turns, empties the bars, back to the starters */
 function newConversation() {
   stop();
   state.turns = [];
   save();
   render();
+  clearBars();
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  document.querySelector('.conversation-canvas-search-form input')?.focus({ preventScroll: true });
+  barInput()?.focus({ preventScroll: true });
+  announce(state.t('canvasNewConversationStarted', 'New conversation started'));
 }
+
+on.newConversation = newConversation;
 
 /**
  * New conversation, in the header between the logos once the header has loaded (else at the top
@@ -551,6 +664,12 @@ async function init() {
   document.body.classList.add(CANVAS_PAGE_CLASS);
   state.root = root;
   root.classList.add('canvas-conversation');
+  // the page's one live region (announce): before the conversation, so it is there from the start
+  state.announcer = el('p', 'canvas-announcer');
+  state.announcer.setAttribute('role', 'status');
+  state.announcer.setAttribute('aria-live', 'polite');
+  hideVisually(state.announcer);
+  root.before(state.announcer);
   const [t, answers] = await Promise.all([getPlaceholders(), loadAnswers()]);
   state.t = t;
   state.answers = answers;
@@ -562,6 +681,13 @@ async function init() {
     ask(e.detail?.query);
   });
   document.addEventListener('conversation-canvas:stop', stop);
+  // Escape stops an answer being generated, unless it closes something open on the page (the
+  // header menu, a Canvas menu)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.defaultPrevented || !state.pending) return;
+    const open = document.querySelector('header [aria-expanded="true"], .conversation-canvas-menu:not([hidden])');
+    if (!open) stop();
+  });
   // the question asked on the page the visitor came from (once: a reload doesn't ask it again)
   const params = new URLSearchParams(window.location.search);
   const prompt = params.get(PROMPT_PARAM);

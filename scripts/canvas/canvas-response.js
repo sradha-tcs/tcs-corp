@@ -9,6 +9,7 @@
  *   scripts/canvas/data/canvas-answers.json
  * - relatedPages: the site's pages (the query index) that match the question and its topic
  * - revealTiming: how fast an answer streams in
+ * - storedTurns: the conversation as sessionStorage keeps it (a reload restores it)
  */
 import {
   CONTEXT_WINDOW_TURNS, MAX_PROMPT_LENGTH, RELATED_LIMIT, WORD_REVEAL_MAX_DURATION,
@@ -112,7 +113,8 @@ export function refinementsFor(candidates, { prompt = '', feedback = '', expert 
  * @param {{ role: string, content: string }[]} messages the context and the question (last)
  * @param {{ topics: Object, topicOrder?: string[], expertPrompt?: string }} data
  * @param {{ feedback?: string }} [options] the feedback given on the previous answer
- * @returns {{ answer: string, keywords: string[], refinements: string[], topic: string }}
+ * @returns {{ answer: string, keywords: string[], refinements: string[], topic: string,
+ *   type: string }} type: the topic's label (the kind of answer, shown with its source)
  */
 export function answerFor(messages, data, { feedback = '' } = {}) {
   const { topics = {}, expertPrompt = '' } = data || {};
@@ -124,7 +126,23 @@ export function answerFor(messages, data, { feedback = '' } = {}) {
     keywords: listOf(source.keywords),
     refinements: refinementsFor(source.refinements, { prompt, feedback, expert: expertPrompt }),
     topic,
+    type: text(source.label),
   };
+}
+
+/**
+ * The turns sessionStorage keeps (a reload restores them): an answer still streaming as complete,
+ * a question still waiting for its answer as stopped (Retry asks it again), the last `limit`.
+ * @param {Object[]} turns
+ * @param {number} limit
+ * @returns {Object[]}
+ */
+export function storedTurns(turns, limit) {
+  const interrupted = { loading: 'stopped', typing: 'complete' };
+  return (turns || []).filter((turn) => text(turn?.prompt)).map((turn) => {
+    const { stage, ...rest } = turn;
+    return { ...rest, status: interrupted[turn.status] || turn.status };
+  }).slice(-limit);
 }
 
 /** a page's image, when it has its own (not the site's default social image) */

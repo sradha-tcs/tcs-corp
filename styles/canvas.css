@@ -395,6 +395,34 @@
   color: var(--link-color);
 }
 
+/* Copied: shown above the Copy button for a moment after a copy (canvas-page.js) */
+.canvas-conversation .canvas-copy-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.canvas-conversation .canvas-copy-confirmation {
+  position: absolute;
+  bottom: calc(100% + var(--space-100));
+  left: 50%;
+  border-radius: var(--radius-full);
+  padding: var(--space-100) var(--space-300);
+  background-color: var(--black-1000);
+  color: var(--white-1000);
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% var(--space-100);
+  pointer-events: none;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+
+.canvas-conversation .canvas-copy.is-done + .canvas-copy-confirmation {
+  opacity: 1;
+  translate: -50% 0;
+}
+
 /* ==========================================================================
    5. Related website content (sources): links between two lines, each with an arrow in a
       circle; on hover and keyboard focus the row turns grey and its arrow turns diagonal
@@ -437,6 +465,14 @@
   line-height: 1.5;
   text-decoration: none;
   transition: background-color 0.2s;
+}
+
+/* the kind of page (Article, Case study, Insight, ...) above its title */
+.canvas-conversation .canvas-sources-type {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
 }
 
 .canvas-conversation .canvas-sources-item .canvas-icon {
@@ -747,6 +783,39 @@
   cursor: not-allowed;
 }
 
+/* Ask your own question (the last of Where next?: the cursor goes to the bar) and New conversation
+   after a failed or stopped answer: text buttons in the link colour */
+.canvas-conversation .canvas-ask-own {
+  border: 0;
+  border-radius: var(--radius-full);
+  padding: var(--space-200) var(--space-400);
+  background: none;
+  color: var(--link-color);
+  font: inherit;
+  font-size: var(--canvas-body-size);
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  cursor: pointer;
+}
+
+.canvas-conversation .canvas-ask-own:hover {
+  text-decoration-thickness: var(--border-width-200);
+}
+
+.canvas-conversation .canvas-ask-own:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* after a failed or stopped answer: Retry, or a new conversation */
+.canvas-conversation .canvas-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-300);
+}
+
 .canvas-conversation .canvas-error {
   margin: var(--space-400) 0;
   color: var(--color-text-error);
@@ -868,6 +937,10 @@
   .canvas-conversation .canvas-support-rail {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+
+  .canvas-conversation .canvas-copy-confirmation {
     transition: none;
   }
 

@@ -19,6 +19,14 @@ export const PROMPT_PARAM = 'prompt';
 /** ms the dummy model "thinks" before it answers (a real model takes its own time) */
 export const THINKING_DURATION = 1200;
 
+/**
+ * The stages an answer goes through while it is generated, shown and announced in turn:
+ * understanding the question, searching the site's content (from STAGE_SEARCHING_AFTER ms), writing
+ * the answer (as it streams in)
+ */
+export const RESPONSE_STAGES = ['understanding', 'searching', 'writing'];
+export const STAGE_SEARCHING_AFTER = 600;
+
 /** the answer streams in word by word: at most this long in total, at most this long per word */
 export const WORD_REVEAL_MAX_DURATION = 4800;
 export const WORD_REVEAL_MAX_INTERVAL = 32;

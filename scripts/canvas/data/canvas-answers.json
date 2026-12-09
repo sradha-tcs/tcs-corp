@@ -11,48 +11,56 @@
   "topicOrder": ["expert", "roadmap", "industry", "cloud", "ai", "careers", "investors"],
   "topics": {
     "ai": {
+      "label": "AI and data",
       "pattern": "\\bai\\b|agentic|artificial intelligence|genai|gen ai|machine learning|\\bdata\\b|analytics",
       "keywords": ["ai", "agentic", "data", "intelligence", "analytics", "automation", "digital"],
       "answer": "A useful starting point is to connect your question to a specific business outcome. TCS capabilities span AI and data, cloud modernisation, customer experience and industry-led transformation.\n\n## Frame the opportunity\n\n- **Start with the problem:** which workflow, customer need or operational constraint matters most?\n- **Establish a baseline:** how do you measure performance today?\n- **Check readiness:** what data, skills, systems and controls are already in place?\n- **Choose a bounded next step:** test the approach before making a wider commitment.\n\nThe related content below offers examples to explore. Tell me your industry and the outcome you want to achieve, and we can narrow the discussion.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
       "refinements": ["Explore AI and data", "Modernise our cloud", "Show me industry examples", "Create a phased roadmap"]
     },
     "cloud": {
+      "label": "Cloud",
       "pattern": "cloud|migrat|moderni[sz]|infrastructure|data cent",
       "keywords": ["cloud", "modernisation", "modernization", "migration", "infrastructure", "platform"],
       "answer": "A modern cloud starts with what the business needs next: speed, resilience or lower cost. The right path is rarely the same for every application.\n\n## A practical path\n\n- **Assess:** map applications, data and dependencies, and what each one is worth to the business.\n- **Move:** rehost, replatform or rebuild, application by application, starting where the value is clearest.\n- **Run:** operate with security, residency and cost controls built in from the start.\n- **Improve:** use the platform to release faster and to bring AI to the data.\n\nTell me which applications or regions matter most, and we can look at the options in more detail.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
       "refinements": ["Which migration approach fits us?", "How do you handle security and data residency?", "Show me industry examples", "Create a phased roadmap"]
     },
     "industry": {
+      "label": "Industry insight",
       "pattern": "industr|example|case stud|customer stor|retail|bank|manufactur|insurance|health|energy|telecom|stream|media",
       "keywords": ["industry", "case", "study", "customer", "banking", "manufacturing", "retail", "streaming", "workforce"],
       "answer": "Industry examples show how the same capabilities create different results in each sector. A few patterns come up again and again.\n\n## Where organisations start\n\n- **Manufacturing:** digital twins that test changes to plants and logistics before they are made.\n- **Banking and financial services:** faster onboarding and lending, with controls built in.\n- **Retail and consumer:** personalised journeys across stores, apps and service.\n- **Media and communications:** growing audiences in markets that have stopped growing.\n\nThe related content below has stories to explore. Tell me your sector, and we can focus on the examples closest to it.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
       "refinements": ["Explore AI and data", "Modernise our cloud", "Create a phased roadmap", "Speak to an expert"]
     },
     "roadmap": {
+      "label": "Transformation roadmap",
       "pattern": "roadmap|phase|plan|next step|where to start|get started",
       "keywords": ["transformation", "strategy", "roadmap", "foundation", "next"],
       "answer": "A phased roadmap keeps ambition and risk in balance: each phase earns the next one.\n\n## Three phases\n\n1. **Discover (4 to 6 weeks):** agree the outcome, the baseline and the use cases worth testing.\n2. **Prove (8 to 12 weeks):** build one use case end to end, with real data and real users.\n3. **Scale (6 to 18 months):** extend what worked, with the platform, skills and governance to run it.\n\n## What to decide first\n\n- **Owner:** who is accountable for the outcome?\n- **Measure:** which number will show that it worked?\n- **Guardrails:** which data, risks and controls set the limits?\n\nTell me your starting point, and we can shape the first phase together.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
       "refinements": ["Explore AI and data", "Modernise our cloud", "Show me industry examples", "Speak to an expert"]
     },
     "careers": {
+      "label": "Careers",
       "pattern": "career|\\bjobs?\\b|skills|vacanc|work at tcs|life at tcs|\\broles?\\b|hiring",
       "keywords": ["careers", "jobs", "people", "workforce", "skills", "life"],
       "answer": "TCS offers roles in technology, consulting and business in more than 50 countries, with learning built into every career.\n\n## Explore careers\n\n- **Find roles:** search open roles by location and skill.\n- **Build skills:** learning programmes for every stage of a career.\n- **Life at TCS:** stories from colleagues around the world.\n\nTell me the kind of role or location you are interested in.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
       "refinements": ["How do I find roles that fit me?", "How can I build my skills?", "What is life at TCS like?", "Speak to an expert"]
     },
     "investors": {
+      "label": "Investors",
       "pattern": "invest|shareholder|financial results|annual report|dividend|earnings",
       "keywords": ["investors", "results", "annual", "report", "financial"],
       "answer": "The latest financial results, annual reports and shareholder services are in the investor section.\n\n## For investors\n\n- **Results:** quarterly and annual results with their presentations.\n- **Reports:** annual reports, filings and governance documents.\n- **Services:** shareholder services and contacts.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
       "refinements": ["Show me the latest financial results", "Where are the shareholder resources?", "Explore AI and data", "Speak to an expert"]
     },
     "expert": {
+      "label": "Talk to an expert",
       "pattern": "expert|speak to|talk to|contact|call me|sales",
       "keywords": ["contact", "consulting", "services"],
       "answer": "Our specialists can take the conversation further with your goals and your context.\n\n## Before you get in touch\n\n- **Your outcome:** what would success look like in a year?\n- **Your context:** industry, region and the systems involved.\n- **Your timing:** when do you need to decide?\n\nUse the contact page of the site to reach the right team. This is a local preview: nothing you type here is sent anywhere.",
       "refinements": ["Explore AI and data", "Modernise our cloud", "Show me industry examples", "Create a phased roadmap"]
     },
     "general": {
+      "label": "Overview",
       "keywords": ["transformation", "services", "industry", "ai", "cloud"],
       "answer": "A useful starting point is to connect your question to a specific business outcome. TCS capabilities span AI and data, cloud modernisation, customer experience and industry-led transformation.\n\n## Frame the opportunity\n\n- **Start with the problem:** which workflow, customer need or operational constraint matters most?\n- **Establish a baseline:** how do you measure performance today?\n- **Check readiness:** what data, skills, systems and controls are already in place?\n- **Choose a bounded next step:** test the approach before making a wider commitment.\n\nThe related content below offers examples to explore. Tell me your industry and the outcome you want to achieve, and we can narrow the discussion.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
       "refinements": ["Explore AI and data", "Modernise our cloud", "Show me industry examples", "Create a phased roadmap"]

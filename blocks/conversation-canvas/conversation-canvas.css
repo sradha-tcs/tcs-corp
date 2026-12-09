@@ -491,6 +491,33 @@
   }
 }
 
+/* what is wrong with a question (conversation-canvas.js): just above the bar, so nothing moves;
+   empty (not shown) until there is something to say */
+.conversation-canvas .conversation-canvas-search-message {
+  position: absolute;
+  bottom: calc(100% + var(--space-200));
+  left: 50%;
+  z-index: 1;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  border: var(--border-width-100) solid var(--color-border-error);
+  border-radius: var(--radius-full);
+  padding: var(--space-100) var(--space-400);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-error);
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+  text-align: center;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.conversation-canvas .conversation-canvas-search-message:empty {
+  display: none;
+}
+
 /* the mic: the default icon or an authored image (Search bar audio icon) */
 .conversation-canvas .conversation-canvas-audio {
   display: grid;
