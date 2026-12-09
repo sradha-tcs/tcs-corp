@@ -168,6 +168,8 @@ function readConfig(block) {
     featured: flag(props.enablefeatured, true),
     // Card style Featured: Hide Read more link (the title becomes the card's link)
     hideReadMore: flag(props.hidereadmore, false),
+    // Card style Combined data: Disable content type (no content type | date line)
+    hideContentMeta: flag(props.disablecontentmeta, false),
     featuredRule: pick(props.featuredrule, FEATURED_RULES, 'featured'),
     featuredPages: [
       ...pathsOf(props.featureditems), ...pathsOf(props.featuredpages), ...items.featuredPages,
@@ -444,7 +446,8 @@ export default async function decorate(block) {
             media(page, CARD_IMAGE),
             labelRow('filter-list-card-tags', tagsOf(page)),
             titleLink(page),
-            labelRow('filter-list-card-meta', [eyebrowOf(page), buildTime(indexDate(page.publishDate), 'dd-mmm-yyyy')]),
+            config.hideContentMeta ? null
+              : labelRow('filter-list-card-meta', [eyebrowOf(page), buildTime(indexDate(page.publishDate), 'dd-mmm-yyyy')]),
           ]);
         }
         // the content type and the date above the title (Blog | 27 Oct 2026)
