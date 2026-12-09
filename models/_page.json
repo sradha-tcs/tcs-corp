@@ -97,6 +97,24 @@
           "label": "Hide Conversation Canvas",
           "description": "Hides every Conversation Canvas on this page: the header's, the footer's and the page's own (faded in the editor, as with Hide block). This page only, not its child pages (metadata sheet column hide-canvas).",
           "value": false
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "page-theme",
+          "label": "Page theme",
+          "description": "Dark navy: the page background is dark navy instead of white, so no white shows between dark blocks; the last section with content keeps the white background. This page only (metadata sheet column page-theme).",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Dark navy",
+              "value": "dark"
+            }
+          ]
         }
       ]
     }

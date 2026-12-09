@@ -21,6 +21,7 @@ import { reserveHeaderSpace } from '../utils/header-space.js';
 import { getPlaceholders } from '../utils/placeholders.js';
 import { addSkipLink } from '../decorators/a11y-decorator.js';
 import { hiddenParts, markHiddenParts } from '../utils/page-visibility.js';
+import { markPageTheme, pageTheme } from '../utils/page-theme.js';
 import { availableId } from '../utils/ids.js';
 import { sheetOverrides } from '../utils/sheet-metadata.js';
 import { getPageLanguage } from '../utils/metadata.js';
@@ -604,6 +605,8 @@ async function loadEager(doc) {
   decoratePageType();
   // the parts the page hides are marked before it is shown: a hidden header keeps no space
   markHiddenParts(hidden);
+  // Page theme Dark navy (utils/page-theme.js): the page background, before the page is shown
+  markPageTheme(pageTheme());
   const main = doc.querySelector('main');
   if (main) {
     if (window.isErrorPage) await loadErrorPage(main);
