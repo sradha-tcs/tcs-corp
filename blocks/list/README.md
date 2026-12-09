@@ -657,7 +657,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `source` 
 | When there are no items | `emptyBehavior` | select | No | `message` | Hide the list (`hide`), Show a message (`message`), Show the fallback items (`fallback`) | Fallback: the List Items of the block (for Child pages and Tagged pages). | fallback |
 | Empty message | `emptyMessage` | text | No | — | — | Shown when `emptyBehavior` is `message`. | — |
 | Analytics | `analyticsEnabled` | boolean | No | `true` | on / off | Card clicks and scrolling in the Adobe Data Layer. | — |
-| Style options | `classes` | multiselect | No | — | Compact statistic title (`stat-compact`), Dividers between rows (`dividers`), Header centred (`header-center`), Impact cards (proven impact and outcomes) (`impact-cards`) | — | — |
+| Style options | `classes` | multiselect | No | — | Compact statistic title (`stat-compact`), Dividers between rows (`dividers`), Header centred (`header-center`), Impact cards (proven impact and outcomes) (`impact-cards`), Elevated cards (white card, shadow, left-aligned) (`elevated-cards`), Elevated cards, grey (logos, awards) (`elevated-grey`) | — | — |
 
 #### Additional tab — List
 
@@ -919,6 +919,16 @@ A = Image at the chosen ratio
 B = Kicker (eyebrow or tags)
 C = Title, description, content type and date
 ```
+
+### Elevated cards (Style option Elevated cards, 9 December 2026)
+
+- **Purpose / when to use:** a row of white, raised cards with an image, a title, a short description and a call to action, e.g. the ESG + section (Figma "Cards / Perspective", "Carousel · 4 columns").
+- **Fields:** per card: Image, Title, Description, Call to action label and Link (List Items or Cards). Eyebrow, tags and date still show when authored and their Show options are on (the design has none).
+- **Dialog:** Card style Image card (the default); Style options **Elevated cards (white card, shadow, left-aligned)**; for the ESG design Desktop display Carousel, 4 columns, Show eyebrow and Show date off. With Impact cards also chosen, Elevated cards wins.
+- **Rendering:** the image cards of a `.card-list.elevated-cards` block are white cards (`--color-bg-default`) with `--radius-image` corners (8px, growing to 16px at 1440px) and a soft shadow (`0 4px 8px -1px` and `0 1px 4px 0`, rgba(12, 12, 13, 0.05)): the image fills the card's top (rounded top corners, the Image ratio), then the left-aligned text with 20px padding up to 640px and 24px from 641px. The title takes the global H4 type (20 / 22 / 24px, line height 1.3, -0.015em, regular, #303030), the description 8px below it the body type (14px / 1.4, #5A5A5A, at most three lines), the call to action 16px below the text in brand blue (#216AC3), 14px medium with its arrow, without a hover change. Cards of a row are of equal height; the card's hover (title colour and underline, image zoom) is the image cards'. On the dark section backgrounds the white card keeps its dark text.
+- **Responsive:** the layout per breakpoint is the block's own (grid, horizontal scroll or carousel, columns, gap); only the padding (20 / 24px) and the H4 title size change.
+- **Grey variant:** Style options **Elevated cards, grey (logos, awards)** (`elevated-grey`, Figma "Industry Recognition"): the same card on #F5F5F5 (`--color-bg-secondary`, behind the title and description) with the image (a logo or an award, ideally on a white background) on white; it brings Elevated cards with it (choosing it alone is enough), e.g. three cards with Image, Title and Description and no call to action. The corners use the site's fluid radius (8px on mobile, 16px from 1440px), as all cards.
+- **Compatibility:** only blocks with the option get the class; other Lists and Cards (Impact cards too) are unchanged. KB-D-110, Proposed.
 
 ### Half image cards (Card style Half image)
 
@@ -1417,3 +1427,5 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | Image cards (Figma React article card): the title's hover colour fades over 200ms ease (was 300ms ease-out) and its underline appears at once, 3px below the text; the description shows at most three lines (ellipsis). Half image cards unchanged | feature/tarun | 4 December 2026 |
 | — | Rows of links: the title takes the global Display 3 at every width (36 / 44 / 48px, line height 1.15, -0.03em, medium); on mobile it was Heading L (24px / 1.25). Link cards (Links layout Cards) keep their 20 / 24px title (KB-D-107, Proposed) | feature/tarun | 8 December 2026 |
 | — | Impact cards: the title takes the global H4 type in full: size and line height (20 / 22 / 24px, 1.3), letter spacing (-0.015em, was -0.01em: -0.3 / -0.33 / -0.36px) and weight (regular 400, was semibold 600) | feature/tarun | 8 December 2026 |
+| — | Style option Elevated cards (`elevated-cards`, Figma "Cards / Perspective", e.g. ESG +): image cards on a white card with a soft shadow, left-aligned text (20px padding up to 640px, 24px from 641px), the title in the global H4 type (regular), the description in the body type 8px below it, the call to action 16px below in brand blue without a hover change; Elevated cards wins over Impact cards (KB-D-110, Proposed) | feature/tarun | 9 December 2026 |
+| — | Style option Elevated cards, grey (`elevated-grey`, Figma "Industry Recognition"): Elevated cards on a #F5F5F5 card with the image on white, for logos and awards; the title in the global H4 type, the description in the body type (KB-D-110, Proposed) | feature/tarun | 9 December 2026 |
