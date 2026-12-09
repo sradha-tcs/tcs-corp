@@ -12,6 +12,7 @@
               "model": "hero",
               "classes_alignment": "align-middle",
               "content_titleType": "h1",
+              "content_nameType": "h1",
               "classes_horizontal": "align-center",
               "classes_textAlignment": "text-center",
               "filter": "hero"
@@ -100,7 +101,7 @@
           "label": "Hero Media Path",
           "description": "Default: an image. Lotto: a Lottie animation file (.json). Video: a video file (MP4 or WebM, published with the page).",
           "multi": false,
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] }
         },
         {
           "component": "text",
@@ -108,7 +109,24 @@
           "name": "imageAlt",
           "label": "Hero Image alt text",
           "description": "Leave empty if the image, animation or video is decorative.",
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] }
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "avatar",
+          "label": "Avatar image",
+          "description": "The person's portrait, shown as a circle.",
+          "multi": false,
+          "condition": { "===": [{ "var": "classes_variation" }, "variation-profile-hero"] }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "avatarAlt",
+          "label": "Avatar image alt text",
+          "description": "e.g. Portrait of the person. Leave empty if the name next to it says the same.",
+          "condition": { "===": [{ "var": "classes_variation" }, "variation-profile-hero"] }
         },
         {
           "component": "select",
@@ -173,7 +191,8 @@
           "component": "text",
           "valueType": "string",
           "name": "content_title",
-          "label": "Title"
+          "label": "Title",
+          "condition": { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }
         },
         {
           "component": "select",
@@ -181,6 +200,33 @@
           "name": "content_titleType",
           "label": "Title heading level",
           "description": "Use H1 for the first hero of a page, H2 for the others.",
+          "value": "h1",
+          "condition": { "===": [true, false] },
+          "options": [
+            {
+              "name": "H1",
+              "value": "h1"
+            },
+            {
+              "name": "H2",
+              "value": "h2"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_name",
+          "label": "Name",
+          "description": "The person's name.",
+          "condition": { "===": [{ "var": "classes_variation" }, "variation-profile-hero"] }
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "content_nameType",
+          "label": "Name heading level",
+          "description": "Makes the name a heading; Name size sets its level.",
           "value": "h1",
           "condition": { "===": [true, false] },
           "options": [

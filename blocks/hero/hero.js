@@ -164,15 +164,23 @@ function isMediaCell(cell) {
     && cell.textContent.trim() === links[0].textContent.trim();
 }
 
-/** sorts the hero's own rows (one cell each) into content, media and CTA List cells */
+/**
+ * sorts the hero's own rows (one cell each) into content, media and CTA List cells; media: the
+ * first image / animation / video row (Hero Media Path), mediaCells: every one (Profile Hero's
+ * Avatar image row comes after Hero Media Path's)
+ */
 function readCells(rows) {
-  const cells = { content: null, media: null, ctas: null };
+  const cells = {
+    content: null, media: null, ctas: null, mediaCells: [],
+  };
   rows.forEach((row) => {
     const cell = row.firstElementChild;
     if (!cell) return;
     // media first: an animation link alone would also pass as a CTA List
-    if (!cells.media && isMediaCell(cell)) cells.media = cell;
-    else if (!cells.ctas && isCtaCell(cell)) cells.ctas = cell;
+    if (isMediaCell(cell)) {
+      cells.mediaCells.push(cell);
+      if (!cells.media) cells.media = cell;
+    } else if (!cells.ctas && isCtaCell(cell)) cells.ctas = cell;
     else if (!cells.content) cells.content = cell;
     else cells.content.append(...cell.childNodes);
   });
@@ -573,7 +581,8 @@ async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
 /**
  * Hero Variation Profile Hero: div.hero-content.hero-profile > the eyebrow (p.hero-eyebrow) and
  * div.hero-profile-person > div.hero-profile-portrait (the image, a circle) and
- * div.hero-profile-text > the name (.hero-title, Name size) and p.hero-profile-role. The Role is
+ * div.hero-profile-text > the name (.hero-title, Name size) and p.hero-profile-role. The image is
+ * the Avatar image (else the Hero Media Path image), the name the Name (else the Title), the Role
  * the first part after the name (in the editor: the content_role field); description, icon and
  * CTAs authored before the variation was chosen aren't rendered.
  * @param {Element} block
@@ -581,12 +590,24 @@ async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
  */
 function decorateProfileHero(block, cells) {
   const content = buildContent(cells.content);
-  const eyebrow = content.querySelector('.hero-eyebrow');
-  const title = content.querySelector('.hero-title');
-  const parts = [...(content.querySelector('.hero-description')?.children || [])];
   const propOf = (el) => el.dataset.aueProp || el.querySelector('[data-aue-prop]')?.dataset.aueProp || '';
+  let parts = [...(content.querySelector('.hero-description')?.children || [])];
+  const eyebrow = content.querySelector('.hero-eyebrow')
+    || parts.find((el) => propOf(el) === 'content_eyebrow');
+  // the name: the Name field (a heading by its hidden heading level, after a Title authored
+  // before), else the Title (Profile Heroes authored before the Name field)
+  let title = content.querySelector('.hero-title');
+  const name = parts.find((el) => propOf(el) === 'content_name')
+    || (propOf(title || content) === 'content_name' ? title : null)
+    || parts.find((el) => el.matches(HEADINGS));
+  if (name && name !== title) {
+    title?.remove();
+    name.classList.add('hero-title');
+    title = name;
+  }
+  parts = parts.slice(parts.indexOf(title) + 1);
   const roleSource = parts.find((el) => propOf(el) === 'content_role')
-    || parts.find((el) => !propOf(el) && el.textContent.trim());
+    || parts.find((el) => !propOf(el) && !el.matches(HEADINGS) && el.textContent.trim());
   let role = null;
   if (roleSource?.textContent.trim()) {
     role = document.createElement('p');
@@ -594,12 +615,16 @@ function decorateProfileHero(block, cells) {
     role.append(...roleSource.childNodes);
     moveInstrumentation(roleSource, role);
   }
-  const picture = cells.media?.querySelector('picture');
+  // the Avatar image (in the editor by its field; on the page the last image row, after Hero
+  // Media Path's), else the Hero Media Path image (Profile Heroes authored before the field)
+  const avatarCell = cells.mediaCells.find((cell) => cell.querySelector('[data-aue-prop="avatar"]'))
+    || cells.mediaCells.at(-1);
+  const picture = avatarCell?.querySelector('picture');
   const portrait = picture ? document.createElement('div') : null;
   if (portrait) {
     portrait.className = 'hero-profile-portrait';
     portrait.append(picture);
-    moveInstrumentation(cells.media, portrait);
+    moveInstrumentation(avatarCell, portrait);
   }
   const text = document.createElement('div');
   text.className = 'hero-profile-text';
