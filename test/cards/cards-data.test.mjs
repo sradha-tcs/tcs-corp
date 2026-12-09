@@ -177,12 +177,20 @@ describe('shared card list settings', () => {
     assert.equal(elevated.tablet.columns, 4);
   });
 
+  it('Elevated cards, grey brings Elevated cards (and wins over Impact cards)', () => {
+    assert.deepEqual(config({ classes: 'elevated-grey' }).styleOptions, ['elevated-cards', 'elevated-grey']);
+    assert.deepEqual(config({ classes: 'elevated-cards, elevated-grey' }).styleOptions, ['elevated-cards', 'elevated-grey']);
+    assert.deepEqual(config({ classes: 'impact-cards, elevated-grey' }).styleOptions, ['elevated-cards', 'elevated-grey']);
+    assert.equal(config({ classes: 'elevated-grey' }).responsive.desktop.columns, 4);
+  });
+
   it('offers Elevated cards in the Style options of List and Cards', async () => {
     const { readFile } = await import('node:fs/promises');
     const models = JSON.parse(await readFile(new URL('../../component-models.json', import.meta.url), 'utf8'));
     ['list', 'cards'].forEach((id) => {
       const field = models.find((m) => m.id === id).fields.find((f) => f.name === 'classes');
       assert.ok(field.options.some((o) => o.value === 'elevated-cards'), id);
+      assert.ok(field.options.some((o) => o.value === 'elevated-grey'), id);
     });
   });
 

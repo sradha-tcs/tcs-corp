@@ -1424,6 +1424,10 @@
           {
             "name": "Elevated cards (white card, shadow, left-aligned)",
             "value": "elevated-cards"
+          },
+          {
+            "name": "Elevated cards, grey (logos, awards)",
+            "value": "elevated-grey"
           }
         ]
       }

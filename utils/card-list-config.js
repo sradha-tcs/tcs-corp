@@ -18,7 +18,7 @@ export const BREAKPOINTS = ['desktop', 'tablet', 'mobile'];
 // carousel: a horizontal scroll of Columns cards per view, previous / next on the images
 export const DISPLAY_MODES = ['grid', 'horizontal-scroll', 'carousel'];
 export const STYLE_OPTIONS = ['stat-compact', 'dividers', 'header-center', 'impact-cards',
-  'elevated-cards'];
+  'elevated-cards', 'elevated-grey'];
 /**
  * Card hover effect (Display tab, KB-D-081): none, or reveal (Panel cards: the call to action,
  * and on an Image background the description, shown on hover and keyboard focus)
@@ -234,6 +234,10 @@ export function normalizePresentation(raw = {}, { idPrefix = 'list' } = {}) {
   const get = (key) => raw[key];
   let styleOptions = text(get('classes')).split(',').map(text)
     .filter((name) => STYLE_OPTIONS.includes(name));
+  // Elevated cards, grey (logos, awards) is Elevated cards on a grey card: it brings Elevated cards
+  if (styleOptions.includes('elevated-grey') && !styleOptions.includes('elevated-cards')) {
+    styleOptions.splice(styleOptions.indexOf('elevated-grey'), 0, 'elevated-cards');
+  }
   // Elevated cards and Impact cards are two looks of the same white card: Elevated cards wins
   if (styleOptions.includes('elevated-cards')) {
     styleOptions = styleOptions.filter((name) => name !== 'impact-cards');
