@@ -36222,36 +36222,10 @@
         "label": "Content"
       },
       {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_variation",
-        "label": "Variation",
-        "value": "",
-        "description": "Default: a horizontal timeline of milestones (add Time Line Milestone items). People: a title, description and buttons framed by decorative photos (add Time Line Photo and Time Line Button items). Delivered as a block class.",
-        "options": [
-          {
-            "name": "Default",
-            "value": ""
-          },
-          {
-            "name": "People",
-            "value": "people"
-          }
-        ]
-      },
-      {
         "component": "text",
         "valueType": "string",
         "name": "startLabel",
         "label": "Start label",
-        "condition": {
-          "!==": [
-            {
-              "var": "classes_variation"
-            },
-            "people"
-          ]
-        },
         "description": "The left end of the timeline line, e.g. 1968. Leave empty for the first milestone's year."
       },
       {
@@ -36259,14 +36233,6 @@
         "valueType": "string",
         "name": "endLabel",
         "label": "End label",
-        "condition": {
-          "!==": [
-            {
-              "var": "classes_variation"
-            },
-            "people"
-          ]
-        },
         "description": "The right end of the timeline line, e.g. Today. Leave empty for the last milestone's year."
       },
       {
@@ -36275,14 +36241,6 @@
         "name": "headingLevel",
         "label": "Milestone heading level",
         "value": "h3",
-        "condition": {
-          "!==": [
-            {
-              "var": "classes_variation"
-            },
-            "people"
-          ]
-        },
         "options": [
           {
             "name": "H2",
@@ -36306,79 +36264,6 @@
           }
         ],
         "description": "The heading level of each milestone title; choose the level after the heading above the timeline."
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "title",
-        "label": "Title",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "people"
-          ]
-        },
-        "description": "The heading in the centre of the block, e.g. Progress starts with people."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "titleType",
-        "label": "Title Type",
-        "value": "h2",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "people"
-          ]
-        },
-        "options": [
-          {
-            "name": "H1",
-            "value": "h1"
-          },
-          {
-            "name": "H2",
-            "value": "h2"
-          },
-          {
-            "name": "H3",
-            "value": "h3"
-          },
-          {
-            "name": "H4",
-            "value": "h4"
-          },
-          {
-            "name": "H5",
-            "value": "h5"
-          },
-          {
-            "name": "H6",
-            "value": "h6"
-          }
-        ],
-        "description": "The heading level of the title; choose the level after the heading above the block."
-      },
-      {
-        "component": "richtext",
-        "valueType": "string",
-        "name": "description",
-        "label": "Description",
-        "value": "",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "people"
-          ]
-        },
-        "description": "The text under the title."
       },
       {
         "component": "tab",
@@ -37123,60 +37008,6 @@
         "name": "imageAlt",
         "label": "Image Alt Text",
         "description": "Describe the image; leave empty when it is decorative."
-      }
-    ]
-  },
-  {
-    "id": "time-line-image",
-    "fields": [
-      {
-        "component": "reference",
-        "valueType": "string",
-        "name": "image",
-        "label": "Photo",
-        "multi": false,
-        "description": "People variation: a decorative photo around the text (hidden from screen readers). Up to nine photos have a place; the first nine are shown."
-      }
-    ]
-  },
-  {
-    "id": "time-line-cta",
-    "fields": [
-      {
-        "component": "tab",
-        "name": "buttonTab",
-        "label": "Button"
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "name": "link",
-        "label": "Button Link",
-        "required": true
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "linkText",
-        "label": "Button Label",
-        "description": "e.g. Meet our people. Delivered with the link (field collapse)."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "linkTarget",
-        "label": "Open in",
-        "value": "",
-        "options": [
-          {
-            "name": "Same window",
-            "value": ""
-          },
-          {
-            "name": "New window",
-            "value": "new-window"
-          }
-        ]
       }
     ]
   },

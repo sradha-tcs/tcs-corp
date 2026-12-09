@@ -417,12 +417,10 @@
       "type": "Container",
       "category": "content",
       "status": "Active (Proposed, KB-D-110)",
-      "purpose": "Default: a horizontal timeline of milestone cards (image, year, title, description) with a progress line and round arrows; People: a centred title, description and buttons framed by up to nine decorative photos",
-      "variations": "Variation Default or People; milestone and title heading levels; buttons opening in a new window",
+      "purpose": "A horizontal timeline of milestone cards (image, year, title, description) on a dark background, with a progress line and round arrows",
+      "variations": "Start / End labels, Milestone heading level",
       "children": [
-        "time-line-item (Time Line Milestone)",
-        "time-line-image (Time Line Photo)",
-        "time-line-cta (Time Line Button)"
+        "time-line-item (Time Line Milestone)"
       ]
     },
     "image-collage": {

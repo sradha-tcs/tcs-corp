@@ -1371,9 +1371,7 @@
                   "name": "Time Line",
                   "model": "time-line",
                   "key-value": true,
-                  "classes_variation": "",
                   "headingLevel": "h3",
-                  "titleType": "h2",
                   "filter": "time-line"
                 }
               }
@@ -1390,36 +1388,6 @@
                 "template": {
                   "name": "Time Line Milestone",
                   "model": "time-line-item"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Time Line Photo",
-          "id": "time-line-image",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Time Line Photo",
-                  "model": "time-line-image"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "Time Line Button",
-          "id": "time-line-cta",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block/item",
-                "template": {
-                  "name": "Time Line Button",
-                  "model": "time-line-cta"
                 }
               }
             }
