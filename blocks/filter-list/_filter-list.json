@@ -458,6 +458,22 @@
         {
           "component": "boolean",
           "valueType": "boolean",
+          "name": "disableContentMeta",
+          "label": "Disable content type",
+          "description": "Combined data cards without the content type and date line below the title.",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "cardStyle"
+              },
+              "combined-data"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
           "name": "enableFeatured",
           "label": "Enable featured cards",
           "description": "Large cards, one after each page of cards.",
