@@ -90,7 +90,7 @@ main .section.form-variations-backdrop {
  * light text, error and focus tokens on a transparent block
  */
 .form-variations.dark,
-:where(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .form-variations,
+:where(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .form-variations,
 main .section.form-variations-backdrop .form-variations {
   --color-text-default: var(--color-text-on-neutral);
   --color-text-secondary: var(--color-text-inverse-secondary);
@@ -114,7 +114,7 @@ main .section.form-variations-backdrop .form-variations {
 
 /* the block's Dark style on a light section: the design's form surface (#01000e), so its light
    text keeps its contrast (before, white text on the white section) */
-main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green) .form-variations.dark {
+main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-color) .form-variations.dark {
   background-color: #01000e;
 }
 

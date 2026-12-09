@@ -367,9 +367,13 @@
           {
             "name": "Dark Green",
             "value": "bg-dark-green"
+          },
+          {
+            "name": "Navy",
+            "value": "bg-navy-color"
           }
         ],
-        "description": "The background colour of the section, as the Teaser's BG Color: only the colour (the section keeps its own spacing, inside the colour); text, links and buttons turn light on Dark and Dark Green."
+        "description": "The background colour of the section, as the Teaser's BG Color: only the colour (the section keeps its own spacing, inside the colour); text, links and buttons turn light on Dark, Dark Green and Navy."
       },
       {
         "component": "select",
@@ -9988,8 +9992,28 @@
           {
             "name": "Mixed",
             "value": "mixed"
+          },
+          {
+            "name": "Combined data",
+            "value": "combined-data"
           }
         ]
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hideReadMore",
+        "label": "Hide Read more link",
+        "description": "Featured cards without the Read more link; the card title is the link instead.",
+        "value": false,
+        "condition": {
+          "===": [
+            {
+              "var": "cardStyle"
+            },
+            "featured"
+          ]
+        }
       },
       {
         "component": "boolean",
@@ -13408,6 +13432,10 @@
           {
             "name": "❮ ❯ Outside Edge Bold Chevrons",
             "value": "arrows-outside"
+          },
+          {
+            "name": "01 / 05 Counter with Arrows",
+            "value": "arrows-counter"
           }
         ],
         "condition": {
@@ -14589,6 +14617,42 @@
         }
       },
       {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_iconanimation",
+        "label": "Enable icon animation",
+        "description": "The icon spins continuously: tilted 35°, it turns 360° around its vertical axis, one turn every 14 seconds. Off: the icon stays still. Without an Icon, the toggle shows the default wireframe cube. Not in the editor's edit mode, and never for visitors who reduce motion.",
+        "value": false,
+        "condition": {
+          "and": [
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-image-strip"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-minimal-text"
+              ]
+            }
+          ]
+        }
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "classes_media",
@@ -14758,19 +14822,44 @@
         }
       },
       {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_blockmetadata",
+        "label": "Block metadata",
+        "description": "On: the meta row (tags, content type, published date, reading time) comes from the page's metadata sheet; a value the sheet doesn't have isn't shown (the sheet doesn't apply in the author view). Off: the Content type, Published date and Reading time entered below.",
+        "value": false,
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-article-case-study"
+          ]
+        }
+      },
+      {
         "component": "text",
         "valueType": "string",
         "name": "content_contentLabel",
         "label": "Content type",
-        "description": "The content type (e.g. Case study, Careers): in the meta row (Article and case study) or above the title (Minimal text). Used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
+        "description": "The content type (e.g. Case study, Careers). Article and case study: in the meta row, shown while Block metadata is off. Minimal text: above the title, used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
         "condition": {
           "or": [
             {
-              "===": [
+              "and": [
                 {
-                  "var": "classes_variation"
+                  "===": [
+                    {
+                      "var": "classes_variation"
+                    },
+                    "variation-article-case-study"
+                  ]
                 },
-                "variation-article-case-study"
+                {
+                  "!": {
+                    "var": "classes_blockmetadata"
+                  }
+                }
               ]
             },
             {
@@ -14789,13 +14878,22 @@
         "valueType": "date",
         "name": "content_publishDate",
         "label": "Published date",
-        "description": "Used only when the page's metadata has no publish date (the publish-date column of the metadata sheet).",
+        "description": "In the meta row while Block metadata is off.",
         "condition": {
-          "===": [
+          "and": [
             {
-              "var": "classes_variation"
+              "===": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!": {
+                "var": "classes_blockmetadata"
+              }
+            }
           ]
         }
       },
@@ -14804,13 +14902,22 @@
         "valueType": "string",
         "name": "content_readingTime",
         "label": "Reading time (minutes)",
-        "description": "A number of minutes, e.g. 15. Used only when the page's metadata has no reading time (the reading-time column of the metadata sheet).",
+        "description": "A number of minutes, e.g. 15. In the meta row while Block metadata is off.",
         "condition": {
-          "===": [
+          "and": [
             {
-              "var": "classes_variation"
+              "===": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!": {
+                "var": "classes_blockmetadata"
+              }
+            }
           ]
         }
       },
@@ -14829,10 +14936,8 @@
         "value": "h1",
         "condition": {
           "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
+            true,
+            false
           ]
         },
         "options": [
@@ -14851,16 +14956,8 @@
         "valueType": "string",
         "name": "classes_titlesize",
         "label": "Title size",
-        "description": "The title's size from the site's type styles (Display 2 when none is selected). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
-        "value": "",
-        "condition": {
-          "!==": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        },
+        "description": "The title's size from the site's type styles (Display 2 by default, also for heroes without a Title size). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Every variation (in Article and case study it replaces the Page Header's Title Font).",
+        "value": "title-size-display-2",
         "options": [
           {
             "name": "Display 1",
@@ -14868,7 +14965,7 @@
           },
           {
             "name": "Display 2 (default)",
-            "value": ""
+            "value": "title-size-display-2"
           },
           {
             "name": "Display 3",
@@ -15171,328 +15268,7 @@
             "value": "variation-minimal-text"
           }
         ],
-        "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: the Page Header's layouts and styles with this hero's Title, Description and CTAs; the eyebrow, tags, date, reading time, author and featured image come from the page's metadata, as in the Page Header."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_layout",
-        "label": "Layout",
-        "value": "",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        },
-        "options": [
-          {
-            "name": "Default (from the Page Type)",
-            "value": ""
-          },
-          {
-            "name": "Landing (with the featured image)",
-            "value": "layout-landing"
-          },
-          {
-            "name": "Secondary (title left, text right)",
-            "value": "layout-secondary"
-          },
-          {
-            "name": "Article (meta row, author)",
-            "value": "layout-article"
-          },
-          {
-            "name": "Display (large title)",
-            "value": "layout-display"
-          },
-          {
-            "name": "Default (Only CTA Alignment Left)",
-            "value": "layout-cta-alignment-left"
-          }
-        ],
-        "description": "The Page Header layout. The title, description and CTAs are this hero's (Content tab); the eyebrow, tags, date, reading time, author and featured image come from the page's metadata."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_timingalignment",
-        "label": "Timing Alignment",
-        "value": "timing-right",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        },
-        "options": [
-          {
-            "name": "Left",
-            "value": "timing-left"
-          },
-          {
-            "name": "Right",
-            "value": "timing-right"
-          }
-        ],
-        "description": "Place the published date and reading time next to the tags (Left) or next to the action buttons (Right) in layouts with an article metadata row."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_titlefontdesktop",
-        "label": "Title Font (Desktop)",
-        "value": "title-desktop-h2",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        },
-        "options": [
-          {
-            "name": "H1 (64px)",
-            "value": "title-desktop-h1"
-          },
-          {
-            "name": "H2 (48px)",
-            "value": "title-desktop-h2"
-          },
-          {
-            "name": "H3 (40px)",
-            "value": "title-desktop-h3"
-          },
-          {
-            "name": "H4 (28px)",
-            "value": "title-desktop-h4"
-          },
-          {
-            "name": "H5 (24px)",
-            "value": "title-desktop-h5"
-          },
-          {
-            "name": "H6 (20px)",
-            "value": "title-desktop-h6"
-          }
-        ],
-        "description": "The title's size on desktop, as a heading of that level; the title keeps its Title heading level."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_titlefonttablet",
-        "label": "Title Font (Tablet)",
-        "value": "title-tablet-h2",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        },
-        "options": [
-          {
-            "name": "H1 (40px)",
-            "value": "title-tablet-h1"
-          },
-          {
-            "name": "H2 (32px)",
-            "value": "title-tablet-h2"
-          },
-          {
-            "name": "H3 (28px)",
-            "value": "title-tablet-h3"
-          },
-          {
-            "name": "H4 (24px)",
-            "value": "title-tablet-h4"
-          },
-          {
-            "name": "H5 (18px)",
-            "value": "title-tablet-h5"
-          },
-          {
-            "name": "H6 (16px)",
-            "value": "title-tablet-h6"
-          }
-        ],
-        "description": "The title's size on tablet, as a heading of that level; the title keeps its Title heading level."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_titlefontmobile",
-        "label": "Title Font (Mobile)",
-        "value": "title-mobile-h2",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        },
-        "options": [
-          {
-            "name": "H1 (40px)",
-            "value": "title-mobile-h1"
-          },
-          {
-            "name": "H2 (32px)",
-            "value": "title-mobile-h2"
-          },
-          {
-            "name": "H3 (28px)",
-            "value": "title-mobile-h3"
-          },
-          {
-            "name": "H4 (24px)",
-            "value": "title-mobile-h4"
-          },
-          {
-            "name": "H5 (18px)",
-            "value": "title-mobile-h5"
-          },
-          {
-            "name": "H6 (16px)",
-            "value": "title-mobile-h6"
-          }
-        ],
-        "description": "The title's size on mobile, as a heading of that level; the title keeps its Title heading level."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_titleweight",
-        "label": "Title weight",
-        "value": "",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        },
-        "options": [
-          {
-            "name": "Layout default",
-            "value": ""
-          },
-          {
-            "name": "Light (300)",
-            "value": "pageheader-title-light"
-          },
-          {
-            "name": "Regular (400)",
-            "value": "pageheader-title-regular"
-          },
-          {
-            "name": "Medium (500)",
-            "value": "pageheader-title-medium"
-          },
-          {
-            "name": "Semibold (600)",
-            "value": "pageheader-title-semibold"
-          },
-          {
-            "name": "Bold (700)",
-            "value": "pageheader-title-bold"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_descriptionfont",
-        "label": "Description Font",
-        "value": "",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        },
-        "options": [
-          {
-            "name": "Default Font",
-            "value": ""
-          },
-          {
-            "name": "1rem (16px)",
-            "value": "text-16px"
-          },
-          {
-            "name": "1.125rem (18px)",
-            "value": "text-18px"
-          },
-          {
-            "name": "1.25rem (20px)",
-            "value": "text-20px"
-          },
-          {
-            "name": "1.5rem (24px)",
-            "value": "text-24px"
-          },
-          {
-            "name": "2rem (32px)",
-            "value": "text-32px"
-          },
-          {
-            "name": "2.5rem (40px)",
-            "value": "text-40px"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_descriptionweight",
-        "label": "Description Font weight",
-        "value": "",
-        "condition": {
-          "===": [
-            {
-              "var": "classes_variation"
-            },
-            "variation-article-case-study"
-          ]
-        },
-        "options": [
-          {
-            "name": "Layout default",
-            "value": ""
-          },
-          {
-            "name": "Light (300)",
-            "value": "pageheader-description-light"
-          },
-          {
-            "name": "Regular (400)",
-            "value": "pageheader-description-regular"
-          },
-          {
-            "name": "Medium (500)",
-            "value": "pageheader-description-medium"
-          },
-          {
-            "name": "Semibold (600)",
-            "value": "pageheader-description-semibold"
-          },
-          {
-            "name": "Bold (700)",
-            "value": "pageheader-description-bold"
-          }
-        ]
+        "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: an article header (meta row, Title and Description side by side, CTAs); its meta row comes from the authored fields, or from the page's metadata sheet with Block metadata. Minimal text: the Image strip without media, the content type above the title."
       },
       {
         "component": "select",
@@ -18381,31 +18157,27 @@
         "value": "h2",
         "options": [
           {
-            "name": "H1 (48px, 32px on mobile)",
+            "name": "H1",
             "value": "h1"
           },
           {
-            "name": "H2 (40px, 28px on mobile)",
+            "name": "H2",
             "value": "h2"
           },
           {
-            "name": "H3 (28px, 24px on mobile)",
+            "name": "H3",
             "value": "h3"
           },
           {
-            "name": "H4 (24px, 20px on mobile)",
+            "name": "H4",
             "value": "h4"
           },
           {
-            "name": "H5 (20px, 18px on mobile)",
+            "name": "H5",
             "value": "h5"
-          },
-          {
-            "name": "H6 (as H5)",
-            "value": "h6"
           }
         ],
-        "description": "The heading level of the title, which also sets its size and weight from the site heading styles (styles.css): the desktop size, smaller on tablet and mobile. Use one H1 per page."
+        "description": "The heading level of the title, which also sets its size and weight (desktop / tablet / mobile), as the Teaser. Use one H1 per page."
       },
       {
         "component": "boolean",
@@ -18659,19 +18431,19 @@
         "value": "",
         "options": [
           {
-            "name": "Default (16px)",
+            "name": "Default",
             "value": ""
           },
           {
-            "name": "Body Large (18px)",
-            "value": "title-18"
+            "name": "Medium",
+            "value": "title-16"
           },
           {
-            "name": "Body Standard (14px)",
-            "value": "title-14"
+            "name": "Body Large",
+            "value": "title-18"
           }
         ],
-        "description": "The description text at every width: Default 16px; Body Large 18px (line height 25.2px); Body Standard 14px (line height 19.6px)."
+        "description": "The description text at every width: Default 14px (line height 19.6px, as the Teaser); Medium 16px (22.4px); Body Large 18px (25.2px)."
       },
       {
         "component": "select",
@@ -18739,6 +18511,28 @@
           }
         ],
         "description": "How the collage images move. Disable: still. Enable: they float up and down in a zig-zag, with a pause / play button. Zig-zag + parallax: the float, and the images move at different speeds as the page scrolls. Parallax: only the scroll movement (not in Firefox). Nothing moves in the editor or when the visitor prefers reduced motion."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "imageColour",
+        "label": "Image colour",
+        "value": "",
+        "options": [
+          {
+            "name": "Per image (each item's Image treatment)",
+            "value": ""
+          },
+          {
+            "name": "All in colour (Normal)",
+            "value": "images-normal"
+          },
+          {
+            "name": "All black and white",
+            "value": "images-black-white"
+          }
+        ],
+        "description": "The colour of all collage images at once. Per image: each Collage image item's Image treatment decides. All in colour / All black and white: every image, whatever its own Image treatment."
       },
       {
         "component": "tab",
@@ -28813,10 +28607,6 @@
         "value": "h2",
         "options": [
           {
-            "name": "H1",
-            "value": "h1"
-          },
-          {
             "name": "H2",
             "value": "h2"
           },
@@ -28843,7 +28633,7 @@
         "valueType": "string",
         "name": "headerPosition",
         "label": "Heading position",
-        "description": "Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 768px wide (above it on smaller screens), with a larger statement-style heading.",
+        "description": "Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 1024px wide; above the list on tablet and mobile.",
         "value": "",
         "options": [
           {
@@ -32472,31 +32262,27 @@
         "value": "h2",
         "options": [
           {
-            "name": "H1 (48px, 32px on mobile)",
+            "name": "H1",
             "value": "h1"
           },
           {
-            "name": "H2 (48px, 32px on mobile)",
+            "name": "H2",
             "value": "h2"
           },
           {
-            "name": "H3 (40px, 28px on mobile)",
+            "name": "H3",
             "value": "h3"
           },
           {
-            "name": "H4 (28px, 24px on mobile)",
+            "name": "H4",
             "value": "h4"
           },
           {
-            "name": "H5 (24px, 20px on mobile)",
+            "name": "H5",
             "value": "h5"
-          },
-          {
-            "name": "H6 (20px, 18px on mobile)",
-            "value": "h6"
           }
         ],
-        "description": "The heading level of the title, which also sets its size from the site type scale (styles.css): the desktop size, smaller on tablet and mobile. Use one H1 per page."
+        "description": "The heading level of the title, which also sets its size and weight (desktop / tablet / mobile). Use one H1 per page."
       },
       {
         "component": "boolean",
@@ -32761,7 +32547,7 @@
             "value": "bottom"
           }
         ],
-        "description": "Image & Text: the image left or right of the text (from 641px wide; above it on smaller screens), or above or below the text on every screen."
+        "description": "Image & Text: the image left or right of the text (from tablet; above it on mobile), or above or below the text on every screen."
       },
       {
         "component": "select",
@@ -32783,7 +32569,7 @@
             "value": "mobile-image-bottom"
           }
         ],
-        "description": "Image above or below the text on mobile (up to 640px for Image & Text, narrower than 768px for Text split). Default: as the Image position (Left and Right: above), or in the text order for Text split.",
+        "description": "Image above or below the text on mobile (for Text split also on small tablets). Default: as the Image position (Left and Right: above), or in the text order for Text split.",
         "condition": {
           "or": [
             {
@@ -32818,15 +32604,15 @@
         "value": "",
         "options": [
           {
-            "name": "Default (10:9; 16:9 above or below the text; original in Text split)",
+            "name": "Default",
             "value": ""
           },
           {
-            "name": "Portrait (8:9)",
+            "name": "Portrait",
             "value": "ratio-8-9"
           },
           {
-            "name": "Square (1:1)",
+            "name": "Square",
             "value": "ratio-1-1"
           },
           {
@@ -32862,7 +32648,8 @@
               ]
             }
           ]
-        }
+        },
+        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio."
       },
       {
         "component": "select",
@@ -33059,11 +32846,11 @@
         "value": "",
         "options": [
           {
-            "name": "Default Color",
+            "name": "Default",
             "value": ""
           },
           {
-            "name": "Light Gray (#E3E3E3)",
+            "name": "Light Gray",
             "value": "label-light-gray"
           }
         ],
@@ -33148,8 +32935,35 @@
           {
             "name": "Secondary Button (no arrow)",
             "value": "secondary-no-arrow"
+          },
+          {
+            "name": "Outline (pill)",
+            "value": "outline"
           }
         ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "primaryCtaIcon",
+        "label": "Primary CTA Icon",
+        "value": "",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Mail",
+            "value": "mail"
+          }
+        ],
+        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
+        "condition": {
+          "!": {
+            "var": "multiLinks"
+          }
+        }
       },
       {
         "component": "select",
@@ -33168,7 +32982,7 @@
             "value": ""
           },
           {
-            "name": "0.875 rem (14px)",
+            "name": "Body",
             "value": "font-14"
           }
         ]
@@ -33262,7 +33076,7 @@
             "value": ""
           },
           {
-            "name": "Very Light Gray (#F3F3F3)",
+            "name": "Very Light Gray",
             "value": "primary-border-light-gray"
           }
         ],
@@ -33347,7 +33161,7 @@
             "value": ""
           },
           {
-            "name": "0.875 rem (14px)",
+            "name": "Body",
             "value": "font-14"
           }
         ]
@@ -33387,8 +33201,35 @@
           {
             "name": "Secondary Button (no arrow)",
             "value": "secondary-no-arrow"
+          },
+          {
+            "name": "Outline (pill)",
+            "value": "outline"
           }
         ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "secondaryCtaIcon",
+        "label": "Secondary CTA Icon",
+        "value": "",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Mail",
+            "value": "mail"
+          }
+        ],
+        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
+        "condition": {
+          "!": {
+            "var": "multiLinks"
+          }
+        }
       },
       {
         "component": "select",
@@ -33479,7 +33320,7 @@
             "value": ""
           },
           {
-            "name": "Very Light Gray (#F3F3F3)",
+            "name": "Very Light Gray",
             "value": "secondary-border-light-gray"
           }
         ],
@@ -33716,35 +33557,35 @@
             "value": ""
           },
           {
-            "name": "Display 2 (64px, 43px on mobile)",
+            "name": "Display 2",
             "value": "description-4rem"
           },
           {
-            "name": "Heading 1 (48px, 32px on mobile)",
+            "name": "Heading 1",
             "value": "description-3rem"
           },
           {
-            "name": "Heading 2 (40px, 28px on mobile)",
+            "name": "Heading 2",
             "value": "description-2.5rem"
           },
           {
-            "name": "Heading 3 (28px, 24px on mobile)",
+            "name": "Heading 3",
             "value": "description-1.75rem"
           },
           {
-            "name": "Heading 5 (20px, 18px on mobile)",
+            "name": "Heading 5",
             "value": "description-1.25rem"
           },
           {
-            "name": "16px (14px on mobile)",
+            "name": "Medium",
             "value": "text-normal"
           },
           {
-            "name": "Body large (18px)",
+            "name": "Body Large",
             "value": "text-large"
           },
           {
-            "name": "Body (14px)",
+            "name": "Body",
             "value": "text-regular"
           }
         ],
@@ -33813,19 +33654,33 @@
         "value": "",
         "options": [
           {
-            "name": "Default (14px)",
+            "name": "Default",
             "value": ""
           },
           {
-            "name": "0.75rem (12px)",
+            "name": "Label",
             "value": "eyebrow-size-12"
-          },
-          {
-            "name": "0.875rem (14px)",
-            "value": "eyebrow-size-14"
           }
         ],
-        "description": "The same at every width. Default: 14px."
+        "description": "The same at every width. Default: Body Small. Label: the design's Label style."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "authorDesignationSize",
+        "label": "Author designation size",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Body",
+            "value": "designation-size-14"
+          }
+        ],
+        "description": "The size of the author designation (below the author name), the same at every width. Default: the Label style, as the name. Body: the Body style."
       },
       {
         "component": "select",
@@ -33857,7 +33712,7 @@
             "value": ""
           },
           {
-            "name": "Fixed Width (824px)",
+            "name": "Fixed width",
             "value": "teaser-fixed-width"
           }
         ],
@@ -34142,7 +33997,7 @@
             "value": ""
           },
           {
-            "name": "1.5rem (24px)",
+            "name": "Narrow",
             "value": "cg-24"
           }
         ]
@@ -34159,59 +34014,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "pl-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "pl-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "pl-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "pl-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "pl-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "pl-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "pl-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "pl-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "pl-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "pl-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "pl-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "pl-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "pl-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "pl-3000"
           }
         ]
@@ -34228,59 +34083,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "pr-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "pr-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "pr-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "pr-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "pr-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "pr-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "pr-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "pr-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "pr-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "pr-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "pr-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "pr-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "pr-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "pr-3000"
           }
         ]
@@ -34297,59 +34152,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "pt-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "pt-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "pt-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "pt-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "pt-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "pt-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "pt-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "pt-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "pt-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "pt-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "pt-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "pt-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "pt-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "pt-3000"
           }
         ]
@@ -34366,59 +34221,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "pb-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "pb-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "pb-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "pb-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "pb-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "pb-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "pb-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "pb-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "pb-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "pb-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "pb-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "pb-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "pb-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "pb-3000"
           }
         ]
@@ -34435,59 +34290,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "ml-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "ml-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "ml-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "ml-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "ml-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "ml-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "ml-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "ml-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "ml-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "ml-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "ml-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "ml-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "ml-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "ml-3000"
           }
         ]
@@ -34504,59 +34359,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "mr-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "mr-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "mr-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "mr-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "mr-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "mr-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "mr-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "mr-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "mr-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "mr-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "mr-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "mr-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "mr-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "mr-3000"
           }
         ]
@@ -34573,59 +34428,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "mt-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "mt-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "mt-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "mt-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "mt-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "mt-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "mt-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "mt-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "mt-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "mt-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "mt-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "mt-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "mt-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "mt-3000"
           }
         ]
@@ -34642,59 +34497,59 @@
             "value": ""
           },
           {
-            "name": "0 (none)",
+            "name": "None",
             "value": "mb-0"
           },
           {
-            "name": "0.25rem (space-100)",
+            "name": "Space 100",
             "value": "mb-100"
           },
           {
-            "name": "0.5rem (space-200)",
+            "name": "Space 200",
             "value": "mb-200"
           },
           {
-            "name": "0.75rem (space-300)",
+            "name": "Space 300",
             "value": "mb-300"
           },
           {
-            "name": "1rem (space-400)",
+            "name": "Space 400",
             "value": "mb-400"
           },
           {
-            "name": "1.25rem (space-500)",
+            "name": "Space 500",
             "value": "mb-500"
           },
           {
-            "name": "1.5rem (space-600)",
+            "name": "Space 600",
             "value": "mb-600"
           },
           {
-            "name": "2rem (space-800)",
+            "name": "Space 800",
             "value": "mb-800"
           },
           {
-            "name": "2.5rem (space-1000)",
+            "name": "Space 1000",
             "value": "mb-1000"
           },
           {
-            "name": "3rem (space-1200)",
+            "name": "Space 1200",
             "value": "mb-1200"
           },
           {
-            "name": "4rem (space-1600)",
+            "name": "Space 1600",
             "value": "mb-1600"
           },
           {
-            "name": "5rem (space-2000)",
+            "name": "Space 2000",
             "value": "mb-2000"
           },
           {
-            "name": "6rem (space-2400)",
+            "name": "Space 2400",
             "value": "mb-2400"
           },
           {
-            "name": "7.5rem (space-3000)",
+            "name": "Space 3000",
             "value": "mb-3000"
           }
         ]
@@ -35877,9 +35732,43 @@
         "value": ""
       },
       {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "textSecondary",
+        "label": "Highlighted Text",
+        "description": "Optional: continues the Text's last paragraph on the same line, in the Second Text Color (Style tab).",
+        "value": ""
+      },
+      {
         "component": "tab",
         "name": "styleTab",
         "label": "Style"
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_textanimation",
+        "label": "Enable Text Animation",
+        "description": "Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion).",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_secondtextcolor",
+        "label": "Highlighted Text Color",
+        "value": "second-text-gray",
+        "description": "Color applied only to the Second Text field.",
+        "options": [
+          {
+            "name": "Default",
+            "value": "second-text-default"
+          },
+          {
+            "name": "Gray",
+            "value": "second-text-gray"
+          }
+        ]
       },
       {
         "component": "select",

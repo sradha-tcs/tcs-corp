@@ -1,9 +1,11 @@
-import { loadCSS } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { createAnimation } from '../../decorators/animation-decorator.js';
+import { buildPageActions, buildReadingTime } from '../../decorators/article-meta-decorator.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
+import { buildTime } from '../../decorators/date-decorator.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
 import { createBackgroundVideo } from '../../decorators/media-decorator.js';
+import { buildTagList } from '../../decorators/tag-decorator.js';
 import { readButtonOptions } from '../../utils/buttons.js';
 import { FIELD_ROW_ITEM, itemRows } from '../../utils/cells.js';
 import { isEditing, prefersReducedMotion } from '../../utils/environment.js';
@@ -12,8 +14,9 @@ import { getPageMetadata } from '../../utils/metadata.js';
 import { addLegacyMotion } from '../../utils/motion.js';
 import { animationLabel, isAnimation, isVideoFile } from '../../utils/media.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
+import { resolveTags } from '../../utils/taxonomy.js';
 import { onVisible } from '../../utils/viewport.js';
-import { META_PROPS, mergeMeta, readAuthoredMeta } from './hero-meta.js';
+import { META_PROPS, readAuthoredMeta } from './hero-meta.js';
 
 // the new-tab hint of the links (placeholder opensInNewTab), set per decoration
 let newTabHint = '';
@@ -54,14 +57,13 @@ let newTabHint = '';
  * The title of every hero, in every variation, clears from a blur, left to right, once, when it
  * first comes into view: on page load in the opening viewport, else when scrolled to (blurTitle,
  * classes in hero.css).
- * variation-article-case-study (Hero Variation Article and case study): the Page Header's layouts
- * and styles (blocks/page-header: renderPageHeader, page-header.css, loaded only for this
- * variation) with the Hero's authored title, description and CTAs instead of the page's title
- * and description; the eyebrow, tags, meta row, author and featured image come from the page
- * metadata, as in the Page Header. Its Style options are classes_* fields: Layout (layout-landing,
- * layout-secondary, layout-article, layout-display, layout-cta-alignment-left; none: from the Page
- * Type), Timing Alignment, Title Font per width, Title weight, Description Font and Description
- * Font weight (the Page Header's classes, STYLE_CLASSES), passed on to its .page-header element.
+ * variation-article-case-study (Hero Variation Article and case study): the Figma L3 Header
+ * (Services page), drawn and styled by the Hero alone (decorateArticleCaseStudy, hero-article-*
+ * classes in hero.css; nothing of blocks/page-header): a meta row (the page's tags, content type |
+ * published date | reading time, download / share), the Hero's authored title and
+ * description side by side, its CTAs below. The meta row comes from the authored Content type,
+ * Published date and Reading time, or, with Block metadata (blockmetadata), from the page's
+ * metadata sheet: its tags, content type, date and reading time.
  */
 
 // Motion Type, authored before the Additional tab's animations: its values as those animations
@@ -105,11 +107,17 @@ const MINIMAL_TEXT = 'variation-minimal-text';
 // Hero Variation Article and case study: the block class, and the Page Header layouts of its Layout
 // (classes layout-landing ... layout-cta-alignment-left)
 const ARTICLE_CASE_STUDY = 'variation-article-case-study';
-const PAGE_HEADER_LAYOUTS = ['landing', 'secondary', 'article', 'display', 'cta-alignment-left'];
+// its element and the class prefix of its parts (hero-article-meta, hero-article-title, ...)
+const ARTICLE = 'hero-article';
+// Block metadata (classes_blockmetadata): the meta row from the page's metadata sheet
+const BLOCK_METADATA = 'blockmetadata';
 // Title size (classes_titlesize): a block class title-size-<style>, a type style of
 // styles/styles.css (display-1 ... display-3, heading-1 ... heading-5) with its --<style>-size and
 // --<style>-line-height
 const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
+// Enable icon animation without an authored Icon: the default icon, a wireframe cube (decorative)
+const ICON_ANIMATION = 'iconanimation';
+const DEFAULT_ICON = 'hero-cube.svg';
 // Icon color values (the colours are in hero.css)
 const ICON_COLORS = ['icon-black', 'icon-white', 'icon-blue', 'icon-pale-blue'];
 
@@ -239,26 +247,52 @@ function buildContent(cell) {
 }
 
 /**
+ * The default icon: a Hero with Enable icon animation and no authored Icon gets the wireframe
+ * cube of icons/hero-cube.svg (decorative: empty alt), as the first part of its content, so it
+ * takes the icon's styles, Icon color and animation. Other heroes without an Icon stay without.
+ * @param {Element} block
+ * @param {Element} content the .hero-content
+ */
+function addDefaultIcon(block, content) {
+  if (!block.classList.contains(ICON_ANIMATION) || content.querySelector('.hero-icon')) return;
+  const img = document.createElement('img');
+  img.src = `${window.hlx.codeBasePath}/icons/${DEFAULT_ICON}`;
+  img.alt = '';
+  img.width = 48;
+  img.height = 48;
+  const picture = document.createElement('picture');
+  picture.append(img);
+  const icon = document.createElement('div');
+  icon.className = 'hero-icon hero-icon-default';
+  icon.append(picture);
+  content.prepend(icon);
+}
+
+/**
  * Icon color: an SVG shown as an img can't take a CSS colour, so the icon is drawn as a mask
  * over a coloured box (the img stays, invisible, for its size and alternative text). Without
- * an Icon color, or an icon, nothing changes.
+ * an Icon color, or an icon, nothing changes; the default icon is always drawn this way, so
+ * without an Icon color it takes the title's colour (dark on light, white on dark BG Colors).
  */
 function tintIcon(block, content) {
   const icon = content.querySelector('.hero-icon');
   const img = icon?.querySelector('img');
   const src = img?.getAttribute('src');
-  if (!src || !ICON_COLORS.some((color) => block.classList.contains(color))) return;
+  const colored = ICON_COLORS.some((color) => block.classList.contains(color));
+  if (!src || !(colored || icon.classList.contains('hero-icon-default'))) return;
   icon.style.setProperty('--hero-icon-src', `url("${img.src.replace(/["\\]/g, '\\$&')}")`);
   icon.classList.add('hero-icon-tinted');
 }
 
 /**
- * Title size: the title takes the size and line height of the chosen type style of
- * styles/styles.css (title-size-display-1 -> --display-1-size, --display-1-line-height; read by
- * hero.css as --hero-title-font-size / --hero-title-line-height), so any style there can be
- * offered with just a dialog option; without one it is Display 2 (hero.css). The heading element
- * follows the size: a Display style or Heading 1 makes the title an h1, Heading 2 to 6 an h2 to
- * h6; without a size it keeps the element AEM delivers (Title heading level: h1 for new heroes).
+ * Title size, in every variation: the title takes the size and line height of the chosen type
+ * style of styles/styles.css (title-size-display-1 -> --display-1-size, --display-1-line-height;
+ * read by hero.css as --hero-title-font-size / --hero-title-line-height; Article and case study
+ * also its --STYLE-spacing), so any style there can be offered
+ * with just a dialog option. Display 2 is the default, also for heroes without a Title size. The
+ * heading element follows the chosen size: a Display style or Heading 1 makes the title an h1,
+ * Heading 2 to 5 an h2 to h5; without one it keeps the element AEM delivers (Title heading level:
+ * h1 for new heroes).
  * One h1 per page: an h1 earlier in main makes it an h2. Call it once the title is in the page.
  *
  * @param {Element} block The Hero block
@@ -267,14 +301,20 @@ function tintIcon(block, content) {
  */
 function sizeTitle(block, title) {
   if (!title) return title;
-  const size = [...block.classList].map((name) => name.match(TITLE_SIZE)).find(Boolean);
-  let level = title.localName;
-  if (size) {
-    const [, kind, step] = size;
-    block.style.setProperty('--hero-title-font-size', `var(--${kind}-${step}-size)`);
-    block.style.setProperty('--hero-title-line-height', `var(--${kind}-${step}-line-height)`);
-    level = kind === 'display' ? 'h1' : `h${step}`;
+  const chosen = [...block.classList].map((name) => name.match(TITLE_SIZE)).find(Boolean);
+  // none chosen (heroes authored before Title size): Display 2
+  const [, kind, step] = chosen || [null, 'display', '2'];
+  if (kind) {
+    // Display 2 is hero.css's default (the Home template may shrink it): only another style is set
+    if (`${kind}-${step}` !== 'display-2') {
+      block.style.setProperty('--hero-title-font-size', `var(--${kind}-${step}-size)`);
+      block.style.setProperty('--hero-title-line-height', `var(--${kind}-${step}-line-height)`);
+      block.style.setProperty('--hero-title-letter-spacing', `var(--${kind}-${step}-spacing)`);
+    }
+    title.classList.add('hero-title-sized');
   }
+  let level = title.localName;
+  if (chosen) level = kind === 'display' ? 'h1' : `h${step}`;
   const earlierH1 = [...(block.closest('main') || document).querySelectorAll('h1')]
     // eslint-disable-next-line no-bitwise
     .some((h1) => h1.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -371,16 +411,6 @@ function buildCtas(cell, rows, hint) {
 }
 
 /**
- * Hero Variation Article and case study: a Page Header layout (blocks/page-header) in a
- * .page-header element, with the Hero's authored title (its heading level kept), description and
- * CTAs; the rest from the page data, as in the Page Header. The Page Header's code and styles load
- * only here, so other heroes don't wait for them.
- * @param {Element} block
- * @param {{ content: Element|null, ctas: Element|null }} cells the hero's authored cells
- * @param {Element[]} ctaRows the CTA items
- * @param {string} hint the editor's placeholder text for empty CTA items
- */
-/**
  * The meta parts of an Article and case study content cell (Content type, Published date,
  * Reading time: the fields before the Title), taken out of the cell so they don't
  * become description, as { prop, text, href } for readAuthoredMeta. In Universal Editor only the
@@ -437,43 +467,98 @@ function buildContentType(cell) {
   return label;
 }
 
+/** an element with the class of a part of the Article and case study (hero-article-<part>) */
+function articlePart(tagName, part, children = []) {
+  const el = document.createElement(tagName);
+  el.className = `${ARTICLE}-${part}`;
+  el.append(...children.filter(Boolean));
+  return el;
+}
+
+/**
+ * The Article and case study meta row (Figma L3 Header "Container"): the page's tags and the
+ * publication line (content type | Published date | reading time, the separators hidden from
+ * screen readers) on the left, download and share on the right.
+ * @param {Object} meta the values: the page metadata (Block metadata), else the authored ones
+ * @param {Array} tags the page's tags with their labels (resolveTags)
+ * @param {Function} t placeholders lookup
+ * @returns {Element|null}
+ */
+function buildArticleMeta(meta, tags, t) {
+  const published = buildTime(meta.publishDate, 'dd/mm/yy');
+  const parts = [
+    meta.contentType,
+    published && [`${t('published', 'Published')} `, published],
+    buildReadingTime(meta.readingTime, t, ARTICLE)?.textContent,
+  ].filter(Boolean);
+  const info = parts.length ? articlePart('p', 'info') : null;
+  parts.forEach((part, i) => {
+    if (i) {
+      const separator = articlePart('span', 'separator');
+      separator.setAttribute('aria-hidden', 'true');
+      separator.textContent = '|';
+      info.append(' ', separator, ' ');
+    }
+    info.append(...[part].flat());
+  });
+  const labels = articlePart('div', 'labels', [buildTagList(tags, `${ARTICLE}-tags`), info]);
+  const actions = buildPageActions({
+    download: true,
+    share: true,
+    title: meta.title,
+    t,
+    prefix: ARTICLE,
+  });
+  const row = articlePart('div', 'meta', [labels.children.length ? labels : null, actions]);
+  return row.children.length ? row : null;
+}
+
+/**
+ * Hero Variation Article and case study (Figma L3 Header, Services page), drawn by the Hero: a
+ * div.hero-article with the meta row, the authored title (h1.hero-article-title, its size from
+ * Title size) and description side by side (.hero-article-columns), and the authored CTAs below
+ * (.hero-ctas.hero-article-ctas). The meta row: with Block metadata the page's metadata sheet only
+ * (tags, content type, date, reading time; a value it doesn't have isn't shown), else the
+ * authored Content type, Published date and Reading time only. Download and Share always.
+ * @param {Element} block
+ * @param {{ content: Element|null, ctas: Element|null }} cells the hero's authored cells
+ * @param {Element[]} ctaRows the CTA items
+ * @param {string} hint the editor's placeholder text for empty CTA items
+ */
 async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
-  const [pageHeader] = await Promise.all([
-    import('../page-header/page-header.js'),
-    loadCSS(`${window.hlx.codeBasePath}/blocks/page-header/page-header.css`),
+  // the authored meta fields leave the content cell either way (they never become description)
+  const authored = readAuthoredMeta(takeMetaParts(cells.content));
+  const page = getPageMetadata();
+  const fromSheet = block.classList.contains(BLOCK_METADATA);
+  const meta = fromSheet ? page : {
+    title: page.title,
+    contentType: authored.contentType,
+    publishDate: authored.publishDate,
+    readingTime: authored.readingTime,
+  };
+  const [t, tags] = await Promise.all([
+    getPlaceholders(), fromSheet ? resolveTags(page.tags) : [],
   ]);
-  const loaded = await pageHeader.loadPageHeaderData();
-  // the authored Content type, Published date and Reading time: only where the page
-  // metadata (the metadata sheet) has no value
-  const authoredMeta = readAuthoredMeta(takeMetaParts(cells.content));
-  const data = { ...loaded, metadata: mergeMeta(loaded.metadata, authoredMeta) };
   const content = buildContent(cells.content);
   const title = content.querySelector('.hero-title');
-  title?.classList.replace('hero-title', 'page-header-title');
+  title?.classList.replace('hero-title', `${ARTICLE}-title`);
   const description = content.querySelector('.hero-description');
-  description?.classList.replace('hero-description', 'page-header-description');
+  description?.classList.replace('hero-description', `${ARTICLE}-description`);
   const ctas = buildCtas(cells.ctas, ctaRows, hint);
-  ctas?.classList.add('page-header-ctas');
+  ctas?.classList.add(`${ARTICLE}-ctas`);
 
-  const header = document.createElement('div');
-  header.className = 'page-header';
-  const styleClasses = pageHeader.STYLE_CLASSES.filter((name) => block.classList.contains(name));
-  header.classList.add(...styleClasses);
-  pageHeader.renderPageHeader(header, {
-    layout: PAGE_HEADER_LAYOUTS.find((name) => block.classList.contains(`layout-${name}`))
-      || pageHeader.pageTypeLayout(data.metadata.pageType),
-    timingLeft: block.classList.contains('timing-left'),
-    title,
-    description,
-    ctas,
-    data,
-  });
+  const columns = articlePart('div', 'columns', [title, description]);
+  const article = document.createElement('div');
+  article.className = ARTICLE;
+  article.append(...[
+    buildArticleMeta(meta, tags, t), columns.children.length ? columns : null, ctas,
+  ].filter(Boolean));
   // keep Universal Editor instrumentation of the authored cells
-  if (cells.content) moveInstrumentation(cells.content, header);
+  if (cells.content) moveInstrumentation(cells.content, article);
   if (ctas && cells.ctas) moveInstrumentation(cells.ctas, ctas);
   block.classList.remove('hero-has-media');
-  block.replaceChildren(header);
-  blurTitle(title);
+  block.replaceChildren(article);
+  blurTitle(sizeTitle(block, title));
 }
 
 /**
@@ -511,6 +596,7 @@ export default async function decorate(block) {
   if (contentType) content.prepend(contentType);
   const ctas = titleOnly ? null : buildCtas(cells.ctas, ctaRows, hint);
   if (ctas) content.append(ctas);
+  if (!titleOnly) addDefaultIcon(block, content);
   tintIcon(block, content);
   // keep Universal Editor instrumentation of the authored cells
   if (media) moveInstrumentation(cells.media, media);

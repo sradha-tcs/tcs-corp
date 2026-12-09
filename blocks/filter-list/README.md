@@ -183,15 +183,15 @@ The Cards tab of the Filter List properties in Universal Editor, with the fields
 
 Annotations:
 A = Card style
-B = Enable featured cards
-C = Featured rule
-D = Featured pages (authored before Page items)
-E = Featured pages (authored before Page items) › Featured page
-F = Featured card count
-G = Enable hero card
-H = Hero rule
-I = Hero page
-J = Image source
+B = Hide Read more link
+C = Enable featured cards
+D = Featured rule
+E = Featured pages (authored before Page items)
+F = Featured pages (authored before Page items) › Featured page
+G = Featured card count
+H = Enable hero card
+I = Hero rule
+J = Hero page
 ```
 
 ```text
@@ -399,7 +399,8 @@ Stored on a new component (definition template): `showResultCount` = `false`, `l
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Card style | `cardStyle` | select | No | `mixed` | Default (`default`), Compact (`compact`), Featured (`featured`), Mixed (`mixed`) | — | default |
+| Card style | `cardStyle` | select | No | `mixed` | Default (`default`), Compact (`compact`), Featured (`featured`), Mixed (`mixed`), Combined data (`combined-data`) | — | default |
+| Hide Read more link | `hideReadMore` | boolean | No | `false` | on / off | Featured cards without the Read more link; the card title is the link instead. Shown when `cardStyle` is `featured`. | — |
 | Enable featured cards | `enableFeatured` | boolean | No | `true` | on / off | Large cards, one after each page of cards. | false |
 | Featured rule | `featuredRule` | select | No | `featured` | Marked as featured (featured metadata) (`featured`), Priority 1 to 3 (priority metadata) (`priority`), Manual (`manual`) | Shown when `enableFeatured` is `true`. | priority |
 | Featured pages (authored before Page items) | `featuredItems` | container (multiple) | No | — | — | Kept for lists authored before; add items with Add instead. Shown when `enableFeatured` is `true` and `featuredRule` is `manual`. | — |
@@ -763,8 +764,8 @@ B = Title link
 | Aspect | Detail |
 | ------ | ------ |
 | Purpose | Large cards with image, tag line, title, description, meta line and a Read more button |
-| Fields / dialog | Card style = Featured |
-| Rendering | `article.filter-list-card-large`; the Read more link (placeholder `readMore`, `aria-label` "Read more: {title}") covers the card |
+| Fields / dialog | Card style = Featured; Hide Read more link (`hideReadMore`, Cards tab, shown for Featured only) |
+| Rendering | `article.filter-list-card-large`; the Read more link (placeholder `readMore`, `aria-label` "Read more: {title}") covers the card; with Hide Read more link there is no Read more and the title is the card's link instead (`h3 > a.filter-list-card-link`, covering the card) |
 | Desktop / tablet / mobile | 3 columns from 1024px, 2 from 768px, 2 from 641px, 1 below |
 | Accessibility | The button's accessible name includes the page title |
 | Data layer | `cmp:click` with `dc:title` = the `aria-label` |
@@ -809,6 +810,33 @@ Annotations:
 A = Image card
 B = Report panel with Download
 C = Dark panel with Explore
+```
+
+### Card style: Combined data
+
+| Aspect | Detail |
+| ------ | ------ |
+| Purpose | Event and listing cards: the tags above the title, the content type and the date below it, no description |
+| Fields / dialog | Card style = Combined data (`combined-data`) |
+| Rendering | `article.filter-list-card-combined`: 16:9 image, the tag line (`p.filter-list-card-tags`, the first two tags, uppercase, separated by bars), the title link (`h3`, covers the card), then the meta line (`p.filter-list-card-meta`: the content type label and the publish date as `dd-mmm-yyyy`, e.g. Events \| 03 Dec 2026); a line without values is left out |
+| Desktop / tablet / mobile | 4 columns from 768px (as Default and Mixed), 2 from 641px, 1 below |
+| Accessibility | One link per card (the title); images decorative (empty alt) |
+| Data layer | Card link `cmp:click` |
+| Personalization / fallback | No image: no media area; date ranges (e.g. 3 – 4 Dec 2026) are not supported, the index has only the publish date |
+
+```text
+[Screenshot Placeholder]
+
+File name:
+filter-list-card-combined-data-desktop.png
+
+Purpose:
+The Combined data style at 1440px: four cards a row with tags, title and the content type and date.
+
+Annotations:
+A = Tag line
+B = Title
+C = Content type and date
 ```
 
 ### Hero spotlight
@@ -1119,10 +1147,10 @@ This block does not currently expose verified personalization behavior. There is
 | -------- | ------ | -------------- | -------------------- |
 | Up to 640px | 1 column; spotlights full width (content padding 20px); list layout image above text; pagination arrows only (labels kept as accessible names), at most five page numbers | Card images 750px wide; spotlights 750px | The label and the count on one line, the pills below, then Clear filters and the filter button; skeleton with 2 cards |
 | 641px to 767px | 2 columns (not List); list layout image in the left third; panel fieldsets side by side (at least 12rem); spotlight content padding 40px; hero spotlight at least 20rem; pagination with Previous / Next labels | Card images 750px | The filters' row on one line (count at the right end); skeleton with 4 cards |
-| 768px to 1023px | 4 columns for Default, Compact and Mixed with a `--heading-font-size-s` card title and smaller panel padding (Figma tablet; from 768px so the cards don't get too narrow), 3 for the others (Featured style 2); larger title (`--display-font-size-1`); spotlight title Display 3 (44px) | Card images 600px; spotlights 1600px | As above |
+| 768px to 1023px | 4 columns for Default, Compact and Mixed with smaller panel padding (Figma tablet; from 768px so the cards don't get too narrow), 3 for the others (Featured style 2); featured spotlight title Display 3 (44px) | Card images 600px; spotlights 1600px | As above |
 | 1024px and wider | 4 columns for Default, Compact and Mixed; 3 for Featured; List always 1; spotlight title 48px | As from 768px | Skeleton with 6 cards |
 
-Spacing follows the design's collection section (KB-D-087, the design's MixedGrid / FilteredGrid): the filters are `--section-header-content-gap` below the title and description (20px up to 640px, 40px from 641px; title and description 12px apart); the pills, the filter button and the label 12px apart; the header, results, cards (both directions) and spotlights `--collection-section-item-gap` apart (16px up to 640px, 24px from 641px). The Filters label is body 14px semibold, the result count body small 14px in the text colour; card images and cards round with `--radius-image` (8px, growing to 16px at 1440px); tag lines are the label size (12px / 1.4). The block no longer has its own maximum widths (402 / 1024 / 1440px): in a full-width section it fills the section and keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); in a fixed-width section the section's gutter applies (the wrapper's padding is no longer removed); the Additional tab's Padding left / right replace the gutter.
+Spacing follows the design's collection section (KB-D-087, the design's MixedGrid / FilteredGrid): the filters are `--section-header-content-gap` below the title and description (20px up to 640px, 40px from 641px; title and description 12px apart); the pills, the filter button and the label 12px apart; the header, results, cards (both directions) and spotlights `--collection-section-item-gap` apart (16px up to 640px, 24px from 641px). The Filters label is body 14px semibold, the result count body small 14px in the text colour; card images and cards round with `--radius-image` (8px, growing to 16px at 1440px); tag lines are the label size (12px / 1.4) at weight 400. Style guide typography: the block title is H2 (`--heading-font-size-xl`: 28px up to 640px, 36px from 641px, 40px from 1024px) and the hero spotlight's title H2 at 28px up to 640px and 40px from 641px, both at weight 400 with the H2 line height and letter-spacing; the content card titles (every card but the spotlights) are 18px up to 640px and 20px from 641px (`--heading-font-size-s` with its line height and letter-spacing) at weight 600, with a 3px underline and the brand text colour (`--color-text-brand`, #216ac3) on hover, faded in over 0.2s (no transition with reduced motion); the featured spotlight's title stays Display 3 semibold. The block no longer has its own maximum widths (402 / 1024 / 1440px): in a full-width section it fills the section and keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); in a fixed-width section the section's gutter applies (the wrapper's padding is no longer removed); the Additional tab's Padding left / right replace the gutter.
 
 ## For Developers
 
@@ -1140,7 +1168,7 @@ blocks/filter-list/
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
 | [`decorators/article-meta-decorator.js`](../../decorators/article-meta-decorator.js) | `buildPublished`, `buildReadingTime`, `buildPageActions` (listen / download / share), `buildAuthorLockup` | `filter-list.js`: { buildAuthorLockup } |
-| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so), `createButton`, `setButtonDisabled`, `setButtonAlignment`, `removeButtonDecoration` | `filter-list.js`: { decorateButton } |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `filter-list.js`: { decorateButton } |
 | [`decorators/date-decorator.js`](../../decorators/date-decorator.js) | `buildTime` (`<time>` for a date) | `filter-list.js`: { buildTime } |
 | [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `filter-list.js`: { buildEditorItems, editorItemHint } |
 | [`decorators/icon-button-decorator.js`](../../decorators/icon-button-decorator.js) | `createIconButton` | `filter-list.js`: { createIconButton } |

@@ -17,24 +17,35 @@ const defined = (token) => new RegExp(`${token}\\s*:`).test(styles);
 const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
 
 describe('Hero Title size', () => {
-  it('offers Display 1 to 3 and H1 to H5, Display 2 as the default (no class)', () => {
+  it('offers Display 1 to 3 and H1 to H5, each with its own value, Display 2 by default', () => {
     assert.deepEqual(field.options.map(({ value }) => value), [
-      'title-size-display-1', '', 'title-size-display-3', 'title-size-heading-1',
+      'title-size-display-1', 'title-size-display-2', 'title-size-display-3', 'title-size-heading-1',
       'title-size-heading-2', 'title-size-heading-3', 'title-size-heading-4', 'title-size-heading-5',
     ]);
-    assert.equal(field.value, '');
+    assert.equal(field.value, 'title-size-display-2');
   });
 
   it('names a styles.css type style with a size and a line height for every option', () => {
-    field.options.filter(({ value }) => value).forEach(({ value }) => {
+    field.options.forEach(({ value }) => {
       const [, kind, step] = value.match(TITLE_SIZE) || [];
       assert.ok(kind, `${value} is title-size-<display|heading>-<n>`);
       assert.ok(defined(`--${kind}-${step}-size`), `--${kind}-${step}-size in styles.css`);
       assert.ok(defined(`--${kind}-${step}-line-height`), `--${kind}-${step}-line-height in styles.css`);
+      // Article and case study also takes the style's letter spacing
+      assert.ok(defined(`--${kind}-${step}-spacing`), `--${kind}-${step}-spacing in styles.css`);
     });
   });
 
-  it('is not offered for Article and case study (it keeps Title heading level)', () => {
-    assert.deepEqual(field.condition, { '!==': [{ var: 'classes_variation' }, 'variation-article-case-study'] });
+  it('is offered in every variation; Title heading level is hidden', () => {
+    assert.equal(field.condition, undefined);
+    const titleType = model.fields.find((f) => f.name === 'content_titleType');
+    assert.deepEqual(titleType.condition, { '===': [true, false] });
+  });
+
+  it('has no Page Header style options (Article and case study is the Hero\'s own, KB-D-109)', () => {
+    const pageHeaderOptions = ['classes_layout', 'classes_timingalignment', 'classes_titlefontdesktop',
+      'classes_titlefonttablet', 'classes_titlefontmobile', 'classes_titleweight',
+      'classes_descriptionfont', 'classes_descriptionweight'];
+    assert.deepEqual(model.fields.filter((f) => pageHeaderOptions.includes(f.name)), []);
   });
 });

@@ -186,8 +186,12 @@ function buildCarouselSections(container) {
     if (section.classList.contains('gen-carousel-sticky-scroll')) carousel.classList.add('sticky-scroll');
     const {
       carouselnavigation: navigation, carouselinterval: interval, carouselarialabel: label,
+      arrownavigationstyle: arrowNavigationStyle,
     } = section.dataset;
     if (navigation) carousel.classList.add(toClassName(navigation));
+    // Arrow navigation style "01 / 05 Counter with Arrows" (the other arrow options aren't
+    // wired yet): the counter-and-arrows bar of blocks/gen-carousel
+    if (toClassName(arrowNavigationStyle || '') === 'arrows-counter') carousel.classList.add('arrows-counter');
     // the header above the slides (Title, Heading type = headingLevel, Description, CTA link,
     // CTA text = ctaLabel, CTA style): read by blocks/gen-carousel/gen-carousel.js
     ['title', 'headinglevel', 'description', 'ctalink', 'ctalabel', 'ctastyle'].forEach((key) => {
@@ -329,7 +333,7 @@ export function decorateSectionsWithOptions(container) {
 
 /**
  * Blocks authored under a former name, read as the block that replaced them: components added as
- * "TCS Header" (class tcs-header) before the Header block took over its fields (KB-D-107) are
+ * "TCS Header" (class tcs-header) before the Header block took over its fields (KB-D-112) are
  * Header blocks; their dialog keeps working with the tcs-header model of
  * blocks/header/_header.json.
  * Runs before the blocks are decorated (their first class is the block name), also on fragments

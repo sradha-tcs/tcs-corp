@@ -6,7 +6,7 @@
  */
 
 export const DARK_CLASSES = ['bg-dark', 'bg-dark-subtle', 'bg-dark-green', 'bg-black', 'dark',
-  'bg-charcoal-80', 'bg-navy-60', 'bg-charcoal-40'];
+  'bg-charcoal-80', 'bg-navy-60', 'bg-charcoal-40', 'bg-navy-color'];
 export const LIGHT_CLASSES = ['bg-light', 'bg-grey', 'bg-white', 'light', 'highlight'];
 
 /** at or above this the bar's own background (scroll progress or alpha) is white enough */

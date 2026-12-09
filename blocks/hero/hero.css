@@ -27,20 +27,24 @@
    */
   --hero-padding-block: var(--space-1600);
   --hero-icon-size: var(--icon-size-l);
+  --hero-icon-rotate-duration: 14s; /* Enable icon animation: one turn (design prototype .emblem) */
   --hero-gap-icon: 1.375rem; /* design: HeroHeader emblem 22px (mobile) */
   --hero-gap-eyebrow: var(--space-400);
   --hero-gap-content: 0.625rem; /* design: HeroHeader title to description 10px (mobile) */
   --hero-gap-ctas: 1.875rem; /* design: HeroHeader description to CTAs 30px */
   --hero-cta-gap: var(--space-600);
-  --hero-title-max-width: 61.875rem; /* design: HeroHeader h1 990px */
+  --hero-title-max-width: 62.5rem; /* 1000px in every variation but Article and case study */
   --hero-title-color: var(--color-text-default);
 
   /*
-   * the title's type: Display 2 by default; a Title size (title-size-<style>) points these at the
-   * style's tokens in styles/styles.css (--<style>-size, --<style>-line-height; hero.js sizeTitle)
+   * the title's type: Display 2 (Title size Display 2, or none) from the styles/styles.css tokens;
+   * another Title size (title-size-\3c style>) points these at that style's --\3c style>-size,
+   * --\3c style>-line-height and --\3c style>-spacing (hero.js sizeTitle). Display 2 stays here, so the
+   * Home template can shrink it on short screens (templates/home: --display-font-size-2)
    */
   --hero-title-font-size: var(--display-font-size-2);
   --hero-title-line-height: var(--display-line-height);
+  --hero-title-letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
   --hero-eyebrow-color: var(--white-1000); /* #FFFFFF, the same on every BG Color */
   --hero-description-color: var(--color-text-secondary);
   --hero-description-max-width: 42.5rem; /* design: HeroHeader description 680px */
@@ -115,10 +119,6 @@
 .hero.text-right {
   --hero-text-align: end;
   --hero-align: flex-end;
-}
-
-.hero:is(.align-left, .align-right) {
-  --hero-content-max-width: 47.5rem;
 }
 
 /* BG Color: Light, no overlay shows the image as is (e.g. a light gradient) */
@@ -311,7 +311,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-color: var(--hero-icon-color);
+
+  /* the default icon (hero.js addDefaultIcon) without an Icon color: the title's colour */
+  background-color: var(--hero-icon-color, var(--hero-title-color));
   mask: var(--hero-icon-src) center / contain no-repeat;
 }
 
@@ -351,8 +353,8 @@
 }
 
 /*
- * the eyebrow follows the Text Alignment (centred by default); the design's Eyebrow: Label 12px /
- * 1.4, +0.01em, at every width
+ * the eyebrow follows the Text Alignment (centred by default); Body small of styles/styles.css at
+ * every width: 14px, regular, +0.01em, line height 1.4 (1.6 from 641px)
  */
 .hero .hero-eyebrow {
   display: flex;
@@ -361,11 +363,40 @@
   width: 100%;
   margin: 0 0 var(--hero-gap-eyebrow);
   color: var(--hero-eyebrow-color);
-  font-size: var(--label-font-size);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--label-line-height);
-  letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
+  font-size: var(--body-small-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: var(--body-small-spacing);
   text-align: var(--hero-text-align);
+}
+
+/*
+ * Enable icon animation (classes_iconanimation, block class iconanimation): the design prototype's
+ * emblem spin. The icon's picture (the SVG, or the Icon color mask drawn over it), tilted 35° on
+ * the X axis, turns 360° around its Y axis continuously, linear, one turn every
+ * --hero-icon-rotate-duration (14s). Not in Universal Editor edit mode, not for reduced motion.
+ * No pause button, as the user chose (KB-D-105, approved exception to WCAG 2.2.2)
+ */
+html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
+  display: block;
+  animation: hero-icon-rotate var(--hero-icon-rotate-duration) linear infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes hero-icon-rotate {
+  from {
+    transform: rotateX(35deg) rotateY(0deg) rotateZ(0deg);
+  }
+
+  to {
+    transform: rotateX(35deg) rotateY(360deg) rotateZ(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
+    animation: none;
+  }
 }
 
 /* the title: its Title size (Display 2 by default), regular, no tracking (design L1) */
@@ -477,7 +508,7 @@
  * it wins; the focus ring is an outline and stays
  */
 .hero .hero-ctas a.button.secondary.secondary-border-none,
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.secondary.secondary-border-none {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.secondary.secondary-border-none {
   border-color: transparent;
 }
 
@@ -486,7 +517,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * section too, where Primary buttons are otherwise inverted (styles/styles.css)
  */
 .hero .hero-ctas a.button.primary.primary-bg-azure:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-bg-azure:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-bg-azure:not(:hover, :focus-visible) {
   border-color: var(--color-bg-brand);
   background-color: var(--color-bg-brand);
   color: var(--color-text-on-neutral);
@@ -497,13 +528,13 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * Black) and the Primary border; hover and focus stay the Primary button's (filled)
  */
 .hero .hero-ctas a.button.primary.primary-bg-transparent:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-bg-transparent:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-bg-transparent:not(:hover, :focus-visible) {
   background-color: transparent;
 }
 
 /* Primary CTA BG Color Black 40% (CTA List): the Secondary one's 40% black; hover as Transparent */
 .hero .hero-ctas a.button.primary.primary-bg-black-40:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-bg-black-40:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-bg-black-40:not(:hover, :focus-visible) {
   background-color: var(--black-400);
 }
 
@@ -513,23 +544,23 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * section too), so it wins; hover and focus stay the Primary button's
  */
 .hero .hero-ctas a.button.primary.primary-border-black:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-black:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-black:not(:hover, :focus-visible) {
   border-color: var(--black-1000);
 }
 
 .hero .hero-ctas a.button.primary.primary-border-white:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-white:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-white:not(:hover, :focus-visible) {
   border-color: var(--white-1000);
 }
 
 .hero .hero-ctas a.button.primary.primary-border-slate-100:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-slate-100:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-slate-100:not(:hover, :focus-visible) {
   border-color: var(--slate-100);
 }
 
 /* Primary CTA Border color No border: transparent in every state (the button keeps its size) */
 .hero .hero-ctas a.button.primary.primary-border-none,
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button.primary.primary-border-none {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.primary.primary-border-none {
   border-color: transparent;
 }
 
@@ -539,12 +570,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
  * specific as them (in a dark section too), so it wins; hover and focus keep the button's style
  */
 .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-black:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-black:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-black:not(:hover, :focus-visible) {
   color: var(--black-1000);
 }
 
 .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-white:not(:hover, :focus-visible),
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-white:not(:hover, :focus-visible) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button:is(.primary, .secondary, .tertiary).cta-text-white:not(:hover, :focus-visible) {
   color: var(--white-1000);
 }
 
@@ -612,9 +643,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 }
 
 /*
- * Hero Variation Article and case study: a Page Header layout in .page-header (hero.js), styled by
- * blocks/page-header/page-header.css (loaded with it); the hero's own box (fixed heights,
- * padding, overlay, centring) doesn't apply. After the BG Color rules, so it wins over them.
+ * Hero Variation Article and case study: the Figma L3 Header (Services page, "L2
+ * services-hypervault"), drawn by hero.js (div.hero-article) and styled here alone; the hero's
+ * own box (fixed heights, padding, overlay, centring) doesn't apply. After the BG Color rules, so
+ * it wins over them. Like a page header it follows the section width (the wrapper rule at the top
+ * of this file) and sits below the header, not under it
  */
 .hero.variation-article-case-study {
   display: block;
@@ -628,21 +661,184 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .hero 
 }
 
 /*
- * its meta row text (tags, content type, published date, reading time and the separators) in the
- * secondary text colour (#5a5a5a), as in the design; the listen / download / share icons keep
- * theirs. More specific than page-header.css (loaded after this file), which sets the default text
- * colour
+ * the header block: 70px below the header bar on mobile, 76px from 641px (Figma: content 160px
+ * from the top under a 90px logo bar on mobile, 200px under the 124px bar on desktop; no space
+ * tokens for these), in the page gutter; the meta row, the title and description and the CTAs
+ * 40px apart. Below the header bar also when the header lies over the first block (Header over
+ * the first block Always: --header-overlay-space is the header's height, styles/styles.css)
  */
-.hero.variation-article-case-study .page-header-meta-row :is(.page-header-tags, .page-header-collection, .page-header-meta-line, .page-header-date, .page-header-reading-time) {
-  color: var(--color-text-secondary);
+.hero .hero-article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1000);
+  padding-top: calc(var(--header-overlay-space, 0rem) + 4.375rem);
+  padding-inline: calc(var(--page-gutter) - var(--section-padding-inline, 0rem));
 }
 
-/* its CTAs: the Hero's CTA buttons, placed as the Page Header's (.page-header-ctas) */
-.hero.variation-article-case-study .hero-ctas {
+/*
+ * the meta row: tags and the publication line, the actions on the right (wrapping below); 16px
+ * apart on mobile and tablet, 24px on desktop (Figma)
+ */
+.hero .hero-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+}
+
+/* the tags and the publication line 24px apart, also when wrapped (Figma Tag Container) */
+.hero .hero-article-labels {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-600);
+  min-width: 0;
+}
+
+/*
+ * the tags: Figma Tag, 14px medium, uppercase, +0.01em; the publication line 14px medium; both in
+ * the secondary text colour (#5a5a5a), as asked for the meta row
+ */
+.hero .hero-article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--body-small-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--body-small-line-height);
+  letter-spacing: var(--body-small-spacing);
+  text-transform: uppercase;
+}
+
+.hero .hero-article-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-200);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--body-small-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--body-line-height);
+  letter-spacing: 0;
+}
+
+/* listen / download / share: 24px buttons with an 18px icon, 19px apart, dark, brand on hover */
+.hero .hero-article-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.1875rem; /* design: 19px */
+  margin-inline-start: auto;
+}
+
+.hero .hero-article-actions :is(a, button).button.icon-button {
+  width: var(--icon-size-s);
+  height: var(--icon-size-s);
+  min-height: 0;
+  border-radius: var(--radius-full);
+  padding: 0;
+}
+
+.hero .hero-article-actions :is(a, button).button.icon-button::after {
+  display: block;
+  width: 1.125rem; /* design: 18px icon */
+  height: 1.125rem;
+}
+
+.hero .hero-article-actions :is(a, button).button.icon-button.tertiary {
+  color: var(--color-icon-default);
+}
+
+.hero .hero-article-actions :is(a, button).button.icon-button.tertiary:is(:hover, :focus-visible) {
+  color: var(--color-icon-brand);
+}
+
+/* "Link copied to clipboard" under the actions, announced (role status) */
+.hero .hero-article-status {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin: var(--space-100) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-xs);
+  white-space: nowrap;
+}
+
+.hero .hero-article-status:empty {
+  display: none;
+}
+
+/* the title and the description side by side once both have 30rem (480px, Figma), else stacked */
+.hero .hero-article-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: var(--space-1000);
+}
+
+/*
+ * the title: its Title size (Display 2 by default; hero.js sizeTitle), semibold and the style's
+ * tracking (Figma L3 Header title)
+ */
+.hero .hero-article-title {
+  margin: 0;
+  color: var(--color-text-default);
+  font-size: var(--hero-title-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--hero-title-line-height);
+  letter-spacing: var(--hero-title-letter-spacing);
+  overflow-wrap: break-word;
+}
+
+/*
+ * the title and the description start on the same line: the space above their first line's
+ * letters is trimmed (text-box), so their tops align at any Title size (Figma's fixed 12px offset
+ * only fits a 48px title); browsers without text-box keep the line boxes aligned instead
+ */
+.hero .hero-article-title,
+.hero .hero-article-description > :first-child {
+  text-box: trim-start cap alphabetic;
+}
+
+/* the description: 18px, paragraphs 24px apart */
+.hero .hero-article-description {
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-l);
+  line-height: var(--body-line-height);
+}
+
+.hero .hero-article-description > * {
+  margin: 0;
+}
+
+.hero .hero-article-description > * + * {
+  margin-top: var(--space-600);
+}
+
+/* the CTAs: the Hero's CTA buttons, on their own row at the start */
+.hero .hero-article .hero-ctas {
   width: auto;
   max-width: none;
   margin-top: 0;
   justify-content: flex-start;
+}
+
+@media (width > 640px) {
+  .hero .hero-article {
+    padding-top: calc(var(--header-overlay-space, 0rem) + 4.75rem);
+  }
+}
+
+@media (width >= 1024px) {
+  .hero .hero-article-meta {
+    gap: var(--space-600);
+  }
 }
 
 /*

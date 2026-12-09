@@ -40,16 +40,18 @@
   /*
    * type scale (the type tokens step per breakpoint): image card title Heading 5 semibold (design
    * article-card), panel and report title Heading 3 medium (design theme-card), statistic (design
-   * stat-card), label kicker and meta regular (design article-card metadata), row title Heading 3
-   * up to 640px and Display 3 from 641px, medium (design list-showcase article-row), feature
+   * stat-card), label kicker and meta regular (design article-card metadata), row title Display 3
+   * at every width, medium (design list-showcase article-row; KB-D-107), feature
    * title Heading 1 regular (design featured-insight)
    */
   --list-card-title-size: var(--heading-font-size-s);
   --list-card-title-line: var(--heading-line-height-s);
   --list-stat-text-size: var(--body-font-size-m);
-  --list-row-title-size: var(--heading-font-size-l);
-  --list-row-title-line: var(--heading-line-height-l);
-  --list-row-title-tracking: var(--heading-letter-spacing-l);
+
+  /* the row title: global Display 3 at every width (36 / 44 / 48px, KB-D-107) */
+  --list-row-title-size: var(--display-font-size-3);
+  --list-row-title-line: var(--display-line-height-3);
+  --list-row-title-tracking: var(--display-letter-spacing-3);
   --list-card-padding: var(--space-400);
 
   /* image card hover (Figma): the title's colour and underline */
@@ -373,9 +375,9 @@
   margin: 0;
   color: inherit;
   font-size: var(--list-card-title-size);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--list-card-title-weight, var(--font-weight-semibold));
   line-height: var(--list-card-title-line);
-  letter-spacing: calc(var(--heading-letter-spacing-s) * var(--list-card-title-size));
+  letter-spacing: calc(var(--list-card-title-tracking, var(--heading-letter-spacing-s)) * var(--list-card-title-size));
 }
 
 /*
@@ -391,6 +393,15 @@
 }
 
 /*
+ * image cards (Figma React article card): the title's colour fades in 200ms ease, its underline
+ * (3px below the text) appears at once; half-image cards keep the fade above
+ */
+.card-list .list-card-image .list-card-title {
+  text-underline-offset: 0.1875rem;
+  transition: color 200ms ease;
+}
+
+/*
  * design article-card: body 14px / 1.4, #5a5a5a; panel, report and statistic cards use their Card
  * colour's muted text
  */
@@ -399,6 +410,14 @@
   color: var(--color-text-secondary);
   font-size: var(--body-font-size-m);
   line-height: var(--body-line-height);
+}
+
+/* image cards: the description at most three lines, the rest cut with an ellipsis */
+.card-list .list-card-image .list-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 /* rich text descriptions (Cards): paragraphs and lists keep the description's type */
@@ -976,7 +995,7 @@
 }
 
 /* on the dark backgrounds of the theme contract: no tint (its light colour is for light rows) */
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-row:has(.list-card-link):is(:hover, :focus-within):not(:is(.teaser, .block.columns-container).bg-grey *) {
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-row:has(.list-card-link):is(:hover, :focus-within):not(:is(.teaser, .block.columns-container).bg-grey *) {
   background-color: transparent;
 }
 
@@ -1183,11 +1202,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
     --list-gap: var(--list-gap-tablet, var(--collection-section-item-gap));
     --list-visible: var(--list-visible-tablet, 3.3);
     --list-card-width: var(--list-card-width-tablet);
-
-    /* the row title: Display 3 from 641px (design list-showcase article-row) */
-    --list-row-title-size: var(--display-font-size-3);
-    --list-row-title-line: var(--display-line-height-3);
-    --list-row-title-tracking: var(--display-letter-spacing-3);
   }
 
   .card-list .list-row {
@@ -1639,8 +1653,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * equal height. Image cards only: panel, report and statistic cards keep their own look.
  */
 .card-list.impact-cards {
+  /* the title in the global H4 type: size, line height, letter spacing and weight (20 / 22 /
+     24px, regular) */
   --list-card-title-size: var(--heading-font-size-m);
   --list-card-title-line: var(--heading-line-height-m);
+  --list-card-title-tracking: var(--heading-letter-spacing-m);
+  --list-card-title-weight: var(--font-weight-regular);
 }
 
 .card-list.impact-cards .list-card-image {
@@ -1777,20 +1795,20 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * Dark / Dark Green, styles/styles.css): image cards, which have no Card colour of their own,
  * turn light; panel, report and statistic cards keep their Card colour.
  */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image {
   color: var(--color-text-on-neutral);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
   color: var(--color-text-secondary);
 }
 
 /* on the dark backgrounds of the theme contract: the white card keeps its dark text */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list.impact-cards .list-card-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list.impact-cards .list-card-image {
   color: var(--color-text-neutral);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list.impact-cards .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list.impact-cards .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
   color: var(--color-text-secondary);
 }
 
@@ -1910,7 +1928,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
  * On the dark backgrounds of the theme contract (styles/styles.css): the white card keeps its
  * dark text, link and focus colours (the values the Grey Teaser and Columns Container set back)
  */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card-half-image {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card-half-image {
   --color-text-default: var(--black-1000);
   --color-text-secondary: var(--slate-700);
   --color-text-brand: var(--brand-400);
@@ -1922,27 +1940,34 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 /*
  * Card hover effect Reveal on hover (the Display tab's hoverEffect: reveal, or a List Item's own;
  * revealsOnHover in utils/card-list-config.js; decision log KB-D-081), Panel cards only:
- * - the description in the card's text colour at 78% (Figma); Brand and Blue keep theirs (below
- *   WCAG 1.4.3 AA at 78%); a List Item's Description colour wins; the title is the card's link, the call to
- *   action only its visual (aria-hidden, without an overlay of its own: card-list-decorator.js)
+ * - the description in the card's text colour at 0.7 opacity (Figma React, KB-D-108; was 78%),
+ *   static; Brand and Blue keep theirs at full opacity (WCAG 1.4.3 AA); a List Item's Description
+ *   colour wins (at 0.7 too); the title is the card's link, the call to action only its visual
+ *   (aria-hidden, without an overlay of its own: card-list-decorator.js)
  * - solid Card colours: the call to action is hidden until hover or keyboard focus, then fades in
  *   and slides up 0.75rem (12px, 300ms ease); eyebrow, title and description don't change
  * - Image background (Card colour Image): the description and the call to action are hidden until
- *   hover or focus (the description then at 0.78 opacity, below); the image zooms in 2.5%
- *   (1.025, 400ms ease, as image cards) under a 10% dark scrim
+ *   hover or focus (the description then at 0.78 opacity, below); the image zooms in 3.5%
+ *   (1.035, 450ms ease, Figma React, KB-D-108; image cards 1.025 / 400ms) under a 10% dark scrim
  * Only on devices that hover (a mouse or trackpad; touch screens show everything), never in
  * Universal Editor edit mode (authors see and edit every part), no slide or zoom for reduced
  * motion; opacity and transform only, so the layout doesn't move and screen readers read it all.
  */
 .card-list .list-card-panel.hover-reveal .list-card-description {
-  color: color-mix(in srgb, var(--list-card-fg) 78%, transparent);
+  --list-description-opacity: 0.7;
+
+  color: var(--list-card-fg);
+  opacity: var(--list-description-opacity);
 }
 
 /*
- * Brand and Blue keep their own description colour (78% white is 3.9:1 on Brand and 3.4:1 on Blue);
- * a List Item's Description colour wins over both (the author colours at the end of the file)
+ * Brand and Blue keep their own description colour at full opacity (70% white is about 3.4:1 on
+ * Brand and 3:1 on Blue, below WCAG 1.4.3 AA); a List Item's Description colour wins over both
+ * (the author colours at the end of the file)
  */
 .card-list .list-card-panel.hover-reveal:where(.theme-brand, .theme-blue):not(:where(.description-color-white, .description-color-cdcdcd)) .list-card-description {
+  --list-description-opacity: 1;
+
   color: var(--list-card-muted);
 }
 
@@ -1964,9 +1989,9 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
     transform: none;
   }
 
-  /* the image zoom as image cards': 400ms ease (the scale below) */
+  /* the image zoom (Figma React, KB-D-108): 450ms ease (the scale below; image cards: 400ms) */
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media img {
-    transition: transform 400ms ease;
+    transition: transform 450ms ease;
   }
 
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image > .list-card-media::after {
@@ -1986,7 +2011,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
 /* the image zoom only without reduced motion */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html:not(.adobe-ue-edit) .card-list .list-card-panel.hover-reveal.theme-image:is(:hover, :focus-within) > .list-card-media img {
-    transform: scale(1.025);
+    transform: scale(1.035);
   }
 }
 
@@ -2042,6 +2067,174 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-
   color: var(--list-card-description-color);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green) .card-list .list-card:is(.description-color-white, .description-color-cdcdcd) .list-card-description {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list .list-card:is(.description-color-white, .description-color-cdcdcd) .list-card-description {
   color: var(--list-card-description-color);
+}
+
+/*
+ * Carousel arrows of the List and the Cards block (`{bp}-carousel`, Desktop / Tablet / Mobile
+ * display Carousel (buttons on the cards)): shown on hover or keyboard focus, white / brand blue,
+ * 4rem growing to 4.5rem, arrows with a tail, hidden without cards in their direction. They
+ * follow and override the carousel rules above; the scroll and grid displays are unchanged.
+ */
+
+/*
+ * Carousel (the breakpoint's display, `{bp}-carousel`): previous / next are shown while the
+ * pointer is over the cards (`.list-stage`, the cards and the buttons) or keyboard focus is
+ * inside them (`:focus-visible`: a button clicked with the mouse keeps focus, but the arrows
+ * still go when the pointer leaves). Only for a mouse or trackpad (touch keeps them always
+ * shown) and not in Universal Editor edit mode. Only the opacity of `.list-controls` changes:
+ * the buttons keep their place, focus and `aria-disabled` look (the rules above, same
+ * breakpoints).
+ */
+@media (hover: hover) and (pointer: fine) and (width <= 640px) {
+  html:not(.adobe-ue-edit) .card-list.mobile-carousel .list-stage .list-controls {
+    opacity: 0;
+    transition: opacity var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .card-list.mobile-carousel .list-stage:is(:hover, :has(:focus-visible)) .list-controls {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (640px < width < 1024px) {
+  html:not(.adobe-ue-edit) .card-list.tablet-carousel .list-stage .list-controls {
+    opacity: 0;
+    transition: opacity var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .card-list.tablet-carousel .list-stage:is(:hover, :has(:focus-visible)) .list-controls {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (width >= 1024px) {
+  html:not(.adobe-ue-edit) .card-list.desktop-carousel .list-stage .list-controls {
+    opacity: 0;
+    transition: opacity var(--list-hover-duration) ease;
+  }
+
+  html:not(.adobe-ue-edit) .card-list.desktop-carousel .list-stage:is(:hover, :has(:focus-visible)) .list-controls {
+    opacity: 1;
+  }
+}
+
+/*
+ * Carousel arrows: 4rem (64px) circles, white with a dark chevron, brand blue with a white chevron
+ * under the pointer or keyboard focus, growing to 4.5rem (72px) in place (a scale: the arrows and
+ * the cards don't move). An arrow with no cards in its direction (`aria-disabled`: the previous
+ * at the first card, the next at the last, both when all the cards fit) is hidden
+ * (`visibility`: it keeps its place, so the other arrow doesn't move, and leaves the tab order and
+ * the accessibility tree); while it still has keyboard focus (pressed until the last card) it
+ * stays shown in its grey look, so focus isn't lost (the rules above, same breakpoints).
+ * The arrows are
+ * icons/arrow-left.svg and icons/arrow-right.svg (the design's arrows with a tail) in place of the
+ * chevrons the shared card list code sets.
+ */
+
+@media (width <= 640px) {
+  .card-list.mobile-carousel .list-controls .button.icon-button {
+    --icon-button-size: 4rem;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card-list.mobile-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
+    border-color: var(--color-bg-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-icon-default);
+  }
+
+  .card-list.mobile-carousel .list-controls .button.icon-button:is(:hover, :focus-visible):not([aria-disabled='true']) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-icon-on-brand);
+    transform: scale(1.125);
+  }
+
+  .card-list.mobile-carousel .list-controls .button.icon-button[aria-disabled='true']:not(:focus-visible) {
+    visibility: hidden;
+  }
+
+  .card-list.mobile-carousel .list-controls .list-previous::after {
+    mask-image: url('../icons/arrow-left.svg');
+  }
+
+  .card-list.mobile-carousel .list-controls .list-next::after {
+    mask-image: url('../icons/arrow-right.svg');
+  }
+}
+
+@media (640px < width < 1024px) {
+  .card-list.tablet-carousel .list-controls .button.icon-button {
+    --icon-button-size: 4rem;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card-list.tablet-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
+    border-color: var(--color-bg-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-icon-default);
+  }
+
+  .card-list.tablet-carousel .list-controls .button.icon-button:is(:hover, :focus-visible):not([aria-disabled='true']) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-icon-on-brand);
+    transform: scale(1.125);
+  }
+
+  .card-list.tablet-carousel .list-controls .button.icon-button[aria-disabled='true']:not(:focus-visible) {
+    visibility: hidden;
+  }
+
+  .card-list.tablet-carousel .list-controls .list-previous::after {
+    mask-image: url('../icons/arrow-left.svg');
+  }
+
+  .card-list.tablet-carousel .list-controls .list-next::after {
+    mask-image: url('../icons/arrow-right.svg');
+  }
+}
+
+@media (width >= 1024px) {
+  .card-list.desktop-carousel .list-controls .button.icon-button {
+    --icon-button-size: 4rem;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card-list.desktop-carousel .list-controls .button.icon-button:not([aria-disabled='true']) {
+    border-color: var(--color-bg-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-icon-default);
+  }
+
+  .card-list.desktop-carousel .list-controls .button.icon-button:is(:hover, :focus-visible):not([aria-disabled='true']) {
+    border-color: var(--color-bg-brand);
+    background-color: var(--color-bg-brand);
+    color: var(--color-icon-on-brand);
+    transform: scale(1.125);
+  }
+
+  .card-list.desktop-carousel .list-controls .button.icon-button[aria-disabled='true']:not(:focus-visible) {
+    visibility: hidden;
+  }
+
+  .card-list.desktop-carousel .list-controls .list-previous::after {
+    mask-image: url('../icons/arrow-left.svg');
+  }
+
+  .card-list.desktop-carousel .list-controls .list-next::after {
+    mask-image: url('../icons/arrow-right.svg');
+  }
+}
+
+/* reduced motion: the arrows change size and colour at once */
+@media (prefers-reduced-motion: reduce) {
+  .card-list:is(.mobile-carousel, .tablet-carousel, .desktop-carousel) .list-controls .button.icon-button {
+    transition: none;
+  }
 }

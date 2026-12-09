@@ -249,7 +249,7 @@
       "category": "content",
       "status": "Active",
       "purpose": "The title area of a page from its metadata (title, description, tags, author, dates)",
-      "variations": "Layouts by page type; also the Hero variation Article and case study (renderPageHeader)",
+      "variations": "Layouts by page type",
       "handover": "6.4 Page Header Block",
       "screenshotPrefix": [
         "page"
@@ -376,7 +376,7 @@
         "conversation-canvas",
         "fragment"
       ],
-      "replaces": "blocks/tcs-header (the TCS Header block, merged into Header: KB-D-107; components authored as TCS Header are read as Header)"
+      "replaces": "blocks/tcs-header (the TCS Header block, merged into Header: KB-D-112; components authored as TCS Header are read as Header)"
     },
     "teaser": {
       "name": "Teaser",
