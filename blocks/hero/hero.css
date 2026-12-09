@@ -6,9 +6,9 @@
  */
 
 /*
- * a hero fills the width of the screen whatever the section's Width Type; not the Article and
- * case study variation: like the Page Header it follows the section (Fixed width: the content
- * width inside the section gutter; Full width: edge to edge)
+ * a hero fills the width of the screen (up to the 1728px page, .hero below) whatever the section's
+ * Width Type; not the Article and case study variation: like the Page Header it follows the
+ * section (Fixed width: the content width inside the section gutter; Full width: edge to edge)
  */
 .hero-container .hero-wrapper:not(:has(> .hero.variation-article-case-study)) {
   max-width: unset;
@@ -21,18 +21,27 @@
   --hero-overlay: rgb(255 255 255 / 80%);
 
   /*
-   * mobile first (design Hero Header 4644:82345 and its 640px step): the content in the page
-   * gutter, at most 1000px wide (the title 990px, the description 680px); 40px icon, 22px below
-   * it, 16px below the eyebrow, 10px from the title to the description, 30px above the CTAs
+   * mobile first, the dimensions of the Figma Home Hero Header (home-mobile 3675:14878, home-tablet
+   * 3675:14779, home-desktop 3670:14111): 96px above and below the content, the content in the
+   * page gutter (the user's choice; Figma 32px) and at most 1000px wide; 48px icon, 8px below it,
+   * 24px below the eyebrow, 24px above the CTAs (40px from 641px), CTAs 24px apart; 100px below
+   * the middle-aligned content (200px from 1024px). Not in Figma: 10px from the title to the
+   * description (20px from 641px)
    */
-  --hero-padding-block: var(--space-1600);
-  --hero-icon-size: var(--icon-size-l);
+  --hero-padding-block: var(--space-2400);
+  --hero-icon-size: 3rem; /* design: 48px at every width */
   --hero-icon-rotate-duration: 14s; /* Enable icon animation: one turn (design prototype .emblem) */
-  --hero-gap-icon: 1.375rem; /* design: HeroHeader emblem 22px (mobile) */
-  --hero-gap-eyebrow: var(--space-400);
-  --hero-gap-content: 0.625rem; /* design: HeroHeader title to description 10px (mobile) */
-  --hero-gap-ctas: 1.875rem; /* design: HeroHeader description to CTAs 30px */
+  --hero-gap-icon: var(--space-200);
+  --hero-gap-eyebrow: var(--space-600);
+  --hero-gap-content: 0.625rem; /* title to description 10px (mobile) */
+  --hero-gap-ctas: var(--space-600);
   --hero-cta-gap: var(--space-600);
+
+  /*
+   * the space below the middle-aligned content, so it sits above the centre (Figma "Text"
+   * padding-bottom): 100px, 200px from 1024px; none for Top / Bottom and the short variations
+   */
+  --hero-space-below: 6.25rem;
   --hero-title-max-width: 62.5rem; /* 1000px in every variation but Article and case study */
   --hero-title-color: var(--color-text-default);
 
@@ -45,6 +54,7 @@
   --hero-title-font-size: var(--display-font-size-2);
   --hero-title-line-height: var(--display-line-height);
   --hero-title-letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
+  --hero-title-font-weight: var(--display-2-weight);
   --hero-eyebrow-color: var(--white-1000); /* #FFFFFF, the same on every BG Color */
   --hero-description-color: var(--color-text-secondary);
   --hero-description-max-width: 42.5rem; /* design: HeroHeader description 680px */
@@ -68,12 +78,24 @@
   align-items: var(--hero-position);
   justify-content: center;
   box-sizing: border-box;
+  width: 100%;
+
+  /*
+   * the full width of the screen up to the 1728px page (--page-max-width), then 1728px wide and
+   * centred: the media and background don't grow beyond the page (the header centres its logos on
+   * the same page width, so they stay over the hero)
+   */
+  max-width: var(--page-max-width);
   height: var(--hero-fixed-height);
   min-height: var(--hero-fixed-height);
+  margin-inline: auto;
 
-  /* the background edge to edge, the content inside the gutter of the 1728px page */
+  /*
+   * the content in the page gutter (14 / 64 / 100px); above 1728px the page gutter grows with the
+   * screen (styles/styles.css), but the hero stops growing, so it keeps the 100px inside its box
+   */
   padding-block: var(--hero-padding-block);
-  padding-inline: var(--page-gutter);
+  padding-inline: min(var(--page-gutter), 6.25rem);
   overflow: hidden;
   isolation: isolate;
   background-color: var(--color-bg-default);
@@ -256,6 +278,11 @@
   align-items: var(--hero-align);
   width: 100%;
   max-width: var(--hero-content-max-width);
+  padding-bottom: var(--hero-space-below);
+}
+
+.hero:is(.align-top, .align-bottom, .variation-image-strip, .variation-minimal-text) {
+  --hero-space-below: 0rem;
 }
 
 .hero .hero-icon {
@@ -438,7 +465,7 @@ html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
   align-items: center;
   justify-content: var(--hero-align);
   width: 100%;
-  gap: var(--space-200) var(--hero-cta-gap);
+  gap: var(--hero-cta-gap);
   margin-top: var(--hero-gap-ctas);
 }
 
@@ -579,15 +606,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   color: var(--white-1000);
 }
 
-/* tablet (the design's desktop values from 641px): 48px icon, 30 / 22 / 20px gaps */
+/* from 641px (Figma home-tablet and home-desktop): 40px above the CTAs */
 @media (width > 640px) {
   .hero {
-    --hero-padding-block: var(--space-3000);
-    --hero-icon-size: 3rem; /* design: HeroHeader emblem 48px */
-    --hero-gap-icon: 1.875rem; /* design: HeroHeader emblem 30px below */
-    --hero-gap-eyebrow: 1.375rem; /* design: HeroHeader eyebrow 22px below */
     --hero-gap-content: var(--space-500);
-    --hero-cta-gap: var(--space-1000);
+    --hero-gap-ctas: var(--space-1000);
   }
 }
 
@@ -643,6 +666,102 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
+ * Hero Variation Profile Hero (Figma Components "Headers · Light" > Profile hero: desktop 1440,
+ * tablet 1024, mobile 402; its dimensions, the site's type): no media, only the BG Color; at
+ * least 650px high, 120px above and below, the content from the top in the page gutter; the
+ * eyebrow 80px above the portrait row; a 128px round portrait 40px beside the name and role
+ * (above them on mobile, centred), the name 16px above the role. The eyebrow takes the title's
+ * colour unless an Eyebrow color is chosen (white, the hero's default eyebrow, is for media)
+ */
+.hero.variation-profile-hero {
+  --hero-padding-block: var(--space-3000);
+  --hero-space-below: 0rem;
+  --hero-min-height: 40.625rem;
+  --hero-fixed-height: 40.625rem;
+  --hero-text-align: start;
+  --hero-align: flex-start;
+  --hero-position: stretch;
+
+  justify-content: flex-start;
+  height: auto;
+}
+
+.hero.variation-profile-hero:not(.eyebrow-royal-blue, .eyebrow-sky-blue) {
+  --hero-eyebrow-color: var(--hero-title-color);
+}
+
+.hero .hero-profile {
+  gap: var(--space-2000);
+  max-width: none;
+}
+
+.hero .hero-profile .hero-eyebrow {
+  margin: 0;
+}
+
+.hero .hero-profile-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1000);
+}
+
+.hero .hero-profile-portrait {
+  flex: none;
+  width: 8rem; /* design: 128px */
+  height: 8rem;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+
+.hero.variation-profile-hero .hero-profile-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero .hero-profile-text {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-400);
+  min-width: 0;
+  text-align: start;
+}
+
+/*
+ * the name at most 45rem (720px, as wide as Figma's two-line name) and balanced (the hero title
+ * rule): on desktop a long name breaks into two even lines (Figma breaks it by hand, the Title
+ * field can't), a short one stays on one line; tablet and mobile are narrower anyway
+ */
+.hero .hero-profile .hero-title {
+  max-width: 45rem;
+}
+
+/* the role: Label of styles/styles.css (12px / 16.8px, regular, +0.01em) */
+.hero .hero-profile-role {
+  margin: 0;
+  color: var(--hero-title-color);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--label-line-height);
+  letter-spacing: var(--label-spacing);
+}
+
+/* from 641px (Figma tablet and desktop): the portrait beside the name and role, centred to them */
+@media (width > 640px) {
+  .hero .hero-profile-person {
+    flex-direction: row;
+  }
+
+  .hero .hero-profile-text {
+    flex: 1 1 auto;
+    align-self: auto;
+  }
+}
+
+/*
  * Hero Variation Article and case study: the Figma L3 Header (Services page, "L2
  * services-hypervault"), drawn by hero.js (div.hero-article) and styled here alone; the hero's
  * own box (fixed heights, padding, overlay, centring) doesn't apply. After the BG Color rules, so
@@ -651,8 +770,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  */
 .hero.variation-article-case-study {
   display: block;
+
+  /* it follows the section (its content takes the growing page gutter itself), uncapped */
+  max-width: none;
   height: auto;
   min-height: 0;
+  margin-inline: 0;
   padding: 0;
   overflow: visible;
   isolation: auto;
@@ -729,6 +852,14 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   letter-spacing: 0;
 }
 
+/* the content type in the publication line: Label of styles/styles.css (12px / 16.8px, regular) */
+.hero .hero-article-type {
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--label-line-height);
+  letter-spacing: var(--label-spacing);
+}
+
 /* listen / download / share: 24px buttons with an 18px icon, 19px apart, dark, brand on hover */
 .hero .hero-article-actions {
   position: relative;
@@ -783,14 +914,15 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * the title: its Title size (Display 2 by default; hero.js sizeTitle), semibold and the style's
- * tracking (Figma L3 Header title)
+ * the title: exactly the chosen Title size style of styles/styles.css (Display 2 by default): its
+ * size, line height, letter spacing and weight (--STYLE-weight, e.g. H1 regular, H3 medium, H5
+ * semibold; hero.js sizeTitle), nothing set by the block
  */
 .hero .hero-article-title {
   margin: 0;
   color: var(--color-text-default);
   font-size: var(--hero-title-font-size);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--hero-title-font-weight);
   line-height: var(--hero-title-line-height);
   letter-spacing: var(--hero-title-letter-spacing);
   overflow-wrap: break-word;
@@ -903,10 +1035,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   .hero {
     --hero-min-height: 56.25rem;
     --hero-fixed-height: 56.25rem;
-  }
- 
-  .hero:not(.variation-image-strip, .variation-minimal-text, .align-top, .align-bottom) .hero-content {
-    padding-bottom: 12.5rem;
+    --hero-space-below: 12.5rem;
   }
 }
 
