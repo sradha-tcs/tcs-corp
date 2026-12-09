@@ -138,6 +138,10 @@ const OPTIONS = {
   eyebrowfontsize: [
     'eyebrow-size-12',
   ],
+  // Eyebrow Font weight: Semibold at every width (teaser.css), else the default Regular
+  eyebrowfontweight: [
+    'eyebrow-weight-semibold',
+  ],
   // Author designation size: 14px at every width (teaser.css), else the default 12px
   authordesignationsize: [
     'designation-size-14',

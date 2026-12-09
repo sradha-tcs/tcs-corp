@@ -1303,6 +1303,12 @@
     letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
   }
 
+  /* Eyebrow Font weight (eyebrowFontWeight): Semibold at every width, whatever the Eyebrow Style
+     and Eyebrow Font size; after them, so it wins (Regular, the default, is their own weight) */
+  .teaser.eyebrow-weight-semibold .teaser-eyebrow {
+    font-weight: var(--font-weight-semibold);
+  }
+
   /*
    * Primary / Secondary CTA Border color Very Light Gray (#F3F3F3, teaser-cta-border-light-gray):
    * the border of that CTA's button on the dark backgrounds only: the Teaser's Dark, Dark green,

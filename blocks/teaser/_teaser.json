@@ -1521,6 +1521,24 @@
         {
           "component": "select",
           "valueType": "string",
+          "name": "eyebrowFontWeight",
+          "label": "Eyebrow Font weight",
+          "value": "",
+          "options": [
+            {
+              "name": "Regular",
+              "value": ""
+            },
+            {
+              "name": "Semibold",
+              "value": "eyebrow-weight-semibold"
+            }
+          ],
+          "description": "The weight of the eyebrow, at every width. Default: Regular."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
           "name": "authorDesignationSize",
           "label": "Author designation size",
           "value": "",
