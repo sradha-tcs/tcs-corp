@@ -30,6 +30,9 @@ const MILESTONE_FIELDS = MILESTONE_LAYOUT.filter(Boolean);
 /* the Image position of every milestone card (block class image-top / image-bottom) */
 const IMAGE_POSITIONS = ['top', 'bottom'];
 
+/* the Background color of the block (block class background-grey / background-white) */
+const BACKGROUND_COLORS = ['grey', 'white'];
+
 /* on the page a Milestone row has 4+ cells (the block's property rows have 2) */
 const isMilestoneRow = (row) => row.children.length >= 4;
 
@@ -168,7 +171,10 @@ export default async function decorate(block) {
   const years = milestones.map(({ year }) => year).filter(Boolean);
   const { header, line } = buildHeader(props, years);
 
-  block.classList.add(`image-${optionOf(block, props.imageposition, IMAGE_POSITIONS) || 'top'}`);
+  block.classList.add(
+    `image-${optionOf(block, props.imageposition, IMAGE_POSITIONS) || 'top'}`,
+    `background-${optionOf(block, props.backgroundcolor, BACKGROUND_COLORS) || 'grey'}`,
+  );
   // the progress line fills one milestone's share at the start and all of it at the end
   block.style.setProperty('--time-line-count', String(Math.max(milestones.length, 1)));
   block.replaceChildren(...[header, strip].filter(Boolean));

@@ -43,6 +43,7 @@ A = Start label
 B = End label
 C = Milestone heading level
 D = Image position
+E = Background color
 ```
 
 ```text
@@ -90,7 +91,7 @@ The approved screenshots of 9 December 2026: cards 317px wide and 13px apart, al
 
 ## For Content Authors
 
-Add a Time Line to a section, then add one **Time Line Milestone** per step of the story with Add, in chronological order: Year, Title, Description, Image and Image Alt Text. The block's **Start label** and **End label** label the two ends of the line above the strip (for example 1968 and Today); left empty, they show the first and the last milestone's Year. **Milestone heading level** sets the level of every milestone title (H3 by default), and **Image position** puts the image of every card at the Top (above the year, title and description, the default) or at the Bottom (below them). A milestone needs at least a year, a title, a description or an image to be shown; one just added shows as a placeholder in the editor until it has one.
+Add a Time Line to a section, then add one **Time Line Milestone** per step of the story with Add, in chronological order: Year, Title, Description, Image and Image Alt Text. The block's **Start label** and **End label** label the two ends of the line above the strip (for example 1968 and Today); left empty, they show the first and the last milestone's Year. **Milestone heading level** sets the level of every milestone title (H3 by default), and **Image position** puts the image of every card at the Top (above the year, title and description, the default) or at the Bottom (below them), and **Background color** is Grey (#f5f5f5, the default) or White. A milestone needs at least a year, a title, a description or an image to be shown; one just added shows as a placeholder in the editor until it has one.
 
 ## Authorable Fields
 
@@ -100,7 +101,7 @@ Add a Time Line to a section, then add one **Time Line Milestone** per step of t
 
 Model `time-line`; template name "Time Line" (the block class AEM renders); key-value block (one row per property); children: `time-line-item`.
 
-Stored on a new component (definition template): `headingLevel` = `"h3"`, `imagePosition` = `"top"`.
+Stored on a new component (definition template): `headingLevel` = `"h3"`, `imagePosition` = `"top"`, `backgroundColor` = `"grey"`.
 
 #### Content tab — Time Line
 
@@ -110,6 +111,7 @@ Stored on a new component (definition template): `headingLevel` = `"h3"`, `image
 | End label | `endLabel` | text | No | — | — | The right end of the timeline line, e.g. Today. Leave empty for the last milestone's year. | — |
 | Milestone heading level | `headingLevel` | select | No | `h3` | H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | The heading level of each milestone title; choose the level after the heading above the timeline. | — |
 | Image position | `imagePosition` | select | No | `top` | Top (`top`), Bottom (`bottom`) | Where the image sits in every milestone card: above the year, title and description (Top) or below them (Bottom). | — |
+| Background color | `backgroundColor` | select | No | `grey` | Grey (default) (`grey`), White (`white`) | The colour behind the timeline: Grey (#f5f5f5, the default) or White. Inside a Dark, Dark green or Navy section the block takes the section's colour. | — |
 
 #### Additional tab — Time Line
 
@@ -151,6 +153,7 @@ Notes:
 - The year row is shown when both ends have a label: Start / End label, or two milestones with a Year.
 - Choose the Milestone heading level after the heading above the block so the page's heading hierarchy doesn't skip a level.
 - **Image position** is set once on the Time Line and applies to all its milestones (block class `image-top` or `image-bottom`); a milestone has no position of its own. In both positions the cards are of the same height and the image fills what the text leaves.
+- **Background color** (Grey, the default, or White) is the block class `background-grey` or `background-white`; inside a Dark, Dark green or Navy section the block takes the section's colour whatever the choice (the text turns light there).
 
 ## Screenshot-Based Authoring Steps
 
@@ -180,7 +183,7 @@ Not recorded: no Universal Editor screenshots were taken (Blocked: author access
 
 ## Variations
 
-None: the block has one design. Its options are the Start / End labels, the Milestone heading level and the Image position.
+None: the block has one design. Its options are the Start / End labels, the Milestone heading level, the Image position and the Background color.
 
 ### Image position Top (default)
 
@@ -190,14 +193,19 @@ The image above the year, title and description of every card; the cards' text e
 
 The year, title and description above the image of every card; the images end on one line.
 
+### Background color Grey (default) or White
+
+Grey: #f5f5f5 (`--color-bg-secondary`). White: #fff (`--color-bg-default`). The text, the description and the year row's line keep their colours.
+
 ## Complete Authoring Example
 
-The test page `drafts/time-line.html` holds eight milestones (Image position Top) and a second timeline of four with Image position Bottom (placeholder images). As delivered by AEM (a key-value row per property, then a row per milestone: the tab cell, year, title, description, image):
+The test page `drafts/time-line.html` holds eight milestones (Image position Top) and a second timeline of four with Image position Bottom and Background color White (placeholder images). As delivered by AEM (a key-value row per property, then a row per milestone: the tab cell, year, title, description, image):
 
 ```html
 <div class="time-line">
   <div><div>headingLevel</div><div>h3</div></div>
   <div><div>imagePosition</div><div>top</div></div>
+  <div><div>backgroundColor</div><div>grey</div></div>
   <div><div></div><div><p>1968</p></div><div><p>An idea takes shape</p></div><div><p>Mr. Fakir Chand Kohli …</p></div><div><picture><img src="…" alt="Portrait of F. C. Kohli"></picture></div></div>
 </div>
 ```
@@ -215,7 +223,7 @@ The test page `drafts/time-line.html` holds eight milestones (Image position Top
 - The milestones are an ordered list inside a region labelled with the placeholder `timeLine` ("Timeline"); each title is a heading of the authored level.
 - The year row is `aria-hidden`: the list and the arrows give the same information.
 - The arrows are `<button>`s with accessible names (`timeLinePrevious`, `timeLineNext`) and `aria-controls`; with a mouse they show while the pointer is over the strip, and for keyboard users whenever the strip or an arrow has focus (`:focus-visible`), so they are never focused while hidden; on touch screens (no hover) they stay shown. At the start / end they are `aria-disabled` and fade out, but stay visible while focused. The focused strip scrolls with the arrow keys, Home and End; the focus ring is drawn inside its edge.
-- Contrast on #f5f5f5: the text (#0c0c0d) 17.93:1, the description (#5a5a5a) 6.33:1; the text never sits on the images. Inside a Dark, Dark green or Navy section the block takes the section's colour and the theme contract's light tokens.
+- Contrast on #f5f5f5: the text (#0c0c0d) 17.93:1, the description (#5a5a5a) 6.33:1; on White: 19.55:1 and 6.9:1; the text never sits on the images. Inside a Dark, Dark green or Navy section the block takes the section's colour and the theme contract's light tokens.
 - Nothing moves on its own; transitions are off for reduced motion.
 
 ## Data Layer and Analytics
@@ -266,7 +274,7 @@ blocks/time-line/
 
 <!-- END GENERATED: files -->
 
-- `time-line.js` reads the properties (`readProperties`) and the Milestone rows (`itemRows`, 4+ cells; `withoutTabCells` / `matchCells` against `MILESTONE_LAYOUT`: tab, year, title, description, image), adds the Image position class (`image-top` / `image-bottom`, `optionOf` against `IMAGE_POSITIONS`; Top when not set), builds the year row (`.time-line-header`, its line the scroller's indicator) and the strip (`.time-line-strip` > `.time-line-viewport` > `ol.time-line-list` + the arrows), and hands it to `createScroller` (`decorators/scroller-decorator.js`).
+- `time-line.js` reads the properties (`readProperties`) and the Milestone rows (`itemRows`, 4+ cells; `withoutTabCells` / `matchCells` against `MILESTONE_LAYOUT`: tab, year, title, description, image), adds the Image position and Background color classes (`image-top` / `image-bottom` and `background-grey` / `background-white`, `optionOf` against `IMAGE_POSITIONS` and `BACKGROUND_COLORS`; Top and Grey when not set), builds the year row (`.time-line-header`, its line the scroller's indicator) and the strip (`.time-line-strip` > `.time-line-viewport` > `ol.time-line-list` + the arrows), and hands it to `createScroller` (`decorators/scroller-decorator.js`).
 - The progress line's width is `(1 + offset × (count − 1)) / count` from the scroller's `--scroller-thumb-offset` and `--time-line-count` (set on the block): one milestone's share at the start, all of it at the end; 100% when the strip doesn't scroll. No layout is read during decoration.
 - Editor: rows without content render as placeholders (`buildEditorItems`); every rendered element keeps its instrumentation (`moveInstrumentation`, `fromCell`, `buildHeading`, `pictureOf`).
 - Animation: registered in `decorators/motion-decorator.js` (`CONTENT_TARGETS`: the year row and the milestones, one after another).
@@ -286,7 +294,7 @@ A new block requested by the user next to History Timeline (KB-D-110, Proposed):
 
 ## For QA and Support Teams
 
-Check on `drafts/time-line.html` at 1855, 1440, 800 and 390px: the card sizes and image heights; the progress line at the start (one milestone's share) and the end (full); both Image positions (Top: the text ends on one line; Bottom: the images end on one line); the arrows hidden until the pointer is over the strip (shown with keyboard focus and on touch screens), the previous arrow hidden at the start and the next one at the end; the arrow keys, Home and End on the focused strip; no horizontal page scroll on mobile.
+Check on `drafts/time-line.html` at 1855, 1440, 800 and 390px: the card sizes and image heights; the progress line at the start (one milestone's share) and the end (full); both Image positions (Top: the text ends on one line; Bottom: the images end on one line); both Background colors (and White inside a Dark section: the section's colour, light text); the arrows hidden until the pointer is over the strip (shown with keyboard focus and on touch screens), the previous arrow hidden at the start and the next one at the end; the arrow keys, Home and End on the focused strip; no horizontal page scroll on mobile.
 
 ## Troubleshooting
 
@@ -334,3 +342,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 9 December 2026 | Cards of the same height, the image filling what the text leaves (less text, taller image); the light colours of the approved screenshot |
 | 9 December 2026 | The arrows show on hover of the strip (with keyboard focus, and always on touch screens) |
 | 9 December 2026 | Image position (Top, Bottom) on the Time Line, applied to every milestone card |
+| 9 December 2026 | Background color (Grey, the default, or White) |

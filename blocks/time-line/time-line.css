@@ -26,7 +26,15 @@
   color: var(--color-text-default);
 }
 
-/* on the dark backgrounds of the theme contract the block takes the section's colour */
+/* Background color White (Grey, the default, is --color-bg-secondary above) */
+.time-line.background-white {
+  --time-line-bg: var(--color-bg-default);
+}
+
+/*
+ * on the dark backgrounds of the theme contract the block takes the section's colour, whatever
+ * its Background color (the text turns light there)
+ */
 :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .time-line {
   --time-line-bg: transparent;
 }

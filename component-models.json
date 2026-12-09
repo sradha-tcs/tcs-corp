@@ -36284,6 +36284,24 @@
         ]
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "backgroundColor",
+        "label": "Background color",
+        "value": "grey",
+        "description": "The colour behind the timeline: Grey (#f5f5f5, the default) or White. Inside a Dark, Dark green or Navy section the block takes the section's colour.",
+        "options": [
+          {
+            "name": "Grey (default)",
+            "value": "grey"
+          },
+          {
+            "name": "White",
+            "value": "white"
+          }
+        ]
+      },
+      {
         "component": "tab",
         "name": "additionalTab",
         "label": "Additional"
