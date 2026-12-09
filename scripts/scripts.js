@@ -21,7 +21,7 @@ import { reserveHeaderSpace } from '../utils/header-space.js';
 import { getPlaceholders } from '../utils/placeholders.js';
 import { addSkipLink } from '../decorators/a11y-decorator.js';
 import { hiddenParts, markHiddenParts } from '../utils/page-visibility.js';
-import { markPageTheme, pageTheme } from '../utils/page-theme.js';
+import { markLightSections, markPageTheme, pageTheme } from '../utils/page-theme.js';
 import { availableId } from '../utils/ids.js';
 import { sheetOverrides } from '../utils/sheet-metadata.js';
 import { getPageLanguage } from '../utils/metadata.js';
@@ -686,6 +686,8 @@ async function loadLazy(doc) {
   if (!hidden.footer) loadFooter(footer);
 
   await loadMainSections(main);
+  // Page theme Dark navy: the sections after the last dark one keep the white background
+  markLightSections(main);
   if (footer) footer.style.display = '';
   loadDataLayer().then(({ trackBlocks }) => trackBlocks(main));
   addErrorBackButton(main);
