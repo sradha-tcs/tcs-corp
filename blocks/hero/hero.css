@@ -665,6 +665,94 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
+ * Hero Variation Profile Hero (Figma Components "Headers · Light" > Profile hero: desktop 1440,
+ * tablet 1024, mobile 402; its dimensions, the site's type): no media, only the BG Color; at
+ * least 650px high, 120px above and below, the content from the top in the page gutter; the
+ * eyebrow 80px above the portrait row; a 128px round portrait 40px beside the name and role
+ * (above them on mobile, centred), the name 16px above the role. The eyebrow takes the title's
+ * colour unless an Eyebrow color is chosen (white, the hero's default eyebrow, is for media)
+ */
+.hero.variation-profile-hero {
+  --hero-padding-block: var(--space-3000);
+  --hero-space-below: 0rem;
+  --hero-min-height: 40.625rem;
+  --hero-fixed-height: 40.625rem;
+  --hero-text-align: start;
+  --hero-align: flex-start;
+  --hero-position: stretch;
+
+  justify-content: flex-start;
+  height: auto;
+}
+
+.hero.variation-profile-hero:not(.eyebrow-royal-blue, .eyebrow-sky-blue) {
+  --hero-eyebrow-color: var(--hero-title-color);
+}
+
+.hero .hero-profile {
+  gap: var(--space-2000);
+  max-width: none;
+}
+
+.hero .hero-profile .hero-eyebrow {
+  margin: 0;
+}
+
+.hero .hero-profile-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1000);
+}
+
+.hero .hero-profile-portrait {
+  flex: none;
+  width: 8rem; /* design: 128px */
+  height: 8rem;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+
+.hero.variation-profile-hero .hero-profile-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero .hero-profile-text {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-400);
+  min-width: 0;
+  text-align: start;
+}
+
+.hero .hero-profile .hero-title {
+  max-width: none;
+}
+
+.hero .hero-profile-role {
+  margin: 0;
+  color: var(--hero-title-color);
+  font-size: var(--body-font-size-l);
+  line-height: var(--body-line-height);
+}
+
+/* from 641px (Figma tablet and desktop): the portrait beside the name and role, centred to them */
+@media (width > 640px) {
+  .hero .hero-profile-person {
+    flex-direction: row;
+  }
+
+  .hero .hero-profile-text {
+    flex: 1 1 auto;
+    align-self: auto;
+  }
+}
+
+/*
  * Hero Variation Article and case study: the Figma L3 Header (Services page, "L2
  * services-hypervault"), drawn by hero.js (div.hero-article) and styled here alone; the hero's
  * own box (fixed heights, padding, overlay, centring) doesn't apply. After the BG Color rules, so

@@ -57,6 +57,10 @@ let newTabHint = '';
  * The title of every hero, in every variation, clears from a blur, left to right, once, when it
  * first comes into view: on page load in the opening viewport, else when scrolled to (blurTitle,
  * classes in hero.css).
+ * variation-profile-hero (Hero Variation Profile Hero, Figma Components "Profile hero"): the
+ * eyebrow above a round portrait (the Hero Media Path image) beside the name (the Title, sized by
+ * Name size) and the Role; on mobile the portrait above them. No media background (only the BG
+ * Color), no icon, description or CTAs (decorateProfileHero).
  * variation-article-case-study (Hero Variation Article and case study): the Figma L3 Header
  * (Services page), drawn and styled by the Hero alone (decorateArticleCaseStudy, hero-article-*
  * classes in hero.css; nothing of blocks/page-header): a meta row (the page's tags, content type |
@@ -104,6 +108,8 @@ const IMAGE_STRIP = 'variation-image-strip';
 const IMAGE_STRIP_HIDDEN = '.hero-icon, .hero-eyebrow, .hero-description';
 // Hero Variation Minimal text: the block class (the Image strip's box, no media)
 const MINIMAL_TEXT = 'variation-minimal-text';
+// Hero Variation Profile Hero: the block class (eyebrow, a round portrait, the name and the role)
+const PROFILE_HERO = 'variation-profile-hero';
 // Hero Variation Article and case study: the block class, and the Page Header layouts of its Layout
 // (classes layout-landing ... layout-cta-alignment-left)
 const ARTICLE_CASE_STUDY = 'variation-article-case-study';
@@ -115,6 +121,8 @@ const BLOCK_METADATA = 'blockmetadata';
 // styles/styles.css (display-1 ... display-3, heading-1 ... heading-5) with its --<style>-size and
 // --<style>-line-height
 const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
+// Name size (classes_namesize), Title size of Profile Hero: name-size-<style>, the same styles
+const NAME_SIZE = /^name-size-(display|heading)-(\d)$/;
 // Enable icon animation without an authored Icon: the default icon, a wireframe cube (decorative)
 const ICON_ANIMATION = 'iconanimation';
 const DEFAULT_ICON = 'hero-cube.svg';
@@ -301,7 +309,8 @@ function tintIcon(block, content) {
  */
 function sizeTitle(block, title) {
   if (!title) return title;
-  const chosen = [...block.classList].map((name) => name.match(TITLE_SIZE)).find(Boolean);
+  const pattern = block.classList.contains(PROFILE_HERO) ? NAME_SIZE : TITLE_SIZE;
+  const chosen = [...block.classList].map((name) => name.match(pattern)).find(Boolean);
   // none chosen (heroes authored before Title size): Display 2
   const [, kind, step] = chosen || [null, 'display', '2'];
   if (kind) {
@@ -562,6 +571,53 @@ async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
 }
 
 /**
+ * Hero Variation Profile Hero: div.hero-content.hero-profile > the eyebrow (p.hero-eyebrow) and
+ * div.hero-profile-person > div.hero-profile-portrait (the image, a circle) and
+ * div.hero-profile-text > the name (.hero-title, Name size) and p.hero-profile-role. The Role is
+ * the first part after the name (in the editor: the content_role field); description, icon and
+ * CTAs authored before the variation was chosen aren't rendered.
+ * @param {Element} block
+ * @param {{ content: Element|null, media: Element|null }} cells the hero's authored cells
+ */
+function decorateProfileHero(block, cells) {
+  const content = buildContent(cells.content);
+  const eyebrow = content.querySelector('.hero-eyebrow');
+  const title = content.querySelector('.hero-title');
+  const parts = [...(content.querySelector('.hero-description')?.children || [])];
+  const propOf = (el) => el.dataset.aueProp || el.querySelector('[data-aue-prop]')?.dataset.aueProp || '';
+  const roleSource = parts.find((el) => propOf(el) === 'content_role')
+    || parts.find((el) => !propOf(el) && el.textContent.trim());
+  let role = null;
+  if (roleSource?.textContent.trim()) {
+    role = document.createElement('p');
+    role.className = 'hero-profile-role';
+    role.append(...roleSource.childNodes);
+    moveInstrumentation(roleSource, role);
+  }
+  const picture = cells.media?.querySelector('picture');
+  const portrait = picture ? document.createElement('div') : null;
+  if (portrait) {
+    portrait.className = 'hero-profile-portrait';
+    portrait.append(picture);
+    moveInstrumentation(cells.media, portrait);
+  }
+  const text = document.createElement('div');
+  text.className = 'hero-profile-text';
+  text.append(...[title, role].filter(Boolean));
+  const person = document.createElement('div');
+  person.className = 'hero-profile-person';
+  person.append(...[portrait, text.children.length ? text : null].filter(Boolean));
+
+  const profile = document.createElement('div');
+  profile.className = 'hero-content hero-profile';
+  profile.append(...[eyebrow, person.children.length ? person : null].filter(Boolean));
+  if (cells.content) moveInstrumentation(cells.content, profile);
+  block.classList.remove('hero-has-media');
+  block.replaceChildren(profile);
+  blurTitle(sizeTitle(block, title));
+}
+
+/**
  * loads and decorates the block
  * @param {Element} block The block element
  */
@@ -569,20 +625,27 @@ async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
 export default async function decorate(block) {
   const imageStrip = block.classList.contains(IMAGE_STRIP);
   const minimalText = block.classList.contains(MINIMAL_TEXT);
+  const profileHero = block.classList.contains(PROFILE_HERO);
   // Image strip and Minimal text: the title only (Minimal text with its content type), no CTAs
   const titleOnly = imageStrip || minimalText;
+  const noCtas = titleOnly || profileHero;
   const ctaRows = itemRows(block, ['hero-cta'], FIELD_ROW_ITEM);
   const cells = readCells([...block.children].filter((row) => !ctaRows.includes(row)));
   // the editor's placeholder text; on the page the hero doesn't wait for anything
-  const hint = titleOnly ? '' : await editorItemHint(ctaRows);
+  const hint = noCtas ? '' : await editorItemHint(ctaRows);
   // placeholders only when a CTA opens a new tab (the hero is often the LCP); read from the
-  // parsed CTAs (decorateBlock has wrapped the cell text in paragraphs); Image strip and Minimal
-  // text have no CTAs
-  const opensNewTab = !titleOnly
+  // parsed CTAs (decorateBlock has wrapped the cell text in paragraphs); Image strip, Minimal
+  // text and Profile Hero have no CTAs
+  const opensNewTab = !noCtas
     && [...readLinkItems(cells.ctas), ...readLinkRows(ctaRows)].some(({ newWindow }) => newWindow);
   newTabHint = opensNewTab ? (await getPlaceholders())('opensInNewTab', '(opens in a new tab)') : '';
   if (block.classList.contains(ARTICLE_CASE_STUDY)) {
     await decorateArticleCaseStudy(block, cells, ctaRows, hint);
+    mapLegacyMotion(block);
+    return;
+  }
+  if (profileHero) {
+    decorateProfileHero(block, cells);
     mapLegacyMotion(block);
     return;
   }

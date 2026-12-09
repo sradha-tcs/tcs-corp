@@ -36,10 +36,21 @@ describe('Hero Title size', () => {
     });
   });
 
-  it('is offered in every variation; Title heading level is hidden', () => {
-    assert.equal(field.condition, undefined);
+  it('is offered in every variation but Profile Hero; Title heading level is hidden', () => {
+    assert.deepEqual(field.condition, { '!==': [{ var: 'classes_variation' }, 'variation-profile-hero'] });
     const titleType = model.fields.find((f) => f.name === 'content_titleType');
     assert.deepEqual(titleType.condition, { '===': [true, false] });
+  });
+
+  it('is Name size in Profile Hero: the same styles, values name-size-<style>', () => {
+    const nameSize = model.fields.find((f) => f.name === 'classes_namesize');
+    assert.equal(nameSize.label, 'Name size');
+    assert.deepEqual(nameSize.condition, { '===': [{ var: 'classes_variation' }, 'variation-profile-hero'] });
+    assert.deepEqual(
+      nameSize.options.map(({ name, value }) => [name, value]),
+      field.options.map(({ name, value }) => [name, value.replace('title-size-', 'name-size-')]),
+    );
+    assert.equal(nameSize.value, 'name-size-display-2');
   });
 
   it('has no Page Header style options (Article and case study is the Hero\'s own, KB-D-109)', () => {

@@ -51,7 +51,7 @@
           "name": "content_icon",
           "label": "Icon",
           "multi": false,
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] }
         },
         {
           "component": "text",
@@ -59,7 +59,7 @@
           "name": "content_iconAlt",
           "label": "Icon Image Alt Text",
           "description": "Leave empty if the icon is decorative.",
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] }
         },
         {
           "component": "boolean",
@@ -68,7 +68,7 @@
           "label": "Enable icon animation",
           "description": "The icon spins continuously: tilted 35°, it turns 360° around its vertical axis, one turn every 14 seconds. Off: the icon stays still. Without an Icon, the toggle shows the default wireframe cube. Not in the editor's edit mode, and never for visitors who reduce motion.",
           "value": false,
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] }
         },
         {
           "component": "select",
@@ -91,7 +91,7 @@
             }
           ],
           "description": "Default: the Hero Media Path is an image. Lotto: it is a Lottie animation file (.json), played as the hero background. Video: it is a video file (MP4 or WebM), played muted and looping as the hero background.",
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] }
         },
         {
           "component": "reference",
@@ -127,7 +127,7 @@
             }
           ],
           "description": "Default: the image fills the hero behind the content. Contained image: the image (e.g. an illustration) is shown whole, centered behind the content.",
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] }
         },
         {
           "component": "text",
@@ -200,6 +200,7 @@
           "name": "classes_titlesize",
           "label": "Title size",
           "description": "The title's size from the site's type styles (Display 2 by default, also for heroes without a Title size). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Every variation (in Article and case study it replaces the Page Header's Title Font).",
+          "condition": { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] },
           "value": "title-size-display-2",
           "options": [
             {
@@ -237,19 +238,70 @@
           ]
         },
         {
+          "component": "select",
+          "valueType": "string",
+          "name": "classes_namesize",
+          "label": "Name size",
+          "description": "The name's size from the site's type styles (Display 2 by default). Display 1 to 3 and H1 make the name the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
+          "condition": { "===": [{ "var": "classes_variation" }, "variation-profile-hero"] },
+          "value": "name-size-display-2",
+          "options": [
+            {
+              "name": "Display 1",
+              "value": "name-size-display-1"
+            },
+            {
+              "name": "Display 2 (default)",
+              "value": "name-size-display-2"
+            },
+            {
+              "name": "Display 3",
+              "value": "name-size-display-3"
+            },
+            {
+              "name": "H1",
+              "value": "name-size-heading-1"
+            },
+            {
+              "name": "H2",
+              "value": "name-size-heading-2"
+            },
+            {
+              "name": "H3",
+              "value": "name-size-heading-3"
+            },
+            {
+              "name": "H4",
+              "value": "name-size-heading-4"
+            },
+            {
+              "name": "H5",
+              "value": "name-size-heading-5"
+            }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_role",
+          "label": "Role",
+          "description": "The person's role, e.g. Transformation Manager: below the name.",
+          "condition": { "===": [{ "var": "classes_variation" }, "variation-profile-hero"] }
+        },
+        {
           "component": "richtext",
           "valueType": "string",
           "name": "content_description",
           "label": "Description",
           "value": "",
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] }
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] }
         },
         {
           "component": "container",
           "name": "ctas",
           "label": "CTA List",
           "multi": true,
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] },
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] },
           "fields": [
             {
               "component": "text",
@@ -471,16 +523,20 @@
             {
               "name": "Minimal text",
               "value": "variation-minimal-text"
+            },
+            {
+              "name": "Profile Hero",
+              "value": "variation-profile-hero"
             }
           ],
-          "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: an article header (meta row, Title and Description side by side, CTAs); its meta row comes from the authored fields, or from the page's metadata sheet with Block metadata. Minimal text: the Image strip without media, the content type above the title."
+          "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: an article header (meta row, Title and Description side by side, CTAs); its meta row comes from the authored fields, or from the page's metadata sheet with Block metadata. Minimal text: the Image strip without media, the content type above the title. Profile Hero: a person's profile (eyebrow, a round portrait from the Hero Media Path, the name and the role) on the BG Color."
         },
         {
           "component": "select",
           "valueType": "string",
           "name": "classes_alignment",
           "label": "Vertical Alignment",
-          "condition": { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] },
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] },
           "value": "align-middle",
           "options": [
             {
@@ -503,7 +559,7 @@
           "valueType": "string",
           "name": "classes_horizontal",
           "label": "Horizontal Alignment",
-          "condition": { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] },
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] },
           "value": "align-center",
           "options": [
             {
@@ -526,7 +582,7 @@
           "valueType": "string",
           "name": "classes_textAlignment",
           "label": "Text Alignment",
-          "condition": { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] },
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] },
           "description": "Alignment of the icon, text and CTAs inside the content block.",
           "value": "text-center",
           "options": [
@@ -593,7 +649,7 @@
           "valueType": "string",
           "name": "classes_iconcolor",
           "label": "Icon color",
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] },
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] },
           "value": "",
           "options": [
             {
@@ -670,7 +726,7 @@
           "valueType": "string",
           "name": "classes_descriptioncolor",
           "label": "Description color",
-          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }] },
+          "condition": { "and": [{ "!==": [{ "var": "classes_variation" }, "variation-image-strip"] }, { "!==": [{ "var": "classes_variation" }, "variation-article-case-study"] }, { "!==": [{ "var": "classes_variation" }, "variation-minimal-text"] }, { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] }] },
           "value": "",
           "options": [
             {
