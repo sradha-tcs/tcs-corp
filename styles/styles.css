@@ -538,23 +538,6 @@ body.appear {
   display: block;
 }
 
-/*
- * Page theme Dark navy (page property page-theme, utils/page-theme.js marks <html>): the page
- * background is the dark navy of the dark blocks (Columns Container / Teaser navy), so no white
- * shows where a section or block leaves space (the Canvas room under the opening Hero, authored
- * padding, a fixed-width block's sides). The sections after the last dark one keep the white
- * page background (page-theme-light, utils/page-theme.js markLightSections); :where() keeps it
- * below the sections' own backgrounds (Style, BG Color).
- */
-html[data-page-theme='dark'],
-html[data-page-theme='dark'] body {
-  background-color: var(--color-bg-brand-hover);
-}
-
-html[data-page-theme='dark'] main > :where(.section.page-theme-light) {
-  background-color: var(--color-bg-default);
-}
-
 header {
   height: var(--nav-height);
 }
