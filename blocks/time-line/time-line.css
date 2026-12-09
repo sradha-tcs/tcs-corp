@@ -234,6 +234,17 @@
   display: none;
 }
 
+/*
+ * with a mouse the arrows show only while the pointer is over the strip, or while the strip or an
+ * arrow has keyboard focus; touch screens (no hover) keep them shown
+ */
+@media (hover: hover) {
+  .time-line .time-line-strip:not(:hover, :has(:focus-visible)) button.button.icon-button:is(.time-line-previous, .time-line-next) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 @media (width > 640px) {
   .time-line {
     --time-line-card: 18.75rem;

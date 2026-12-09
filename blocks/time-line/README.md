@@ -14,7 +14,7 @@ The Time Line block tells a chronology as a horizontal timeline on a light grey 
 ## Overview
 
 - **Business purpose:** presents the company's history (or any chronology: a programme, a partnership, a product) as cards the visitor scrolls through, with a picture for each step.
-- **User experience:** the strip scrolls sideways (swipe, mouse drag, the arrows, or the arrow keys, Home and End on the focused strip). The line above it fills as the visitor moves along; the previous arrow appears once the strip has moved and the next one fades out at the end.
+- **User experience:** the strip scrolls sideways (swipe, mouse drag, the arrows, or the arrow keys, Home and End on the focused strip). The line above it fills as the visitor moves along. With a mouse the arrows show only while the pointer is over the strip (or the strip or an arrow has keyboard focus); on touch screens they stay shown. The previous arrow appears once the strip has moved and the next one fades out at the end.
 - **Templates / page types:** any page, typically an About or History page. No template adds the block.
 - **Data source:** authored fields and items only. Placeholders: `timeLine` (the strip's label), `timeLinePrevious` / `timeLineNext` (the arrows), `itemEditorHint` (items without content in Universal Editor).
 - **Related blocks:** History Timeline (`blocks/history-timeline`), a timeline with the text above the image, outlined cards and a light background (see KB-D-110); Cards (`blocks/cards`) for cards without a chronology.
@@ -202,7 +202,7 @@ The test page `drafts/time-line.html` holds eight milestones (placeholder images
 
 - The milestones are an ordered list inside a region labelled with the placeholder `timeLine` ("Timeline"); each title is a heading of the authored level.
 - The year row is `aria-hidden`: the list and the arrows give the same information.
-- The arrows are `<button>`s with accessible names (`timeLinePrevious`, `timeLineNext`) and `aria-controls`; at the start / end they are `aria-disabled` and fade out, but stay visible while focused. The focused strip scrolls with the arrow keys, Home and End; the focus ring is drawn inside its edge.
+- The arrows are `<button>`s with accessible names (`timeLinePrevious`, `timeLineNext`) and `aria-controls`; with a mouse they show while the pointer is over the strip, and for keyboard users whenever the strip or an arrow has focus (`:focus-visible`), so they are never focused while hidden; on touch screens (no hover) they stay shown. At the start / end they are `aria-disabled` and fade out, but stay visible while focused. The focused strip scrolls with the arrow keys, Home and End; the focus ring is drawn inside its edge.
 - Contrast on #f5f5f5: the text (#0c0c0d) 17.93:1, the description (#5a5a5a) 6.33:1; the text never sits on the images. Inside a Dark, Dark green or Navy section the block takes the section's colour and the theme contract's light tokens.
 - Nothing moves on its own; transitions are off for reduced motion.
 
@@ -274,7 +274,7 @@ A new block requested by the user next to History Timeline (KB-D-110, Proposed):
 
 ## For QA and Support Teams
 
-Check on `drafts/time-line.html` at 1855, 1440, 800 and 390px: the card sizes and image heights; the progress line at the start (one milestone's share) and the end (full); the previous arrow hidden at the start and the next one at the end; the arrow keys, Home and End on the focused strip; no horizontal page scroll on mobile.
+Check on `drafts/time-line.html` at 1855, 1440, 800 and 390px: the card sizes and image heights; the progress line at the start (one milestone's share) and the end (full); the arrows hidden until the pointer is over the strip (shown with keyboard focus and on touch screens), the previous arrow hidden at the start and the next one at the end; the arrow keys, Home and End on the focused strip; no horizontal page scroll on mobile.
 
 ## Troubleshooting
 
@@ -320,3 +320,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 9 December 2026 | Variations Default (the approved timeline screenshot) and People; the supplied People drafts made to build, render and pass lint and tests |
 | 9 December 2026 | One design: the Variation field, the People variation and the Time Line Photo and Time Line Button items removed; Time Line Milestone is the only child |
 | 9 December 2026 | Cards of the same height, the image filling what the text leaves (less text, taller image); the light colours of the approved screenshot |
+| 9 December 2026 | The arrows show on hover of the strip (with keyboard focus, and always on touch screens) |
