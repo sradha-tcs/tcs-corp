@@ -36302,6 +36302,29 @@
         ]
       },
       {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "showClosing",
+        "label": "Show closing panel",
+        "value": false,
+        "description": "Shows a panel after the last milestone, e.g. The story continues. Off: no panel."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "closingLabel",
+        "label": "Closing panel text",
+        "condition": {
+          "===": [
+            {
+              "var": "showClosing"
+            },
+            true
+          ]
+        },
+        "description": "The text of the panel after the last milestone. Leave empty for “The story continues”."
+      },
+      {
         "component": "tab",
         "name": "additionalTab",
         "label": "Additional"

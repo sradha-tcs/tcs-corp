@@ -26,11 +26,11 @@
   /* behind an image while it loads */
   --time-line-image-bg: var(--grey-200);
 
-  /* the arrows: black with a white arrow, the darkest grey on hover */
-  --time-line-arrow-bg: var(--black-1000);
-  --time-line-arrow-bg-hover: var(--slate-900);
-  --time-line-arrow-color: var(--white-1000);
-  --time-line-arrow-border: transparent;
+  /* the arrows: a white circle with a black arrow and a light grey edge, light grey on hover */
+  --time-line-arrow-bg: var(--white-1000);
+  --time-line-arrow-bg-hover: var(--color-bg-secondary);
+  --time-line-arrow-color: var(--black-1000);
+  --time-line-arrow-border: var(--color-border-default);
 
   /* inside the dark sections the block takes the section's colour */
   --time-line-bg-on-dark: transparent;
@@ -46,6 +46,11 @@
   /* the image's least height, a share of the card's width (design: 312px of 317px) */
   --time-line-image-ratio: 0.985;
   --time-line-image-min: calc(var(--time-line-card) * var(--time-line-image-ratio));
+
+  /* the closing panel after the last milestone (Show closing panel) */
+  --time-line-closing-width: 14rem; /* design: 225px */
+  --time-line-closing-color: var(--color-text-secondary);
+  --time-line-closing-border: var(--color-border-default);
 
   /* the arrows: the site's icon button size; desktop below */
   --time-line-arrow-size: var(--icon-button-size);
@@ -160,7 +165,11 @@
   position: relative;
 }
 
+/* the milestones, then the closing panel, lined up at the bottom */
 .time-line .time-line-viewport {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-300);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
@@ -206,6 +215,24 @@
   flex-direction: column;
   width: var(--time-line-card);
   scroll-snap-align: start;
+}
+
+/* after the last milestone: Heading 5 italic in a light grey frame, at the bottom of the cards */
+.time-line .time-line-closing {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--time-line-closing-width);
+  margin: var(--space-0);
+  border: var(--border-width-100) solid var(--time-line-closing-border);
+  padding: var(--space-100) var(--space-400);
+  color: var(--time-line-closing-color);
+  font-size: var(--heading-font-size-s);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-s);
+  letter-spacing: var(--space-0);
+  text-align: center;
+  scroll-snap-align: end;
 }
 
 /*
@@ -290,14 +317,14 @@
   margin-top: var(--space-200);
 }
 
-/* previous / next: round black arrows over the strip, shown while it scrolls */
+/* previous / next: round white arrows over the strip, shown while it scrolls */
 .time-line button.button.icon-button:is(.time-line-previous, .time-line-next) {
   --icon-button-size: var(--time-line-arrow-size);
 
   position: absolute;
   z-index: var(--time-line-arrow-layer);
   top: var(--time-line-arrow-top);
-  border-color: var(--time-line-arrow-border);
+  border: var(--border-width-100) solid var(--time-line-arrow-border);
   background-color: var(--time-line-arrow-bg);
   color: var(--time-line-arrow-color);
   translate: var(--time-line-arrow-shift);

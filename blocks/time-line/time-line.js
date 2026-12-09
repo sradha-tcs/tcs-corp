@@ -8,7 +8,9 @@ import { createScroller } from '../../decorators/scroller-decorator.js';
 import { itemRows, matchCells, withoutTabCells } from '../../utils/cells.js';
 import { uniqueId } from '../../utils/ids.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
-import { optionOf, readProperties, textOf } from '../../utils/properties.js';
+import {
+  isOn, optionOf, readProperties, textOf,
+} from '../../utils/properties.js';
 
 /*
  * Time Line (blocks/time-line/_time-line.json): a key-value block whose Time Line Milestone items
@@ -107,6 +109,23 @@ function buildLabel(cell, fallback) {
 }
 
 /**
+ * The closing panel after the last milestone (Show closing panel): its authored text, else the
+ * placeholder timeLineEnd. Not a milestone: outside the list, so it isn't counted or announced
+ * as one.
+ * @param {Object<string, Element>} props
+ * @param {Function} t the placeholders
+ * @returns {HTMLParagraphElement | null}
+ */
+function buildClosing(props, t) {
+  if (!isOn(props.showclosing)) return null;
+  if (textOf(props.closinglabel)) return fromCell(props.closinglabel, 'p', 'time-line-closing');
+  const closing = document.createElement('p');
+  closing.className = 'time-line-closing';
+  closing.textContent = t('timeLineEnd', 'The story continues');
+  return closing;
+}
+
+/**
  * The year row: the start and end labels joined by the progress line; none without both labels.
  * @returns {{ header?: HTMLDivElement, line?: HTMLSpanElement }}
  */
@@ -152,7 +171,7 @@ export default async function decorate(block) {
   const list = document.createElement('ol');
   list.className = 'time-line-list';
   list.append(...milestones.map(({ item }) => item), ...buildEditorItems(pending, hint, 'li'));
-  viewport.append(list);
+  viewport.append(...[list, buildClosing(props, t)].filter(Boolean));
 
   const previous = createIconButton({
     label: t('timeLinePrevious', 'Previous milestones'), icon: 'arrow-left', type: 'tertiary', className: 'time-line-previous',
