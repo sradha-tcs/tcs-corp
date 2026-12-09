@@ -1,6 +1,6 @@
 # Time Line
 
-The Time Line block tells a chronology as a horizontal timeline on a dark background. A year row ("1968 —— Today") with a progress line sits above a strip of milestone cards, each with its image above a large year, a title and a description, and round arrows over the strip move it. The design is the screenshot approved on 9 December 2026. It is a key-value block with item children: each milestone is a **Time Line Milestone** item (`time-line-item`) added to the block with Add.
+The Time Line block tells a chronology as a horizontal timeline on a light grey background. A year row ("1968 —— Today") with a progress line sits above a strip of milestone cards, each with its image above a large year, a title and a description, and round arrows over the strip move it. The design is the screenshot approved on 9 December 2026. It is a key-value block with item children: each milestone is a **Time Line Milestone** item (`time-line-item`) added to the block with Add.
 
 | Attribute | Value |
 | --------- | ----- |
@@ -85,7 +85,7 @@ E = Image Alt Text
 
 <!-- END GENERATED: screenshots -->
 
-The approved screenshot of 9 December 2026 (1855px wide): cards 317px wide and 13px apart, images 314 / 328 / 314 / 342 / 342 / 342px high with 8px corners, background #1e2223, a black round next arrow over the right of the strip.
+The approved screenshots of 9 December 2026: cards 317px wide and 13px apart, all of the same height; each image (8px corners) fills what its text leaves of the card, so a card with less text has a taller image (312px for the most text); background #f5f5f5, text #0c0c0d, descriptions #5a5a5a, the year row's line #e6e6e6 with its progress #0c0c0d; a black round next arrow over the right of the strip.
 
 ## For Content Authors
 
@@ -192,7 +192,8 @@ The test page `drafts/time-line.html` holds eight milestones (placeholder images
 
 ## Content and Asset Guidelines
 
-- Images are cropped to fill their card (`object-fit: cover`, about square): keep the subject in the centre; at least 640px wide.
+- Images are cropped to fill what the text leaves of the card (`object-fit: cover`, about square to a little taller): keep the subject in the centre; at least 640px wide.
+- Keep the descriptions of a timeline of similar length: the card with the most text sets the height of every card.
 - Keep descriptions to about 40 words.
 - A four-digit Year is marked up as `<time datetime="YYYY">`; other values (Today, 1990s) are plain text.
 - Write alt text for informative images; leave it empty for decorative ones.
@@ -202,7 +203,7 @@ The test page `drafts/time-line.html` holds eight milestones (placeholder images
 - The milestones are an ordered list inside a region labelled with the placeholder `timeLine` ("Timeline"); each title is a heading of the authored level.
 - The year row is `aria-hidden`: the list and the arrows give the same information.
 - The arrows are `<button>`s with accessible names (`timeLinePrevious`, `timeLineNext`) and `aria-controls`; at the start / end they are `aria-disabled` and fade out, but stay visible while focused. The focused strip scrolls with the arrow keys, Home and End; the focus ring is drawn inside its edge.
-- Contrast on #202126: white text 16.07:1, the description (#cdcdcd) 10.11:1; the text never sits on the images.
+- Contrast on #f5f5f5: the text (#0c0c0d) 17.93:1, the description (#5a5a5a) 6.33:1; the text never sits on the images. Inside a Dark, Dark green or Navy section the block takes the section's colour and the theme contract's light tokens.
 - Nothing moves on its own; transitions are off for reduced motion.
 
 ## Data Layer and Analytics
@@ -260,7 +261,7 @@ blocks/time-line/
 
 ## Extending the Block
 
-- More image heights: add `:nth-child()` ratios (and change the `6n` cycle) in `time-line.css`.
+- A different least image height: change `--time-line-image-min` (a share of the card width) in `time-line.css`.
 - A new Milestone field: add it to the `time-line-item` model, `MILESTONE_LAYOUT`, `MATCHERS` and `test/items/item-rows.test.mjs`, and raise `time-line-item` in `xwalk/max-cells` (`.eslintrc.js`).
 
 ## For Site Administrators
@@ -294,7 +295,7 @@ No personal data, no external requests.
 
 ## Known Limitations
 
-- The image heights repeat every six milestones; they don't follow the images' own shapes.
+- All cards take the height of the one with the most text: a much longer description makes every image of the block shorter (the least image height, `--time-line-image-min`, keeps the longest card's image at about the card's width). Images are cropped to their space and don't follow their own shapes.
 - The approved screenshot is a desktop design: the tablet and mobile card widths (18.75rem, 17.5rem) are derived from it.
 
 ## Related Documentation
@@ -318,3 +319,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 9 December 2026 | New block from the PeopleSection React component |
 | 9 December 2026 | Variations Default (the approved timeline screenshot) and People; the supplied People drafts made to build, render and pass lint and tests |
 | 9 December 2026 | One design: the Variation field, the People variation and the Time Line Photo and Time Line Button items removed; Time Line Milestone is the only child |
+| 9 December 2026 | Cards of the same height, the image filling what the text leaves (less text, taller image); the light colours of the approved screenshot |

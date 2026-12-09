@@ -417,7 +417,7 @@
       "type": "Container",
       "category": "content",
       "status": "Active (Proposed, KB-D-110)",
-      "purpose": "A horizontal timeline of milestone cards (image, year, title, description) on a dark background, with a progress line and round arrows",
+      "purpose": "A horizontal timeline of milestone cards (image, year, title, description) of the same height, the image filling what the text leaves, with a progress line and round arrows",
       "variations": "Start / End labels, Milestone heading level",
       "children": [
         "time-line-item (Time Line Milestone)"

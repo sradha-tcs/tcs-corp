@@ -13,9 +13,10 @@ import { readProperties, textOf } from '../../utils/properties.js';
 /*
  * Time Line (blocks/time-line/_time-line.json): a key-value block whose Time Line Milestone items
  * (time-line-item) are laid out as a horizontal strip of cards, each with its image above the
- * year, the title and the description, on a dark background. A line between the Start and End
- * labels (by default the first and the last milestone's year) shows how far the strip has
- * scrolled; round previous / next arrows over the strip, the keyboard and mouse dragging move it
+ * year, the title and the description. All cards are as high as the tallest one and each image
+ * fills what its text leaves (time-line.css). A line between the Start and End labels (by default
+ * the first and the last milestone's year) shows how far the strip has scrolled; round previous /
+ * next arrows over the strip, the keyboard and mouse dragging move it
  * (decorators/scroller-decorator.js).
  */
 

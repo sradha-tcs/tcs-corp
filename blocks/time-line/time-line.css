@@ -1,27 +1,34 @@
 /*
- * Time Line: a horizontal timeline of milestone cards on a dark background (the approved
- * screenshot of 9 December 2026). Mobile first, the site's breakpoints: @media (width > 640px)
- * tablet, @media (width >= 1024px) desktop (KB-D-087).
+ * Time Line: a horizontal timeline of milestone cards of the same height on a light grey
+ * background, each image filling what its text leaves (the approved screenshots of 9 December
+ * 2026). Mobile first, the site's breakpoints: @media (width > 640px) tablet,
+ * @media (width >= 1024px) desktop (KB-D-087).
  */
 
 .time-line {
-  /* design (the approved screenshot, 9 December 2026): #1e2223, the site's dark hero fill */
-  --time-line-bg: var(--palette-hero);
-  --time-line-line-color: var(--slate-800);
+  /*
+   * design (the approved screenshot, 9 December 2026): background #f5f5f5, text #0c0c0d,
+   * description #5a5a5a, the year row's line #e6e6e6 with its progress #0c0c0d
+   */
+  --time-line-bg: var(--color-bg-secondary);
+  --time-line-line-color: var(--color-border-default);
 
   /* the gutter the section doesn't give already (full-width sections have none) */
   --time-line-inset: max(0rem, calc(var(--page-gutter) - var(--section-padding-inline)));
   --time-line-card: 17.5rem;
-  --time-line-arrow-size: var(--icon-button-size);
 
-  /* the theme contract's light tokens, for content on the block's own dark background */
-  --color-text-default: var(--color-text-on-neutral);
-  --color-text-secondary: var(--color-text-inverse-secondary);
-  --color-focus: var(--brand-300);
+  /* the image's least height: the card with the most text gets it, the others a taller one */
+  --time-line-image-min: calc(var(--time-line-card) * 0.985); /* design: 312px of 317px */
+  --time-line-arrow-size: var(--icon-button-size);
 
   padding: var(--space-1000) var(--time-line-inset) var(--space-2000);
   background-color: var(--time-line-bg);
   color: var(--color-text-default);
+}
+
+/* on the dark backgrounds of the theme contract the block takes the section's colour */
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .time-line {
+  --time-line-bg: transparent;
 }
 
 /* the year row: the first and last milestone's year, joined by the progress line */
@@ -91,9 +98,10 @@
   outline-offset: calc(-1 * var(--focus-ring-width));
 }
 
+/* the cards stretch to the tallest one: every card is as high as the others */
 .time-line .time-line-list {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: var(--space-300);
   width: max-content;
   margin: 0;
@@ -110,11 +118,22 @@
   scroll-snap-align: start;
 }
 
+/*
+ * the image fills what the text leaves of the card: less text, a taller image; the card with the
+ * most text has the least image height (--time-line-image-min)
+ */
 .time-line .time-line-media {
+  position: relative;
+  flex: 1 1 auto;
   overflow: hidden;
-  aspect-ratio: var(--time-line-ratio, 317 / 314);
+  min-height: var(--time-line-image-min);
   border-radius: var(--radius-m);
-  background-color: var(--palette-image-placeholder);
+  background-color: var(--grey-200);
+}
+
+.time-line .time-line-media picture {
+  position: absolute;
+  inset: 0;
 }
 
 .time-line .time-line-media picture,
@@ -126,15 +145,6 @@
 
 .time-line .time-line-media img {
   object-fit: cover;
-}
-
-/* the design's staggered image heights (317px wide: 314, 328, 314, 342, 342, 342px) */
-.time-line .time-line-list > li:nth-child(6n + 2) {
-  --time-line-ratio: 317 / 328;
-}
-
-.time-line .time-line-list > li:is(:nth-child(6n + 4), :nth-child(6n + 5), :nth-child(6n)) {
-  --time-line-ratio: 317 / 342;
 }
 
 .time-line .time-line-text {
@@ -181,7 +191,7 @@
   margin-top: var(--space-200);
 }
 
-/* previous / next: round dark arrows over the strip, shown while it scrolls */
+/* previous / next: round black arrows over the strip, shown while it scrolls */
 .time-line button.button.icon-button:is(.time-line-previous, .time-line-next) {
   --icon-button-size: var(--time-line-arrow-size);
 
