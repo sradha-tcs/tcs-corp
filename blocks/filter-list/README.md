@@ -184,14 +184,14 @@ The Cards tab of the Filter List properties in Universal Editor, with the fields
 Annotations:
 A = Card style
 B = Hide Read more link
-C = Enable featured cards
-D = Featured rule
-E = Featured pages (authored before Page items)
-F = Featured pages (authored before Page items) › Featured page
-G = Featured card count
-H = Enable hero card
-I = Hero rule
-J = Hero page
+C = Disable content type
+D = Enable featured cards
+E = Featured rule
+F = Featured pages (authored before Page items)
+G = Featured pages (authored before Page items) › Featured page
+H = Featured card count
+I = Enable hero card
+J = Hero rule
 ```
 
 ```text
@@ -401,6 +401,7 @@ Stored on a new component (definition template): `showResultCount` = `false`, `l
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Card style | `cardStyle` | select | No | `mixed` | Default (`default`), Compact (`compact`), Featured (`featured`), Mixed (`mixed`), Combined data (`combined-data`) | — | default |
 | Hide Read more link | `hideReadMore` | boolean | No | `false` | on / off | Featured cards without the Read more link; the card title is the link instead. Shown when `cardStyle` is `featured`. | — |
+| Disable content type | `disableContentMeta` | boolean | No | `false` | on / off | Combined data cards without the content type and date line below the title. Shown when `cardStyle` is `combined-data`. | — |
 | Enable featured cards | `enableFeatured` | boolean | No | `true` | on / off | Large cards, one after each page of cards. | false |
 | Featured rule | `featuredRule` | select | No | `featured` | Marked as featured (featured metadata) (`featured`), Priority 1 to 3 (priority metadata) (`priority`), Manual (`manual`) | Shown when `enableFeatured` is `true`. | priority |
 | Featured pages (authored before Page items) | `featuredItems` | container (multiple) | No | — | — | Kept for lists authored before; add items with Add instead. Shown when `enableFeatured` is `true` and `featuredRule` is `manual`. | — |
@@ -817,8 +818,8 @@ C = Dark panel with Explore
 | Aspect | Detail |
 | ------ | ------ |
 | Purpose | Event and listing cards: the tags above the title, the content type and the date below it, no description |
-| Fields / dialog | Card style = Combined data (`combined-data`) |
-| Rendering | `article.filter-list-card-combined`: 16:9 image, the tag line (`p.filter-list-card-tags`, the first two tags, uppercase, separated by bars), the title link (`h3`, covers the card), then the meta line (`p.filter-list-card-meta`: the content type label and the publish date as `dd-mmm-yyyy`, e.g. Events \| 03 Dec 2026); a line without values is left out |
+| Fields / dialog | Card style = Combined data (`combined-data`); Disable content type (`disableContentMeta`, Cards tab, shown for Combined data only; the name avoids the `Type` suffix, which AEM collapses) |
+| Rendering | `article.filter-list-card-combined`: 16:9 image, the tag line (`p.filter-list-card-tags`, the first two tags, uppercase, separated by bars), the title link (`h3`, covers the card), then the meta line (`p.filter-list-card-meta`: the content type label and the publish date as `dd-mmm-yyyy`, e.g. Events \| 03 Dec 2026); a line without values is left out; with Disable content type the meta line is left out on every card |
 | Desktop / tablet / mobile | 4 columns from 768px (as Default and Mixed), 2 from 641px, 1 below |
 | Accessibility | One link per card (the title); images decorative (empty alt) |
 | Data layer | Card link `cmp:click` |
