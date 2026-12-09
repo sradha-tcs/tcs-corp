@@ -416,7 +416,7 @@
       "name": "Time Line",
       "type": "Container",
       "category": "content",
-      "status": "Active (Proposed, KB-D-110)",
+      "status": "Active (Proposed, KB-D-111)",
       "purpose": "A horizontal timeline of milestone cards (image, year, title, description) of the same height, the image filling what the text leaves, with a progress line and round arrows",
       "variations": "Start / End labels, Milestone heading level, Image position (Top, Bottom), Background color (Grey, White), closing panel (on / off, text)",
       "children": [

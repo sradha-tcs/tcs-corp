@@ -7,7 +7,7 @@ The Time Line block tells a chronology as a horizontal timeline on a light grey 
 | Technical name | `time-line` (model `time-line`, template name "Time Line"); item `time-line-item` (template name "Time Line Milestone") |
 | Display name | Time Line |
 | Block type | Key-value block (`key-value: true`) with item children |
-| Status | Active (new block; its overlap with History Timeline is decision KB-D-110, Proposed) |
+| Status | Active (new block; its overlap with History Timeline is decision KB-D-111, Proposed) |
 | Parent / children | Parents: Section, Columns Container, Tabs Container (filters `section`, `columns-container`, `tabs`). Children: Time Line Milestone (`time-line-item`, filter `time-line`) |
 | Owner / version / date | Not recorded / Not recorded / 9 December 2026 |
 
@@ -17,7 +17,7 @@ The Time Line block tells a chronology as a horizontal timeline on a light grey 
 - **User experience:** the strip scrolls sideways (swipe, mouse drag, the arrows, or the arrow keys, Home and End on the focused strip). The line above it fills as the visitor moves along. With a mouse the arrows show only while the pointer is over the strip (or the strip or an arrow has keyboard focus); on touch screens they stay shown. The previous arrow appears once the strip has moved and the next one fades out at the end.
 - **Templates / page types:** any page, typically an About or History page. No template adds the block.
 - **Data source:** authored fields and items only. Placeholders: `timeLine` (the strip's label), `timeLinePrevious` / `timeLineNext` (the arrows), `timeLineEnd` (the closing panel), `itemEditorHint` (items without content in Universal Editor).
-- **Related blocks:** History Timeline (`blocks/history-timeline`), a timeline with the text above the image, outlined cards and a light background (see KB-D-110); Cards (`blocks/cards`) for cards without a chronology.
+- **Related blocks:** History Timeline (`blocks/history-timeline`), a timeline with the text above the image, outlined cards and a light background (see KB-D-111); Cards (`blocks/cards`) for cards without a chronology.
 - **When to use:** three or more dated milestones that are read in order.
 - **When not to use:** unrelated cards (use Cards); a single milestone (use a Teaser); the page's opening banner (use a Hero).
 
@@ -301,7 +301,7 @@ Placeholders used (add them to each locale's placeholders sheet to translate): `
 
 ## For Architects
 
-A new block requested by the user next to History Timeline (KB-D-110, Proposed): it reuses the scroller, icon button, heading, image, content and editor item decorators and the cells, ids, placeholders and properties utils, and imports nothing from History Timeline. Content model: item children (decision log: item children instead of composite multifields).
+A new block requested by the user next to History Timeline (KB-D-111, Proposed): it reuses the scroller, icon button, heading, image, content and editor item decorators and the cells, ids, placeholders and properties utils, and imports nothing from History Timeline. Content model: item children (decision log: item children instead of composite multifields).
 
 ## For QA and Support Teams
 

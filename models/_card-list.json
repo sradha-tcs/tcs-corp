@@ -1420,6 +1420,14 @@
           {
             "name": "Impact cards (proven impact and outcomes)",
             "value": "impact-cards"
+          },
+          {
+            "name": "Elevated cards (white card, shadow, left-aligned)",
+            "value": "elevated-cards"
+          },
+          {
+            "name": "Elevated cards, grey (logos, awards)",
+            "value": "elevated-grey"
           }
         ]
       }
