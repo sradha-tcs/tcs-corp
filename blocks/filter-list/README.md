@@ -183,15 +183,15 @@ The Cards tab of the Filter List properties in Universal Editor, with the fields
 
 Annotations:
 A = Card style
-B = Enable featured cards
-C = Featured rule
-D = Featured pages (authored before Page items)
-E = Featured pages (authored before Page items) › Featured page
-F = Featured card count
-G = Enable hero card
-H = Hero rule
-I = Hero page
-J = Image source
+B = Hide Read more link
+C = Enable featured cards
+D = Featured rule
+E = Featured pages (authored before Page items)
+F = Featured pages (authored before Page items) › Featured page
+G = Featured card count
+H = Enable hero card
+I = Hero rule
+J = Hero page
 ```
 
 ```text
@@ -399,7 +399,8 @@ Stored on a new component (definition template): `showResultCount` = `false`, `l
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Card style | `cardStyle` | select | No | `mixed` | Default (`default`), Compact (`compact`), Featured (`featured`), Mixed (`mixed`) | — | default |
+| Card style | `cardStyle` | select | No | `mixed` | Default (`default`), Compact (`compact`), Featured (`featured`), Mixed (`mixed`), Combined data (`combined-data`) | — | default |
+| Hide Read more link | `hideReadMore` | boolean | No | `false` | on / off | Featured cards without the Read more link; the card title is the link instead. Shown when `cardStyle` is `featured`. | — |
 | Enable featured cards | `enableFeatured` | boolean | No | `true` | on / off | Large cards, one after each page of cards. | false |
 | Featured rule | `featuredRule` | select | No | `featured` | Marked as featured (featured metadata) (`featured`), Priority 1 to 3 (priority metadata) (`priority`), Manual (`manual`) | Shown when `enableFeatured` is `true`. | priority |
 | Featured pages (authored before Page items) | `featuredItems` | container (multiple) | No | — | — | Kept for lists authored before; add items with Add instead. Shown when `enableFeatured` is `true` and `featuredRule` is `manual`. | — |
@@ -763,8 +764,8 @@ B = Title link
 | Aspect | Detail |
 | ------ | ------ |
 | Purpose | Large cards with image, tag line, title, description, meta line and a Read more button |
-| Fields / dialog | Card style = Featured |
-| Rendering | `article.filter-list-card-large`; the Read more link (placeholder `readMore`, `aria-label` "Read more: {title}") covers the card |
+| Fields / dialog | Card style = Featured; Hide Read more link (`hideReadMore`, Cards tab, shown for Featured only) |
+| Rendering | `article.filter-list-card-large`; the Read more link (placeholder `readMore`, `aria-label` "Read more: {title}") covers the card; with Hide Read more link there is no Read more and the title is the card's link instead (`h3 > a.filter-list-card-link`, covering the card) |
 | Desktop / tablet / mobile | 3 columns from 1024px, 2 from 768px, 2 from 641px, 1 below |
 | Accessibility | The button's accessible name includes the page title |
 | Data layer | `cmp:click` with `dc:title` = the `aria-label` |
@@ -809,6 +810,33 @@ Annotations:
 A = Image card
 B = Report panel with Download
 C = Dark panel with Explore
+```
+
+### Card style: Combined data
+
+| Aspect | Detail |
+| ------ | ------ |
+| Purpose | Event and listing cards: the tags above the title, the content type and the date below it, no description |
+| Fields / dialog | Card style = Combined data (`combined-data`) |
+| Rendering | `article.filter-list-card-combined`: 16:9 image, the tag line (`p.filter-list-card-tags`, the first two tags, uppercase, separated by bars), the title link (`h3`, covers the card), then the meta line (`p.filter-list-card-meta`: the content type label and the publish date as `dd-mmm-yyyy`, e.g. Events \| 03 Dec 2026); a line without values is left out |
+| Desktop / tablet / mobile | 4 columns from 768px (as Default and Mixed), 2 from 641px, 1 below |
+| Accessibility | One link per card (the title); images decorative (empty alt) |
+| Data layer | Card link `cmp:click` |
+| Personalization / fallback | No image: no media area; date ranges (e.g. 3 – 4 Dec 2026) are not supported, the index has only the publish date |
+
+```text
+[Screenshot Placeholder]
+
+File name:
+filter-list-card-combined-data-desktop.png
+
+Purpose:
+The Combined data style at 1440px: four cards a row with tags, title and the content type and date.
+
+Annotations:
+A = Tag line
+B = Title
+C = Content type and date
 ```
 
 ### Hero spotlight

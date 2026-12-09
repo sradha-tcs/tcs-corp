@@ -9992,8 +9992,28 @@
           {
             "name": "Mixed",
             "value": "mixed"
+          },
+          {
+            "name": "Combined data",
+            "value": "combined-data"
           }
         ]
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "hideReadMore",
+        "label": "Hide Read more link",
+        "description": "Featured cards without the Read more link; the card title is the link instead.",
+        "value": false,
+        "condition": {
+          "===": [
+            {
+              "var": "cardStyle"
+            },
+            "featured"
+          ]
+        }
       },
       {
         "component": "boolean",
