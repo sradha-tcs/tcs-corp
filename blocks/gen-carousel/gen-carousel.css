@@ -212,6 +212,17 @@
   color: var(--color-text-on-neutral);
 }
 
+/* the bar sits flush against the slides: one unified block, no white gap between them */
+.gen-carousel.arrows-counter .gen-carousel-controls.gen-carousel-controls-counter {
+  margin-top: 0;
+}
+
+/* the slide's block keeps its top corners; its bottom corners meet the bar square */
+.gen-carousel.arrows-counter .gen-carousel-slide > * > .block {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
 .gen-carousel .gen-carousel-counter {
   margin: 0;
   font-size: var(--body-font-size-s);
