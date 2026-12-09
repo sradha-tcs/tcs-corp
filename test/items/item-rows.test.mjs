@@ -22,6 +22,9 @@ const ITEMS = [
   ['image-collage', 'image-collage-item', KEY_VALUE_ITEM, [null, 'image', 'imageTreatment']],
   // the Image alt text and the CTA text collapse into the image and the link (history-timeline.js MILESTONE_LAYOUT)
   ['history-timeline', 'history-timeline-item', KEY_VALUE_ITEM, [null, 'year', 'title', 'description', 'image', 'link']],
+  // a decorative photo (no alt text) and a button whose label collapses into its link (time-line.js CTA_LAYOUT)
+  ['time-line', 'time-line-image', KEY_VALUE_ITEM, ['image']],
+  ['time-line', 'time-line-cta', KEY_VALUE_ITEM, [null, 'link', 'linkTarget']],
   ['testimonial', 'testimonial-stat', KEY_VALUE_ITEM, [null, 'statLabel', 'statValue']],
   ['anchor-list', 'anchor-list-item', KEY_VALUE_ITEM, [null, 'label', 'anchorName']],
   ['media-contacts', 'media-contact', KEY_VALUE_ITEM, ['region', 'email', 'phone']],

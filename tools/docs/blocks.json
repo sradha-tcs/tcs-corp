@@ -412,6 +412,18 @@
         "history-timeline-item (Milestone)"
       ]
     },
+    "time-line": {
+      "name": "Time Line",
+      "type": "Container",
+      "category": "content",
+      "status": "Active (Proposed, KB-D-110)",
+      "purpose": "A centred title, description and buttons on a blue background framed by up to nine decorative photos (the PeopleSection design)",
+      "variations": "Title heading level; buttons opening in a new window",
+      "children": [
+        "time-line-image (Time Line Photo)",
+        "time-line-cta (Time Line Button)"
+      ]
+    },
     "image-collage": {
       "name": "Image Collage",
       "type": "Container",
