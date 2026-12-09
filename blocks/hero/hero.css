@@ -54,6 +54,7 @@
   --hero-title-font-size: var(--display-font-size-2);
   --hero-title-line-height: var(--display-line-height);
   --hero-title-letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
+  --hero-title-font-weight: var(--display-2-weight);
   --hero-eyebrow-color: var(--white-1000); /* #FFFFFF, the same on every BG Color */
   --hero-description-color: var(--color-text-secondary);
   --hero-description-max-width: 42.5rem; /* design: HeroHeader description 680px */
@@ -851,6 +852,14 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   letter-spacing: 0;
 }
 
+/* the content type in the publication line: Label of styles/styles.css (12px / 16.8px, regular) */
+.hero .hero-article-type {
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--label-line-height);
+  letter-spacing: var(--label-spacing);
+}
+
 /* listen / download / share: 24px buttons with an 18px icon, 19px apart, dark, brand on hover */
 .hero .hero-article-actions {
   position: relative;
@@ -905,14 +914,15 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * the title: its Title size (Display 2 by default; hero.js sizeTitle), semibold and the style's
- * tracking (Figma L3 Header title)
+ * the title: exactly the chosen Title size style of styles/styles.css (Display 2 by default): its
+ * size, line height, letter spacing and weight (--STYLE-weight, e.g. H1 regular, H3 medium, H5
+ * semibold; hero.js sizeTitle), nothing set by the block
  */
 .hero .hero-article-title {
   margin: 0;
   color: var(--color-text-default);
   font-size: var(--hero-title-font-size);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--hero-title-font-weight);
   line-height: var(--hero-title-line-height);
   letter-spacing: var(--hero-title-letter-spacing);
   overflow-wrap: break-word;

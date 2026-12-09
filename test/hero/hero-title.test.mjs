@@ -31,8 +31,9 @@ describe('Hero Title size', () => {
       assert.ok(kind, `${value} is title-size-<display|heading>-<n>`);
       assert.ok(defined(`--${kind}-${step}-size`), `--${kind}-${step}-size in styles.css`);
       assert.ok(defined(`--${kind}-${step}-line-height`), `--${kind}-${step}-line-height in styles.css`);
-      // Article and case study also takes the style's letter spacing
+      // Article and case study also takes the style's letter spacing and weight
       assert.ok(defined(`--${kind}-${step}-spacing`), `--${kind}-${step}-spacing in styles.css`);
+      assert.ok(defined(`--${kind}-${step}-weight`), `--${kind}-${step}-weight in styles.css`);
     });
   });
 

@@ -327,6 +327,7 @@ function sizeTitle(block, title) {
       block.style.setProperty('--hero-title-font-size', `var(--${kind}-${step}-size)`);
       block.style.setProperty('--hero-title-line-height', `var(--${kind}-${step}-line-height)`);
       block.style.setProperty('--hero-title-letter-spacing', `var(--${kind}-${step}-spacing)`);
+      block.style.setProperty('--hero-title-font-weight', `var(--${kind}-${step}-weight)`);
     }
     title.classList.add('hero-title-sized');
   }
@@ -504,7 +505,8 @@ function articlePart(tagName, part, children = []) {
 function buildArticleMeta(meta, tags, t) {
   const published = buildTime(meta.publishDate, 'dd/mm/yy');
   const parts = [
-    meta.contentType,
+    // the content type in the Label type (hero.css)
+    meta.contentType && articlePart('span', 'type', [meta.contentType]),
     published && [`${t('published', 'Published')} `, published],
     buildReadingTime(meta.readingTime, t, ARTICLE)?.textContent,
   ].filter(Boolean);
