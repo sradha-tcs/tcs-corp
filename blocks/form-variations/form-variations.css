@@ -795,6 +795,17 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   color: var(--slate-600);
 }
 
+/*
+ * an End date's days up to its Start date (Date range): greyed and struck through, not
+ * selectable (aria-disabled; inactive controls need no contrast, WCAG 1.4.3), no hover fill
+ */
+.form-variations .form-variations-calendar-day.is-blocked {
+  background-color: transparent;
+  color: var(--color-text-disabled);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
 .form-variations .form-variations-calendar-day.is-today {
   outline: 0.125rem solid var(--black-1000);
   outline-offset: -0.125rem;
@@ -809,6 +820,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
 .form-variations .form-variations-calendar-day.is-selected {
   background-color: var(--color-bg-brand);
   color: var(--color-text-on-brand);
+  text-decoration: none;
 }
 
 .form-variations .form-variations-calendar-foot {
@@ -830,6 +842,14 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
 
 .form-variations .form-variations-calendar-action:hover {
   text-decoration: underline;
+}
+
+/* Today, when an End date can't be today (it must be after its Start date) */
+.form-variations .form-variations-calendar-action[aria-disabled='true'] {
+  color: var(--color-text-disabled);
+  text-decoration: none;
+  cursor: not-allowed;
+  pointer-events: auto;
 }
 
 /* Error States: the error tokens (#a32121, 7.5:1 on white; #ff9a9a on the dark backgrounds) */

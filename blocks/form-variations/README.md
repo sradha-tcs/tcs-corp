@@ -326,7 +326,8 @@ B = Field Name / ID
 C = Field Label
 D = Field Width
 E = Mandatory Field (*)
-F = Show only if dropdown value equals
+F = Date range
+G = Show only if dropdown value equals
 ```
 
 ```text
@@ -646,6 +647,7 @@ Stored on a new component (definition template): `classes` = `"field-calendar"`,
 | Field Label | `label` | text | Yes | — | — | Shown as the placeholder, then above the mm / dd / yyyy input, e.g. Start Date. | — |
 | Field Width | `fieldWidth` | select | No | `full-width` | Full width (100%) (`full-width`), Half width (50%) (`half-width`) | — | — |
 | Mandatory Field (*) | `required` | boolean | No | `false` | on / off | — | — |
+| Date range | `dateRange` | select | No | "" | None (""), Start date (`range-start`), End date (`range-end`) | Start date / End date: the End date must be after the nearest Start date above it (days up to the start date can't be picked). | — |
 | Show only if dropdown value equals | `dependsOn` | text | No | — | — | — | — |
 
 ### CTA Button (`field-cta`)
@@ -918,7 +920,9 @@ Besides Mandatory Field, a filled text field is checked by the kind of value it 
 
 ### Calendar / Date Field (`field-calendar`)
 
-Purpose: a date (start date, date of birth). The label is the placeholder (`Start Date*`); focused or filled, it moves above three segments `mm` / `dd` / `yyyy`. Digits move on to the next segment (a month 2–9 or a day 4–9 completes it), Left / Right move between segments, Up / Down step a value, Backspace / Delete clear one. The calendar button opens a popup: the month and year, Previous / Next month (up / down arrows), Su–Sa, six weeks of days (today outlined, the chosen date blue; past days and days of other months muted but selectable), **Clear** (back to the placeholder) and **Today**. The date is submitted as `yyyy-mm-dd` under its Field Name. Fields: Field Name / ID, Field Label, Field Width, Mandatory Field, Show only if dropdown value equals. Errors: "This Field Is Mandatory" (empty, mandatory) or "Enter a valid date." (incomplete or impossible, e.g. 02/31), with the empty segments red.
+Purpose: a date (start date, date of birth). The label is the placeholder (`Start Date*`); focused or filled, it moves above three segments `mm` / `dd` / `yyyy`. Digits move on to the next segment (a month 2–9 or a day 4–9 completes it), Left / Right move between segments, Up / Down step a value, Backspace / Delete clear one. The calendar button opens a popup: the month and year, Previous / Next month (up / down arrows), Su–Sa, six weeks of days (today outlined, the chosen date blue; past days and days of other months muted but selectable), **Clear** (back to the placeholder) and **Today**. The date is submitted as `yyyy-mm-dd` under its Field Name. Fields: Field Name / ID, Field Label, Field Width, Mandatory Field, Date range, Show only if dropdown value equals. Errors: "This Field Is Mandatory" (empty, mandatory) or "Enter a valid date." (incomplete or impossible, e.g. 02/31), with the empty segments red; a filled date shows its error when the field is left.
+
+**Date range (Start date / End date).** Two calendars form a range when one has Date range **Start date** (`range-start`) and a later one **End date** (`range-end`): the End date is checked against the nearest shown Start date above it, in the same Repeatable Section (or outside any), so a form can hold several ranges. The End date must be **after** the Start date (the same day isn't allowed): in its popup the days up to the Start date are greyed, struck through and `aria-disabled` (still focusable, not selectable; Today too when today is one of them) and the popup opens on the first possible day; a typed date up to the Start date shows "Choose a date after {start}." (placeholder `dateAfterStart`, `{start}` the Start date's label) when the field is left, on Enter and on Send, and the form stays inactive. Changing the Start date re-checks a filled End date at once (the error appears or goes). Without a Start date (empty or hidden) the End date has no limit. Date range None (empty): an ordinary date.
 
 ### CTA Button (`field-cta`)
 
@@ -1176,6 +1180,7 @@ graph LR
 | FORM-VARIATIONS-QA-29 | Generic validation | Name `Asha123`, e-mail `asha@tcs`, phone `12345`, year `19`, score 45 with CGPA; then valid values | "Enter a valid name: letters only.", "Enter a valid email address.", "Enter a valid phone number (7 to 15 digits).", "Enter a valid year (yyyy).", "Enter a CGPA from 0 to 10." on leaving each field; cleared when valid; 45 valid once the unit is Percentage |
 | FORM-VARIATIONS-QA-30 | No field background | Hover and focus a field | No grey box (transparent) |
 | FORM-VARIATIONS-QA-31 | Figma spacing (Form 7809-30126) | 1440px | Back 80 / 37px, 106 x 50; heading 193px below the top, 40 / 56px, 12px to the description, 40px to the first field; 171px below the button; text 12px above its underline; checkbox 4px down |
+| FORM-VARIATIONS-QA-32 | Date range | Start Date (Date range Start date) 12/11/2026; End Date (End date) 12/09, then 12/11, then 12/12; open the End Date popup; change the Start Date to 12/20 | 12/09 and 12/11: "Choose a date after Start Date." when the field is left; 12/12: no error; popup days up to the 11th greyed, struck through, not selectable, Today inactive; Start Date 12/20: the End Date error appears at once, Send inactive |
 | FORM-VARIATIONS-QA-07 | Conditional field | Sector = Other | "Please specify your sector" appears and becomes required; status announces it |
 | FORM-VARIATIONS-QA-08 | Contact card | Region = India / Europe | Only the matching card shows; links are `mailto:` / `tel:` |
 | FORM-VARIATIONS-QA-09 | Not connected | No Submit action, no integration | Values kept, "This form isn’t connected yet: your details weren’t sent.", no request |
@@ -1275,3 +1280,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `harsha` | No field background on hover or focus; calendar days as circles (the selected date a blue circle); generic validation of names, phone numbers, e-mail addresses, postal codes, years and scores; spacing of Figma Form 7809-30126 (Back button, heading, title line height, header gap, bottom space, field text, checkbox) | User request 7 December 2026 | 7 December 2026 |
 | Branch `harsha` | Calendar: the keyboard focus ring drawn inside the day's circle (the size of today's ring, not 54px around it); text inputs without the focus ring box while typing (the darker underline stays); autofilled values in the saved-entry grey instead of the browser's light blue | User review of the preview, 7 December 2026 | 7 December 2026 |
 | Branch `harsha` | Enter in a field shows only that field's error instead of sending the form and listing every missing field (a complete form is still sent); the Score's unit selector without the focus ring box (the row's underline darkens) | User review of the preview, 7 December 2026 | 7 December 2026 |
+| Branch `harsha` | Calendar Date range (None / Start date / End date): an End date must be after the nearest Start date above it; days up to the Start date blocked in its popup, a typed one an error (`dateAfterStart`), re-checked when the Start date changes; a filled calendar shows its error when left | User request (internship form), approach chosen by the user | 9 December 2026 |

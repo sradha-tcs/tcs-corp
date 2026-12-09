@@ -18,7 +18,7 @@ export const FIELD_LAYOUT = {
   'field-select': ['fieldName', 'label', 'fieldWidth', 'required', 'options', 'dependsOn'],
   'field-combined': ['fieldName', 'label', 'options', 'fieldWidth', 'required', 'dependsOn'],
   'field-textarea': ['fieldName', 'label', 'maxLength', 'fieldWidth', 'required', 'dependsOn'],
-  'field-calendar': ['fieldName', 'label', 'fieldWidth', 'required', 'dependsOn'],
+  'field-calendar': ['fieldName', 'label', 'fieldWidth', 'required', 'dateRange', 'dependsOn'],
   'field-checkbox': ['fieldName', 'label', 'fieldWidth', 'required', 'dependsOn'],
   'field-richtext': ['fieldName', 'label', 'fieldWidth', 'dependsOn'],
   'field-repeater': ['fieldName', 'label', 'buttonLabel', 'minEntries', 'dependsOn'],
@@ -45,6 +45,7 @@ const isBooleanCell = (cell) => /^(true|false)$/i.test(textOf(cell));
 const isNumberCell = (cell) => /^\d+$/.test(textOf(cell));
 const isVariantCell = (cell) => BUTTON_VARIANTS.includes(normalize(textOf(cell)));
 const isLinkCell = (cell) => !!linkOf(cell) || /^(https?:\/\/|\/|mailto:|tel:)\S*$/i.test(textOf(cell));
+const isRangeCell = (cell) => /^range-(start|end)$/i.test(textOf(cell));
 const noneOf = (...tests) => (cell) => !tests.some((test) => test(cell));
 
 /*
@@ -55,11 +56,12 @@ const noneOf = (...tests) => (cell) => !tests.some((test) => test(cell));
  */
 const ITEM_MATCHERS = {
   'field-calendar': {
-    fieldName: noneOf(isWidthCell, isBooleanCell),
-    label: noneOf(isWidthCell, isBooleanCell),
+    fieldName: noneOf(isWidthCell, isBooleanCell, isRangeCell),
+    label: noneOf(isWidthCell, isBooleanCell, isRangeCell),
     fieldWidth: isWidthCell,
     required: isBooleanCell,
-    dependsOn: noneOf(isWidthCell, isBooleanCell),
+    dateRange: isRangeCell,
+    dependsOn: noneOf(isWidthCell, isBooleanCell, isRangeCell),
   },
   'field-cta': {
     // any text (a label may read like a style, e.g. Secondary): it comes first
@@ -655,14 +657,37 @@ const addDays = (date, days) => new Date(
   date.getDate() + days,
 );
 
+/** a calendar's Date range role: 'start', 'end' or '' (Date range range-start / range-end) */
+export const dateRangeOf = (cell) => /^range-(start|end)$/.exec(normalize(textOf(cell)))?.[1] || '';
+
+/**
+ * The Start date an End date calendar is checked against: the nearest shown Start date calendar
+ * above it, in the same repeatable section (or, outside one, outside any)
+ * @param {Element} group the End date's field
+ * @returns {Element | null}
+ */
+function rangeStartOf(group) {
+  const form = group.closest('form');
+  if (!form) return null;
+  const section = group.closest('.form-variations-repeater-fields');
+  const calendars = [...form.querySelectorAll('.field-calendar')]
+    .filter((el) => el.closest('.form-variations-repeater-fields') === section);
+  return calendars.slice(0, calendars.indexOf(group)).reverse()
+    .find((el) => el.dataset.dateRange === 'start' && !el.closest('[hidden]')) || null;
+}
+
+/** the first day an End date may take: the day after its Start date (null without one) */
+export const earliestEnd = (start) => (start ? addDays(start, 1) : null);
+
 /**
  * Calendar / date field: the label as placeholder, then (focused or filled) the label above three
  * date segments, mm / dd / yyyy, and a calendar popup (Today, Clear). The date is submitted as
- * yyyy-mm-dd in a hidden input named {fieldName}.
+ * yyyy-mm-dd in a hidden input named {fieldName}. With Date range End date it must be after the
+ * Start date above it: the days up to it are blocked in the popup and a typed one is an error.
  */
 function buildCalendarField(fieldMap, nextId) {
   const {
-    fieldName, label, fieldWidth, required, dependsOn,
+    fieldName, label, fieldWidth, required, dateRange, dependsOn,
   } = fieldMap;
   const name = textOf(fieldName) || 'date';
   const isReq = isTrue(required);
@@ -672,6 +697,8 @@ function buildCalendarField(fieldMap, nextId) {
   const group = createGroup(['field-calendar', determineWidth(fieldWidth)], textOf(dependsOn));
   // validated and reset as a whole (CONTROLLERS), not by its segment inputs
   group.dataset.controlled = 'true';
+  const range = dateRangeOf(dateRange);
+  if (range) group.dataset.dateRange = range;
 
   const caption = document.createElement('span');
   caption.className = 'form-variations-calendar-label';
@@ -806,10 +833,21 @@ function buildCalendarField(fieldMap, nextId) {
     return dateOf(Number(year), Number(month), Number(day));
   };
 
+  // an End date: its Start date's field and the first day it may take
+  const rangeStart = () => (range === 'end' ? rangeStartOf(group) : null);
+  const earliest = () => earliestEnd(CONTROLLERS.get(rangeStart())?.value?.());
+
   const check = () => {
     const { month, day, year } = values();
     if (!month && !day && !year) return isReq ? t('fieldMandatory', 'This Field Is Mandatory') : '';
-    return selected() ? '' : t('fieldDate', 'Enter a valid date.');
+    const date = selected();
+    if (!date) return t('fieldDate', 'Enter a valid date.');
+    const min = earliest();
+    if (min && date < min) {
+      const start = rangeStart().querySelector('.form-variations-calendar-label')?.textContent;
+      return t('dateAfterStart', 'Choose a date after {start}.', { start: start || t('startDate', 'the start date') });
+    }
+    return '';
   };
 
   const show = (message) => {
@@ -848,6 +886,9 @@ function buildCalendarField(fieldMap, nextId) {
   function render() {
     const now = startOfDay(new Date());
     const chosen = selected();
+    const min = earliest();
+    // the day offered first: today, or an End date's first possible day when that is later
+    const preferred = min && min > now ? min : now;
     const first = new Date(view.getFullYear(), view.getMonth(), 1);
     const start = addDays(first, -first.getDay());
     if (!focusDate || focusDate.getMonth() !== view.getMonth()
@@ -855,9 +896,12 @@ function buildCalendarField(fieldMap, nextId) {
       const inView = (date) => date && date.getMonth() === view.getMonth()
         && date.getFullYear() === view.getFullYear();
       if (inView(chosen)) focusDate = chosen;
-      else if (inView(now)) focusDate = now;
+      else if (inView(preferred)) focusDate = preferred;
       else focusDate = first;
     }
+    // Today can't be chosen for an End date before its first possible day
+    if (min && now < min) today.setAttribute('aria-disabled', 'true');
+    else today.removeAttribute('aria-disabled');
     title.textContent = monthTitle.format(first);
     const rows = [];
     for (let week = 0; week < 6; week += 1) {
@@ -874,6 +918,11 @@ function buildCalendarField(fieldMap, nextId) {
         button.tabIndex = sameDay(date, focusDate) ? 0 : -1;
         if (date.getMonth() !== view.getMonth()) button.classList.add('is-outside');
         if (date < now) button.classList.add('is-past');
+        // an End date's days up to its Start date: shown, focusable, not selectable
+        if (min && date < min) {
+          button.classList.add('is-blocked');
+          button.setAttribute('aria-disabled', 'true');
+        }
         if (sameDay(date, now)) {
           button.classList.add('is-today');
           button.setAttribute('aria-current', 'date');
@@ -905,7 +954,9 @@ function buildCalendarField(fieldMap, nextId) {
   }
   const openPopup = () => {
     const chosen = selected();
-    view = chosen || startOfDay(new Date());
+    const min = earliest();
+    const now = startOfDay(new Date());
+    view = chosen || (min && min > now ? min : now);
     focusDate = null;
     render();
     popup.hidden = false;
@@ -937,7 +988,7 @@ function buildCalendarField(fieldMap, nextId) {
   next.addEventListener('click', () => shiftMonth(1));
   days.addEventListener('click', (e) => {
     const button = e.target.closest('.form-variations-calendar-day');
-    if (!button) return;
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
     setDate(new Date(Number(button.dataset.date)));
     closePopup(true);
   });
@@ -960,6 +1011,7 @@ function buildCalendarField(fieldMap, nextId) {
     moveFocus(moves[e.key]());
   });
   today.addEventListener('click', () => {
+    if (today.getAttribute('aria-disabled') === 'true') return;
     setDate(startOfDay(new Date()));
     closePopup(true);
   });
@@ -1038,9 +1090,13 @@ function buildCalendarField(fieldMap, nextId) {
   group.addEventListener('focusout', () => requestAnimationFrame(() => {
     if (group.contains(document.activeElement)) return;
     closePopup(false);
-    if (!segments.some((segment) => segment.value) && !group.classList.contains('is-invalid')) {
-      group.classList.remove('is-active');
+    if (!segments.some((segment) => segment.value)) {
+      if (!group.classList.contains('is-invalid')) group.classList.remove('is-active');
+      return;
     }
+    // a filled date that isn't valid (or an End date not after its Start date) says so when left
+    const message = check();
+    if (message) show(message);
   }));
 
   row.append(placeholder, segmentGroup, toggle, popup);
@@ -1053,6 +1109,16 @@ function buildCalendarField(fieldMap, nextId) {
       show(message);
     },
     focus: () => (segments.find((segment) => !segment.value) || segments[0]).focus(),
+    value: () => selected(),
+    // an End date re-checked when its Start date changes (only once it has a value)
+    recheck: () => {
+      if (!segments.some((segment) => segment.value)) return;
+      const message = check();
+      if (message) group.classList.add('is-active');
+      show(message);
+      if (!popup.hidden) render();
+    },
+    rangeStart,
     reset: () => {
       closePopup(false);
       segments.forEach((segment) => { segment.value = ''; });
@@ -1751,6 +1817,14 @@ export default async function decorate(block) {
 
   form.addEventListener('input', (e) => {
     status.textContent = '';
+    // a changed Start date re-checks the End dates after it
+    const start = e.target.closest?.('.field-calendar[data-date-range="start"]');
+    if (start) {
+      form.querySelectorAll('.field-calendar[data-date-range="end"]').forEach((end) => {
+        const controller = CONTROLLERS.get(end);
+        if (controller?.rangeStart() === start) controller.recheck();
+      });
+    }
     // a changed unit re-checks its score
     const control = e.target.matches('input[data-choice]')
       ? e.target.closest('.field-combined')?.querySelector('[data-validate]') : e.target;

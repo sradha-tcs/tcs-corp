@@ -12513,6 +12513,28 @@
         "value": false
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "dateRange",
+        "label": "Date range",
+        "description": "Start date / End date: the End date must be after the nearest Start date above it (days up to the start date can't be picked).",
+        "value": "",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Start date",
+            "value": "range-start"
+          },
+          {
+            "name": "End date",
+            "value": "range-end"
+          }
+        ]
+      },
+      {
         "component": "text",
         "valueType": "string",
         "name": "dependsOn",
