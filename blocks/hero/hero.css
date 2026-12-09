@@ -738,14 +738,14 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   max-width: 45rem;
 }
 
-/* the role: Body of styles/styles.css (14px / 19.6px, regular) */
+/* the role: Label of styles/styles.css (12px / 16.8px, regular, +0.01em) */
 .hero .hero-profile-role {
   margin: 0;
   color: var(--hero-title-color);
-  font-size: var(--body-size);
-  font-weight: var(--body-weight);
-  line-height: var(--body-line-height);
-  letter-spacing: var(--body-spacing);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--label-line-height);
+  letter-spacing: var(--label-spacing);
 }
 
 /* from 641px (Figma tablet and desktop): the portrait beside the name and role, centred to them */
