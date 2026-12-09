@@ -215,11 +215,6 @@ header[data-canvas-at-window] .nav-canvas {
   position: fixed;
 }
 
-/* the gap the row keeps below the opening section's content (read by canvas-controller.js) */
-header .nav-canvas .conversation-canvas-search-slot {
-  scroll-margin-top: var(--section-header-content-gap);
-}
-
 header[data-canvas-opener-pending] .nav-canvas {
   /* not shown until its place is known: the page's opening section (the first one that shows
      something, canvas-controller.js) has loaded */

@@ -122,6 +122,10 @@ function openingSection() {
     .find((section) => !section.hidden && !showsNothing(section, editing)) || null;
 }
 
+// px the header Canvas row keeps clear of the opening section's content (restOf): at its floating
+// place, at the floating offset above the window's end, whenever it doesn't touch the content
+const CONTENT_CLEARANCE = 0;
+
 // what counts as a section's content (its text, links, controls and media); background media
 // (covering at least COVERS of the section) and hidden blocks don't
 const CONTENT = 'h1, h2, h3, h4, h5, h6, p, li, a, button, input, img, video, iframe, blockquote, table';
@@ -147,10 +151,12 @@ function contentBottom(section) {
 
 /**
  * Where the header Canvas row rests at the top of the page (document px of its bottom, the space
- * below it included): where it floats, at the bottom of the first screen, so it floats as the page
- * scrolls without moving (no jump down from the hero); below the opening section's content when
- * that reaches lower (the header-to-content gap apart: the row comes into view after the content,
- * as the page scrolls, and floats from there). Never over the content; the section isn't changed.
+ * below it included): where it floats, at the bottom of the first screen, the floating offset above
+ * the window's end, so it floats as the page scrolls without moving (no jump down from the hero),
+ * whenever it doesn't touch the opening section's content (CONTENT_CLEARANCE); only where it
+ * would cover the content (a very short window), just below it: the row comes up to the floating
+ * place as soon as the page scrolls and floats from there. Never over the content; the section
+ * isn't changed.
  * At the bottom of the window the row is pinned to the window (`atWindow`: blocks/header/header.css
  * fixes its host), as the floating row is, so scrolling can't move it before it floats (the
  * browser scrolls the page ahead of the script).
@@ -161,11 +167,10 @@ function contentBottom(section) {
  */
 function restOf(opener, row) {
   if (!row) return { rest: '', atWindow: false };
-  const style = getComputedStyle(row.slot);
-  const below = parseFloat(style.scrollMarginBottom) || 0;
-  const gap = parseFloat(style.scrollMarginTop) || 0;
+  const below = parseFloat(getComputedStyle(row.slot).scrollMarginBottom) || 0;
   const content = opener ? contentBottom(opener) : null;
-  const after = content === null ? 0 : Math.round(content + gap + row.row.offsetHeight + below);
+  const after = content === null ? 0
+    : Math.round(content + CONTENT_CLEARANCE + row.row.offsetHeight + below);
   const windowBottom = Math.round(window.innerHeight);
   return after > windowBottom
     ? { rest: `${after}px`, atWindow: false } : { rest: `${windowBottom}px`, atWindow: true };
