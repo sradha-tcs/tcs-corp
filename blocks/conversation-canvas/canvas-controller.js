@@ -51,6 +51,9 @@ let suppressed = false;
 // the entry whose row in place holds focus (see focusin below)
 let focusedEntry = null;
 let firstSectionBottom = null;
+// the header Canvas row rests at the bottom of the window (restOf): pinned there while it is the
+// row in use (apply), so it can't move with the page before it floats
+let headerAtWindow = false;
 // the page loads in steps (sections, images, header, footer): measure once a step has settled
 const RESIZE_SETTLE = 100;
 let settleTimer = 0;
@@ -252,9 +255,7 @@ function measure() {
   const place = pending ? null
     : restOf(opener, live.find((e) => !e.primary && e.block.closest('header')));
   const rest = place ? place.rest : firstSectionBottom;
-  // pinned to the window where it rests at the window's bottom (its place doesn't scroll)
-  const pinned = !!place?.atWindow;
-  if (place) header?.toggleAttribute('data-canvas-at-window', pinned);
+  if (place) headerAtWindow = place.atWindow;
   if (rest !== firstSectionBottom) {
     firstSectionBottom = rest;
     // used only by the header Canvas (blocks/header/header.css): set on the header
@@ -268,8 +269,8 @@ function measure() {
     }
     const rect = e.slot.getBoundingClientRect();
     const inHeader = !!e.block.closest('header');
-    // a header row pinned to the window has its place at the top of the page (its box doesn't
-    // move with the scroll)
+    // a header row pinned to the window (apply) has its place at the top of the page (its box
+    // doesn't move with the scroll); unpinned it is at that place in the page
     const at = inHeader && header?.hasAttribute('data-canvas-at-window') ? 0 : scrollY;
     return {
       primary: false,
@@ -374,6 +375,13 @@ function apply(result) {
   // select them
   const floating = result.owner >= 0;
   const editing = document.documentElement.classList.contains('adobe-ue-edit');
+  // the header row resting at the bottom of the window is pinned there while it is the row in
+  // use (docked at the top of the page, or floating), so it floats without moving; once another
+  // row takes over (a section, the footer) it goes back to its place at the top of the page,
+  // out of view, so only one bar shows
+  const headerIndex = live.findIndex((e) => !e.primary && e.block.closest('header'));
+  document.querySelector('header')?.toggleAttribute('data-canvas-at-window', headerAtWindow
+    && headerIndex >= 0 && (result.docked === headerIndex || result.owner === headerIndex));
   live.forEach((entry, i) => {
     const floats = i === result.owner;
     const { block, row, slot } = entry;

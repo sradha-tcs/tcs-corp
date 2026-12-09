@@ -207,8 +207,10 @@ header .nav-canvas {
   pointer-events: none;
 }
 
-/* resting at the bottom of the window (canvas-controller.js restOf): pinned to the window, as the
-   floating row, so it doesn't move with the page before it floats */
+/* resting at the bottom of the window (canvas-controller.js restOf): pinned to the window while it
+   is the row in use (at the top of the page or floating), as the floating row, so it doesn't move
+   with the page before it floats; back at its place at the top of the page once another row
+   takes over (the footer, a section) */
 header[data-canvas-at-window] .nav-canvas {
   position: fixed;
 }
