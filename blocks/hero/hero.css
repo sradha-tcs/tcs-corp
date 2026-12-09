@@ -729,8 +729,13 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   text-align: start;
 }
 
+/*
+ * the name at most 45rem (720px, as wide as Figma's two-line name) and balanced (the hero title
+ * rule): on desktop a long name breaks into two even lines (Figma breaks it by hand, the Title
+ * field can't), a short one stays on one line; tablet and mobile are narrower anyway
+ */
 .hero .hero-profile .hero-title {
-  max-width: none;
+  max-width: 45rem;
 }
 
 .hero .hero-profile-role {
