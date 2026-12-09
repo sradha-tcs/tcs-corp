@@ -1863,9 +1863,13 @@ export default async function decorate(block) {
       return;
     }
     const data = collectData(form);
+    // the form's title as authored (Form Title / Heading), so the receiver can tell the forms
+    // apart; sent next to the fields, so it never clashes with a field name
+    const formTitle = title?.textContent.trim() || '';
 
     let pending = null;
     const detail = {
+      formTitle,
       data,
       respondWith: (promise) => { pending = promise; },
     };
@@ -1892,7 +1896,7 @@ export default async function decorate(block) {
         const response = await fetch(action, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data }),
+          body: JSON.stringify({ formTitle, data }),
         });
         if (response.ok) succeed();
         else fail('formError', 'Your details couldn’t be sent. Please try again.');

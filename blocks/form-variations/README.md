@@ -1087,10 +1087,10 @@ Ids come from `createIdFactory(uniqueId('form-variations'))`: `form-variations-{
 1. `submit` is prevented; a second submit while `aria-busy="true"` is ignored.
 2. `validate(form)`: errors and focus; stop when invalid.
 3. `collectData(form)`: `FormData` of the enabled controls; repeated names become arrays.
-4. A bubbling, cancelable `form-variations:submit` `CustomEvent` is dispatched on the block with `detail: { data, respondWith(promise) }`.
+4. A bubbling, cancelable `form-variations:submit` `CustomEvent` is dispatched on the block with `detail: { formTitle, data, respondWith(promise) }` (`formTitle`: the authored Form Title / Heading as text, `''` without one).
 5. An integration that handles it calls `preventDefault()` and may call `detail.respondWith(promise)`. The block awaits the promise: resolved (or no promise given) → reset, counters and visibility updated, `formSuccess`; rejected → `formError`, values kept.
 6. Not handled and no Submit action → `formNotConnected` ("This form isn’t connected yet: your details weren’t sent."), values kept, no request.
-7. Not handled with a Submit action → `fetch(action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data }) })` with `aria-busy` / `aria-disabled` set; `response.ok` → success, otherwise or on a network error → `formError`.
+7. Not handled with a Submit action → `fetch(action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ formTitle, data }) })` with `aria-busy` / `aria-disabled` set; `response.ok` → success, otherwise or on a network error → `formError`.
 8. The status message receives focus.
 
 ```js
@@ -1131,7 +1131,7 @@ Placeholders used by the new items and the generic validation (English fallback 
 | Dependency | Purpose | Location | Impact if unavailable |
 | ---------- | ------- | -------- | --------------------- |
 | Placeholders sheet | UI texts: `fieldRequired`, `fieldEmail`, `fieldFormat`, `fieldTooLong`, `selectAnOption`, `send`, `charactersCount`, `shownWhenValue`, `requiredNote`, `fieldsUpdated`, `formSuccess`, `formError`, `formNotConnected`, `formNoAction` | `/{locale}/placeholders.json` | English fallbacks are shown |
-| Submit action endpoint | Receives `{ data }` as JSON | Authored per form | "This form isn’t connected yet" (none set) or "couldn’t be sent" (error) |
+| Submit action endpoint | Receives `{ formTitle, data }` as JSON (`formTitle`: the Form Title / Heading, so the receiver can tell the forms apart) | Authored per form | "This form isn’t connected yet" (none set) or "couldn’t be sent" (error) |
 | Page integration (optional) | Handles `form-variations:submit` | Site code (none in the repository) | The Submit action is used instead |
 
 No deprecation applies.
@@ -1188,7 +1188,7 @@ graph LR
 | FORM-VARIATIONS-QA-07 | Conditional field | Sector = Other | "Please specify your sector" appears and becomes required; status announces it |
 | FORM-VARIATIONS-QA-08 | Contact card | Region = India / Europe | Only the matching card shows; links are `mailto:` / `tel:` |
 | FORM-VARIATIONS-QA-09 | Not connected | No Submit action, no integration | Values kept, "This form isn’t connected yet: your details weren’t sent.", no request |
-| FORM-VARIATIONS-QA-10 | Endpoint success | Submit action returning 2xx | One POST with `{ data }`, form reset, success message focused |
+| FORM-VARIATIONS-QA-10 | Endpoint success | Submit action returning 2xx | One POST with `{ formTitle, data }` (`formTitle` the authored title, e.g. "Internship form"), form reset, success message focused |
 | FORM-VARIATIONS-QA-11 | Endpoint failure | Submit action returning an error | "Your details couldn’t be sent. Please try again.", values kept |
 | FORM-VARIATIONS-QA-12 | Double submit | Two quick Sends with a slow endpoint | One request |
 | FORM-VARIATIONS-QA-13 | Integration | Listener with `preventDefault()` and a rejected `respondWith` | No POST, error message |
@@ -1287,3 +1287,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `harsha` | Calendar Date range (None / Start date / End date): an End date must be after the nearest Start date above it; days up to the Start date blocked in its popup, a typed one an error (`dateAfterStart`), re-checked when the Start date changes; a filled calendar shows its error when left | User request (internship form), approach chosen by the user | 9 December 2026 |
 | Branch `harsha` | Date range: a Start date (and an End date without one) is today or later ("Choose today or a later date.", `dateNotPast`); the blocked days grey without strike-through, with the not-allowed cursor and "Not available" (`dateUnavailable`) on hover; date helpers and the Date range rules in `form-variations-dates.js` (unit tested) | User request | 9 December 2026 |
 | Branch `harsha` | Figma tablet (Form 11976-12374) and mobile (11976-14632): sides 40 / 20px, Back 37px from the top, heading 190 / 162px below the top, rows and the consent, rich text and heading gaps 24px, 58 / 51px before Send, 185 / 87px below it; the title 32px on tablet; the description 14 / 20, 16 / 22, 20 / 28px; the rich text 14 / 20px, 0.6px; the counter 10 / 12px on the left; draft `drafts/form-variations-request.html` | Figma Form 7809-30126 / 11976-12374 / 11976-14632, user request; KB-D-113 (Proposed) | 9 December 2026 |
+| Branch `harsha` | The submission carries the form's title: the Submit action receives `{ formTitle, data }` and integrations `detail.formTitle` (the Form Title / Heading as text), so the receiver can tell which form was sent | User request (internship form on a test endpoint) | 9 December 2026 |
