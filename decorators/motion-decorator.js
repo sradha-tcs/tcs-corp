@@ -29,7 +29,7 @@ import { isEditing, prefersReducedMotion } from '../utils/environment.js';
 /** the foreground that moves (else the block itself); repeated items start one after another */
 const CONTENT_TARGETS = {
   // the content; with the Article and case study variation its Page Header layout
-  hero: { targets: ':scope > :is(.hero-content, .page-header)' },
+  hero: { targets: ':scope > :is(.hero-content, .hero-article)' },
   'conversation-canvas': { targets: ':scope > .conversation-canvas-content' },
   list: { targets: ':scope > :is(.list-header, .list-feature, .list-empty), .list-item', stagger: true },
   cards: { targets: ':scope > :is(.list-header, .list-feature, .list-empty), .list-item', stagger: true },

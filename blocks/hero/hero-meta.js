@@ -1,10 +1,8 @@
 /*
- * Hero meta values (Hero Variation Article and case study): the Content type, Published date and
- * Reading time authored on the hero are the fallback of the page metadata (the metadata sheet's
- * content-type, publish-date and reading-time columns) in the Page Header meta row: a metadata
- * value always wins, an authored value is used only where the metadata has none (e.g. the author
- * view, where the sheet doesn't apply, or a page without a value in the sheet). The Listen button
- * comes from the sheet's audio-file-path only, as in the Page Header. Pure (no DOM):
+ * Hero meta values: the authored Content type, Published date and Reading time fields, read from
+ * the hero's content cell. Article and case study shows them in its meta row while Block metadata
+ * is off (with it on, the page's metadata sheet is used instead, hero.js); Minimal text uses the
+ * authored Content type when the page's metadata has none. Pure (no DOM):
  * test/hero/hero-meta.test.mjs.
  */
 
@@ -50,18 +48,4 @@ export function readAuthoredMeta(parts) {
     if (value) meta[key] = value;
   });
   return meta;
-}
-
-/**
- * The page metadata with the authored meta values where it has none (a metadata value wins).
- * @param {Object} metadata getPageMetadata()
- * @param {Object} authored readAuthoredMeta()
- * @returns {Object} a copy of the metadata
- */
-export function mergeMeta(metadata, authored) {
-  const merged = { ...metadata };
-  Object.values(META_PROPS).forEach((key) => {
-    if (!String(merged[key] || '').trim() && authored[key]) merged[key] = authored[key];
-  });
-  return merged;
 }

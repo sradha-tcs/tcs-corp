@@ -261,7 +261,7 @@
       "category": "content",
       "status": "Active",
       "purpose": "The title area of a page from its metadata (title, description, tags, author, dates)",
-      "variations": "Layouts by page type; also the Hero variation Article and case study (renderPageHeader)",
+      "variations": "Layouts by page type",
       "handover": "6.4 Page Header Block",
       "screenshotPrefix": [
         "page"
