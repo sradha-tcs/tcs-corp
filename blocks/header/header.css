@@ -200,11 +200,22 @@ header .nav-canvas {
   justify-content: flex-end;
   box-sizing: border-box;
 
-  /* the header Canvas row rests on the bottom of the opening section, but never below the bottom
-     of the window (a hero taller than the window, on every page and template, Home too): the
-     visitor sees the bar from the start, and it floats as soon as the page scrolls */
-  height: min(var(--conversation-canvas-first-section-bottom, 100dvh), 100dvh);
+  /* the header Canvas row rests where it floats, at the bottom of the first screen, so it floats as
+     the page scrolls without moving; below the opening section's content when that reaches lower
+     (it comes into view after it): canvas-controller.js restOf, never over the hero's content */
+  height: var(--conversation-canvas-first-section-bottom, 100dvh);
   pointer-events: none;
+}
+
+/* resting at the bottom of the window (canvas-controller.js restOf): pinned to the window, as the
+   floating row, so it doesn't move with the page before it floats */
+header[data-canvas-at-window] .nav-canvas {
+  position: fixed;
+}
+
+/* the gap the row keeps below the opening section's content (read by canvas-controller.js) */
+header .nav-canvas .conversation-canvas-search-slot {
+  scroll-margin-top: var(--section-header-content-gap);
 }
 
 header[data-canvas-opener-pending] .nav-canvas {

@@ -9,10 +9,11 @@
  *   while its row is on screen at or above the floating position (the dock line); nothing floats.
  * - The header Canvas (hosted by the site header, inHeader) belongs to the bottom of the first
  *   screen: its row sits at the dock line at the top of the page and is docked only there; as soon
- *   as scrolling carries it above the line it floats, so it stays at the bottom of the window.
- *   Over a hero shorter than the window its row rests on the bottom of the hero, above the line:
- *   it is docked there at the top of the page and floats as soon as the page scrolls (the
- *   controller glides it down to the bottom of the window).
+ *   as scrolling carries it above the line it floats, so it stays at the bottom of the window
+ *   without moving. Where the opening section's content reaches lower, the controller places the
+ *   row below it (canvas-controller.js restOf): it comes up to the line as the page scrolls and
+ *   floats from there. A row placed above the line (onShortHero, not placed so by the controller)
+ *   is docked at the top of the page and floats as soon as the page scrolls.
  * - Otherwise one Canvas floats (the owner): the Primary (sticky) Canvas if there is one, else the
  *   last target (DOM order) scrolled past the dock line that may float. After each section Canvas
  *   the floating row is that Canvas's, so it shows the section's variation; scrolling up hands it

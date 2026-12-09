@@ -929,14 +929,18 @@ html:has(.conversation-canvas-owner) {
   scroll-padding-bottom: var(--conversation-canvas-obscured, 0);
 }
 
+/* centred with its margins, not a transform: the hand-over glide and the fade-in animate the
+   transform (canvas-controller.js handOver), so a row that starts or stops floating while one runs
+   can't be pushed sideways by half its width (a flash from the side) */
 .conversation-canvas .conversation-canvas-search.conversation-canvas-floating {
   position: fixed;
+  right: 0;
   bottom: var(--conversation-canvas-float-offset);
-  left: 50%;
+  left: 0;
   z-index: var(--conversation-canvas-z-floating);
-  width: auto;
+  width: fit-content;
   max-width: calc(100vw - 2 * var(--conversation-canvas-gutter));
-  transform: translateX(-50%);
+  margin-inline: auto;
   translate: 0 calc(-1 * var(--conversation-canvas-lift, 0rem));
   animation: conversation-canvas-float-in 0.3s ease-out;
 }
@@ -961,12 +965,12 @@ html:has(.conversation-canvas-owner) {
 @keyframes conversation-canvas-float-in {
   from {
     opacity: 0;
-    transform: translate(-50%, var(--space-400));
+    transform: translateY(var(--space-400));
   }
 
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: none;
   }
 }
 
