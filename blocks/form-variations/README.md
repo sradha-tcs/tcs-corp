@@ -198,7 +198,7 @@ B = Dropdown Name / ID
 C = Dropdown Label
 D = Field Width
 E = Mandatory Field (*)
-F = Options
+F = Options (comma separated)
 G = Show only if dropdown value equals
 ```
 
@@ -215,7 +215,7 @@ Annotations:
 A = Field type
 B = Field Name / ID
 C = Field Label
-D = Dropdown Options
+D = Dropdown Options (comma separated)
 E = Field Width
 F = Mandatory Field (*)
 G = Show only if dropdown value equals
@@ -288,8 +288,8 @@ Annotations:
 A = Field type
 B = Show when dropdown value equals
 C = Contact Name
-D = Emails
-E = Phones
+D = Emails (comma separated)
+E = Phones (comma separated)
 F = Email Icon Asset (Optional)
 G = Phone Icon Asset (Optional)
 H = Field Width
@@ -526,7 +526,7 @@ Stored on a new component (definition template): `classes` = `"field-select"`.
 | Dropdown Label | `label` | text | Yes | — | — | — | Region |
 | Field Width | `fieldWidth` | select | No | `full-width` | Full width (100%) (`full-width`), Half width (50%) (`half-width`) | — | — |
 | Mandatory Field (*) | `required` | boolean | No | `false` | on / off | — | true |
-| Options | `options` | text | No | — | — | — | Asia Pacific, Europe, India, North America |
+| Options (comma separated) | `options` | text | No | — | — | The choices, separated by commas (,), e.g. 10th, 12th, Graduation, Post Graduation. Each choice is shown and sent as typed; a choice can't contain a comma. | Asia Pacific, Europe, India, North America |
 | Show only if dropdown value equals | `dependsOn` | text | No | — | — | — | — |
 
 ### Combined Input Field (`field-combined`)
@@ -542,7 +542,7 @@ Stored on a new component (definition template): `classes` = `"field-combined"`.
 | Field type | `classes` | text | No | `field-combined` | — | Read only. | — |
 | Field Name / ID | `fieldName` | text | Yes | — | — | — | — |
 | Field Label | `label` | text | Yes | — | — | — | — |
-| Dropdown Options | `options` | text | No | — | — | The units, separated by commas (e.g. CGPA, Percentage). Empty: CGPA and Percentage. | — |
+| Dropdown Options (comma separated) | `options` | text | No | — | — | The units, separated by commas (,), e.g. CGPA, Percentage. Empty: CGPA and Percentage. | — |
 | Field Width | `fieldWidth` | select | No | `full-width` | Full width (100%) (`full-width`), Half width (50%) (`half-width`) | — | — |
 | Mandatory Field (*) | `required` | boolean | No | `false` | on / off | — | — |
 | Show only if dropdown value equals | `dependsOn` | text | No | — | — | — | — |
@@ -611,8 +611,8 @@ Stored on a new component (definition template): `classes` = `"contact-card"`.
 | Field type | `classes` | text | No | `contact-card` | — | Read only. | — |
 | Show when dropdown value equals | `region` | text | No | — | — | — | India |
 | Contact Name | `contactName` | text | Yes | — | — | — | India media relations |
-| Emails | `emails` | text | No | — | — | — | media.india@example.com, press.india@example.com |
-| Phones | `phones` | text | No | — | — | — | +91 00 0000 0000 |
+| Emails (comma separated) | `emails` | text | No | — | — | One or more e-mail addresses, separated by commas (,), e.g. india@tcs.com, support@tcs.com. | media.india@example.com, press.india@example.com |
+| Phones (comma separated) | `phones` | text | No | — | — | One or more phone numbers, separated by commas (,), e.g. +91 22 6778 9999, +91 22 6778 9000. | +91 00 0000 0000 |
 | Email Icon Asset (Optional) | `emailIcon` | aem-content | No | — | — | — | — |
 | Phone Icon Asset (Optional) | `phoneIcon` | aem-content | No | — | — | — | — |
 | Field Width | `fieldWidth` | select | No | `full-width` | Full width (100%) (`full-width`), Half width (50%) (`half-width`) | — | — |
@@ -1288,3 +1288,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `harsha` | Date range: a Start date (and an End date without one) is today or later ("Choose today or a later date.", `dateNotPast`); the blocked days grey without strike-through, with the not-allowed cursor and "Not available" (`dateUnavailable`) on hover; date helpers and the Date range rules in `form-variations-dates.js` (unit tested) | User request | 9 December 2026 |
 | Branch `harsha` | Figma tablet (Form 11976-12374) and mobile (11976-14632): sides 40 / 20px, Back 37px from the top, heading 190 / 162px below the top, rows and the consent, rich text and heading gaps 24px, 58 / 51px before Send, 185 / 87px below it; the title 32px on tablet; the description 14 / 20, 16 / 22, 20 / 28px; the rich text 14 / 20px, 0.6px; the counter 10 / 12px on the left; draft `drafts/form-variations-request.html` | Figma Form 7809-30126 / 11976-12374 / 11976-14632, user request; KB-D-113 (Proposed) | 9 December 2026 |
 | Branch `harsha` | The submission carries the form's title: the Submit action receives `{ formTitle, data }` and integrations `detail.formTitle` (the Form Title / Heading as text), so the receiver can tell which form was sent | User request (internship form on a test endpoint) | 9 December 2026 |
+| Branch `harsha` | Authoring hints: Options, Dropdown Options, Emails and Phones labelled "(comma separated)" with a description and an example in the dialog (values are split at commas) | User request (Dropdown / Select Field dialog) | 9 December 2026 |

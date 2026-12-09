@@ -641,7 +641,7 @@
           ]
         },
         { "component": "boolean", "valueType": "boolean", "name": "required", "label": "Mandatory Field (*)", "value": false },
-        { "component": "text", "valueType": "string", "name": "options", "label": "Options" },
+        { "component": "text", "valueType": "string", "name": "options", "label": "Options (comma separated)", "description": "The choices, separated by commas (,), e.g. 10th, 12th, Graduation, Post Graduation. Each choice is shown and sent as typed; a choice can't contain a comma." },
         { "component": "text", "valueType": "string", "name": "dependsOn", "label": "Show only if dropdown value equals" }
       ]
     },
@@ -651,7 +651,7 @@
         { "component": "text", "valueType": "string", "name": "classes", "label": "Field type", "value": "field-combined", "readOnly": true },
         { "component": "text", "valueType": "string", "name": "fieldName", "label": "Field Name / ID", "required": true },
         { "component": "text", "valueType": "string", "name": "label", "label": "Field Label", "required": true },
-        { "component": "text", "valueType": "string", "name": "options", "label": "Dropdown Options", "description": "The units, separated by commas (e.g. CGPA, Percentage). Empty: CGPA and Percentage." },
+        { "component": "text", "valueType": "string", "name": "options", "label": "Dropdown Options (comma separated)", "description": "The units, separated by commas (,), e.g. CGPA, Percentage. Empty: CGPA and Percentage." },
         {
           "component": "select",
           "valueType": "string",
@@ -736,8 +736,8 @@
         { "component": "text", "valueType": "string", "name": "classes", "label": "Field type", "value": "contact-card", "readOnly": true },
         { "component": "text", "valueType": "string", "name": "region", "label": "Show when dropdown value equals", "required": false },
         { "component": "text", "valueType": "string", "name": "contactName", "label": "Contact Name", "required": true },
-        { "component": "text", "valueType": "string", "name": "emails", "label": "Emails" },
-        { "component": "text", "valueType": "string", "name": "phones", "label": "Phones" },
+        { "component": "text", "valueType": "string", "name": "emails", "label": "Emails (comma separated)", "description": "One or more e-mail addresses, separated by commas (,), e.g. india@tcs.com, support@tcs.com." },
+        { "component": "text", "valueType": "string", "name": "phones", "label": "Phones (comma separated)", "description": "One or more phone numbers, separated by commas (,), e.g. +91 22 6778 9999, +91 22 6778 9000." },
         { "component": "aem-content", "name": "emailIcon", "label": "Email Icon Asset (Optional)" },
         { "component": "aem-content", "name": "phoneIcon", "label": "Phone Icon Asset (Optional)" },
         {

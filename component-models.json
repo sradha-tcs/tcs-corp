@@ -12107,7 +12107,8 @@
         "component": "text",
         "valueType": "string",
         "name": "options",
-        "label": "Options"
+        "label": "Options (comma separated)",
+        "description": "The choices, separated by commas (,), e.g. 10th, 12th, Graduation, Post Graduation. Each choice is shown and sent as typed; a choice can't contain a comma."
       },
       {
         "component": "text",
@@ -12146,8 +12147,8 @@
         "component": "text",
         "valueType": "string",
         "name": "options",
-        "label": "Dropdown Options",
-        "description": "The units, separated by commas (e.g. CGPA, Percentage). Empty: CGPA and Percentage."
+        "label": "Dropdown Options (comma separated)",
+        "description": "The units, separated by commas (,), e.g. CGPA, Percentage. Empty: CGPA and Percentage."
       },
       {
         "component": "select",
@@ -12381,13 +12382,15 @@
         "component": "text",
         "valueType": "string",
         "name": "emails",
-        "label": "Emails"
+        "label": "Emails (comma separated)",
+        "description": "One or more e-mail addresses, separated by commas (,), e.g. india@tcs.com, support@tcs.com."
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "phones",
-        "label": "Phones"
+        "label": "Phones (comma separated)",
+        "description": "One or more phone numbers, separated by commas (,), e.g. +91 22 6778 9999, +91 22 6778 9000."
       },
       {
         "component": "aem-content",
