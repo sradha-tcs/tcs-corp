@@ -53,10 +53,6 @@ let suppressed = false;
 // the entry whose row in place holds focus (see focusin below)
 let focusedEntry = null;
 let firstSectionBottom = null;
-// the opening section holding room below its content for the header Canvas row, and its minimum
-// height for it (px)
-let roomSection = null;
-let openerRoom = 0;
 // the page loads in steps (sections, images, header, footer): measure once a step has settled
 const RESIZE_SETTLE = 100;
 let settleTimer = 0;
@@ -125,94 +121,22 @@ function openingSection() {
     .find((section) => !section.hidden && !showsNothing(section, editing)) || null;
 }
 
-// what counts as a section's content (its text, links, controls and media); background media
-// (covering at least COVERS of the section) and hidden blocks don't
-const CONTENT = 'h1, h2, h3, h4, h5, h6, p, li, a, button, input, img, video, iframe, blockquote, table';
-
 /**
- * The bottom of a section's content (document px), null without any.
- * @param {Element} section
- * @returns {number | null}
- */
-function contentBottom(section) {
-  const box = section.getBoundingClientRect();
-  const area = box.width * box.height;
-  let bottom = -Infinity;
-  section.querySelectorAll(CONTENT).forEach((element) => {
-    if (element.closest('.hideblock, .section-background, .conversation-canvas')) return;
-    const r = element.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    if (element.matches('img, video, iframe') && r.width * r.height >= area * COVERS) return;
-    bottom = Math.max(bottom, r.bottom);
-  });
-  return Number.isFinite(bottom) ? bottom + window.scrollY : null;
-}
-
-/**
- * The bottom of a section without the room made for the header Canvas row (document px): its
- * box, or, while it holds that room (a minimum height), its children and bottom padding.
- * @param {Element} section
- * @returns {number}
- */
-function naturalBottom(section) {
-  const box = section.getBoundingClientRect();
-  if (section !== roomSection) return box.bottom + window.scrollY;
-  const style = getComputedStyle(section);
-  const children = [...section.children].filter((child) => child.getClientRects().length);
-  const bottoms = children.map((child) => child.getBoundingClientRect().bottom);
-  const last = Math.max(box.top + (parseFloat(style.paddingTop) || 0), ...bottoms);
-  return last + (parseFloat(style.paddingBottom) || 0) + (parseFloat(style.borderBottomWidth) || 0)
-    + window.scrollY;
-}
-
-/**
- * Where the header Canvas row rests at the top of the page (`rest`: document px of its bottom,
- * the space below it included), never over the opening section's content:
- * - the bottom of the opening section, or '' for the bottom of the window (blocks/header/header.css
- *   falls back to it) when the section is too short for the row to sit below the fixed header bar;
- * - where that would cover the section's content (e.g. a Page Header, which ends at its CTA):
- *   below the content, the header-to-content gap apart (`after`), the section at least that tall
- *   (`room`: its minimum height, 0 when it is already), so the row stays in it.
+ * Where the header Canvas row rests at the top of the page: the bottom of the opening section
+ * (document px), or '' for the bottom of the window (blocks/header/header.css falls back to it)
+ * when the opening section is too short for the row to sit below the fixed header bar.
  * @param {Element | null} opener the opening section (loaded)
  * @param {Object | undefined} row the header Canvas entry
- * @returns {{ rest: string, after: boolean, room: number }}
+ * @returns {string}
  */
 function restOf(opener, row) {
-  const none = { rest: '', after: false, room: 0 };
-  if (!opener || !row) return none;
-  const { scrollY } = window;
-  const bottom = Math.round(naturalBottom(opener));
+  if (!opener || !row) return '';
+  const bottom = Math.round(opener.getBoundingClientRect().bottom + window.scrollY);
   // the row and the space below it, then the fixed header bar (its bottom at the top of the page)
-  const slotStyle = getComputedStyle(row.slot);
-  const below = parseFloat(slotStyle.scrollMarginBottom) || 0;
-  const gap = parseFloat(slotStyle.scrollMarginTop) || 0;
+  const below = parseFloat(getComputedStyle(row.slot).scrollMarginBottom) || 0;
   const room = row.row.offsetHeight + below;
   const bar = document.querySelector('header .nav-wrapper')?.getBoundingClientRect().bottom || 0;
-  const onSection = bottom - room >= bar + REST_GAP;
-  // the row's top where it would rest: on the section's bottom, else on the window's
-  const top = (onSection ? bottom : window.innerHeight + scrollY) - room;
-  const content = contentBottom(opener);
-  if (content !== null && top < content + gap) {
-    const rest = Math.round(content + gap + room);
-    const sectionTop = opener.getBoundingClientRect().top + scrollY;
-    return { rest: `${rest}px`, after: true, room: rest > bottom ? Math.round(rest - sectionTop) : 0 };
-  }
-  return onSection ? { ...none, rest: `${bottom}px` } : none;
-}
-
-/** the opening section's minimum height for the header Canvas row (blocks/header/header.css) */
-function makeRoom(section, room) {
-  if (roomSection && (roomSection !== section || !room)) {
-    roomSection.removeAttribute('data-canvas-room');
-    roomSection.style.removeProperty('--conversation-canvas-opener-room');
-    roomSection = null;
-    openerRoom = 0;
-  }
-  if (!section || !room || (section === roomSection && room === openerRoom)) return;
-  section.dataset.canvasRoom = '';
-  section.style.setProperty('--conversation-canvas-opener-room', `${room}px`);
-  roomSection = section;
-  openerRoom = room;
+  return bottom - room >= bar + REST_GAP ? `${bottom}px` : '';
 }
 
 /**
@@ -295,15 +219,12 @@ function measure() {
   const header = document.querySelector('header');
   const pending = !!opener && opener.dataset.sectionStatus !== 'loaded';
   header?.toggleAttribute('data-canvas-opener-pending', pending);
-  if (!pending) {
-    const { rest, after, room } = restOf(opener, live.find((e) => !e.primary && e.block.closest('header')));
-    header?.toggleAttribute('data-canvas-after-content', after);
-    makeRoom(after ? opener : null, room);
-    if (rest !== firstSectionBottom) {
-      firstSectionBottom = rest;
-      // used only by the header Canvas (blocks/header/header.css): set on the header
-      setRoot('--conversation-canvas-first-section-bottom', rest, header || document.documentElement);
-    }
+  const rest = pending ? firstSectionBottom
+    : restOf(opener, live.find((e) => !e.primary && e.block.closest('header')));
+  if (rest !== firstSectionBottom) {
+    firstSectionBottom = rest;
+    // used only by the header Canvas (blocks/header/header.css): set on the header
+    setRoot('--conversation-canvas-first-section-bottom', rest, header || document.documentElement);
   }
   const canvases = live.map((e, i) => {
     if (e.primary) {

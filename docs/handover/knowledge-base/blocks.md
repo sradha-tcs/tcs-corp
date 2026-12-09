@@ -85,7 +85,7 @@ One line per block folder; the field tables, variations and guidance are in each
 | [Table](../../../blocks/table/README.md) (`table`) | Container | Active | A data table of rows with 1 to 5 columns |
 | [Table List](../../../blocks/table-list/README.md) (`table-list`) | Container | Active | A numbered list of linked items (industries, services) |
 | [Tabs](../../../blocks/tabs/README.md) (`tabs`) | Container (section) and block | Active | Tabs Container section (Tab items and content) and the Tabs block (tabs of fragments, `tabs-block`) |
-| [Header](../../../blocks/header/README.md) (`header`) | Structural | Active | The site header (loaded into `<header>` in the lazy phase, loads the nav page) and, on the nav page, the TCS and TATA logos with the tablet / mobile menu; the former TCS Header block merged into it (KB-D-112) |
+| [Header](../../../blocks/header/README.md) (`header`) | Structural | Active | The site header (loaded into `<header>` in the lazy phase, loads the nav page) and, on the nav page, the TCS and TATA logos with the tablet / mobile menu; the former TCS Header block merged into it (KB-D-113) |
 | [Teaser](../../../blocks/teaser/README.md) (`teaser`) | Container | Active | Title, text, image and links in one of four layouts |
 | [Testimonial](../../../blocks/testimonial/README.md) (`testimonial`) | Container | Active | A client testimonial with author, image and stats |
 | [Video](../../../blocks/video/README.md) (`video`) | Independent | Active | A DAM, YouTube or Vimeo video inline or in a pop-up, with poster and captions |
@@ -192,7 +192,7 @@ The audits assessed every pair of similar blocks and retained both only where th
 | Tabs Container / Tabs block | Retain both | The block shows fragments; the container holds authored content |
 | Embed / Video | Retain | Third-party embeds vs DAM / provider video with poster and captions |
 | Table / Table List | Not redundant | Data table vs linked list |
-| Header / TCS Header | Merged (KB-D-112) | One Header block: the site header and, on the nav page, the logos and the menu |
+| Header / TCS Header | Merged (KB-D-113) | One Header block: the site header and, on the nav page, the logos and the menu |
 | Columns / Columns Container | Columns hidden (compatibility-only) | Default content only, no Additional tab; the container lays out blocks |
 | Button (basic) / Button block | Button (basic) hidden (compatibility-only) | Built-in Button delivers only link, text, title and Primary / Secondary |
 

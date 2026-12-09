@@ -224,25 +224,6 @@ header .nav-canvas {
   pointer-events: none;
 }
 
-/* below the opening section's content (canvas-controller.js, where it would cover the content, e.g.
-   a Page Header): the row rests there, also below the window (it comes into view with the hero) */
-header[data-canvas-after-content] .nav-canvas {
-  height: var(--conversation-canvas-first-section-bottom);
-}
-
-/* the gap the row keeps below the opening section's content (read by canvas-controller.js) */
-header .nav-canvas .conversation-canvas-search-slot {
-  scroll-margin-top: var(--section-header-content-gap);
-}
-
-/* the room the opening section makes for the header Canvas row below its content: at least as
-   tall as the row's resting place (canvas-controller.js), so the row stays inside the hero; a
-   minimum height moves none of the section's content or margins */
-main > .section[data-canvas-room] {
-  box-sizing: border-box;
-  min-height: var(--conversation-canvas-opener-room);
-}
-
 header[data-canvas-opener-pending] .nav-canvas {
   /* not shown until its place is known: the page's opening section (the first one that shows
      something, canvas-controller.js) has loaded */

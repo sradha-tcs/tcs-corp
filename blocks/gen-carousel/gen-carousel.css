@@ -196,9 +196,9 @@
 }
 
 /*
- * Arrow navigation style 01 / 05 Counter with Arrows (arrows-counter): a dark navy bar below the
- * slides (the navy of the Columns Container), the slide counter on the left, long-tail arrows in
- * white outline circles on the right; at the first / last slide the arrow is disabled
+ * Arrow navigation style 01 / 05 Counter with Arrows (arrows-counter): a bar along the bottom
+ * inside the slides (see-through over the dark slide; the base rule's navy is replaced below),
+ * the slide counter on the left, long-tail arrows in white outline circles on the right; at the first / last slide the arrow is disabled
  * (aria-disabled) and faded. With autoplay the pause / play button sits before the counter.
  * Hover and disabled states in :where() keep one specificity for the bar's buttons (the disabled
  * rule comes last, so it also wins on hover).
@@ -210,6 +210,41 @@
   padding: var(--space-300) var(--space-400);
   background-color: var(--color-bg-brand-hover);
   color: var(--color-text-on-neutral);
+}
+
+/*
+ * The bar sits inside the slides, along their bottom: the stage (slides and bar) is the
+ * positioning container, the bar is see-through over the dark slide (no navy, no margin), so
+ * slide and controls are one block with no white gap
+ */
+.gen-carousel.arrows-counter {
+  /* the bar's height: the 52px arrow buttons and the bar's padding (larger from 641px) */
+  --gen-carousel-counter-bar: calc(3.25rem + 2 * var(--space-300));
+}
+
+.gen-carousel.arrows-counter .gen-carousel-stage {
+  position: relative;
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls.gen-carousel-controls-counter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  margin: 0;
+  background-color: transparent;
+}
+
+/*
+ * the slide's block reaches the bottom of the slide (square bottom corners, no bottom margin) and
+ * keeps room for the bar at its bottom, so its content (CTA, links) sits above the counter
+ */
+.gen-carousel.arrows-counter .gen-carousel-slide > * > .block {
+  margin-bottom: 0;
+  padding-bottom: calc(var(--gen-carousel-counter-bar) + var(--space-400));
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .gen-carousel .gen-carousel-counter {
@@ -341,6 +376,10 @@
     padding: var(--space-400) var(--space-800);
   }
 
+  .gen-carousel.arrows-counter {
+    --gen-carousel-counter-bar: calc(3.25rem + 2 * var(--space-400));
+  }
+
   .gen-carousel .gen-carousel-arrows-outside {
     padding: 0;
   }
@@ -387,6 +426,11 @@
     height: var(--gen-carousel-stage-height);
     padding-bottom: var(--space-600);
     box-sizing: border-box;
+  }
+
+  /* Counter with Arrows: the bar is inside the slides, so the pinned stage ends with them */
+  .gen-carousel.arrows-counter.gen-carousel-scroll-driven .gen-carousel-stage {
+    padding-bottom: 0;
   }
 
   /* the slides fill the stage above the controls; the scroll moves them, not a swipe */

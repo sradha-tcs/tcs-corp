@@ -376,7 +376,7 @@
         "conversation-canvas",
         "fragment"
       ],
-      "replaces": "blocks/tcs-header (the TCS Header block, merged into Header: KB-D-112; components authored as TCS Header are read as Header)"
+      "replaces": "blocks/tcs-header (the TCS Header block, merged into Header: KB-D-113; components authored as TCS Header are read as Header)"
     },
     "teaser": {
       "name": "Teaser",

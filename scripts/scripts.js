@@ -333,7 +333,7 @@ export function decorateSectionsWithOptions(container) {
 
 /**
  * Blocks authored under a former name, read as the block that replaced them: components added as
- * "TCS Header" (class tcs-header) before the Header block took over its fields (KB-D-112) are
+ * "TCS Header" (class tcs-header) before the Header block took over its fields (KB-D-113) are
  * Header blocks; their dialog keeps working with the tcs-header model of
  * blocks/header/_header.json.
  * Runs before the blocks are decorated (their first class is the block name), also on fragments
