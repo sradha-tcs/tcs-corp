@@ -498,8 +498,6 @@ function buildSearchForm(config, id) {
   input.id = `${id}-q`;
   input.autocomplete = 'off';
   input.placeholder = firstPlaceholder;
-  // the longest question (also checked on submit); the message below says when it is reached
-  input.maxLength = MAX_PROMPT_LENGTH;
 
   const label = hideVisually(document.createElement('label'));
   label.htmlFor = input.id;
@@ -601,41 +599,12 @@ function buildSearchForm(config, id) {
     onClick: () => document.dispatchEvent(new CustomEvent('conversation-canvas:stop')),
   }) : null;
 
-  // what is wrong with a question, next to the bar, linked to the field and announced (always on
-  // the page, empty until there is something to say): nothing typed yet (for a moment), or the
-  // longest question reached (while it is)
-  const message = document.createElement('p');
-  message.className = 'conversation-canvas-search-message';
-  message.id = `${id}-message`;
-  message.setAttribute('aria-live', 'polite');
-  input.setAttribute('aria-describedby', message.id);
-  const tooLong = t('canvasPromptTooLong', 'Questions can be up to {max} characters.', {
-    max: MAX_PROMPT_LENGTH.toLocaleString(document.documentElement.lang || undefined),
-  });
-  let messageTimer = 0;
-  const showMessage = (text, keep = false) => {
-    clearTimeout(messageTimer);
-    message.textContent = text;
-    if (text) input.setAttribute('aria-invalid', 'true');
-    else input.removeAttribute('aria-invalid');
-    if (text && !keep) messageTimer = setTimeout(() => showMessage(''), 3000);
-  };
-
   const updateSearchState = () => {
     // active (blue, enabled) once something is typed; in the field but empty it stays light grey
     const value = input.value.trim();
     form.classList.toggle('has-value', value.length > 0);
     submit.disabled = !value || value.length > MAX_PROMPT_LENGTH || form.classList.contains('is-busy');
-    if (input.value.length >= MAX_PROMPT_LENGTH) {
-      if (message.textContent !== tooLong) showMessage(tooLong, true);
-    } else if (message.textContent === tooLong || (value && message.textContent)) showMessage('');
   };
-  // Enter with nothing typed (the disabled submit button doesn't submit): say what is missing
-  input.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' || e.isComposing || input.value.trim()) return;
-    e.preventDefault();
-    showMessage(t('canvasPromptEmpty', 'Type a question first.'));
-  });
 
   // busy (the answers page only): an answer is pending; the visitor can type the next question,
   // Stop replaces Submit (also for a bar built while one is pending: <html data-canvas-busy>)
@@ -748,7 +717,7 @@ function buildSearchForm(config, id) {
     window.location.href = url.href;
   });
 
-  form.append(label, input, audio, submit, status, message);
+  form.append(label, input, audio, submit, status);
   if (document.documentElement.hasAttribute('data-canvas-busy')) setBusy(true);
 
   form.setSearchValue = (val) => {

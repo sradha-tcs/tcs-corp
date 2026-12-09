@@ -5,8 +5,7 @@
  *
  * Connecting an AI model needs no change here: a page integration listens to the
  * `conversation-canvas:answer` event and calls `event.detail.respondWith(promise)` with the
- * model's answer ({ answer: Markdown, keywords?: string[], refinements?: string[], source?: string,
- * type?: string }); it gets the
+ * model's answer ({ answer: Markdown, keywords?: string[], refinements?: string[] }); it gets the
  * conversation (`detail.messages`, user / assistant, the question last) and an AbortSignal
  * (`detail.signal`, Stop). Without one, the dummy model answers. See scripts/canvas/README.md.
  */
@@ -42,8 +41,7 @@ const pause = (ms, signal) => new Promise((resolve, reject) => {
 /**
  * Asks the model: a connected integration (conversation-canvas:answer) answers, else the dummy.
  * @param {{ messages: Object[], feedback?: string, signal?: AbortSignal }} request
- * @returns {Promise<{ answer: string, keywords: string[], refinements: string[], topic?: string,
- *   source?: string, type?: string }>}
+ * @returns {Promise<{ answer: string, keywords: string[], refinements: string[], topic?: string }>}
  */
 export async function askModel({ messages, feedback = '', signal }) {
   let response = null;
@@ -60,12 +58,7 @@ export async function askModel({ messages, feedback = '', signal }) {
     const result = await response;
     if (signal?.aborted) throw new DOMException('stopped', 'AbortError');
     return {
-      answer: String(result?.answer || ''),
-      keywords: result?.keywords || [],
-      refinements: result?.refinements || [],
-      // the model's own source and kind of answer, when it says (shown with the answer)
-      source: String(result?.source || ''),
-      type: String(result?.type || ''),
+      answer: String(result?.answer || ''), keywords: result?.keywords || [], refinements: result?.refinements || [],
     };
   }
   const [answers] = await Promise.all([loadAnswers(), pause(THINKING_DURATION, signal)]);
