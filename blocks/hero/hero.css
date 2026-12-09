@@ -21,18 +21,27 @@
   --hero-overlay: rgb(255 255 255 / 80%);
 
   /*
-   * mobile first (design Hero Header 4644:82345 and its 640px step): the content in the page
-   * gutter, at most 1000px wide (the title 990px, the description 680px); 40px icon, 22px below
-   * it, 16px below the eyebrow, 10px from the title to the description, 30px above the CTAs
+   * mobile first, the dimensions of the Figma Home Hero Header (home-mobile 3675:14878, home-tablet
+   * 3675:14779, home-desktop 3670:14111): 96px above and below the content, the content in the
+   * page gutter (the user's choice; Figma 32px) and at most 1000px wide; 48px icon, 8px below it,
+   * 24px below the eyebrow, 24px above the CTAs (40px from 641px), CTAs 24px apart; 100px below
+   * the middle-aligned content (200px from 1024px). Not in Figma: 10px from the title to the
+   * description (20px from 641px)
    */
-  --hero-padding-block: var(--space-1600);
-  --hero-icon-size: var(--icon-size-l);
+  --hero-padding-block: var(--space-2400);
+  --hero-icon-size: 3rem; /* design: 48px at every width */
   --hero-icon-rotate-duration: 14s; /* Enable icon animation: one turn (design prototype .emblem) */
-  --hero-gap-icon: 1.375rem; /* design: HeroHeader emblem 22px (mobile) */
-  --hero-gap-eyebrow: var(--space-400);
-  --hero-gap-content: 0.625rem; /* design: HeroHeader title to description 10px (mobile) */
-  --hero-gap-ctas: 1.875rem; /* design: HeroHeader description to CTAs 30px */
+  --hero-gap-icon: var(--space-200);
+  --hero-gap-eyebrow: var(--space-600);
+  --hero-gap-content: 0.625rem; /* title to description 10px (mobile) */
+  --hero-gap-ctas: var(--space-600);
   --hero-cta-gap: var(--space-600);
+
+  /*
+   * the space below the middle-aligned content, so it sits above the centre (Figma "Text"
+   * padding-bottom): 100px, 200px from 1024px; none for Top / Bottom and the short variations
+   */
+  --hero-space-below: 6.25rem;
   --hero-title-max-width: 62.5rem; /* 1000px in every variation but Article and case study */
   --hero-title-color: var(--color-text-default);
 
@@ -256,6 +265,11 @@
   align-items: var(--hero-align);
   width: 100%;
   max-width: var(--hero-content-max-width);
+  padding-bottom: var(--hero-space-below);
+}
+
+.hero:is(.align-top, .align-bottom, .variation-image-strip, .variation-minimal-text) {
+  --hero-space-below: 0rem;
 }
 
 .hero .hero-icon {
@@ -438,7 +452,7 @@ html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
   align-items: center;
   justify-content: var(--hero-align);
   width: 100%;
-  gap: var(--space-200) var(--hero-cta-gap);
+  gap: var(--hero-cta-gap);
   margin-top: var(--hero-gap-ctas);
 }
 
@@ -579,15 +593,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   color: var(--white-1000);
 }
 
-/* tablet (the design's desktop values from 641px): 48px icon, 30 / 22 / 20px gaps */
+/* from 641px (Figma home-tablet and home-desktop): 40px above the CTAs */
 @media (width > 640px) {
   .hero {
-    --hero-padding-block: var(--space-3000);
-    --hero-icon-size: 3rem; /* design: HeroHeader emblem 48px */
-    --hero-gap-icon: 1.875rem; /* design: HeroHeader emblem 30px below */
-    --hero-gap-eyebrow: 1.375rem; /* design: HeroHeader eyebrow 22px below */
     --hero-gap-content: var(--space-500);
-    --hero-cta-gap: var(--space-1000);
+    --hero-gap-ctas: var(--space-1000);
   }
 }
 
@@ -903,10 +913,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   .hero {
     --hero-min-height: 56.25rem;
     --hero-fixed-height: 56.25rem;
-  }
- 
-  .hero:not(.variation-image-strip, .variation-minimal-text, .align-top, .align-bottom) .hero-content {
-    padding-bottom: 12.5rem;
+    --hero-space-below: 12.5rem;
   }
 }
 
