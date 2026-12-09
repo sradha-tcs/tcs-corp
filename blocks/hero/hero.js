@@ -65,9 +65,9 @@ let newTabHint = '';
  * (Services page), drawn and styled by the Hero alone (decorateArticleCaseStudy, hero-article-*
  * classes in hero.css; nothing of blocks/page-header): a meta row (the page's tags, content type |
  * published date | reading time, download / share), the Hero's authored title and
- * description side by side, its CTAs below. The meta row comes from the authored Content type,
- * Published date and Reading time, or, with Block metadata (blockmetadata), from the page's
- * metadata sheet: its tags, content type, date and reading time.
+ * description side by side, its CTAs below. The meta row comes from the page's metadata sheet
+ * (its tags, content type, date and reading time), or, with Block metadata (blockmetadata: the
+ * sheet blocked), from the authored Content type, Published date and Reading time.
  */
 
 // Motion Type, authored before the Additional tab's animations: its values as those animations
@@ -115,7 +115,7 @@ const PROFILE_HERO = 'variation-profile-hero';
 const ARTICLE_CASE_STUDY = 'variation-article-case-study';
 // its element and the class prefix of its parts (hero-article-meta, hero-article-title, ...)
 const ARTICLE = 'hero-article';
-// Block metadata (classes_blockmetadata): the meta row from the page's metadata sheet
+// Block metadata (classes_blockmetadata): the metadata sheet blocked, the authored values used
 const BLOCK_METADATA = 'blockmetadata';
 // Title size (classes_titlesize): a block class title-size-<style>, a type style of
 // styles/styles.css (display-1 ... display-3, heading-1 ... heading-5) with its --<style>-size and
@@ -497,7 +497,7 @@ function articlePart(tagName, part, children = []) {
  * The Article and case study meta row (Figma L3 Header "Container"): the page's tags and the
  * publication line (content type | Published date | reading time, the separators hidden from
  * screen readers) on the left, download and share on the right.
- * @param {Object} meta the values: the page metadata (Block metadata), else the authored ones
+ * @param {Object} meta the values: the page metadata, or the authored ones (Block metadata)
  * @param {Array} tags the page's tags with their labels (resolveTags)
  * @param {Function} t placeholders lookup
  * @returns {Element|null}
@@ -536,9 +536,10 @@ function buildArticleMeta(meta, tags, t) {
  * Hero Variation Article and case study (Figma L3 Header, Services page), drawn by the Hero: a
  * div.hero-article with the meta row, the authored title (h1.hero-article-title, its size from
  * Title size) and description side by side (.hero-article-columns), and the authored CTAs below
- * (.hero-ctas.hero-article-ctas). The meta row: with Block metadata the page's metadata sheet only
- * (tags, content type, date, reading time; a value it doesn't have isn't shown), else the
- * authored Content type, Published date and Reading time only. Download and Share always.
+ * (.hero-ctas.hero-article-ctas). The meta row: by default the page's metadata sheet only (tags,
+ * content type, date, reading time; a value it doesn't have isn't shown); with Block metadata the
+ * sheet is blocked: the authored Content type, Published date and Reading time only. Download and
+ * Share always.
  * @param {Element} block
  * @param {{ content: Element|null, ctas: Element|null }} cells the hero's authored cells
  * @param {Element[]} ctaRows the CTA items
@@ -548,7 +549,8 @@ async function decorateArticleCaseStudy(block, cells, ctaRows, hint) {
   // the authored meta fields leave the content cell either way (they never become description)
   const authored = readAuthoredMeta(takeMetaParts(cells.content));
   const page = getPageMetadata();
-  const fromSheet = block.classList.contains(BLOCK_METADATA);
+  // Block metadata on: the sheet is blocked, the authored values are used
+  const fromSheet = !block.classList.contains(BLOCK_METADATA);
   const meta = fromSheet ? page : {
     title: page.title,
     contentType: authored.contentType,

@@ -14348,7 +14348,7 @@
         "valueType": "boolean",
         "name": "classes_blockmetadata",
         "label": "Block metadata",
-        "description": "On: the meta row (tags, content type, published date, reading time) comes from the page's metadata sheet; a value the sheet doesn't have isn't shown (the sheet doesn't apply in the author view). Off: the Content type, Published date and Reading time entered below.",
+        "description": "Off (default): the meta row (tags, content type, published date, reading time) comes from the page's metadata sheet; a value the sheet doesn't have isn't shown (the sheet doesn't apply in the author view). On: the metadata sheet is blocked; the Content type, Published date and Reading time entered below are used.",
         "value": false,
         "condition": {
           "===": [
@@ -14364,7 +14364,7 @@
         "valueType": "string",
         "name": "content_contentLabel",
         "label": "Content type",
-        "description": "The content type (e.g. Case study, Careers). Article and case study: in the meta row, shown while Block metadata is off. Minimal text: above the title, used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
+        "description": "The content type (e.g. Case study, Careers). Article and case study: in the meta row, shown while Block metadata is on. Minimal text: above the title, used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
         "condition": {
           "or": [
             {
@@ -14378,9 +14378,7 @@
                   ]
                 },
                 {
-                  "!": {
-                    "var": "classes_blockmetadata"
-                  }
+                  "var": "classes_blockmetadata"
                 }
               ]
             },
@@ -14400,7 +14398,7 @@
         "valueType": "date",
         "name": "content_publishDate",
         "label": "Published date",
-        "description": "In the meta row while Block metadata is off.",
+        "description": "In the meta row while Block metadata is on.",
         "condition": {
           "and": [
             {
@@ -14412,9 +14410,7 @@
               ]
             },
             {
-              "!": {
-                "var": "classes_blockmetadata"
-              }
+              "var": "classes_blockmetadata"
             }
           ]
         }
@@ -14424,7 +14420,7 @@
         "valueType": "string",
         "name": "content_readingTime",
         "label": "Reading time (minutes)",
-        "description": "A number of minutes, e.g. 15. In the meta row while Block metadata is off.",
+        "description": "A number of minutes, e.g. 15. In the meta row while Block metadata is on.",
         "condition": {
           "and": [
             {
@@ -14436,9 +14432,7 @@
               ]
             },
             {
-              "!": {
-                "var": "classes_blockmetadata"
-              }
+              "var": "classes_blockmetadata"
             }
           ]
         }
