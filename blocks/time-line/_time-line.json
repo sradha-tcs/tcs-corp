@@ -12,7 +12,8 @@
               "model": "time-line",
               "key-value": true,
               "headingLevel": "h3",
-              "filter": "time-line"
+              "filter": "time-line",
+              "imagePosition": "top"
             }
           }
         }
@@ -86,6 +87,24 @@
             }
           ],
           "description": "The heading level of each milestone title; choose the level after the heading above the timeline."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "imagePosition",
+          "label": "Image position",
+          "value": "top",
+          "description": "Where the image sits in every milestone card: above the year, title and description (Top) or below them (Bottom).",
+          "options": [
+            {
+              "name": "Top",
+              "value": "top"
+            },
+            {
+              "name": "Bottom",
+              "value": "bottom"
+            }
+          ]
         },
         {
           "component": "tab",

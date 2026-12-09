@@ -42,6 +42,7 @@ Annotations:
 A = Start label
 B = End label
 C = Milestone heading level
+D = Image position
 ```
 
 ```text
@@ -89,7 +90,7 @@ The approved screenshots of 9 December 2026: cards 317px wide and 13px apart, al
 
 ## For Content Authors
 
-Add a Time Line to a section, then add one **Time Line Milestone** per step of the story with Add, in chronological order: Year, Title, Description, Image and Image Alt Text. The block's **Start label** and **End label** label the two ends of the line above the strip (for example 1968 and Today); left empty, they show the first and the last milestone's Year. **Milestone heading level** sets the level of every milestone title (H3 by default). A milestone needs at least a year, a title, a description or an image to be shown; one just added shows as a placeholder in the editor until it has one.
+Add a Time Line to a section, then add one **Time Line Milestone** per step of the story with Add, in chronological order: Year, Title, Description, Image and Image Alt Text. The block's **Start label** and **End label** label the two ends of the line above the strip (for example 1968 and Today); left empty, they show the first and the last milestone's Year. **Milestone heading level** sets the level of every milestone title (H3 by default), and **Image position** puts the image of every card at the Top (above the year, title and description, the default) or at the Bottom (below them). A milestone needs at least a year, a title, a description or an image to be shown; one just added shows as a placeholder in the editor until it has one.
 
 ## Authorable Fields
 
@@ -99,7 +100,7 @@ Add a Time Line to a section, then add one **Time Line Milestone** per step of t
 
 Model `time-line`; template name "Time Line" (the block class AEM renders); key-value block (one row per property); children: `time-line-item`.
 
-Stored on a new component (definition template): `headingLevel` = `"h3"`.
+Stored on a new component (definition template): `headingLevel` = `"h3"`, `imagePosition` = `"top"`.
 
 #### Content tab — Time Line
 
@@ -108,6 +109,7 @@ Stored on a new component (definition template): `headingLevel` = `"h3"`.
 | Start label | `startLabel` | text | No | — | — | The left end of the timeline line, e.g. 1968. Leave empty for the first milestone's year. | — |
 | End label | `endLabel` | text | No | — | — | The right end of the timeline line, e.g. Today. Leave empty for the last milestone's year. | — |
 | Milestone heading level | `headingLevel` | select | No | `h3` | H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | The heading level of each milestone title; choose the level after the heading above the timeline. | — |
+| Image position | `imagePosition` | select | No | `top` | Top (`top`), Bottom (`bottom`) | Where the image sits in every milestone card: above the year, title and description (Top) or below them (Bottom). | — |
 
 #### Additional tab — Time Line
 
@@ -148,6 +150,7 @@ Notes:
 - **Image Alt Text** collapses into the Milestone image (AEM delivery rules): it is delivered as the image's alt.
 - The year row is shown when both ends have a label: Start / End label, or two milestones with a Year.
 - Choose the Milestone heading level after the heading above the block so the page's heading hierarchy doesn't skip a level.
+- **Image position** is set once on the Time Line and applies to all its milestones (block class `image-top` or `image-bottom`); a milestone has no position of its own. In both positions the cards are of the same height and the image fills what the text leaves.
 
 ## Screenshot-Based Authoring Steps
 
@@ -177,15 +180,24 @@ Not recorded: no Universal Editor screenshots were taken (Blocked: author access
 
 ## Variations
 
-None: the block has one design. Its options are the Start / End labels and the Milestone heading level.
+None: the block has one design. Its options are the Start / End labels, the Milestone heading level and the Image position.
+
+### Image position Top (default)
+
+The image above the year, title and description of every card; the cards' text ends on one line.
+
+### Image position Bottom
+
+The year, title and description above the image of every card; the images end on one line.
 
 ## Complete Authoring Example
 
-The test page `drafts/time-line.html` holds eight milestones (placeholder images). As delivered by AEM (a key-value row per property, then a row per milestone: the tab cell, year, title, description, image):
+The test page `drafts/time-line.html` holds eight milestones (Image position Top) and a second timeline of four with Image position Bottom (placeholder images). As delivered by AEM (a key-value row per property, then a row per milestone: the tab cell, year, title, description, image):
 
 ```html
 <div class="time-line">
   <div><div>headingLevel</div><div>h3</div></div>
+  <div><div>imagePosition</div><div>top</div></div>
   <div><div></div><div><p>1968</p></div><div><p>An idea takes shape</p></div><div><p>Mr. Fakir Chand Kohli …</p></div><div><picture><img src="…" alt="Portrait of F. C. Kohli"></picture></div></div>
 </div>
 ```
@@ -250,11 +262,11 @@ blocks/time-line/
 | [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `time-line.js`: { itemRows, matchCells, withoutTabCells } |
 | [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `time-line.js`: { uniqueId } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `time-line.js`: { getPlaceholders } |
-| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `time-line.js`: { readProperties, textOf } |
+| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `time-line.js`: { optionOf, readProperties, textOf } |
 
 <!-- END GENERATED: files -->
 
-- `time-line.js` reads the properties (`readProperties`) and the Milestone rows (`itemRows`, 4+ cells; `withoutTabCells` / `matchCells` against `MILESTONE_LAYOUT`: tab, year, title, description, image), builds the year row (`.time-line-header`, its line the scroller's indicator) and the strip (`.time-line-strip` > `.time-line-viewport` > `ol.time-line-list` + the arrows), and hands it to `createScroller` (`decorators/scroller-decorator.js`).
+- `time-line.js` reads the properties (`readProperties`) and the Milestone rows (`itemRows`, 4+ cells; `withoutTabCells` / `matchCells` against `MILESTONE_LAYOUT`: tab, year, title, description, image), adds the Image position class (`image-top` / `image-bottom`, `optionOf` against `IMAGE_POSITIONS`; Top when not set), builds the year row (`.time-line-header`, its line the scroller's indicator) and the strip (`.time-line-strip` > `.time-line-viewport` > `ol.time-line-list` + the arrows), and hands it to `createScroller` (`decorators/scroller-decorator.js`).
 - The progress line's width is `(1 + offset × (count − 1)) / count` from the scroller's `--scroller-thumb-offset` and `--time-line-count` (set on the block): one milestone's share at the start, all of it at the end; 100% when the strip doesn't scroll. No layout is read during decoration.
 - Editor: rows without content render as placeholders (`buildEditorItems`); every rendered element keeps its instrumentation (`moveInstrumentation`, `fromCell`, `buildHeading`, `pictureOf`).
 - Animation: registered in `decorators/motion-decorator.js` (`CONTENT_TARGETS`: the year row and the milestones, one after another).
@@ -274,7 +286,7 @@ A new block requested by the user next to History Timeline (KB-D-110, Proposed):
 
 ## For QA and Support Teams
 
-Check on `drafts/time-line.html` at 1855, 1440, 800 and 390px: the card sizes and image heights; the progress line at the start (one milestone's share) and the end (full); the arrows hidden until the pointer is over the strip (shown with keyboard focus and on touch screens), the previous arrow hidden at the start and the next one at the end; the arrow keys, Home and End on the focused strip; no horizontal page scroll on mobile.
+Check on `drafts/time-line.html` at 1855, 1440, 800 and 390px: the card sizes and image heights; the progress line at the start (one milestone's share) and the end (full); both Image positions (Top: the text ends on one line; Bottom: the images end on one line); the arrows hidden until the pointer is over the strip (shown with keyboard focus and on touch screens), the previous arrow hidden at the start and the next one at the end; the arrow keys, Home and End on the focused strip; no horizontal page scroll on mobile.
 
 ## Troubleshooting
 
@@ -321,3 +333,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 9 December 2026 | One design: the Variation field, the People variation and the Time Line Photo and Time Line Button items removed; Time Line Milestone is the only child |
 | 9 December 2026 | Cards of the same height, the image filling what the text leaves (less text, taller image); the light colours of the approved screenshot |
 | 9 December 2026 | The arrows show on hover of the strip (with keyboard focus, and always on touch screens) |
+| 9 December 2026 | Image position (Top, Bottom) on the Time Line, applied to every milestone card |

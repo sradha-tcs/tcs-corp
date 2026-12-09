@@ -8,7 +8,7 @@ import { createScroller } from '../../decorators/scroller-decorator.js';
 import { itemRows, matchCells, withoutTabCells } from '../../utils/cells.js';
 import { uniqueId } from '../../utils/ids.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
-import { readProperties, textOf } from '../../utils/properties.js';
+import { optionOf, readProperties, textOf } from '../../utils/properties.js';
 
 /*
  * Time Line (blocks/time-line/_time-line.json): a key-value block whose Time Line Milestone items
@@ -26,6 +26,9 @@ import { readProperties, textOf } from '../../utils/properties.js';
  */
 const MILESTONE_LAYOUT = [null, 'year', 'title', 'description', 'image'];
 const MILESTONE_FIELDS = MILESTONE_LAYOUT.filter(Boolean);
+
+/* the Image position of every milestone card (block class image-top / image-bottom) */
+const IMAGE_POSITIONS = ['top', 'bottom'];
 
 /* on the page a Milestone row has 4+ cells (the block's property rows have 2) */
 const isMilestoneRow = (row) => row.children.length >= 4;
@@ -165,6 +168,7 @@ export default async function decorate(block) {
   const years = milestones.map(({ year }) => year).filter(Boolean);
   const { header, line } = buildHeader(props, years);
 
+  block.classList.add(`image-${optionOf(block, props.imageposition, IMAGE_POSITIONS) || 'top'}`);
   // the progress line fills one milestone's share at the start and all of it at the end
   block.style.setProperty('--time-line-count', String(Math.max(milestones.length, 1)));
   block.replaceChildren(...[header, strip].filter(Boolean));

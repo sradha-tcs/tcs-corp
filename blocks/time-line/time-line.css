@@ -154,6 +154,15 @@
   padding: var(--space-400) var(--space-200) 0;
 }
 
+/* Image position Bottom: the year, title and description above the image, in every card */
+.time-line.image-bottom .time-line-media {
+  order: 1;
+}
+
+.time-line.image-bottom .time-line-text {
+  padding: 0 var(--space-200) var(--space-400);
+}
+
 /* the year: Heading 2 semibold */
 .time-line .time-line-year {
   margin: 0;
