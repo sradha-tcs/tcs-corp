@@ -153,6 +153,8 @@ const OPTIONS = {
     'ratio-8-9',
     'ratio-1-1',
     'ratio-original',
+    // Fixed height: 540px high from 1024px, the width filling its column (teaser.css)
+    'ratio-fixed-height',
   ],
   imagecorners: [
     'square',

@@ -32255,6 +32255,10 @@
           {
             "name": "Original",
             "value": "ratio-original"
+          },
+          {
+            "name": "Fixed height",
+            "value": "ratio-fixed-height"
           }
         ],
         "condition": {
@@ -32286,7 +32290,7 @@
             }
           ]
         },
-        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio."
+        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio. Fixed height: on desktop the design's fixed image height, the width filling its column (the photo is cropped to fit); the Default ratio on tablet and mobile."
       },
       {
         "component": "select",

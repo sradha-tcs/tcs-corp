@@ -1161,6 +1161,16 @@
     grid-area: body;
   }
 
+  /*
+   * Image ratio Fixed height (ratio-fixed-height): the design's image, 540px high, its width
+   * filling its column (Image & Text beside, above or below the text, and Text split); the photo
+   * is cropped to fit (object-fit: cover). Tablet and mobile keep the Default ratio
+   */
+  .teaser.ratio-fixed-height:not(.background, .card) .teaser-media :is(img, .teaser-animation) {
+    height: 33.75rem; /* 540px */
+    aspect-ratio: auto;
+  }
+
   .teaser.no-image .teaser-content > .teaser-links {
     grid-area: links;
     margin-top: var(--space-1000);
