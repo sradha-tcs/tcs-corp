@@ -1127,12 +1127,19 @@
     order: 0;
   }
 
+  /*
+   * the grid: the kicker across, the title (and author) left, the body right; with Link CTA
+   * Alignment Left the links have their own place right below the title, the body spanning both
+   * rows beside them (without it they were placed in the first free cell: above the title when
+   * there is no kicker, or below the whole body)
+   */
   .teaser.no-image .teaser-content {
     display: grid;
-    grid-template-areas:
-      "kicker kicker"
-      "heading body";
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template:
+      "kicker kicker" auto
+      "heading body" auto
+      "links body" 1fr
+      / minmax(0, 1fr) minmax(0, 1fr);
     gap: 0 var(--space-600);
     align-items: start;
   }
@@ -1152,6 +1159,11 @@
 
   .teaser.no-image .teaser-body {
     grid-area: body;
+  }
+
+  .teaser.no-image .teaser-content > .teaser-links {
+    grid-area: links;
+    margin-top: var(--space-1000);
   }
 
   .teaser.background {
