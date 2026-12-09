@@ -32806,6 +32806,10 @@
             "value": "tertiary"
           },
           {
+            "name": "Text link (no arrow)",
+            "value": "tertiary-no-arrow"
+          },
+          {
             "name": "List",
             "value": "list"
           },
@@ -32847,7 +32851,7 @@
             "value": "mail"
           }
         ],
-        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
+        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style and the Text link (no arrow).",
         "condition": {
           "!": {
             "var": "multiLinks"
@@ -33072,6 +33076,10 @@
             "value": "tertiary"
           },
           {
+            "name": "Text link (no arrow)",
+            "value": "tertiary-no-arrow"
+          },
+          {
             "name": "List",
             "value": "list"
           },
@@ -33113,7 +33121,7 @@
             "value": "mail"
           }
         ],
-        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
+        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style and the Text link (no arrow).",
         "condition": {
           "!": {
             "var": "multiLinks"

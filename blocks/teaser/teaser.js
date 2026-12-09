@@ -63,6 +63,8 @@ const LINK_STYLES = [
   'secondary',
   'secondary-no-arrow',
   'tertiary',
+  // Text link (no arrow): the text link without its trailing arrow, e.g. with a CTA Icon before it
+  'tertiary-no-arrow',
   // Outline (pill): the design's outline CTA (styles.css a.button.outline), no trailing arrow
   'outline',
 ];
