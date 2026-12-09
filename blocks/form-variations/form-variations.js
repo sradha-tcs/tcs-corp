@@ -10,6 +10,9 @@ import { textOf } from '../../utils/properties.js';
 import { createIdFactory, uniqueId } from '../../utils/ids.js';
 import { fillPlaceholder, getPlaceholders } from '../../utils/placeholders.js';
 import { headingLevelOf, mapProperties } from './form-variations-properties.js';
+import {
+  addDays, dateOf, rangeLimit, sameDay, sameDayOfMonth, startOfDay,
+} from './form-variations-dates.js';
 
 let t = (key, fallback, values) => fillPlaceholder(fallback, values);
 
@@ -638,25 +641,6 @@ const DATE_PARTS = [
   },
 ];
 
-/** a real calendar date, or null (e.g. 02/31) */
-function dateOf(year, month, day) {
-  const date = new Date(year, month - 1, day);
-  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day
-    ? date : null;
-}
-const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
-const sameDay = (a, b) => !!a && !!b && a.getTime() === b.getTime();
-/* the same day a month earlier or later, the last day of that month when it is shorter */
-const sameDayOfMonth = (date, months) => {
-  const lastDay = new Date(date.getFullYear(), date.getMonth() + months + 1, 0).getDate();
-  return new Date(date.getFullYear(), date.getMonth() + months, Math.min(date.getDate(), lastDay));
-};
-const addDays = (date, days) => new Date(
-  date.getFullYear(),
-  date.getMonth(),
-  date.getDate() + days,
-);
-
 /** a calendar's Date range role: 'start', 'end' or '' (Date range range-start / range-end) */
 export const dateRangeOf = (cell) => /^range-(start|end)$/.exec(normalize(textOf(cell)))?.[1] || '';
 
@@ -676,14 +660,12 @@ function rangeStartOf(group) {
     .find((el) => el.dataset.dateRange === 'start' && !el.closest('[hidden]')) || null;
 }
 
-/** the first day an End date may take: the day after its Start date (null without one) */
-export const earliestEnd = (start) => (start ? addDays(start, 1) : null);
-
 /**
  * Calendar / date field: the label as placeholder, then (focused or filled) the label above three
  * date segments, mm / dd / yyyy, and a calendar popup (Today, Clear). The date is submitted as
- * yyyy-mm-dd in a hidden input named {fieldName}. With Date range End date it must be after the
- * Start date above it: the days up to it are blocked in the popup and a typed one is an error.
+ * yyyy-mm-dd in a hidden input named {fieldName}. With a Date range, a Start date is today or
+ * later and an End date after the Start date above it (and not in the past): the other days are
+ * blocked in the popup and a typed one is an error.
  */
 function buildCalendarField(fieldMap, nextId) {
   const {
@@ -833,21 +815,25 @@ function buildCalendarField(fieldMap, nextId) {
     return dateOf(Number(year), Number(month), Number(day));
   };
 
-  // an End date: its Start date's field and the first day it may take
+  // a Date range calendar: an End date's Start date field, the first day it may take and why
   const rangeStart = () => (range === 'end' ? rangeStartOf(group) : null);
-  const earliest = () => earliestEnd(CONTROLLERS.get(rangeStart())?.value?.());
+  const limit = () => rangeLimit(
+    range,
+    CONTROLLERS.get(rangeStart())?.value?.() || null,
+    startOfDay(new Date()),
+  );
+  const earliest = () => limit()?.min || null;
 
   const check = () => {
     const { month, day, year } = values();
     if (!month && !day && !year) return isReq ? t('fieldMandatory', 'This Field Is Mandatory') : '';
     const date = selected();
     if (!date) return t('fieldDate', 'Enter a valid date.');
-    const min = earliest();
-    if (min && date < min) {
-      const start = rangeStart().querySelector('.form-variations-calendar-label')?.textContent;
-      return t('dateAfterStart', 'Choose a date after {start}.', { start: start || t('startDate', 'the start date') });
-    }
-    return '';
+    const { min, reason } = limit() || {};
+    if (!min || date >= min) return '';
+    if (reason === 'past') return t('dateNotPast', 'Choose today or a later date.');
+    const start = rangeStart().querySelector('.form-variations-calendar-label')?.textContent;
+    return t('dateAfterStart', 'Choose a date after {start}.', { start: start || t('startDate', 'the start date') });
   };
 
   const show = (message) => {
@@ -918,10 +904,12 @@ function buildCalendarField(fieldMap, nextId) {
         button.tabIndex = sameDay(date, focusDate) ? 0 : -1;
         if (date.getMonth() !== view.getMonth()) button.classList.add('is-outside');
         if (date < now) button.classList.add('is-past');
-        // an End date's days up to its Start date: shown, focusable, not selectable
+        // a Date range's days it can't take (past days; an End date's up to its Start date):
+        // shown, focusable, not selectable
         if (min && date < min) {
           button.classList.add('is-blocked');
           button.setAttribute('aria-disabled', 'true');
+          button.title = t('dateUnavailable', 'Not available');
         }
         if (sameDay(date, now)) {
           button.classList.add('is-today');

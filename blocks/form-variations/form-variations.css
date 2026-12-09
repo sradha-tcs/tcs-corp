@@ -796,13 +796,13 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
 }
 
 /*
- * an End date's days up to its Start date (Date range): greyed and struck through, not
- * selectable (aria-disabled; inactive controls need no contrast, WCAG 1.4.3), no hover fill
+ * the days a Date range calendar can't take (a Start date's past days, an End date's days up to
+ * its Start date): grey, not selectable (aria-disabled; inactive controls need no contrast, WCAG
+ * 1.4.3); on hover the not-allowed cursor, no hover fill
  */
 .form-variations .form-variations-calendar-day.is-blocked {
   background-color: transparent;
   color: var(--color-text-disabled);
-  text-decoration: line-through;
   cursor: not-allowed;
 }
 
@@ -820,7 +820,6 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
 .form-variations .form-variations-calendar-day.is-selected {
   background-color: var(--color-bg-brand);
   color: var(--color-text-on-brand);
-  text-decoration: none;
 }
 
 .form-variations .form-variations-calendar-foot {

@@ -2,6 +2,9 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import {
+  addDays, dateOf, earliestEnd, rangeLimit, sameDayOfMonth,
+} from '../../blocks/form-variations/form-variations-dates.js';
 
 const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 const model = JSON.parse(read('blocks/form-variations/_form-variations.json'))
@@ -33,6 +36,47 @@ describe('form variations calendar date range', () => {
   });
 
   it('an End date must be after its Start date (the same day is blocked)', () => {
-    assert.match(source, /export const earliestEnd = \(start\) => \(start \? addDays\(start, 1\) : null\);/);
+    assert.deepEqual(earliestEnd(new Date(2026, 11, 11)), new Date(2026, 11, 12));
+    assert.equal(earliestEnd(null), null);
+  });
+});
+
+describe('form variations date range limits', () => {
+  const today = new Date(2026, 11, 9);
+
+  it('sets no limit on a calendar without a Date range', () => {
+    assert.equal(rangeLimit('', null, today), null);
+  });
+
+  it('keeps a Start date today or later', () => {
+    assert.deepEqual(rangeLimit('start', null, today), { min: today, reason: 'past' });
+  });
+
+  it('keeps an End date after its Start date', () => {
+    assert.deepEqual(
+      rangeLimit('end', new Date(2026, 11, 11), today),
+      { min: new Date(2026, 11, 12), reason: 'start' },
+    );
+  });
+
+  it('keeps an End date without a Start date, or after a past one, today or later', () => {
+    assert.deepEqual(rangeLimit('end', null, today), { min: today, reason: 'past' });
+    assert.deepEqual(rangeLimit('end', new Date(2026, 11, 1), today), { min: today, reason: 'past' });
+  });
+
+  it('allows an End date the day after a Start date of today', () => {
+    assert.deepEqual(rangeLimit('end', today, today), { min: new Date(2026, 11, 10), reason: 'start' });
+  });
+});
+
+describe('form variations calendar dates', () => {
+  it('accepts only real dates', () => {
+    assert.deepEqual(dateOf(2028, 2, 29), new Date(2028, 1, 29));
+    assert.equal(dateOf(2026, 2, 31), null);
+  });
+
+  it('moves by days across months and by months to the last day of a shorter one', () => {
+    assert.deepEqual(addDays(new Date(2026, 11, 31), 1), new Date(2027, 0, 1));
+    assert.deepEqual(sameDayOfMonth(new Date(2026, 0, 31), 1), new Date(2026, 1, 28));
   });
 });
