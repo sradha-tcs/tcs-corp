@@ -6,9 +6,9 @@
  */
 
 /*
- * a hero fills the width of the screen whatever the section's Width Type; not the Article and
- * case study variation: like the Page Header it follows the section (Fixed width: the content
- * width inside the section gutter; Full width: edge to edge)
+ * a hero fills the width of the screen (up to the 1728px page, .hero below) whatever the section's
+ * Width Type; not the Article and case study variation: like the Page Header it follows the
+ * section (Fixed width: the content width inside the section gutter; Full width: edge to edge)
  */
 .hero-container .hero-wrapper:not(:has(> .hero.variation-article-case-study)) {
   max-width: unset;
@@ -77,12 +77,24 @@
   align-items: var(--hero-position);
   justify-content: center;
   box-sizing: border-box;
+  width: 100%;
+
+  /*
+   * the full width of the screen up to the 1728px page (--page-max-width), then 1728px wide and
+   * centred: the media and background don't grow beyond the page (the header centres its logos on
+   * the same page width, so they stay over the hero)
+   */
+  max-width: var(--page-max-width);
   height: var(--hero-fixed-height);
   min-height: var(--hero-fixed-height);
+  margin-inline: auto;
 
-  /* the background edge to edge, the content inside the gutter of the 1728px page */
+  /*
+   * the content in the page gutter (14 / 64 / 100px); above 1728px the page gutter grows with the
+   * screen (styles/styles.css), but the hero stops growing, so it keeps the 100px inside its box
+   */
   padding-block: var(--hero-padding-block);
-  padding-inline: var(--page-gutter);
+  padding-inline: min(var(--page-gutter), 6.25rem);
   overflow: hidden;
   isolation: isolate;
   background-color: var(--color-bg-default);
@@ -661,8 +673,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  */
 .hero.variation-article-case-study {
   display: block;
+
+  /* it follows the section (its content takes the growing page gutter itself), uncapped */
+  max-width: none;
   height: auto;
   min-height: 0;
+  margin-inline: 0;
   padding: 0;
   overflow: visible;
   isolation: auto;
