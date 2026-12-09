@@ -24,11 +24,23 @@
   /* a saved entry of a repeatable section */
   --form-variations-entry-bg: var(--color-bg-secondary);
 
+  /*
+   * the form's spacing (Figma Form, mobile 11976-14632): 24px between the heading and the first
+   * field, between the rows and before the consent, the rich text and a repeatable section;
+   * 51px before Send (tablet 58px; desktop 12px rows, 40px for the others)
+   */
+  --form-variations-row-gap: var(--space-600);
+  --form-variations-header-gap: var(--space-600);
+  --form-variations-group-gap: var(--space-600);
+  --form-variations-submit-gap: 3.1875rem;
+
   position: relative;
   box-sizing: border-box;
   width: calc(100% - var(--block-margin-left, 0rem) - var(--block-margin-right, 0rem)); /* the authored side margins (styles.css) */
   min-height: 53.125rem; /* design: Partnerships & Enquiry Form 850px */
-  padding: 6.5rem var(--page-gutter) var(--space-2000);
+
+  /* mobile: the heading 162px below the top, 20px sides, 87px below Send (less the status line's margin) */
+  padding: 10.125rem var(--space-500) calc(5.4375rem - var(--space-400));
   background-color: var(--color-bg-default);
   color: var(--form-variations-text);
 
@@ -36,11 +48,27 @@
   overflow-x: clip;
 }
 
-/* desktop (Figma Form 7809-30126): the heading 193px below the top, 171px below the button */
+/* tablet (Figma Form 11976-12374): the heading 190px below the top, 40px sides, 185px below Send */
+@media (width >= 768px) {
+  .form-variations {
+    --form-variations-submit-gap: 3.625rem;
+
+    padding: 11.875rem var(--space-1000) calc(11.5625rem - var(--space-400));
+  }
+}
+
+/*
+ * desktop (Figma Form 7809-30126): the heading 193px below the top, rows 12px apart, 40px before
+ * the first field, the consent, the rich text and Send, 171px below Send
+ */
 @media (width >= 1024px) {
   .form-variations {
-    padding-top: 12.0625rem;
-    padding-bottom: calc(10.6875rem - var(--space-400)); /* 171px less the status line's margin */
+    --form-variations-row-gap: 0.75rem;
+    --form-variations-header-gap: var(--space-1000);
+    --form-variations-group-gap: var(--space-1000);
+    --form-variations-submit-gap: var(--space-1000);
+
+    padding: 12.0625rem var(--page-gutter) calc(10.6875rem - var(--space-400));
   }
 }
 
@@ -143,11 +171,12 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   }
 }
 
-/* Top Back Button Pill (the brand fill, the design's Button type) */
+/* Top Back Button Pill (the brand fill, the design's Button type): 37px from the top, at the
+   form's side (mobile 20px, tablet 40px, desktop 80px) */
 .form-variations .form-variations-back {
   position: absolute;
-  top: var(--space-600);
-  left: var(--page-gutter);
+  top: 2.3125rem;
+  left: var(--space-500);
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -173,14 +202,12 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
 
 @media (width >= 768px) {
   .form-variations .form-variations-back {
-    top: var(--space-800);
+    left: var(--space-1000);
   }
 }
 
-/* desktop (Figma Form 7809-30126): 80px from the left, 37px from the top */
 @media (width >= 1024px) {
   .form-variations .form-variations-back {
-    top: 2.3125rem;
     left: var(--space-2000);
   }
 }
@@ -200,10 +227,10 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   mask: url('../../icons/arrow-left.svg') center / contain no-repeat;
 }
 
-/* Header Area: 40px above the first field (design) */
+/* Header Area: 24px above the first field (desktop 40px) */
 .form-variations .form-variations-header {
   text-align: center;
-  margin-bottom: var(--space-1000);
+  margin-bottom: var(--form-variations-header-gap);
 }
 
 .form-variations .form-variations-eyebrow {
@@ -252,6 +279,20 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   text-transform: uppercase;
 }
 
+/* tablet (Figma Form 11976-12374): Heading 2 at 32 / 45px between the mobile 28px and the
+   desktop 40px (the site's Heading 2 is 36px there) */
+@media (width >= 641px) {
+  .form-variations .form-variations-title {
+    --form-variations-title-size: 2rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .form-variations .form-variations-title {
+    --form-variations-title-size: var(--heading-font-size-xl);
+  }
+}
+
 .form-variations .form-variations-title.form-variations-title-h1 {
   --form-variations-title-size: var(--heading-font-size-xxl);
   --form-variations-title-leading: var(--heading-line-height-xxl);
@@ -277,33 +318,37 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   --form-variations-title-leading: var(--heading-line-height-xs);
 }
 
-/* the description: Body large, from 768px Heading 5 medium (design: 20 / 28px) */
+/* the description, medium (Figma): 14 / 20px on mobile, 16 / 22px on tablet, 20 / 28px on desktop */
 .form-variations .form-variations-description {
   margin: 0 auto;
-  font-weight: var(--font-weight-regular);
-  font-size: var(--body-font-size-l);
-  line-height: var(--body-line-height);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--body-font-size-m);
+  line-height: 1.25rem;
   color: var(--form-variations-desc-color);
 }
 
 @media (width >= 768px) {
   .form-variations .form-variations-description {
+    font-size: 1rem;
+    line-height: 1.375rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .form-variations .form-variations-description {
     font-size: var(--heading-font-size-s);
-    line-height: var(--heading-line-height-s);
-    font-weight: var(--font-weight-medium);
+    line-height: 1.75rem;
   }
 }
 
 /*
- * Form Fields Grid (Figma): 12px between rows, 20px between two half-width columns, so a
- * half-width field is 413px and a full-width one 846px on the 846px form
+ * Form Fields Grid (Figma): rows 24px apart (desktop 12px), 20px between two half-width columns,
+ * so a half-width field is 333px on the 686px tablet form and 413px on the 846px desktop one
  */
 .form-variations :is(.form-variations-form, .form-variations-repeater-fields) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-
-  /* rows 12px apart, half-width columns 20px apart */
-  gap: 0.75rem 1.25rem;
+  gap: var(--form-variations-row-gap) 1.25rem;
 }
 
 @media (width >= 768px) {
@@ -414,10 +459,13 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   padding-bottom: var(--space-100);
 }
 
+/* the character counter (Figma: 10 / 12px, 0.4px, below the line on the left), so the field
+   stays 88px high */
 .form-variations .form-variations-counter {
-  align-self: flex-end;
-  font-size: var(--label-font-size);
-  line-height: var(--label-line-height);
+  align-self: flex-start;
+  font-size: 0.625rem;
+  line-height: 0.75rem;
+  letter-spacing: 0.025rem;
   color: var(--form-variations-muted);
   margin-top: var(--space-100);
 }
@@ -877,7 +925,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   flex-flow: row wrap;
   align-items: flex-start;
   gap: var(--space-300);
-  margin-top: 1.75rem;
+  margin-top: calc(var(--form-variations-group-gap) - var(--form-variations-row-gap));
   padding-inline: var(--space-300);
 }
 
@@ -920,13 +968,22 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   margin: var(--space-100) 0 0 calc(0.8125rem + var(--space-300));
 }
 
-/* Rich Text Item */
+/* Rich Text Item (Figma Text/Bullet Row: 14 / 20px, 0.6px, as the consent) */
 .form-variations .field-richtext {
-  margin-top: 1.75rem;
+  margin-top: calc(var(--form-variations-group-gap) - var(--form-variations-row-gap));
   padding-inline: var(--space-300);
   font-size: var(--body-font-size-m);
-  line-height: var(--body-line-height);
+  line-height: 1.25rem;
+  letter-spacing: 0.0375rem; /* design: 0.6px */
   color: var(--form-variations-text);
+}
+
+.form-variations .field-richtext :is(p, ul, ol) {
+  margin: 0;
+}
+
+.form-variations .field-richtext :is(p, ul, ol) + :is(p, ul, ol) {
+  margin-top: var(--space-300);
 }
 
 .form-variations .field-richtext a {
@@ -975,7 +1032,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: calc(var(--form-variations-group-gap) - var(--form-variations-row-gap));
 }
 
 .form-variations .form-variations-repeater-heading {
@@ -1061,7 +1118,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
 }
 
 .form-variations .field-submit {
-  margin-top: 1.75rem;
+  margin-top: calc(var(--form-variations-submit-gap) - var(--form-variations-row-gap));
   grid-column: 1 / -1;
 }
 
