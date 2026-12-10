@@ -208,7 +208,7 @@ Grey: #f5f5f5 (`--color-bg-secondary`). White: #fff (`--color-bg-default`). The 
 
 ## Complete Authoring Example
 
-The test page `drafts/time-line.html` holds eight milestones (Image position Top, Show closing panel on) and a second timeline of four with Image position Bottom and Background color White (placeholder images). As delivered by AEM (a key-value row per property, then a row per milestone: the tab cell, year, title, description, image):
+A Time Line with eight milestones, as delivered by AEM (a key-value row per property, then a row per milestone: the tab cell, year, title, description, image):
 
 ```html
 <div class="time-line">
@@ -305,7 +305,7 @@ A new block requested by the user next to History Timeline (KB-D-111, Proposed):
 
 ## For QA and Support Teams
 
-Check on `drafts/time-line.html` at 1855, 1440, 800 and 390px: the card sizes and image heights; the progress line at the start (one milestone's share) and the end (full); both Image positions (Top: the text ends on one line; Bottom: the images end on one line); both Background colors (and White inside a Dark section: the section's colour, light text); Show closing panel on (the panel after the last card, at its bottom, reached with End) and off (none); the arrows hidden until the pointer is over the strip (shown with keyboard focus and on touch screens), the previous arrow hidden at the start and the next one at the end; the arrow keys, Home and End on the focused strip; no horizontal page scroll on mobile.
+Check on a page with a Time Line of six or more milestones (authored in Universal Editor; the repository has no test page for it) at 1855, 1440, 800 and 390px: the card sizes and image heights; the progress line at the start (one milestone's share) and the end (full); both Image positions (Top: the text ends on one line; Bottom: the images end on one line); both Background colors (and White inside a Dark section: the section's colour, light text); Show closing panel on (the panel after the last card, at its bottom, reached with End) and off (none); the arrows hidden until the pointer is over the strip (shown with keyboard focus and on touch screens), the previous arrow hidden at the start and the next one at the end; the arrow keys, Home and End on the focused strip; no horizontal page scroll on mobile.
 
 ## Troubleshooting
 
@@ -357,3 +357,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 9 December 2026 | No value written in a rule of `time-line.css`: every value from a `styles/styles.css` variable or a block variable declared on `.time-line` (the arrows' 50px from `--button-height`, zeros from `--space-0`) |
 | 9 December 2026 | The arrows: a white circle with a black arrow and a light grey edge (#e6e6e6), light grey (#f5f5f5) on hover |
 | 9 December 2026 | Show closing panel (off by default) and Closing panel text: a panel after the last milestone |
+| 10 December 2026 | The test page `drafts/time-line.html` and its placeholder images removed |
