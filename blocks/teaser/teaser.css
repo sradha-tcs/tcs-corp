@@ -619,6 +619,11 @@
     color: var(--brand-300);
   }
 
+  /*
+   * Secondary on the dark layouts (BG Color Dark, Dark green, Navy, Background image, Card, dark
+   * theme): the global dark theme of styles/styles.css (dark sections): dark grey fill #1e1e1e,
+   * #767676 outline, white text; hover and focus #303030. An authored CTA background keeps its own
+   */
   .teaser:where(.bg-dark,
     .bg-dark-green,
     .bg-navy,
@@ -626,25 +631,23 @@
     .card,
     .theme-dark) a.button.secondary:not(.button-bg-white,
     .button-bg-blue,
-    .button-bg-translucent,
-    :hover,
-    :focus-visible) {
-    border-color: var(--color-border-on-brand);
-    background-color: var(--overlay-button);
+    .button-bg-translucent) {
+    border-color: var(--color-border-neutral-secondary);
+    background-color: var(--grey-900);
     color: var(--color-text-on-neutral);
   }
 
-  /* the design's outline button over dark backgrounds and media: white on hover and focus */
   .teaser:where(.bg-dark,
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card) a.button.secondary:not(.button-bg-white,
+    .card,
+    .theme-dark) a.button.secondary:not(.button-bg-white,
     .button-bg-blue,
     .button-bg-translucent):is(:hover, :focus-visible) {
-    border-color: var(--white-1000);
-    background-color: var(--white-1000);
-    color: var(--black-1000);
+    border-color: var(--color-border-neutral-secondary);
+    background-color: var(--slate-900);
+    color: var(--color-text-on-neutral);
   }
 
   /* Authored white CTA background */
