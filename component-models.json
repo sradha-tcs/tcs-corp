@@ -4231,6 +4231,14 @@
           {
             "name": "Impact cards (proven impact and outcomes)",
             "value": "impact-cards"
+          },
+          {
+            "name": "Elevated cards (white card, shadow, left-aligned)",
+            "value": "elevated-cards"
+          },
+          {
+            "name": "Elevated cards, grey (logos, awards)",
+            "value": "elevated-grey"
           }
         ]
       },
@@ -10018,6 +10026,22 @@
       {
         "component": "boolean",
         "valueType": "boolean",
+        "name": "disableContentMeta",
+        "label": "Disable content type",
+        "description": "Combined data cards without the content type and date line below the title.",
+        "value": false,
+        "condition": {
+          "===": [
+            {
+              "var": "cardStyle"
+            },
+            "combined-data"
+          ]
+        }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
         "name": "enableFeatured",
         "label": "Enable featured cards",
         "description": "Large cards, one after each page of cards.",
@@ -14032,6 +14056,14 @@
                 },
                 "variation-minimal-text"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
             }
           ]
         }
@@ -14066,6 +14098,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -14102,6 +14142,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -14145,6 +14193,14 @@
                 },
                 "variation-minimal-text"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
             }
           ]
         }
@@ -14173,6 +14229,14 @@
                 },
                 "variation-minimal-text"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
             }
           ]
         }
@@ -14200,7 +14264,46 @@
                 },
                 "variation-minimal-text"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
             }
+          ]
+        }
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "avatar",
+        "label": "Avatar image",
+        "description": "The person's portrait, shown as a circle.",
+        "multi": false,
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "avatarAlt",
+        "label": "Avatar image alt text",
+        "description": "e.g. Portrait of the person. Leave empty if the name next to it says the same.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
           ]
         }
       },
@@ -14237,6 +14340,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -14281,7 +14392,7 @@
         "valueType": "boolean",
         "name": "classes_blockmetadata",
         "label": "Block metadata",
-        "description": "On: the meta row (tags, content type, published date, reading time) comes from the page's metadata sheet; a value the sheet doesn't have isn't shown (the sheet doesn't apply in the author view). Off: the Content type, Published date and Reading time entered below.",
+        "description": "Off (default): the meta row (tags, content type, published date, reading time) comes from the page's metadata sheet; a value the sheet doesn't have isn't shown (the sheet doesn't apply in the author view). On: the metadata sheet is blocked; the Content type, Published date and Reading time entered below are used.",
         "value": false,
         "condition": {
           "===": [
@@ -14297,7 +14408,7 @@
         "valueType": "string",
         "name": "content_contentLabel",
         "label": "Content type",
-        "description": "The content type (e.g. Case study, Careers). Article and case study: in the meta row, shown while Block metadata is off. Minimal text: above the title, used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
+        "description": "The content type (e.g. Case study, Careers). Article and case study: in the meta row, shown while Block metadata is on. Minimal text: above the title, used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
         "condition": {
           "or": [
             {
@@ -14311,9 +14422,7 @@
                   ]
                 },
                 {
-                  "!": {
-                    "var": "classes_blockmetadata"
-                  }
+                  "var": "classes_blockmetadata"
                 }
               ]
             },
@@ -14333,7 +14442,7 @@
         "valueType": "date",
         "name": "content_publishDate",
         "label": "Published date",
-        "description": "In the meta row while Block metadata is off.",
+        "description": "In the meta row while Block metadata is on.",
         "condition": {
           "and": [
             {
@@ -14345,9 +14454,7 @@
               ]
             },
             {
-              "!": {
-                "var": "classes_blockmetadata"
-              }
+              "var": "classes_blockmetadata"
             }
           ]
         }
@@ -14357,7 +14464,7 @@
         "valueType": "string",
         "name": "content_readingTime",
         "label": "Reading time (minutes)",
-        "description": "A number of minutes, e.g. 15. In the meta row while Block metadata is off.",
+        "description": "A number of minutes, e.g. 15. In the meta row while Block metadata is on.",
         "condition": {
           "and": [
             {
@@ -14369,9 +14476,7 @@
               ]
             },
             {
-              "!": {
-                "var": "classes_blockmetadata"
-              }
+              "var": "classes_blockmetadata"
             }
           ]
         }
@@ -14380,7 +14485,15 @@
         "component": "text",
         "valueType": "string",
         "name": "content_title",
-        "label": "Title"
+        "label": "Title",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        }
       },
       {
         "component": "select",
@@ -14407,11 +14520,58 @@
         ]
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_name",
+        "label": "Name",
+        "description": "The person's name.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "content_nameType",
+        "label": "Name heading level",
+        "description": "Makes the name a heading; Name size sets its level.",
+        "value": "h1",
+        "condition": {
+          "===": [
+            true,
+            false
+          ]
+        },
+        "options": [
+          {
+            "name": "H1",
+            "value": "h1"
+          },
+          {
+            "name": "H2",
+            "value": "h2"
+          }
+        ]
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "classes_titlesize",
         "label": "Title size",
         "description": "The title's size from the site's type styles (Display 2 by default, also for heroes without a Title size). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Every variation (in Article and case study it replaces the Page Header's Title Font).",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        },
         "value": "title-size-display-2",
         "options": [
           {
@@ -14449,6 +14609,71 @@
         ]
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_namesize",
+        "label": "Name size",
+        "description": "The name's size from the site's type styles (Display 2 by default). Display 1 to 3 and H1 make the name the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        },
+        "value": "name-size-display-2",
+        "options": [
+          {
+            "name": "Display 1",
+            "value": "name-size-display-1"
+          },
+          {
+            "name": "Display 2 (default)",
+            "value": "name-size-display-2"
+          },
+          {
+            "name": "Display 3",
+            "value": "name-size-display-3"
+          },
+          {
+            "name": "H1",
+            "value": "name-size-heading-1"
+          },
+          {
+            "name": "H2",
+            "value": "name-size-heading-2"
+          },
+          {
+            "name": "H3",
+            "value": "name-size-heading-3"
+          },
+          {
+            "name": "H4",
+            "value": "name-size-heading-4"
+          },
+          {
+            "name": "H5",
+            "value": "name-size-heading-5"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_role",
+        "label": "Role",
+        "description": "The person's role, e.g. Transformation Manager: below the name.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        }
+      },
+      {
         "component": "richtext",
         "valueType": "string",
         "name": "content_description",
@@ -14470,6 +14695,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -14496,6 +14729,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -14721,9 +14962,13 @@
           {
             "name": "Minimal text",
             "value": "variation-minimal-text"
+          },
+          {
+            "name": "Profile Hero",
+            "value": "variation-profile-hero"
           }
         ],
-        "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: an article header (meta row, Title and Description side by side, CTAs); its meta row comes from the authored fields, or from the page's metadata sheet with Block metadata. Minimal text: the Image strip without media, the content type above the title."
+        "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: an article header (meta row, Title and Description side by side, CTAs); its meta row comes from the authored fields, or from the page's metadata sheet with Block metadata. Minimal text: the Image strip without media, the content type above the title. Profile Hero: a person's profile (eyebrow, a round portrait from the Hero Media Path, the name and the role) on the BG Color."
       },
       {
         "component": "select",
@@ -14731,11 +14976,23 @@
         "name": "classes_alignment",
         "label": "Vertical Alignment",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
+            }
           ]
         },
         "value": "align-middle",
@@ -14761,11 +15018,23 @@
         "name": "classes_horizontal",
         "label": "Horizontal Alignment",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
+            }
           ]
         },
         "value": "align-center",
@@ -14791,11 +15060,23 @@
         "name": "classes_textAlignment",
         "label": "Text Alignment",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
+            }
           ]
         },
         "description": "Alignment of the icon, text and CTAs inside the content block.",
@@ -14898,6 +15179,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -15036,6 +15325,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -21366,6 +21663,14 @@
           {
             "name": "Impact cards (proven impact and outcomes)",
             "value": "impact-cards"
+          },
+          {
+            "name": "Elevated cards (white card, shadow, left-aligned)",
+            "value": "elevated-cards"
+          },
+          {
+            "name": "Elevated cards, grey (logos, awards)",
+            "value": "elevated-grey"
           }
         ]
       },
@@ -32255,6 +32560,10 @@
           {
             "name": "Original",
             "value": "ratio-original"
+          },
+          {
+            "name": "Fixed height",
+            "value": "ratio-fixed-height"
           }
         ],
         "condition": {
@@ -32286,7 +32595,7 @@
             }
           ]
         },
-        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio."
+        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio. Fixed height: on desktop the design's fixed image height, the width filling its column (the photo is cropped to fit); the Default ratio on tablet and mobile."
       },
       {
         "component": "select",
@@ -32554,6 +32863,10 @@
             "value": "tertiary"
           },
           {
+            "name": "Text link (no arrow)",
+            "value": "tertiary-no-arrow"
+          },
+          {
             "name": "List",
             "value": "list"
           },
@@ -32595,7 +32908,7 @@
             "value": "mail"
           }
         ],
-        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
+        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style and the Text link (no arrow).",
         "condition": {
           "!": {
             "var": "multiLinks"
@@ -32820,6 +33133,10 @@
             "value": "tertiary"
           },
           {
+            "name": "Text link (no arrow)",
+            "value": "tertiary-no-arrow"
+          },
+          {
             "name": "List",
             "value": "list"
           },
@@ -32861,7 +33178,7 @@
             "value": "mail"
           }
         ],
-        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
+        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style and the Text link (no arrow).",
         "condition": {
           "!": {
             "var": "multiLinks"
@@ -33300,6 +33617,24 @@
           }
         ],
         "description": "The same at every width. Default: Body Small. Label: the design's Label style."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "eyebrowFontWeight",
+        "label": "Eyebrow Font weight",
+        "value": "",
+        "options": [
+          {
+            "name": "Regular",
+            "value": ""
+          },
+          {
+            "name": "Semibold",
+            "value": "eyebrow-weight-semibold"
+          }
+        ],
+        "description": "The weight of the eyebrow, at every width. Default: Regular."
       },
       {
         "component": "select",
@@ -36194,6 +36529,863 @@
             "value": "mb-3000"
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "time-line",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "startLabel",
+        "label": "Start label",
+        "description": "The left end of the timeline line, e.g. 1968. Leave empty for the first milestone's year."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "endLabel",
+        "label": "End label",
+        "description": "The right end of the timeline line, e.g. Today. Leave empty for the last milestone's year."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headingLevel",
+        "label": "Milestone heading level",
+        "value": "h3",
+        "options": [
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          },
+          {
+            "name": "H5",
+            "value": "h5"
+          },
+          {
+            "name": "H6",
+            "value": "h6"
+          }
+        ],
+        "description": "The heading level of each milestone title; choose the level after the heading above the timeline."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "imagePosition",
+        "label": "Image position",
+        "value": "top",
+        "description": "Where the image sits in every milestone card: above the year, title and description (Top) or below them (Bottom).",
+        "options": [
+          {
+            "name": "Top",
+            "value": "top"
+          },
+          {
+            "name": "Bottom",
+            "value": "bottom"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "backgroundColor",
+        "label": "Background color",
+        "value": "grey",
+        "description": "The colour behind the timeline: Grey (#f5f5f5, the default) or White. Inside a Dark, Dark green or Navy section the block takes the section's colour.",
+        "options": [
+          {
+            "name": "Grey (default)",
+            "value": "grey"
+          },
+          {
+            "name": "White",
+            "value": "white"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "showClosing",
+        "label": "Show closing panel",
+        "value": false,
+        "description": "Shows a panel after the last milestone, e.g. The story continues. Off: no panel."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "closingLabel",
+        "label": "Closing panel text",
+        "condition": {
+          "===": [
+            {
+              "var": "showClosing"
+            },
+            true
+          ]
+        },
+        "description": "The text of the panel after the last milestone. Leave empty for “The story continues”."
+      },
+      {
+        "component": "tab",
+        "name": "additionalTab",
+        "label": "Additional"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "classes_anchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
+          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+        }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_hideblock",
+        "label": "Hide block",
+        "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animation",
+        "label": "Animation Type",
+        "value": "",
+        "description": "How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Fade in",
+            "value": "motion-fade-in"
+          },
+          {
+            "name": "Fade up",
+            "value": "motion-fade-up"
+          },
+          {
+            "name": "Fade down",
+            "value": "motion-fade-down"
+          },
+          {
+            "name": "Fade left",
+            "value": "motion-fade-left"
+          },
+          {
+            "name": "Fade right",
+            "value": "motion-fade-right"
+          },
+          {
+            "name": "Slide up",
+            "value": "motion-slide-up"
+          },
+          {
+            "name": "Slide down",
+            "value": "motion-slide-down"
+          },
+          {
+            "name": "Slide left",
+            "value": "motion-slide-left"
+          },
+          {
+            "name": "Slide right",
+            "value": "motion-slide-right"
+          },
+          {
+            "name": "Scale in",
+            "value": "motion-scale-in"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationspeed",
+        "label": "Motion Speed",
+        "value": "",
+        "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+        "options": [
+          {
+            "name": "Medium",
+            "value": ""
+          },
+          {
+            "name": "Fast",
+            "value": "motion-fast"
+          },
+          {
+            "name": "Slow",
+            "value": "motion-slow"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationtrigger",
+        "label": "Animation Trigger",
+        "value": "",
+        "description": "When the block's animations run. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+        "options": [
+          {
+            "name": "On Scroll / Viewport Entry",
+            "value": ""
+          },
+          {
+            "name": "On Page Load",
+            "value": "motion-on-load"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingleft",
+        "label": "Padding left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pl-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pl-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pl-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pl-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pl-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pl-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pl-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pl-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pl-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pl-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pl-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pl-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pl-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pl-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingright",
+        "label": "Padding right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingtop",
+        "label": "Padding top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingbottom",
+        "label": "Padding bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pb-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginleft",
+        "label": "Margin left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "ml-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "ml-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "ml-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "ml-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "ml-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "ml-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "ml-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "ml-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "ml-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "ml-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "ml-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "ml-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "ml-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "ml-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginright",
+        "label": "Margin right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_margintop",
+        "label": "Margin top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginbottom",
+        "label": "Margin bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mb-3000"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "time-line-item",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "milestoneTab",
+        "label": "Milestone"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "year",
+        "label": "Year",
+        "description": "e.g. 1968 or Today. The first and last milestones' years label the timeline line."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "description",
+        "label": "Description",
+        "value": ""
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Image Alt Text",
+        "description": "Describe the image; leave empty when it is decorative."
       }
     ]
   },

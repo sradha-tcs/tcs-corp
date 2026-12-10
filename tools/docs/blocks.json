@@ -213,7 +213,7 @@
       "category": "content",
       "status": "Active",
       "purpose": "Full-width banner with image or Lottie, title, description and CTAs",
-      "variations": "Variations Default, Image strip, Article and case study (the Page Header layouts with authored title, description and CTAs); views, nine positions, BG Color, animation",
+      "variations": "Variations Default, Image strip, Minimal text, Article and case study, Profile Hero; views, nine positions, BG Color, animation",
       "handover": "6.10 Hero Block",
       "children": [
         "hero-cta (CTA)"
@@ -410,6 +410,17 @@
       "variations": "Milestone heading level, closing panel text or hidden",
       "children": [
         "history-timeline-item (Milestone)"
+      ]
+    },
+    "time-line": {
+      "name": "Time Line",
+      "type": "Container",
+      "category": "content",
+      "status": "Active (Proposed, KB-D-111)",
+      "purpose": "A horizontal timeline of milestone cards (image, year, title, description) of the same height, the image filling what the text leaves, with a progress line and round arrows",
+      "variations": "Start / End labels, Milestone heading level, Image position (Top, Bottom), Background color (Grey, White), closing panel (on / off, text)",
+      "children": [
+        "time-line-item (Time Line Milestone)"
       ]
     },
     "image-collage": {

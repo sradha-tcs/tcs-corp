@@ -464,6 +464,10 @@
             {
               "name": "Original",
               "value": "ratio-original"
+            },
+            {
+              "name": "Fixed height",
+              "value": "ratio-fixed-height"
             }
           ],
           "condition": {
@@ -495,7 +499,7 @@
               }
             ]
           },
-          "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio."
+          "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio. Fixed height: on desktop the design's fixed image height, the width filling its column (the photo is cropped to fit); the Default ratio on tablet and mobile."
         },
         {
           "component": "select",
@@ -763,6 +767,10 @@
               "value": "tertiary"
             },
             {
+              "name": "Text link (no arrow)",
+              "value": "tertiary-no-arrow"
+            },
+            {
               "name": "List",
               "value": "list"
             },
@@ -804,7 +812,7 @@
               "value": "mail"
             }
           ],
-          "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
+          "description": "A small decorative icon before the label. Mail fits the Outline (pill) style and the Text link (no arrow).",
           "condition": {
             "!": {
               "var": "multiLinks"
@@ -1029,6 +1037,10 @@
               "value": "tertiary"
             },
             {
+              "name": "Text link (no arrow)",
+              "value": "tertiary-no-arrow"
+            },
+            {
               "name": "List",
               "value": "list"
             },
@@ -1070,7 +1082,7 @@
               "value": "mail"
             }
           ],
-          "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
+          "description": "A small decorative icon before the label. Mail fits the Outline (pill) style and the Text link (no arrow).",
           "condition": {
             "!": {
               "var": "multiLinks"
@@ -1509,6 +1521,24 @@
             }
           ],
           "description": "The same at every width. Default: Body Small. Label: the design's Label style."
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "eyebrowFontWeight",
+          "label": "Eyebrow Font weight",
+          "value": "",
+          "options": [
+            {
+              "name": "Regular",
+              "value": ""
+            },
+            {
+              "name": "Semibold",
+              "value": "eyebrow-weight-semibold"
+            }
+          ],
+          "description": "The weight of the eyebrow, at every width. Default: Regular."
         },
         {
           "component": "select",

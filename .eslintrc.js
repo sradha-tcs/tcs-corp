@@ -30,6 +30,8 @@ module.exports = {
       // Gen Carousel: also the header (Title, Heading type, Description, CTA link / text / style)
       'gen-carousel': 26,
       'columns-container': 22,
+      // Hero: content, Hero Media Path, Profile Hero's Avatar image, Hero View, CTA List
+      hero: 5,
       'table-list': 10,
       'table-list-card': 6,
       // List Item: CTA style, Title size, Title colour, Description colour and the Card hover
@@ -54,6 +56,8 @@ module.exports = {
       'page-header-cta': 5,
       'media-contact': 10,
       'history-timeline-item': 5,
+      // Time Line Milestone: the tab, year, title, description and image (alt text collapses)
+      'time-line-item': 5,
     }],
   },
   overrides: [
