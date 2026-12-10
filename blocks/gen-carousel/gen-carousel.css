@@ -623,3 +623,27 @@
   --color-bg-brand: var(--color-text-on-neutral);
   --color-bg-brand-hover: var(--color-text-inverse-secondary);
 }
+
+/*
+ * Arrow navigation style White Circle Arrows (on hover, hide at ends): the White Circle Arrows
+ * (arrows-white-circle) with arrows-on-hover. With a mouse they fade in while the pointer is over
+ * the slides or keyboard focus (:focus-visible) is inside them, and stay hidden otherwise; without hover (touch
+ * screens) they are always visible. The end arrow stays hidden (visibility) as in White Circle
+ * Arrows.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame .gen-carousel-arrows > .button.icon-button {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame:is(:hover, :has(:focus-visible)) .gen-carousel-arrows > .button.icon-button {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame .gen-carousel-arrows > .button.icon-button {
+    transition: none;
+  }
+}

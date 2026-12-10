@@ -191,9 +191,15 @@ function buildCarouselSections(container) {
     if (navigation) carousel.classList.add(toClassName(navigation));
     // Arrow navigation style "01 / 05 Counter with Arrows" (the other arrow options aren't
     // wired yet): the counter-and-arrows bar of blocks/gen-carousel
-    const wiredArrows = ['arrows-counter', 'arrows-white-circle'];
+    // the wired Arrow navigation style options and their block classes ("on hover" is the White
+    // Circle Arrows shown only while the pointer is over the slides)
+    const wiredArrows = {
+      'arrows-counter': ['arrows-counter'],
+      'arrows-white-circle': ['arrows-white-circle'],
+      'arrows-white-circle-hover': ['arrows-white-circle', 'arrows-on-hover'],
+    };
     const arrowNav = toClassName(arrowNavigationStyle || '');
-    if (wiredArrows.includes(arrowNav)) carousel.classList.add(arrowNav);
+    carousel.classList.add(...(wiredArrows[arrowNav] || []));
     // the header above the slides (Title, Heading type = headingLevel, Description, CTA link,
     // CTA text = ctaLabel, CTA style): read by blocks/gen-carousel/gen-carousel.js
     ['title', 'headinglevel', 'description', 'ctalink', 'ctalabel', 'ctastyle'].forEach((key) => {
