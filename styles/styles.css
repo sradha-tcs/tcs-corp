@@ -924,6 +924,14 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   mask: var(--leading-icon-url) center / contain no-repeat;
 }
 
+/* the tertiary (text link) hover closes the gap to slide its arrow in: the leading icon keeps its
+   8px space from the label (with reduced motion the gap stays, so no extra space is needed) */
+@media (prefers-reduced-motion: no-preference) {
+  :is(a:any-link, button).button.tertiary:is(:hover, :focus-visible) > .button-leading-icon {
+    margin-inline-end: var(--space-200);
+  }
+}
+
 /*
  * icon buttons: icon-only, the icon a mask that follows the text colour. Secondary is the design's
  * carousel arrow: a white circle with a brand outline and icon (fixed brand 400, so it reads the

@@ -698,11 +698,11 @@
   /*
    * CTA Shadow (Primary Only / Secondary Only), Primary and Secondary Buttons only (teaser.js):
    * Figma "Ask Canvas" CTA, a 48px pill on Background Default Secondary with a top border, two
-   * #4E84FF drop shadows (20%, 30%) and a 44px background blur; the same on hover; 48px high
-   * with the 1px border inside the 12px padding, as in Figma
+   * #4E84FF drop shadows (20%, 30%) and a 44px background blur, 48px high with the 1px border
+   * inside the 12px padding, as in Figma. Hover and keyboard focus: the site's hover grey and a
+   * stronger glow (below), fading in 200ms with the button's other colours
    */
-  .teaser .teaser-links .button.button-shadow,
-  .teaser .teaser-links .button.button-shadow:is(:hover, :focus-visible) {
+  .teaser .teaser-links .button.button-shadow {
     justify-content: space-between;
     min-height: 3rem;
     padding:
@@ -717,6 +717,21 @@
       -1rem 0.875rem 1.875rem 0 rgb(78 132 255 / 20%),
       -0.125rem 0.0625rem 0.75rem 0 rgb(78 132 255 / 30%);
     backdrop-filter: blur(2.75rem);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .teaser .teaser-links .button.button-shadow:is(:hover, :focus-visible) {
+    border-color: transparent;
+    border-top-color: var(--color-border-default);
+    background-color: var(--color-bg-secondary-hover);
+    color: var(--color-text-default);
+    box-shadow:
+      -1rem 0.875rem 2.25rem 0 rgb(78 132 255 / 32%),
+      -0.125rem 0.0625rem 1rem 0 rgb(78 132 255 / 45%);
   }
 
   .teaser .teaser-links .button.button-shadow::after {
@@ -1112,12 +1127,19 @@
     order: 0;
   }
 
+  /*
+   * the grid: the kicker across, the title (and author) left, the body right; with Link CTA
+   * Alignment Left the links have their own place right below the title, the body spanning both
+   * rows beside them (without it they were placed in the first free cell: above the title when
+   * there is no kicker, or below the whole body)
+   */
   .teaser.no-image .teaser-content {
     display: grid;
-    grid-template-areas:
-      "kicker kicker"
-      "heading body";
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template:
+      "kicker kicker" auto
+      "heading body" auto
+      "links body" 1fr
+      / minmax(0, 1fr) minmax(0, 1fr);
     gap: 0 var(--space-600);
     align-items: start;
   }
@@ -1137,6 +1159,21 @@
 
   .teaser.no-image .teaser-body {
     grid-area: body;
+  }
+
+  /*
+   * Image ratio Fixed height (ratio-fixed-height): the design's image, 540px high, its width
+   * filling its column (Image & Text beside, above or below the text, and Text split); the photo
+   * is cropped to fit (object-fit: cover). Tablet and mobile keep the Default ratio
+   */
+  .teaser.ratio-fixed-height:not(.background, .card) .teaser-media :is(img, .teaser-animation) {
+    height: 33.75rem; /* 540px */
+    aspect-ratio: auto;
+  }
+
+  .teaser.no-image .teaser-content > .teaser-links {
+    grid-area: links;
+    margin-top: var(--space-1000);
   }
 
   .teaser.background {
@@ -1274,6 +1311,12 @@
     font-weight: var(--label-weight);
     line-height: var(--label-line-height);
     letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
+  }
+
+  /* Eyebrow Font weight (eyebrowFontWeight): Semibold at every width, whatever the Eyebrow Style
+     and Eyebrow Font size; after them, so it wins (Regular, the default, is their own weight) */
+  .teaser.eyebrow-weight-semibold .teaser-eyebrow {
+    font-weight: var(--font-weight-semibold);
   }
 
   /*
