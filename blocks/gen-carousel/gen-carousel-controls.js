@@ -2,47 +2,9 @@
  * Gen Carousel "Arrow navigation style" (arrowNavigationStyle; the former Navigation arrow style,
  * arrowStyle, is merged into it): the pure rules of where the arrows go, kept apart from the DOM
  * code so they can be unit tested (test/gen-carousel/gen-carousel-controls.test.mjs). scripts.js
- * buildCarouselSections passes the section's data-arrownavigationstyle / data-arrowstyle to the
- * block; gen-carousel.js turns them into the block's classes with arrowClasses (an old arrowStyle
+ * buildCarouselSections puts the classes of the wired options on the block (an old arrowStyle
  * value is read when Arrow navigation style is empty or Default).
  */
-
-/**
- * The block classes of each Arrow navigation style option but Default ("on hover" is the White
- * Circle Arrows shown only while the pointer is over the slides). Default and unknown values get
- * no class: the arrows inline with the dots.
- */
-export const ARROW_OPTIONS = {
-  'arrows-overlay-circle': ['arrows-overlay-circle'],
-  'arrows-inline-dots': ['arrows-inline-dots'],
-  'arrows-top-right': ['arrows-top-right'],
-  'arrows-outside': ['arrows-outside'],
-  'arrows-none': ['arrows-none'],
-  'arrows-triangle': ['arrows-triangle'],
-  'arrows-counter': ['arrows-counter'],
-  'arrows-white-circle': ['arrows-white-circle'],
-  'arrows-white-circle-hover': ['arrows-white-circle', 'arrows-on-hover'],
-};
-
-/** an authored value in class-name form, as toClassName (scripts/aem.js) */
-const slug = (value) => String(value ?? '').trim().toLowerCase()
-  .replace(/[^0-9a-z]/g, '-')
-  .replace(/-+/g, '-')
-  .replace(/^-|-$/g, '');
-
-/**
- * The block classes of the authored arrow options.
- * @param {Object} values the block's data attributes
- * @param {string} [values.arrownavigationstyle] Arrow navigation style
- * @param {string} [values.arrowstyle] the former Navigation arrow style, read when Arrow
- *   navigation style is empty or Default
- * @returns {string[]} the classes (none for Default and unknown values)
- */
-export function arrowClasses({ arrownavigationstyle, arrowstyle } = {}) {
-  const value = slug(arrownavigationstyle);
-  const option = value && value !== 'default' ? value : slug(arrowstyle);
-  return Object.hasOwn(ARROW_OPTIONS, option) ? [...ARROW_OPTIONS[option]] : [];
-}
 
 /**
  * The arrow styles: where the previous / next buttons go (placement), their icons (/icons) and
