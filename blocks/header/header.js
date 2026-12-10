@@ -11,6 +11,7 @@ import { getPlaceholders } from '../../utils/placeholders.js';
 import { toSitePath } from '../../utils/urls.js';
 import { getLocale, resolvePagePath } from '../../utils/site.js';
 import { getPages } from '../../utils/query-index.js';
+import { sortMenuChildren } from '../../utils/menu-order.js';
 import { uniqueId } from '../../utils/ids.js';
 import { LIGHT_CLASSES, headerTheme } from './header-theme.js';
 
@@ -241,7 +242,7 @@ async function loadMenuTree(root, depth = 3) {
 
     data
       .filter(({ path }) => path.startsWith(`${base}/`) && levelOf(path) >= 1 && levelOf(path) <= depth)
-      .sort((x, y) => levelOf(x.path) - levelOf(y.path) || y.path.localeCompare(x.path))
+      .sort((x, y) => levelOf(x.path) - levelOf(y.path))
       .forEach(({ path, title }) => {
         const parentPath = path.slice(0, path.lastIndexOf('/')) || '/';
         const parent = nodes.get(parentPath);
@@ -257,6 +258,13 @@ async function loadMenuTree(root, depth = 3) {
         parent.children.push(node);
         nodes.set(path, node);
       });
+    // every level in the design's order (utils/menu-order.js, as the Conversation Canvas menu)
+    const sortLevel = (node) => {
+      if (!node.children.length) return;
+      sortMenuChildren(node.children, node.level + 1);
+      node.children.forEach(sortLevel);
+    };
+    sortLevel(tree);
   } catch (e) {
     // eslint-disable-next-line no-console
     console.error('Failed to load menu tree:', e);

@@ -340,17 +340,20 @@ html[data-header-theme='light'] :is(.header, header) :is(.header-brand, .header-
     z-index: 50;
   }
 
+  /* the menu icon 16px (the close icon below 20px, Figma Circle Menu) */
   .header-menu-toggle::before {
     content: '';
     display: block;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1rem;
+    height: 1rem;
     background-color: var(--color-icon-on-brand);
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cline x1='3' y1='12' x2='21' y2='12'/%3E%3Cline x1='3' y1='18' x2='21' y2='18'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
   /* Close Icon (✕) when open */
   .header-menu-toggle[aria-expanded='true']::before {
+    width: 1.25rem;
+    height: 1.25rem;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
@@ -367,6 +370,10 @@ html[data-header-theme='light'] :is(.header, header) :is(.header-brand, .header-
     height: auto;
     max-height: calc(100dvh - var(--nav-height));
     background-color: var(--color-bg-default) !important;
+
+    /* the menu reaches up into the white logo bar: on scaled displays (125%, 150%) the bar's
+       bottom can fall between two device pixels, and the page showed through as a line */
+    box-shadow: 0 calc(-1 * var(--space-200)) 0 var(--color-bg-default);
     z-index: 40;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -555,9 +562,10 @@ html[data-header-theme='light'] :is(.header, header) :is(.header-brand, .header-
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='12' x2='5' y2='12'/%3E%3Cpolyline points='12 19 5 12 12 5'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
+  /* the L3 list (Figma 5007-1384): 16px around the links */
   .header-menu-drawer .header-l3-list {
     margin: 0;
-    padding: var(--space-200) var(--space-400);
+    padding: var(--space-400);
     list-style: none;
     background-color: var(--header-nav-open-bg);
   }
