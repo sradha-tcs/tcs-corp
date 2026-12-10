@@ -39,8 +39,6 @@ const GLIDE_OPTIONS = { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' 
 const glides = new WeakMap();
 // the row the user sees ({ entry, floating }): the floating row, else the docked one
 let shown = null;
-// px the header Canvas row keeps below the fixed header bar when it rests on the opening section
-const REST_GAP = 16;
 
 const entries = [];
 const registered = new WeakSet();
@@ -53,6 +51,9 @@ let suppressed = false;
 // the entry whose row in place holds focus (see focusin below)
 let focusedEntry = null;
 let firstSectionBottom = null;
+// the header Canvas row rests at the bottom of the window (restOf): pinned there while it is the
+// row in use (apply), so it can't move with the page before it floats
+let headerAtWindow = false;
 // the page loads in steps (sections, images, header, footer): measure once a step has settled
 const RESIZE_SETTLE = 100;
 let settleTimer = 0;
@@ -122,21 +123,21 @@ function openingSection() {
 }
 
 /**
- * Where the header Canvas row rests at the top of the page: the bottom of the opening section
- * (document px), or '' for the bottom of the window (blocks/header/header.css falls back to it)
- * when the opening section is too short for the row to sit below the fixed header bar.
- * @param {Element | null} opener the opening section (loaded)
+ * Where the header Canvas row rests at the top of the page (document px of its bottom, the space
+ * below it included): where it floats, at the bottom of the first screen, the floating offset above
+ * the window's end, whatever the opening section holds (a hero, more content after it, content
+ * taller than the window). So it never comes after other content, never sits on the hero and
+ * floats as the page scrolls without moving, at the same distance from the window's end. Pinned to
+ * the window while it is the row in use (apply: blocks/header/header.css fixes its host), as the
+ * floating row is, so scrolling can't move it before it floats (the browser scrolls the page
+ * ahead of the script).
  * @param {Object | undefined} row the header Canvas entry
- * @returns {string}
+ * @returns {{ rest: string, atWindow: boolean }} rest '' without the header Canvas
+ *   (blocks/header/header.css: the window's bottom)
  */
-function restOf(opener, row) {
-  if (!opener || !row) return '';
-  const bottom = Math.round(opener.getBoundingClientRect().bottom + window.scrollY);
-  // the row and the space below it, then the fixed header bar (its bottom at the top of the page)
-  const below = parseFloat(getComputedStyle(row.slot).scrollMarginBottom) || 0;
-  const room = row.row.offsetHeight + below;
-  const bar = document.querySelector('header .nav-wrapper')?.getBoundingClientRect().bottom || 0;
-  return bottom - room >= bar + REST_GAP ? `${bottom}px` : '';
+function restOf(row) {
+  if (!row) return { rest: '', atWindow: false };
+  return { rest: `${Math.round(window.innerHeight)}px`, atWindow: true };
 }
 
 /**
@@ -213,14 +214,16 @@ function measure() {
     inFooter: !!e.block.closest('footer'),
   })));
   const { scrollY } = window;
-  // the header Canvas row rests on the bottom of the opening section (blocks/header/header.css);
+  // where the header Canvas row rests (restOf: where it floats; blocks/header/header.css),
   // written before the rows are measured, as it moves that row. Until the opening section has
   // loaded its place isn't known: the header Canvas stays hidden, so it doesn't jump into place
   const header = document.querySelector('header');
   const pending = !!opener && opener.dataset.sectionStatus !== 'loaded';
   header?.toggleAttribute('data-canvas-opener-pending', pending);
-  const rest = pending ? firstSectionBottom
-    : restOf(opener, live.find((e) => !e.primary && e.block.closest('header')));
+  const place = pending ? null
+    : restOf(live.find((e) => !e.primary && e.block.closest('header')));
+  const rest = place ? place.rest : firstSectionBottom;
+  if (place) headerAtWindow = place.atWindow;
   if (rest !== firstSectionBottom) {
     firstSectionBottom = rest;
     // used only by the header Canvas (blocks/header/header.css): set on the header
@@ -233,13 +236,17 @@ function measure() {
       };
     }
     const rect = e.slot.getBoundingClientRect();
+    const inHeader = !!e.block.closest('header');
+    // a header row pinned to the window (apply) has its place at the top of the page (its box
+    // doesn't move with the scroll); unpinned it is at that place in the page
+    const at = inHeader && header?.hasAttribute('data-canvas-at-window') ? 0 : scrollY;
     return {
       primary: false,
       floats: e.floats,
       role: roles[i],
-      inHeader: !!e.block.closest('header'),
-      top: rect.top + scrollY,
-      bottom: rect.bottom + scrollY,
+      inHeader,
+      top: rect.top + at,
+      bottom: rect.bottom + at,
       rowHeight: e.row.offsetHeight,
     };
   });
@@ -292,8 +299,9 @@ function handOver(row, from, sameRow = false) {
   // one layout read per hand-over (FLIP: the row's place after the class changes)
   const to = row.getBoundingClientRect();
   const still = prefersReducedMotion() || document.documentElement.classList.contains('adobe-ue-edit');
-  // the floating row is centred with transform (conversation-canvas.css); the row in place isn't
-  const at = (y) => (row.classList.contains(FLOATING) ? `translate(-50%, ${y}px)` : `translateY(${y}px)`);
+  // vertical only: the floating row is centred with its margins (conversation-canvas.css), so the
+  // glide is the same whether the row floats or not, also if that changes while it runs
+  const at = (y) => `translateY(${y}px)`;
   // the width only when it changes (e.g. the docked row on a tablet hero is narrower than the
   // floating row): a width animation lays the row out on every frame; a row of the same width
   // (every hand-over on mobile) moves with transform alone, on the compositor. Not scale: it would
@@ -324,12 +332,24 @@ function apply(result) {
   // else the docked one; Primary docks hand over nothing (they float on their own)
   const was = shown && !shown.entry.primary && shown.entry.block.isConnected ? shown : null;
   const from = was ? inWindow(was.entry.row) : null;
+  // a row on screen in its place that starts floating without having been the row shown (the
+  // header row coming up from below the hero's content): it moves on from where it is, no fade-in
+  const rising = result.owner >= 0 ? live[result.owner] : null;
+  const risingBox = rising && !rising.primary && !rising.row.classList.contains(FLOATING)
+    ? inWindow(rising.row) : null;
   // while a row floats it is the only one in use: the other Canvas rows are placeholders (inert:
   // not clicked, focused or read out, e.g. a row hidden while the floating row comes up to it);
   // with none floating (a row docked) every row is in use. Not in the editor, where authors
   // select them
   const floating = result.owner >= 0;
   const editing = document.documentElement.classList.contains('adobe-ue-edit');
+  // the header row resting at the bottom of the window is pinned there while it is the row in
+  // use (docked at the top of the page, or floating), so it floats without moving; once another
+  // row takes over (a section, the footer) it goes back to its place at the top of the page,
+  // out of view, so only one bar shows
+  const headerIndex = live.findIndex((e) => !e.primary && e.block.closest('header'));
+  document.querySelector('header')?.toggleAttribute('data-canvas-at-window', headerAtWindow
+    && headerIndex >= 0 && (result.docked === headerIndex || result.owner === headerIndex));
   live.forEach((entry, i) => {
     const floats = i === result.owner;
     const { block, row, slot } = entry;
@@ -362,7 +382,7 @@ function apply(result) {
   if (from && now && !now.entry.primary
     && (now.entry !== was.entry || now.floating !== was.floating)) {
     handOver(now.entry.row, from, now.entry === was.entry);
-  }
+  } else if (!from && risingBox) handOver(rising.row, risingBox, true);
   shown = now;
   // focused elements scroll clear of the floating row (scroll-padding-bottom in the CSS)
   const owner = canvases[result.owner];

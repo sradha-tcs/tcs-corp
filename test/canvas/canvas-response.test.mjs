@@ -3,8 +3,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-  answerFor, contextMessages, detectTopic, pageImage, refinementsFor, relatedPages, revealTiming,
-  validatePrompt, wordsOf,
+  answerFor, composeAnswer, contextMessages, detectTopic, isMeaningful, pageImage, refinementsFor,
+  relatedPages, revealTiming, subjectOf, validatePrompt, wordsOf,
 } from '../../scripts/canvas/canvas-response.js';
 import { parseInline, parseMarkdown } from '../../scripts/canvas/canvas-markdown.js';
 import {
@@ -16,10 +16,30 @@ const answers = JSON.parse(fs.readFileSync(new URL('../../scripts/canvas/data/ca
 const ask = (...prompts) => prompts.map((content) => ({ role: 'user', content }));
 
 describe('validatePrompt', () => {
-  it('empty, too long or valid', () => {
+  it('empty, too long, meaningless or valid', () => {
     assert.equal(validatePrompt('  '), 'empty');
-    assert.equal(validatePrompt('x'.repeat(MAX_PROMPT_LENGTH + 1)), 'too-long');
-    assert.equal(validatePrompt('x'.repeat(MAX_PROMPT_LENGTH)), '');
+    assert.equal(validatePrompt('ab'.repeat(MAX_PROMPT_LENGTH)), 'too-long');
+    assert.equal(validatePrompt('ab'.repeat(MAX_PROMPT_LENGTH / 2)), '');
+    assert.equal(validatePrompt('A'), 'unclear');
+    assert.equal(validatePrompt('How can AI help my business?'), '');
+  });
+});
+
+describe('isMeaningful', () => {
+  it('a single letter, digits or punctuation only, one character repeated: no', () => {
+    ['A', 'a', ' a? ', '?', '!!!', '123', '2026', 'aaaa', 'zz', 'x.x', '...'].forEach((prompt) => {
+      assert.equal(isMeaningful(prompt), false, prompt);
+    });
+  });
+
+  it('two letters or digits with a letter, a word, a question: yes', () => {
+    ['AI', 'ai', '5G', 'ok', 'Cloud', 'Agentic AI', 'Où êtes-vous ?', 'Café'].forEach((prompt) => {
+      assert.equal(isMeaningful(prompt), true, prompt);
+    });
+  });
+
+  it('one character is a word in Chinese, Japanese and Korean', () => {
+    ['云', 'AI と', '클'].forEach((prompt) => assert.equal(isMeaningful(prompt), true, prompt));
   });
 });
 
@@ -40,9 +60,11 @@ describe('contextMessages', () => {
 });
 
 describe('the dummy answers (canvas-answers.json)', () => {
-  it('every topic has an answer and refinements, and its pattern is valid', () => {
+  it('every topic has intros, headings, points, closings, refinements and a label; its pattern is valid', () => {
     Object.entries(answers.topics).forEach(([name, topic]) => {
-      assert.ok(topic.answer?.length > 50, `${name} answer`);
+      ['intros', 'headings', 'closings'].forEach((key) => assert.ok(topic[key]?.length >= 1, `${name} ${key}`));
+      assert.ok(topic.points?.length >= 6, `${name} points`);
+      assert.ok(topic.label?.trim(), `${name} label`);
       assert.ok(topic.refinements?.length >= 3, `${name} refinements`);
       if (topic.pattern) assert.doesNotThrow(() => new RegExp(topic.pattern, 'i'), name);
     });
@@ -63,13 +85,27 @@ describe('the dummy answers (canvas-answers.json)', () => {
     assert.equal(detectTopic(ask('Modernise our cloud', 'Tell me more'), answers), 'cloud');
   });
 
-  it('answers in Markdown with a heading and a list (as the design)', () => {
-    const { answer, refinements, topic } = answerFor(ask('Agentic AI'), answers);
+  it('answers in Markdown with a heading and a list of 3 to 6 points (as the design)', () => {
+    const { answer, refinements, topic } = answerFor(ask('Agentic AI'), answers, { random: () => 0 });
     assert.equal(topic, 'ai');
     const blocks = parseMarkdown(answer);
     assert.equal(blocks.find((b) => b.type === 'heading')?.inline[0].text, 'Frame the opportunity');
-    assert.equal(blocks.find((b) => b.type === 'list')?.items.length, 4);
+    assert.equal(blocks.find((b) => b.type === 'list')?.items.length, 3);
+    const most = answerFor(ask('Agentic AI'), answers, { random: () => 0.999 });
+    assert.equal(parseMarkdown(most.answer).find((b) => b.type === 'list')?.items.length, 6);
     assert.deepEqual(refinements, ['Explore AI and data', 'Modernise our cloud', 'Show me industry examples', 'Create a phased roadmap']);
+  });
+
+  it('answers the question\'s own topic (industries before the general topics)', () => {
+    [['AI in banking', 'banking'], ['How do retailers use data?', 'retail'], ['Tell me about cyber security', 'cybersecurity'],
+      ['What is TCS doing on net zero?', 'sustainability'], ['Who is TCS?', 'about'], ['quantum computing', 'innovation'],
+      ['How can I join TCS?', 'careers'], ['supply chain resilience', 'supply'], ['5G for enterprises', 'telecom'],
+      ['patient experience in hospitals', 'healthcare'], ['What does a smart factory look like?', 'manufacturing']]
+      .forEach(([q, name]) => assert.equal(detectTopic(ask(q), answers), name, q));
+  });
+
+  it('a question outside the topics is named in the general answer', () => {
+    assert.match(answerFor(ask('Best pizza in town?'), answers).answer, /\*\*Best pizza in town\*\*/);
   });
 
   it('after a thumbs down the first refinement offers an expert', () => {
@@ -138,5 +174,37 @@ describe('revealTiming', () => {
 describe('parseInline', () => {
   it('bold, emphasis and links', () => {
     assert.deepEqual(parseInline('**Start:** go').map((p) => p.type), ['strong', 'text']);
+  });
+});
+
+describe('composeAnswer', () => {
+  const topic = {
+    intros: ['On {subject}: one', 'two'], headings: ['H'], points: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], closings: ['end'],
+  };
+
+  it('one intro, a heading, 3 to 6 points in a random order, a closing, the note', () => {
+    const counts = new Set();
+    const generator = { seed: 0 };
+    const random = () => {
+      generator.seed = (generator.seed * 9301 + 49297) % 233280;
+      return generator.seed / 233280;
+    };
+    for (let i = 0; i < 40; i += 1) {
+      const answer = composeAnswer(topic, 'Cloud?', { random, previewNote: 'note' });
+      const points = answer.match(/^- \w$/gm);
+      counts.add(points.length);
+      assert.equal(new Set(points).size, points.length, 'no point twice');
+      assert.ok(answer.startsWith('On Cloud: one') || answer.startsWith('two'));
+      assert.ok(answer.includes('## H') && answer.endsWith('end\n\nnote'));
+    }
+    assert.deepEqual([...counts].sort(), [3, 4, 5, 6]);
+  });
+
+  it('a topic without points answers its answer', () => {
+    assert.equal(composeAnswer({ answer: 'Fixed.' }, 'q'), 'Fixed.');
+  });
+
+  it('subjectOf: no closing punctuation, no Markdown', () => {
+    assert.equal(subjectOf('  How *can* TCS help?  '), 'How can TCS help');
   });
 });
