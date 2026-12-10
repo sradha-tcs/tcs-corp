@@ -13,7 +13,7 @@ import {
   STICKY_SCROLL, STICKY_SCROLL_MEDIA, scrollDrivenAllowed, slideScrollTop, slidesFit, stepIndex,
 } from './gen-carousel-scroll.js';
 import {
-  ARROW_STYLES, controlsExtras, controlsLayout, readArrowStyle,
+  ARROW_STYLES, arrowClasses, controlsExtras, controlsLayout, readArrowStyle,
 } from './gen-carousel-controls.js';
 import { CTA_STYLES, INTRO_KEYS, readIntro } from './gen-carousel-intro.js';
 
@@ -139,6 +139,10 @@ function readInterval(block) {
  * @param {Element} block The block element
  */
 export default async function decorate(block) {
+  // Arrow navigation style (data attributes from scripts.js buildCarouselSections): its classes
+  block.classList.add(...arrowClasses(block.dataset));
+  delete block.dataset.arrownavigationstyle;
+  delete block.dataset.arrowstyle;
   const t = await getPlaceholders();
   const id = uniqueId('gen-carousel');
   const nav = readNavigation(block);
