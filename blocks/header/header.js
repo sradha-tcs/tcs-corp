@@ -308,7 +308,7 @@ function buildMobileSearch(t) {
   input.type = 'search';
   input.name = 'q';
   input.id = uniqueId('header-search');
-  input.placeholder = t('headerSearchPlaceholder', 'Ask us about transformation...');
+  input.placeholder = t('headerSearchPlaceholder', 'Ask us about transformational AI');
   input.autocomplete = 'off';
 
   // the field's name (a placeholder alone isn't a label: WCAG 1.3.1, 3.3.2, 4.1.2)

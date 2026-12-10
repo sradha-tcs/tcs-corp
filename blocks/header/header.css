@@ -570,7 +570,12 @@ html[data-header-theme='light'] :is(.header, header) :is(.header-brand, .header-
     background-color: var(--header-nav-open-bg);
   }
 
-  /* Bottom AI search (design: FloatingPromptBar, 72px, the pill outline, 40px blur) */
+  /*
+   * Bottom AI search: the Conversation Canvas search bar's design (blocks/conversation-canvas,
+   * light tone): a 72px pill with a 2px outline and the soft shade below it, the field 8px in,
+   * a 36px mic and a 36px submit button (grey, the brand blue once something is typed). The
+   * values are the Canvas's own (its variables are scoped to the Canvas block)
+   */
   .header-mobile-search {
     width: 100%;
   }
@@ -582,11 +587,11 @@ html[data-header-theme='light'] :is(.header, header) :is(.header-brand, .header-
     gap: 0.625rem;
     width: 100%;
     height: 4.5rem;
-    padding: var(--space-300) 0.875rem var(--space-300) 1.125rem;
-    border: var(--border-width-100) solid var(--color-border-neutral-secondary);
-    border-radius: var(--radius-full);
+    padding: var(--space-300);
+    border: var(--border-width-200) solid rgb(12 12 13 / 80%);
+    border-radius: 3.625rem;
     background-color: var(--color-bg-default);
-    backdrop-filter: blur(2.5rem);
+    box-shadow: var(--shadow-400);
   }
 
   /* the field has no outline of its own: the form shows keyboard focus (WCAG 2.4.7) */
@@ -597,27 +602,45 @@ html[data-header-theme='light'] :is(.header, header) :is(.header-brand, .header-
 
   .header-search-form input {
     flex: 1 1 auto;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 1.875rem;
+    margin: 0;
     border: none;
     outline: none;
-    padding: 0;
+    padding: 0 0 0 var(--space-200);
+    background: none;
     font-family: var(--body-font-family);
     font-size: 1rem; /* 16px: smaller text makes iOS zoom into the field */
     font-weight: var(--font-weight-medium);
-    line-height: 1.375rem;
+    line-height: 1.4;
     letter-spacing: calc(-0.005 * 1rem);
-    color: var(--color-text-default);
+    color: var(--black-1000);
+    text-overflow: ellipsis;
   }
 
   .header-search-form input::placeholder {
-    color: var(--color-text-default);
-    opacity: 0.65;
+    color: var(--black-1000);
+    opacity: 0.8;
+  }
+
+  /* the field in the light weight from 641px, as the Canvas bar on tablet */
+  @media (width > 640px) {
+    .header-search-form input {
+      font-weight: var(--font-weight-light);
+    }
   }
 
   .header-mic-btn {
+    display: grid;
     flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
     border: none;
+    border-radius: var(--radius-full);
+    padding: 0;
     background: transparent;
     cursor: pointer;
   }
@@ -625,41 +648,44 @@ html[data-header-theme='light'] :is(.header, header) :is(.header-brand, .header-
   .header-mic-btn::before {
     content: '';
     display: block;
-    width: var(--icon-size-s);
-    height: var(--icon-size-s);
-    background-color: var(--color-text-secondary);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Cline x1='12' y1='19' x2='12' y2='22'/%3E%3C/svg%3E") center / contain no-repeat;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--slate-700);
+    mask: url('../../icons/mic.svg') center / contain no-repeat;
   }
 
   .header-submit-btn {
+    display: grid;
     flex: none;
+    place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: var(--radius-full);
+    margin: 0;
     border: none;
-    background-color: var(--color-bg-secondary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border-radius: var(--radius-full);
+    padding: 0;
+    background-color: #e8e8e8; /* the Canvas's control surface (no design token) */
+    transition: background-color 0.2s ease;
   }
 
-  /* design: FloatingPromptBar submit, the brand fill once there is a question */
+  /* the brand blue once there is a question (the Canvas bar's has-value state) */
   .header-submit-btn:not(:disabled) {
-    background-color: var(--color-bg-brand);
+    background-color: var(--brand-400);
     cursor: pointer;
   }
 
   .header-submit-btn::before {
     content: '';
     display: block;
-    width: 1.25rem;
-    height: 1.25rem;
-    background-color: var(--color-icon-disabled);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3Cpolyline points='12 5 19 12 12 19'/%3E%3C/svg%3E") center / contain no-repeat;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--slate-700);
+    mask: url('../../icons/arrow-right.svg') center / contain no-repeat;
+    transition: background-color 0.2s ease;
   }
 
   .header-submit-btn:not(:disabled)::before {
-    background-color: var(--color-icon-on-brand);
+    background-color: var(--grey-200);
   }
 
   body.nav-menu-open {
