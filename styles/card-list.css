@@ -42,7 +42,7 @@
    * article-card), panel and report title Heading 3 medium (design theme-card), statistic (design
    * stat-card), label kicker and meta regular (design article-card metadata), row title Display 3
    * at every width, medium (design list-showcase article-row; KB-D-107), feature
-   * title Heading 1 regular (design featured-insight)
+   * title Heading 2 regular (the global H2, KB-D-114; was Heading 1)
    */
   --list-card-title-size: var(--heading-font-size-s);
   --list-card-title-line: var(--heading-line-height-s);
@@ -697,10 +697,12 @@
   max-width: 37.5rem; /* design: featured-insight title 600px */
   margin: 0;
   color: var(--color-text-on-neutral);
-  font-size: var(--heading-font-size-xxl);
+
+  /* the global H2 type: 28 / 36 / 40px, line height 1.2, -0.025em, regular (KB-D-114) */
+  font-size: var(--heading-font-size-xl);
   font-weight: var(--font-weight-regular);
-  line-height: var(--heading-line-height-xxl);
-  letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
 
 /* the description (global body type: 14px / 19.6px, 400), white, without a hover effect */
