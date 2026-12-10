@@ -8,7 +8,9 @@ import {
 } from './aem.js';
 import { decorateRichtext } from './editor-support-rte.js';
 import { applyBlockOptions } from '../decorators/block-options-decorator.js';
-import { decorateButtons, decorateMain, decorateSectionsWithOptions } from './scripts.js';
+import {
+  aliasLegacyBlocks, decorateButtons, decorateMain, decorateSectionsWithOptions,
+} from './scripts.js';
 
 let promiseChanges$ = Promise.resolve();
 
@@ -64,6 +66,8 @@ async function applyChanges(event) {
         // the block is replaced: its ids go first, so the new one gets them (not "-2")
         dropIds(block);
         block.insertAdjacentElement('afterend', newBlock);
+        // a block authored under a former name (TCS Header) is decorated as its successor
+        aliasLegacyBlocks(newBlock);
         decorateButtons(newBlock);
         decorateIcons(newBlock);
         decorateBlock(newBlock);
@@ -84,6 +88,7 @@ async function applyChanges(event) {
           newSection.style.display = 'none';
           dropIds(element);
           element.insertAdjacentElement('afterend', newSection);
+          aliasLegacyBlocks(newSection);
           decorateButtons(newSection);
           decorateIcons(newSection);
           decorateRichtext(newSection);

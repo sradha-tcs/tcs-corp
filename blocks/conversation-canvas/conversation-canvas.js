@@ -3,6 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import { buildImage } from '../../decorators/responsive-image-decorator.js';
 import { getPageTags } from '../../utils/metadata.js';
 import { getPages } from '../../utils/query-index.js';
+import { MENU_L1_PAGES, sortMenuChildren } from '../../utils/menu-order.js';
 import { getLocale, indexRoot, pagePath } from '../../utils/site.js';
 import { resolveTags } from '../../utils/taxonomy.js';
 import { hideVisually } from '../../decorators/a11y-decorator.js';
@@ -48,52 +49,10 @@ const MENU_WINDOW_MARGIN = 24;
 // (by page name) shows only these, in this order, with these labels (placeholders, English
 // fallbacks); a page without a published page of its own (Insights, News and Events) still leads
 // to its pages. Any other root (e.g. a folder such as curated-design-pages) lists all its pages
-const L1_PAGES = [
-  { name: 'what-we-do', key: 'canvasMenuWhatWeDo', label: 'What we do' },
-  { name: 'who-we-are', key: 'canvasMenuWhoWeAre', label: 'Who We are' },
-  { name: 'insights', key: 'canvasMenuInsights', label: 'Insights' },
-  { name: 'careers', key: 'canvasMenuCareers', label: 'Careers' },
-  { name: 'news-and-events', key: 'canvasMenuNewsAndEvents', label: 'News & Events' },
-  { name: 'investor', key: 'canvasMenuInvestors', label: 'Investors' },
-];
-
-const L1_ORDER = L1_PAGES.map(({ label }) => label.toLowerCase());
-
-const L2_ORDER = [
-  'Industries',
-  'Services',
-  'Products & Platforms',
-  'Customers',
-  'Partnerships',
-  'Research & Innovation',
-].map((s) => s.toLowerCase());
+const L1_PAGES = MENU_L1_PAGES;
 
 function getNodeTitle(title, path) {
   return (title || path.split('/').pop().replace(/-/g, ' ')).trim();
-}
-
-function sortChildren(children, level) {
-  return children.sort((a, b) => {
-    const titleA = a.title.toLowerCase();
-    const titleB = b.title.toLowerCase();
-
-    if (level === 1) {
-      const idxA = L1_ORDER.indexOf(titleA);
-      const idxB = L1_ORDER.indexOf(titleB);
-      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-      if (idxA !== -1) return -1;
-      if (idxB !== -1) return 1;
-    } else if (level === 2) {
-      const idxA = L2_ORDER.indexOf(titleA);
-      const idxB = L2_ORDER.indexOf(titleB);
-      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-      if (idxA !== -1) return -1;
-      if (idxB !== -1) return 1;
-    }
-
-    // L3+ or unlisted items: ascending alphabetical order
-    return a.title.localeCompare(b.title);
-  });
 }
 
 function readBlock(block) {
@@ -211,7 +170,7 @@ async function loadMenuTree(root, depth) {
     // Recursively sort children at each level (the design's first level keeps its order)
     const applySorting = (node) => {
       if (!node.children.length) return;
-      if (!(node === tree && l1.length)) sortChildren(node.children, node.children[0].level);
+      if (!(node === tree && l1.length)) sortMenuChildren(node.children, node.children[0].level);
       node.children.forEach(applySorting);
     };
 

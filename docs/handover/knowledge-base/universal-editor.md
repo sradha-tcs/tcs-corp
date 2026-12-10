@@ -46,7 +46,7 @@ Definitions are grouped in `component-definition.json`: Default Content (Text, T
 
 - **Proxy blocks keep the built-in's fields** (KB-D-084): the Title Block's `title` and `titleType`, the Text Block's rich text `text` (its template names the Text component's `richtext` filter, so the same RTE toolbar applies to the block's rich text field) and the Image Block's `image` and `imageAlt` are the built-in components' fields, so they edit in place as before; Title Type and Alt Text collapse into the title and the image as in the built-ins.
 - **The template name is the block class**: AEM renders a block with the class-name form of its template name, not the component id ("Button Block" gives `button-block`; "Column Break" gives `column-break`). `test/models/block-names.test.mjs` checks that every block component's template name names a block folder.
-- **Key-value blocks** (17: Anchor List, Button, Cards, Column Break, Conversation Canvas, Filter List, List, Page Header, Quote, Separator, Tab, Table List, Tabs block, TCS Header, Teaser, Testimonial, Video) render one `name | value` row per field, read with `readProperties` (`utils/properties.js`). The other blocks render a row per field (or group) in model order.
+- **Key-value blocks** (17: Anchor List, Button, Cards, Column Break, Conversation Canvas, Filter List, List, Page Header, Quote, Separator, Tab, Table List, Tabs block, Header, Teaser, Testimonial, Video) render one `name | value` row per field, read with `readProperties` (`utils/properties.js`). The other blocks render a row per field (or group) in model order.
 - **Only standard resource types** are allowed (`xwalk/no-custom-resource-types`).
 
 ## Filters
@@ -126,7 +126,7 @@ Property naming habits in the models: camelCase names (`showEyebrow`, `desktopCo
 ## Defaults and the Template-Value Rule
 
 - **Template values are stored.** New components get their definition template values written to the content, so a sample text in a template appears on every new item: no sample content in templates or model defaults. Use them only for settings (`buttonView: button`, `titleType: h2`, `desktopMode: grid`).
-- Corrected cases (re-audit): Table List "Explore" (R-A-6), Tab title "Tab" (R-C-10), Accordion Item Lorem Ipsum (R-C-11), Table rows "Column1" (R-D-9). Retained exceptions: the Submit Button `label` "Send" (template value; localised by translation only, re-audit review D, low) and the TCS Header logo alt defaults ("Tata Consultancy Services", "TATA Group").
+- Corrected cases (re-audit): Table List "Explore" (R-A-6), Tab title "Tab" (R-C-10), Accordion Item Lorem Ipsum (R-C-11), Table rows "Column1" (R-D-9). Retained exceptions: the Submit Button `label` "Send" (template value; localised by translation only, re-audit review D, low) and the Header logo alt defaults ("Tata Consultancy Services", "TATA Group").
 - **Model `value`** (672 fields) is the dialog default; keep it equal to the code's default so an empty value and the default render the same (Hero CTA Arrow default corrected to Auto in the audit).
 - UI text that isn't authored content comes from placeholders (`utils/placeholders.js`), never from defaults.
 
@@ -192,7 +192,7 @@ The audit recommends removing the legacy multifields after confirming that no pr
 
 | Purpose | Fields |
 | --- | --- |
-| Alt text (collapses into its image) | 16 `*Alt` fields: Image, Section and Columns Container background, Card, List Item, Hero image and icon, Quote, Teaser and author images, Testimonial author, TCS Header logos, Embed placeholder, Canvas icon, Video poster |
+| Alt text (collapses into its image) | 16 `*Alt` fields: Image, Section and Columns Container background, Card, List Item, Hero image and icon, Quote, Teaser and author images, Testimonial author, Header logos, Embed placeholder, Canvas icon, Video poster |
 | Accessible names | Card and List Item `ariaLabel`, Gen Carousel `carouselAriaLabel`, Tabs / Tabs block `tabsAriaLabel`, Separator `accessibleLabel` and `accessibilityMode` (decorative / semantic) |
 | Headings | `titleType` and similar Title Type selects (h1 to h6) next to titles |
 | Media | Video `transcript`, `captions`, `captionsLanguage`, `captionsLabel`, `privacyMode` |
@@ -236,7 +236,7 @@ Sources: [BLOCK-ECOSYSTEM-AUDIT.md](https://github.com/sradha-tcs/tcs-corp-deliv
 
 | Rule | Checks |
 | --- | --- |
-| `xwalk/max-cells` | Cells a model renders (collapse suffixes fold into their base field, `prefix_*` groups count once, tabs don't count, a multi container counts once); key-value models and `*-metadata` models are exempt. Limits: `*` 4, `section` 6, `tabs` 21, `gen-carousel` 18, `columns-container` 22, `table-list` 10, `table-list-card` 6, `list-item` 19, `card` 16, `table-col-5` 5, `field-text` / `field-select` / `field-textarea` 6, `field-checkbox` / `contact-card` 5 |
+| `xwalk/max-cells` | Cells a model renders (collapse suffixes fold into their base field, `prefix_*` groups count once, tabs don't count, a multi container counts once); key-value models and `*-metadata` models are exempt. Limits: `*` 4, `section` 6, `tabs` 21, `gen-carousel` 18, `columns-container` 22, `table-list` 10, `table-list-card` 6, `list-item` 19, `card` 16, `table-col-5` 5, `field-text` / `field-select` / `field-combined` / `field-textarea` 7, `field-checkbox`, `field-calendar`, `field-cta`, `field-repeater` 6, `field-richtext` 5, `contact-card` 8 (as in `.eslintrc.js` on 25 November 2026) |
 | `xwalk/invalid-field-name` | Name syntax (see Naming) |
 | `xwalk/no-duplicate-fields` | No duplicate names in a model |
 | `xwalk/no-orphan-collapsible-fields` | A suffixed field needs its base field |

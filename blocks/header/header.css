@@ -1,14 +1,80 @@
-/*
- * TCS Header: Navigation Bar
- * Desktop & Tablet (> 640px): TCS Logo on the left (nav-brand), TATA Logo on the right (nav-tools).
- * Mobile (<= 640px): TCS & TATA logos grouped on the left, circular hamburger toggle on the right.
- */
+/* ==========================================================================
+   Header: Bar & Logos
+   Below 1024px: the TCS and TATA logos on the left (1rem apart), the menu toggle on the right.
+   From 1024px (no toggle): TCS on the left, TATA on the right (Figma logo bar).
+   ========================================================================== */
 
-/*
- * header and nav layout: the bar's background edge to edge, its content at most the page width
- * (1728px), centred; 16px at the sides below 1024px (design: FloatingPromptBar mobile header,
- * 16px), the page gutter from 1024px (design: Brand bar, padding var(--page-gutter))
- */
+.header .header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-400);
+}
+
+.header .header-bar .header-menu-toggle {
+  margin-left: auto;
+}
+
+@media (width >= 1024px) {
+  .header .header-bar {
+    justify-content: space-between;
+  }
+}
+
+/* in the site header the logos follow the bar's overlay fade (--header-logo-invert, below) */
+header nav :is(.header-brand, .header-group) img {
+  filter: brightness(0) invert(var(--header-logo-invert, 0));
+}
+
+.header :is(.header-brand, .header-group) {
+  display: block;
+  color: var(--color-text-default);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.header :is(.header-brand, .header-group) picture,
+.header :is(.header-brand, .header-group) img {
+  display: block;
+}
+
+.header :is(.header-brand, .header-group) img {
+  width: auto;
+  height: 1.2104rem;
+}
+
+.header .header-group img {
+  height: var(--icon-size-s);
+}
+
+@media (width > 640px) {
+  .header .header-brand img {
+    height: 1.9165rem;
+  }
+
+  .header .header-group img {
+    height: 2.375rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .header .header-brand img {
+    width: 9.125rem; /* design: Brand bar logo 146px */
+    height: 2.1875rem; /* design: Brand bar logo 35px */
+  }
+
+  .header .header-group img {
+    height: 2.75rem; /* design: Brand bar secondary logo 44px */
+  }
+}
+
+/* ==========================================================================
+   Site header: <header><div class="nav-wrapper"><nav id="nav"> (the Navigation page, with this
+   block) and <div class="nav-canvas"> (header Canvases), built by header.js
+   decorateSiteHeader. Other blocks rely on header .nav-wrapper, #nav and --nav-height.
+   ========================================================================== */
+
+/* Header position (Header dialog: Sticky or Float per device, <html data-header-position-*>) */
 header .nav-wrapper {
   --header-fade-progress: var(--header-scroll-progress, 0);
 
@@ -67,6 +133,11 @@ header .nav-wrapper {
   }
 }
 
+/*
+ * the bar's background edge to edge, its content at most the page width, centred; 16px at the
+ * sides below 1024px (design: FloatingPromptBar mobile header, 16px), the page gutter from 1024px
+ * (design: Brand bar, padding var(--page-gutter))
+ */
 header nav {
   box-sizing: border-box;
   display: flex;
@@ -86,108 +157,54 @@ header nav {
   }
 }
 
-header nav p {
-  margin: 0;
-  line-height: 1;
+/* the Navigation page's Header block section takes the bar's full width */
+header nav > .section:has(.header) {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 header nav a:any-link {
   color: currentcolor;
 }
 
-/* brand (left) and tools (right) */
-header nav .nav-brand {
-  display: flex;
-  align-items: center;
-  line-height: 1;
-}
-
-header nav .nav-tools {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-400);
-}
-
-header nav :is(.nav-brand, .nav-tools) :is(a, picture) {
-  display: block;
-}
-
 /*
- * logo sizes: below 1024px TCS 112.82 x 26.89px and TATA 29.55 x 26px (header README, logo size
- * correction of 6 November 2026); desktop the design's Brand bar, TCS 146 x 35px, TATA 44px high
+ * the logo bar below 1024px: TCS 112.82 x 26.89px and TATA 29.55 x 26px (logo size correction of
+ * 6 November 2026, one size for mobile and tablet); from 1024px the design's Brand bar (above)
  */
-header nav :is(.nav-brand, .nav-tools) img {
-  display: block;
-  width: auto;
-  filter: brightness(0) invert(var(--header-logo-invert, 0));
-}
-
-/* a tools image outside the logo bar's paragraph (a nav page without a TCS Header) */
-header nav .nav-tools img {
-  height: var(--icon-size-s);
-}
-
-@media (width > 640px) {
-  header nav .nav-tools img {
-    height: 2.375rem;
-  }
-}
-
-@media (width >= 1024px) {
-  header nav .nav-brand img {
-    width: 9.125rem; /* design: Brand bar logo 146px */
-    height: 2.1875rem; /* design: Brand bar logo 35px */
-  }
-
-  header nav .nav-tools img {
-    height: 2.75rem; /* design: Brand bar secondary logo 44px */
-  }
-}
-
-/* ==========================================================================
-   Mobile and tablet header (< 1024px): both logos at the left, the menu button at the right
-   ========================================================================== */
-
 @media (width < 1024px) {
-  header nav {
-    --header-brand-width: 7.0512rem;
-
-    position: relative;
-  }
-
-  /* Group both logos on the left */
-  header nav .nav-brand {
-    order: 0;
-  }
-
-  header nav .nav-brand img {
-    width: var(--header-brand-width);
+  header nav .header .header-brand img {
+    width: 7.0512rem;
     height: 1.6806rem;
     object-fit: contain;
   }
 
-  header nav .nav-tools {
-    order: 1;
-  }
-
-  /* Pin the TATA logo next to the TCS logo, 16px after it */
-  header nav .nav-tools p {
-    position: absolute;
-    left: calc(var(--space-400) + var(--header-brand-width) + var(--space-400));
-  }
-
-  header nav .nav-tools p img {
+  header nav .header .header-group img {
     width: 1.8469rem;
     height: 1.625rem;
     object-fit: contain;
   }
 }
 
-/* ==========================================================================
-   Header Canvas (Conversation Canvas layout support)
-   ========================================================================== */
+/* Header over the first block: the bar is transparent over a dark opening and fades to white */
+:where(html[data-header-overlay='always']) header .nav-wrapper,
+:where(html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-light, .bg-white, .light, .variation-article-case-study))) header .nav-wrapper {
+  --header-logo-invert: calc(1 - var(--header-fade-progress));
 
+  /* rgb(), not a token: header.js reads the bar's computed rgba() alpha (header-theme.js) */
+  background-color: rgb(255 255 255 / var(--header-fade-progress));
+}
+
+:where(body:has(main > .section:first-child .hero:is(.bg-light, .bg-white, .light))) header .nav-wrapper {
+  --header-logo-invert: 0;
+}
+
+header .nav-wrapper:has(.header-menu-toggle[aria-expanded='true']) {
+  --header-logo-invert: 0;
+
+  background-color: var(--color-bg-default);
+}
+
+/* Header Canvas: the header's Conversation Canvases lie on the bottom of the opening section */
 header:has(.nav-canvas) {
   height: var(--nav-height);
 }
@@ -217,7 +234,7 @@ html:not([data-canvas-journey-state]) header .nav-canvas {
   visibility: hidden;
 }
 
-header:has(.tcs-header-menu-toggle[aria-expanded='true']) .nav-canvas {
+header:has(.header-menu-toggle[aria-expanded='true']) .nav-canvas {
   visibility: hidden;
 }
 
@@ -249,8 +266,8 @@ header .nav-canvas .conversation-canvas::before {
   display: none;
 }
 
-/* the header Canvas row is as wide as its bar (the docked and floating widths: conversation-canvas.css;
-   tablet and desktop from 641px, the site's breakpoints, KB-D-088) */
+/* the header Canvas row is as wide as its bar (the docked and floating widths:
+   conversation-canvas.css; tablet and desktop from 641px, the site's breakpoints, KB-D-088) */
 @media (width > 640px) {
   header .nav-canvas .conversation-canvas-search {
     width: auto;
@@ -258,20 +275,401 @@ header .nav-canvas .conversation-canvas::before {
   }
 }
 
-:where(html[data-header-overlay='always']) header .nav-wrapper,
-:where(html:not([data-header-overlay='never']) body:has(main > .section:first-child .hero:not(.bg-light, .bg-white, .light, .variation-article-case-study))) header .nav-wrapper {
-  --header-logo-invert: calc(1 - var(--header-fade-progress));
-
-  /* rgb(), not a token: tcs-header.js reads the bar's computed rgba() alpha (header-theme.js) */
-  background-color: rgb(255 255 255 / var(--header-fade-progress));
+/*
+ * Logo colour from the background behind the header bar (<html data-header-theme>, set by
+ * header.js setupDynamicLogoTheme): dark, white logos; light, black logos; black while the
+ * menu is open. In the site header the block sits in the header's nav, hence `header`;
+ * ordered by specificity.
+ */
+:is(.header, header) :is(.header-brand, .header-group) img {
+  transition: filter 0.2s ease;
 }
 
-:where(body:has(main > .section:first-child .hero:is(.bg-light, .bg-white, .light))) header .nav-wrapper {
-  --header-logo-invert: 0;
+html[data-header-theme='dark'] :is(.header, header) :is(.header-brand, .header-group) img {
+  --header-logo-invert: 1;
+
+  filter: brightness(0) invert(1) !important;
 }
 
-header .nav-wrapper:has(.tcs-header-menu-toggle[aria-expanded='true']) {
+html[data-header-theme='light'] :is(.header, header) :is(.header-brand, .header-group) img {
   --header-logo-invert: 0;
 
-  background-color: var(--color-bg-default);
+  filter: brightness(0) invert(0) !important;
+}
+
+:is(.header, header):has(.header-menu-toggle[aria-expanded='true']) :is(.header-brand, .header-group) img {
+  --header-logo-invert: 0;
+
+  filter: brightness(0) invert(0) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.header, header) :is(.header-brand, .header-group) img {
+    transition: none;
+  }
+}
+
+/* Hide Hamburger toggle & Drawer on Desktop */
+@media (width >= 1024px) {
+  .header-menu-toggle,
+  .header-menu-drawer {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile Responsive Layout (<= 640px)
+   ========================================================================== */
+
+@media (width < 1024px) {
+  /* the circular menu button (design: FloatingPromptBar menu toggle 59px) */
+  .header-menu-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 3.6875rem;
+    height: 3.6875rem;
+    min-width: 3.6875rem;
+    min-height: 3.6875rem;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--color-bg-brand);
+    cursor: pointer;
+    backdrop-filter: blur(0.8563rem);
+    padding: 0;
+    z-index: 50;
+  }
+
+  /* the menu icon 16px (the close icon below 20px, Figma Circle Menu) */
+  .header-menu-toggle::before {
+    content: '';
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--color-icon-on-brand);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cline x1='3' y1='12' x2='21' y2='12'/%3E%3Cline x1='3' y1='18' x2='21' y2='18'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* Close Icon (✕) when open */
+  .header-menu-toggle[aria-expanded='true']::before {
+    width: 1.25rem;
+    height: 1.25rem;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* The Mobile Drawer Container */
+  .header-menu-drawer {
+    display: none;
+  }
+
+  .header-menu-drawer:not([hidden]) {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed;
+    inset: var(--nav-height) 0 0;
+    height: auto;
+    max-height: calc(100dvh - var(--nav-height));
+    background-color: var(--color-bg-default) !important;
+
+    /* the menu reaches up into the white logo bar: on scaled displays (125%, 150%) the bar's
+       bottom can fall between two device pixels, and the page showed through as a line */
+    box-shadow: 0 calc(-1 * var(--space-200)) 0 var(--color-bg-default);
+    z-index: 40;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /*
+   * Navigation body (Figma 2957-18746): the main view (L1 accordions, AI search) or the L3 panel.
+   * The drawer may be moved into the header's nav wrapper, outside the block, so its rules are
+   * scoped to the drawer.
+   */
+  .header-drawer-content {
+    /* Figma open accordion and L3 list background (no design token) */
+    --header-nav-open-bg: #f2f6fc;
+
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-400) var(--space-400) var(--space-1000);
+    box-sizing: border-box;
+    background-color: var(--color-bg-default);
+  }
+
+  .header-menu-drawer :is(.header-drawer-main, .header-l3-panel) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header-menu-drawer .header-drawer-main {
+    gap: var(--space-800);
+  }
+
+  .header-menu-drawer :is(.header-drawer-main, .header-l3-panel, .header-accordion-submenu)[hidden] {
+    display: none;
+  }
+
+  /* L1 accordions */
+  .header-menu-drawer .header-accordion-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-top: var(--border-width-100) solid var(--color-border-default);
+  }
+
+  .header-menu-drawer .header-accordion-item {
+    box-sizing: border-box;
+    width: 100%;
+    border-bottom: var(--border-width-100) solid var(--color-border-default);
+    background-color: var(--color-bg-default);
+    transition: background-color 0.2s ease;
+  }
+
+  .header-menu-drawer .header-accordion-item.is-open {
+    border-bottom-color: transparent;
+    background-color: var(--header-nav-open-bg);
+  }
+
+  /* the row toggles the accordion; its label is a link to the L1 page */
+  .header-menu-drawer .header-accordion-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--space-400);
+    min-height: 4.5rem; /* design: mobile navigation row 72px */
+    padding: 0 var(--space-400);
+  }
+
+  .header-menu-drawer .header-accordion-header:has(.header-accordion-toggle) {
+    cursor: pointer;
+  }
+
+  .header-menu-drawer .header-accordion-label {
+    flex: 1 1 auto;
+    padding-block: 0.6rem;
+    color: var(--color-text-default);
+    font-family: var(--body-font-family);
+    font-size: 1.5rem; /* design: Navigation L1 24px / 120%, the same at every width */
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    letter-spacing: calc(-0.015 * 1.5rem);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .header-menu-drawer .header-accordion-item.is-open .header-accordion-label,
+  .header-menu-drawer .header-accordion-label[aria-current='page'] {
+    color: var(--color-text-brand);
+  }
+
+  /* chevron button: a 3rem touch target around the 1.5rem Figma icon box */
+  .header-menu-drawer .header-accordion-toggle {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin-inline: calc(-1 * var(--space-300));
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .header-menu-drawer .header-accordion-chevron {
+    display: block;
+    width: 0.75rem;
+    height: 0.375rem;
+    background-color: var(--color-text-brand);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 6' fill='none'%3E%3Cpath d='M1 1L6 5L11 1' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 0.25s ease;
+  }
+
+  .header-menu-drawer .header-accordion-item.is-open .header-accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* L2 pages (level two branches) */
+  .header-menu-drawer .header-accordion-submenu {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0 var(--space-400) var(--space-400) var(--space-800);
+    list-style: none;
+  }
+
+  .header-menu-drawer :is(.header-accordion-submenu, .header-l3-list) li {
+    margin: 0;
+  }
+
+  /* L2 and L3 rows: 3rem minimum, Figma 18px / 150% */
+  .header-menu-drawer :is(.header-submenu-link, .header-submenu-drill, .header-l3-link, .header-l3-back) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--space-400);
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-default);
+    font-family: var(--body-font-family);
+    font-size: var(--body-font-size-l);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5; /* design: Navigation L2 / L3 18px / 150% */
+    letter-spacing: calc(-0.005 * var(--body-font-size-l));
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .header-menu-drawer .header-submenu-drill-label {
+    flex: 1 1 auto;
+  }
+
+  .header-menu-drawer :is(.header-accordion-label, .header-submenu-link, .header-l3-link, .header-l3-back):hover,
+  .header-menu-drawer .header-submenu-drill:hover > .header-submenu-drill-label {
+    text-decoration: underline;
+  }
+
+  .header-menu-drawer :is(.header-submenu-link, .header-l3-link)[aria-current='page'] {
+    color: var(--color-text-brand);
+  }
+
+  /* chevron right (Figma: 1.8px stroke in the middle of a 24px box) */
+  .header-menu-drawer .header-submenu-drill-icon {
+    flex: none;
+    width: var(--icon-size-s);
+    height: var(--icon-size-s);
+    background-color: var(--color-icon-default);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M9 6l6 6-6 6' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* L3 panel: Back to the L1 page's title, then the L3 pages on the open background */
+  .header-menu-drawer .header-l3-back {
+    gap: var(--space-300);
+    padding-inline: var(--space-400);
+    color: var(--color-text-brand);
+  }
+
+  .header-menu-drawer .header-l3-back::before {
+    content: '';
+    flex: none;
+    width: var(--icon-size-s);
+    height: var(--icon-size-s);
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='12' x2='5' y2='12'/%3E%3Cpolyline points='12 19 5 12 12 5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* the L3 list (Figma 5007-1384): 16px around the links */
+  .header-menu-drawer .header-l3-list {
+    margin: 0;
+    padding: var(--space-400);
+    list-style: none;
+    background-color: var(--header-nav-open-bg);
+  }
+
+  /* Bottom AI search (design: FloatingPromptBar, 72px, the pill outline, 40px blur) */
+  .header-mobile-search {
+    width: 100%;
+  }
+
+  .header-search-form {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    height: 4.5rem;
+    padding: var(--space-300) 0.875rem var(--space-300) 1.125rem;
+    border: var(--border-width-100) solid var(--color-border-neutral-secondary);
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-default);
+    backdrop-filter: blur(2.5rem);
+  }
+
+  /* the field has no outline of its own: the form shows keyboard focus (WCAG 2.4.7) */
+  .header-search-form:has(input:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .header-search-form input {
+    flex: 1 1 auto;
+    border: none;
+    outline: none;
+    padding: 0;
+    font-family: var(--body-font-family);
+    font-size: 1rem; /* 16px: smaller text makes iOS zoom into the field */
+    font-weight: var(--font-weight-medium);
+    line-height: 1.375rem;
+    letter-spacing: calc(-0.005 * 1rem);
+    color: var(--color-text-default);
+  }
+
+  .header-search-form input::placeholder {
+    color: var(--color-text-default);
+    opacity: 0.65;
+  }
+
+  .header-mic-btn {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .header-mic-btn::before {
+    content: '';
+    display: block;
+    width: var(--icon-size-s);
+    height: var(--icon-size-s);
+    background-color: var(--color-text-secondary);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z'/%3E%3Cpath d='M19 10v2a7 7 0 0 1-14 0v-2'/%3E%3Cline x1='12' y1='19' x2='12' y2='22'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .header-submit-btn {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-full);
+    border: none;
+    background-color: var(--color-bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* design: FloatingPromptBar submit, the brand fill once there is a question */
+  .header-submit-btn:not(:disabled) {
+    background-color: var(--color-bg-brand);
+    cursor: pointer;
+  }
+
+  .header-submit-btn::before {
+    content: '';
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: var(--color-icon-disabled);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3Cpolyline points='12 5 19 12 12 19'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .header-submit-btn:not(:disabled)::before {
+    background-color: var(--color-icon-on-brand);
+  }
+
+  body.nav-menu-open {
+    overflow: hidden;
+  }
+}
+
+/* the drawer's open / hover transitions (after the drawer rules, which they override) */
+@media (prefers-reduced-motion: reduce) {
+  .header-menu-drawer :is(.header-accordion-item, .header-accordion-label, .header-accordion-chevron) {
+    transition: none;
+  }
 }

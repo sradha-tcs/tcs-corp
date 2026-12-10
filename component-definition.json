@@ -603,6 +603,59 @@
           }
         },
         {
+          "title": "Calendar / Date Field",
+          "id": "field-calendar",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Calendar / Date Field",
+                  "model": "field-calendar",
+                  "classes": "field-calendar",
+                  "fieldWidth": "full-width",
+                  "required": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "CTA Button",
+          "id": "field-cta",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "CTA Button",
+                  "model": "field-cta",
+                  "classes": "field-cta",
+                  "variant": "primary",
+                  "fieldWidth": "full-width"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Repeatable Section",
+          "id": "field-repeater",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Repeatable Section",
+                  "model": "field-repeater",
+                  "classes": "field-repeater",
+                  "minEntries": 1
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Fragment",
           "id": "fragment",
           "plugins": {
@@ -633,6 +686,22 @@
                   "arrowStyle": "default",
                   "arrowNavigationStyle": "default",
                   "carouselInterval": 5
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Header",
+          "id": "header",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Header",
+                  "model": "header",
+                  "key-value": true
                 }
               }
             }
@@ -1218,22 +1287,6 @@
                 "template": {
                   "name": "Tab",
                   "model": "tabs-item"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "TCS Header",
-          "id": "tcs-header",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "TCS Header",
-                  "model": "tcs-header",
-                  "key-value": true
                 }
               }
             }

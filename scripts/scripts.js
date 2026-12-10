@@ -332,11 +332,27 @@ export function decorateSectionsWithOptions(container) {
 }
 
 /**
+ * Blocks authored under a former name, read as the block that replaced them: components added as
+ * "TCS Header" (class tcs-header) before the Header block took over its fields (KB-D-113) are
+ * Header blocks; their dialog keeps working with the tcs-header model of
+ * blocks/header/_header.json.
+ * Runs before the blocks are decorated (their first class is the block name), also on fragments
+ * (the Navigation page) and on Universal Editor updates (editor-support.js).
+ * @param {Element} container
+ */
+export function aliasLegacyBlocks(container) {
+  const blocks = [...container.querySelectorAll('div.tcs-header')];
+  if (container.matches?.('div.tcs-header')) blocks.push(container);
+  blocks.forEach((el) => el.classList.replace('tcs-header', 'header'));
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  aliasLegacyBlocks(main);
   // images of a separate AEM Assets environment delivered as links become pictures before the
   // blocks read them (KB-D-064)
   decorateDeliveryImages(main);
@@ -478,17 +494,33 @@ async function loadTemplate(main) {
 }
 
 const preloadedModules = new Set();
-// the header and footer and the blocks of their fragments, on every page
-const CHROME_BLOCKS = ['header', 'footer', 'fragment', 'tcs-header', 'conversation-canvas'];
+// the header (the Header block, loaded into <header> by aem.js loadHeader) and the footer and the
+// blocks of their fragments, on every page
+const CHROME_BLOCKS = ['header', 'footer', 'fragment', 'conversation-canvas'];
 // the blocks the header and the footer bring: only those of the parts the page shows are preloaded
 const CHROME_PART_BLOCKS = {
-  header: ['header', 'fragment', 'tcs-header', 'conversation-canvas'],
+  header: ['header', 'fragment', 'conversation-canvas'],
   footer: ['footer', 'fragment', 'conversation-canvas'],
 };
+// the block each part's element holds: preloaded with its stylesheet (the blocks of its fragment
+// with their JavaScript only, see chromeBlocks)
+const CHROME_PART_BLOCK = { header: 'header', footer: 'footer' };
 
 // the parts of the page its Hide Header / Hide Footer / Hide Conversation Canvas page properties
 // hide (utils/page-visibility.js), read once
 const hidden = hiddenParts();
+
+/**
+ * The blocks a part of the page (header, footer) brings, none when the page hides it, without the
+ * Conversation Canvas when the page hides its Canvases.
+ * @param {'header'|'footer'} part
+ * @returns {string[]}
+ */
+function chromeBlocks(part) {
+  if (hidden[part]) return [];
+  return CHROME_PART_BLOCKS[part].filter((name) => CHROME_BLOCKS.includes(name))
+    .filter((name) => !(name === 'conversation-canvas' && hidden.canvas));
+}
 
 /**
  * A preload link for a code file, once per page. Stylesheet preloads go in the body: loadCSS
@@ -528,7 +560,7 @@ export function preloadBlockModules(source, { styles = true } = {}) {
  * Starts loading the data the page's blocks share (each loads once and is cached) when the lazy
  * phase begins, so the blocks below the first section don't each wait for it in turn: the query
  * index, taxonomy and redirects for Lists, Filter Lists and Conversation Canvas menus. Only for
- * these blocks: the header's tablet / mobile menu (blocks/tcs-header) loads the index itself
+ * these blocks: the header's tablet / mobile menu (blocks/header) loads the index itself
  * when it's first used, so pages without them don't load and parse it. (Not in the eager phase:
  * it would compete with the LCP image.)
  * @param {Element} main
@@ -613,7 +645,8 @@ async function loadEager(doc) {
     // their modules (one round trip less before LCP); the skip link gets its text from it
     const skip = addSkipLink(main);
     getPlaceholders().then((t) => { if (skip) skip.textContent = t('skipToContent', skip.textContent); });
-    // the header's space is kept before it loads (no layout shift)
+    // the header's space is kept before it loads (no layout shift); the header itself loads in the
+    // lazy phase (loading it here put its fragments and data before the LCP image: +0.3s LCP)
     if (!hidden.header) reserveHeaderSpace();
     document.body.classList.add('appear');
     // the LCP section's blocks: all their modules at once
@@ -664,14 +697,16 @@ async function loadLazy(doc) {
   const main = doc.querySelector('main');
   // the modules of the other blocks, the header and footer and the blocks of their fragments
   if (main) preloadBlockModules(main);
-  // the header and footer blocks with their stylesheets; the blocks of their fragments, JavaScript
-  // only: whether a fragment holds a Fragment, TCS Header or Canvas block (and needs its
-  // stylesheet) is known only once it loads; none for a hidden Canvas
-  const chrome = CHROME_BLOCKS.filter((name) => Object.keys(CHROME_PART_BLOCKS)
-    .some((part) => !hidden[part] && CHROME_PART_BLOCKS[part].includes(name)))
-    .filter((name) => !(name === 'conversation-canvas' && hidden.canvas));
-  preloadBlockModules(chrome.filter((name) => name === 'header' || name === 'footer'));
-  preloadBlockModules(chrome, { styles: false });
+  // the TCS Header and footer blocks with their stylesheets; the blocks of their fragments,
+  // JavaScript only: whether a fragment holds a Fragment or Canvas block (and needs its
+  // stylesheet) is known only once it loads; none for a hidden part or Canvas
+  ['header', 'footer'].forEach((part) => {
+    const blocks = chromeBlocks(part);
+    if (blocks.length) preloadBlockModules([CHROME_PART_BLOCK[part]]);
+    preloadBlockModules(blocks, { styles: false });
+  });
+  // the shared data (query index for the header menu, Lists' taxonomy and redirects): after the
+  // LCP, not in the eager phase, where it would compete with the LCP image
   prefetchData(main);
   // a header or footer the page hides isn't loaded (no fragment request, no data layer entry, no
   // Canvas in the floating journey); styles/styles.css hides its empty element

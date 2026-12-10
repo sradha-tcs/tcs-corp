@@ -1,9 +1,9 @@
-// TCS Header logo theme: node --test (npm test)
+// Header logo theme: node --test (npm test)
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   headerTheme, luminance, parseColor, themeOfElement,
-} from '../../blocks/tcs-header/header-theme.js';
+} from '../../blocks/header/header-theme.js';
 
 describe('header theme colours', () => {
   it('parses rgb() and rgba() colours', () => {

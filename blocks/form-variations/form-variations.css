@@ -21,14 +21,55 @@
   --form-variations-select-color: var(--color-text-default);
   --form-variations-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23767676' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
 
+  /* a saved entry of a repeatable section */
+  --form-variations-entry-bg: var(--color-bg-secondary);
+
+  /*
+   * the form's spacing (Figma Form, mobile 11976-14632): 24px between the heading and the first
+   * field, between the rows and before the consent, the rich text and a repeatable section;
+   * 51px before Send (tablet 58px; desktop 12px rows, 40px for the others)
+   */
+  --form-variations-row-gap: var(--space-600);
+  --form-variations-header-gap: var(--space-600);
+  --form-variations-group-gap: var(--space-600);
+  --form-variations-submit-gap: 3.1875rem;
+
   position: relative;
   box-sizing: border-box;
   width: calc(100% - var(--block-margin-left, 0rem) - var(--block-margin-right, 0rem)); /* the authored side margins (styles.css) */
   min-height: 53.125rem; /* design: Partnerships & Enquiry Form 850px */
-  padding: 6.5rem var(--page-gutter) var(--space-2000);
+
+  /* mobile: the heading 162px below the top, 20px sides, 87px below Send (less the status line's margin) */
+  padding: 10.125rem var(--space-500) calc(5.4375rem - var(--space-400));
   background-color: var(--color-bg-default);
   color: var(--form-variations-text);
-  overflow-x: hidden;
+
+  /* clip, not hidden: hidden would make the block scroll vertically and cut off the popups */
+  overflow-x: clip;
+}
+
+/* tablet (Figma Form 11976-12374): the heading 190px below the top, 40px sides, 185px below Send */
+@media (width >= 768px) {
+  .form-variations {
+    --form-variations-submit-gap: 3.625rem;
+
+    padding: 11.875rem var(--space-1000) calc(11.5625rem - var(--space-400));
+  }
+}
+
+/*
+ * desktop (Figma Form 7809-30126): the heading 193px below the top, rows 12px apart, 40px before
+ * the first field, the consent, the rich text and Send, 171px below Send
+ */
+@media (width >= 1024px) {
+  .form-variations {
+    --form-variations-row-gap: 0.75rem;
+    --form-variations-header-gap: var(--space-1000);
+    --form-variations-group-gap: var(--space-1000);
+    --form-variations-submit-gap: var(--space-1000);
+
+    padding: 12.0625rem var(--page-gutter) calc(10.6875rem - var(--space-400));
+  }
 }
 
 /* Ambient glow gradient when no background image is present (decorative) */
@@ -91,6 +132,9 @@ main .section.form-variations-backdrop .form-variations {
   --form-variations-btn-color: var(--color-text-inverse-secondary);
   --form-variations-select-bg: var(--color-bg-neutral);
   --form-variations-select-color: var(--color-text-on-neutral);
+
+  /* a light veil on the dark background, so the white text keeps its contrast */
+  --form-variations-entry-bg: rgb(255 255 255 / 8%);
   --form-variations-select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
 
   background-color: transparent;
@@ -127,18 +171,22 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   }
 }
 
-/* Top Back Button Pill (the brand fill, the design's Button type) */
+/* Top Back Button Pill (the brand fill, the design's Button type): 37px from the top, at the
+   form's side (mobile 20px, tablet 40px, desktop 80px) */
 .form-variations .form-variations-back {
   position: absolute;
-  top: var(--space-600);
-  left: var(--page-gutter);
+  top: 2.3125rem;
+  left: var(--space-500);
   z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-200);
-  height: var(--space-1200);
-  padding: 0 var(--space-600);
+  box-sizing: border-box;
+  min-height: 3.125rem; /* design: Button 50px */
+
+  /* design: 12px 24px, the 1px border inside */
+  padding: var(--space-300) calc(var(--space-600) - var(--border-width-100));
   background: var(--color-bg-brand);
   border: var(--border-width-100) solid var(--color-bg-brand);
   border-radius: var(--radius-full);
@@ -154,7 +202,13 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
 
 @media (width >= 768px) {
   .form-variations .form-variations-back {
-    top: var(--space-800);
+    left: var(--space-1000);
+  }
+}
+
+@media (width >= 1024px) {
+  .form-variations .form-variations-back {
+    left: var(--space-2000);
   }
 }
 
@@ -163,21 +217,20 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   background: var(--color-bg-brand-hover);
 }
 
+/* design: the 16px Arrow left icon, 8px before the label */
 .form-variations .form-variations-back::before {
   content: '';
-  display: inline-block;
-  width: 0.375rem;
-  height: 0.375rem;
-  border-left: var(--border-width-200) solid currentcolor;
-  border-bottom: var(--border-width-200) solid currentcolor;
-  transform: rotate(45deg);
-  margin-right: var(--space-100);
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentcolor;
+  mask: url('../../icons/arrow-left.svg') center / contain no-repeat;
 }
 
-/* Header Area */
+/* Header Area: 24px above the first field (desktop 40px) */
 .form-variations .form-variations-header {
   text-align: center;
-  margin-bottom: var(--space-1200);
+  margin-bottom: var(--form-variations-header-gap);
 }
 
 .form-variations .form-variations-eyebrow {
@@ -213,15 +266,31 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
  */
 .form-variations .form-variations-title {
   --form-variations-title-size: var(--heading-font-size-xl);
-  --form-variations-title-leading: var(--heading-line-height-xl);
 
-  margin: 0 0 var(--space-400);
+  /* design: 40 / 56px, 12px above the description */
+  --form-variations-title-leading: 1.4;
+
+  margin: 0 0 var(--space-300);
   font-weight: var(--font-weight-semibold);
   font-size: var(--form-variations-title-size);
   line-height: var(--form-variations-title-leading);
   letter-spacing: calc(-0.025 * var(--form-variations-title-size));
   color: var(--form-variations-title-color);
   text-transform: uppercase;
+}
+
+/* tablet (Figma Form 11976-12374): Heading 2 at 32 / 45px between the mobile 28px and the
+   desktop 40px (the site's Heading 2 is 36px there) */
+@media (width >= 641px) {
+  .form-variations .form-variations-title {
+    --form-variations-title-size: 2rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .form-variations .form-variations-title {
+    --form-variations-title-size: var(--heading-font-size-xl);
+  }
 }
 
 .form-variations .form-variations-title.form-variations-title-h1 {
@@ -249,33 +318,42 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   --form-variations-title-leading: var(--heading-line-height-xs);
 }
 
-/* the description: Body large, from 768px Heading 5 medium (design: 20 / 28px) */
+/* the description, medium (Figma): 14 / 20px on mobile, 16 / 22px on tablet, 20 / 28px on desktop */
 .form-variations .form-variations-description {
   margin: 0 auto;
-  font-weight: var(--font-weight-regular);
-  font-size: var(--body-font-size-l);
-  line-height: var(--body-line-height);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--body-font-size-m);
+  line-height: 1.25rem;
   color: var(--form-variations-desc-color);
 }
 
 @media (width >= 768px) {
   .form-variations .form-variations-description {
-    font-size: var(--heading-font-size-s);
-    line-height: var(--heading-line-height-s);
-    font-weight: var(--font-weight-medium);
+    font-size: 1rem;
+    line-height: 1.375rem;
   }
 }
 
-/* Form Fields Grid */
-.form-variations .form-variations-form {
+@media (width >= 1024px) {
+  .form-variations .form-variations-description {
+    font-size: var(--heading-font-size-s);
+    line-height: 1.75rem;
+  }
+}
+
+/*
+ * Form Fields Grid (Figma): rows 24px apart (desktop 12px), 20px between two half-width columns,
+ * so a half-width field is 333px on the 686px tablet form and 413px on the 846px desktop one
+ */
+.form-variations :is(.form-variations-form, .form-variations-repeater-fields) {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-800) var(--space-1000);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--form-variations-row-gap) 1.25rem;
 }
 
 @media (width >= 768px) {
-  .form-variations .form-variations-form {
-    grid-template-columns: repeat(2, 1fr);
+  .form-variations :is(.form-variations-form, .form-variations-repeater-fields) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .form-variations .form-variations-group.half-width {
@@ -291,6 +369,14 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   position: relative;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* the input fields: 88px with 12px padding (Figma Form Fill) */
+.form-variations :is(.field-text, .field-select, .field-combined, .field-calendar, .field-textarea) {
+  min-height: 5.5rem;
+  padding: 0.75rem;
 }
 
 .form-variations .form-variations-group[hidden] {
@@ -315,7 +401,7 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   box-sizing: border-box;
   width: 100%;
   height: var(--space-1200);
-  padding: var(--space-300) 0 var(--space-200);
+  padding: var(--space-300) 0;
   background: transparent;
   border: none;
   border-bottom: var(--border-width-100) solid var(--form-variations-input-border);
@@ -337,9 +423,20 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   border-bottom-color: var(--form-variations-input-focus);
 }
 
+/* a plain field while typing: the underline darkens (above), no ring or box around the field */
 .form-variations .form-variations-control:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus);
-  outline-offset: var(--focus-ring-offset);
+  outline: none;
+}
+
+/*
+ * values filled in from the browser's suggestions (autofill): the grey of a saved entry instead of
+ * the browser's light blue (an inset shadow: browsers don't let pages set an autofilled field's
+ * background colour); the underline stays
+ */
+.form-variations .form-variations-control:autofill {
+  box-shadow: inset 0 0 0 100rem var(--form-variations-entry-bg);
+  -webkit-text-fill-color: var(--form-variations-text);
+  caret-color: var(--form-variations-text);
 }
 
 .form-variations select.form-variations-control {
@@ -362,60 +459,481 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   padding-bottom: var(--space-100);
 }
 
+/* the character counter (Figma: 10 / 12px, 0.4px, below the line on the left), so the field
+   stays 88px high */
 .form-variations .form-variations-counter {
-  align-self: flex-end;
-  font-size: var(--label-font-size);
-  line-height: var(--label-line-height);
+  align-self: flex-start;
+  font-size: 0.625rem;
+  line-height: 0.75rem;
+  letter-spacing: 0.025rem;
   color: var(--form-variations-muted);
   margin-top: var(--space-100);
 }
 
-/* Combined Score Row */
+/*
+ * Combined Score Row: the text input on the left half, the unit selector (a button opening a
+ * listbox) on the right half; the unit and its chevron never overlap
+ */
 .form-variations .form-variations-combined-row {
+  position: relative;
   display: flex;
-  align-items: center;
-  border-bottom: var(--border-width-100) solid var(--form-variations-input-border);
+  align-items: stretch;
+  border-bottom: 0.0625rem solid var(--form-variations-input-border);
+}
+
+/* a focused text half or unit selector darkens the row's underline, as a text input does */
+.form-variations .form-variations-combined-row:focus-within {
+  border-bottom-color: var(--form-variations-input-focus);
 }
 
 .form-variations .form-variations-combined-row .form-variations-combined-input {
+  flex: 1 1 50%;
+  min-width: 0;
   border-bottom: 0;
-  flex: 1;
 }
 
-.form-variations .form-variations-combined-row .form-variations-combined-select {
+.form-variations .form-variations-combined-unit {
+  position: relative;
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+.form-variations .form-variations-combined-toggle {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 3rem;
+  margin: 0;
+  padding: var(--space-300) 0 var(--space-300) var(--space-300);
+  border: 0;
+  background: transparent;
+  color: var(--form-variations-text);
+  font-family: inherit;
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+  letter-spacing: calc(0.04 * var(--body-font-size-m));
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* plain while focused, as the text inputs: no ring or box around the unit selector */
+.form-variations .form-variations-combined-toggle:focus-visible {
+  outline: none;
+}
+
+.form-variations .form-variations-combined-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.form-variations .form-variations-combined-chevron {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background-image: var(--form-variations-select-arrow);
+  background-repeat: no-repeat;
+  background-size: contain;
+  transition: transform 0.2s ease;
+}
+
+.form-variations .form-variations-combined-toggle[aria-expanded='true'] .form-variations-combined-chevron {
+  transform: rotate(180deg);
+}
+
+.form-variations .form-variations-combined-options {
+  position: absolute;
+  inset: calc(100% + 0.0625rem) 0 auto;
+  z-index: 10;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 0.0625rem solid var(--form-variations-input-border);
+  background-color: var(--form-variations-select-bg);
+  box-shadow: var(--shadow-300);
+}
+
+.form-variations .form-variations-combined-options[hidden] {
+  display: none;
+}
+
+.form-variations .form-variations-combined-option {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 0.0625rem solid var(--form-variations-input-border);
+  color: var(--form-variations-select-color);
+  font-family: inherit;
+  font-size: var(--body-font-size-m);
+  letter-spacing: calc(0.04 * var(--body-font-size-m));
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.form-variations .form-variations-combined-option:last-child {
   border-bottom: 0;
-  flex: 0 0 auto;
-  min-width: 6.5rem;
-  text-align: right;
+}
+
+.form-variations .form-variations-combined-option:is(:hover, .is-active) {
+  background-color: rgb(33 106 195 / 12%);
+}
+
+.form-variations .form-variations-combined-option[aria-selected='true']::after {
+  content: '✓' / '';
+  color: var(--color-text-brand);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/*
+ * Calendar / Date Field: the label as placeholder; focused or filled, the label above mm / dd /
+ * yyyy and a calendar popup
+ */
+.form-variations .field-calendar .form-variations-calendar-label {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.75rem;
+  color: var(--form-variations-desc-color);
+  font-family: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: calc(0.08 * 0.75rem);
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.form-variations .form-variations-calendar-row {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 3rem;
+  padding: var(--space-300) 2.5rem var(--space-300) 0;
+  border-bottom: 0.0625rem solid var(--form-variations-input-border);
+  color: var(--form-variations-text);
+  font-family: inherit;
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-m));
+  cursor: text;
+  transition: border-color 0.2s ease;
+}
+
+.form-variations .field-calendar:focus-within .form-variations-calendar-row {
+  border-bottom-color: var(--form-variations-input-focus);
+}
+
+.form-variations .form-variations-calendar-placeholder {
+  position: absolute;
+  inset: var(--space-300) 2.5rem var(--space-300) 0;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.form-variations .form-variations-calendar-segments {
+  display: flex;
+  align-items: center;
+  opacity: 0;
+}
+
+.form-variations .field-calendar:is(.is-active, .has-value, .is-invalid) .form-variations-calendar-label,
+.form-variations .field-calendar:is(.is-active, .has-value, .is-invalid) .form-variations-calendar-segments {
+  opacity: 1;
+}
+
+.form-variations .field-calendar:is(.is-active, .has-value, .is-invalid) .form-variations-calendar-placeholder {
+  opacity: 0;
+}
+
+.form-variations .form-variations-calendar-segment {
+  box-sizing: border-box;
+  width: 1.5rem;
+  min-height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.125rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+  outline: none;
+  caret-color: transparent;
+}
+
+.form-variations .form-variations-calendar-segment[data-part='year'] {
+  width: 2.25rem;
+}
+
+/* each segment as wide as its text, so the date reads mm/dd/yyyy without gaps (Figma) */
+@supports (field-sizing: content) {
+  .form-variations .form-variations-calendar-segment,
+  .form-variations .form-variations-calendar-segment[data-part='year'] {
+    field-sizing: content;
+    width: auto;
+    min-width: 0.5rem;
+    padding-inline: 0.0625rem;
+  }
+}
+
+.form-variations .form-variations-calendar-segment::placeholder {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* the segment being typed: blue, white text */
+.form-variations .form-variations-calendar-segment:focus {
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+}
+
+.form-variations .form-variations-calendar-segment:focus::placeholder {
+  color: var(--color-text-on-brand);
+  opacity: 1;
+}
+
+.form-variations .form-variations-calendar-separator {
+  padding-inline: 0.0625rem;
+  opacity: 0.85;
+}
+
+.form-variations .form-variations-calendar-toggle {
+  position: absolute;
+  top: calc(50% - 1.375rem + 0.125rem);
+  right: -0.625rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-brand);
+  cursor: pointer;
+}
+
+.form-variations .form-variations-calendar-toggle svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* the popup: white in both themes (Figma), above the fields below */
+.form-variations .form-variations-calendar-popup {
+  --form-variations-calendar-day: 2.75rem;
+
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: min(calc(7 * var(--form-variations-calendar-day) + 1rem), calc(100vw - 2rem));
+  padding: 0.5rem;
+  border: 0.0625rem solid var(--slate-400);
+  background-color: var(--white-1000);
+  color: var(--black-1000);
+  box-shadow: var(--shadow-300);
+  cursor: default;
+}
+
+.form-variations .form-variations-calendar-popup[hidden] {
+  display: none;
+}
+
+.form-variations .form-variations-calendar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline-start: 0.5rem;
+}
+
+.form-variations .form-variations-calendar-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5rem;
+  letter-spacing: calc(-0.005 * 1rem);
+}
+
+.form-variations .form-variations-calendar-navs {
+  display: flex;
+}
+
+.form-variations .form-variations-calendar-nav {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--black-1000);
+  cursor: pointer;
+}
+
+.form-variations .form-variations-calendar-nav::before {
+  content: '';
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentcolor;
+  mask: url('../../icons/arrow-down.svg') center / contain no-repeat;
+}
+
+.form-variations .form-variations-calendar-previous::before {
+  transform: rotate(180deg);
+}
+
+.form-variations .form-variations-calendar-grid {
+  width: 100%;
+  margin: 0.25rem 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.form-variations .form-variations-calendar-grid th {
+  height: 2.25rem;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+}
+
+.form-variations .form-variations-calendar-grid td {
+  padding: 0;
+  text-align: center;
+}
+
+/* a day: a 44px circle centred in its column (the selected day a blue circle, today ringed) */
+.form-variations .form-variations-calendar-day {
+  box-sizing: border-box;
+  display: block;
+  width: var(--form-variations-calendar-day);
+  height: var(--form-variations-calendar-day);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--black-1000);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.form-variations .form-variations-calendar-day:hover {
+  background-color: var(--grey-100);
+}
+
+/* days before today and of the other months: muted, still selectable (4.5:1 on white) */
+.form-variations .form-variations-calendar-day:is(.is-past, .is-outside) {
+  color: var(--slate-600);
+}
+
+/*
+ * the days a Date range calendar can't take (a Start date's past days, an End date's days up to
+ * its Start date): grey, not selectable (aria-disabled; inactive controls need no contrast, WCAG
+ * 1.4.3); on hover the not-allowed cursor, no hover fill
+ */
+.form-variations .form-variations-calendar-day.is-blocked {
+  background-color: transparent;
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.form-variations .form-variations-calendar-day.is-today {
+  outline: 0.125rem solid var(--black-1000);
+  outline-offset: -0.125rem;
+}
+
+/* the keyboard focus ring inside the day's circle, the size of today's ring (not around it) */
+.form-variations .form-variations-calendar-day:focus-visible {
+  outline: 0.125rem solid var(--color-focus);
+  outline-offset: -0.125rem;
+}
+
+.form-variations .form-variations-calendar-day.is-selected {
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+}
+
+.form-variations .form-variations-calendar-foot {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-variations .form-variations-calendar-action {
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-bg-brand);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.form-variations .form-variations-calendar-action:hover {
+  text-decoration: underline;
+}
+
+/* Today, when an End date can't be today (it must be after its Start date) */
+.form-variations .form-variations-calendar-action[aria-disabled='true'] {
+  color: var(--color-text-disabled);
+  text-decoration: none;
+  cursor: not-allowed;
+  pointer-events: auto;
 }
 
 /* Error States: the error tokens (#a32121, 7.5:1 on white; #ff9a9a on the dark backgrounds) */
 .form-variations .form-variations-control[aria-invalid='true'],
-.form-variations .form-variations-combined-row:has([aria-invalid='true']) {
+.form-variations .form-variations-combined-row:has([aria-invalid='true']),
+.form-variations .field-calendar.is-invalid .form-variations-calendar-row {
   border-bottom-color: var(--color-border-error);
 }
 
-.form-variations .form-variations-error {
-  margin: 0.375rem 0 0;
-  font-size: var(--label-font-size);
-  line-height: var(--label-line-height);
+.form-variations .form-variations-calendar-segment[aria-invalid='true'],
+.form-variations .form-variations-calendar-segment[aria-invalid='true']::placeholder {
   color: var(--color-text-error);
 }
 
-/* Checkbox (Consent) */
+/* in the 16px below the field (Figma), so a field doesn't grow when its error shows */
+.form-variations .form-variations-error {
+  margin: var(--space-100) 0 0;
+  font-size: var(--label-font-size);
+  line-height: 1;
+  color: var(--color-text-error);
+}
+
+/* Checkbox (Consent): a 13px box, 12px before the 14px / 20px text (Figma Form 7301-25295) */
 .form-variations .field-checkbox {
   display: flex;
   flex-flow: row wrap;
   align-items: flex-start;
   gap: var(--space-300);
-  margin-top: var(--space-200);
+  margin-top: calc(var(--form-variations-group-gap) - var(--form-variations-row-gap));
+  padding-inline: var(--space-300);
 }
 
-/* design: 14px; the gap to the label keeps a 24px target area (WCAG 2.5.8) */
+/* the gap to the label keeps a 24px target area (WCAG 2.5.8) */
 .form-variations .form-variations-checkbox {
-  width: 0.875rem;
-  height: 0.875rem;
-  margin: 0.1875rem 0 0;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  margin: var(--space-100) 0 0;
   border: var(--border-width-100) solid var(--form-variations-text);
   border-radius: 0.1875rem;
   accent-color: var(--color-bg-brand);
@@ -432,7 +950,8 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   flex: 1;
   min-width: 0;
   font-size: var(--body-font-size-m);
-  line-height: var(--body-line-height);
+  line-height: 1.25rem;
+  letter-spacing: 0.0375rem; /* design: 0.6px */
   color: var(--form-variations-text);
   cursor: pointer;
 }
@@ -446,15 +965,25 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
 .form-variations .field-checkbox .form-variations-error {
   flex-basis: 100%;
   width: 100%;
-  margin: var(--space-100) 0 0 calc(0.875rem + var(--space-300));
+  margin: var(--space-100) 0 0 calc(0.8125rem + var(--space-300));
 }
 
-/* Rich Text Item */
+/* Rich Text Item (Figma Text/Bullet Row: 14 / 20px, 0.6px, as the consent) */
 .form-variations .field-richtext {
-  margin-top: calc(-1 * var(--space-300));
+  margin-top: calc(var(--form-variations-group-gap) - var(--form-variations-row-gap));
+  padding-inline: var(--space-300);
   font-size: var(--body-font-size-m);
-  line-height: var(--body-line-height);
+  line-height: 1.25rem;
+  letter-spacing: 0.0375rem; /* design: 0.6px */
   color: var(--form-variations-text);
+}
+
+.form-variations .field-richtext :is(p, ul, ol) {
+  margin: 0;
+}
+
+.form-variations .field-richtext :is(p, ul, ol) + :is(p, ul, ol) {
+  margin-top: var(--space-300);
 }
 
 .form-variations .field-richtext a {
@@ -496,26 +1025,211 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
   text-decoration: none;
 }
 
-/* Submit Button Container & Pill (the shared button with the Figma form's grey fill until valid) */
-.form-variations .field-submit {
+/*
+ * Repeatable section: the heading, the saved entries, the section's fields and Save Details
+ */
+.form-variations .field-repeater {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: calc(var(--form-variations-group-gap) - var(--form-variations-row-gap));
+}
+
+.form-variations .form-variations-repeater-heading {
+  margin: 0;
+  padding-inline: 0.75rem;
+  color: var(--form-variations-text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  letter-spacing: calc(0.1 * 1rem);
+  text-transform: uppercase;
+}
+
+.form-variations .form-variations-repeater-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form-variations .form-variations-repeater-entries[hidden] {
+  display: none;
+}
+
+.form-variations .form-variations-repeater-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-height: 3.5rem;
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  border-radius: var(--radius-m);
+  background-color: var(--form-variations-entry-bg);
+  color: var(--form-variations-text);
+  font-family: inherit;
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-m));
+}
+
+.form-variations .form-variations-repeater-value {
+  flex: 1 1 0;
+  min-width: 4rem;
+  overflow-wrap: anywhere;
+}
+
+.form-variations .form-variations-repeater-delete {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.form-variations .form-variations-repeater-delete:hover {
+  background-color: rgb(127 127 127 / 20%);
+}
+
+.form-variations .form-variations-repeater-actions {
+  display: flex;
+}
+
+/*
+ * Buttons (Figma Button): hug width, 50px, pill, 12px 16px 12px 24px, 8px to the trailing arrow
+ * (styles/styles.css .button); 14px medium label. Submit and Save Details stay operable while they
+ * look inactive (aria-disabled), so pressing them shows what is missing.
+ */
+.form-variations .field-submit,
+.form-variations .field-cta {
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
-  margin-top: var(--space-400);
+}
+
+.form-variations .field-submit {
+  margin-top: calc(var(--form-variations-submit-gap) - var(--form-variations-row-gap));
   grid-column: 1 / -1;
 }
 
+.form-variations :is(.field-submit, .field-cta, .form-variations-repeater-actions) .button {
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  min-height: 3.125rem;
+  padding: var(--space-300) var(--space-400) var(--space-300) var(--space-600);
+  gap: var(--space-200);
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-font-size-m));
+  white-space: nowrap;
+}
+
+.form-variations :is(.field-submit, .form-variations-repeater-actions) button.button[aria-disabled='true'] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Submit: inactive until the form is complete, then Primary */
 .form-variations .field-submit button.button {
-  min-width: 7.1875rem; /* design: 115px */
   border-color: transparent;
   background-color: var(--form-variations-btn-bg);
   color: var(--form-variations-btn-color);
+  opacity: 0.7;
 }
 
-.form-variations .field-submit button.button:is(:hover, :focus-visible),
-.form-variations form:valid .field-submit button.button {
+.form-variations .field-submit button.button.is-ready {
   background-color: var(--form-variations-btn-active-bg);
   color: var(--form-variations-btn-active-color);
+  opacity: 1;
+}
+
+.form-variations .field-submit button.button.is-ready:hover {
+  background-color: color-mix(in srgb, var(--color-bg-brand) 85%, var(--black-1000));
+}
+
+.form-variations .field-submit button.button.is-ready:active {
+  background-color: color-mix(in srgb, var(--color-bg-brand) 70%, var(--black-1000));
+}
+
+/* CTA Button: Primary, Secondary, Tertiary (Figma Buttons) */
+.form-variations .field-cta .button.primary,
+.form-variations .field-cta .button.primary:is(:hover, :focus-visible, :active) {
+  border-color: var(--color-bg-brand);
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+}
+
+.form-variations .field-cta .button.primary:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--color-bg-brand) 85%, var(--black-1000));
+  background-color: color-mix(in srgb, var(--color-bg-brand) 85%, var(--black-1000));
+}
+
+.form-variations .field-cta .button.primary:active {
+  background-color: color-mix(in srgb, var(--color-bg-brand) 70%, var(--black-1000));
+}
+
+.form-variations .field-cta .button.secondary {
+  /* Figma Secondary: values with no site token */
+  --form-variations-cta-secondary-bg: #f4f4f4;
+  --form-variations-cta-secondary-border: #8e8e8e;
+
+  border-color: var(--form-variations-cta-secondary-border);
+  background-color: var(--form-variations-cta-secondary-bg);
+  color: var(--black-1000);
+}
+
+.form-variations .field-cta .button.secondary:is(:hover, :focus-visible) {
+  border-color: var(--color-bg-brand);
+  background-color: var(--white-1000);
+  color: var(--color-bg-brand);
+}
+
+.form-variations .field-cta .button.tertiary,
+.form-variations .field-cta .button.tertiary:is(:hover, :focus-visible) {
+  min-height: 3.125rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--form-variations-text);
+}
+
+.form-variations .field-cta .button.tertiary:hover {
+  text-decoration: underline;
+}
+
+/* Save Details: muted until the section's fields are complete, then the brand colour */
+.form-variations .form-variations-repeater-actions button.button.form-variations-repeater-save {
+  border: 0.0625rem solid var(--form-variations-input-border);
+  background-color: transparent;
+  color: var(--form-variations-btn-color);
+  opacity: 0.7;
+}
+
+.form-variations .form-variations-repeater-actions button.button.form-variations-repeater-save.is-ready {
+  border-color: var(--color-text-brand);
+  color: var(--color-text-brand);
+  opacity: 1;
+}
+
+.form-variations .form-variations-repeater-actions button.button.form-variations-repeater-save.is-ready:is(:hover, :focus-visible) {
+  border-color: var(--color-bg-brand);
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
 }
 
 .form-variations .form-variations-required-note {
@@ -529,7 +1243,10 @@ main .section:not(.form-variations-backdrop, .bg-dark, .bg-dark-green, .bg-navy-
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .form-variations :is(.form-variations-back, .form-variations-control) {
+  .form-variations :is(
+    .form-variations-back, .form-variations-control, .form-variations-combined-chevron,
+    .form-variations-calendar-label, .form-variations-calendar-row, .form-variations-group
+  ) {
     transition: none;
   }
 }

@@ -51,6 +51,15 @@ module.exports = {
       'field-textarea': 7,
       'field-checkbox': 6,
       'field-richtext': 5,
+      // the TCS Header model, kept so components authored before KB-D-113 stay editable: a
+      // key-value model without a definition of its own (new ones use the Header block's model)
+      'tcs-header': 11,
+      // Form Variations items: Field type, the item's fields (calendar: name, label, width,
+      // mandatory, date range, depends on; CTA: label, link, style, width, depends on; repeatable
+      // section: name, heading, save label, minimum entries, depends on)
+      'field-calendar': 7,
+      'field-cta': 6,
+      'field-repeater': 6,
       'contact-card': 8,
       'teaser-link': 5,
       'page-header-cta': 5,

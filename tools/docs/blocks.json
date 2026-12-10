@@ -159,9 +159,14 @@
       "children": [
         "field-text",
         "field-select",
+        "field-combined",
         "field-textarea",
+        "field-calendar (Calendar / Date Field)",
         "field-checkbox",
+        "field-richtext",
+        "field-repeater (Repeatable Section)",
         "contact-card",
+        "field-cta (CTA Button)",
         "field-submit"
       ]
     },
@@ -188,23 +193,6 @@
       "children": [
         "hero",
         "teaser"
-      ]
-    },
-    "header": {
-      "name": "Header",
-      "type": "Structural",
-      "category": "navigation",
-      "status": "Active",
-      "purpose": "Site header from the nav reference page: brand, menu sections, tools",
-      "variations": "Desktop logo bar; tablet / mobile full-screen menu",
-      "handover": "6.1 Header Block",
-      "screenshotPrefix": [
-        "header"
-      ],
-      "authorable": "Through the nav page",
-      "related": [
-        "tcs-header",
-        "conversation-canvas"
       ]
     },
     "hero": {
@@ -373,20 +361,22 @@
         "tabs-item (Tab, Tabs block)"
       ]
     },
-    "tcs-header": {
-      "name": "TCS Header",
-      "type": "Independent",
+    "header": {
+      "name": "Header",
+      "type": "Structural",
       "category": "navigation",
       "status": "Active",
-      "purpose": "The TCS and TATA logos of the header, on the nav page",
-      "variations": "—",
+      "purpose": "The site header: loads the Navigation page into the page header (lazy phase); on the Navigation page, the TCS and TATA logos with the tablet / mobile menu",
+      "variations": "Desktop logo bar; tablet / mobile full-screen menu; header position and Header over the first block",
       "handover": "6.1 Header Block",
       "screenshotPrefix": [
         "header"
       ],
-      "parent": [
-        "header (nav page)"
-      ]
+      "related": [
+        "conversation-canvas",
+        "fragment"
+      ],
+      "replaces": "blocks/tcs-header (the TCS Header block, merged into Header: KB-D-113; components authored as TCS Header are read as Header)"
     },
     "teaser": {
       "name": "Teaser",

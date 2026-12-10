@@ -95,9 +95,9 @@ What the **Add (+)** picker offers is defined by the filters in [component-filte
 | Container | Allowed components |
 | --- | --- |
 | Main (the page) | Section, Gen Carousel, Tabs Container, Columns Container |
-| Section | Text, Text Block, Image, Image Block, Button (Button Block), Title, Title Block, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs (block), Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards, Fragment, Footer, TCS Header |
-| Columns Container | Column Break, then the Section's components except Page Header, Footer and TCS Header |
-| Tabs Container | Tab, Column Break, then the Section's components except Page Header, Conversation Canvas, Footer and TCS Header |
+| Section | Text, Text Block, Image, Image Block, Button (Button Block), Title, Title Block, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs (block), Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards, Fragment, Footer, Header |
+| Columns Container | Column Break, then the Section's components except Page Header, Footer and Header |
+| Tabs Container | Tab, Column Break, then the Section's components except Page Header, Conversation Canvas, Footer and Header |
 | Gen Carousel | Hero, Teaser |
 
 The item filters of each block (Accordion Item, Card, List Item, CTA, Link, Stat, form fields, Table rows, ...) are listed in [blocks/README.md](../../../blocks/README.md#container-and-child-relationships). Not offered in any filter: the built-in Columns (compatibility only), the built-in Button ("Button (basic)"), and Interactive Dashboard (placeholder) ([blocks/README.md](../../../blocks/README.md#deprecated-blocks)).
@@ -125,7 +125,6 @@ Each block README holds the dialog fields per tab (generated from the models), t
 | Form Variations | [form-variations](../../../blocks/form-variations/README.md) | Section, Columns Container, Tabs Container | Active |
 | Fragment | [fragment](../../../blocks/fragment/README.md) | Section, Columns Container, Tabs Container | Active |
 | Gen Carousel | [gen-carousel](../../../blocks/gen-carousel/README.md) | Main (page) | Active |
-| Header | [header](../../../blocks/header/README.md) | Not a component: built from the nav page | Active |
 | Hero | [hero](../../../blocks/hero/README.md) | Section, Columns Container, Tabs Container, Gen Carousel | Active |
 | Interactive Dashboard | [interactive-dashboard](../../../blocks/interactive-dashboard/README.md) | None | Experimental |
 | List | [list](../../../blocks/list/README.md) | Section, Columns Container, Tabs Container | Active |
@@ -137,7 +136,7 @@ Each block README holds the dialog fields per tab (generated from the models), t
 | Table | [table](../../../blocks/table/README.md) | Section, Columns Container, Tabs Container | Active |
 | Table List | [table-list](../../../blocks/table-list/README.md) | Section, Columns Container, Tabs Container | Active |
 | Tabs Container and Tabs (block) | [tabs](../../../blocks/tabs/README.md) | Main (container); Section, Columns Container, Tabs Container (block) | Active |
-| TCS Header | [tcs-header](../../../blocks/tcs-header/README.md) | Section (on the nav page) | Active |
+| Header | [header](../../../blocks/header/README.md) | Section (on the nav page) | Active |
 | Teaser | [teaser](../../../blocks/teaser/README.md) | Section, Columns Container, Tabs Container, Gen Carousel | Active |
 | Testimonial | [testimonial](../../../blocks/testimonial/README.md) | Section, Columns Container, Tabs Container | Active |
 | Video | [video](../../../blocks/video/README.md) | Section, Columns Container, Tabs Container | Active |
@@ -247,7 +246,7 @@ All UI text of the blocks (button labels, ARIA labels, editor hints) comes from 
 | Footer (`footer`) | The same chain, else `{locale}/references/footer` |
 | 404 Page (`error-page`) | The same chain, else `/{locale}/error-pages/404`, else `/en/error-pages/404`, else the built-in content |
 
-Implemented by `getInheritedMetadata` in [utils/inherited-metadata.js](../../../utils/inherited-metadata.js) and `resolvePagePath` / `getParentPages` in [utils/site.js](../../../utils/site.js). Leave the three fields empty on ordinary pages; set them on the top page of a sub-site. Values may be AEM paths, published paths or paths relative to the locale root (`references/nav-careers`). Inherited values are cached per browser session (`sessionStorage` key `tcs-inherited-metadata`): check a change in a new private window. Header and footer authoring: [blocks/header/README.md](../../../blocks/header/README.md), [blocks/tcs-header/README.md](../../../blocks/tcs-header/README.md), [blocks/footer/README.md](../../../blocks/footer/README.md).
+Implemented by `getInheritedMetadata` in [utils/inherited-metadata.js](../../../utils/inherited-metadata.js) and `resolvePagePath` / `getParentPages` in [utils/site.js](../../../utils/site.js). Leave the three fields empty on ordinary pages; set them on the top page of a sub-site. Values may be AEM paths, published paths or paths relative to the locale root (`references/nav-careers`). Inherited values are cached per browser session (`sessionStorage` key `tcs-inherited-metadata`): check a change in a new private window. Header and footer authoring: [blocks/header/README.md](../../../blocks/header/README.md), [blocks/header/README.md](../../../blocks/header/README.md), [blocks/footer/README.md](../../../blocks/footer/README.md).
 
 ## Localization
 

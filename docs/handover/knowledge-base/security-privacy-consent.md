@@ -43,7 +43,7 @@ DOMPurify is the only user of `scripts/dompurify.min.js`; it is not loaded on th
 | --- | --- | --- |
 | `isSafeUrl(href)` | Allows `http:`, `https:`, `mailto:`, `tel:` and relative paths (`/`, `./`, `../`, `#`, `?`, a word); any other scheme (`javascript:`, `data:`, ...) is rejected and the card is not rendered | [`utils/card-list-config.js`](../../../utils/card-list-config.js), used by [`blocks/list/list-data.js`](../../../blocks/list/list-data.js) and [`blocks/cards/cards-data.js`](../../../blocks/cards/cards-data.js) |
 | New tab | `setLinkTarget` sets `target="_blank"` with `rel="noopener noreferrer"`; `announceNewTab` adds the "opens in a new tab" hint from the placeholders | [`decorators/link-decorator.js`](../../../decorators/link-decorator.js) |
-| Logo links | A TCS Header logo link typed as a bare domain (`www.example.com`) gets `https://` so it isn't a relative link | [`blocks/tcs-header/tcs-header.js`](../../../blocks/tcs-header/tcs-header.js) `buildLogo` |
+| Logo links | A Header logo link typed as a bare domain (`www.example.com`) gets `https://` so it isn't a relative link | [`blocks/header/header.js`](../../../blocks/header/header.js) `buildLogo` |
 | Fragment paths | Only same-origin absolute paths (`/…`, not `//…`) | `loadFragment` |
 | AEM paths | `toSitePath` maps same-origin AEM paths to published paths; other origins pass through unchanged | [`utils/urls.js`](../../../utils/urls.js) |
 
@@ -96,7 +96,7 @@ A future tag manager must be loaded by project code (`scripts/delayed.js`) so `s
 | Key | Storage | Written by | Content |
 | --- | --- | --- | --- |
 | `header-height-v2-{mobile\|tablet\|desktop}` | `localStorage` | [`utils/header-space.js`](../../../utils/header-space.js) | The loaded header height in rem, so the next page reserves it (no layout shift) |
-| `header-overlay-v1` | `localStorage` | [`utils/header-space.js`](../../../utils/header-space.js) `setHeaderOverlay` (from the TCS Header) | The nav page's Header over the first block mode (`always` / `never`), so the next page lays out for it; no personal data |
+| `header-overlay-v1` | `localStorage` | [`utils/header-space.js`](../../../utils/header-space.js) `setHeaderOverlay` (from the Header) | The nav page's Header over the first block mode (`always` / `never`), so the next page lays out for it; no personal data |
 | `fonts-loaded` | `sessionStorage` | [`scripts/scripts.js`](../../../scripts/scripts.js) `loadFonts` (not on `localhost`) | `true` once `fonts.css` has loaded |
 | `tcs-inherited-metadata-v2` | `sessionStorage` | [`utils/inherited-metadata.js`](../../../utils/inherited-metadata.js) | The Navigation, Footer and 404 Page values of parent pages, by URL |
 
