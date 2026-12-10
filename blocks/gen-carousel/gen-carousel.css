@@ -285,9 +285,18 @@
   outline-color: var(--gen-carousel-counter-color);
 }
 
+/* the arrows: 20px, a 2px stroke filling the box (larger and bolder than the shared arrow icons) */
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button::after {
-  width: var(--space-600);
-  height: var(--space-600);
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls-counter .gen-carousel-prev::after {
+  mask-image: url('../../icons/arrow-bold-left.svg');
+}
+
+.gen-carousel.arrows-counter .gen-carousel-controls-counter .gen-carousel-next::after {
+  mask-image: url('../../icons/arrow-bold-right.svg');
 }
 
 /* hover: a 10% tint of the arrow colour (white 10% over a dark slide, as before) */
