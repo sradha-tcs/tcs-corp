@@ -189,11 +189,18 @@ function buildCarouselSections(container) {
       arrownavigationstyle: arrowNavigationStyle, arrowstyle: oldArrowStyle,
     } = section.dataset;
     if (navigation) carousel.classList.add(toClassName(navigation));
-    // Arrow navigation style: the wired options and their block classes ("on hover" is the White
-    // Circle Arrows shown only while the pointer is over the slides). The former Navigation arrow
-    // style field (arrowStyle, merged into it) is read when Arrow navigation style is empty or
-    // Default, so values authored there stay readable
+    // Arrow navigation style: every option but Default and its block classes ("on hover" is the
+    // White Circle Arrows shown only while the pointer is over the slides); Default and unknown
+    // values keep the arrows inline with the dots. The former Navigation arrow style field
+    // (arrowStyle, merged into it) is read when Arrow navigation style is empty or Default, so
+    // values authored there stay readable
     const wiredArrows = {
+      'arrows-overlay-circle': ['arrows-overlay-circle'],
+      'arrows-inline-dots': ['arrows-inline-dots'],
+      'arrows-top-right': ['arrows-top-right'],
+      'arrows-outside': ['arrows-outside'],
+      'arrows-none': ['arrows-none'],
+      'arrows-triangle': ['arrows-triangle'],
       'arrows-counter': ['arrows-counter'],
       'arrows-white-circle': ['arrows-white-circle'],
       'arrows-white-circle-hover': ['arrows-white-circle', 'arrows-on-hover'],
