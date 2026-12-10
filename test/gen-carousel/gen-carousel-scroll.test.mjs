@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  STICKY_SCROLL, STICKY_SCROLL_SECTION, scrollDrivenAllowed, slideScrollTop, stepIndex,
+  STICKY_SCROLL, STICKY_SCROLL_SECTION, scrollDrivenAllowed, slideScrollTop, slidesFit, stepIndex,
 } from '../../blocks/gen-carousel/gen-carousel-scroll.js';
 
 const desktopOn = {
@@ -24,6 +24,20 @@ describe('scrollDrivenAllowed', () => {
     assert.equal(scrollDrivenAllowed({ ...desktopOn, editor: true }), false);
     assert.equal(scrollDrivenAllowed({ ...desktopOn, hidden: true }), false);
     assert.equal(scrollDrivenAllowed({ ...desktopOn, slides: 1 }), false);
+  });
+  it('is the standard carousel when a slide doesn\'t fit the pinned stage', () => {
+    assert.equal(scrollDrivenAllowed({ ...desktopOn, fits: false }), false);
+    assert.equal(scrollDrivenAllowed({ ...desktopOn, fits: true }), true);
+  });
+});
+
+describe('slidesFit', () => {
+  it('fits when no slide is taller than the stage (1px for rounding)', () => {
+    assert.equal(slidesFit([{ scrollHeight: 858, clientHeight: 858 }, { scrollHeight: 859, clientHeight: 858 }]), true);
+    assert.equal(slidesFit([]), true);
+  });
+  it('doesn\'t fit when one slide would be cut off', () => {
+    assert.equal(slidesFit([{ scrollHeight: 600, clientHeight: 676 }, { scrollHeight: 869, clientHeight: 676 }]), false);
   });
 });
 

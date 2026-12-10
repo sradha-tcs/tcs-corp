@@ -10,10 +10,10 @@ import { watchVisibility } from '../../utils/viewport.js';
 import { uniqueId } from '../../utils/ids.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import {
-  STICKY_SCROLL, STICKY_SCROLL_MEDIA, scrollDrivenAllowed, slideScrollTop, stepIndex,
+  STICKY_SCROLL, STICKY_SCROLL_MEDIA, scrollDrivenAllowed, slideScrollTop, slidesFit, stepIndex,
 } from './gen-carousel-scroll.js';
 import {
-  ARROW_STYLES, controlsLayout, readArrowStyle,
+  ARROW_STYLES, controlsExtras, controlsLayout, readArrowStyle,
 } from './gen-carousel-controls.js';
 import { CTA_STYLES, INTRO_KEYS, readIntro } from './gen-carousel-intro.js';
 
@@ -188,10 +188,10 @@ export default async function decorate(block) {
   }
 
   let current = 0;
-  // Navigation arrow style / Arrow navigation style (gen-carousel-controls.js); carousels
-  // authored before them: the arrows inline with the dots in the bar below the slides
+  // Arrow navigation style (gen-carousel-controls.js); carousels without a wired style: the
+  // arrows inline with the dots in the bar below the slides
   const arrowStyle = readArrowStyle(block.classList);
-  const layout = controlsLayout({ nav, arrowStyle });
+  const layout = { ...controlsLayout({ nav, arrowStyle }), ...controlsExtras({ nav, arrowStyle }) };
   const dotSets = [];
   // the slide counter of the Counter with Arrows bar ("01 / 05")
   let counter = null;
@@ -223,6 +223,12 @@ export default async function decorate(block) {
         const end = button.classList.contains('gen-carousel-prev') ? 0 : slides.length - 1;
         if (index === end) button.setAttribute('aria-disabled', 'true');
         else button.removeAttribute('aria-disabled');
+        // White Circle Arrows hide the end arrow: its focus moves to the other arrow
+        if (layout.hideEnds && index === end && document.activeElement === button) {
+          const sameBar = (other) => other.parentElement === button.parentElement;
+          arrowButtons.find((other) => other !== button && sameBar(other))
+            ?.focus({ preventScroll: true });
+        }
       });
     }
   };
@@ -370,10 +376,11 @@ export default async function decorate(block) {
     } else if (layout.arrows === 'inline') {
       const [prev, next] = createArrows();
       bar.append(prev, createDots(), next);
-    } else {
+    } else if (layout.dots) {
       bar.append(createDots());
     }
-    return bar;
+    // a style without dots (White Circle Arrows) has a bar only for the pause / play button
+    return bar.children.length ? bar : null;
   };
 
   // the arrows on, beside or above the slides; a frame around the track positions them
@@ -396,7 +403,8 @@ export default async function decorate(block) {
     header.append(...createArrows());
     stage.prepend(header);
   }
-  stage.append(createBar());
+  const bar = createBar();
+  if (bar) stage.append(bar);
   if (toggles.length) updateToggle();
 
   if (nav.manual) {
@@ -489,6 +497,11 @@ export default async function decorate(block) {
 
     const desktop = window.matchMedia(STICKY_SCROLL_MEDIA);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // a slide taller than the pinned stage (a long title on a short screen) would be cut off:
+    // then it is the standard carousel until the window changes size
+    let fits = true;
+    let unfitSize = '';
+    const windowSize = () => `${window.innerWidth}x${window.innerHeight}`;
     const updateMode = () => {
       const on = scrollDrivenAllowed({
         slides: slides.length,
@@ -498,6 +511,7 @@ export default async function decorate(block) {
         // editor's Preview mode plays it
         editor: isEditing(),
         hidden: block.classList.contains('hideblock'),
+        fits,
       });
       if (on === scrollDriven) return;
       scrollDriven = on;
@@ -509,6 +523,28 @@ export default async function decorate(block) {
       if (toggles.length) updateToggle();
       schedule();
     };
+    // the fit check: the slides and their blocks report their size after layout (fonts, images,
+    // the window, the header's space), never while the page scrolls; read only while pinned
+    const fitObserver = new ResizeObserver(() => {
+      if (!scrollDriven || slidesFit(slides)) return;
+      fits = false;
+      unfitSize = windowSize();
+      updateMode();
+    });
+    slides.forEach((slide) => {
+      fitObserver.observe(slide);
+      [...slide.querySelectorAll(':scope > * > *')].forEach((el) => fitObserver.observe(el));
+    });
+    // another window size may fit: pinned again, and measured again by the observer
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (fits || windowSize() === unfitSize) return;
+        fits = true;
+        updateMode();
+      }, 200);
+    });
     desktop.addEventListener('change', updateMode);
     reducedMotion.addEventListener('change', updateMode);
     // the editor sets its Edit / Preview mode class after the page has loaded and on each switch

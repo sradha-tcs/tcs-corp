@@ -175,7 +175,7 @@
 }
 
 /*
- * Navigation arrow style (arrows-*). Inline with Dots (and carousels authored before the
+ * Arrow navigation style (arrows-*). Inline with Dots (and carousels authored before the
  * field): in the bar, as above. Default, Overlay Circle Chevrons and Minimal Outline Triangles:
  * on the left and right edges of the slides. Outside Edge Bold Chevrons: in gutters outside the
  * slides. Top-Right Header Arrows: above the slides, on the right.
@@ -209,17 +209,32 @@
   gap: var(--space-400);
   padding: var(--space-300) var(--space-400);
   background-color: var(--color-bg-brand-hover);
-  color: var(--color-text-on-neutral);
+  color: var(--gen-carousel-counter-color, var(--color-text-on-neutral));
 }
 
 /*
  * The bar sits inside the slides, along their bottom: the stage (slides and bar) is the
- * positioning container, the bar is see-through over the dark slide (no navy, no margin), so
+ * positioning container, the bar is see-through over the slide (no navy, no margin), so
  * slide and controls are one block with no white gap
  */
 .gen-carousel.arrows-counter {
   /* the bar's height: the 52px arrow buttons and the bar's padding (larger from 641px) */
   --gen-carousel-counter-bar: calc(3.25rem + 2 * var(--space-300));
+
+  /* the counter and arrows: white over a dark slide (Teaser Background, Card, Dark, a Hero) */
+  --gen-carousel-counter-color: var(--color-text-on-neutral);
+}
+
+/*
+ * over a light Teaser (no dark layout, BG Color or theme): the text colour, which follows the
+ * section (light on the dark Section styles); a Grey Teaser is light everywhere, so always dark
+ */
+.gen-carousel.arrows-counter:has(.gen-carousel-slide-active .teaser:not(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark)) {
+  --gen-carousel-counter-color: var(--color-text-default);
+}
+
+.gen-carousel.arrows-counter:has(.gen-carousel-slide-active .teaser.bg-grey:not(.background, .card, .theme-dark)) {
+  --gen-carousel-counter-color: var(--color-text-neutral);
 }
 
 .gen-carousel.arrows-counter .gen-carousel-stage {
@@ -264,10 +279,10 @@
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button {
   width: 3.25rem;
   height: 3.25rem;
-  border-color: var(--color-text-on-neutral);
+  border-color: var(--gen-carousel-counter-color);
   background-color: transparent;
-  color: var(--color-text-on-neutral);
-  outline-color: var(--color-text-on-neutral);
+  color: var(--gen-carousel-counter-color);
+  outline-color: var(--gen-carousel-counter-color);
 }
 
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button::after {
@@ -275,18 +290,53 @@
   height: var(--space-600);
 }
 
+/* hover: a 10% tint of the arrow colour (white 10% over a dark slide, as before) */
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button:where(:hover, :focus-visible) {
-  border-color: var(--color-text-on-neutral);
-  background-color: var(--white-200);
-  color: var(--color-text-on-neutral);
+  border-color: var(--gen-carousel-counter-color);
+  background-color: color-mix(in srgb, var(--gen-carousel-counter-color) 10%, transparent);
+  color: var(--gen-carousel-counter-color);
 }
 
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button:where([aria-disabled='true']) {
-  border-color: var(--color-text-on-neutral);
+  border-color: var(--gen-carousel-counter-color);
   background-color: transparent;
-  color: var(--color-text-on-neutral);
+  color: var(--gen-carousel-counter-color);
   opacity: 0.35;
   cursor: default;
+}
+
+/*
+ * Arrow navigation style White Circle Arrows (hide at ends, arrows-white-circle): white 40px
+ * circles with thin long-tail arrows, centred on the left and right edges of the slides (the
+ * overlay arrows); no dots (gen-carousel.js). At the first slide only the next arrow shows, at
+ * the last only the previous one: the end arrow (aria-disabled) is hidden. Hover and hidden in
+ * :where() keep one specificity for these buttons.
+ */
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-color: transparent;
+  background-color: var(--color-bg-default);
+  color: var(--color-icon-default);
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button:where(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--color-bg-default);
+  color: var(--color-icon-default);
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button:where([aria-disabled='true']) {
+  visibility: hidden;
+}
+
+/* the header's Text link as in the design: no underline, a thin long-tail arrow */
+.gen-carousel.arrows-white-circle .gen-carousel-intro-cta a.link-button:any-link {
+  text-decoration: none;
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-intro-cta a.link-button:any-link::after {
+  mask-image: url('../../icons/arrow-right.svg');
 }
 
 /*
@@ -412,6 +462,23 @@
     --gen-carousel-step: 60vh;
   }
 
+  /*
+   * pinned below the header only while the header stays on screen: a desktop header that floats
+   * (TCS Header Header position, <html data-header-position(-desktop)>, utils/header-space.js)
+   * scrolls away, so the stage is pinned at the top of the viewport; the desktop setting wins
+   */
+  :where(html[data-header-position='float']) .gen-carousel.sticky-scroll.gen-carousel-scroll-driven {
+    --gen-carousel-top: 0rem;
+  }
+
+  :where(html[data-header-position-desktop='sticky']) .gen-carousel.sticky-scroll.gen-carousel-scroll-driven {
+    --gen-carousel-top: var(--nav-height, 0rem);
+  }
+
+  :where(html[data-header-position-desktop='float']) .gen-carousel.sticky-scroll.gen-carousel-scroll-driven {
+    --gen-carousel-top: 0rem;
+  }
+
   .gen-carousel.gen-carousel-scroll-driven .gen-carousel-runway {
     position: relative;
     height: calc(var(--gen-carousel-stage-height) + var(--gen-carousel-slides, 1) * var(--gen-carousel-step));
@@ -443,6 +510,44 @@
   .gen-carousel.gen-carousel-scroll-driven .gen-carousel-slide > * {
     flex: 1 1 auto;
     min-height: 0;
+  }
+
+  /*
+   * the slide's block fills the pinned slide instead of keeping its own minimum height (Teaser
+   * Card 650px, Background 780px: taller than the stage on most laptop screens, so its bottom,
+   * CTA and corners were cut off); content taller than the slide makes it the standard
+   * carousel (gen-carousel.js fit check)
+   */
+  .gen-carousel.gen-carousel-scroll-driven .gen-carousel-slide > * > .block {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /*
+   * Teaser Image & Text (image left / right / top / bottom): the image fills its column at the
+   * slide's height, cropped (object-fit: cover, as the Card's), instead of its Image ratio
+   * (10:9 by default) making the Teaser taller than the slide on most desktop screens
+   */
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media.image-top:not(.background, .card) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media.image-bottom:not(.background, .card) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card) .teaser-media {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card) .teaser-media :is(picture, img, .teaser-animation) {
+    height: 100%;
+    aspect-ratio: auto;
   }
 
   .gen-carousel.gen-carousel-scroll-driven .gen-carousel-controls {
@@ -486,5 +591,59 @@
   .gen-carousel.gen-carousel-scroll-driven .gen-carousel-step:last-child {
     height: auto;
     bottom: 0;
+  }
+}
+
+/*
+ * BG Color Navy (containerBgColor bg-navy, the Columns Container's navy #011627): the carousel,
+ * its header, padding and controls sit on navy. The header (Title, Description, CTA link) and the
+ * controls on the page background (dots, inline / outside / Top-Right arrows, pause / play) get
+ * the light text tokens of the navy theme; the slides keep their own colours. The white circle
+ * arrows (secondary icon buttons, white with a dark icon) need no change.
+ */
+.gen-carousel.bg-navy {
+  background-color: var(--color-bg-brand-hover);
+}
+
+.gen-carousel.bg-navy :is(.gen-carousel-intro, .gen-carousel-controls, .gen-carousel-header, .gen-carousel-arrows-outside) {
+  --color-text-default: var(--color-text-on-neutral);
+  --color-text-secondary: var(--color-text-inverse-secondary);
+  --color-text-brand: var(--brand-300);
+  --color-icon-brand: var(--color-text-on-neutral);
+  --color-focus: var(--brand-300);
+  --link-color: var(--brand-300);
+  --link-hover-color: var(--color-text-on-neutral);
+
+  color: var(--color-text-on-neutral);
+}
+
+/* the dots: light grey, the current one white (the counter bar keeps its own colours) */
+.gen-carousel.bg-navy .gen-carousel-controls:not(.gen-carousel-controls-counter) {
+  --color-border-neutral-secondary: var(--color-text-inverse-secondary);
+  --color-bg-brand: var(--color-text-on-neutral);
+  --color-bg-brand-hover: var(--color-text-inverse-secondary);
+}
+
+/*
+ * Arrow navigation style White Circle Arrows (on hover, hide at ends): the White Circle Arrows
+ * (arrows-white-circle) with arrows-on-hover. With a mouse they fade in while the pointer is over
+ * the slides or keyboard focus (:focus-visible) is inside them, and stay hidden otherwise; without hover (touch
+ * screens) they are always visible. The end arrow stays hidden (visibility) as in White Circle
+ * Arrows.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame .gen-carousel-arrows > .button.icon-button {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame:is(:hover, :has(:focus-visible)) .gen-carousel-arrows > .button.icon-button {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame .gen-carousel-arrows > .button.icon-button {
+    transition: none;
   }
 }

@@ -13,7 +13,6 @@
               "filter": "gen-carousel",
               "style": "gen-carousel-section",
               "carouselNavigation": "manual",
-              "arrowStyle": "default",
               "arrowNavigationStyle": "default",
               "carouselInterval": 5
             }
@@ -129,51 +128,9 @@
         {
           "component": "select",
           "valueType": "string",
-          "name": "arrowStyle",
-          "label": "Navigation arrow style",
-          "description": "How the previous / next arrows look and where they sit (Manual and Manual and Auto). Carousels authored before this field keep their arrows inline with the dots.",
-          "value": "default",
-          "options": [
-            {
-              "name": "‹ › Default (Overlay Circle Chevrons)",
-              "value": "default"
-            },
-            {
-              "name": "• • • None (Dots Only)",
-              "value": "arrows-none"
-            },
-            {
-              "name": "‹ • • • › Inline with Dots",
-              "value": "arrows-inline-dots"
-            },
-            {
-              "name": "← → Top-Right Header Arrows",
-              "value": "arrows-top-right"
-            },
-            {
-              "name": "❮ ❯ Outside Edge Bold Chevrons",
-              "value": "arrows-outside"
-            },
-            {
-              "name": "◁ ▷ Minimal Outline Triangles",
-              "value": "arrows-triangle"
-            }
-          ],
-          "condition": {
-            "!==": [
-              {
-                "var": "carouselNavigation"
-              },
-              "auto"
-            ]
-          }
-        },
-        {
-          "component": "select",
-          "valueType": "string",
           "name": "arrowNavigationStyle",
           "label": "Arrow navigation style",
-          "description": "Default keeps the arrows of Navigation arrow style. The other options set the arrows instead (Manual and Manual and Auto); the dots and the pause button stay.",
+          "description": "How the previous / next arrows look and where they sit (Manual and Manual and Auto). Default: the arrows inline with the dots below the slides; the dots and the pause button stay unless the style says otherwise.",
           "value": "default",
           "options": [
             {
@@ -197,8 +154,24 @@
               "value": "arrows-outside"
             },
             {
+              "name": "• • • None (Dots Only)",
+              "value": "arrows-none"
+            },
+            {
+              "name": "◁ ▷ Minimal Outline Triangles",
+              "value": "arrows-triangle"
+            },
+            {
               "name": "01 / 05 Counter with Arrows",
               "value": "arrows-counter"
+            },
+            {
+              "name": "‹ › White Circle Arrows (hide at ends)",
+              "value": "arrows-white-circle"
+            },
+            {
+              "name": "‹ › White Circle Arrows (on hover, hide at ends)",
+              "value": "arrows-white-circle-hover"
             }
           ],
           "condition": {
@@ -234,6 +207,24 @@
               "manual"
             ]
           }
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "containerBgColor",
+          "label": "BG Color",
+          "description": "Navy: the carousel sits on navy #011627 (its header, padding and controls, which turn light); the slides keep their own look. Default: no background, as before.",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Navy (#011627)",
+              "value": "bg-navy"
+            }
+          ]
         },
         {
           "component": "tab",
