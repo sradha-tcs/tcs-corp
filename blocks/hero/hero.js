@@ -84,10 +84,16 @@ const CTA_OPTIONS = {
     'primary-border-none',
   ],
   secondary: [
-    'secondary-bg-light-grey', 'secondary-bg-black-40', 'secondary-border-black', 'secondary-border-white',
+    'secondary-bg-light-grey', 'secondary-bg-black-40', 'secondary-bg-dark-navy', 'secondary-border-white',
+    'secondary-border-black', 'secondary-border-slate-100',
+    // no longer offered (CTAs authored before keep it)
     'secondary-border-none',
   ],
 };
+// Secondary CTA Border color: White unless the CTA has another (also for CTAs authored with the
+// former Default (as the BG Color) or without a value)
+const SECONDARY_BORDER = 'secondary-border-';
+const SECONDARY_BORDER_DEFAULT = 'secondary-border-white';
 // CTA Text color (CTA List), a class of the button whatever its CTA view
 const CTA_TEXT_COLORS = ['cta-text-black', 'cta-text-white'];
 // the Default values of the CTA List selects: not empty, so Universal Editor keeps showing
@@ -403,6 +409,11 @@ function buildCtas(cell, rows, hint) {
     // only the colours of the CTA's own view (e.g. a Primary CTA ignores the Secondary ones)
     a.classList.add(...values.filter((value) => CTA_OPTIONS[type]?.includes(value)
       || CTA_TEXT_COLORS.includes(value)));
+    // a CTA List Secondary CTA without a border colour of its own has a white border
+    if (!row && type === 'secondary'
+      && ![...a.classList].some((name) => name.startsWith(SECONDARY_BORDER))) {
+      a.classList.add(SECONDARY_BORDER_DEFAULT);
+    }
     const arrow = values.find((value) => ARROWS.includes(value));
     if (arrow === 'down' || (!arrow && a.getAttribute('href').startsWith('#'))) {
       a.classList.add('hero-cta-down');

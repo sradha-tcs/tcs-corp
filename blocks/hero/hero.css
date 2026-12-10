@@ -597,10 +597,11 @@ html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
 
 /*
  * Secondary CTA BG Color and Border color (CTA List): a Secondary CTA's own classes (hero.js);
- * without them it keeps the transparent background and the border of the BG Color, as before;
- * hover and focus stay the Secondary button's
+ * without a BG Color it keeps the transparent background; the border is White unless Black or
+ * Slate is chosen (hero.js adds secondary-border-white), in dark sections too; hover and focus
+ * stay the Secondary button's
  */
-.hero .hero-ctas a.button.secondary:is(.secondary-bg-light-grey, .secondary-bg-black-40, .secondary-border-black, .secondary-border-white) {
+.hero .hero-ctas a.button.secondary:is(.secondary-bg-light-grey, .secondary-bg-black-40, .secondary-bg-dark-navy, .secondary-border-black, .secondary-border-white, .secondary-border-slate-100) {
   border-width: var(--border-width-100);
   border-style: solid;
 }
@@ -614,16 +615,30 @@ html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
   background-color: var(--black-400);
 }
 
-.hero .hero-ctas a.button.secondary.secondary-border-black:not(:hover, :focus-visible) {
-  border-color: var(--black-1000);
+/* Dark navy: #1d3142 (the design's Controls Surface Rest; not in styles.css), Slate text */
+.hero .hero-ctas a.button.secondary.secondary-bg-dark-navy:not(:hover, :focus-visible) {
+  background-color: #1d3142;
+  color: var(--slate-100);
 }
 
-.hero .hero-ctas a.button.secondary.secondary-border-white:not(:hover, :focus-visible) {
+.hero .hero-ctas a.button.secondary.secondary-border-white:not(:hover, :focus-visible),
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.secondary.secondary-border-white:not(:hover, :focus-visible) {
   border-color: var(--white-1000);
 }
 
+.hero .hero-ctas a.button.secondary.secondary-border-black:not(:hover, :focus-visible),
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.secondary.secondary-border-black:not(:hover, :focus-visible) {
+  border-color: var(--black-1000);
+}
+
+/* Slate: #f3f3f3 (--slate-100) */
+.hero .hero-ctas a.button.secondary.secondary-border-slate-100:not(:hover, :focus-visible),
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .hero .hero-ctas a.button.secondary.secondary-border-slate-100:not(:hover, :focus-visible) {
+  border-color: var(--slate-100);
+}
+
 /*
- * Secondary CTA Border color No border: transparent in every state, so the button keeps its size;
+ * Secondary CTA Border color No border (no longer offered; CTAs authored with it keep it): transparent in every state, so the button keeps its size;
  * after the dark BG Color rules and as specific as the dark section ones (styles/styles.css), so
  * it wins; the focus ring is an outline and stays
  */
