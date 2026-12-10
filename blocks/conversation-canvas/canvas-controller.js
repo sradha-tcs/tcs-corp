@@ -122,58 +122,22 @@ function openingSection() {
     .find((section) => !section.hidden && !showsNothing(section, editing)) || null;
 }
 
-// px the header Canvas row keeps clear of the opening section's content (restOf): at its floating
-// place, at the floating offset above the window's end, whenever it doesn't touch the content
-const CONTENT_CLEARANCE = 0;
-
-// what counts as a section's content (its text, links, controls and media); background media
-// (covering at least COVERS of the section) and hidden blocks don't
-const CONTENT = 'h1, h2, h3, h4, h5, h6, p, li, a, button, input, img, video, iframe, blockquote, table';
-
-/**
- * The bottom of a section's content (document px), null without any.
- * @param {Element} section
- * @returns {number | null}
- */
-function contentBottom(section) {
-  const box = section.getBoundingClientRect();
-  const area = box.width * box.height;
-  let bottom = -Infinity;
-  section.querySelectorAll(CONTENT).forEach((element) => {
-    if (element.closest('.hideblock, .section-background, .conversation-canvas')) return;
-    const r = element.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    if (element.matches('img, video, iframe') && r.width * r.height >= area * COVERS) return;
-    bottom = Math.max(bottom, r.bottom);
-  });
-  return Number.isFinite(bottom) ? bottom + window.scrollY : null;
-}
-
 /**
  * Where the header Canvas row rests at the top of the page (document px of its bottom, the space
  * below it included): where it floats, at the bottom of the first screen, the floating offset above
- * the window's end, so it floats as the page scrolls without moving (no jump down from the hero),
- * whenever it doesn't touch the opening section's content (CONTENT_CLEARANCE); only where it
- * would cover the content (a very short window), just below it: the row comes up to the floating
- * place as soon as the page scrolls and floats from there. Never over the content; the section
- * isn't changed.
- * At the bottom of the window the row is pinned to the window (`atWindow`: blocks/header/header.css
- * fixes its host), as the floating row is, so scrolling can't move it before it floats (the
- * browser scrolls the page ahead of the script).
- * @param {Element | null} opener the opening section (loaded)
+ * the window's end, whatever the opening section holds (a hero, more content after it, content
+ * taller than the window). So it never comes after other content, never sits on the hero and
+ * floats as the page scrolls without moving, at the same distance from the window's end. Pinned to
+ * the window while it is the row in use (apply: blocks/header/header.css fixes its host), as the
+ * floating row is, so scrolling can't move it before it floats (the browser scrolls the page
+ * ahead of the script).
  * @param {Object | undefined} row the header Canvas entry
  * @returns {{ rest: string, atWindow: boolean }} rest '' without the header Canvas
  *   (blocks/header/header.css: the window's bottom)
  */
-function restOf(opener, row) {
+function restOf(row) {
   if (!row) return { rest: '', atWindow: false };
-  const below = parseFloat(getComputedStyle(row.slot).scrollMarginBottom) || 0;
-  const content = opener ? contentBottom(opener) : null;
-  const after = content === null ? 0
-    : Math.round(content + CONTENT_CLEARANCE + row.row.offsetHeight + below);
-  const windowBottom = Math.round(window.innerHeight);
-  return after > windowBottom
-    ? { rest: `${after}px`, atWindow: false } : { rest: `${windowBottom}px`, atWindow: true };
+  return { rest: `${Math.round(window.innerHeight)}px`, atWindow: true };
 }
 
 /**
@@ -250,15 +214,14 @@ function measure() {
     inFooter: !!e.block.closest('footer'),
   })));
   const { scrollY } = window;
-  // where the header Canvas row rests (restOf: where it floats, or below the opening section's
-  // content; blocks/header/header.css), written before the rows are measured, as it moves that
-  // row. Until the opening section has loaded its place isn't known: the header Canvas stays
-  // hidden, so it doesn't jump into place
+  // where the header Canvas row rests (restOf: where it floats; blocks/header/header.css),
+  // written before the rows are measured, as it moves that row. Until the opening section has
+  // loaded its place isn't known: the header Canvas stays hidden, so it doesn't jump into place
   const header = document.querySelector('header');
   const pending = !!opener && opener.dataset.sectionStatus !== 'loaded';
   header?.toggleAttribute('data-canvas-opener-pending', pending);
   const place = pending ? null
-    : restOf(opener, live.find((e) => !e.primary && e.block.closest('header')));
+    : restOf(live.find((e) => !e.primary && e.block.closest('header')));
   const rest = place ? place.rest : firstSectionBottom;
   if (place) headerAtWindow = place.atWindow;
   if (rest !== firstSectionBottom) {
