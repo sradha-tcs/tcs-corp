@@ -1183,15 +1183,16 @@
 }
 
 /*
- * CTA hover and keyboard focus: Primary the site's (navy brand hover), Secondary the site's dark
- * theme #303030 (the colours fade with the site button transition). The authored Backgrounds:
- * White light grey; Blue navy fill, blue border kept; Translucent brighter. The arrow follows
- * the text colour; the site focus outline stays.
+ * CTA hover and keyboard focus: Primary the site's (navy brand hover); Secondary the white
+ * surface (--color-surface, #fff) with black text and its #767676 outline (the colours fade
+ * with the site button transition). The authored Backgrounds: White light grey; Blue navy
+ * fill, blue border kept; Translucent brighter. The arrow follows the text colour; the site
+ * focus outline stays.
  */
 .image-collage .image-collage-links > :is(a, button).image-collage-cta.secondary:not(.button-bg-white, .button-bg-blue, .button-bg-translucent):is(:hover, :focus-visible) {
     border-color: var(--color-border-neutral-secondary);
-    background-color: var(--slate-900);
-    color: var(--color-text-on-neutral);
+    background-color: var(--color-surface);
+    color: var(--black-1000);
 }
 
 .image-collage .image-collage-links .image-collage-cta.button-bg-white:is(:hover, :focus-visible) {
