@@ -308,17 +308,17 @@
 }
 
 /*
- * Arrow navigation style White Circle Arrows (hide at ends, arrows-white-circle): white 72px
+ * Arrow navigation style White Circle Arrows (hide at ends, arrows-white-circle): white 64px
  * circles with 24px thin long-tail arrows, centred on the left and right edges of the slides (the
  * overlay arrows); no dots (gen-carousel.js). At the first slide only the next arrow shows, at
  * the last only the previous one: the end arrow (aria-disabled) is hidden. On hover and keyboard
- * focus the circle turns brand blue with a white arrow and grows a little (scale, so the
+ * focus the circle turns brand blue with a white arrow and grows to 72px (scale, so the
  * overlay's position transform is kept). Hover and hidden in :where() keep one specificity for
  * these buttons. Both White Circle options (the on-hover one too).
  */
 .gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button {
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 4rem;
+  height: 4rem;
   padding: 0;
   border-color: transparent;
   background-color: var(--color-bg-default);
@@ -335,7 +335,7 @@
   border-color: transparent;
   background-color: var(--color-bg-brand);
   color: var(--color-icon-on-brand);
-  scale: 1.1;
+  scale: 1.125; /* 64px to 72px */
 }
 
 .gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button:where([aria-disabled='true']) {
