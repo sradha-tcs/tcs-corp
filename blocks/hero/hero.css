@@ -554,6 +554,14 @@ html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
   margin-top: var(--hero-gap-ctas);
 }
 
+/* CTA text in the global Body small style (the shared buttons are Medium 500) */
+.hero .hero-ctas a.button {
+  font-size: var(--body-small-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: var(--body-small-spacing);
+}
+
 .hero .hero-ctas a.button.tertiary {
   padding-block: var(--space-300);
 }

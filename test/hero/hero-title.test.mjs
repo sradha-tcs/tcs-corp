@@ -52,6 +52,15 @@ describe('Hero Title size', () => {
     });
   });
 
+  it('sets the CTA text in Body small (regular, not the shared buttons\' Medium)', () => {
+    const rule = heroCss.split('}').find((block) => /\.hero \.hero-ctas a\.button\s*\{/.test(block));
+    assert.ok(rule, 'a .hero .hero-ctas a.button rule');
+    ['size', 'weight', 'line-height', 'spacing'].forEach((token) => {
+      assert.ok(rule.includes(`var(--body-small-${token})`), `CTA: var(--body-small-${token})`);
+      assert.ok(defined(`--body-small-${token}`), `--body-small-${token} in styles.css`);
+    });
+  });
+
   it('has no Hero variables for typography or colours', () => {
     const blockLevel = heroCss.match(/--hero-(title-(font-size|line-height|letter-spacing|font-weight|color)|eyebrow-color|description-color|icon-color|overlay|navy)\b/g);
     assert.equal(blockLevel, null);
