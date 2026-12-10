@@ -14626,6 +14626,14 @@
                 },
                 "variation-minimal-text"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
             }
           ]
         }
@@ -14660,6 +14668,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -14696,6 +14712,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -14739,6 +14763,14 @@
                 },
                 "variation-minimal-text"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
             }
           ]
         }
@@ -14767,6 +14799,14 @@
                 },
                 "variation-minimal-text"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
             }
           ]
         }
@@ -14794,7 +14834,46 @@
                 },
                 "variation-minimal-text"
               ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
             }
+          ]
+        }
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "avatar",
+        "label": "Avatar image",
+        "description": "The person's portrait, shown as a circle.",
+        "multi": false,
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "avatarAlt",
+        "label": "Avatar image alt text",
+        "description": "e.g. Portrait of the person. Leave empty if the name next to it says the same.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
           ]
         }
       },
@@ -14831,6 +14910,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -14875,7 +14962,7 @@
         "valueType": "boolean",
         "name": "classes_blockmetadata",
         "label": "Block metadata",
-        "description": "On: the meta row (tags, content type, published date, reading time) comes from the page's metadata sheet; a value the sheet doesn't have isn't shown (the sheet doesn't apply in the author view). Off: the Content type, Published date and Reading time entered below.",
+        "description": "Off (default): the meta row (tags, content type, published date, reading time) comes from the page's metadata sheet; a value the sheet doesn't have isn't shown (the sheet doesn't apply in the author view). On: the metadata sheet is blocked; the Content type, Published date and Reading time entered below are used.",
         "value": false,
         "condition": {
           "===": [
@@ -14891,7 +14978,7 @@
         "valueType": "string",
         "name": "content_contentLabel",
         "label": "Content type",
-        "description": "The content type (e.g. Case study, Careers). Article and case study: in the meta row, shown while Block metadata is off. Minimal text: above the title, used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
+        "description": "The content type (e.g. Case study, Careers). Article and case study: in the meta row, shown while Block metadata is on. Minimal text: above the title, used only when the page's metadata has none (the content-type column of the metadata sheet), e.g. in the author view, where the sheet doesn't apply.",
         "condition": {
           "or": [
             {
@@ -14905,9 +14992,7 @@
                   ]
                 },
                 {
-                  "!": {
-                    "var": "classes_blockmetadata"
-                  }
+                  "var": "classes_blockmetadata"
                 }
               ]
             },
@@ -14927,7 +15012,7 @@
         "valueType": "date",
         "name": "content_publishDate",
         "label": "Published date",
-        "description": "In the meta row while Block metadata is off.",
+        "description": "In the meta row while Block metadata is on.",
         "condition": {
           "and": [
             {
@@ -14939,9 +15024,7 @@
               ]
             },
             {
-              "!": {
-                "var": "classes_blockmetadata"
-              }
+              "var": "classes_blockmetadata"
             }
           ]
         }
@@ -14951,7 +15034,7 @@
         "valueType": "string",
         "name": "content_readingTime",
         "label": "Reading time (minutes)",
-        "description": "A number of minutes, e.g. 15. In the meta row while Block metadata is off.",
+        "description": "A number of minutes, e.g. 15. In the meta row while Block metadata is on.",
         "condition": {
           "and": [
             {
@@ -14963,9 +15046,7 @@
               ]
             },
             {
-              "!": {
-                "var": "classes_blockmetadata"
-              }
+              "var": "classes_blockmetadata"
             }
           ]
         }
@@ -14974,7 +15055,15 @@
         "component": "text",
         "valueType": "string",
         "name": "content_title",
-        "label": "Title"
+        "label": "Title",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        }
       },
       {
         "component": "select",
@@ -15001,11 +15090,58 @@
         ]
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_name",
+        "label": "Name",
+        "description": "The person's name.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "content_nameType",
+        "label": "Name heading level",
+        "description": "Makes the name a heading; Name size sets its level.",
+        "value": "h1",
+        "condition": {
+          "===": [
+            true,
+            false
+          ]
+        },
+        "options": [
+          {
+            "name": "H1",
+            "value": "h1"
+          },
+          {
+            "name": "H2",
+            "value": "h2"
+          }
+        ]
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "classes_titlesize",
         "label": "Title size",
         "description": "The title's size from the site's type styles (Display 2 by default, also for heroes without a Title size). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Every variation (in Article and case study it replaces the Page Header's Title Font).",
+        "condition": {
+          "!==": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        },
         "value": "title-size-display-2",
         "options": [
           {
@@ -15043,6 +15179,71 @@
         ]
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_namesize",
+        "label": "Name size",
+        "description": "The name's size from the site's type styles (Display 2 by default). Display 1 to 3 and H1 make the name the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        },
+        "value": "name-size-display-2",
+        "options": [
+          {
+            "name": "Display 1",
+            "value": "name-size-display-1"
+          },
+          {
+            "name": "Display 2 (default)",
+            "value": "name-size-display-2"
+          },
+          {
+            "name": "Display 3",
+            "value": "name-size-display-3"
+          },
+          {
+            "name": "H1",
+            "value": "name-size-heading-1"
+          },
+          {
+            "name": "H2",
+            "value": "name-size-heading-2"
+          },
+          {
+            "name": "H3",
+            "value": "name-size-heading-3"
+          },
+          {
+            "name": "H4",
+            "value": "name-size-heading-4"
+          },
+          {
+            "name": "H5",
+            "value": "name-size-heading-5"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content_role",
+        "label": "Role",
+        "description": "The person's role, e.g. Transformation Manager: below the name.",
+        "condition": {
+          "===": [
+            {
+              "var": "classes_variation"
+            },
+            "variation-profile-hero"
+          ]
+        }
+      },
+      {
         "component": "richtext",
         "valueType": "string",
         "name": "content_description",
@@ -15064,6 +15265,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -15090,6 +15299,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -15315,9 +15532,13 @@
           {
             "name": "Minimal text",
             "value": "variation-minimal-text"
+          },
+          {
+            "name": "Profile Hero",
+            "value": "variation-profile-hero"
           }
         ],
-        "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: an article header (meta row, Title and Description side by side, CTAs); its meta row comes from the authored fields, or from the page's metadata sheet with Block metadata. Minimal text: the Image strip without media, the content type above the title."
+        "description": "Default: the hero as it is. Image strip: a shorter hero (360px high, 280px on mobile) with the image and the title only; the icon, eyebrow, description and CTAs are not available. Article and case study: an article header (meta row, Title and Description side by side, CTAs); its meta row comes from the authored fields, or from the page's metadata sheet with Block metadata. Minimal text: the Image strip without media, the content type above the title. Profile Hero: a person's profile (eyebrow, a round portrait from the Hero Media Path, the name and the role) on the BG Color."
       },
       {
         "component": "select",
@@ -15325,11 +15546,23 @@
         "name": "classes_alignment",
         "label": "Vertical Alignment",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
+            }
           ]
         },
         "value": "align-middle",
@@ -15355,11 +15588,23 @@
         "name": "classes_horizontal",
         "label": "Horizontal Alignment",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
+            }
           ]
         },
         "value": "align-center",
@@ -15385,11 +15630,23 @@
         "name": "classes_textAlignment",
         "label": "Text Alignment",
         "condition": {
-          "!==": [
+          "and": [
             {
-              "var": "classes_variation"
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-article-case-study"
+              ]
             },
-            "variation-article-case-study"
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
+              ]
+            }
           ]
         },
         "description": "Alignment of the icon, text and CTAs inside the content block.",
@@ -15492,6 +15749,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -15630,6 +15895,14 @@
                   "var": "classes_variation"
                 },
                 "variation-minimal-text"
+              ]
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_variation"
+                },
+                "variation-profile-hero"
               ]
             }
           ]
@@ -32675,6 +32948,10 @@
           {
             "name": "Original",
             "value": "ratio-original"
+          },
+          {
+            "name": "Fixed height",
+            "value": "ratio-fixed-height"
           }
         ],
         "condition": {
@@ -32706,7 +32983,7 @@
             }
           ]
         },
-        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio."
+        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio. Fixed height: on desktop the design's fixed image height, the width filling its column (the photo is cropped to fit); the Default ratio on tablet and mobile."
       },
       {
         "component": "select",
@@ -32974,6 +33251,10 @@
             "value": "tertiary"
           },
           {
+            "name": "Text link (no arrow)",
+            "value": "tertiary-no-arrow"
+          },
+          {
             "name": "List",
             "value": "list"
           },
@@ -33015,7 +33296,7 @@
             "value": "mail"
           }
         ],
-        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
+        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style and the Text link (no arrow).",
         "condition": {
           "!": {
             "var": "multiLinks"
@@ -33240,6 +33521,10 @@
             "value": "tertiary"
           },
           {
+            "name": "Text link (no arrow)",
+            "value": "tertiary-no-arrow"
+          },
+          {
             "name": "List",
             "value": "list"
           },
@@ -33281,7 +33566,7 @@
             "value": "mail"
           }
         ],
-        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style.",
+        "description": "A small decorative icon before the label. Mail fits the Outline (pill) style and the Text link (no arrow).",
         "condition": {
           "!": {
             "var": "multiLinks"
@@ -33720,6 +34005,24 @@
           }
         ],
         "description": "The same at every width. Default: Body Small. Label: the design's Label style."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "eyebrowFontWeight",
+        "label": "Eyebrow Font weight",
+        "value": "",
+        "options": [
+          {
+            "name": "Regular",
+            "value": ""
+          },
+          {
+            "name": "Semibold",
+            "value": "eyebrow-weight-semibold"
+          }
+        ],
+        "description": "The weight of the eyebrow, at every width. Default: Regular."
       },
       {
         "component": "select",

@@ -201,7 +201,7 @@
       "category": "content",
       "status": "Active",
       "purpose": "Full-width banner with image or Lottie, title, description and CTAs",
-      "variations": "Variations Default, Image strip, Article and case study (the Page Header layouts with authored title, description and CTAs); views, nine positions, BG Color, animation",
+      "variations": "Variations Default, Image strip, Minimal text, Article and case study, Profile Hero; views, nine positions, BG Color, animation",
       "handover": "6.10 Hero Block",
       "children": [
         "hero-cta (CTA)"
