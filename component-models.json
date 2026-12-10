@@ -10028,14 +10028,26 @@
         "valueType": "boolean",
         "name": "disableContentMeta",
         "label": "Disable content type",
-        "description": "Combined data cards without the content type and date line below the title.",
+        "description": "Combined data and Featured cards without the content type and date line.",
         "value": false,
         "condition": {
-          "===": [
+          "or": [
             {
-              "var": "cardStyle"
+              "===": [
+                {
+                  "var": "cardStyle"
+                },
+                "combined-data"
+              ]
             },
-            "combined-data"
+            {
+              "===": [
+                {
+                  "var": "cardStyle"
+                },
+                "featured"
+              ]
+            }
           ]
         }
       },
