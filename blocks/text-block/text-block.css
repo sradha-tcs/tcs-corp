@@ -42,7 +42,7 @@
 }
 
 .text-block.second-text-gray .second-text {
-  color: var(--slate-600);
+  color: var(--color-text-neutral-tertiary);
 }
 
 main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .text-block.second-text-gray:not(:is(.teaser, .block.columns-container).bg-grey *) .second-text {
@@ -70,6 +70,9 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   --text-block-scroll-start: 10%;
   --text-block-scroll-span: 45%;
   --text-block-scroll-overlap: 3;
+
+  /* side padding on every Text Block (the steps per width: below, after Columns) */
+  padding-inline: var(--space-400);
 }
 
 .text-block .text-block-word {
@@ -129,6 +132,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
+/* Semibold text inside list items should render as Medium (500) */
+.text-block .text-block-content li strong,
+.text-block .text-block-content li b {
+  font-weight: var(--font-weight-medium);
+}
+
 /* Text size: the lead and small body tokens */
 .text-block.size-large .text-block-content {
   font-size: var(--body-font-size-l);
@@ -150,7 +159,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /* Maximum width and Columns: from 768px (full width and one column on smaller screens) */
-@media (width >= 768px) {
+@media (width >= 641px) {
   .text-block.width-75 .text-block-content {
     max-width: 75%;
   }
@@ -161,6 +170,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
   .text-block.width-50 .text-block-content {
     max-width: 50%;
+  }
+
+  .text-block.width-fixed-824 .text-block-content {
+    max-width: 51.5rem !important;
   }
 
   .text-block.align-center .text-block-content {
@@ -185,6 +198,24 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
+/*
+ * side padding on every Text Block, in every section: 16px, 24px from 641px, 80px from 1024px
+ * (in a fixed-width section it comes on top of the section's own gutter); the Additional tab
+ * padding classes still win (they are more specific); 16px on mobile is in the first .text-block
+ * rule above
+ */
+@media (width >= 641px) {
+  .text-block {
+    padding-inline: var(--space-600);
+  }
+}
+
+@media (width >= 1024px) {
+  .text-block {
+    padding-inline: var(--space-2000);
+  }
+}
+
 /* Universal Editor: a Text Block without text yet */
 .text-block .text-block-empty {
   margin: 0;
@@ -192,15 +223,4 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   border: var(--border-width-100) dashed var(--color-border-default);
   color: var(--color-text-secondary);
   font-size: var(--body-font-size-s);
-}
-
-/* in a Full Width section: the page gutter, as the default content this block proxies (KB-D-087);
-   :where() keeps the Additional tab padding classes winning */
-:where(main > .section:not(.fixed-width) > div) > .text-block {
-  padding-inline: var(--page-gutter);
-}
-
-.text-block .text-block-content li strong,
-.text-block .text-block-content li b {
-  font-weight: var(--font-weight-medium);
 }

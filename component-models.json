@@ -35792,7 +35792,7 @@
         "name": "classes_textwidth",
         "label": "Maximum width",
         "value": "",
-        "description": "Limits the line length (from 768px; full width on smaller screens).",
+        "description": "Limits the line length (from 641px; full width on smaller screens). Fixed Width: at most 824px.",
         "options": [
           {
             "name": "Full width",
@@ -35809,6 +35809,10 @@
           {
             "name": "50%",
             "value": "width-50"
+          },
+          {
+            "name": "Fixed Width",
+            "value": "width-fixed-824"
           }
         ]
       },
@@ -35818,7 +35822,7 @@
         "name": "classes_textcolumns",
         "label": "Columns",
         "value": "",
-        "description": "Flows the text into two columns from 768px.",
+        "description": "Flows the text into two columns from 641px.",
         "options": [
           {
             "name": "One column",
