@@ -1362,6 +1362,41 @@
           }
         },
         {
+          "title": "Time Line",
+          "id": "time-line",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Time Line",
+                  "model": "time-line",
+                  "key-value": true,
+                  "headingLevel": "h3",
+                  "filter": "time-line",
+                  "imagePosition": "top",
+                  "backgroundColor": "grey"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Time Line Milestone",
+          "id": "time-line-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Time Line Milestone",
+                  "model": "time-line-item"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Title Block",
           "id": "title-block",
           "plugins": {

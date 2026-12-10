@@ -1,0 +1,378 @@
+/*
+ * Time Line: a horizontal timeline of milestone cards of the same height on a light grey
+ * background, each image filling what its text leaves (the approved screenshots of 9 December
+ * 2026). Mobile first, the site's breakpoints: @media (width > 640px) tablet,
+ * @media (width >= 1024px) desktop (KB-D-087; media queries can't use variables).
+ *
+ * No value is written in a rule: the rules use the variables of styles/styles.css and the
+ * block's own, which are all declared on .time-line below (and changed per breakpoint there).
+ */
+
+.time-line {
+  /* ---------- colours (design: the approved screenshot, 9 December 2026) ---------- */
+
+  /* background #f5f5f5 (Background color Grey, the default) */
+  --time-line-bg: var(--color-bg-secondary);
+
+  /* background #fff (Background color White) */
+  --time-line-bg-white: var(--color-bg-default);
+
+  /* the year row's line #e6e6e6, its progress the text colour #0c0c0d */
+  --time-line-line-color: var(--color-border-default);
+  --time-line-progress-color: var(--color-text-default);
+  --time-line-text-color: var(--color-text-default);
+  --time-line-description-color: var(--color-text-secondary);
+
+  /* behind an image while it loads */
+  --time-line-image-bg: var(--grey-200);
+
+  /* the arrows: a white circle with a black arrow and a light grey edge, light grey on hover */
+  --time-line-arrow-bg: var(--white-1000);
+  --time-line-arrow-bg-hover: var(--color-bg-secondary);
+  --time-line-arrow-color: var(--black-1000);
+  --time-line-arrow-border: var(--color-border-default);
+
+  /* inside the dark sections the block takes the section's colour */
+  --time-line-bg-on-dark: transparent;
+
+  /* ---------- sizes ---------- */
+
+  /* the gutter the section doesn't give already (full-width sections have none) */
+  --time-line-inset: max(var(--space-0), calc(var(--page-gutter) - var(--section-padding-inline)));
+
+  /* a card's width: mobile (the next one peeks in); tablet and desktop below */
+  --time-line-card: 17.5rem;
+
+  /* the image's least height, a share of the card's width (design: 312px of 317px) */
+  --time-line-image-ratio: 0.985;
+  --time-line-image-min: calc(var(--time-line-card) * var(--time-line-image-ratio));
+
+  /* the closing panel after the last milestone (Show closing panel) */
+  --time-line-closing-width: 14rem; /* design: 225px */
+  --time-line-closing-color: var(--color-text-secondary);
+  --time-line-closing-border: var(--color-border-default);
+
+  /* the arrows: the site's icon button size; desktop below */
+  --time-line-arrow-size: var(--icon-button-size);
+
+  /* the full width / height of a box, and the arrows centred on the strip */
+  --time-line-full: 100%;
+  --time-line-arrow-top: 50%;
+  --time-line-arrow-shift: 0 -50%;
+
+  /* the focus ring drawn inside the strip's edge, so the scroller doesn't clip it */
+  --time-line-focus-inset: calc(-1 * var(--focus-ring-width));
+
+  /* ---------- the progress line ---------- */
+
+  /* the number of milestones, set on the block by time-line.js (one until it runs) */
+  --time-line-count: 1;
+
+  /* one milestone's share of the line: where the progress starts */
+  --time-line-share: calc(var(--time-line-full) / var(--time-line-count));
+
+  /* how far the strip has scrolled, 0 to 1, set on the line by decorators/scroller-decorator.js */
+  --scroller-thumb-offset: 0;
+
+  /* ---------- order, layers and motion ---------- */
+
+  /* Image position Bottom: the image after the text */
+  --time-line-image-bottom-order: 1;
+
+  /* the arrows above the strip; hidden (at the ends, and with a mouse away from the strip) */
+  --time-line-arrow-layer: 1;
+  --time-line-arrow-hidden: 0;
+
+  /* the arrows' fade and colour change (styles.css has no transition token; its buttons: 0.2s ease) */
+  --time-line-arrow-transition: 0.2s ease;
+
+  padding: var(--space-1000) var(--time-line-inset) var(--space-2000);
+  background-color: var(--time-line-bg);
+  color: var(--time-line-text-color);
+}
+
+@media (width > 640px) {
+  .time-line {
+    --time-line-card: 18.75rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .time-line {
+    --time-line-card: 19.8125rem; /* design: 317px */
+    --time-line-arrow-size: var(--button-height); /* design: 50px */
+  }
+}
+
+/* Background color White */
+.time-line.background-white {
+  --time-line-bg: var(--time-line-bg-white);
+}
+
+/*
+ * on the dark backgrounds of the theme contract the block takes the section's colour, whatever
+ * its Background color (the text turns light there)
+ */
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .time-line {
+  --time-line-bg: var(--time-line-bg-on-dark);
+}
+
+/* the year row: the first and last milestone's year, joined by the progress line */
+.time-line .time-line-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-300);
+  margin-bottom: var(--space-500);
+}
+
+.time-line .time-line-label {
+  flex: none;
+  font-size: var(--heading-font-size-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-m);
+  white-space: nowrap;
+}
+
+.time-line .time-line-line {
+  /*
+   * the progress width: one milestone's share at the start, all of it at the end (declared here,
+   * where the scroller sets --scroller-thumb-offset)
+   */
+  --time-line-progress: calc(
+    var(--time-line-share)
+    + var(--scroller-thumb-offset) * (var(--time-line-full) - var(--time-line-share))
+  );
+
+  flex: auto;
+  overflow: hidden;
+  height: var(--border-width-100);
+  background-color: var(--time-line-line-color);
+}
+
+.time-line .time-line-progress {
+  display: block;
+  width: var(--time-line-progress);
+  height: var(--time-line-full);
+  background-color: var(--time-line-progress-color);
+}
+
+.time-line:has(.time-line-viewport:not([data-overflow='true'])) .time-line-progress {
+  width: var(--time-line-full);
+}
+
+/* the strip: a horizontal scroller, the arrows over it */
+.time-line .time-line-strip {
+  position: relative;
+}
+
+/* the milestones, then the closing panel, lined up at the bottom */
+.time-line .time-line-viewport {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-300);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.time-line .time-line-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.time-line .time-line-viewport[data-overflow='true'] {
+  cursor: grab;
+}
+
+.time-line .time-line-viewport.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+/* inside the scroller, so the ring isn't clipped */
+.time-line .time-line-viewport:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--time-line-focus-inset);
+}
+
+/* the cards stretch to the tallest one: every card is as high as the others */
+.time-line .time-line-list {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-300);
+  width: max-content;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+/* a milestone: the image, then the year, title and description */
+.time-line .time-line-list > li {
+  display: flex;
+  flex: none;
+  flex-basis: var(--time-line-card);
+  flex-direction: column;
+  width: var(--time-line-card);
+  scroll-snap-align: start;
+}
+
+/* after the last milestone: Heading 5 italic in a light grey frame, at the bottom of the cards */
+.time-line .time-line-closing {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--time-line-closing-width);
+  margin: var(--space-0);
+  border: var(--border-width-100) solid var(--time-line-closing-border);
+  padding: var(--space-100) var(--space-400);
+  color: var(--time-line-closing-color);
+  font-size: var(--heading-font-size-s);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--heading-line-height-s);
+  letter-spacing: var(--space-0);
+  text-align: center;
+  scroll-snap-align: end;
+}
+
+/*
+ * the image fills what the text leaves of the card: less text, a taller image; the card with the
+ * most text has the least image height (--time-line-image-min)
+ */
+.time-line .time-line-media {
+  position: relative;
+  flex: auto;
+  overflow: hidden;
+  min-height: var(--time-line-image-min);
+  border-radius: var(--radius-m);
+  background-color: var(--time-line-image-bg);
+}
+
+.time-line .time-line-media picture {
+  position: absolute;
+  inset: var(--space-0);
+}
+
+.time-line .time-line-media picture,
+.time-line .time-line-media img {
+  display: block;
+  width: var(--time-line-full);
+  height: var(--time-line-full);
+}
+
+.time-line .time-line-media img {
+  object-fit: cover;
+}
+
+.time-line .time-line-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+  padding: var(--space-400) var(--space-200) var(--space-0);
+}
+
+/* Image position Bottom: the year, title and description above the image, in every card */
+.time-line.image-bottom .time-line-media {
+  order: var(--time-line-image-bottom-order);
+}
+
+.time-line.image-bottom .time-line-text {
+  padding: var(--space-0) var(--space-200) var(--space-400);
+}
+
+/* the year: Heading 2 semibold */
+.time-line .time-line-year {
+  margin: var(--space-0);
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: var(--space-0);
+}
+
+/* the title: Heading 5 medium */
+.time-line .time-line-item-title {
+  margin: var(--space-0);
+  color: var(--time-line-text-color);
+  font-size: var(--heading-font-size-s);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--heading-line-height-s);
+  letter-spacing: var(--space-0);
+  overflow-wrap: anywhere;
+}
+
+/* the description: Label, secondary text */
+.time-line .time-line-item-description {
+  margin-top: var(--space-100);
+  color: var(--time-line-description-color);
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+  overflow-wrap: anywhere;
+}
+
+.time-line .time-line-item-description > * {
+  margin: var(--space-0);
+}
+
+.time-line .time-line-item-description > * + * {
+  margin-top: var(--space-200);
+}
+
+/* previous / next: round white arrows over the strip, shown while it scrolls */
+.time-line button.button.icon-button:is(.time-line-previous, .time-line-next) {
+  --icon-button-size: var(--time-line-arrow-size);
+
+  position: absolute;
+  z-index: var(--time-line-arrow-layer);
+  top: var(--time-line-arrow-top);
+  border: var(--border-width-100) solid var(--time-line-arrow-border);
+  background-color: var(--time-line-arrow-bg);
+  color: var(--time-line-arrow-color);
+  translate: var(--time-line-arrow-shift);
+  transition: opacity var(--time-line-arrow-transition), background-color var(--time-line-arrow-transition);
+}
+
+.time-line .time-line-previous {
+  left: var(--space-400);
+}
+
+.time-line .time-line-next {
+  right: var(--space-400);
+}
+
+.time-line button.button.icon-button:is(.time-line-previous, .time-line-next):is(:hover, :focus-visible) {
+  border-color: var(--time-line-arrow-border);
+  background-color: var(--time-line-arrow-bg-hover);
+  color: var(--time-line-arrow-color);
+}
+
+.time-line button.button.icon-button:is(.time-line-previous, .time-line-next):focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--border-width-200);
+}
+
+/* at the start / end the arrow fades out (it stays reachable by keyboard while focused) */
+.time-line button.button.icon-button:is(.time-line-previous, .time-line-next)[aria-disabled='true']:not(:focus-visible) {
+  opacity: var(--time-line-arrow-hidden);
+  pointer-events: none;
+}
+
+.time-line .time-line-viewport:not([data-overflow='true']) ~ button.button.icon-button {
+  display: none;
+}
+
+/*
+ * with a mouse the arrows show only while the pointer is over the strip, or while the strip or an
+ * arrow has keyboard focus; touch screens (no hover) keep them shown
+ */
+@media (hover: hover) {
+  .time-line .time-line-strip:not(:hover, :has(:focus-visible)) button.button.icon-button:is(.time-line-previous, .time-line-next) {
+    opacity: var(--time-line-arrow-hidden);
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-line button.button.icon-button:is(.time-line-previous, .time-line-next) {
+    transition: none;
+  }
+}

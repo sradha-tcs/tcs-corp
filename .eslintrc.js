@@ -56,6 +56,8 @@ module.exports = {
       'page-header-cta': 5,
       'media-contact': 10,
       'history-timeline-item': 5,
+      // Time Line Milestone: the tab, year, title, description and image (alt text collapses)
+      'time-line-item': 5,
     }],
   },
   overrides: [

@@ -23,6 +23,7 @@
       "teaser",
       "image-collage",
       "history-timeline",
+      "time-line",
       "quote",
       "media-contacts",
       "conf-med-cont",
@@ -79,6 +80,7 @@
       "teaser",
       "image-collage",
       "history-timeline",
+      "time-line",
       "quote",
       "media-contacts",
       "conf-med-cont",
@@ -268,6 +270,7 @@
       "teaser",
       "image-collage",
       "history-timeline",
+      "time-line",
       "quote",
       "media-contacts",
       "conf-med-cont",
@@ -305,6 +308,12 @@
     "id": "testimonial",
     "components": [
       "testimonial-stat"
+    ]
+  },
+  {
+    "id": "time-line",
+    "components": [
+      "time-line-item"
     ]
   },
   {
