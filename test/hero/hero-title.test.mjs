@@ -1,7 +1,7 @@
 /*
  * Hero Title size: every option of the dialog (blocks/hero/_hero.json, classes_titlesize) names a
- * type style of styles/styles.css that has the tokens hero.js sizeTitle points the title at
- * (--<style>-size, --<style>-line-height). npm test
+ * type style of styles/styles.css, and hero.css styles the title with that style's own tokens
+ * (--STYLE-size, -weight, -line-height, -spacing) directly, without Hero variables. npm test
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,6 +12,7 @@ const model = JSON.parse(readFileSync(new URL('blocks/hero/_hero.json', root), '
   .models.find(({ id }) => id === 'hero');
 const field = model.fields.find(({ name }) => name === 'classes_titlesize');
 const styles = readFileSync(new URL('styles/styles.css', root), 'utf8');
+const heroCss = readFileSync(new URL('blocks/hero/hero.css', root), 'utf8');
 const defined = (token) => new RegExp(`${token}\\s*:`).test(styles);
 // hero.js TITLE_SIZE
 const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
@@ -35,6 +36,25 @@ describe('Hero Title size', () => {
       assert.ok(defined(`--${kind}-${step}-spacing`), `--${kind}-${step}-spacing in styles.css`);
       assert.ok(defined(`--${kind}-${step}-weight`), `--${kind}-${step}-weight in styles.css`);
     });
+  });
+
+  it('styles every Title size and Name size in hero.css with its global tokens directly', () => {
+    field.options.forEach(({ value }) => {
+      const [, kind, step] = value.match(TITLE_SIZE) || [];
+      if (`${kind}-${step}` === 'display-2') return; // the default rule (base tokens)
+      const style = `${kind}-${step}`;
+      const rule = heroCss.split('}').find((block) => block.includes(`.title-size-${style}:`)
+        && block.includes(`.name-size-${style})`));
+      assert.ok(rule, `a rule for title-size-${style} and name-size-${style}`);
+      ['size', 'weight', 'line-height', 'spacing'].forEach((token) => {
+        assert.ok(rule.includes(`var(--${style}-${token})`), `${style}: var(--${style}-${token})`);
+      });
+    });
+  });
+
+  it('has no Hero variables for typography or colours', () => {
+    const blockLevel = heroCss.match(/--hero-(title-(font-size|line-height|letter-spacing|font-weight|color)|eyebrow-color|description-color|icon-color|overlay|navy)\b/g);
+    assert.equal(blockLevel, null);
   });
 
   it('is offered in every variation but Profile Hero; Title heading level is hidden', () => {

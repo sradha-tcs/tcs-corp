@@ -16,10 +16,6 @@
 }
 
 .hero {
-  /* Figma: Color/01121F and the overlay fills of the L1 Header frames */
-  --hero-navy: #01121f;
-  --hero-overlay: rgb(255 255 255 / 80%);
-
   /*
    * mobile first, the dimensions of the Figma Home Hero Header (home-mobile 3675:14878, home-tablet
    * 3675:14779, home-desktop 3670:14111): 96px above and below the content, the content in the
@@ -43,20 +39,6 @@
    */
   --hero-space-below: 6.25rem;
   --hero-title-max-width: 62.5rem; /* 1000px in every variation but Article and case study */
-  --hero-title-color: var(--color-text-default);
-
-  /*
-   * the title's type: Display 2 (Title size Display 2, or none) from the styles/styles.css tokens;
-   * another Title size (title-size-\3c style>) points these at that style's --\3c style>-size,
-   * --\3c style>-line-height and --\3c style>-spacing (hero.js sizeTitle). Display 2 stays here, so the
-   * Home template can shrink it on short screens (templates/home: --display-font-size-2)
-   */
-  --hero-title-font-size: var(--display-font-size-2);
-  --hero-title-line-height: var(--display-line-height);
-  --hero-title-letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
-  --hero-title-font-weight: var(--display-2-weight);
-  --hero-eyebrow-color: var(--white-1000); /* #FFFFFF, the same on every BG Color */
-  --hero-description-color: var(--color-text-secondary);
   --hero-description-max-width: 42.5rem; /* design: HeroHeader description 680px */
   --hero-position: center;
   --hero-text-align: center;
@@ -143,85 +125,130 @@
   --hero-align: flex-end;
 }
 
-/* BG Color: Light, no overlay shows the image as is (e.g. a light gradient) */
-.hero.bg-light {
-  --hero-overlay: transparent;
+/*
+ * BG Color: the background colour (without media, or behind an image's overlay); the text, icon
+ * and overlay colours are in the Colours section below. #01121f (the Figma navy) and the
+ * charcoal rgb(34 35 41) have no global token, so they are written here
+ */
+.hero:is(.bg-dark, .bg-dark-subtle, .bg-navy-60) {
+  background-color: #01121f;
 }
 
-.hero.bg-dark,
-.hero.bg-dark-subtle,
-.hero.bg-black,
-.hero.bg-charcoal-80,
-.hero.bg-navy-60,
-.hero.bg-charcoal-40 {
-  --hero-title-color: var(--color-text-on-neutral);
-  --hero-description-color: var(--color-text-on-brand-secondary);
-}
-
-.hero.bg-dark {
-  --hero-overlay: rgb(1 18 31 / 80%);
-
-  background-color: var(--hero-navy);
-}
-
-.hero.bg-dark-subtle {
-  --hero-overlay: var(--overlay-hero-brand);
-
-  background-color: var(--hero-navy);
-}
-
-.hero.bg-black {
-  --hero-overlay: rgb(0 0 0 / 80%);
-
+.hero:is(.bg-black, .bg-charcoal-40) {
   background-color: var(--black-1000);
 }
 
-/* Charcoal Black 80 (cool charcoal), Midnight Navy 60, Charcoal Black 40 (deep charcoal) */
 .hero.bg-charcoal-80 {
-  --hero-overlay: rgb(34 35 41 / 80%);
-
   background-color: rgb(34 35 41);
 }
 
-.hero.bg-navy-60 {
-  --hero-overlay: var(--overlay-hero-brand);
-
-  background-color: var(--hero-navy);
-}
-
-.hero.bg-charcoal-40 {
-  --hero-overlay: var(--black-400);
-
-  background-color: var(--black-1000);
-}
-
-/*
- * Brand blue (#216AC3): the background (over an image, its overlay) with white text, as in
- * Figma; the description at 95% white (5.0:1 on the blue)
- */
 .hero.bg-brand {
-  --hero-overlay: rgb(33 106 195 / 80%);
-  --hero-title-color: var(--color-text-on-neutral);
-  --hero-description-color: rgb(255 255 255 / 95%);
-
   background-color: var(--color-bg-brand);
 }
 
-/* Title color and Description color: Black or White whatever the BG Color (after its rules) */
-.hero.title-black {
-  --hero-title-color: var(--black-1000);
+/*
+ * Colours, straight from the global tokens (block-level values only where styles/styles.css has
+ * none: 95% white on Brand blue). The defaults are in :where (lowest specificity); every state
+ * rule has the same specificity (its state in :where), so their order decides: BG Color, Title
+ * color, Description color, Eyebrow color, Icon color. Title colour: the title, Profile Hero's role and eyebrow, and the default icon
+ * (hero.js addDefaultIcon) drawn as a mask; description colour: the description and Minimal
+ * text's content type
+ */
+.hero :where(.hero-eyebrow) {
+  color: var(--white-1000); /* the same on every BG Color: for the media behind */
 }
 
-.hero.title-white {
-  --hero-title-color: var(--white-1000);
+.hero :where(.hero-title, .hero-profile-role, .hero-profile .hero-eyebrow) {
+  color: var(--color-text-default);
 }
 
-.hero.description-black {
-  --hero-description-color: var(--black-1000);
+.hero :where(.hero-icon-tinted picture)::after {
+  background-color: var(--color-text-default);
 }
 
-.hero.description-white {
-  --hero-description-color: var(--white-1000);
+.hero :where(.hero-description, .hero-content-type) {
+  color: var(--color-text-secondary);
+}
+
+/* the dark BG Colors and Brand blue: white title, light description */
+.hero:where(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40, .bg-brand) .hero-title,
+.hero:where(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40, .bg-brand) .hero-profile-role,
+.hero:where(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40, .bg-brand) :where(.hero-profile) .hero-eyebrow {
+  color: var(--color-text-on-neutral);
+}
+
+.hero:where(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40, .bg-brand) .hero-icon-tinted picture::after {
+  background-color: var(--color-text-on-neutral);
+}
+
+.hero:where(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) .hero-description,
+.hero:where(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) :where(.hero-content-type) {
+  color: var(--color-text-on-brand-secondary);
+}
+
+/* Brand blue (#216AC3): the description at 95% white (5.0:1 on the blue; no global token) */
+.hero:where(.bg-brand) .hero-description,
+.hero:where(.bg-brand) :where(.hero-content-type) {
+  color: rgb(255 255 255 / 95%);
+}
+
+/* Title color: Black or White whatever the BG Color */
+.hero:where(.title-black) .hero-title,
+.hero:where(.title-black) .hero-profile-role,
+.hero:where(.title-black) :where(.hero-profile) .hero-eyebrow {
+  color: var(--black-1000);
+}
+
+.hero:where(.title-black) .hero-icon-tinted picture::after {
+  background-color: var(--black-1000);
+}
+
+.hero:where(.title-white) .hero-title,
+.hero:where(.title-white) .hero-profile-role,
+.hero:where(.title-white) :where(.hero-profile) .hero-eyebrow {
+  color: var(--white-1000);
+}
+
+.hero:where(.title-white) .hero-icon-tinted picture::after {
+  background-color: var(--white-1000);
+}
+
+/* Description color: Black or White whatever the BG Color */
+.hero:where(.description-black) .hero-description,
+.hero:where(.description-black) :where(.hero-content-type) {
+  color: var(--black-1000);
+}
+
+.hero:where(.description-white) .hero-description,
+.hero:where(.description-white) :where(.hero-content-type) {
+  color: var(--white-1000);
+}
+
+/* Eyebrow color: royal blue #216AC3 or soft sky blue #A7C8F1 (also over Profile Hero's default) */
+.hero:where(.eyebrow-royal-blue) .hero-eyebrow {
+  color: var(--brand-400);
+}
+
+.hero:where(.eyebrow-sky-blue) .hero-eyebrow {
+  color: var(--brand-300);
+}
+
+/* Icon color: the SVG icon as a mask over a coloured box (hero.js tintIcon) */
+.hero:where(.icon-black) .hero-icon-tinted picture::after {
+  background-color: var(--black-1000);
+}
+
+.hero:where(.icon-white) .hero-icon-tinted picture::after {
+  background-color: var(--white-1000);
+}
+
+.hero:where(.icon-blue) .hero-icon-tinted picture::after {
+  background-color: var(--brand-500);
+}
+
+/* Pale blue, #CEDFF4 */
+.hero:where(.icon-pale-blue) .hero-icon-tinted picture::after {
+  background-color: var(--brand-200);
 }
 
 /* media: the image, the Lottie animation or the video behind the content, under the overlay */
@@ -263,12 +290,45 @@
   inset-inline-end: var(--space-400);
 }
 
+/*
+ * the overlay over the media: 80% white by default; each BG Color's (the Figma fills of the L1
+ * Header frames: block-level values where styles/styles.css has no token)
+ */
 .hero.hero-has-media::before {
   content: '';
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-color: var(--hero-overlay);
+  background-color: rgb(255 255 255 / 80%);
+}
+
+/* Light, no overlay: the image as is (e.g. a light gradient) */
+.hero:where(.bg-light).hero-has-media::before {
+  background-color: transparent;
+}
+
+.hero:where(.bg-dark).hero-has-media::before {
+  background-color: rgb(1 18 31 / 80%);
+}
+
+.hero:where(.bg-dark-subtle, .bg-navy-60).hero-has-media::before {
+  background-color: var(--overlay-hero-brand);
+}
+
+.hero:where(.bg-black).hero-has-media::before {
+  background-color: rgb(0 0 0 / 80%);
+}
+
+.hero:where(.bg-charcoal-80).hero-has-media::before {
+  background-color: rgb(34 35 41 / 80%);
+}
+
+.hero:where(.bg-charcoal-40).hero-has-media::before {
+  background-color: var(--black-400);
+}
+
+.hero:where(.bg-brand).hero-has-media::before {
+  background-color: rgb(33 106 195 / 80%);
 }
 
 /* content */
@@ -298,33 +358,6 @@
   object-fit: contain;
 }
 
-/* Icon color: the SVG icon as a mask over a coloured box (set by hero.js, only with an Icon color) */
-.hero.icon-black {
-  --hero-icon-color: var(--black-1000);
-}
-
-.hero.icon-white {
-  --hero-icon-color: var(--white-1000);
-}
-
-.hero.icon-blue {
-  --hero-icon-color: var(--brand-500);
-}
-
-/* Pale blue, #CEDFF4 */
-.hero.icon-pale-blue {
-  --hero-icon-color: var(--brand-200);
-}
-
-/* Eyebrow color: white #FFFFFF (the default), royal blue #216AC3 or soft sky blue #A7C8F1 */
-.hero.eyebrow-royal-blue {
-  --hero-eyebrow-color: var(--brand-400);
-}
-
-.hero.eyebrow-sky-blue {
-  --hero-eyebrow-color: var(--brand-300);
-}
-
 .hero .hero-icon-tinted picture {
   position: relative;
   display: block;
@@ -338,9 +371,6 @@
   content: '';
   position: absolute;
   inset: 0;
-
-  /* the default icon (hero.js addDefaultIcon) without an Icon color: the title's colour */
-  background-color: var(--hero-icon-color, var(--hero-title-color));
   mask: var(--hero-icon-src) center / contain no-repeat;
 }
 
@@ -389,7 +419,6 @@
   justify-content: var(--hero-align);
   width: 100%;
   margin: 0 0 var(--hero-gap-eyebrow);
-  color: var(--hero-eyebrow-color);
   font-size: var(--body-small-size);
   font-weight: var(--body-small-weight);
   line-height: var(--body-small-line-height);
@@ -426,28 +455,84 @@ html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
   }
 }
 
-/* the title: its Title size (Display 2 by default), regular, no tracking (design L1) */
 .hero .hero-title {
   max-width: var(--hero-title-max-width);
   width: 100%;
   margin: 0;
-  color: var(--hero-title-color);
-  font-size: var(--hero-title-font-size);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--hero-title-line-height);
-  letter-spacing: 0;
   text-wrap: balance;
 }
 
-/* the design's Body large: 18px / 1.4, no tracking */
+/*
+ * the title's type (every variation: .hero-title, Article's .hero-article-title), straight from
+ * styles/styles.css, nothing set by the block: Display 2 by default (Title size Display 2 or none;
+ * its base tokens, so the Home template can shrink it on short screens), else the chosen Title
+ * size's style (Name size in Profile Hero): its size, weight, line height and letter spacing.
+ * hero.js sizeTitle only sets the heading element
+ */
+.hero :is(.hero-title, .hero-article-title) {
+  font-size: var(--display-font-size-2);
+  font-weight: var(--display-2-weight);
+  line-height: var(--display-line-height);
+  letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
+}
+
+.hero:where(.title-size-display-1:not(.variation-profile-hero), .variation-profile-hero.name-size-display-1) :is(.hero-title, .hero-article-title) {
+  font-size: var(--display-1-size);
+  font-weight: var(--display-1-weight);
+  line-height: var(--display-1-line-height);
+  letter-spacing: var(--display-1-spacing);
+}
+
+.hero:where(.title-size-display-3:not(.variation-profile-hero), .variation-profile-hero.name-size-display-3) :is(.hero-title, .hero-article-title) {
+  font-size: var(--display-3-size);
+  font-weight: var(--display-3-weight);
+  line-height: var(--display-3-line-height);
+  letter-spacing: var(--display-3-spacing);
+}
+
+.hero:where(.title-size-heading-1:not(.variation-profile-hero), .variation-profile-hero.name-size-heading-1) :is(.hero-title, .hero-article-title) {
+  font-size: var(--heading-1-size);
+  font-weight: var(--heading-1-weight);
+  line-height: var(--heading-1-line-height);
+  letter-spacing: var(--heading-1-spacing);
+}
+
+.hero:where(.title-size-heading-2:not(.variation-profile-hero), .variation-profile-hero.name-size-heading-2) :is(.hero-title, .hero-article-title) {
+  font-size: var(--heading-2-size);
+  font-weight: var(--heading-2-weight);
+  line-height: var(--heading-2-line-height);
+  letter-spacing: var(--heading-2-spacing);
+}
+
+.hero:where(.title-size-heading-3:not(.variation-profile-hero), .variation-profile-hero.name-size-heading-3) :is(.hero-title, .hero-article-title) {
+  font-size: var(--heading-3-size);
+  font-weight: var(--heading-3-weight);
+  line-height: var(--heading-3-line-height);
+  letter-spacing: var(--heading-3-spacing);
+}
+
+.hero:where(.title-size-heading-4:not(.variation-profile-hero), .variation-profile-hero.name-size-heading-4) :is(.hero-title, .hero-article-title) {
+  font-size: var(--heading-4-size);
+  font-weight: var(--heading-4-weight);
+  line-height: var(--heading-4-line-height);
+  letter-spacing: var(--heading-4-spacing);
+}
+
+.hero:where(.title-size-heading-5:not(.variation-profile-hero), .variation-profile-hero.name-size-heading-5) :is(.hero-title, .hero-article-title) {
+  font-size: var(--heading-5-size);
+  font-weight: var(--heading-5-weight);
+  line-height: var(--heading-5-line-height);
+  letter-spacing: var(--heading-5-spacing);
+}
+
+/* the description: Body large of styles/styles.css */
 .hero .hero-description {
   max-width: var(--hero-description-max-width);
   margin-top: var(--hero-gap-content);
-  color: var(--hero-description-color);
-  font-size: var(--body-font-size-l);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--body-line-height);
-  letter-spacing: 0;
+  font-size: var(--body-large-size);
+  font-weight: var(--body-large-weight);
+  line-height: var(--body-large-line-height);
+  letter-spacing: var(--body-large-spacing);
 }
 
 .hero .hero-description > * {
@@ -640,17 +725,16 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * Minimal text: the content type above the title, the eyebrow's Label type (12px / 1.4, regular,
- * +0.01em) and gap, in the description's colour (grey; light on the dark BG Colors)
+ * Minimal text: the content type above the title, Label of styles/styles.css, with the eyebrow's
+ * gap, in the description's colour (the Colours section: grey; light on the dark BG Colors)
  */
 .hero.variation-minimal-text .hero-content-type {
   width: 100%;
   margin: 0 0 var(--hero-gap-eyebrow);
-  color: var(--hero-description-color);
-  font-size: var(--label-font-size);
-  font-weight: var(--font-weight-regular);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
   line-height: var(--label-line-height);
-  letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
+  letter-spacing: var(--label-spacing);
   text-align: var(--hero-text-align);
 }
 
@@ -684,10 +768,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
   justify-content: flex-start;
   height: auto;
-}
-
-.hero.variation-profile-hero:not(.eyebrow-royal-blue, .eyebrow-sky-blue) {
-  --hero-eyebrow-color: var(--hero-title-color);
 }
 
 .hero .hero-profile {
@@ -742,7 +822,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 /* the role: Label of styles/styles.css (12px / 16.8px, regular, +0.01em) */
 .hero .hero-profile-role {
   margin: 0;
-  color: var(--hero-title-color);
   font-size: var(--label-size);
   font-weight: var(--label-weight);
   line-height: var(--label-line-height);
@@ -833,10 +912,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   list-style: none;
   color: var(--color-text-secondary);
   font-size: var(--body-small-size);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--body-small-weight);
   line-height: var(--body-small-line-height);
   letter-spacing: var(--body-small-spacing);
-  text-transform: uppercase;
+  text-transform: uppercase; /* the design's tags; no global uppercase style */
 }
 
 .hero .hero-article-info {
@@ -847,9 +926,9 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--body-small-size);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--body-line-height);
-  letter-spacing: 0;
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: var(--body-small-spacing);
 }
 
 /* the content type in the publication line: Label of styles/styles.css (12px / 16.8px, regular) */
@@ -913,18 +992,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   gap: var(--space-1000);
 }
 
-/*
- * the title: exactly the chosen Title size style of styles/styles.css (Display 2 by default): its
- * size, line height, letter spacing and weight (--STYLE-weight, e.g. H1 regular, H3 medium, H5
- * semibold; hero.js sizeTitle), nothing set by the block
- */
+/* the title: its type from its Title size style (the title section above), nothing set here */
 .hero .hero-article-title {
   margin: 0;
   color: var(--color-text-default);
-  font-size: var(--hero-title-font-size);
-  font-weight: var(--hero-title-font-weight);
-  line-height: var(--hero-title-line-height);
-  letter-spacing: var(--hero-title-letter-spacing);
   overflow-wrap: break-word;
 }
 
@@ -938,11 +1009,13 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   text-box: trim-start cap alphabetic;
 }
 
-/* the description: 18px, paragraphs 24px apart */
+/* the description: Body large of styles/styles.css, paragraphs 24px apart */
 .hero .hero-article-description {
   color: var(--color-text-default);
-  font-size: var(--body-font-size-l);
-  line-height: var(--body-line-height);
+  font-size: var(--body-large-size);
+  font-weight: var(--body-large-weight);
+  line-height: var(--body-large-line-height);
+  letter-spacing: var(--body-large-spacing);
 }
 
 .hero .hero-article-description > * {
