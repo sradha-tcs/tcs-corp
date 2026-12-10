@@ -42,7 +42,7 @@
    * article-card), panel and report title Heading 3 medium (design theme-card), statistic (design
    * stat-card), label kicker and meta regular (design article-card metadata), row title Display 3
    * at every width, medium (design list-showcase article-row; KB-D-107), feature
-   * title Heading 1 regular (design featured-insight)
+   * title Heading 2 regular (the global H2, KB-D-114; was Heading 1)
    */
   --list-card-title-size: var(--heading-font-size-s);
   --list-card-title-line: var(--heading-line-height-s);
@@ -697,10 +697,12 @@
   max-width: 37.5rem; /* design: featured-insight title 600px */
   margin: 0;
   color: var(--color-text-on-neutral);
-  font-size: var(--heading-font-size-xxl);
+
+  /* the global H2 type: 28 / 36 / 40px, line height 1.2, -0.025em, regular (KB-D-114) */
+  font-size: var(--heading-font-size-xl);
   font-weight: var(--font-weight-regular);
-  line-height: var(--heading-line-height-xxl);
-  letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
 
 /* the description (global body type: 14px / 19.6px, 400), white, without a hover effect */
@@ -875,6 +877,23 @@
 /* buttons on dark cards */
 .card-list .list-card:is(.list-card-panel, .theme-dark, .theme-navy, .theme-brand, .theme-blue) .button.tertiary {
   color: var(--list-card-fg);
+}
+
+/*
+ * panel cards without a background image: Explore (the call to action) in the global Body small
+ * type (14px, line height 1.4 on mobile and 1.6 from 641px, regular, 0.14px), white (#ffffff) on
+ * the dark Card colours (default, Dark, Navy, Brand blue, Blue); the light colours keep their dark
+ * text
+ */
+.card-list .list-card-panel:not(.theme-image) .list-card-action .button.tertiary {
+  font-size: var(--body-small-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: var(--body-small-spacing);
+}
+
+.card-list .list-card-panel:not(.theme-image, .theme-brand-light, .theme-grey, .theme-mid-grey, .theme-gradient) .list-card-action .button.tertiary {
+  color: var(--white-1000);
 }
 
 .card-list .list-card:is(.theme-dark, .theme-navy, .theme-brand, .theme-blue) .button.secondary {
@@ -2012,8 +2031,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * revealsOnHover in utils/card-list-config.js; decision log KB-D-081), Panel cards only:
  * - the description in the card's text colour at 0.7 opacity (Figma React, KB-D-108; was 78%),
  *   static; Brand and Blue keep theirs at full opacity (WCAG 1.4.3 AA); a List Item's Description
- *   colour wins (at 0.7 too); the title is the card's link, the call to action only its visual
- *   (aria-hidden, without an overlay of its own: card-list-decorator.js)
+ *   colour wins (at 0.7 too); the call to action is the card's only link, the title is text and
+ *   the card itself isn't clickable (KB-D-113, card-list-decorator.js)
  * - solid Card colours: the call to action is hidden until hover or keyboard focus, then fades in
  *   and slides up 0.75rem (12px, 300ms ease); eyebrow, title and description don't change
  * - Image background (Card colour Image): the description and the call to action are hidden until
@@ -2041,8 +2060,18 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   color: var(--list-card-muted);
 }
 
-.card-list .list-card-cta-visual::before {
+/*
+ * Panels with Reveal on hover (with or without a background image): Explore is the card's only
+ * link: its own size (no overlay over the card, so the hand cursor shows over it only) with its own
+ * focus ring; it shows on hover and on keyboard focus (KB-D-113)
+ */
+.card-list .list-card-panel .list-card-cta-only::before {
   content: none;
+}
+
+.card-list .list-card-panel .list-card-cta-only:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 @media (hover: hover) and (pointer: fine) {
