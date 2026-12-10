@@ -199,3 +199,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 :where(main > .section:not(.fixed-width) > div) > .text-block {
   padding-inline: var(--page-gutter);
 }
+
+.text-block .text-block-content li strong,
+.text-block .text-block-content li b {
+  font-weight: var(--font-weight-medium);
+}

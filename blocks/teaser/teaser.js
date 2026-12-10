@@ -63,6 +63,8 @@ const LINK_STYLES = [
   'secondary',
   'secondary-no-arrow',
   'tertiary',
+  // Text link (no arrow): the text link without its trailing arrow, e.g. with a CTA Icon before it
+  'tertiary-no-arrow',
   // Outline (pill): the design's outline CTA (styles.css a.button.outline), no trailing arrow
   'outline',
 ];
@@ -136,6 +138,10 @@ const OPTIONS = {
   eyebrowfontsize: [
     'eyebrow-size-12',
   ],
+  // Eyebrow Font weight: Semibold at every width (teaser.css), else the default Regular
+  eyebrowfontweight: [
+    'eyebrow-weight-semibold',
+  ],
   // Author designation size: 14px at every width (teaser.css), else the default 12px
   authordesignationsize: [
     'designation-size-14',
@@ -147,6 +153,8 @@ const OPTIONS = {
     'ratio-8-9',
     'ratio-1-1',
     'ratio-original',
+    // Fixed height: 540px high from 1024px, the width filling its column (teaser.css)
+    'ratio-fixed-height',
   ],
   imagecorners: [
     'square',
