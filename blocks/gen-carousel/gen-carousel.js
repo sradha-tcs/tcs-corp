@@ -188,8 +188,8 @@ export default async function decorate(block) {
   }
 
   let current = 0;
-  // Navigation arrow style / Arrow navigation style (gen-carousel-controls.js); carousels
-  // authored before them: the arrows inline with the dots in the bar below the slides
+  // Arrow navigation style (gen-carousel-controls.js); carousels without a wired style: the
+  // arrows inline with the dots in the bar below the slides
   const arrowStyle = readArrowStyle(block.classList);
   const layout = { ...controlsLayout({ nav, arrowStyle }), ...controlsExtras({ nav, arrowStyle }) };
   const dotSets = [];

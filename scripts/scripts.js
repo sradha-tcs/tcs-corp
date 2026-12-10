@@ -186,19 +186,20 @@ function buildCarouselSections(container) {
     if (section.classList.contains('gen-carousel-sticky-scroll')) carousel.classList.add('sticky-scroll');
     const {
       carouselnavigation: navigation, carouselinterval: interval, carouselarialabel: label,
-      arrownavigationstyle: arrowNavigationStyle,
+      arrownavigationstyle: arrowNavigationStyle, arrowstyle: oldArrowStyle,
     } = section.dataset;
     if (navigation) carousel.classList.add(toClassName(navigation));
-    // Arrow navigation style "01 / 05 Counter with Arrows" (the other arrow options aren't
-    // wired yet): the counter-and-arrows bar of blocks/gen-carousel
-    // the wired Arrow navigation style options and their block classes ("on hover" is the White
-    // Circle Arrows shown only while the pointer is over the slides)
+    // Arrow navigation style: the wired options and their block classes ("on hover" is the White
+    // Circle Arrows shown only while the pointer is over the slides). The former Navigation arrow
+    // style field (arrowStyle, merged into it) is read when Arrow navigation style is empty or
+    // Default, so values authored there stay readable
     const wiredArrows = {
       'arrows-counter': ['arrows-counter'],
       'arrows-white-circle': ['arrows-white-circle'],
       'arrows-white-circle-hover': ['arrows-white-circle', 'arrows-on-hover'],
     };
-    const arrowNav = toClassName(arrowNavigationStyle || '');
+    const navValue = toClassName(arrowNavigationStyle || '');
+    const arrowNav = navValue && navValue !== 'default' ? navValue : toClassName(oldArrowStyle || '');
     carousel.classList.add(...(wiredArrows[arrowNav] || []));
     // the header above the slides (Title, Heading type = headingLevel, Description, CTA link,
     // CTA text = ctaLabel, CTA style): read by blocks/gen-carousel/gen-carousel.js

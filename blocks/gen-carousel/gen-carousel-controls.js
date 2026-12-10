@@ -1,10 +1,9 @@
 /*
- * Gen Carousel "Navigation arrow style" (arrowStyle) and "Arrow navigation style"
- * (arrowNavigationStyle): the pure rules of where the arrows go, kept apart from the DOM code so
- * they can be unit tested (test/gen-carousel/gen-carousel-controls.test.mjs). scripts.js
- * buildCarouselSections puts one of them on the block as a class: Arrow navigation style when it
- * isn't Default (its value is the class), else Navigation arrow style ("default" becomes
- * arrows-default, the other values are classes already).
+ * Gen Carousel "Arrow navigation style" (arrowNavigationStyle; the former Navigation arrow style,
+ * arrowStyle, is merged into it): the pure rules of where the arrows go, kept apart from the DOM
+ * code so they can be unit tested (test/gen-carousel/gen-carousel-controls.test.mjs). scripts.js
+ * buildCarouselSections puts the classes of the wired options on the block (an old arrowStyle
+ * value is read when Arrow navigation style is empty or Default).
  */
 
 /**
