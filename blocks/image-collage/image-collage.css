@@ -15,9 +15,6 @@
     --image-collage-overlay-start: rgb(12 12 13 / 45%);
     --image-collage-title-color: var(--color-text-on-neutral); /* #fff */
     --image-collage-text-color: #9e9fa3;
-    --image-collage-button-color: var(--slate-100); /* #f3f3f3 */
-    --image-collage-button-bg: rgb(12 12 13 / 90%);
-    --image-collage-button-border: var(--color-border-on-neutral); /* #f3f3f3 */
     --image-collage-parallax-range: 4rem; /* the prototype's --parallax-range */
 
 
@@ -42,7 +39,6 @@
 .image-collage.bg-navy {
     --image-collage-bg: var(--brand-600);
     --image-collage-overlay-start: rgb(1 22 39 / 45%);
-    --image-collage-button-bg: var(--brand-600);
 }
 
 .image-collage :is(.image-collage-content,
@@ -237,48 +233,22 @@
     width: max-content;
     min-width: 0;
     max-width: 100%;
-    height: 3rem;
+    height: var(--button-height);
     padding: 0;
     gap: var(--space-400);
 }
 
-/* Primary and secondary outlined-pill CTAs */
+/*
+ * Primary and Secondary CTAs: the site's buttons (styles/styles.css: size, padding, type,
+ * arrow, colours and hover); only their place in the row is set here
+ */
 
 .image-collage .image-collage-links
     > :is(a, button).image-collage-cta {
-    box-sizing: border-box;
-    display: inline-flex;
     flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
     width: max-content;
     min-width: 0;
     max-width: none;
-    height: 3rem;
-    min-height: 3rem;
-    max-height: 3rem;
-    margin: 0;
-    padding: var(--space-300) var(--space-400) var(--space-300) var(--space-600);
-    gap: var(--space-200);
-    border: var(--border-width-100) solid var(--image-collage-button-border);
-    border-radius: var(--radius-full);
-    background-color: var(--image-collage-button-bg);
-    color: var(--image-collage-button-color);
-    font-size: var(--button-font-size); /* 14px at every width (the global button text) */
-    font-weight: var(--font-weight-medium);
-    line-height: 1;
-    letter-spacing: calc(0.01 * var(--button-font-size));
-    text-align: center;
-    text-decoration: none;
-    white-space: nowrap;
-    backdrop-filter: none;
-}
-
-.image-collage .image-collage-links> :is(a, button).image-collage-cta::after {
-    flex: 0 0 1.5rem;
-    width: 1.5rem;
-    height: 1.5rem;
-    background-color: currentcolor;
 }
 
 .image-collage .image-collage-links> :is(a, button).image-collage-cta-no-arrow::after {
@@ -788,7 +758,7 @@
         width: max-content;
         min-width: 0;
         max-width: 100%;
-        height: 3rem;
+        height: var(--button-height);
         gap: var(--space-400);
     }
 
@@ -798,9 +768,6 @@
         width: max-content;
         min-width: 0;
         max-width: none;
-        height: 3rem;
-        min-height: 3rem;
-        max-height: 3rem;
     }
 
     /*
@@ -900,7 +867,7 @@
         width: max-content;
         min-width: 0;
         max-width: 100%;
-        height: 3rem;
+        height: var(--button-height);
         gap: var(--space-400);
     }
 
@@ -909,13 +876,6 @@
         width: max-content;
         min-width: 0;
         max-width: none;
-        height: 3rem;
-        min-height: 3rem;
-        max-height: 3rem;
-        border-color: var(--image-collage-button-border);
-        background-color: var(--image-collage-button-bg);
-        color: var(--image-collage-button-color);
-        backdrop-filter: none;
     }
 
     /*
@@ -1076,7 +1036,7 @@
         width: max-content;
         min-width: 0;
         max-width: 100%;
-        height: 3rem;
+        height: var(--button-height);
         gap: var(--space-400);
     }
 
@@ -1085,13 +1045,6 @@
         width: max-content;
         min-width: 0;
         max-width: none;
-        height: 3rem;
-        min-height: 3rem;
-        max-height: 3rem;
-        border-color: var(--image-collage-button-border);
-        background-color: var(--image-collage-button-bg);
-        color: var(--image-collage-button-color);
-        backdrop-filter: none;
     }
 
     /*
@@ -1194,21 +1147,15 @@
 }
 
 /*
- * Primary and Secondary: the site's buttons on its dark backgrounds (styles/styles.css theme
- * contract): Primary the brand fill, Secondary the dark grey fill with a grey outline, white
- * text. Set as the block's button colours, so the per-width rules and the authored Background
- * options below keep working
+ * Primary: the site's button as is (styles/styles.css: brand fill, navy hover). Secondary: the
+ * site's button on its dark backgrounds (styles/styles.css dark sections; the block is always
+ * Dark or Navy): dark grey fill #1e1e1e, #767676 outline, white text; hover and focus #303030.
+ * An authored Background keeps its own colours (below)
  */
-.image-collage .image-collage-links > :is(a, button).image-collage-cta.primary {
-    --image-collage-button-border: var(--color-bg-brand);
-    --image-collage-button-bg: var(--color-bg-brand);
-    --image-collage-button-color: var(--color-text-on-brand);
-}
-
-.image-collage .image-collage-links > :is(a, button).image-collage-cta.secondary {
-    --image-collage-button-border: var(--color-border-neutral-secondary);
-    --image-collage-button-bg: var(--grey-900);
-    --image-collage-button-color: var(--color-text-on-neutral);
+.image-collage .image-collage-links > :is(a, button).image-collage-cta.secondary:not(.button-bg-white, .button-bg-blue, .button-bg-translucent) {
+    border-color: var(--color-border-neutral-secondary);
+    background-color: var(--grey-900);
+    color: var(--color-text-on-neutral);
 }
 
 /* Authored button options */
@@ -1236,22 +1183,11 @@
 }
 
 /*
- * CTA hover and keyboard focus, as the site's buttons on its dark backgrounds (styles/styles.css;
- * the colours fade with the site button transition): Primary the navy brand hover (on the Navy
- * background its blue border stays, so it doesn't disappear), Secondary #303030. The authored
- * Backgrounds: White light grey; Blue navy fill, blue border kept; Translucent brighter. The
- * arrow follows the text colour; the site focus outline stays.
+ * CTA hover and keyboard focus: Primary the site's (navy brand hover), Secondary the site's dark
+ * theme #303030 (the colours fade with the site button transition). The authored Backgrounds:
+ * White light grey; Blue navy fill, blue border kept; Translucent brighter. The arrow follows
+ * the text colour; the site focus outline stays.
  */
-.image-collage .image-collage-links > :is(a, button).image-collage-cta.primary:not(.button-bg-white, .button-bg-blue, .button-bg-translucent):is(:hover, :focus-visible) {
-    border-color: var(--color-bg-brand-hover);
-    background-color: var(--color-bg-brand-hover);
-    color: var(--color-text-on-brand);
-}
-
-.image-collage.bg-navy .image-collage-links > :is(a, button).image-collage-cta.primary:not(.button-bg-white, .button-bg-blue, .button-bg-translucent):is(:hover, :focus-visible) {
-    border-color: var(--color-bg-brand);
-}
-
 .image-collage .image-collage-links > :is(a, button).image-collage-cta.secondary:not(.button-bg-white, .button-bg-blue, .button-bg-translucent):is(:hover, :focus-visible) {
     border-color: var(--color-border-neutral-secondary);
     background-color: var(--slate-900);
