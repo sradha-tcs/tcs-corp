@@ -523,12 +523,13 @@
   display: grid;
   flex: none;
   place-items: center;
+  box-sizing: border-box;
   width: 2.25rem;
   height: 2.25rem;
   margin: 0;
   border: 0;
   border-radius: var(--radius-full);
-  padding: 0;
+  padding: var(--space-200);
   background: none;
   color: var(--conversation-canvas-secondary);
   cursor: pointer;
