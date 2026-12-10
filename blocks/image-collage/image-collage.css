@@ -1147,10 +1147,16 @@
 }
 
 /*
- * Primary and Secondary: the site's buttons as they are (styles/styles.css): Primary the brand
- * fill, hover navy; Secondary the light grey fill #f5f5f5, #767676 outline, black text, hover
- * #e6e6e6. An authored Background keeps its own colours (below)
+ * Primary: the site's button as is (styles/styles.css: brand fill, navy hover). Secondary: the
+ * site's button on its dark backgrounds (styles/styles.css dark sections; the block is always
+ * Dark or Navy): dark grey fill #1e1e1e, #767676 outline, white text; hover and focus #303030.
+ * An authored Background keeps its own colours (below)
  */
+.image-collage .image-collage-links > :is(a, button).image-collage-cta.secondary:not(.button-bg-white, .button-bg-blue, .button-bg-translucent) {
+    border-color: var(--color-border-neutral-secondary);
+    background-color: var(--grey-900);
+    color: var(--color-text-on-neutral);
+}
 
 /* Authored button options */
 
@@ -1177,10 +1183,16 @@
 }
 
 /*
- * CTA hover and keyboard focus: Primary and Secondary the site's (styles/styles.css). The
- * authored Backgrounds: White light grey; Blue navy fill, blue border kept; Translucent
- * brighter. The arrow follows the text colour; the site focus outline stays.
+ * CTA hover and keyboard focus: Primary the site's (navy brand hover), Secondary the site's dark
+ * theme #303030 (the colours fade with the site button transition). The authored Backgrounds:
+ * White light grey; Blue navy fill, blue border kept; Translucent brighter. The arrow follows
+ * the text colour; the site focus outline stays.
  */
+.image-collage .image-collage-links > :is(a, button).image-collage-cta.secondary:not(.button-bg-white, .button-bg-blue, .button-bg-translucent):is(:hover, :focus-visible) {
+    border-color: var(--color-border-neutral-secondary);
+    background-color: var(--slate-900);
+    color: var(--color-text-on-neutral);
+}
 
 .image-collage .image-collage-links .image-collage-cta.button-bg-white:is(:hover, :focus-visible) {
     border-color: var(--color-bg-secondary);
