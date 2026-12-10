@@ -13,7 +13,7 @@ import {
   STICKY_SCROLL, STICKY_SCROLL_MEDIA, scrollDrivenAllowed, slideScrollTop, slidesFit, stepIndex,
 } from './gen-carousel-scroll.js';
 import {
-  ARROW_STYLES, controlsLayout, readArrowStyle,
+  ARROW_STYLES, controlsExtras, controlsLayout, readArrowStyle,
 } from './gen-carousel-controls.js';
 import { CTA_STYLES, INTRO_KEYS, readIntro } from './gen-carousel-intro.js';
 
@@ -191,7 +191,7 @@ export default async function decorate(block) {
   // Navigation arrow style / Arrow navigation style (gen-carousel-controls.js); carousels
   // authored before them: the arrows inline with the dots in the bar below the slides
   const arrowStyle = readArrowStyle(block.classList);
-  const layout = controlsLayout({ nav, arrowStyle });
+  const layout = { ...controlsLayout({ nav, arrowStyle }), ...controlsExtras({ nav, arrowStyle }) };
   const dotSets = [];
   // the slide counter of the Counter with Arrows bar ("01 / 05")
   let counter = null;
@@ -223,6 +223,12 @@ export default async function decorate(block) {
         const end = button.classList.contains('gen-carousel-prev') ? 0 : slides.length - 1;
         if (index === end) button.setAttribute('aria-disabled', 'true');
         else button.removeAttribute('aria-disabled');
+        // White Circle Arrows hide the end arrow: its focus moves to the other arrow
+        if (layout.hideEnds && index === end && document.activeElement === button) {
+          const sameBar = (other) => other.parentElement === button.parentElement;
+          arrowButtons.find((other) => other !== button && sameBar(other))
+            ?.focus({ preventScroll: true });
+        }
       });
     }
   };
@@ -370,10 +376,11 @@ export default async function decorate(block) {
     } else if (layout.arrows === 'inline') {
       const [prev, next] = createArrows();
       bar.append(prev, createDots(), next);
-    } else {
+    } else if (layout.dots) {
       bar.append(createDots());
     }
-    return bar;
+    // a style without dots (White Circle Arrows) has a bar only for the pause / play button
+    return bar.children.length ? bar : null;
   };
 
   // the arrows on, beside or above the slides; a frame around the track positions them
@@ -396,7 +403,8 @@ export default async function decorate(block) {
     header.append(...createArrows());
     stage.prepend(header);
   }
-  stage.append(createBar());
+  const bar = createBar();
+  if (bar) stage.append(bar);
   if (toggles.length) updateToggle();
 
   if (nav.manual) {

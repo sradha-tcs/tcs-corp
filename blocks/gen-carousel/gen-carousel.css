@@ -306,6 +306,40 @@
 }
 
 /*
+ * Arrow navigation style White Circle Arrows (hide at ends, arrows-white-circle): white 40px
+ * circles with thin long-tail arrows, centred on the left and right edges of the slides (the
+ * overlay arrows); no dots (gen-carousel.js). At the first slide only the next arrow shows, at
+ * the last only the previous one: the end arrow (aria-disabled) is hidden. Hover and hidden in
+ * :where() keep one specificity for these buttons.
+ */
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-color: transparent;
+  background-color: var(--color-bg-default);
+  color: var(--color-icon-default);
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button:where(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--color-bg-default);
+  color: var(--color-icon-default);
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button:where([aria-disabled='true']) {
+  visibility: hidden;
+}
+
+/* the header's Text link as in the design: no underline, a thin long-tail arrow */
+.gen-carousel.arrows-white-circle .gen-carousel-intro-cta a.link-button:any-link {
+  text-decoration: none;
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-intro-cta a.link-button:any-link::after {
+  mask-image: url('../../icons/arrow-right.svg');
+}
+
+/*
  * Arrows on the slides. Default and Minimal Outline Triangles have a white backing so they read
  * over any image (non-text contrast, WCAG 1.4.11): Default as circles with a brand border and
  * chevrons, Triangles without a border. Overlay Circle Chevrons (Arrow navigation style): royal

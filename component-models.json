@@ -13271,6 +13271,10 @@
           {
             "name": "01 / 05 Counter with Arrows",
             "value": "arrows-counter"
+          },
+          {
+            "name": "‹ › White Circle Arrows (hide at ends)",
+            "value": "arrows-white-circle"
           }
         ],
         "condition": {
