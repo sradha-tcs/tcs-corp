@@ -593,3 +593,33 @@
     bottom: 0;
   }
 }
+
+/*
+ * BG Color Navy (containerBgColor bg-navy, the Columns Container's navy #011627): the carousel,
+ * its header, padding and controls sit on navy. The header (Title, Description, CTA link) and the
+ * controls on the page background (dots, inline / outside / Top-Right arrows, pause / play) get
+ * the light text tokens of the navy theme; the slides keep their own colours. The white circle
+ * arrows (secondary icon buttons, white with a dark icon) need no change.
+ */
+.gen-carousel.bg-navy {
+  background-color: var(--color-bg-brand-hover);
+}
+
+.gen-carousel.bg-navy :is(.gen-carousel-intro, .gen-carousel-controls, .gen-carousel-header, .gen-carousel-arrows-outside) {
+  --color-text-default: var(--color-text-on-neutral);
+  --color-text-secondary: var(--color-text-inverse-secondary);
+  --color-text-brand: var(--brand-300);
+  --color-icon-brand: var(--color-text-on-neutral);
+  --color-focus: var(--brand-300);
+  --link-color: var(--brand-300);
+  --link-hover-color: var(--color-text-on-neutral);
+
+  color: var(--color-text-on-neutral);
+}
+
+/* the dots: light grey, the current one white (the counter bar keeps its own colours) */
+.gen-carousel.bg-navy .gen-carousel-controls:not(.gen-carousel-controls-counter) {
+  --color-border-neutral-secondary: var(--color-text-inverse-secondary);
+  --color-bg-brand: var(--color-text-on-neutral);
+  --color-bg-brand-hover: var(--color-text-inverse-secondary);
+}

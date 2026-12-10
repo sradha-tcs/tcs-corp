@@ -252,6 +252,7 @@ Stored on a new component (definition template): `style` = `"gen-carousel-sectio
 | Arrow navigation style | `arrowNavigationStyle` | select | No | `default` | Default (`default`), ‹ › Overlay Circle Chevrons (`arrows-overlay-circle`), ‹ • • • › Inline with Dots (`arrows-inline-dots`), ← → Top-Right Header Arrows (`arrows-top-right`), ❮ ❯ Outside Edge Bold Chevrons (`arrows-outside`), 01 / 05 Counter with Arrows (`arrows-counter`), ‹ › White Circle Arrows (hide at ends) (`arrows-white-circle`) | Default keeps the arrows of Navigation arrow style. The other options set the arrows instead (Manual and Manual and Auto); the dots and the pause button stay. Shown when `carouselNavigation` is not `auto`. | — |
 | Accessible name | `carouselAriaLabel` | text | No | — | — | Names the carousel for screen reader users, e.g. Customer stories (default: Carousel). | — |
 | Autoplay interval (seconds) | `carouselInterval` | number | No | `5` | — | Time each slide is shown before the next one appears. Shown when `carouselNavigation` is not `manual`. | 7 |
+| BG Color | `containerBgColor` | select | No | "" | Default (""), Navy (#011627) (`bg-navy`) | Navy: the carousel sits on navy #011627 (its header, padding and controls, which turn light); the slides keep their own look. Default: no background, as before. | — |
 
 #### Additional tab — Gen Carousel
 

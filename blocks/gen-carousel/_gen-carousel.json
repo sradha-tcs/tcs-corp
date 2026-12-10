@@ -240,6 +240,24 @@
           }
         },
         {
+          "component": "select",
+          "valueType": "string",
+          "name": "containerBgColor",
+          "label": "BG Color",
+          "description": "Navy: the carousel sits on navy #011627 (its header, padding and controls, which turn light); the slides keep their own look. Default: no background, as before.",
+          "value": "",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Navy (#011627)",
+              "value": "bg-navy"
+            }
+          ]
+        },
+        {
           "component": "tab",
           "name": "additionalTab",
           "label": "Additional"

@@ -28,7 +28,7 @@ module.exports = {
       // container sections: their Additional tab is container* section fields (data attributes)
       tabs: 21,
       // Gen Carousel: also the header (Title, Heading type, Description, CTA link / text / style)
-      'gen-carousel': 26,
+      'gen-carousel': 27,
       'columns-container': 22,
       'table-list': 10,
       'table-list-card': 6,
