@@ -476,6 +476,30 @@ const PROMPT_CYCLE = 3000;
 // timer later than that (e.g. in a background tab) waits for the next cycle
 const PROMPT_CHANGE_LEAD = 80;
 
+// one question across the page's Canvas bars (the header's, which floats, a Canvas in the page and
+// the footer's): what the visitor types in one is in all of them, so it stays when another bar
+// takes over (the floating row landing on the footer Canvas, leaving it). The others get a
+// non-bubbling input event (their state, hint and rotating prompt), so listeners on the page
+// don't count it twice
+const searchFields = new Set();
+let sharingValue = false;
+
+function shareValue(source) {
+  if (sharingValue) return;
+  sharingValue = true;
+  searchFields.forEach((field) => {
+    if (field === source) return;
+    if (!field.isConnected) {
+      searchFields.delete(field);
+      return;
+    }
+    if (field.value === source.value) return;
+    field.value = source.value;
+    field.dispatchEvent(new Event('input'));
+  });
+  sharingValue = false;
+}
+
 function buildSearchForm(config, id) {
   const form = document.createElement('form');
   form.className = 'conversation-canvas-search-form';
@@ -639,6 +663,11 @@ function buildSearchForm(config, id) {
   input.addEventListener('input', updateSearchState);
   input.addEventListener('focus', updateSearchState);
   input.addEventListener('blur', updateSearchState);
+  // the page's other Canvas bars get the same question (a bar built later starts with it)
+  const shared = [...searchFields].find((field) => field.isConnected && field.value);
+  if (shared) input.value = shared.value;
+  searchFields.add(input);
+  input.addEventListener('input', () => shareValue(input));
   updateSearchState();
 
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -725,6 +754,7 @@ function buildSearchForm(config, id) {
     if (handled) {
       input.value = '';
       updateSearchState();
+      shareValue(input);
       return;
     }
     const searchPage = linkOf(config.searchpage)?.getAttribute('href') || textOf(config.searchpage);
