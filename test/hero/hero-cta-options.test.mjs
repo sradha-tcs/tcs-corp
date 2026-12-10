@@ -53,11 +53,10 @@ describe('Hero Default CTA hover', () => {
     assert.match(heroCss, /\.hero \.hero-ctas a\.button\.tertiary:is\(:hover, :focus-visible\) \{\s*gap: var\(--space-200\);/);
   });
 
-  it('turns the text and arrow black on light Heroes only', () => {
-    const rule = heroCss.split('}').find((block) => block.includes('a.button.tertiary:is(:hover, :focus-visible)')
-      && block.includes('color: var(--black-1000)'));
-    assert.ok(rule, 'a black hover rule for Default CTAs');
-    ['.bg-dark', '.bg-dark-subtle', '.bg-black', '.bg-charcoal-80', '.bg-navy-60', '.bg-charcoal-40', '.bg-brand']
-      .forEach((bg) => assert.ok(rule.includes(`${bg},`) || rule.includes(`${bg})`), `not on ${bg}`));
+  it('turns the text and arrow black on every BG Color', () => {
+    assert.match(heroCss, /\.hero \.hero-ctas a\.button\.tertiary:is\(:hover, :focus-visible\) \{[^}]*color: var\(--black-1000\);/);
+    const otherHover = heroCss.split('}').filter((block) => /a\.button\.tertiary:is\(:hover, :focus-visible\)\s*\{/.test(block)
+      && /\bcolor:/.test(block) && !block.includes('var(--black-1000)'));
+    assert.deepEqual(otherHover, [], 'no other Default CTA hover colour');
   });
 });
