@@ -222,7 +222,7 @@ A Time Line with eight milestones, as delivered by AEM (a key-value row per prop
 ## Content and Asset Guidelines
 
 - Images are cropped to fill what the text leaves of the card (`object-fit: cover`, about square to a little taller): keep the subject in the centre; at least 640px wide.
-- Keep the descriptions of a timeline of similar length: the card with the most text sets the height of every card.
+- Every card has the same, fixed height (524px for the 317px desktop card, scaled with the card width: about 496px on tablet, 463px on mobile); the image takes what the text leaves. Text longer than the whole card hides that card's image and is cut at the card's bottom with an ellipsis, so keep descriptions to about 40 words.
 - Keep descriptions to about 40 words.
 - A four-digit Year is marked up as `<time datetime="YYYY">`; other values (Today, 1990s) are plain text.
 - Write alt text for informative images; leave it empty for decorative ones.
@@ -232,6 +232,7 @@ A Time Line with eight milestones, as delivered by AEM (a key-value row per prop
 - The milestones are an ordered list inside a region labelled with the placeholder `timeLine` ("Timeline"); each title is a heading of the authored level.
 - The year row is `aria-hidden`: the list and the arrows give the same information.
 - The closing panel is a paragraph after the list, not a list item: it isn't announced or counted as a milestone.
+- A description cut to fit its card (class `is-clamped`) is cut visually only: its whole text stays in the page for assistive technology.
 - The arrows are `<button>`s with accessible names (`timeLinePrevious`, `timeLineNext`) and `aria-controls`; with a mouse they show while the pointer is over the strip, and for keyboard users whenever the strip or an arrow has focus (`:focus-visible`), so they are never focused while hidden; on touch screens (no hover) they stay shown. At the start / end they are `aria-disabled` and fade out, but stay visible while focused. The focused strip scrolls with the arrow keys, Home and End; the focus ring is drawn inside its edge.
 - Contrast on #f5f5f5: the text (#0c0c0d) 17.93:1, the description (#5a5a5a) 6.33:1; on White: 19.55:1 and 6.9:1; the text never sits on the images. Inside a Dark, Dark green or Navy section the block takes the section's colour and the theme contract's light tokens.
 - Nothing moves on its own; transitions are off for reduced motion.
@@ -286,13 +287,14 @@ blocks/time-line/
 
 - `time-line.js` reads the properties (`readProperties`) and the Milestone rows (`itemRows`, 4+ cells; `withoutTabCells` / `matchCells` against `MILESTONE_LAYOUT`: tab, year, title, description, image), adds the Image position and Background color classes (`image-top` / `image-bottom` and `background-grey` / `background-white`, `optionOf` against `IMAGE_POSITIONS` and `BACKGROUND_COLORS`; Top and Grey when not set), builds the closing panel (`p.time-line-closing` after the list in the viewport, when `showclosing` is on), the year row (`.time-line-header`, its line the scroller's indicator) and the strip (`.time-line-strip` > `.time-line-viewport` > `ol.time-line-list` + the arrows), and hands it to `createScroller` (`decorators/scroller-decorator.js`).
 - The progress line's width is `(1 + offset × (count − 1)) / count` from the scroller's `--scroller-thumb-offset` and `--time-line-count` (set on the block): one milestone's share at the start, all of it at the end; 100% when the strip doesn't scroll. No layout is read during decoration.
-- Styles: no value is written in a rule of `time-line.css`. The rules use the variables of `styles/styles.css` (colours, spacing including `--space-0`, type, radius, borders, focus, `--button-height`, `--icon-button-size`) and the block's own, all declared in one place on `.time-line` (and changed per breakpoint there): colours (`--time-line-bg`, `--time-line-bg-white`, `--time-line-bg-on-dark`, `--time-line-line-color`, `--time-line-progress-color`, `--time-line-text-color`, `--time-line-description-color`, `--time-line-image-bg`, `--time-line-arrow-*`), sizes (`--time-line-inset`, `--time-line-card`, `--time-line-image-ratio`, `--time-line-image-min`, `--time-line-full`, `--time-line-arrow-size`, `--time-line-arrow-top`, `--time-line-arrow-shift`, `--time-line-focus-inset`), the progress (`--time-line-count`, set by `time-line.js`; `--time-line-share`; `--scroller-thumb-offset`, set by the scroller, 0 by default; `--time-line-progress`, declared on the line), order, layer and motion (`--time-line-image-bottom-order`, `--time-line-arrow-layer`, `--time-line-arrow-hidden`, `--time-line-arrow-transition`; styles.css has no transition token). Only the breakpoints (640px, 1024px) are written in the media queries: CSS doesn't allow variables there.
+- Styles: no value is written in a rule of `time-line.css`. The rules use the variables of `styles/styles.css` (colours, spacing including `--space-0`, type, radius, borders, focus, `--button-height`, `--icon-button-size`) and the block's own, all declared in one place on `.time-line` (and changed per breakpoint there): colours (`--time-line-bg`, `--time-line-bg-white`, `--time-line-bg-on-dark`, `--time-line-line-color`, `--time-line-progress-color`, `--time-line-text-color`, `--time-line-description-color`, `--time-line-image-bg`, `--time-line-arrow-*`), sizes (`--time-line-inset`, `--time-line-card`, `--time-line-card-ratio`, `--time-line-card-height`, `--time-line-description-lines`, `--time-line-full`, `--time-line-arrow-size`, `--time-line-arrow-top`, `--time-line-arrow-shift`, `--time-line-focus-inset`), the progress (`--time-line-count`, set by `time-line.js`; `--time-line-share`; `--scroller-thumb-offset`, set by the scroller, 0 by default; `--time-line-progress`, declared on the line), order, layer and motion (`--time-line-image-bottom-order`, `--time-line-arrow-layer`, `--time-line-arrow-hidden`, `--time-line-arrow-transition`; styles.css has no transition token). Only the breakpoints (640px, 1024px) are written in the media queries: CSS doesn't allow variables there.
+- Card height: every card is `--time-line-card-height` (`--time-line-card` × `--time-line-card-ratio`); the image (`flex: auto`, no minimum) fills what the text leaves, the text (`flex: initial`, overflow hidden) never makes the card taller. `clampLongText` (a ResizeObserver on the viewport and each card's text, one measuring pass per animation frame, reads before writes, never while decorating) marks a card whose text is longer than the card `is-clamped` with `--time-line-description-lines`: its image is hidden and its description cut with an ellipsis.
 - Editor: rows without content render as placeholders (`buildEditorItems`); every rendered element keeps its instrumentation (`moveInstrumentation`, `fromCell`, `buildHeading`, `pictureOf`).
 - Animation: registered in `decorators/motion-decorator.js` (`CONTENT_TARGETS`: the year row and the milestones, one after another).
 
 ## Extending the Block
 
-- A different least image height: change `--time-line-image-min` (a share of the card width) in `time-line.css`.
+- A different card height: change `--time-line-card-ratio` (the card's height as a share of its width) in `time-line.css`.
 - A new Milestone field: add it to the `time-line-item` model, `MILESTONE_LAYOUT`, `MATCHERS` and `test/items/item-rows.test.mjs`, and raise `time-line-item` in `xwalk/max-cells` (`.eslintrc.js`).
 
 ## For Site Administrators
@@ -326,7 +328,7 @@ No personal data, no external requests.
 
 ## Known Limitations
 
-- All cards take the height of the one with the most text: a much longer description makes every image of the block shorter (the least image height, `--time-line-image-min`, keeps the longest card's image at about the card's width). Images are cropped to their space and don't follow their own shapes.
+- The cards' height is fixed: a description longer than the card leaves the card without its image and is cut with an ellipsis (`-webkit-line-clamp`); the whole text stays in the page for screen readers and search engines, but sighted visitors don't see the end of it. Images are cropped to their space and don't follow their own shapes.
 - The approved screenshot is a desktop design: the tablet and mobile card widths (18.75rem, 17.5rem) are derived from it.
 
 ## Related Documentation
@@ -358,3 +360,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 9 December 2026 | The arrows: a white circle with a black arrow and a light grey edge (#e6e6e6), light grey (#f5f5f5) on hover |
 | 9 December 2026 | Show closing panel (off by default) and Closing panel text: a panel after the last milestone |
 | 10 December 2026 | The test page `drafts/time-line.html` and its placeholder images removed |
+| 10 December 2026 | Cards of a fixed height (524px on desktop, scaled with the card width): more text, a smaller image (down to none), never a taller card; text longer than the card cut with an ellipsis |
