@@ -47,3 +47,17 @@ describe('Hero Secondary CTA colours (CTA List)', () => {
     assert.match(styles, /--slate-100: #f3f3f3;/);
   });
 });
+
+describe('Hero Default CTA hover', () => {
+  it('keeps the gap between the text and the arrow, so the CTAs don\'t move', () => {
+    assert.match(heroCss, /\.hero \.hero-ctas a\.button\.tertiary:is\(:hover, :focus-visible\) \{\s*gap: var\(--space-200\);/);
+  });
+
+  it('turns the text and arrow black on light Heroes only', () => {
+    const rule = heroCss.split('}').find((block) => block.includes('a.button.tertiary:is(:hover, :focus-visible)')
+      && block.includes('color: var(--black-1000)'));
+    assert.ok(rule, 'a black hover rule for Default CTAs');
+    ['.bg-dark', '.bg-dark-subtle', '.bg-black', '.bg-charcoal-80', '.bg-navy-60', '.bg-charcoal-40', '.bg-brand']
+      .forEach((bg) => assert.ok(rule.includes(`${bg},`) || rule.includes(`${bg})`), `not on ${bg}`));
+  });
+});

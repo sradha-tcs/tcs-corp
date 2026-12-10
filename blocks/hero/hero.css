@@ -566,6 +566,15 @@ html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
   padding-block: var(--space-300);
 }
 
+/*
+ * no movement on hover: Default CTAs keep the 8px between the text and the arrow (the shared
+ * Tertiary button closes it, which made the CTA 8px narrower and shifted the centred row, so
+ * the CTA moved away from the pointer and back, a jiggle)
+ */
+.hero .hero-ctas a.button.tertiary:is(:hover, :focus-visible) {
+  gap: var(--space-200);
+}
+
 /* in-page links (e.g. "Discover our story") point down */
 .hero .hero-ctas a.button.hero-cta-down::after {
   mask-image: url('../../icons/arrow-down.svg');
@@ -593,6 +602,14 @@ html:not(.adobe-ue-edit) .hero.iconanimation .hero-icon picture {
 
 .hero:is(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) a.button.tertiary:is(:hover, :focus-visible) {
   color: var(--brand-300);
+}
+
+/*
+ * Default CTA hover on light Heroes: text and arrow black (the shared Tertiary button turns
+ * brand blue); dark BG Colors, Blue-cyan and dark sections keep their light hover
+ */
+.hero:not(.bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40, .bg-brand, :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) *) .hero-ctas a.button.tertiary:is(:hover, :focus-visible) {
+  color: var(--black-1000);
 }
 
 /*
