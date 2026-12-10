@@ -218,8 +218,8 @@
  * slide and controls are one block with no white gap
  */
 .gen-carousel.arrows-counter {
-  /* the bar's height: the 52px arrow buttons and the bar's padding (larger from 641px) */
-  --gen-carousel-counter-bar: calc(3.25rem + 2 * var(--space-300));
+  /* the bar's height: the 44px arrow buttons and the bar's padding (larger from 641px) */
+  --gen-carousel-counter-bar: calc(2.75rem + 2 * var(--space-300));
 
   /* the counter and arrows: white over a dark slide (Teaser Background, Card, Dark, a Hero) */
   --gen-carousel-counter-color: var(--color-text-on-neutral);
@@ -276,9 +276,11 @@
   margin-left: auto;
 }
 
+/* 44px outline circles with a 24px arrow (no padding: the arrow is centred) */
 .gen-carousel.arrows-counter .gen-carousel-controls-counter .button.icon-button {
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
   border-color: var(--gen-carousel-counter-color);
   background-color: transparent;
   color: var(--gen-carousel-counter-color);
@@ -306,24 +308,34 @@
 }
 
 /*
- * Arrow navigation style White Circle Arrows (hide at ends, arrows-white-circle): white 40px
- * circles with thin long-tail arrows, centred on the left and right edges of the slides (the
+ * Arrow navigation style White Circle Arrows (hide at ends, arrows-white-circle): white 72px
+ * circles with 24px thin long-tail arrows, centred on the left and right edges of the slides (the
  * overlay arrows); no dots (gen-carousel.js). At the first slide only the next arrow shows, at
- * the last only the previous one: the end arrow (aria-disabled) is hidden. Hover and hidden in
- * :where() keep one specificity for these buttons.
+ * the last only the previous one: the end arrow (aria-disabled) is hidden. On hover and keyboard
+ * focus the circle turns brand blue with a white arrow and grows a little (scale, so the
+ * overlay's position transform is kept). Hover and hidden in :where() keep one specificity for
+ * these buttons. Both White Circle options (the on-hover one too).
  */
 .gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0;
   border-color: transparent;
   background-color: var(--color-bg-default);
   color: var(--color-icon-default);
+  transition: background-color 0.2s ease, color 0.2s ease, scale 0.2s ease;
+}
+
+.gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button::after {
+  width: var(--space-600);
+  height: var(--space-600);
 }
 
 .gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button:where(:hover, :focus-visible) {
   border-color: transparent;
-  background-color: var(--color-bg-default);
-  color: var(--color-icon-default);
+  background-color: var(--color-bg-brand);
+  color: var(--color-icon-on-brand);
+  scale: 1.1;
 }
 
 .gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button:where([aria-disabled='true']) {
@@ -427,7 +439,7 @@
   }
 
   .gen-carousel.arrows-counter {
-    --gen-carousel-counter-bar: calc(3.25rem + 2 * var(--space-400));
+    --gen-carousel-counter-bar: calc(2.75rem + 2 * var(--space-400));
   }
 
   .gen-carousel .gen-carousel-arrows-outside {
@@ -634,7 +646,7 @@
 @media (hover: hover) and (pointer: fine) {
   .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame .gen-carousel-arrows > .button.icon-button {
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease, scale 0.2s ease;
   }
 
   .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame:is(:hover, :has(:focus-visible)) .gen-carousel-arrows > .button.icon-button {
@@ -643,6 +655,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gen-carousel.arrows-white-circle .gen-carousel-arrows > .button.icon-button,
   .gen-carousel.arrows-white-circle.arrows-on-hover .gen-carousel-frame .gen-carousel-arrows > .button.icon-button {
     transition: none;
   }
