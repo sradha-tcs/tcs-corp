@@ -17,6 +17,7 @@ import { isSafeUrl, linkOf } from '../../utils/links.js';
 import {
   CANVAS_PAGE, CANVAS_PAGE_CLASS, FROM_PARAM, MAX_PROMPT_LENGTH, PROMPT_PARAM,
 } from '../../scripts/canvas/canvas-config.js';
+import { validatePrompt } from '../../scripts/canvas/canvas-response.js';
 import { uniqueId } from '../../utils/ids.js';
 import { isInEditor, prefersReducedMotion } from '../../utils/environment.js';
 import { pageHides } from '../../utils/page-visibility.js';
@@ -599,12 +600,27 @@ function buildSearchForm(config, id) {
     onClick: () => document.dispatchEvent(new CustomEvent('conversation-canvas:stop')),
   }) : null;
 
+  // a question that means nothing (a single letter, only digits or punctuation: validatePrompt)
+  // isn't asked: a hint just above the bar says what to type, linked to the field and announced
+  // (always on the page, empty until needed); it goes as soon as the question changes
+  const message = document.createElement('p');
+  message.className = 'conversation-canvas-search-message';
+  message.id = `${id}-message`;
+  message.setAttribute('aria-live', 'polite');
+  input.setAttribute('aria-describedby', message.id);
+  const showMessage = (text) => {
+    message.textContent = text;
+    if (text) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  };
+
   const updateSearchState = () => {
     // active (blue, enabled) once something is typed; in the field but empty it stays light grey
     const value = input.value.trim();
     form.classList.toggle('has-value', value.length > 0);
     submit.disabled = !value || value.length > MAX_PROMPT_LENGTH || form.classList.contains('is-busy');
   };
+  input.addEventListener('input', () => { if (message.textContent) showMessage(''); });
 
   // busy (the answers page only): an answer is pending; the visitor can type the next question,
   // Stop replaces Submit (also for a bar built while one is pending: <html data-canvas-busy>)
@@ -695,7 +711,14 @@ function buildSearchForm(config, id) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const query = input.value.trim();
-    if (!query || query.length > MAX_PROMPT_LENGTH || form.classList.contains('is-busy')) return;
+    if (form.classList.contains('is-busy')) return;
+    const problem = validatePrompt(query);
+    if (problem === 'unclear') {
+      showMessage(t('canvasPromptUnclear', 'Please ask a question in a few words, e.g. "How can AI help my business?"'));
+      input.focus();
+      return;
+    }
+    if (problem) return;
     const handled = !form.dispatchEvent(new CustomEvent('conversation-canvas:search', {
       bubbles: true, cancelable: true, detail: { query },
     }));
@@ -717,7 +740,7 @@ function buildSearchForm(config, id) {
     window.location.href = url.href;
   });
 
-  form.append(label, input, audio, submit, status);
+  form.append(label, input, audio, submit, status, message);
   if (document.documentElement.hasAttribute('data-canvas-busy')) setBusy(true);
 
   form.setSearchValue = (val) => {

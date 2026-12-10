@@ -42,15 +42,36 @@ const patternOf = (source) => {
 export const wordsOf = (value) => (text(value).toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
   .filter((word) => word.length > 1 && !STOP_WORDS.has(word));
 
+/** a character of a script where one character can be a word (Chinese, Japanese, Korean) */
+const WORD_CHARACTER = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+
 /**
- * Checks a question: empty, too long, or valid.
+ * Whether a question means something: at least one letter and two letters or digits ("AI",
+ * "5G"; one character is enough in Chinese, Japanese and Korean), not one character repeated.
+ * A single letter ("A", "a?"), only digits or punctuation ("123", "!!!") or "aaaa" don't.
  * @param {string} prompt
- * @returns {'empty' | 'too-long' | ''} the error, '' when valid
+ * @returns {boolean}
+ */
+export function isMeaningful(prompt) {
+  const value = text(prompt);
+  const letters = value.match(/\p{L}/gu) || [];
+  if (!letters.length) return false;
+  if (WORD_CHARACTER.test(value)) return true;
+  const alphanumerics = value.match(/[\p{L}\p{N}]/gu) || [];
+  if (alphanumerics.length < 2) return false;
+  return new Set(alphanumerics.map((c) => c.toLowerCase())).size > 1;
+}
+
+/**
+ * Checks a question: empty, too long, meaningless (isMeaningful), or valid.
+ * @param {string} prompt
+ * @returns {'empty' | 'too-long' | 'unclear' | ''} the error, '' when valid
  */
 export function validatePrompt(prompt) {
   const value = text(prompt);
   if (!value) return 'empty';
   if (value.length > MAX_PROMPT_LENGTH) return 'too-long';
+  if (!isMeaningful(value)) return 'unclear';
   return '';
 }
 

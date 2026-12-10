@@ -3,8 +3,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-  answerFor, contextMessages, detectTopic, pageImage, refinementsFor, relatedPages, revealTiming,
-  validatePrompt, wordsOf,
+  answerFor, contextMessages, detectTopic, isMeaningful, pageImage, refinementsFor, relatedPages,
+  revealTiming, validatePrompt, wordsOf,
 } from '../../scripts/canvas/canvas-response.js';
 import { parseInline, parseMarkdown } from '../../scripts/canvas/canvas-markdown.js';
 import {
@@ -16,10 +16,30 @@ const answers = JSON.parse(fs.readFileSync(new URL('../../scripts/canvas/data/ca
 const ask = (...prompts) => prompts.map((content) => ({ role: 'user', content }));
 
 describe('validatePrompt', () => {
-  it('empty, too long or valid', () => {
+  it('empty, too long, meaningless or valid', () => {
     assert.equal(validatePrompt('  '), 'empty');
-    assert.equal(validatePrompt('x'.repeat(MAX_PROMPT_LENGTH + 1)), 'too-long');
-    assert.equal(validatePrompt('x'.repeat(MAX_PROMPT_LENGTH)), '');
+    assert.equal(validatePrompt('ab'.repeat(MAX_PROMPT_LENGTH)), 'too-long');
+    assert.equal(validatePrompt('ab'.repeat(MAX_PROMPT_LENGTH / 2)), '');
+    assert.equal(validatePrompt('A'), 'unclear');
+    assert.equal(validatePrompt('How can AI help my business?'), '');
+  });
+});
+
+describe('isMeaningful', () => {
+  it('a single letter, digits or punctuation only, one character repeated: no', () => {
+    ['A', 'a', ' a? ', '?', '!!!', '123', '2026', 'aaaa', 'zz', 'x.x', '...'].forEach((prompt) => {
+      assert.equal(isMeaningful(prompt), false, prompt);
+    });
+  });
+
+  it('two letters or digits with a letter, a word, a question: yes', () => {
+    ['AI', 'ai', '5G', 'ok', 'Cloud', 'Agentic AI', 'Où êtes-vous ?', 'Café'].forEach((prompt) => {
+      assert.equal(isMeaningful(prompt), true, prompt);
+    });
+  });
+
+  it('one character is a word in Chinese, Japanese and Korean', () => {
+    ['云', 'AI と', '클'].forEach((prompt) => assert.equal(isMeaningful(prompt), true, prompt));
   });
 });
 

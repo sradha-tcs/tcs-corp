@@ -31,7 +31,7 @@ document.addEventListener('conversation-canvas:answer', (event) => {
 | `/canvas.html` | The page: head (CSP, robots noindex, `hide-footer`: no footer, the context script), header, `main` with one section holding `#canvas-conversation` |
 | `canvas-page.js` | The conversation: turns, thinking, streaming, actions, related list, More from TCS cards, Where next?, New conversation, storage, the bars' events |
 | `canvas-model.js` | `askModel` (a connected model through `conversation-canvas:answer`, else the dummy), `loadAnswers` |
-| `canvas-response.js` | Pure, unit tested: `validatePrompt`, `contextMessages`, `detectTopic`, `refinementsFor`, `answerFor` (the dummy model), `relatedPages`, `pageImage`, `wordsOf`, `revealTiming` |
+| `canvas-response.js` | Pure, unit tested: `validatePrompt` (empty, too long, or `unclear`: `isMeaningful`, a single letter, only digits or punctuation, one character repeated), `contextMessages`, `detectTopic`, `refinementsFor`, `answerFor` (the dummy model), `relatedPages`, `pageImage`, `wordsOf`, `revealTiming` |
 | `canvas-markdown.js` | `parseMarkdown` / `parseInline` (pure, tested), `renderMarkdown` (DOM, `textContent` only, safe links), `wrapWords` |
 | `canvas-config.js` | Shared values (storage key, the page and its parameters, durations, limits) |
 | `data/canvas-answers.json` | **Dummy** answers: empty title, starters, expert prompt, topic order, topics (pattern, keywords, answer, refinements) |
@@ -53,7 +53,7 @@ document.addEventListener('conversation-canvas:answer', (event) => {
 
 ## Placeholders (optional, English fallbacks in the code)
 
-`canvasEmptyTitle`, `canvasStarter1`–`canvasStarter4`, `canvasSource`, `canvasGenerating`, `canvasAnswered`, `canvasError`, `canvasStopped`, `canvasRetry`, `canvasRelatedCount` (`{count} related items`), `canvasRelatedTitle`, `canvasMoreFrom`, `canvasPrevious`, `canvasNext`, `canvasWhereNext`, `canvasFeedback`, `canvasHelpful`, `canvasNotHelpful`, `canvasThanks`, `canvasCopy`, `canvasCopied`, `canvasCopyFailed`, `canvasRegenerate`, `canvasNewConversation`; in the bar: `canvasFollowUp`, `canvasDisclaimer`, `canvasStop`.
+`canvasEmptyTitle`, `canvasStarter1`–`canvasStarter4`, `canvasSource`, `canvasGenerating`, `canvasAnswered`, `canvasError`, `canvasStopped`, `canvasRetry`, `canvasRelatedCount` (`{count} related items`), `canvasRelatedTitle`, `canvasMoreFrom`, `canvasPrevious`, `canvasNext`, `canvasWhereNext`, `canvasFeedback`, `canvasHelpful`, `canvasNotHelpful`, `canvasThanks`, `canvasCopy`, `canvasCopied`, `canvasCopyFailed`, `canvasRegenerate`, `canvasNewConversation`; in the bar: `canvasFollowUp`, `canvasDisclaimer`, `canvasStop`, `canvasPromptUnclear`.
 
 ## Data layer
 
