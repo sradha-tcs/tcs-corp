@@ -165,6 +165,32 @@
         {
           "component": "select",
           "valueType": "string",
+          "name": "classes_pillhover",
+          "label": "Pill hover",
+          "description": "How the quick action pills react on hover and keyboard focus. Glow: the Glow animation turns round the pill (on tap on tablet and mobile). Grey: the pill turns grey (#B2B2B2) with black text, without the glow.",
+          "value": "",
+          "options": [
+            {
+              "name": "Glow",
+              "value": ""
+            },
+            {
+              "name": "Grey",
+              "value": "pill-hover-grey"
+            }
+          ],
+          "condition": {
+            "!==": [
+              {
+                "var": "classes"
+              },
+              "primary"
+            ]
+          }
+        },
+        {
+          "component": "select",
+          "valueType": "string",
           "name": "classes_searchstate",
           "label": "Search bar state",
           "description": "Default state: the field with the mic and the search button (an arrow, or the Search bar button icon); it glows on hover on desktop and on click on tablet and mobile (Glow). Focused state with glow animation: only the field, without icons; it glows while it has the focus (on click or tap) on every screen, Enter searches. Both show \"Type your question...\" while the visitor is in the field.",

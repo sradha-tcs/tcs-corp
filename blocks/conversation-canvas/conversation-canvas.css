@@ -227,9 +227,16 @@
   margin-top: var(--space-600);
 }
 
+/* Bigger: 1.2 times the default (the global Display 1, below): 62.4px, 96px from 641px, 115.2px
+   from 1024px, with Display 1's line height and letter spacing for that size */
 .conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {
-  font-size: 3rem;
-  letter-spacing: -0.0825rem;
+  --conversation-canvas-title-size: calc(1.2 * var(--display-1-size));
+
+  font-family: var(--heading-font-family);
+  font-size: var(--conversation-canvas-title-size);
+  font-weight: var(--display-1-weight);
+  line-height: var(--display-line-height);
+  letter-spacing: calc(var(--display-letter-spacing-1) * var(--conversation-canvas-title-size));
 }
 
 .conversation-canvas.conversation-canvas-title-medium .conversation-canvas-title {
@@ -730,6 +737,23 @@
   letter-spacing: 0.0125rem;
 }
 
+/* the Link view with its trailing chevron everywhere, also outside main (the footer's and the
+   header's Canvas), as the global link buttons in main (styles/styles.css); pills hide it */
+.conversation-canvas .conversation-canvas-buttons a.link-button:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+.conversation-canvas .conversation-canvas-buttons a.link-button:any-link::after {
+  content: '';
+  flex-shrink: 0;
+  width: var(--space-400);
+  height: var(--space-400);
+  background-color: currentcolor;
+  mask: url('../../icons/chevron-right.svg') center / contain no-repeat;
+}
+
 .conversation-canvas .conversation-canvas-buttons :is(.button, .link-button):is(:hover, :focus-visible) {
   border-color: var(--color-border-default);
   background-color: #fff;
@@ -781,6 +805,15 @@
 :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button):is(:hover, :focus-visible) {
   background-color: var(--white-1000) !important;
   color: #000 !important;
+}
+
+/* Pill hover Grey (classes_pillhover pill-hover-grey): the former hover, the pill turns grey
+   (border and surface #B2B2B2, black text) on hover and keyboard focus, without the glow (also not
+   the tap glow on touch screens); the default (Glow) above is unchanged */
+:is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills).pill-hover-grey .conversation-canvas-buttons :is(.button, .link-button):is(:hover, :focus-visible) {
+  border-color: var(--slate-400) !important;
+  background-color: var(--slate-400) !important;
+  color: var(--black-1000) !important;
 }
 
 /* the site menu opens below the bar, where a docked Canvas (the footer's, a section's) has its
@@ -1127,6 +1160,11 @@ html:has(.conversation-canvas-owner) {
   opacity: 0;
   pointer-events: none;
   content: '';
+}
+
+/* Pill hover Grey: no glow round the pills */
+:is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills).pill-hover-grey .conversation-canvas-buttons :is(.button, .link-button)::before {
+  display: none;
 }
 
 /* the search bar's glow only round the bar, never through its glass: the glow layer's middle,
@@ -1607,6 +1645,38 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
   border-color: var(--conversation-canvas-active);
 }
 
+/* Navigation style Text links (Figma "No Pill", Full menu - No Pill 1734:31279, classes_navstyle
+   text-links): the Primary dock's navigation as text items (no border, no surface), the active
+   colour and an underline on hover and keyboard focus; the current and the open item stay a
+   filled pill in the active colour. On both background styles */
+.conversation-canvas.primary.text-links .conversation-canvas-nav .conversation-canvas-nav-item,
+.conversation-canvas.primary.text-links .conversation-canvas-nav .conversation-canvas-nav-back {
+  min-height: 2.5rem;
+  border-color: transparent;
+  padding: var(--space-200) var(--space-400);
+  background-color: transparent;
+}
+
+.conversation-canvas.primary.text-links .conversation-canvas-nav .conversation-canvas-nav-item:not(.conversation-canvas-nav-current, [aria-expanded='true']):is(:hover, :focus-visible) {
+  border-color: transparent;
+  color: var(--conversation-canvas-active);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width-200);
+  text-underline-offset: 0.375rem;
+}
+
+.conversation-canvas.primary.text-links .conversation-canvas-nav .conversation-canvas-nav-current,
+.conversation-canvas.primary.text-links .conversation-canvas-nav .conversation-canvas-nav-toggle[aria-expanded='true'] {
+  border-color: var(--conversation-canvas-active);
+  background-color: var(--conversation-canvas-active);
+  color: var(--color-text-on-brand);
+  text-decoration: none;
+}
+
+.conversation-canvas.primary.text-links.conversation-canvas-bg-dark .conversation-canvas-nav .conversation-canvas-nav-item:not(.conversation-canvas-nav-current, [aria-expanded='true']):is(:hover, :focus-visible) {
+  color: var(--color-text-on-neutral);
+}
+
 /* ==========================================================================
    10. Bar glass and tone: every search bar (not the Primary dock) is frosted glass, a translucent
       surface blurring what is behind it, everywhere (header, floating, section, footer) and at all
@@ -1855,10 +1925,6 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     display: none !important;
   }
 
-  .conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {
-    font-size: 5rem;
-  }
-
   .conversation-canvas .conversation-canvas-intro {
     width: 61rem;
     min-height: 9.625rem;
@@ -1959,12 +2025,6 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     max-width: 61.5rem;
     min-height: 14.375rem;
     margin: 0 auto;
-  }
-
-  .conversation-canvas.conversation-canvas-title-bigger .conversation-canvas-title {
-    font-size: 6rem;
-    line-height: 120%;
-    letter-spacing: -0.1875rem;
   }
 
   .conversation-canvas.conversation-canvas-title-medium .conversation-canvas-title {

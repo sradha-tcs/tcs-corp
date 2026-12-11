@@ -598,10 +598,12 @@ function buildSearchForm(config, id) {
   const submitLabel = textOf(config.searchbuttonlabel) || t('submit', 'Submit');
   // Default state: the field, the mic and the submit button, an arrow pointing right unless an
   // icon image is authored (Search bar button icon; decorative: the hover text names the button)
+  // its type: Search bar button icon type (Primary filled, Secondary outlined, Tertiary icon)
+  const submitType = normalize(textOf(config.searchbuttonstyle));
   const submit = createIconButton({
     label: submitLabel,
     icon: 'arrow-right',
-    type: 'primary',
+    type: BUTTON_TYPES.includes(submitType) ? submitType : 'primary',
     buttonType: 'submit',
   });
   submit.classList.add('conversation-canvas-search-submit');
