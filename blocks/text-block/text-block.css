@@ -70,9 +70,6 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   --text-block-scroll-start: 10%;
   --text-block-scroll-span: 45%;
   --text-block-scroll-overlap: 3;
-
-  /* side padding on every Text Block (the steps per width: below, after Columns) */
-  padding-inline: var(--space-400);
 }
 
 .text-block .text-block-word {
@@ -199,19 +196,22 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * side padding on every Text Block, in every section: 16px, 24px from 641px, 80px from 1024px
- * (in a fixed-width section it comes on top of the section's own gutter); the Additional tab
- * padding classes still win (they are more specific); 16px on mobile is in the first .text-block
- * rule above
+ * Maximum width Fixed Width: side padding 16px, 24px from 641px, 80px from 1024px, in every
+ * section (in a fixed-width section on top of the section's own gutter); the Additional tab
+ * padding classes still win (they are more specific)
  */
+.text-block.width-fixed-824 {
+  padding-inline: var(--space-400);
+}
+
 @media (width >= 641px) {
-  .text-block {
+  .text-block.width-fixed-824 {
     padding-inline: var(--space-600);
   }
 }
 
 @media (width >= 1024px) {
-  .text-block {
+  .text-block.width-fixed-824 {
     padding-inline: var(--space-2000);
   }
 }
@@ -223,4 +223,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   border: var(--border-width-100) dashed var(--color-border-default);
   color: var(--color-text-secondary);
   font-size: var(--body-font-size-s);
+}
+
+/* in a Full Width section: the page gutter, as the default content this block proxies (KB-D-087);
+   :where() keeps the Additional tab padding classes winning */
+:where(main > .section:not(.fixed-width) > div) > .text-block {
+  padding-inline: var(--page-gutter);
 }
