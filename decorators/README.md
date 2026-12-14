@@ -27,7 +27,7 @@ checks) live in [`../utils`](../utils/README.md).
 | `animation-decorator.js` | `createAnimation`, `playAnimation` (Lottie animations of the Lotto image type, loaded when near the viewport; a pause / play button as `element.animationToggle`, WCAG 2.2.2; paused for reduced motion), `createAnimationToggle(state, onToggle)` (that pause / play button on its own, for other looping motion: `onToggle(paused)` after each click; labels `pauseAnimation` / `playAnimation`) | hero, teaser, image-collage |
 | `article-meta-decorator.js` | `buildPublished`, `buildReadingTime`, `buildPageActions` (listen / download / share), `buildAuthorLockup` | page-header, teaser, filter-list |
 | `stats-decorator.js` | `buildStats` (Stat items, and the Stats composite multifield authored before them, as a description list) | testimonial, teaser |
-| `seo-decorator.js` | `decorateHead` (bulk metadata SEO / social columns to the standard head tags, `<html lang>`; keywords: the dialog's and the sheet's by `keyword-action`, `utils/keywords.js`) | `scripts.js` |
+| `seo-decorator.js` | `decorateHead` (the browser fallback for the head: the legacy bulk metadata SEO / social columns to the standard head tags and `<html lang>`, only where the server's tag is missing or still the platform default (`utils/seo-head.js`); a tag from a standard metadata name wins; keywords: the dialog's and the sheet's by `keyword-action`, `utils/keywords.js`) | `scripts.js` |
 | `social-links-decorator.js` | `buildSocialLinks` (Social Links data sheet as an icon list) | footer |
 | `template-decorator.js` | `ensurePageHeader`, `appendLoadedSection` (structure templates add before decoration) | article and blog templates (both), press-release template (`ensurePageHeader`) |
 | `author-bio-decorator.js` | `buildAuthorBio` (About the author from the Authors sheet) | article / blog template |
@@ -35,7 +35,7 @@ checks) live in [`../utils`](../utils/README.md).
 | `a11y-decorator.js` | `hideVisually`, `createHiddenText` (with `.visually-hidden` in `styles/styles.css`); `addSkipLink` (the "Skip to main content" link, WCAG 2.4.1) | teaser, image-collage, testimonial, conversation-canvas, link decorator |
 | `block-options-decorator.js` | `applyBlockOptions` (the Additional tab of every block dialog: an `anchor-…` class becomes the block's id, unique on the page; Hide block, padding and margin are classes styled in `styles/styles.css`) | `scripts.js` (`decorateMain`), `editor-support.js` |
 | `data-layer-decorator.js` | `trackPage`, `trackBlocks`, `trackInteractions`, `componentIdOf` (Adobe Client Data Layer for every block, Core Components schema, read by Adobe Tags / Web SDK; see "Data layer" below); `getComponentContext`; events page:view, cmp:formStart / formSuccess / formError (form:result), cmp:mediaProgress, app:error (KB-D-074) | `scripts.js`, list, modal |
-| `structured-data-decorator.js` | default `addArticleStructuredData` (the page's schema.org JSON-LD in the head, from its metadata) | article, blog and press-release templates |
+| `structured-data-decorator.js` | default `addArticleStructuredData` (the browser fallback for the page's schema.org JSON-LD in the head, from its metadata; none when the server delivered an article JSON-LD, the `json-ld` metadata name, `hasArticleSchema`) | article, blog and press-release templates |
 
 ## Data layer
 

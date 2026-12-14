@@ -23,6 +23,32 @@ export function absoluteUrl(value, base) {
   }
 }
 
+/** the schema.org types of an article-like page */
+export const ARTICLE_TYPES = ['Article', 'BlogPosting', 'NewsArticle'];
+
+/**
+ * Whether JSON-LD texts (the page's <script type="application/ld+json"> contents) already
+ * describe the page as an article: an Article, BlogPosting or NewsArticle at the top level, in an
+ * array or in an @graph. Invalid JSON is ignored.
+ * @param {string[]} texts
+ * @returns {boolean}
+ */
+export function hasArticleSchema(texts) {
+  const typesOf = (node) => {
+    if (Array.isArray(node)) return node.flatMap(typesOf);
+    if (!node || typeof node !== 'object') return [];
+    const own = [].concat(node['@type'] || []);
+    return [...own, ...typesOf(node['@graph'] || [])];
+  };
+  return texts.some((text) => {
+    try {
+      return typesOf(JSON.parse(text)).some((type) => ARTICLE_TYPES.includes(type));
+    } catch {
+      return false;
+    }
+  });
+}
+
 /**
  * The JSON-LD of an article-like page (Article, BlogPosting, NewsArticle).
  * @param {Object} page

@@ -12,7 +12,9 @@
  * twitter-image, canonical-url, robots, region, country, language, persona, thumbnail-image,
  * featured-image, campaign-id, content-type, featured, priority, audio-file-path / listen-link
  *
- * The SEO and social columns are applied to the document head by decorators/seo-decorator.js.
+ * The standard metadata names (html-lang, canonical, og:type, twitter:card, ...) are written into
+ * the head by the server; the legacy SEO and social columns above are filled in by
+ * decorators/seo-decorator.js where the server didn't deliver a value (utils/seo-head.js).
  */
 import { getMetadata } from '../scripts/aem.js';
 import { getLocale } from './site.js';
@@ -48,13 +50,20 @@ export function getPageTags() {
 }
 
 /**
- * The page language: the Language metadata when it's a language code (e.g. en, en-US),
- * otherwise the language tag of the locale site (e.g. de-DE).
+ * The page language: the <html lang> the server delivered (the html-lang metadata name), else
+ * the Language metadata when it's a language code (e.g. en, en-US), otherwise the language tag of
+ * the locale site (e.g. de-DE).
  * @returns {string}
  */
+// a BCP 47 language tag (as utils/seo-head.js isLanguageTag; kept here so the eager phase doesn't
+// load the SEO head rules)
+const isLanguageTag = (value) => /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(String(value || '').trim());
+
 export function getPageLanguage() {
+  const served = document.documentElement.getAttribute('lang');
+  if (isLanguageTag(served)) return served;
   const language = getMetadata('language');
-  return /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(language) ? language : getLocale().lang;
+  return isLanguageTag(language) ? language : getLocale().lang;
 }
 
 /**

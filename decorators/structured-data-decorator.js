@@ -1,11 +1,13 @@
 /**
- * Structured data decorator: adds the page's schema.org JSON-LD to the head (once), from its
- * metadata (utils/structured-data.js). Used by the article, blog and press release templates;
- * runs after the page is shown (no effect on LCP).
+ * Structured data decorator: the browser fallback for the page's schema.org JSON-LD. Adds an
+ * article JSON-LD to the head (once), from its metadata (utils/structured-data.js), unless the
+ * server already delivered one (the json-ld metadata name: crawlers that don't run JavaScript
+ * read that one). Used by the article, blog and press release templates; runs after the page is
+ * shown (no effect on LCP).
  */
 import { getAuthor } from '../utils/data.js';
 import { getPageMetadata } from '../utils/metadata.js';
-import { articleSchema } from '../utils/structured-data.js';
+import { articleSchema, hasArticleSchema } from '../utils/structured-data.js';
 
 /**
  * Adds an article JSON-LD to the head.
@@ -13,7 +15,10 @@ import { articleSchema } from '../utils/structured-data.js';
  * @returns {Promise<HTMLScriptElement|null>}
  */
 export default async function addArticleStructuredData(type) {
-  if (document.head.querySelector('script[type="application/ld+json"][data-structured-data]')) return null;
+  const scripts = [...document.head.querySelectorAll('script[type="application/ld+json"]')];
+  // already added, or delivered by the server (an article JSON-LD in the page's metadata)
+  if (scripts.some((script) => script.dataset.structuredData)) return null;
+  if (hasArticleSchema(scripts.map((script) => script.textContent))) return null;
   const metadata = getPageMetadata();
   const author = metadata.authorId ? await getAuthor(metadata.authorId).catch(() => null) : null;
   const canonical = document.head.querySelector('link[rel="canonical"]')?.href;

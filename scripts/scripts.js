@@ -613,9 +613,9 @@ async function loadMainSections(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  // the page's language at once (screen readers, hyphenation); the other head tags come with the
-  // SEO decorator in the lazy phase
-  document.documentElement.lang = getPageLanguage();
+  // the page's language at once (screen readers, hyphenation), unless the server delivered it
+  // (html-lang); the other head tags come with the SEO decorator in the lazy phase
+  if (!document.documentElement.getAttribute('lang')) document.documentElement.lang = getPageLanguage();
   decorateTemplateAndTheme();
   decoratePageType();
   // the parts the page hides are marked before it is shown: a hidden header keeps no space
