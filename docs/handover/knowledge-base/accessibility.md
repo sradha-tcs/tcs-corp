@@ -82,7 +82,7 @@ Fixes of the review of 22 November 2026 (KB-D-075): the TCS Header's open tablet
 - Errors are shown next to their field and linked with `aria-invalid="true"` and `aria-describedby` (removed again once the field is valid).
 - `autocomplete` is set from the field's name or type (WCAG 1.3.5 Identify Input Purpose).
 - A textarea's character counter is linked with `aria-describedby`.
-- The submit outcome is a `role="status"` message that receives focus. Integrations report their outcome through `form-variations:submit` and `detail.respondWith(promise)` (AGENTS.md "Shared events and helpers"); no submit endpoint is configured in the repository (handover F-01).
+- The submit outcome is a `role="status"` message. Submission errors receive focus; success is announced without moving focus and disappears after 10 seconds. Integrations report their outcome through `form-variations:submit` and `detail.respondWith(promise)` (AGENTS.md "Shared events and helpers"); no submit endpoint is configured in the repository (handover F-01).
 
 ## Interactive components
 

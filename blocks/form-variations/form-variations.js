@@ -240,6 +240,7 @@ function buildSelectField(fieldMap, nextId) {
   placeholderOption.value = '';
   placeholderOption.textContent = placeholderOf(label, name, isReq);
   placeholderOption.disabled = true;
+  placeholderOption.defaultSelected = true;
   placeholderOption.selected = true;
   select.append(placeholderOption);
 
@@ -710,6 +711,7 @@ export default async function decorate(block) {
   status.className = 'form-variations-status';
   status.setAttribute('role', 'status');
   status.tabIndex = -1;
+  let successTimer;
 
   form.addEventListener('change', (e) => {
     if (!e.target.matches('select')) return;
@@ -723,6 +725,7 @@ export default async function decorate(block) {
   }));
 
   const succeed = () => {
+    clearTimeout(successTimer);
     announce(true);
     form.reset();
     form.querySelectorAll('textarea').forEach((textarea) => {
@@ -730,14 +733,22 @@ export default async function decorate(block) {
     });
     updateVisibility(form, editing);
     status.textContent = t('formSuccess', 'Thank you, your details were sent.');
+    successTimer = setTimeout(() => {
+      status.textContent = '';
+      successTimer = undefined;
+    }, 10000);
   };
 
   const fail = (key, fallback) => {
+    clearTimeout(successTimer);
+    successTimer = undefined;
     announce(false, key);
     status.textContent = t(key, fallback);
   };
 
   form.addEventListener('input', (e) => {
+    clearTimeout(successTimer);
+    successTimer = undefined;
     status.textContent = '';
     if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) {
       clearError(e.target);
@@ -747,6 +758,8 @@ export default async function decorate(block) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.getAttribute('aria-busy') === 'true') return;
+    clearTimeout(successTimer);
+    successTimer = undefined;
     status.textContent = '';
     if (!validate(form)) {
       announce(false, 'validation');
@@ -778,22 +791,32 @@ export default async function decorate(block) {
     } else {
       button?.setAttribute('aria-disabled', 'true');
       form.setAttribute('aria-busy', 'true');
+      console.log('Authored formAction:', action);
       try {
-        const response = await fetch(action, {
+        const response = await fetch('https://localhost:9080/api/v1/web/app-form/api-form', {
+        // const response = await fetch('https://4293454-387dimrabbit-development.adobeioruntime.net/api/v1/web/app-form/api-form', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data }),
+          body: JSON.stringify({ endpoint: action, data }),
         });
-        if (response.ok) succeed();
-        else fail('formError', 'Your details couldn’t be sent. Please try again.');
-      } catch {
+        const apiResponse = await response.json();
+        console.log('Edge Function Response:', apiResponse);
+        if (response.ok && apiResponse.success) {
+          const responseValue = JSON.stringify(apiResponse.response);
+          alert(responseValue || 'Your details were sent successfully.');
+          succeed();
+        } else {
+          fail('formError', apiResponse.message || 'Your details couldn’t be sent. Please try again.');
+        }
+      } catch (err) {
+        console.error(err);
         fail('formError', 'Your details couldn’t be sent. Please try again.');
       } finally {
         button?.removeAttribute('aria-disabled');
         form.removeAttribute('aria-busy');
       }
     }
-    status.focus();
+    if (!successTimer) status.focus();
   });
 
   innerWrapper.append(...(header.children.length ? [header] : []), form, status);

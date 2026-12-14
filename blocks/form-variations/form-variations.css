@@ -28,7 +28,7 @@
   padding: 6.5rem var(--page-gutter) var(--space-2000);
   background-color: var(--color-bg-default);
   color: var(--form-variations-text);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Ambient glow gradient when no background image is present (decorative) */

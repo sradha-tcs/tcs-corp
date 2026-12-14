@@ -15,7 +15,7 @@ Form Variations builds an accessible, client-side validated web form from child 
 
 **Business purpose.** Authors create contact, enquiry, call-back and feedback forms without developer work, with consistent TCS styling, accessible labels and errors, and conditional content (for example a Region dropdown that reveals the matching regional contact card).
 
-**User experience.** The visitor sees an optional H2 title and description, the fields in authored order (fields whose Field Name / ID contains "name" side by side on desktop), and a grey submit button. When any field is mandatory, the block generates "*Mandatory fields" immediately above the first submit action (or at the end if there is no submit item), using placeholder `formMandatoryFields`. Do not author this note as rich text; an existing rich-text item containing only the same note is replaced by the generated note. Consent text wraps beside its checkbox. Errors are validated on submit and shown under each invalid field; a status message below the form reports the outcome.
+**User experience.** The visitor sees an optional H2 title and description, the fields in authored order (fields whose Field Name / ID contains "name" side by side on desktop), and a grey submit button. When any field is mandatory, the block generates "*Mandatory fields" immediately above the first submit action (or at the end if there is no submit item), using placeholder `formMandatoryFields`. Do not author this note as rich text; an existing rich-text item containing only the same note is replaced by the generated note. Consent text wraps beside its checkbox. Errors are validated on submit and shown under each invalid field; a status message below the form reports the outcome. The success message disappears after 10 seconds.
 
 **Templates and page types.** Any page: the block is in the Section, Columns Container and Tabs Container filters. No template adds it automatically. It can be reused through a Fragment, or shown in a pop-up through a Modal (the block library has a `block-library/modal/fragments/contact-form` page).
 
@@ -743,7 +743,7 @@ B = Status "Thank you, your details were sent."
 | A | First name / Last name / Email | Test values agreed with the receiving team | End-to-end check | Entry arrives in the receiving system |
 | B | — | — | Outcome | Success message only if the endpoint answered OK |
 
-**Author action:** publish, open the page on aem.live, submit once. **Expected result:** the form resets and the success message receives focus. **Validation:** confirm the entry in the receiving system. **Common mistake:** testing in Universal Editor, where all conditional items are visible: test on aem.page / aem.live.
+**Author action:** publish, open the page on aem.live, submit once. **Expected result:** the form resets and the success message disappears after 10 seconds. **Validation:** confirm the entry in the receiving system. **Common mistake:** testing in Universal Editor, where all conditional items are visible: test on aem.page / aem.live.
 
 ## Variations
 
@@ -844,7 +844,7 @@ Steps: add the block, fill the Content tab, add the seven items in that order, p
 - **Errors:** validated on submit; each error is a `p.form-variations-error` in the field's group, linked with `aria-describedby`, the control gets `aria-invalid="true"`; messages are text, not only colour; focus moves to the first invalid field; an error is removed as soon as the field becomes valid while typing.
 - **Required:** native `required`; the asterisk is `aria-hidden` and explained once by "* Required fields".
 - **Input purpose:** `autocomplete` from the field name or type (WCAG 1.3.5).
-- **Announcements:** `p.form-variations-status` (`role="status"`, `tabindex="-1"`) announces revealed fields ("More fields are shown below.") and the outcome, and receives focus after a submission.
+- **Announcements:** `p.form-variations-status` (`role="status"`, `tabindex="-1"`) announces the submission outcome. Submission errors receive focus; success disappears after 10 seconds without moving focus.
 - **Counter:** the visible `count/limit` is `aria-hidden`; a visually hidden text reads "{count} of {max} characters".
 - **Busy state:** while the Submit action request runs, the form has `aria-busy="true"` and the button `aria-disabled="true"`.
 - **Focus:** the site's focus ring on every control, the checkbox, Back and Send: `--focus-ring-width` (2px) in `--color-focus` with a 3px offset (`--focus-ring-offset`); `--brand-300` on the dark backgrounds. A focused input also darkens its underline.
@@ -859,7 +859,7 @@ Steps: add the block, fill the Content tab, add the seven items in that order, p
 
 | Key | Expected behavior |
 | --- | ----------------- |
-| Enter (in a text input) / Enter or Space (on Send) | Submits: validation runs, focus goes to the first invalid field or, after the outcome, to the status message |
+| Enter (in a text input) / Enter or Space (on Send) | Submits: validation runs, focus goes to the first invalid field or, on a submission error, to the status message |
 | Tab / Shift+Tab | Moves through the visible fields; hidden conditional fields are disabled and skipped |
 
 ## Data Layer and Analytics
@@ -950,10 +950,10 @@ Ids come from `createIdFactory(uniqueId('form-variations'))`: `form-variations-{
 2. `validate(form)`: errors and focus; stop when invalid.
 3. `collectData(form)`: `FormData` of the enabled controls; repeated names become arrays.
 4. A bubbling, cancelable `form-variations:submit` `CustomEvent` is dispatched on the block with `detail: { data, respondWith(promise) }`.
-5. An integration that handles it calls `preventDefault()` and may call `detail.respondWith(promise)`. The block awaits the promise: resolved (or no promise given) → reset, counters and visibility updated, `formSuccess`; rejected → `formError`, values kept.
+5. An integration that handles it calls `preventDefault()` and may call `detail.respondWith(promise)`. The block awaits the promise: resolved (or no promise given) → reset, dropdowns return to their prompts, counters and visibility updated, `formSuccess` shown for 10 seconds; rejected → `formError`, values kept.
 6. Not handled and no Submit action → `formNotConnected` ("This form isn’t connected yet: your details weren’t sent."), values kept, no request.
 7. Not handled with a Submit action → `fetch(action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data }) })` with `aria-busy` / `aria-disabled` set; `response.ok` → success, otherwise or on a network error → `formError`.
-8. The status message receives focus.
+8. A submission error receives focus; a success is announced without moving focus.
 
 ```js
 document.addEventListener('form-variations:submit', (e) => {
@@ -1030,7 +1030,7 @@ graph LR
 | FORM-VARIATIONS-QA-07 | Conditional field | Sector = Other | "Please specify your sector" appears and becomes required; status announces it |
 | FORM-VARIATIONS-QA-08 | Contact card | Region = India / Europe | Only the matching card shows; links are `mailto:` / `tel:` |
 | FORM-VARIATIONS-QA-09 | Not connected | No Submit action, no integration | Values kept, "This form isn’t connected yet: your details weren’t sent.", no request |
-| FORM-VARIATIONS-QA-10 | Endpoint success | Submit action returning 2xx | One POST with `{ data }`, form reset, success message focused |
+| FORM-VARIATIONS-QA-10 | Endpoint success | Submit action returning success | Form reset, success message announced and cleared after 10 seconds |
 | FORM-VARIATIONS-QA-11 | Endpoint failure | Submit action returning an error | "Your details couldn’t be sent. Please try again.", values kept |
 | FORM-VARIATIONS-QA-12 | Double submit | Two quick Sends with a slow endpoint | One request |
 | FORM-VARIATIONS-QA-13 | Integration | Listener with `preventDefault()` and a rejected `respondWith` | No POST, error message |
