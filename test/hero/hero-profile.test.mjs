@@ -31,8 +31,8 @@ describe('Hero Profile Hero fields', () => {
     });
   });
 
-  it('makes the Name a heading: a hidden Name heading level, h1 for new Heroes', () => {
-    assert.deepEqual(field('content_nameType').condition, { '===': [true, false] });
+  it('makes the Name a heading: Name heading level shown in Profile Hero (KB-D-120), h1 for new Heroes', () => {
+    assert.deepEqual(field('content_nameType').condition, only);
     assert.equal(field('content_nameType').value, 'h1');
     const { template } = json.definitions.find(({ id }) => id === 'hero').plugins.xwalk.page;
     assert.equal(template.content_nameType, 'h1');
