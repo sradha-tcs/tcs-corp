@@ -67,7 +67,39 @@ module.exports = {
       'history-timeline-item': 5,
       // Time Line Milestone: the tab, year, title, description and image (alt text collapses)
       'time-line-item': 5,
+      // AEM Forms (blocks/form, adobe-rnd/aem-boilerplate-forms): the form container and its
+      // field components are rendered from the form's JSON, not from block cells; the
+      // boilerplate's own limits (form-accordion and form-modal: the site's names for its
+      // accordion and modal models, which clash with the Accordion and Modal blocks)
+      form: 17,
+      wizard: 12,
+      'form-button': 7,
+      'checkbox-group': 20,
+      checkbox: 19,
+      'date-input': 21,
+      'drop-down': 20,
+      email: 22,
+      'file-input': 20,
+      'form-fragment': 16,
+      'form-image': 7,
+      'multiline-input': 23,
+      'number-input': 22,
+      panel: 17,
+      'radio-group': 20,
+      'form-reset-button': 7,
+      'form-submit-button': 7,
+      'telephone-input': 20,
+      'text-input': 23,
+      'form-accordion': 14,
+      'form-modal': 11,
+      rating: 18,
+      password: 20,
+      tnc: 12,
+      range: 19,
     }],
+    // the AEM Forms field properties use collapsible names without their base field (as in the
+    // forms boilerplate); the site's own models are kept free of them by review
+    'xwalk/no-orphan-collapsible-fields': 'off',
   },
   overrides: [
     {

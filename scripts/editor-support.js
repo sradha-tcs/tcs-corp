@@ -61,6 +61,8 @@ async function applyChanges(event) {
     if (block) {
       const blockResource = block.getAttribute('data-aue-resource');
       const newBlock = parsedUpdate.querySelector(`[data-aue-resource="${blockResource}"]`);
+      // an AEM form (blocks/form) is updated by its own editor support (form-editor-support.js)
+      if (block.dataset.aueModel === 'form') return true;
       if (newBlock) {
         newBlock.style.display = 'none';
         // the block is replaced: its ids go first, so the new one gets them (not "-2")
@@ -126,6 +128,8 @@ function attachEventListeners(main) {
     const applied = await promiseChanges$;
     if (!applied) window.location.reload();
   }));
+  // AEM forms (blocks/form, AEM Forms for Edge Delivery): their fields are edited in place
+  import('./form-editor-support.js').then((module) => module.attachEventListners(main));
 }
 
 attachEventListeners(document.querySelector('main'));

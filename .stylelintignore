@@ -1,0 +1,3 @@
+# AEM Forms block (adobe-rnd/aem-boilerplate-forms, vendored as is): the site's TCS theme is linted
+blocks/form/**/*.css
+!blocks/form/themes/tcs/tcs.css

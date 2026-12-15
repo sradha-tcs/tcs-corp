@@ -1,0 +1,290 @@
+/*
+ * TCS form theme (site addition, Form Theme "TCS (site design)", the default): the AEM Forms block
+ * in the Form Variations design (Figma Form 7809-30126 / 11976-12374 / 11976-14632): underlined
+ * fields 88px high with 12px inside, 20px between two columns, rows 24px apart (12px from 1024px),
+ * captions in the Label type, errors in the error tokens, the 13px consent box, pill buttons. Site
+ * tokens only (styles/styles.css); every rule is scoped to .form.theme-tcs.
+ */
+
+/* the form's tokens (the forms block's --form-* variables, blocks/form/form.css) */
+.form.theme-tcs {
+  --form-background-color: transparent;
+  --form-label-color: var(--color-text-default);
+  --form-paragraph-color: var(--color-text-default);
+  --form-paragraph-font-size: var(--body-font-size-m);
+  --form-label-font-size: var(--label-font-size);
+  --form-fieldset-legend-color: var(--color-text-default);
+  --form-input-background-color: transparent;
+  --form-input-border-color: var(--color-border-neutral-secondary); /* #767676, 4.5:1 */
+  --form-input-font-size: var(--body-font-size-m);
+  --form-input-disable-color: var(--color-bg-secondary);
+  --form-invalid-border-color: var(--color-border-error);
+  --form-error-color: var(--color-text-error);
+  --form-button-color: var(--color-text-secondary);
+  --form-button-background-color: var(--color-bg-tertiary);
+  --form-button-background-hover-color: var(--color-bg-brand);
+  --form-field-gap: 0;
+  --tcs-form-row-gap: var(--space-600);
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 52.875rem; /* design: the 846px form */
+  margin-inline: auto;
+  color: var(--color-text-default);
+  font-family: var(--body-font-family);
+  background-color: transparent;
+}
+
+@media (width >= 1024px) {
+  .form.theme-tcs {
+    --tcs-form-row-gap: var(--space-300);
+  }
+}
+
+/* no card around the form (the forms block's white, shaded wrapper): the form lies on the
+   section, as Form Variations did */
+main div.form-wrapper:has(> .form.theme-tcs) {
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* the grid: rows 24px apart (desktop 12px), two columns 20px apart */
+main .form.theme-tcs form {
+  gap: var(--tcs-form-row-gap) 1.25rem;
+}
+
+/* a field: 12px inside (Figma Form Fill), no box of its own */
+main .form.theme-tcs form .field-wrapper {
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--space-300);
+  color: var(--color-text-default);
+}
+
+/* the caption above the field: the Label type, as the Form Variations date caption */
+main .form.theme-tcs form .field-wrapper > label,
+main .form.theme-tcs form fieldset > legend {
+  display: block;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--label-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--label-line-height);
+  letter-spacing: calc(0.08 * var(--label-font-size));
+  text-transform: uppercase;
+}
+
+/* the required marker in the text colour (design: First name*) */
+main .form.theme-tcs [data-required='true'] > label::after,
+main .form.theme-tcs label.required::after {
+  color: inherit;
+  padding-inline-start: 0;
+}
+
+/* underlined fields: no box, the line darkens while the field is in use */
+main .form.theme-tcs :is(input, select, textarea):not([type='checkbox'], [type='radio'], [type='file']) {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 3rem;
+  margin: 0;
+  border: 0;
+  border-bottom: var(--border-width-100) solid var(--form-input-border-color);
+  border-radius: 0;
+  padding: var(--space-300) 0;
+  background-color: transparent;
+  color: var(--color-text-default);
+  font-family: inherit;
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+  letter-spacing: calc(0.01 * var(--body-font-size-m));
+  transition: border-color 0.2s ease;
+}
+
+main .form.theme-tcs :is(input, select, textarea)::placeholder {
+  color: var(--color-text-neutral-tertiary);
+  opacity: 1;
+}
+
+main .form.theme-tcs :is(input, select, textarea):not([type='checkbox'], [type='radio']):hover {
+  border-color: var(--form-input-border-color);
+}
+
+main .form.theme-tcs :is(input, select, textarea):not([type='checkbox'], [type='radio']):focus {
+  border-bottom-color: var(--color-text-default);
+  outline: none;
+}
+
+main .form.theme-tcs textarea {
+  min-height: 3rem;
+  resize: vertical;
+}
+
+/* the dropdown: the Form Variations chevron at the end of the line */
+main .form.theme-tcs select {
+  appearance: none;
+  padding-inline-end: var(--space-800);
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23767676' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 1rem;
+  cursor: pointer;
+}
+
+/* errors: the error tokens (#a32121, 7.5:1 on white), the line red */
+main .form.theme-tcs form .field-invalid :is(input, select, textarea):not([type='checkbox'], [type='radio']) {
+  border-bottom-color: var(--color-border-error);
+}
+
+main .form.theme-tcs form .field-wrapper .field-description {
+  margin: var(--space-100) 0 0;
+  color: var(--color-text-neutral-tertiary);
+  font-size: var(--label-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--label-line-height);
+}
+
+/* the consent's error on its own line, below the text (as Form Variations) */
+main .form.theme-tcs form :is(.checkbox-wrapper, .radio-wrapper) > .field-description {
+  flex-basis: 100%;
+  margin-inline-start: calc(0.8125rem + var(--space-300));
+}
+
+main .form.theme-tcs form .field-invalid .field-description {
+  color: var(--color-text-error);
+}
+
+/* the consent: a 13px box 12px before the 14 / 20px text (0.6px) */
+main .form.theme-tcs form .checkbox-wrapper,
+main .form.theme-tcs form .radio-wrapper {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: var(--space-300);
+}
+
+main .form.theme-tcs form :is(.checkbox-wrapper, .radio-wrapper) > input {
+  flex: none;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  margin: var(--space-100) 0 0;
+  accent-color: var(--color-bg-brand);
+  cursor: pointer;
+}
+
+main .form.theme-tcs form :is(.checkbox-wrapper, .radio-wrapper) > label {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-m);
+  line-height: 1.25rem;
+  letter-spacing: 0.0375rem; /* design: 0.6px */
+  text-transform: none;
+  cursor: pointer;
+}
+
+main .form.theme-tcs form :is(.checkbox-wrapper, .radio-wrapper) > input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* text (the privacy notice): 14 / 20px, links semibold and underlined */
+main .form.theme-tcs form p {
+  margin: 0;
+  padding-inline: var(--space-300);
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-m);
+  line-height: 1.25rem;
+  letter-spacing: 0.0375rem;
+}
+
+main .form.theme-tcs form p a {
+  color: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+}
+
+/* panels and repeatable panels: the Form Variations section heading */
+main .form.theme-tcs form fieldset.panel-wrapper > legend {
+  padding-inline: var(--space-300);
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: calc(0.1 * var(--body-font-size-m));
+}
+
+/* buttons: the Figma pill (50px, hug width), grey until hovered or focused, then the brand blue */
+main .form.theme-tcs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-200);
+  width: auto;
+  min-height: 3.125rem;
+  border: var(--border-width-100) solid transparent;
+  border-radius: var(--radius-full);
+  padding: var(--space-300) var(--space-400) var(--space-300) var(--space-600);
+  background: var(--form-button-background-color);
+  color: var(--form-button-color);
+  font-family: inherit;
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+main .form.theme-tcs button:is(:hover, :focus-visible) {
+  background: var(--form-button-background-hover-color);
+  color: var(--color-text-on-brand);
+}
+
+main .form.theme-tcs button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+main .form.theme-tcs button:disabled {
+  background: var(--form-input-disable-color);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* the submit button's trailing arrow (Figma Button, 16px) */
+main .form.theme-tcs .submit-wrapper button::after {
+  width: 1rem;
+  height: 1rem;
+  background-color: currentcolor;
+  content: '';
+  mask: url('../../../../icons/arrow-right.svg') center / contain no-repeat;
+}
+
+main .form.theme-tcs .submit-wrapper {
+  width: auto;
+  margin-top: var(--space-1000);
+}
+
+/* the outcome after sending: the site's success and error colours */
+main .form.theme-tcs .form-message {
+  border-radius: var(--radius-200, 0.5rem);
+  padding: var(--space-400);
+  font-size: var(--body-font-size-m);
+}
+
+main .form.theme-tcs .form-message.success-message {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-default);
+}
+
+main .form.theme-tcs .form-message.error-message {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .form.theme-tcs :is(input, select, textarea, button) {
+    transition: none;
+  }
+}

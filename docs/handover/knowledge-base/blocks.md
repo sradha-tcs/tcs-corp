@@ -27,7 +27,7 @@ The type and category of each block are kept by hand in `tools/docs/blocks.json`
 | Type | Meaning | Blocks |
 | --- | --- | --- |
 | Independent | A block on its own, no child items | Button, Columns, Embed, Interactive Dashboard, Modal, Quote, Separator, Header, Video |
-| Container | A block with child items added with Add | Accordion, Anchor List, Cards, Conversation Canvas, Filter List, Form Variations, Hero, List, Page Header, Table, Table List, Teaser, Testimonial |
+| Container | A block with child items added with Add | Accordion, Anchor List, Cards, Conversation Canvas, Filter List, Form (AEM Forms), Form Variations (no longer offered), Hero, List, Page Header, Table, Table List, Teaser, Testimonial |
 | Container (section) | A section that `scripts/scripts.js` wraps in a synthetic block | Columns Container, Gen Carousel, Tabs (Tabs Container; the folder also holds the Tabs block) |
 | Child item | Only inside its parent | Column Break, Tab |
 | Structural | Site chrome or page structure | Footer, Fragment, Header |
@@ -37,7 +37,7 @@ The type and category of each block are kept by hand in `tools/docs/blocks.json`
 | Content | Button, Hero, Page Header, Quote, Table, Teaser, Testimonial |
 | Navigation | Anchor List, Footer, Header |
 | Listing | Cards, Filter List, List, Table List |
-| Interactive | Accordion, Conversation Canvas, Form Variations, Modal |
+| Interactive | Accordion, Conversation Canvas, Form (AEM Forms), Form Variations (no longer offered), Modal |
 | Media | Embed, Video |
 | Structural | Separator |
 | Container (section) | Columns Container, Gen Carousel, Tabs |
@@ -69,7 +69,8 @@ One line per block folder; the field tables, variations and guidance are in each
 | [Embed](../../../blocks/embed/README.md) (`embed`) | Independent | Active | Third-party embeds (YouTube, Vimeo, X, other URLs) behind a privacy-friendly facade |
 | [Filter List](../../../blocks/filter-list/README.md) (`filter-list`) | Container | Active | Filterable listing of the locale's pages from the query index |
 | [Footer](../../../blocks/footer/README.md) (`footer`) | Structural | Active | Site footer bar on the footer reference page |
-| [Form Variations](../../../blocks/form-variations/README.md) (`form-variations`) | Container | Active | Forms (contact, download, subscribe) built from field items |
+| [Form](../../../blocks/form/README.md) (`form`) | Container | Active (Proposed, KB-D-119) | AEM Forms for Edge Delivery Services (Adaptive Form in Universal Editor) in the TCS theme; Submit URL posts `{ formTitle, data }` |
+| [Form Variations](../../../blocks/form-variations/README.md) (`form-variations`) | Container | Deprecated (no longer offered, KB-D-119) | Forms (contact, download, subscribe) built from field items; kept for the pages authored with it |
 | [Fragment](../../../blocks/fragment/README.md) (`fragment`) | Structural | Active | Includes the sections of another page |
 | [Gen Carousel](../../../blocks/gen-carousel/README.md) (`gen-carousel`) | Container (section) | Active | A section whose Heroes or Teasers rotate as slides |
 | [Hero](../../../blocks/hero/README.md) (`hero`) | Container | Active | Full-width banner with image or Lottie, title, description and CTAs |
@@ -97,7 +98,7 @@ The allowed children come from the filters in [component-filters.json](../../../
 | Level | Filter | Allowed components |
 | --- | --- | --- |
 | Page (`main`) | `main` | Section, Gen Carousel, Tabs Container, Columns Container |
-| Section | `section` | Text, Text Block, Image, Image Block, Button (`button-block`), Title, Title Block, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs block, Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards, Fragment, Footer, Header |
+| Section | `section` | Text, Text Block, Image, Image Block, Button (`button-block`), Title, Title Block, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs block, Table, Table List, List, Separator, Embed, Video, Modal, Form (Adaptive Form), Filter List, Conversation Canvas, Cards, Fragment, Footer, Header |
 | Columns Container | `columns-container` | Column Break and the section components except Page Header, Footer and Header |
 | Tabs Container | `tabs` | Tab, Column Break and the Columns Container components except Conversation Canvas (re-audit R-C-4: a Canvas in a hidden tab took over the floating Canvas) |
 | Gen Carousel | `gen-carousel` | Hero, Teaser |
@@ -110,7 +111,8 @@ The allowed children come from the filters in [component-filters.json](../../../
 | Conversation Canvas | Conversation Canvas Button (`conversation-canvas-button`) |
 | Filter List | Filter Tag, Filter Category, Filter Page (`filter-list-tag`, `filter-list-category`, `filter-list-page`) |
 | Footer | Footer Link (`footer-link`) |
-| Form Variations | `field-text`, `field-select`, `field-combined`, `field-textarea`, `field-calendar`, `field-checkbox`, `field-richtext`, `field-repeater` (its fields follow it), `contact-card`, `field-cta`, `field-submit` |
+| Form (Adaptive Form) | the AEM Forms field components (filter `form`: text input, email, telephone, number, date, drop-down, check box, check box group, radio group, file, text, image, panel, accordion, wizard, modal, terms and conditions, rating, range, password, buttons) |
+| Form Variations (no longer offered) | `field-text`, `field-select`, `field-combined`, `field-textarea`, `field-calendar`, `field-checkbox`, `field-richtext`, `field-repeater` (its fields follow it), `contact-card`, `field-cta`, `field-submit` |
 | Hero | CTA (`hero-cta`) |
 | List | List Item (`list-item`) |
 | Page Header | CTA (`page-header-cta`) |

@@ -1,5 +1,7 @@
 # Form Variations
 
+
+> **No longer offered (KB-D-119, Proposed, 15 December 2026):** new forms are AEM Forms (the [Form block](../form/README.md), Adaptive Form in Universal Editor, in the same design). This block stays for the pages authored with it until they are re-authored, then it is removed.
 Form Variations builds an accessible, client-side validated web form from child field items authored in Universal Editor: text inputs (Text, Email, Tel), dropdowns, a textarea with a character counter, a consent checkbox, contact cards and submit buttons. Fields, contact cards and buttons can depend on a dropdown value ("Show only if dropdown value equals"), so one form can route visitors, for example by region, to the right contact. A valid submission goes to a page integration (the `form-variations:submit` event) or is POSTed as JSON to the authored Submit action; without either, the visitor is told the form isn't connected and nothing is claimed as sent.
 
 | Attribute | Value |
@@ -1289,3 +1291,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `harsha` | Figma tablet (Form 11976-12374) and mobile (11976-14632): sides 40 / 20px, Back 37px from the top, heading 190 / 162px below the top, rows and the consent, rich text and heading gaps 24px, 58 / 51px before Send, 185 / 87px below it; the title 32px on tablet; the description 14 / 20, 16 / 22, 20 / 28px; the rich text 14 / 20px, 0.6px; the counter 10 / 12px on the left; draft `drafts/form-variations-request.html` | Figma Form 7809-30126 / 11976-12374 / 11976-14632, user request; KB-D-118 (Proposed) | 9 December 2026 |
 | Branch `harsha` | The submission carries the form's title: the Submit action receives `{ formTitle, data }` and integrations `detail.formTitle` (the Form Title / Heading as text), so the receiver can tell which form was sent | User request (internship form on a test endpoint) | 9 December 2026 |
 | Branch `harsha` | Authoring hints: Options, Dropdown Options, Emails and Phones labelled "(comma separated)" with a description and an example in the dialog (values are split at commas) | User request (Dropdown / Select Field dialog) | 9 December 2026 |
+| Branch `feature/html-to-eds-forms` | No longer offered in Sections, Columns Container and Tabs: replaced by AEM Forms (`blocks/form`, KB-D-119, Proposed); kept for the pages authored with it | User request | 15 December 2026 |

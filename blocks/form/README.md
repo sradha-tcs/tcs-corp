@@ -1,0 +1,235 @@
+# Form (AEM Forms)
+
+Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor: an **Adaptive Form** container holding field components (text, email, telephone, number, date, dropdown, checkbox, radio group, file, panels, repeatable panels and buttons) with rules and validation, in the site's form design (theme **TCS**). It replaces the custom HTML forms of the Form Variations block (KB-D-119, Proposed).
+
+| Attribute | Value |
+| --------- | ----- |
+| Technical name | `form` (model `form`, definition "Adaptive Form", resource type `fd/franklin/components/form/v1/form`) |
+| Display name | Adaptive Form |
+| Block type | AEM Forms container: the form is published as its own JSON (fields, rules, properties) and rendered by `form.js`; not a block table |
+| Status | Active (Proposed, KB-D-119); replaces Form Variations (no longer offered) |
+| Parent / children | Parents: Section, Columns Container, Tabs Container (filters `section`, `columns-container`, `tabs`). Children: the AEM Forms field components (filter `form`) |
+| Source | Vendored from `adobe-rnd/aem-boilerplate-forms` (commit `172a99f`, 15 December 2026), with the site additions listed under For Developers |
+| Owner / version / date | Not recorded / Not recorded / 15 December 2026 |
+
+## Overview
+
+- **Business purpose:** contact, enquiry, request-for-services and application forms (e.g. an internship form) authored in Universal Editor with AEM Forms' components, rules and validation, without developer work per form.
+- **User experience:** the fields in authored order with captions, mandatory markers and errors under each field; the submit button sends the form; a message above the form reports the outcome (or the form opens its Redirect URL).
+- **Templates / page types:** any page; no template adds it.
+- **Data source:** authored content only: the form's definition (its fields, rules and properties) from AEM; UI messages of the forms block.
+- **Related blocks:** Form Variations (`blocks/form-variations`), the custom HTML forms it replaces (kept for the pages authored with it until they are re-authored).
+- **When to use:** every new form.
+- **When not to use:** content without input (Teaser, Cards); search or questions (Conversation Canvas).
+
+## Visual Reference
+
+<!-- BEGIN GENERATED: screenshots (npm run build:docs) -->
+
+No handover screenshot of this block was identified.
+
+Universal Editor dialogs (no screenshot exists yet; to be captured on AEM author):
+
+```text
+[Screenshot Placeholder]
+
+File name:
+form-dialog-fields-desktop.png
+
+Purpose:
+The dialog of the Adaptive Form properties in Universal Editor, with the fields of the table "Fields — Adaptive Form" in Authorable Fields below.
+
+Annotations:
+A = Submit URL
+B = Form Specific Custom Functions Path
+C = Theme
+D = Form Specific styles path
+E = Theme name
+```
+
+<!-- END GENERATED: screenshots -->
+
+## For Content Authors
+
+1. **Add the form.** In Universal Editor select a Section (or a Columns Container column, or a Tabs Container) and choose Add › **Adaptive Form**.
+2. **Set its properties.** Select the form: **Submit URL** (where the data is sent, ask the development team), **Theme** (TCS, the site design, by default).
+3. **Add the fields.** With the form selected use Add and pick the components in the order visitors fill them in (Text Input, Email Input, Telephone Input, Date Input, Drop-down, Check Box, Panel, Submit Button, ...). Set each field's **Name** (the data key, e.g. `firstName`, the same in every language), **Title** (the caption), **Required** and its validation.
+4. **Add the title and description** above the form as the section's Title and Text.
+5. **Preview and publish**, then test the published page: an empty submit shows the errors; a complete form is sent and shows the thank-you message.
+
+## Authorable Fields
+
+<!-- BEGIN GENERATED: fields (npm run build:docs) -->
+
+### Adaptive Form (`form`)
+
+Model `form`.
+
+Stored on a new component (definition template): `fieldType` = `"form"`, `fd:version` = `"2.1"`.
+
+#### Fields — Adaptive Form
+
+| Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
+| ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Submit URL | `submitUrl` | text | No | — | — | Where the form data is sent: a POST of JSON { formTitle, data } (e.g. your endpoint). Empty: the form's AEM submit action. | — |
+| Form Specific Custom Functions Path | `customFunctionsPath` | text | No | — | — | — | — |
+| Theme | `theme` | select | No | `tcs` | TCS (site design) (`tcs`), Default (""), Dark (`dark`), Custom path… (`custom`) | TCS: the site's form design (blocks/form/themes/tcs). Or a theme from blocks/form/themes, or 'Custom path' to load your own stylesheet. | — |
+| Form Specific styles path | `style` | text | No | — | — | Shown when `theme` is `custom` or (`theme` is off or empty and `style` is set). | — |
+| Theme name | `themeName` | text | No | — | — | Optional. Adds the class theme-{name} to the form so your stylesheet can be scoped to .form.theme-{name}. Use lowercase letters, numbers and hyphens. Shown when `theme` is `custom`. | — |
+
+<!-- END GENERATED: fields -->
+
+## Screenshot-Based Authoring Steps
+
+No screenshots were captured yet: Blocked: screenshots of the Adaptive Form in Universal Editor on the AEM author.
+
+## Variations
+
+### Theme TCS (default)
+
+Purpose: the site's form design (Figma Form 7809-30126 / 11976-12374 / 11976-14632, as Form Variations): fields without a box, a `#767676` line under each (darker while in use, red when wrong), 12px inside each field, rows 24px apart (12px from 1024px), two columns 20px apart, captions in the Label type (12px upper case), the 13px consent box with its 14 / 20px text, the pill buttons (grey, the brand blue on hover and focus) with the submit arrow, the 846px form centred. Stylesheet `themes/tcs/tcs.css` (`.form.theme-tcs`, site tokens).
+
+### Default, Dark and Custom path
+
+The forms boilerplate's own looks (`form.css`, `themes/dark/dark.css`) or an authored stylesheet path; not the site design.
+
+## Complete Authoring Example
+
+Scenario: the "Request for services" form (Figma Form 7809-30126).
+
+| Field | Component | Name | Settings |
+| ----- | --------- | ---- | -------- |
+| First name / Last name | Text Input (two, half width) | `firstName`, `lastName` | Required |
+| Email / Organization | Email Input, Text Input | `email`, `organization` | Required |
+| Region / Industry | Drop-down | `region`, `industry` | Required, options |
+| How can we help you? | Text Area (multiline) | `message` | Required, maximum 1500 characters |
+| Consent | Check Box | `consent` | Required |
+| Privacy notice | Text | | Link to the TCS Privacy Notice |
+| Send | Submit Button | | |
+
+Form properties: Submit URL (the endpoint), Theme TCS.
+
+## Content and Asset Guidelines
+
+- Field Names: letters and digits, camelCase, unique in the form and the same in every language (the receiver reads them).
+- Titles visible on every field; required fields marked with Required (the asterisk is added).
+- Consent and privacy texts approved for each language.
+
+## Accessibility
+
+- Every field has its caption (label) and its error linked to it by the forms runtime; a wrong field gets the focus on submit.
+- The TCS theme keeps the line contrast at 4.5:1 (`#767676`), the error text at 7.5:1 (`#a32121`), a keyboard focus ring on the checkbox and the buttons; for reduced motion there are no transitions.
+- WCAG 2.2 AA review of the AEM Forms components: Not recorded.
+
+## Data Layer and Analytics
+
+A form sent to its Submit URL announces its outcome with a bubbling `form:result` event (`detail.ok`, `detail.reason`), which the data layer records as `cmp:formSuccess` / `cmp:formError` (`decorators/data-layer-decorator.js`), as Form Variations did. Field values are never in the data layer.
+
+## Personalization
+
+None; the authored form renders.
+
+## Responsive Behavior
+
+The forms block's 12-column grid (field widths from the components' layout); the TCS theme: rows 24px apart below 1024px, 12px from 1024px; the form at most 846px wide, centred.
+
+## For Developers
+
+- **Vendored code:** `blocks/form` (form.js, components, models, rules, runtime) and `scripts/form-editor-support.js` / `.css` come from `adobe-rnd/aem-boilerplate-forms` (commit `172a99f`); they are excluded from the repository's lint (`.eslintignore`, `.stylelintignore`) and are updated from the boilerplate, not edited by hand, except for the site changes below.
+- **Site changes:** `tcs-submit.js` (Submit URL: JSON `{ formTitle, data }` POST, `form:result`), its call in `form.js` `decorate`; the **Submit URL** field and the **TCS** theme option (default) in `_form.json`; `themes/tcs/tcs.css`; the form accordion and modal models named `form-accordion` / `form-modal` (`components/*/_*.json`, `SITE_MODEL_IDS` in `scripts/form-editor-support.js`) because `accordion` and `modal` are the site's own blocks; `scripts/editor-support.js` leaves form updates to the forms editor support.
+- **Model limits:** the forms components' cell limits in `.eslintrc.js` (the boilerplate's), `xwalk/no-orphan-collapsible-fields` off (the forms properties need it, as in the boilerplate).
+- **AEM author:** needs the AEM Forms add-on (`fd/franklin/components/form/v1/form`, `core/fd/components/form/*`; present on the author, checked 15 December 2026).
+
+<!-- BEGIN GENERATED: files (npm run build:docs) -->
+
+```text
+blocks/form/
+├── README.md
+├── _form.json
+├── components
+├── constant.js
+├── form.css
+├── form.js
+├── functions.js
+├── integrations
+├── mappings.js
+├── models
+├── rules
+├── rules-doc
+├── submit.js
+├── tcs-submit.js
+├── themes
+├── transform.js
+└── util.js
+```
+
+| Decorator/Utility | Purpose | Execution or dependency point |
+| ----------------- | ------- | ----------------------------- |
+| [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `form.js`: { createOptimizedPicture, loadCSS } |
+| [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `mappings.js`: { loadCSS } |
+| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `tcs-submit.js`: { isSafeUrl } |
+
+<!-- END GENERATED: files -->
+
+## Extending the Block
+
+Custom field components with the boilerplate's scaffolder in its own repository (`npm run create:custom-component`), then copied here; custom rule functions in `functions.js` or a form's Custom Functions Path.
+
+## For Site Administrators
+
+- The AEM Forms add-on must stay enabled on the author.
+- Placeholders: none of the site's; the forms block's messages are its own (English): Not recorded for translation.
+
+## For Architects
+
+KB-D-119 (Proposed): AEM Forms replaces the custom Form Variations block; a vendored runtime (the AEM Forms rules engine, about 1 MB, loaded only on pages with a form) is an exception to "no new runtime dependencies"; submissions go to the form's Submit URL from the browser (no AEM publish host in code).
+
+## For QA and Support Teams
+
+| ID | Scenario | Steps | Expected |
+| -- | -------- | ----- | -------- |
+| FORM-QA-01 | Required fields | Submit an empty form | Errors under the required fields, the first one focused, nothing sent |
+| FORM-QA-02 | Submit URL | Fill the form, submit (Submit URL set) | One POST of JSON `{ formTitle, data }` to the Submit URL; the thank-you message; `cmp:formSuccess` in the data layer |
+| FORM-QA-03 | Failure | Submit URL answering an error | The error message, values kept, `cmp:formError` |
+| FORM-QA-04 | TCS theme | 402 / 768 / 1440px | Underlined fields, captions, rows 24 / 24 / 12px apart, pill buttons, the form at most 846px wide |
+| FORM-QA-05 | Universal Editor | Add an Adaptive Form, its fields, edit them | Fields added, edited and moved in place; the site's Accordion and Modal blocks keep their own dialogs |
+
+## Troubleshooting
+
+| Symptom | Cause | Check | Fix |
+| ------- | ----- | ----- | --- |
+| Adaptive Form missing in Add | The AEM Forms add-on is off, or the section filter lacks `form` | The author's components | Enable the add-on; `npm run build:json` |
+| Nothing sent on submit | No Submit URL and no AEM submit action | The form's properties | Set the Submit URL |
+| The default look instead of the TCS design | Theme other than TCS (forms created before the TCS default) | The form's Theme | Set Theme TCS |
+
+## Performance Considerations
+
+The forms block and its rules engine load only on pages with a form (the block is loaded with the section that holds it); the rules engine runs in a worker. PageSpeed score of a form page: Not recorded.
+
+## Security and Privacy
+
+The Submit URL must be a site path or an https endpoint (others are ignored); the data is sent from the visitor's browser to it; no field values in the data layer or the console.
+
+## Known Limitations
+
+- The Form Variations features without an AEM Forms equivalent in this pass: the Back button, contact cards per region, the date range rule (Start / End date) and the saved-entry cards of the Repeatable Section; rebuilt with the components, rules or custom functions when the forms are re-authored: Blocked: re-authoring of the forms.
+- The forms block's UI messages are English only (Not recorded for translation).
+
+## Related Documentation
+
+- [AEM Forms for Edge Delivery Services in Universal Editor](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/edge-delivery/wysiwyg-authoring/authoring) and `adobe-rnd/aem-boilerplate-forms`.
+- [Form Variations](../form-variations/README.md) (replaced).
+
+<!-- BEGIN GENERATED: usage (npm run build:docs) -->
+
+No block library or curated design page using this block was recorded in the library snapshot.
+
+Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/README.md) ([block governance](../../docs/handover/knowledge-base/blocks.md)).
+
+<!-- END GENERATED: usage -->
+
+## Change History
+
+| Version | Change | Source | Date |
+| ------- | ------ | ------ | ---- |
+| Branch `feature/html-to-eds-forms` | AEM Forms block added from `adobe-rnd/aem-boilerplate-forms` (`172a99f`) with the TCS theme (Form Variations design), the Submit URL (`{ formTitle, data }`), the form accordion / modal models renamed; offered in Sections, Columns Container and Tabs instead of Form Variations | User request; KB-D-119 (Proposed) | 15 December 2026 |
