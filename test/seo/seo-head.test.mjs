@@ -122,6 +122,13 @@ describe('hasArticleSchema', () => {
     assert.ok(hasArticleSchema(['{"@graph":[{"@type":"WebSite"},{"@type":["Article"]}]}']));
   });
 
+  it('finds article types written as schema.org URLs or with the schema: prefix', () => {
+    assert.ok(hasArticleSchema(['{"@type":"https://schema.org/NewsArticle"}']));
+    assert.ok(hasArticleSchema(['{"@type":"http://schema.org/Article"}']));
+    assert.ok(hasArticleSchema(['{"@graph":[{"@type":["schema:BlogPosting"]}]}']));
+    assert.ok(!hasArticleSchema(['{"@type":"https://schema.org/Organization"}', '{"@type":42}']));
+  });
+
   it('ignores other types and invalid JSON', () => {
     assert.ok(!hasArticleSchema(['{"@type":"Organization"}', 'not json', '']));
     assert.ok(!hasArticleSchema([]));

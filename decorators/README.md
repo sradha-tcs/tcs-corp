@@ -35,7 +35,7 @@ checks) live in [`../utils`](../utils/README.md).
 | `a11y-decorator.js` | `hideVisually`, `createHiddenText` (with `.visually-hidden` in `styles/styles.css`); `addSkipLink` (the "Skip to main content" link, WCAG 2.4.1) | teaser, image-collage, testimonial, conversation-canvas, link decorator |
 | `block-options-decorator.js` | `applyBlockOptions` (the Additional tab of every block dialog: an `anchor-…` class becomes the block's id, unique on the page; Hide block, padding and margin are classes styled in `styles/styles.css`) | `scripts.js` (`decorateMain`), `editor-support.js` |
 | `data-layer-decorator.js` | `trackPage`, `trackBlocks`, `trackInteractions`, `componentIdOf` (Adobe Client Data Layer for every block, Core Components schema, read by Adobe Tags / Web SDK; see "Data layer" below); `getComponentContext`; events page:view, cmp:formStart / formSuccess / formError (form:result), cmp:mediaProgress, app:error (KB-D-074) | `scripts.js`, list, modal |
-| `structured-data-decorator.js` | default `addArticleStructuredData` (the browser fallback for the page's schema.org JSON-LD in the head, from its metadata; none when the server delivered an article JSON-LD, the `json-ld` metadata name, `hasArticleSchema`) | article, blog and press-release templates |
+| `structured-data-decorator.js` | default `addArticleStructuredData` (the browser fallback for the page's schema.org JSON-LD in the head, from its metadata; none when the server delivered an article JSON-LD, the `json-ld` metadata name, `hasArticleSchema`; checked again after the author loads) | article, blog and press-release templates |
 
 ## Data layer
 

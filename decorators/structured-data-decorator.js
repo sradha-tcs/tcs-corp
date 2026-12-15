@@ -10,17 +10,27 @@ import { getPageMetadata } from '../utils/metadata.js';
 import { articleSchema, hasArticleSchema } from '../utils/structured-data.js';
 
 /**
+ * Whether the head already has an article JSON-LD: this decorator's own, or one the server
+ * delivered (an article JSON-LD in the page's metadata).
+ * @returns {boolean}
+ */
+function hasArticleInHead() {
+  const scripts = [...document.head.querySelectorAll('script[type="application/ld+json"]')];
+  return scripts.some((script) => script.dataset.structuredData)
+    || hasArticleSchema(scripts.map((script) => script.textContent));
+}
+
+/**
  * Adds an article JSON-LD to the head.
  * @param {string} type schema.org type: Article, BlogPosting or NewsArticle
  * @returns {Promise<HTMLScriptElement|null>}
  */
 export default async function addArticleStructuredData(type) {
-  const scripts = [...document.head.querySelectorAll('script[type="application/ld+json"]')];
-  // already added, or delivered by the server (an article JSON-LD in the page's metadata)
-  if (scripts.some((script) => script.dataset.structuredData)) return null;
-  if (hasArticleSchema(scripts.map((script) => script.textContent))) return null;
+  if (hasArticleInHead()) return null;
   const metadata = getPageMetadata();
   const author = metadata.authorId ? await getAuthor(metadata.authorId).catch(() => null) : null;
+  // checked again: an article JSON-LD may have been added while the author was loading
+  if (hasArticleInHead()) return null;
   const canonical = document.head.querySelector('link[rel="canonical"]')?.href;
   const schema = articleSchema({
     type,

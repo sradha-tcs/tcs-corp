@@ -29,7 +29,8 @@ export const ARTICLE_TYPES = ['Article', 'BlogPosting', 'NewsArticle'];
 /**
  * Whether JSON-LD texts (the page's <script type="application/ld+json"> contents) already
  * describe the page as an article: an Article, BlogPosting or NewsArticle at the top level, in an
- * array or in an @graph. Invalid JSON is ignored.
+ * array or in an @graph, also written as a schema.org URL (https://schema.org/NewsArticle) or with
+ * the schema: prefix. Invalid JSON is ignored.
  * @param {string[]} texts
  * @returns {boolean}
  */
@@ -42,7 +43,10 @@ export function hasArticleSchema(texts) {
   };
   return texts.some((text) => {
     try {
-      return typesOf(JSON.parse(text)).some((type) => ARTICLE_TYPES.includes(type));
+      return typesOf(JSON.parse(text))
+        .filter((type) => typeof type === 'string')
+        .map((type) => type.trim().replace(/^(?:https?:\/\/schema\.org\/|schema:)/i, ''))
+        .some((type) => ARTICLE_TYPES.includes(type));
     } catch {
       return false;
     }
