@@ -67,7 +67,7 @@ Status: every decorator is Active (imported by at least one block, template or s
 | social-links | [decorators/social-links-decorator.js](../../../decorators/social-links-decorator.js) | Social Links sheet as an icon list | footer | `buildSocialLinks(links, className, labelOf, newTabHint)` returns a list | None | None | Active |
 | stats | [decorators/stats-decorator.js](../../../decorators/stats-decorator.js) | Stats from Stat items and the legacy Stats multifield, as a description list | teaser, testimonial | `buildStats(cell, prefix, rows, hint)` returns `<dl>` | Moves instrumentation | None | Active |
 | tag | [decorators/tag-decorator.js](../../../decorators/tag-decorator.js) | A list of tag labels | teaser, page-header | `buildTagList(tags, className)` returns `<ul>` or null | None | None | Active |
-| template | [decorators/template-decorator.js](../../../decorators/template-decorator.js) | Structure a Site Global Template adds before decoration (Page Header, loaded sections) | templates/article, templates/press-release (blog through article) | `ensurePageHeader(main)`, `appendLoadedSection(main, className, build)` | Adds sections to `main` | None | Active |
+| template | [decorators/template-decorator.js](../../../decorators/template-decorator.js) | Structure a Site Global Template adds before decoration (a Page Header unless the page has one or a Hero; loaded sections) | templates/article, templates/press-release (blog through article) | `ensurePageHeader(main)`, `appendLoadedSection(main, className, build)` | Adds sections to `main` | None | Active |
 
 ## Utilities Inventory
 

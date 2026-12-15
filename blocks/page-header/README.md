@@ -17,7 +17,7 @@ The Page Header is the title area at the top of a content page: eyebrow, H1 titl
 
 **User experience.** Visitors see the page title as the H1, with an eyebrow (content type or tags), the description and CTAs. Article pages add a meta row (tags, content type, "Published" date, reading time, listen / download / share icon buttons) and the author's photo, name (linked to LinkedIn) and designation. Landing pages can show the featured image next to the text.
 
-**Templates / page types.** Default layout: Landing for the page types `landing` and `listing`, Article for any other. The Article, Blog and Press Release templates insert an empty Page Header as the first section when the page has none (`decorators/template-decorator.js` `ensurePageHeader`); an authored one wins.
+**Templates / page types.** Default layout: Landing for the page types `landing` and `listing`, Article for any other. The Article, Blog and Press Release templates insert an empty Page Header as the first section when the page has neither a Page Header nor a Hero (`decorators/template-decorator.js` `ensurePageHeader`); an authored one wins, and a Hero (e.g. its Article and case study variation, whose title is an h1 in the delivered HTML) takes its place.
 
 **Data source.** Page metadata (`utils/metadata.js` `getPageMetadata`: title, description, tags, page-type, content-type, publish-date, reading-time, author-id, author, featured-image, image-alt, listen-link), the Authors sheet (`/{locale}/data/authors.json`), the taxonomy (`/{locale}/taxonomy.json`) and placeholders.
 
@@ -728,7 +728,7 @@ div.page-header.<layout>[.page-header-has-image]
 
 **Exported functions.** The default `decorate`, and for the Hero variation Article and case study (`blocks/hero`, which renders the Page Header layouts with its own authored title, description and CTAs): `loadPageHeaderData()` (the page metadata, placeholders, tag labels and author), `renderPageHeader(el, { layout, timingLeft, title, description, ctas, data })` (the layout into an element with class `page-header`: parts, layout class, `page-header-has-image`), `pageTypeLayout(pageType)` (the default layout of a Page Type) and `STYLE_CLASSES` (the classes of the style options besides the Layout). `decorate` uses them itself, so both render the same markup with the same styles; a change to a layout changes both.
 
-**Parent / child contracts.** `decorators/template-decorator.js` `ensurePageHeader` checks `main .page-header` before adding one. Only the `section` filter offers the Page Header (not Columns Containers, Tabs Containers or Gen Carousels).
+**Parent / child contracts.** `decorators/template-decorator.js` `ensurePageHeader` checks `main .page-header, main .hero` before adding one (a page that opens with a Hero gets no Page Header). Only the `section` filter offers the Page Header (not Columns Containers, Tabs Containers or Gen Carousels).
 
 **Data-layer hooks.** `data-cmp-interaction` `listen` / `download` / `share` on the actions.
 

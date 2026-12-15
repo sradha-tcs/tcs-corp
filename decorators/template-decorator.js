@@ -4,13 +4,18 @@
  * from a template page get it without authoring it.
  */
 
+/** the blocks that open a page with its title: a page with one gets no Page Header added */
+const PAGE_TITLE_BLOCKS = '.page-header, .hero';
+
 /**
  * Adds a Page Header block (title, description, tags, date and author from the page metadata)
- * as the first section, unless the page has one.
+ * as the first section, unless the page has one or a Hero: the Hero (e.g. its Article and case
+ * study variation) carries the page title as an h1 in the delivered HTML, which crawlers that
+ * don't run JavaScript read; an added Page Header would put a second header and title above it.
  * @param {Element} main
  */
 export function ensurePageHeader(main) {
-  if (main.querySelector('.page-header')) return;
+  if (main.querySelector(PAGE_TITLE_BLOCKS)) return;
   const section = document.createElement('div');
   const block = document.createElement('div');
   block.className = 'page-header';
