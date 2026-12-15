@@ -35,7 +35,8 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Table List Item",
-              "model": "table-list-card"
+              "model": "table-list-card",
+              "titleType": "h3"
             }
           }
         }
@@ -1062,6 +1063,32 @@
           "valueType": "string",
           "name": "title",
           "label": "Title"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "titleType",
+          "label": "Title heading level",
+          "description": "Makes the title a heading in the page's HTML: a level below the list's Heading Type (H3 under H2, H4 under H3, H5 under H4). Collapses into Title.",
+          "value": "h3",
+          "options": [
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            }
+          ]
         },
         {
           "component": "select",
