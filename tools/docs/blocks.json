@@ -154,34 +154,11 @@
       "category": "interactive",
       "status": "Active (Proposed, KB-D-119)",
       "purpose": "Forms built with AEM Forms for Edge Delivery Services (Universal Editor): a form container with field components, rules and validation, in the TCS design (theme tcs); posts { formTitle, data } to its Submit URL",
-      "variations": "Theme (TCS, Default, Dark, Custom path); the field components (text, email, telephone, number, date, dropdown, checkbox, checkbox group, radio group, file, text, image, panel, repeatable panel, accordion, wizard, modal, terms and conditions, rating, range, password, buttons)",
-      "replaces": "blocks/form-variations (Form Variations, no longer offered: its pages are re-authored as AEM forms, KB-D-119)",
+      "variations": "Theme (TCS, Default, Dark, Custom path); the AEM Forms field components and the site components Date Range, Back Button, Saved Entries, Contact Card",
+      "replaces": "blocks/form-variations (Form Variations, removed: its forms are re-authored as AEM forms, KB-D-119)",
       "children": [
         "the AEM Forms field components (filter form)"
       ]
-    },
-    "form-variations": {
-      "name": "Form Variations",
-      "type": "Container",
-      "category": "interactive",
-      "status": "Deprecated (no longer offered, KB-D-119)",
-      "purpose": "Forms (contact, download, subscribe) built from field items",
-      "variations": "Form variations and field items",
-      "handover": "6.29 Form Variations Block",
-      "children": [
-        "field-text",
-        "field-select",
-        "field-combined",
-        "field-textarea",
-        "field-calendar (Calendar / Date Field)",
-        "field-checkbox",
-        "field-richtext",
-        "field-repeater (Repeatable Section)",
-        "contact-card",
-        "field-cta (CTA Button)",
-        "field-submit"
-      ],
-      "replacement": "blocks/form (AEM Forms)"
     },
     "fragment": {
       "name": "Fragment",

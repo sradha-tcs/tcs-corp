@@ -189,7 +189,7 @@ No runtime npm dependencies exist; only dev dependencies ([package.json](../../.
 | Adobe Tags, AEP Web SDK, Adobe Analytics, CJA | Not configured; [scripts/delayed.js](../../../scripts/delayed.js) holds only a comment (blocked: measurement plan) |
 | Adobe Target, Adobe Journey Optimizer | No integration in the repository |
 | Consent management | Not implemented |
-| Form submission back end | Not implemented: Form Variations dispatches `form-variations:submit` (finding F-01) |
+| Form submission back end | AEM forms (`blocks/form`) post to each form's Submit URL; no back end is defined (finding F-01) |
 | Search service | Not implemented: Conversation Canvas dispatches `conversation-canvas:search` |
 | Production CDN and domain | Not configured; the sitemap origin is the `aem.live` host |
 | Per-locale redirects at the edge, `/` → `/en/` | Not implemented (the platform applies only a root `/redirects.json`) |

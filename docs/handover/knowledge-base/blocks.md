@@ -27,7 +27,7 @@ The type and category of each block are kept by hand in `tools/docs/blocks.json`
 | Type | Meaning | Blocks |
 | --- | --- | --- |
 | Independent | A block on its own, no child items | Button, Columns, Embed, Interactive Dashboard, Modal, Quote, Separator, Header, Video |
-| Container | A block with child items added with Add | Accordion, Anchor List, Cards, Conversation Canvas, Filter List, Form (AEM Forms), Form Variations (no longer offered), Hero, List, Page Header, Table, Table List, Teaser, Testimonial |
+| Container | A block with child items added with Add | Accordion, Anchor List, Cards, Conversation Canvas, Filter List, Form (AEM Forms), Hero, List, Page Header, Table, Table List, Teaser, Testimonial |
 | Container (section) | A section that `scripts/scripts.js` wraps in a synthetic block | Columns Container, Gen Carousel, Tabs (Tabs Container; the folder also holds the Tabs block) |
 | Child item | Only inside its parent | Column Break, Tab |
 | Structural | Site chrome or page structure | Footer, Fragment, Header |
@@ -37,7 +37,7 @@ The type and category of each block are kept by hand in `tools/docs/blocks.json`
 | Content | Button, Hero, Page Header, Quote, Table, Teaser, Testimonial |
 | Navigation | Anchor List, Footer, Header |
 | Listing | Cards, Filter List, List, Table List |
-| Interactive | Accordion, Conversation Canvas, Form (AEM Forms), Form Variations (no longer offered), Modal |
+| Interactive | Accordion, Conversation Canvas, Form (AEM Forms), Modal |
 | Media | Embed, Video |
 | Structural | Separator |
 | Container (section) | Columns Container, Gen Carousel, Tabs |
@@ -70,7 +70,6 @@ One line per block folder; the field tables, variations and guidance are in each
 | [Filter List](../../../blocks/filter-list/README.md) (`filter-list`) | Container | Active | Filterable listing of the locale's pages from the query index |
 | [Footer](../../../blocks/footer/README.md) (`footer`) | Structural | Active | Site footer bar on the footer reference page |
 | [Form](../../../blocks/form/README.md) (`form`) | Container | Active (Proposed, KB-D-119) | AEM Forms for Edge Delivery Services (Adaptive Form in Universal Editor) in the TCS theme; Submit URL posts `{ formTitle, data }` |
-| [Form Variations](../../../blocks/form-variations/README.md) (`form-variations`) | Container | Deprecated (no longer offered, KB-D-119) | Forms (contact, download, subscribe) built from field items; kept for the pages authored with it |
 | [Fragment](../../../blocks/fragment/README.md) (`fragment`) | Structural | Active | Includes the sections of another page |
 | [Gen Carousel](../../../blocks/gen-carousel/README.md) (`gen-carousel`) | Container (section) | Active | A section whose Heroes or Teasers rotate as slides |
 | [Hero](../../../blocks/hero/README.md) (`hero`) | Container | Active | Full-width banner with image or Lottie, title, description and CTAs |
@@ -112,7 +111,6 @@ The allowed children come from the filters in [component-filters.json](../../../
 | Filter List | Filter Tag, Filter Category, Filter Page (`filter-list-tag`, `filter-list-category`, `filter-list-page`) |
 | Footer | Footer Link (`footer-link`) |
 | Form (Adaptive Form) | the AEM Forms field components (filter `form`: text input, email, telephone, number, date, drop-down, check box, check box group, radio group, file, text, image, panel, accordion, wizard, modal, terms and conditions, rating, range, password, buttons) |
-| Form Variations (no longer offered) | `field-text`, `field-select`, `field-combined`, `field-textarea`, `field-calendar`, `field-checkbox`, `field-richtext`, `field-repeater` (its fields follow it), `contact-card`, `field-cta`, `field-submit` |
 | Hero | CTA (`hero-cta`) |
 | List | List Item (`list-item`) |
 | Page Header | CTA (`page-header-cta`) |
@@ -194,6 +192,7 @@ The audits assessed every pair of similar blocks and retained both only where th
 | Tabs Container / Tabs block | Retain both | The block shows fragments; the container holds authored content |
 | Embed / Video | Retain | Third-party embeds vs DAM / provider video with poster and captions |
 | Table / Table List | Not redundant | Data table vs linked list |
+| Form Variations | Removed (KB-D-119): forms are AEM Forms (`blocks/form`) |
 | Header / TCS Header | Merged (KB-D-117) | One Header block: the site header and, on the nav page, the logos and the menu |
 | Columns / Columns Container | Columns hidden (compatibility-only) | Default content only, no Additional tab; the container lays out blocks |
 | Button (basic) / Button block | Button (basic) hidden (compatibility-only) | Built-in Button delivers only link, text, title and Primary / Secondary |
@@ -225,7 +224,7 @@ Extend the existing block when the requirement is a visual variant, a layout per
 | A field ending in Text, Title, Type, Alt or MimeType that must be read on its own | It collapses into its base field (`linkType` becomes bold / italic around the link) | Another name (`buttonVariant`) | AGENTS.md "AEM delivery rules" |
 | Grouped fields (`prefix_name`) in key-value blocks | Not delivered (Video `placeholder_image`, poster lost: audit L-2) | Plain names (`poster`, `posterAlt`) | AGENTS.md "AEM delivery rules" |
 | Reading "the first row" of a non key-value block | AEM adds an empty row per dialog tab (forms empty on the live site, D-D-1; Table header row, Accordion empty item) | Read rows by `data-aue-prop` in the editor, skip empty tab rows on the page | AGENTS.md "AEM delivery rules" |
-| Relying on an item's `name` for case-sensitive keys | Delivered in class-name form (`firstName` becomes `firstname`, R-D-1) | A dedicated field (Form Variations `fieldName`) | AGENTS.md "AEM delivery rules" |
+| Relying on an item's `name` for case-sensitive keys | Delivered in class-name form (`firstName` becomes `firstname`, R-D-1) | A dedicated field (e.g. a form field's Name) | AGENTS.md "AEM delivery rules" |
 | Sample content in templates or model defaults | Stored on every new component (Table List "Explore", Tab "Tab", Lorem Ipsum, "Column1") | Empty templates; UI text from placeholders | Re-audit R-A-6, R-C-10, R-C-11, R-D-9 |
 | A block class equal to a global class | `button` would clash with `.button` links | Distinct template name ("Button Block") | AGENTS.md "Button" |
 | Options AEM never delivers or no code reads | Dead dialog controls (built-in Button View / Icon, Teaser Personalization) | Remove them; verify on aem.page | Audit section 1 |
@@ -260,7 +259,7 @@ Usage recorded in [tools/docs/library-snapshot.json](../../../tools/docs/library
 | [Embed](../../../blocks/embed/README.md) | 6 | 1 | 0 | 0 |
 | [Filter List](../../../blocks/filter-list/README.md) | 32 | 8 | 2 | 1 |
 | [Footer](../../../blocks/footer/README.md) | 3 | 3 | 0 | 0 |
-| [Form Variations](../../../blocks/form-variations/README.md) | 19 | 5 | 0 | 0 |
+| [Form (AEM Forms)](../../../blocks/form/README.md) | 19 | 5 | 0 | 0 |
 | [Fragment](../../../blocks/fragment/README.md) | 1 | 1 | 0 | 0 |
 | [Gen Carousel](../../../blocks/gen-carousel/README.md) | 5 | 5 | 0 | 0 |
 | [Hero](../../../blocks/hero/README.md) | 182 | 13 | 5 | 123 |

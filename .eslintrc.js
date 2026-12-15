@@ -44,22 +44,10 @@ module.exports = {
       'table-col-7': 7,
       'table-col-8': 8,
       'table-col-9': 9,
-      'form-variations': 8,
-      'field-text': 7,
-      'field-select': 7,
-      'field-combined': 7,
-      'field-textarea': 7,
-      'field-checkbox': 6,
-      'field-richtext': 5,
       // the TCS Header model, kept so components authored before KB-D-117 stay editable: a
       // key-value model without a definition of its own (new ones use the Header block's model)
       'tcs-header': 11,
-      // Form Variations items: Field type, the item's fields (calendar: name, label, width,
-      // mandatory, date range, depends on; CTA: label, link, style, width, depends on; repeatable
-      // section: name, heading, save label, minimum entries, depends on)
-      'field-calendar': 7,
-      'field-cta': 6,
-      'field-repeater': 6,
+      // the AEM Forms Contact Card (blocks/form/components/contact-card)
       'contact-card': 8,
       'teaser-link': 5,
       'page-header-cta': 5,
@@ -96,6 +84,10 @@ module.exports = {
       password: 20,
       tnc: 12,
       range: 19,
+      // the site's form components (blocks/form/components): Date Range, Back Button, Saved Entries
+      'date-range': 22,
+      'back-button': 6,
+      'saved-entries': 13,
     }],
     // the AEM Forms field properties use collapsible names without their base field (as in the
     // forms boilerplate); the site's own models are kept free of them by review

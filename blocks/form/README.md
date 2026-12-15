@@ -1,13 +1,13 @@
 # Form (AEM Forms)
 
-Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor: an **Adaptive Form** container holding field components (text, email, telephone, number, date, dropdown, checkbox, radio group, file, panels, repeatable panels and buttons) with rules and validation, in the site's form design (theme **TCS**). It replaces the custom HTML forms of the Form Variations block (KB-D-119, Proposed).
+Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor: an **Adaptive Form** container holding field components (text, email, telephone, number, date, dropdown, checkbox, radio group, file, panels, repeatable panels and buttons) with rules and validation, in the site's form design (theme **TCS**). It replaced the custom HTML forms of the Form Variations block, removed on this branch (KB-D-119, Proposed); the site components Date Range, Back Button, Saved Entries and Contact Card carry its features.
 
 | Attribute | Value |
 | --------- | ----- |
 | Technical name | `form` (model `form`, definition "Adaptive Form", resource type `fd/franklin/components/form/v1/form`) |
 | Display name | Adaptive Form |
 | Block type | AEM Forms container: the form is published as its own JSON (fields, rules, properties) and rendered by `form.js`; not a block table |
-| Status | Active (Proposed, KB-D-119); replaces Form Variations (no longer offered) |
+| Status | Active (Proposed, KB-D-119); replaced Form Variations (removed) |
 | Parent / children | Parents: Section, Columns Container, Tabs Container (filters `section`, `columns-container`, `tabs`). Children: the AEM Forms field components (filter `form`) |
 | Source | Vendored from `adobe-rnd/aem-boilerplate-forms` (commit `172a99f`, 15 December 2026), with the site additions listed under For Developers |
 | Owner / version / date | Not recorded / Not recorded / 15 December 2026 |
@@ -18,7 +18,7 @@ Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor: a
 - **User experience:** the fields in authored order with captions, mandatory markers and errors under each field; the submit button sends the form; a message above the form reports the outcome (or the form opens its Redirect URL).
 - **Templates / page types:** any page; no template adds it.
 - **Data source:** authored content only: the form's definition (its fields, rules and properties) from AEM; UI messages of the forms block.
-- **Related blocks:** Form Variations (`blocks/form-variations`), the custom HTML forms it replaces (kept for the pages authored with it until they are re-authored).
+- **Related blocks:** none; the Form Variations block it replaced is removed (pages authored with it are re-authored as Adaptive Forms).
 - **When to use:** every new form.
 - **When not to use:** content without input (Teaser, Cards); search or questions (Conversation Canvas).
 
@@ -89,6 +89,19 @@ No screenshots were captured yet: Blocked: screenshots of the Adaptive Form in U
 
 Purpose: the site's form design (Figma Form 7809-30126 / 11976-12374 / 11976-14632, as Form Variations): fields without a box, a `#767676` line under each (darker while in use, red when wrong), 12px inside each field, rows 24px apart (12px from 1024px), two columns 20px apart, captions in the Label type (12px upper case), the 13px consent box with its 14 / 20px text, the pill buttons (grey, the brand blue on hover and focus) with the submit arrow, the 846px form centred. Stylesheet `themes/tcs/tcs.css` (`.form.theme-tcs`, site tokens).
 
+### Site components (Custom Form Components)
+
+Added with Add inside the form, like the AEM Forms components (Universal Editor group Custom Form Components):
+
+| Component | Based on | Properties (besides the base component's) | Behaviour |
+| --------- | -------- | ----------------------------------------- | --------- |
+| **Date Range (Start / End)** (`date-range`) | Date Input | Date range: Start date / End date | A Start date is today or later; an End date after the nearest Start date above it (in the same panel), else today or later; the date picker starts at the first allowed day, an earlier date shows "Choose today or a later date." (`dateNotPast`) or "Choose a date after {start}." (`dateAfterStart`); a changed Start date re-checks its End date |
+| **Back Button** (`back-button`) | Button | Page without history (`backUrl`) | The blue Back pill (arrow left); goes to the previous page, else the Page without history, else `/`; never sends the form; label from its Title, else the `back` placeholder |
+| **Saved Entries (Save Details)** (`saved-entries`) | Panel | Save button label (`saveLabel`, empty: Save Details), Minimum entries (`minEntries`, default 1) | The panel's fields are checked by Save Details (not on submit), saved as a grey card above them (values joined with ` / `, a delete button) and emptied; the entries are sent as a list under the panel's Name; the form can't be sent with fewer than Minimum entries ("Save at least {count} entries.", `repeaterMinimum`) |
+| **Contact Card** (`contact-card`) | Text | Show when dropdown value equals (`showWhen`), Contact name, Emails, Phones (comma separated) | A regional contact (name in the brand colour, `mailto:` / `tel:` links) shown while a dropdown or radio group of the form has the Show when value (always in the editor) |
+
+Code: `components/<name>/<name>.js|css|_<name>.json`, registered in `mappings.js` (`customComponents`) and the `form` filter (`_form.json`); the date rules in `tcs-dates.js` (unit tested).
+
 ### Default, Dark and Custom path
 
 The forms boilerplate's own looks (`form.css`, `themes/dark/dark.css`) or an authored stylesheet path; not the site design.
@@ -157,6 +170,7 @@ blocks/form/
 ├── rules
 ├── rules-doc
 ├── submit.js
+├── tcs-dates.js
 ├── tcs-submit.js
 ├── themes
 ├── transform.js
@@ -168,6 +182,7 @@ blocks/form/
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `form.js`: { createOptimizedPicture, loadCSS } |
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `mappings.js`: { loadCSS } |
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `tcs-submit.js`: { isSafeUrl } |
+| [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `tcs-submit.js`: { getPlaceholders } |
 
 <!-- END GENERATED: files -->
 
@@ -212,13 +227,12 @@ The Submit URL must be a site path or an https endpoint (others are ignored); th
 
 ## Known Limitations
 
-- The Form Variations features without an AEM Forms equivalent in this pass: the Back button, contact cards per region, the date range rule (Start / End date) and the saved-entry cards of the Repeatable Section; rebuilt with the components, rules or custom functions when the forms are re-authored: Blocked: re-authoring of the forms.
+- The site components work with the Submit URL: Saved Entries are sent only by it (the AEM submit action sends the panel's fields), and their summary cards show the values as typed (an option's label for a dropdown).
 - The forms block's UI messages are English only (Not recorded for translation).
 
 ## Related Documentation
 
 - [AEM Forms for Edge Delivery Services in Universal Editor](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/edge-delivery/wysiwyg-authoring/authoring) and `adobe-rnd/aem-boilerplate-forms`.
-- [Form Variations](../form-variations/README.md) (replaced).
 
 <!-- BEGIN GENERATED: usage (npm run build:docs) -->
 
@@ -233,3 +247,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
 | Branch `feature/html-to-eds-forms` | AEM Forms block added from `adobe-rnd/aem-boilerplate-forms` (`172a99f`) with the TCS theme (Form Variations design), the Submit URL (`{ formTitle, data }`), the form accordion / modal models renamed; offered in Sections, Columns Container and Tabs instead of Form Variations | User request; KB-D-119 (Proposed) | 15 December 2026 |
+| Branch `feature/html-to-eds-forms` | Form Variations removed; its features as site components: Date Range, Back Button, Saved Entries (sent as a list with the Submit URL), Contact Card; draft `drafts/form-aem-internship.html` | User request | 15 December 2026 |

@@ -152,12 +152,12 @@ All events use the envelope pushed by `pushComponentEvent`:
 | `cmp:hide` | An accordion item closes; any `<dialog>` closes (close button, Escape, backdrop) | `dc:title` (item), `interaction: 'dialog'` | — |
 | `cmp:media` | `play`, `pause`, `ended` of a `<video>` / `<audio>` in a block | `interaction` (the event type), `xdm:mediaURL` (`currentSrc`), `position` (seconds) | Background videos (no controls, loop, muted); play / pause made by the page (`data-cmp-auto`, set by the Video block's off-screen pause / resume); YouTube and Vimeo iframes |
 | `cmp:search` | Submit of a form in a block with `role="search"` or an `input[type="search"]` (today the Conversation Canvas search) | `xdm:searchTerm`: the redacted term | Empty terms (after redaction) |
-| `cmp:submit` | Submit of any other form in a block (today Form Variations) that passes the browser's constraint validation (`novalidate` forms are checked with `checkValidity()`) | `dc:title` (the form's `aria-label`, else its `aria-labelledby` heading text, else its id, else the block name), `fields` (unique field names, never values) | Invalid submissions |
+| `cmp:submit` | Submit of any other form in a block (today the AEM forms, `blocks/form`) that passes the browser's constraint validation (`novalidate` forms are checked with `checkValidity()`) | `dc:title` (the form's `aria-label`, else its `aria-labelledby` heading text, else its id, else the block name), `fields` (unique field names, never values) | Invalid submissions |
 | `cmp:change` | `change` of an `input` / `select` with `data-cmp-interaction` (today Filter List options) | `interaction`, `value` (`data-cmp-value`, else the control value: the tag id), `checked` (checkboxes) | Controls without `data-cmp-interaction` (all Form Variations fields) |
 
 `xdm:linkType` is `download` when the link has a `download` attribute or its URL ends in `.pdf`, `.doc(x)`, `.xls(x)`, `.ppt(x)`, `.zip`, `.csv`, `.txt`, `.mp3` or `.mp4`; `exit` when it goes to another origin (also `mailto:` and `tel:` links); else `other`.
 
-Pushes outside the listeners: Tabs `cmp:show` (`blocks/tabs/tabs.js`, also the DOM event `tabs:change`), Gen Carousel `cmp:show`, Modal `cmp:show` (`blocks/modal/modal.js`). Tab buttons also push a `cmp:click` (`interaction` `button`). Other DOM events (`form-variations:submit`, `conversation-canvas:search`, `header:menu`, `tabs:reveal`) are not in the data layer.
+Pushes outside the listeners: Tabs `cmp:show` (`blocks/tabs/tabs.js`, also the DOM event `tabs:change`), Gen Carousel `cmp:show`, Modal `cmp:show` (`blocks/modal/modal.js`). Tab buttons also push a `cmp:click` (`interaction` `button`). Other DOM events (`form:result`, `conversation-canvas:search`, `header:menu`, `tabs:reveal`) are not in the data layer.
 
 ## data-cmp-* attributes
 
@@ -228,7 +228,7 @@ The audit harness confirms it: in the re-audit, 758 of 758 test clicks pushed ex
 
 | Rule | Code |
 | --- | --- |
-| No form values | `cmp:submit` carries field names only; Form Variations fields have no `data-cmp-interaction`, so typing pushes nothing |
+| No form values | `cmp:submit` carries field names only; form fields have no `data-cmp-interaction`, so typing pushes nothing |
 | Search terms redacted | `redactSearchTerm`: e-mail addresses become `[email]`, phone-like numbers (7+ digits) `[number]`, trimmed, at most 100 characters; unit tested |
 | Labels truncated | `dc:title` of clicks and generic entries at most 100 characters |
 | Opt-out per block | `data-analytics="off"` (List, Cards, Separator Analytics fields) |
@@ -261,7 +261,7 @@ The page entry has, besides the Core Components fields, the page context of `uti
 | `cmp:show` / `cmp:hide` | accordion item, dialog, tab, slide | `dc:title`, `interaction`, `position` | decorator, tabs, modal, gen-carousel | analytics | `tcs.componentShow` / `tcs.componentHide` | CJA |
 | `cmp:formStart` | first input in a form (not search) | `dc:title` | decorator | analytics | `tcs.formStart` | CJA, AJO |
 | `cmp:submit` | valid form submit | `dc:title`, `fields` (names, never values) | decorator | analytics | `tcs.formSubmit` | Analytics, CJA, AJO |
-| `cmp:formSuccess` / `cmp:formError` | the form's `form:result` event | `value` (error reason: `validation`, `formError`, `formNotConnected`) | form-variations | analytics | `tcs.formSuccess` / `tcs.formError` | CJA, AJO |
+| `cmp:formSuccess` / `cmp:formError` | the form's `form:result` event | `value` (error reason: `validation`, `formError`, `formNotConnected`) | form | analytics | `tcs.formSuccess` / `tcs.formError` | CJA, AJO |
 | `cmp:search` | search form submit | `xdm:searchTerm` (redacted) | decorator | analytics | `tcs.search` | Analytics, CJA |
 | `cmp:change` | filter change | `interaction`, `value`, `checked` | decorator | analytics | `tcs.filterChange` | CJA |
 | `cmp:media` / `cmp:mediaProgress` | play, pause, ended / 25, 50, 75% | `interaction`, `value`, `xdm:mediaURL`, `position` | decorator | analytics | `tcs.media` / `tcs.mediaProgress` | Analytics, CJA |

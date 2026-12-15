@@ -187,7 +187,7 @@ The handover proposes an escalation path (Part 14, 14.5): Author → L1 → L2 �
 | Bulk metadata applies only once `metadata.source` lists the 13 sheets | Sheet columns ignored until configured | Verified 22 November 2026 (O-04): the 13 locales, `/language-master/en` and `/language-masters/en` are listed; `/design-block-master/en` isn't |
 | Production domain, CDN, robots.txt | Site only on `*.aem.live`; sitemap origin is the `.aem.live` host | Not recorded (O-03) |
 | Adobe Tags / Web SDK, consent | Data layer populated, nothing collected | Blocked: measurement plan, consent model (O-07) |
-| Form back end, search service | Form Variations and Canvas search dispatch events only | Blocked (O-08, O-09) |
+| Form back end, search service | AEM forms post to their Submit URL (no back end defined); the Canvas search dispatches events only | Blocked (O-08, O-09) |
 | Non-image DAM assets unpublished | Lottie, video and captions 404 | Operations action open (re-audit) |
 | 403 / 500 error pages | Authored for a CDN, not used by code | Requires a CDN |
 | Unit tests not in CI | Regressions caught only if `npm test` is run | See [deployment-and-release.md](./deployment-and-release.md#automated-checks) |

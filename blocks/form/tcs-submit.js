@@ -6,6 +6,7 @@
  * a bubbling form:result event for the data layer (decorators/data-layer-decorator.js).
  */
 import { isSafeUrl } from '../../utils/links.js';
+import { getPlaceholders } from '../../utils/placeholders.js';
 import { submitFailure, submitSuccess } from './submit.js';
 
 /**
@@ -28,6 +29,33 @@ export function submitUrlOf(formDef) {
   const url = String(formDef?.properties?.submitUrl ?? '').trim();
   return url && isSafeUrl(url) && !/^(mailto|tel):/i.test(url) ? url : '';
 }
+
+/**
+ * The form's data with each Saved Entries panel (components/saved-entries) as the list of its
+ * saved entries, under the panel's name, instead of its fields' current values.
+ * @param {object} data the runtime's data (exportData)
+ * @param {{ name: string, entries: object[], fields: string[] }[]} panels the Saved Entries panels
+ * @returns {object}
+ */
+export function withSavedEntries(data, panels) {
+  const result = { ...data };
+  panels.forEach(({ name, entries, fields }) => {
+    fields.forEach((field) => { delete result[field]; });
+    result[name] = entries;
+  });
+  return result;
+}
+
+/** the form's Saved Entries panels: their name, saved entries, fields and minimum */
+const savedEntriesOf = (form) => [...form.querySelectorAll('[data-saved-entries-name]')]
+  .filter((panel) => !panel.closest('[hidden], [data-visible="false"]'))
+  .map((panel) => ({
+    panel,
+    name: panel.dataset.savedEntriesName,
+    min: Number(panel.dataset.savedEntriesMin) || 0,
+    entries: JSON.parse(panel.dataset.savedEntries || '[]'),
+    fields: [...panel.querySelectorAll('[name]')].map((field) => field.name),
+  }));
 
 const announce = (form, ok, reason = '') => form.dispatchEvent(new CustomEvent('form:result', {
   bubbles: true, detail: { ok, reason },
@@ -72,6 +100,17 @@ export function useSubmitUrl(form, afbForm, formDef) {
       form.querySelector('[aria-invalid="true"], :invalid:not(fieldset)')?.focus();
       return;
     }
+    // each Saved Entries panel needs its Minimum entries
+    const t = await getPlaceholders();
+    const panels = savedEntriesOf(form);
+    const short = panels.find(({ entries, min }) => entries.length < min);
+    if (short) {
+      announce(form, false, 'validation');
+      const status = short.panel.querySelector('.saved-entries-status');
+      if (status) status.textContent = t('repeaterMinimum', 'Save at least {count} entries.', { count: short.min });
+      short.panel.querySelector('.saved-entries-save')?.focus();
+      return;
+    }
 
     form.dataset.submitting = 'true';
     button.disabled = true;
@@ -79,11 +118,12 @@ export function useSubmitUrl(form, afbForm, formDef) {
       const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ formTitle, data: model.exportData() }),
+        body: JSON.stringify({ formTitle, data: withSavedEntries(model.exportData(), panels) }),
       });
       if (!response.ok) throw new Error(`${response.status}`);
       announce(form, true);
       submitSuccess({ payload: {} }, form);
+      panels.forEach(({ panel }) => panel.dispatchEvent(new CustomEvent('saved-entries:clear')));
     } catch (error) {
       announce(form, false, 'formError');
       submitFailure(error, form);

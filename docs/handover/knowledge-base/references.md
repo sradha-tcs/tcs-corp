@@ -43,7 +43,7 @@ Every block folder has a README with the same structure (overview, authoring, di
 | Embed | [blocks/embed/README.md](../../../blocks/embed/README.md) | Tabs | [blocks/tabs/README.md](../../../blocks/tabs/README.md) |
 | Filter List | [blocks/filter-list/README.md](../../../blocks/filter-list/README.md) | Header | [blocks/header/README.md](../../../blocks/header/README.md) |
 | Footer | [blocks/footer/README.md](../../../blocks/footer/README.md) | Teaser | [blocks/teaser/README.md](../../../blocks/teaser/README.md) |
-| Form Variations | [blocks/form-variations/README.md](../../../blocks/form-variations/README.md) | Testimonial | [blocks/testimonial/README.md](../../../blocks/testimonial/README.md) |
+| Form (AEM Forms) | [blocks/form/README.md](../../../blocks/form/README.md) | Testimonial | [blocks/testimonial/README.md](../../../blocks/testimonial/README.md) |
 | Fragment | [blocks/fragment/README.md](../../../blocks/fragment/README.md) | Video | [blocks/video/README.md](../../../blocks/video/README.md) |
 | Gen Carousel | [blocks/gen-carousel/README.md](../../../blocks/gen-carousel/README.md) | | |
 | Hero | [blocks/hero/README.md](../../../blocks/hero/README.md) | Interactive Dashboard | [blocks/interactive-dashboard/README.md](../../../blocks/interactive-dashboard/README.md) |

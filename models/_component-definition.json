@@ -35,6 +35,27 @@
           "...": "../blocks/*/_*.json#/definitions"
         }
       ]
+    },
+    {
+      "title": "Custom Form Components",
+      "id": "custom-components",
+      "components": [
+        {
+          "...": "../blocks/form/components/range/_range.json#/definitions"
+        },
+        {
+          "...": "../blocks/form/components/date-range/_date-range.json#/definitions"
+        },
+        {
+          "...": "../blocks/form/components/back-button/_back-button.json#/definitions"
+        },
+        {
+          "...": "../blocks/form/components/saved-entries/_saved-entries.json#/definitions"
+        },
+        {
+          "...": "../blocks/form/components/contact-card/_contact-card.json#/definitions"
+        }
+      ]
     }
   ]
 }

@@ -216,7 +216,7 @@ main .form.theme-tcs form fieldset.panel-wrapper > legend {
 }
 
 /* buttons: the Figma pill (50px, hug width), grey until hovered or focused, then the brand blue */
-main .form.theme-tcs button {
+main .form.theme-tcs button:not(.form-back, .saved-entries-delete) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -236,17 +236,17 @@ main .form.theme-tcs button {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-main .form.theme-tcs button:is(:hover, :focus-visible) {
+main .form.theme-tcs button:not(.form-back, .saved-entries-delete):is(:hover, :focus-visible) {
   background: var(--form-button-background-hover-color);
   color: var(--color-text-on-brand);
 }
 
-main .form.theme-tcs button:focus-visible {
+main .form.theme-tcs button:not(.form-back, .saved-entries-delete):focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
-main .form.theme-tcs button:disabled {
+main .form.theme-tcs button:not(.form-back, .saved-entries-delete):disabled {
   background: var(--form-input-disable-color);
   color: var(--color-text-disabled);
   cursor: not-allowed;

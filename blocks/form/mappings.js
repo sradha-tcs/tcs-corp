@@ -1,6 +1,7 @@
 import { loadCSS } from '../../scripts/aem.js';
 
-let customComponents = ['range'];
+// site components (blocks/form/components): date-range, back-button, saved-entries, contact-card
+let customComponents = ['range', 'date-range', 'back-button', 'saved-entries', 'contact-card'];
 const OOTBComponentDecorators = ['accordion', 'file', 'modal', 'password', 'rating', 'repeat', 'tnc', 'toggleable-link', 'wizard'];
 
 export function setCustomComponents(components) {

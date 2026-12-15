@@ -1,0 +1,33 @@
+/*
+ * Contact Card (site component): the Form Variations contact card: the name in the brand colour
+ * (Heading 5 medium), the e-mail and phone links below it
+ */
+.form .contact-card {
+  padding: 0 var(--space-300);
+}
+
+.form .contact-card-name {
+  margin: 0 0 var(--space-400);
+  color: var(--color-text-brand);
+  font-size: var(--heading-font-size-s);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--heading-line-height-s);
+}
+
+.form .contact-card-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form .contact-card-item a {
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
+.form .contact-card-item a:hover {
+  text-decoration: underline;
+}

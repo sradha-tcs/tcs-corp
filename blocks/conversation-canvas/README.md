@@ -23,7 +23,7 @@ The Canvas is the TCS "ask us a question" entry point: an optional icon, eyebrow
 
 **Data source.** Authored properties; the site menu and the Primary navigation come from the locale's query index (`path`, `title`); Primary suggestions from the page's tags labelled from the taxonomy; UI texts from placeholders.
 
-**Related blocks.** Header ([README](../header/README.md), hosts the header Canvas and announces its menu), Footer (hosts the footer Canvas), Form Variations ([README](../form-variations/README.md), for data capture), Columns Container ([README](../columns-container/README.md)).
+**Related blocks.** Header ([README](../header/README.md), hosts the header Canvas and announces its menu), Footer (hosts the footer Canvas), Form Variations ([README](../form/README.md), for data capture), Columns Container ([README](../columns-container/README.md)).
 
 **When to use.** To invite free-text questions or searches; to give quick navigation through a section of the site; at most one Primary (sticky) Canvas per page.
 
@@ -1067,7 +1067,7 @@ Evidence to collect (without secrets): the page URL on aem.page, `document.docum
 ## Related Documentation
 
 - [Blocks documentation](../README.md)
-- [Header](../header/README.md) (host of the header Canvas, `header:menu`), [Form Variations](../form-variations/README.md), [Columns Container](../columns-container/README.md); footer host: [`footer.js`](../footer/footer.js)
+- [Header](../header/README.md) (host of the header Canvas, `header:menu`), [Form (AEM Forms)](../form/README.md), [Columns Container](../columns-container/README.md); footer host: [`footer.js`](../footer/footer.js)
 - Model file: [`_conversation-canvas.json`](_conversation-canvas.json)
 - Tests: [canvas journey tests](../../test/conversation-canvas/canvas-journey.test.mjs), [motion tests](../../test/motion/motion.test.mjs)
 - Shared code: [decorators README](../../decorators/README.md), [utils README](../../utils/README.md), [data-layer decorator](../../decorators/data-layer-decorator.js), [privacy utils](../../utils/privacy.js)

@@ -1,0 +1,59 @@
+{
+  "definitions": [
+    {
+      "title": "Saved Entries (Save Details)",
+      "id": "saved-entries",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/fd/components/form/panelcontainer/v1/panelcontainer",
+            "template": {
+              "jcr:title": "ACADEMIC BACKGROUND",
+              "fieldType": "panel",
+              "fd:viewType": "saved-entries",
+              "minEntries": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "saved-entries",
+      "fields": [
+        {
+          "component": "tab",
+          "label": "Basic",
+          "name": "basic"
+        },
+        {
+          "...": "../../models/form-common/_basic-input-fields.json#/fields"
+        },
+        {
+          "...": "../../models/form-common/_help-container.json#/fields"
+        },
+        {
+          "component": "tab",
+          "label": "Entries",
+          "name": "entries"
+        },
+        {
+          "component": "text",
+          "name": "saveLabel",
+          "label": "Save button label",
+          "valueType": "string",
+          "description": "Empty: Save Details (placeholder saveDetails)."
+        },
+        {
+          "component": "number",
+          "name": "minEntries",
+          "label": "Minimum entries",
+          "valueType": "number",
+          "value": 1,
+          "description": "The entries a visitor must save before the form can be sent (0: optional). The entries are sent as a list under the panel's Name."
+        }
+      ]
+    }
+  ]
+}

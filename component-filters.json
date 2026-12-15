@@ -137,22 +137,6 @@
     ]
   },
   {
-    "id": "form-variations",
-    "components": [
-      "field-text",
-      "field-select",
-      "field-combined",
-      "field-textarea",
-      "field-calendar",
-      "field-checkbox",
-      "field-richtext",
-      "field-repeater",
-      "contact-card",
-      "field-cta",
-      "field-submit"
-    ]
-  },
-  {
     "id": "form",
     "components": [
       "captcha",
@@ -179,7 +163,11 @@
       "text-input",
       "tnc",
       "wizard",
-      "range"
+      "range",
+      "date-range",
+      "back-button",
+      "saved-entries",
+      "contact-card"
     ]
   },
   {

@@ -83,7 +83,7 @@ Keep names short, lower case and valid in a host name (branch, repository and ow
 | Anchor ids | `anchor-` prefix, validated `^anchor-[a-z0-9][a-z0-9-]*$`; duplicates get `-2`, `-3` | [decorators/block-options-decorator.js](../../../decorators/block-options-decorator.js) |
 | CSS classes | Scoped to the block (`.{block} .item-list`); never `{block}-container` or `{block}-wrapper` (used by sections) | AGENTS.md "CSS" |
 | Placeholder keys | camelCase in code with an English fallback: `t('nextSlide', 'Next slide')`; the sheet's Key may use any casing | [utils/README.md](../../../utils/README.md) |
-| DOM events | `{block or module}:{event}` custom events: `tabs:reveal`, `tabs:change`, `tabs:tab-update`, `form-variations:submit`, `header:menu`, `conversation-canvas:search`, `animation:failed` | AGENTS.md "Shared events and helpers", block READMEs, `grep "new CustomEvent"` |
+| DOM events | `{block or module}:{event}` custom events: `tabs:reveal`, `tabs:change`, `tabs:tab-update`, `form:result`, `header:menu`, `conversation-canvas:search`, `animation:failed` | AGENTS.md "Shared events and helpers", block READMEs, `grep "new CustomEvent"` |
 | Data layer types | `tcs-corp/components/{block}`; ids from the block id (Anchor ID), else `{block}-{n}` | [decorators/data-layer-decorator.js](../../../decorators/data-layer-decorator.js) |
 | Tests | `test/<area>/<topic>.test.mjs` (Node test runner) | [package.json](../../../package.json) |
 | Shared modules | `decorators/{purpose}-decorator.js`, `utils/{purpose}.js`, one purpose per file | [decorators/README.md](../../../decorators/README.md), [utils/README.md](../../../utils/README.md) |

@@ -1,0 +1,51 @@
+/*
+ * Back Button (site component): the blue Back pill of the Form Variations design (Figma Form
+ * 7809-30126: 106 x 50px, 16px arrow left, 8px before the label), at the start of the form
+ */
+.form .field-wrapper:has(> .form-back) {
+  padding-block-end: var(--space-400);
+}
+
+.form button.form-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-200);
+  width: auto;
+  min-height: 3.125rem;
+  border: var(--border-width-100) solid var(--color-bg-brand);
+  border-radius: var(--radius-full);
+  padding: var(--space-300) calc(var(--space-600) - var(--border-width-100));
+  background: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+  font-family: var(--body-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.form button.form-back::before {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentcolor;
+  content: '';
+  mask: url('../../../../icons/arrow-left.svg') center / contain no-repeat;
+}
+
+.form button.form-back:is(:hover, :focus-visible) {
+  border-color: var(--color-bg-brand-hover);
+  background: var(--color-bg-brand-hover);
+  color: var(--color-text-on-brand);
+}
+
+.form button.form-back:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* no trailing arrow (the forms block's button arrow is for the submit button) */
+.form button.form-back::after {
+  content: none;
+}

@@ -11,8 +11,8 @@ checks) live in [`../utils`](../utils/README.md).
 | `icon-button-decorator.js` | `createIconButton` | gen-carousel, article meta decorator, modal, embed, video, filter-list, conversation-canvas |
 | `content-buttons-decorator.js` | `decorateButtons` (authored links in content become buttons) | `scripts.js`, `editor-support.js` |
 | `link-decorator.js` | `setLinkTarget` (open in a new window), `announceNewTab` (tells screen reader users a link opens in a new tab: hidden text, or added to its aria-label) | button decorator, teaser, list, page-header |
-| `heading-decorator.js` | `buildHeading` (Title + Title Type), `HEADINGS` | teaser, image-collage, quote, testimonial, filter-list, form-variations |
-| `content-decorator.js` | `fromCell` (property content into an element, keeping editor instrumentation) | teaser, image-collage, quote, testimonial, page-header, form-variations |
+| `heading-decorator.js` | `buildHeading` (Title + Title Type), `HEADINGS` | teaser, image-collage, quote, testimonial, filter-list |
+| `content-decorator.js` | `fromCell` (property content into an element, keeping editor instrumentation) | teaser, image-collage, quote, testimonial, page-header |
 | `editor-item-decorator.js` | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded only in the editor) | hero, page-header, teaser, image-collage, testimonial, anchor-list, filter-list, footer, stats decorator |
 | `image-decorator.js` | `pictureOf` (image with its alt text field) | teaser, image-collage, quote, testimonial, page-header |
 | `scroller-decorator.js` | `createScroller` (previous / next, scroll indicator, mouse drag, keyboard, loop and initial item for a CSS horizontal scroller; active only while it scrolls) | card list decorator |

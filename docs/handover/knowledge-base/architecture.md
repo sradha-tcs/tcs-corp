@@ -161,14 +161,14 @@ Pages consist of sections holding default content and blocks; page and bulk meta
 
 | Kind | Examples | How it runs |
 | --- | --- | --- |
-| Authored blocks | Hero, Teaser, List, Cards, Filter List, Accordion, Table, Video, Form Variations, Conversation Canvas | `decorateBlocks` + `loadBlock`; inventory and status in [blocks/README.md](../../../blocks/README.md) |
+| Authored blocks | Hero, Teaser, List, Cards, Filter List, Accordion, Table, Video, Form (AEM Forms), Conversation Canvas | `decorateBlocks` + `loadBlock`; inventory and status in [blocks/README.md](../../../blocks/README.md) |
 | Structural blocks | `header`, `footer` | built by `loadHeader` (scripts.js, lazy phase) / `loadFooter` (lazy phase); content from reference pages ([tcs-header](../../../blocks/header/README.md), [footer](../../../blocks/footer/README.md)) |
 | Section containers | Gen Carousel, Tabs Container, Columns Container | the section is wrapped in a synthetic block by `buildCarouselSections`, `buildTabsSections`, `buildColumnsSections`; the container fields arrive as section data attributes and `applySectionBlockOptions` turns `container*` fields into block classes |
 | Fragments | Fragment block, nav and footer pages, modals, tab fragments | `loadFragment(path, from)` in `blocks/fragment/fragment.js` fetches `{path}.plain.html` and decorates it; recursion stopped by the chain of including fragments ([fragment](../../../blocks/fragment/README.md)) |
 | Additional tab | Anchor ID, Hide block, spacing, animation | `classes_*` fields as block classes; `decorators/block-options-decorator.js`, `decorators/motion-decorator.js`, `styles/styles.css` |
 | Shared modules | 28 decorators, 26 utils | [decorators/README.md](../../../decorators/README.md), [utils/README.md](../../../utils/README.md) |
 
-Shared events (AGENTS.md "Shared events and helpers"): `tabs:reveal` (opens the tab holding its target), `header:menu` (header menu state for the Canvas journey), `form-variations:submit` (with `detail.respondWith(promise)`), `conversation-canvas:search` (cancelable search hand-off), `conversation-canvas:busy` / `:stop` (an answer pending on the answers page), `conversation-canvas:answer` (an AI model answers with `detail.respondWith(promise)`; else the dummy model, KB-D-095).
+Shared events (AGENTS.md "Shared events and helpers"): `tabs:reveal` (opens the tab holding its target), `header:menu` (header menu state for the Canvas journey), `form:result` (a form's outcome, `blocks/form/tcs-submit.js`))`), `conversation-canvas:search` (cancelable search hand-off), `conversation-canvas:busy` / `:stop` (an answer pending on the answers page), `conversation-canvas:answer` (an AI model answers with `detail.respondWith(promise)`; else the dummy model, KB-D-095).
 
 ## Integration architecture
 
@@ -184,7 +184,7 @@ Shared events (AGENTS.md "Shared events and helpers"): `tabs:reveal` (opens the 
 | AEP Web SDK | Through Adobe Tags | Not configured (blocked: measurement plan) |
 | Adobe Analytics, CJA, Target, AJO | — | No integration exists in the repository |
 | Consent | — | No consent mechanism is implemented |
-| Form back end | `form-variations:submit` event; no endpoint in code | No verified back end was identified |
+| Form back end | AEM Forms (`blocks/form`): each form's Submit URL (JSON `{ formTitle, data }`) or its AEM submit action | No verified back end was identified |
 | Search service | `conversation-canvas:search` event, else the authored Search page with `?q=`, else the Canvas answers page (`canvas.html`, dummy model until an AI model answers `conversation-canvas:answer`, KB-D-095) | No verified search or AI service was identified |
 | Third-party media | YouTube (incl. `youtube-nocookie.com`), Vimeo, X widgets, only for authored embeds | Active |
 | Operational telemetry | `sampleRUM` in `scripts/aem.js`; `404.html` sends a `404` checkpoint | Active |

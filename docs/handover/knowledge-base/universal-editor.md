@@ -91,7 +91,7 @@ Edge Delivery publishes only semantic formatting (strong, em, u, del, sub, sup, 
 
 - **At most three short tabs per model, the last one Additional.** Universal Editor collapses the tabs into a dropdown when they don't fit on one line. No model has more than three tabs; 28 models end with Additional (e.g. Content / Display / Additional for List and Cards, Content / Style / Additional for Hero and Teaser, Video / Playback / Additional for Video). Header and Footer have no Additional tab.
 - **Key-value blocks**: tabs only group fields in the dialog; regrouping them changes nothing in the content.
-- **Other blocks**: AEM adds an empty row for each dialog tab (Form Variations, Table, Accordion, Hero, Embed, Fragment, Modal): read rows by `data-aue-prop` in the editor, else skip empty tab rows, never "the first row".
+- **Other blocks**: AEM adds an empty row for each dialog tab (Table, Accordion, Hero, Embed, Fragment, Modal): read rows by `data-aue-prop` in the editor, else skip empty tab rows, never "the first row".
 - **Item models** (List Item, Card, Tab item, Anchor Link, Stats, Filter Category / Page): each tab is an empty cell of the row, so a tab change shifts the cells. Keep the layout constants and their tests in step: `ITEM_LAYOUT` (`blocks/list/list-data.js`, `blocks/anchor-list/anchor-list.js`, `blocks/tabs/tabs.js`), `CARD_LAYOUT` (`blocks/cards/cards-data.js`), `CATEGORY_LAYOUT` / `PAGE_LAYOUT` (`blocks/filter-list/filter-list.js`); `withoutTabCells` and `matchCells` in `utils/cells.js` drop tab cells and match cells to fields; `test/model-layout.mjs` derives the expected cells from the model.
 
 ## Field and Property Naming
@@ -104,7 +104,7 @@ The naming rules follow what AEM delivers, verified on aem.page in the block aud
 | Element grouping | `<group>_<field>` fields render in one cell in row-per-field blocks; **in key-value blocks grouped fields aren't delivered** | Plain names in key-value blocks | Video `poster` / `posterAlt` (was `placeholder_image`, lost: audit L-2); Hero `content_*` (row-per-field block) |
 | Block options | A field named `classes` or `classes_<name>` arrives as block classes, never as a content row | Presentation options and the Additional tab | `classes_anchor`, `classes_paddingtop`, Teaser `classes` |
 | Section fields | **Sections don't get their `classes_*` fields delivered**: only `style` (as classes) and other fields as data attributes | Section containers use `container*` names, turned into classes by `applySectionBlockOptions` (`scripts/scripts.js`) | `containerAnchor`, `containerHide`, `containerAnimation`, `containerPaddingTop` (re-audit R-L-1) |
-| Item node name | An item's `name` property is delivered in class-name form, and an item model with `classes` starts with a cell `<node name>, <classes>` | A value whose case matters gets its own field | Form Variations `fieldName` (re-audit R-D-1); first cell `email, field-text` |
+| Item node name | An item's `name` property is delivered in class-name form, and an item model with `classes` starts with a cell `<node name>, <classes>` | A value whose case matters gets its own field | (re-audit R-D-1); first cell `email, field-text` |
 | Non-image references | A Lottie `.json` or PDF reference is delivered as a link whose text is its Alt | Read it with `animationLabel` (`utils/media.js`) | Hero / Teaser Lottie alt (re-audit R-B-3) |
 | Built-in components | Built-in Button, Title, Image and Text deliver only their fixed fields; built-in Columns no `classes_*` | Don't add fields to built-in models | Button (basic), Columns Additional tab removed |
 | Field name syntax | Letters, digits, `_`, `-`, `:`; starts with a letter; at most one `_` and one `:` | `xwalk/invalid-field-name` | `classes_animationspeed`, `jcr:title` |
@@ -118,7 +118,7 @@ Property naming habits in the models: camelCase names (`showEyebrow`, `desktopCo
 | Anchor ID | `classes_anchor` (24 models), validated `^anchor-[a-z0-9][a-z0-9-]*$` | `containerAnchor` (same validation) |
 | Hide block | `classes_hideblock` (25 models) | `containerHide` |
 | Animation Type, Motion Speed, Animation Trigger | `classes_animation`, `classes_animationspeed`, `classes_animationtrigger` (17 models) | `containerAnimation`, `containerAnimationSpeed`, `containerAnimationTrigger` (Columns Container, Gen Carousel, Tabs Container) |
-| Background animation | `classes_bganimation` (Hero, Teaser, Quote, Testimonial, Form Variations, Conversation Canvas) | none |
+| Background animation | `classes_bganimation` (Hero, Teaser, Quote, Testimonial, Conversation Canvas) | none |
 | Padding / Margin Left, Right, Top, Bottom | `classes_padding*`, `classes_margin*` (`--space-*` tokens: `pt-400` = `var(--space-400)`) | `containerPadding*`, `containerMargin*` |
 
 `decorators/block-options-decorator.js` makes the anchor class the block's id (de-duplicated with `-2`, `-3`); `styles/styles.css` applies Hide block and spacing; `utils/motion.js` and `decorators/motion-decorator.js` run the animations. Motion Speed and Animation Trigger show only once an animation is chosen (condition on `classes_animation`). Copy the tab from an existing `_<block>.json` into a new block model; the Tab item's Additional tab has only Hide block and the Column Break's has no animation fields.

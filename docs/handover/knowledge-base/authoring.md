@@ -95,7 +95,7 @@ What the **Add (+)** picker offers is defined by the filters in [component-filte
 | Container | Allowed components |
 | --- | --- |
 | Main (the page) | Section, Gen Carousel, Tabs Container, Columns Container |
-| Section | Text, Text Block, Image, Image Block, Button (Button Block), Title, Title Block, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs (block), Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards, Fragment, Footer, Header |
+| Section | Text, Text Block, Image, Image Block, Button (Button Block), Title, Title Block, Page Header, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs (block), Table, Table List, List, Separator, Embed, Video, Modal, Form (Adaptive Form), Filter List, Conversation Canvas, Cards, Fragment, Footer, Header |
 | Columns Container | Column Break, then the Section's components except Page Header, Footer and Header |
 | Tabs Container | Tab, Column Break, then the Section's components except Page Header, Conversation Canvas, Footer and Header |
 | Gen Carousel | Hero, Teaser |
@@ -122,7 +122,7 @@ Each block README holds the dialog fields per tab (generated from the models), t
 | Embed | [embed](../../../blocks/embed/README.md) | Section, Columns Container, Tabs Container | Active |
 | Filter List | [filter-list](../../../blocks/filter-list/README.md) | Section, Columns Container, Tabs Container | Active |
 | Footer | [footer](../../../blocks/footer/README.md) | Section (on the footer reference page) | Active |
-| Form Variations | [form-variations](../../../blocks/form-variations/README.md) | Section, Columns Container, Tabs Container | Active |
+| Form (Adaptive Form) | [form](../../../blocks/form/README.md) | Section, Columns Container, Tabs Container | Active (Proposed, KB-D-119) |
 | Fragment | [fragment](../../../blocks/fragment/README.md) | Section, Columns Container, Tabs Container | Active |
 | Gen Carousel | [gen-carousel](../../../blocks/gen-carousel/README.md) | Main (page) | Active |
 | Hero | [hero](../../../blocks/hero/README.md) | Section, Columns Container, Tabs Container, Gen Carousel | Active |
@@ -153,7 +153,7 @@ Every block model except the header and footer ends with an **Additional** tab (
 | Hide block | `classes_hideblock` | Hidden on the site and in Preview; faded in edit mode; the content stays in the delivered HTML (not an embargo mechanism) |
 | Padding / Margin Left, Right, Top, Bottom | `classes_padding*`, `classes_margin*` | `--space-*` tokens, the same at every breakpoint |
 | Animation Type, Motion Speed, Animation Trigger | `classes_animation*` | Content animation on 19 blocks; never in edit mode or for reduced motion ([docs/animation/README.md](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/animation/README.md)) |
-| Background animation | `classes_bganimation` | Hero, Teaser, Quote, Testimonial, Form Variations, Conversation Canvas |
+| Background animation | `classes_bganimation` | Hero, Teaser, Quote, Testimonial, Conversation Canvas |
 
 Container sections (Columns Container, Tabs Container, Gen Carousel) carry the same options as `container*` fields (`containerAnchor`, `containerHide`, ...), applied by `applySectionBlockOptions` in [scripts/scripts.js](../../../scripts/scripts.js).
 

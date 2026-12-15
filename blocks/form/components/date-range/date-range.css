@@ -1,0 +1,7 @@
+/*
+ * Date Range (site component): a Date Input in the TCS theme (themes/tcs/tcs.css); the days its
+ * rule doesn't allow are blocked by the date picker (the field's min), so nothing more is needed
+ */
+.form [data-date-range] input[type='date'] {
+  cursor: pointer;
+}

@@ -1,0 +1,78 @@
+/*
+ * Saved Entries (site component): the Form Variations Repeatable Section: the saved entries as
+ * grey cards with a delete button above the fields, Save Details below them (grey, the brand blue
+ * on hover and focus)
+ */
+.form fieldset.saved-entries .saved-entries-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  margin: 0;
+  padding: 0 var(--space-300);
+  list-style: none;
+  grid-column: 1 / -1;
+}
+
+.form fieldset.saved-entries .saved-entries-list:empty {
+  display: none;
+}
+
+.form fieldset.saved-entries .saved-entries-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
+  border-radius: var(--radius-200, 0.5rem);
+  padding: var(--space-400);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+}
+
+.form fieldset.saved-entries button.saved-entries-delete {
+  flex: none;
+  width: 2.25rem;
+  min-height: 2.25rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+
+.form fieldset.saved-entries button.saved-entries-delete::before {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  margin: auto;
+  background-color: currentcolor;
+  content: '';
+  mask: url('../../../../icons/close.svg') center / contain no-repeat;
+}
+
+.form fieldset.saved-entries button.saved-entries-delete:is(:hover, :focus-visible) {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-default);
+}
+
+.form fieldset.saved-entries .saved-entries-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-400);
+  padding: 0 var(--space-300);
+  grid-column: 1 / -1;
+}
+
+.form fieldset.saved-entries .saved-entries-status {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--label-font-size);
+}
+
+/* the mandatory marker of the panel's fields (required on Save Details, not on submit) */
+.form fieldset.saved-entries [data-saved-required='true'] > label::after {
+  content: '*';
+}

@@ -99,7 +99,7 @@ describe('background colour', () => {
 
 describe('authoring fields', () => {
   const blocks = readdirSync(blocksDir).filter((name) => existsSync(new URL(`${name}/_${name}.json`, blocksDir)));
-  const BACKGROUND_BLOCKS = ['conversation-canvas', 'form-variations', 'hero', 'image-collage', 'quote', 'teaser', 'testimonial'];
+  const BACKGROUND_BLOCKS = ['conversation-canvas', 'hero', 'image-collage', 'quote', 'teaser', 'testimonial'];
   // columns: AEM doesn't deliver classes_* on the built-in Columns component (no Additional tab)
   // form: the AEM Forms container's properties are the form's JSON properties, not block classes
   const NO_ANIMATION = ['anchor-list', 'column-break', 'columns', 'footer', 'form', 'fragment', 'modal', 'separator', 'tab', 'header'];

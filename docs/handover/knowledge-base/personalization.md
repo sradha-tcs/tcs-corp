@@ -44,7 +44,7 @@ Script hooks that exist but have no caller in the repository:
 | `setConversationCanvasSuggestions(block, suggestions)` | Conversation Canvas (Primary, sticky) | The page's tag labels as suggestion pills ([`blocks/conversation-canvas/README.md`](../../../blocks/conversation-canvas/README.md)) |
 | `setConversationCanvasFilters(block, tags)` | Conversation Canvas (Secondary) | No filter tags (the list stays hidden) |
 | `conversation-canvas:search` DOM event (cancelable) | Conversation Canvas | The Search page with `?q=`, else a "not available" status |
-| `form-variations:submit` DOM event with `detail.respondWith(promise)` | Form Variations | POST to the Submit action, else "not connected" |
+| A form's Submit URL (`blocks/form/tcs-submit.js`) and its rules | AEM forms | POST of `{ formTitle, data }` |
 
 These are integration points (code comments name a personalisation service as one possible caller), not personalization features.
 
@@ -58,7 +58,7 @@ These are integration points (code comments name a personalisation service as on
 | Page metadata | Page properties and the bulk metadata columns, read by `getPageMetadata()` | [`utils/metadata.js`](../../../utils/metadata.js) |
 | Query index | Metadata columns indexed per page (below) | [`helix-query.yaml`](../../../helix-query.yaml), [`utils/query-index.js`](../../../utils/query-index.js) |
 | Delayed phase | `scripts/delayed.js`, imported 3 seconds after load, where the planned Tags / Web SDK embed goes | [`scripts/scripts.js`](../../../scripts/scripts.js) `loadDelayed` |
-| Shared DOM events | `tabs:change`, `tabs:reveal`, `header:menu`, `conversation-canvas:search`, `form-variations:submit` | [`AGENTS.md`](../../../AGENTS.md) (Shared events and helpers) |
+| Shared DOM events | `tabs:change`, `tabs:reveal`, `header:menu`, `conversation-canvas:search` | [`AGENTS.md`](../../../AGENTS.md) (Shared events and helpers) |
 
 ## Data that could feed personalization
 

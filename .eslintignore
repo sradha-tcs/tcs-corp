@@ -2,7 +2,14 @@ helix-importer-ui
 dompurify.min.js
 *.min.js
 # AEM Forms block (adobe-rnd/aem-boilerplate-forms, vendored as is): the site's own files are linted
-blocks/form/**
+blocks/form/*
 !blocks/form/tcs-submit.js
+!blocks/form/tcs-dates.js
 !blocks/form/_form.json
+!blocks/form/components
+blocks/form/components/*
+!blocks/form/components/date-range
+!blocks/form/components/back-button
+!blocks/form/components/saved-entries
+!blocks/form/components/contact-card
 scripts/form-editor-support.js
