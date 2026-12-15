@@ -8,7 +8,7 @@ The Gen Carousel shows a sequence of slides one at a time, with previous / next 
 | Display name | Gen Carousel |
 | Block type | Container section (synthetic block built from the section; its children are slides) |
 | Status | Active |
-| Parent / children | Added at the page level (filter `main`); children: Hero, Teaser, Video and Cards blocks (filter `gen-carousel`) |
+| Parent / children | Added at the page level (filter `main`); children: Hero, Teaser, Video and Cards blocks as slides, and Title, Text and Button Blocks before the first slide as the header (filter `gen-carousel`) |
 | Owner / version / date | Owner: Not recorded; version: 1.0 (handover 6.24.8); date: Not recorded |
 
 ## Overview
@@ -18,6 +18,8 @@ The Gen Carousel shows a sequence of slides one at a time, with previous / next 
 **User experience.** One slide is visible at a time. With two or more slides, controls appear below the slides: a pause / play button (Auto modes), previous and next arrows (Manual modes) and one dot per slide (the current one a wide brand pill). Slides can be swiped or scrolled (except in Auto-only mode). Autoplay pauses while the pointer is over the slides, while keyboard focus is inside the carousel, when it is mostly off screen and when the browser tab is hidden.
 
 **Header.** Optional **Title** (with its **Heading type**, H2 by default), **Description** (rich text) and a **CTA** (CTA link, CTA text, CTA style: Text link with an arrow, Primary or Secondary button) at the top of the Content tab render a header above the slides: the title and description on the left, the CTA on the right in line with the title (stacked below 900px). Nothing is shown when none of them is authored. The title also names the carousel region when no Accessible name is set.
+
+**Authored header (for crawlers).** The header fields above arrive in the page's HTML only as attributes of the section, which crawlers that don't run JavaScript (AI crawlers) don't read as content. To give them the heading, text and link, add a **Title Block** (heading level H2), a **Text Block** and a **Button Block** as the first components of the carousel, before the first slide: they become the header (title and text on the left, the button on the right), their heading, text and link are in the delivered HTML, and the header fields are then ignored. Carousels without them keep the header from the fields (AI crawlability audit B.12).
 
 **Arrows.** **Arrow navigation style** places the previous / next arrows (one dropdown: the former Navigation arrow style is merged into it): Default (arrows inline with the dots below the slides), Overlay Circle Chevrons (royal blue circles on the slide edges, faded at the first and last slide), Inline with Dots, Top-Right Header Arrows (long-tail arrows above the slides), Outside Edge Bold Chevrons (outside the slide edges), None (dots only), Minimal Outline Triangles (on white circles on the slide edges), 01 / 05 Counter with Arrows (counter and outline arrows inside the bottom of the slides), White Circle Arrows (hide at ends) (white circles on the slide edges, the end arrow hidden, no dots) and White Circle Arrows (on hover, hide at ends) (the same, shown while the pointer is over the slides). The bar with the pause / play button (Auto modes) and the dots is below the slides.
 
@@ -215,7 +217,7 @@ B = Slide 2 shown
 ## For Content Authors
 
 1. **Add the section.** In Universal Editor select the page (main) in the content tree, choose **Add (+)** and pick **Gen Carousel**. It is offered only at the page level, like a Section. A new carousel stores Style Default, Navigation Manual and Autoplay interval 5.
-2. **Open its properties.** Select the Gen Carousel; the panel shows **Content** and **Additional**. Optionally fill in the header at the top of the Content tab: **Title**, **Heading type**, **Description**, **CTA link**, **CTA text** and **CTA style**.
+2. **Open its properties.** Select the Gen Carousel; the panel shows **Content** and **Additional**. Optionally fill in the header at the top of the Content tab: **Title**, **Heading type**, **Description**, **CTA link**, **CTA text** and **CTA style**; or, so crawlers read it too, add a **Title Block**, **Text Block** and **Button Block** as the first components of the carousel (they become the header, and the header fields are ignored).
 3. **Choose the navigation (Content tab).** **Navigation**: Manual (arrows, dots, swipe), Auto (autoplay with a pause button and dots) or Manual and Auto (both). Below it, **Arrow navigation style** (shown unless Navigation is Auto). With Auto or Manual and Auto, set **Autoplay interval (seconds)** (2 to 30). Enter an **Accessible name** that describes the slides, e.g. "Customer stories" (default "Carousel").
 4. **Add slides.** Select the Gen Carousel, choose **Add (+)** and pick **Hero** or **Teaser**; author each one as usual (see their documentation). Every block becomes one slide, in content tree order; drag to reorder.
 5. **Style (Content tab).** Default is the standard carousel. **Sticky Scroll Teaser** pins the carousel on desktop while scrolling moves through the slides (see Variations); it doesn't play in the editor, so check it on aem.page at desktop width.
@@ -232,7 +234,7 @@ B = Slide 2 shown
 
 ### Gen Carousel (`gen-carousel`)
 
-Model `gen-carousel`; template name "Gen Carousel" (the block class AEM renders); children: `hero`, `teaser`, `video`, `cards`.
+Model `gen-carousel`; template name "Gen Carousel" (the block class AEM renders); children: `title-block`, `text-block`, `button-block`, `hero`, `teaser`, `video`, `cards`.
 
 Stored on a new component (definition template): `style` = `"gen-carousel-section"`, `carouselNavigation` = `"manual"`, `arrowNavigationStyle` = `"default"`, `carouselInterval` = `5`.
 
@@ -280,6 +282,7 @@ Notes on the significant fields:
 - **Navigation arrow style (merged).** The former field `arrowStyle` is no longer in the dialog: its options are in Arrow navigation style. A value authored in it is still delivered (`data-arrowstyle`) and read by `buildCarouselSections` when Arrow navigation style is empty or Default; none of its values is a wired option yet, so carousels authored with it look as before.
 - **Arrow navigation style.** Delivered as `data-arrownavigationstyle`; `buildCarouselSections` gives the block the class of every option but Default (`arrows-overlay-circle`, `arrows-inline-dots`, `arrows-top-right`, `arrows-outside`, `arrows-none`, `arrows-triangle`, `arrows-counter`, `arrows-white-circle`; `arrows-white-circle` + `arrows-on-hover` for the on-hover option); Default and unknown values keep the arrows inline with the dots. A new carousel stores Default. `test/gen-carousel/gen-carousel-arrow-wiring.test.mjs` checks that every option is wired and its icons exist.
 - **Header fields.** Title (`title`), Heading type (`headingLevel`), Description (`description`, rich text), CTA link (`ctaLink`), CTA text (`ctaLabel`) and CTA style (`ctaStyle`) are delivered as the section's `data-title`, `data-headinglevel`, `data-description`, `data-ctalink`, `data-ctalabel`, `data-ctastyle`; `buildCarouselSections` copies them to the block and `gen-carousel.js` builds `.gen-carousel-intro` from them (`readIntro`, `gen-carousel-intro.js`) and removes the attributes. Heading type and CTA text use `headingLevel` and `ctaLabel` because names ending in Type / Text fold into another field (AEM delivery rules, lint rule `xwalk/no-orphan-collapsible-fields`; KB-D-094). Heading type: H1 to H6, H2 when missing or unknown. The Description's HTML is parsed in an inert document and rebuilt with the formatting tags only (paragraphs, lists, bold, italic, underline, sub / superscript, line breaks, links with a safe href); script and style content is dropped. CTA link: a safe URL; an AEM path becomes its published path outside AEM author; the CTA needs a link, and without CTA text it reads "View all" (placeholder `viewAll`). CTA style: Text link (`link-button`, chevron), Primary or Secondary button (`createButton`); Text link when missing or unknown. The region is labelled by the title (`aria-labelledby`) when no Accessible name is authored; an authored Accessible name still wins.
+- **Authored header.** The leading contents whose block is a Title, Text or Button Block (`HEADER_BLOCKS`, `headerCount` in `gen-carousel-intro.js`, pure, unit tested) are moved into `.gen-carousel-intro.gen-carousel-intro-authored` by `buildAuthoredIntro` (Title and Text Blocks in `.gen-carousel-intro-text`, Button Blocks in `.gen-carousel-intro-cta`; the first Title Block wrapper names the region) and aren't slides; the header data attributes are then removed unread. They're decorated as blocks where they are (the section loads its blocks after the carousel), keeping their editor instrumentation; the Text Block takes the description's secondary colour.
 - **Accessible name.** Delivered as `data-carouselarialabel`; becomes the region's `aria-label` (else the placeholder `carousel`, "Carousel").
 - **Autoplay interval (seconds).** The model limits it to 2–30; the code reads `data-interval`, uses 5 when missing or invalid and at least 2 seconds.
 - **Legacy mapping.** None for the carousel fields.
@@ -666,7 +669,7 @@ blocks/gen-carousel/
 
 ## For Site Administrators
 
-- **Availability.** Offered in the `main` filter (with Section, Tabs Container and Columns Container); allowed children Hero and Teaser (`gen-carousel` filter).
+- **Availability.** Offered in the `main` filter (with Section, Tabs Container and Columns Container); allowed children Title Block, Text Block, Button Block (the header, before the first slide), Hero, Teaser, Video and Cards (`gen-carousel` filter).
 - **Model governance.** `blocks/gen-carousel/_gen-carousel.json` (definition with the section resource type and template values, model, filter), aggregated by `npm run build:json`.
 - **Publishing dependencies.** The slides' DAM assets (non-image assets such as Lottie JSON must be published themselves); the locale's placeholders.
 - **Localization.** Slides authored per locale; control labels and role descriptions from the placeholders (keep the `{n}` and `{total}` variables).
@@ -807,6 +810,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Authored header: Title, Text and Button Blocks before the first slide are the header (heading, text and link in the delivered HTML for crawlers); the header fields stay the fallback (AI crawlability audit B.12) | Requested change | 15 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.30 | The Additional tab fields are `container*` (AEM doesn't deliver a section's `classes_*`), applied to the carousel block | docs/handover revision history | 20 October 2026 |
 | Handover 2.31 | Container sections' Additional tab verified on aem.live (`data-containeranimation`, `data-containeranimationspeed`) | docs/handover revision history | 20 October 2026 |

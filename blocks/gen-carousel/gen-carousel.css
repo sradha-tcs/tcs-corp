@@ -91,6 +91,12 @@
   flex: 0 0 auto;
 }
 
+/* authored header (Title, Text and Button Blocks before the first slide): the text in the
+   description's colour, as the Description field */
+.gen-carousel .gen-carousel-intro-authored .text-block {
+  color: var(--color-text-secondary);
+}
+
 @media (width >= 900px) {
   .gen-carousel .gen-carousel-intro {
     flex-direction: row;

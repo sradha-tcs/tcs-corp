@@ -5,7 +5,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  CTA_STYLES, DEFAULT_CTA_STYLE, DEFAULT_HEADING, INTRO_KEYS, ctaHref, readIntro,
+  CTA_STYLES, DEFAULT_CTA_STYLE, DEFAULT_HEADING, HEADER_BLOCKS, INTRO_KEYS, ctaHref, headerCount,
+  readIntro,
 } from '../../blocks/gen-carousel/gen-carousel-intro.js';
 
 const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
@@ -78,5 +79,29 @@ describe('Gen Carousel header: content', () => {
     assert.equal(ctaHref('/content/tcs-corp/us/en/about.html', false), '/en/about');
     assert.equal(ctaHref('/content/tcs-corp/us/en/about.html', true), '/content/tcs-corp/us/en/about.html', 'the editor keeps the AEM path');
     assert.equal(readIntro({ ctalink: SCRIPT_URL, ctalabel: 'x' }), null);
+  });
+});
+
+describe('Gen Carousel header: authored blocks', () => {
+  it('counts the Title, Text and Button Blocks before the first slide', () => {
+    assert.deepEqual(HEADER_BLOCKS, ['title-block', 'text-block', 'button-block']);
+    assert.equal(headerCount([['title-block', 'block'], ['text-block'], ['button-block'], ['hero'], ['teaser']]), 3);
+    assert.equal(headerCount([['title-block'], ['hero'], ['text-block']]), 1);
+  });
+
+  it('counts none when the carousel starts with a slide (the section fields make the header)', () => {
+    assert.equal(headerCount([['hero'], ['title-block'], ['teaser']]), 0);
+    assert.equal(headerCount([['teaser'], ['cards']]), 0);
+    assert.equal(headerCount([[], ['title-block']]), 0);
+    assert.equal(headerCount([]), 0);
+  });
+
+  it('counts every content when there are only header blocks', () => {
+    assert.equal(headerCount([['title-block'], ['button-block']]), 2);
+  });
+
+  it('offers the three header blocks in the carousel, before the slide components', () => {
+    const filter = JSON.parse(read('component-filters.json')).find((f) => f.id === 'gen-carousel');
+    assert.deepEqual(filter.components, ['title-block', 'text-block', 'button-block', 'hero', 'teaser', 'video', 'cards']);
   });
 });

@@ -152,6 +152,9 @@
   {
     "id": "gen-carousel",
     "components": [
+      "title-block",
+      "text-block",
+      "button-block",
       "hero",
       "teaser",
       "video",

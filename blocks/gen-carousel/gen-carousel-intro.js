@@ -6,6 +6,11 @@
  * data-headinglevel, data-description, data-ctalink, data-ctalabel, data-ctastyle) to the block.
  * Heading type is the field headingLevel and CTA text ctaLabel: names ending in Type / Text
  * would fold into another field (AEM delivery rules, xwalk/no-orphan-collapsible-fields).
+ *
+ * Authored header: a Title Block, Text Block or Button Block placed before the first slide is
+ * the header instead (headerCount). Their heading, text and link are in the delivered HTML,
+ * which crawlers that don't run JavaScript read, while the section fields above arrive only as
+ * data attributes; the section fields stay the header of carousels without such blocks.
  */
 import { isSafeUrl } from '../../utils/links.js';
 import { toPublishedPath } from '../../utils/site.js';
@@ -19,6 +24,21 @@ export const CTA_STYLES = {
   secondary: { view: 'button', type: 'secondary' },
 };
 export const DEFAULT_CTA_STYLE = 'text-link';
+/** the blocks that, before the first slide, make the header (authored, in the delivered HTML) */
+export const HEADER_BLOCKS = ['title-block', 'text-block', 'button-block'];
+
+/**
+ * How many of the carousel's leading contents are header blocks (the rest are slides).
+ * @param {string[][]} blockClasses the class names of each content's block, in order ([] for
+ *   default content)
+ * @returns {number}
+ */
+export function headerCount(blockClasses) {
+  const isHeader = (classes) => HEADER_BLOCKS.some((name) => classes.includes(name));
+  const first = blockClasses.findIndex((classes) => !isHeader(classes));
+  return first === -1 ? blockClasses.length : first;
+}
+
 /** the data attributes the header is read from (removed from the block once read) */
 export const INTRO_KEYS = ['title', 'headinglevel', 'description', 'ctalink', 'ctalabel', 'ctastyle'];
 

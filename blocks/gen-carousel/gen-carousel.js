@@ -15,12 +15,16 @@ import {
 import {
   ARROW_STYLES, controlsExtras, controlsLayout, readArrowStyle,
 } from './gen-carousel-controls.js';
-import { CTA_STYLES, INTRO_KEYS, readIntro } from './gen-carousel-intro.js';
+import {
+  CTA_STYLES, INTRO_KEYS, headerCount, readIntro,
+} from './gen-carousel-intro.js';
 
 /*
  * Gen Carousel: built by scripts.js from a Gen Carousel section. Every child of the block is a
  * slide, whatever it contains (a Hero, a Teaser or any other block the section allows), so the
- * carousel never depends on the markup of its slides.
+ * carousel never depends on the markup of its slides; only Title, Text and Button Blocks before
+ * the first slide are the header instead (authored, in the delivered HTML, which crawlers read),
+ * else the header comes from the section's Title, Description and CTA fields.
  *
  * Style Sticky Scroll Teaser (class sticky-scroll): on desktop the block is a scroll runway with
  * one step per slide; its stage (slides and controls) is pinned below the header while the page
@@ -128,6 +132,32 @@ function buildIntro(block, t, id) {
   return header.children.length ? header : null;
 }
 
+/**
+ * The header from authored blocks before the first slide (Title, Text and Button Blocks): the
+ * title and text blocks on the left, the buttons on the right, as the fields' header. The blocks
+ * keep their content and editor instrumentation (they're decorated where they are now).
+ * @param {Element[]} wrappers the header blocks' wrappers, in order
+ * @param {string} id the carousel id
+ * @returns {Element}
+ */
+function buildAuthoredIntro(wrappers, id) {
+  const header = document.createElement('div');
+  header.className = 'gen-carousel-intro gen-carousel-intro-authored';
+  const text = document.createElement('div');
+  text.className = 'gen-carousel-intro-text';
+  const cta = document.createElement('div');
+  cta.className = 'gen-carousel-intro-cta';
+  wrappers.forEach((wrapper) => {
+    const isButton = wrapper.firstElementChild?.classList.contains('button-block');
+    (isButton ? cta : text).append(wrapper);
+  });
+  // the region's name: the first title block (its heading, and an eyebrow if any)
+  const title = text.querySelector(':scope > .title-block-wrapper');
+  if (title) title.id = `${id}-title`;
+  header.append(...[text, cta].filter((part) => part.children.length));
+  return header;
+}
+
 /** @returns {number} the autoplay interval in milliseconds */
 function readInterval(block) {
   const seconds = Number(block.dataset.interval) || DEFAULT_INTERVAL;
@@ -146,10 +176,19 @@ export default async function decorate(block) {
 
   block.setAttribute('role', 'region');
   block.setAttribute('aria-roledescription', t('carouselRole', 'carousel'));
-  // the header (Title, Description, CTA) above the slides; not a slide
-  const intro = buildIntro(block, t, id);
+  // the header above the slides, not a slide: the authored Title / Text / Button Blocks before the
+  // first slide, else the section's Title, Description and CTA fields
+  const contents = [...block.children];
+  const blockClasses = contents.map((content) => [...(content.firstElementChild?.classList || [])]);
+  const headerSize = headerCount(blockClasses);
+  let intro;
+  if (headerSize) {
+    INTRO_KEYS.forEach((key) => delete block.dataset[key]);
+    intro = buildAuthoredIntro(contents.slice(0, headerSize), id);
+  } else intro = buildIntro(block, t, id);
+  const slideContents = contents.slice(headerSize);
   // the region's name: the Accessible name, else the Title, else "Carousel"
-  const title = intro?.querySelector('.gen-carousel-title');
+  const title = intro?.querySelector(`#${id}-title`);
   if (!block.hasAttribute('aria-label')) {
     if (title) block.setAttribute('aria-labelledby', title.id);
     else block.setAttribute('aria-label', t('carousel', 'Carousel'));
@@ -163,15 +202,14 @@ export default async function decorate(block) {
   track.tabIndex = 0;
   track.setAttribute('aria-live', 'polite');
 
-  const contents = [...block.children];
-  const slides = contents.map((content, i) => {
+  const slides = slideContents.map((content, i) => {
     const slide = document.createElement('div');
     slide.className = 'gen-carousel-slide';
     slide.id = `${id}-slide-${i + 1}`;
     slide.dataset.cmpId = slide.id;
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', t('slideRole', 'slide'));
-    slide.setAttribute('aria-label', t('slideOf', '{n} of {total}', { n: i + 1, total: contents.length }));
+    slide.setAttribute('aria-label', t('slideOf', '{n} of {total}', { n: i + 1, total: slideContents.length }));
     slide.append(content);
     track.append(slide);
     return slide;
