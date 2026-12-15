@@ -131,14 +131,14 @@ B = Editor hint (not shown on the published page, where the block is hidden)
 
 1. **Add the block.** In Universal Editor, select a Section (or a Columns Container column or a Tabs Container), choose Add (+) and pick **Media Contacts**.
 2. **Open its properties.** Select the block in the canvas or the content tree. It has two tabs: Content and Additional.
-3. **Enter the title.** Title, e.g. "TCS media contacts", and Title Type (H2 by default; the group headings are one level below).
+3. **Enter the title (required).** Title, e.g. "TCS media contacts", and Title Type (H2 by default; the group headings are one level below). The Title is the heading in the page's HTML that search engines and AI crawlers read; Universal Editor marks the block incomplete until it is filled in.
 4. **The contacts.** They aren't typed into the block: they come from the locale's Media Contacts sheet (`/content/tcs-corp/{country}/{language}/data/media-contacts`). Ask whoever maintains the sheet to add or change a contact; every page with the block updates.
 5. **Region.** The page's `region` metadata (metadata sheet) selects the contacts of that region; without matching rows (or without a region, e.g. Global) all contacts show.
 6. **Child items:** none.
 7. **Preview** at desktop and mobile widths, then **publish** the page. Publish the sheet too when it changed.
 8. **Validate** on the published page: the groups, the links (mailto: / tel:) and the heading levels.
 
-Minimum content: none (without a Title the heading is "Media contacts"). Recommended: Title. Required elsewhere: at least one row in the Media Contacts sheet.
+Minimum content: the Title (required, AI crawlability audit B.17; blocks authored before without one still show "Media contacts" from the placeholders, which is not in the page's HTML). Required elsewhere: at least one row in the Media Contacts sheet.
 
 ## Authorable Fields
 
@@ -154,7 +154,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`.
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Title | `title` | text | No | — | — | The heading above the contacts, e.g. "TCS media contacts". Empty: "Media contacts" (placeholder mediaContacts). Add Media Contact items to author the contact details. | Media contacts |
+| Title | `title` | text | Yes | — | — | The heading above the contacts, e.g. "TCS media contacts", delivered in the page's HTML as a heading at the Title Type level (crawlable). Required; blocks authored before without one show "Media contacts" (placeholder mediaContacts), only in the browser. Add Media Contact items to author the contact details. | Media contacts |
 | Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | Heading level of the Title; each Media Contact label is one level below. Delivered with `title` (field collapse). | h2 |
 | Title color | `titleColor` | select | No | "" | Style default (""), Black (`title-black`), Dark (`title-dark`), White (`title-white`), Light blue (`title-light-blue`) | Overrides the title color using the Teaser title-color variants. | — |
 | Columns on desktop | `columns` | select | No | `2` | 1 (`1`), 2 (`2`), 3 (`3`) | Choose the number of columns from desktop width. The entries stack into one column below 768px. | — |
@@ -199,7 +199,7 @@ Model `media-contact`; template name "Media Contact" (the block class AEM render
 
 Notes on the significant fields:
 
-- **Title / Title Type:** the heading of the block at the Title Type level (`buildHeading`); empty, it is the placeholder `mediaContacts` ("Media contacts") at that level. The group headings are one level below (H3 under an H2, at most H6).
+- **Title / Title Type:** required; the authored heading of the block at the Title Type level (`buildHeading` keeps the delivered element, so the page and its HTML have the same heading); empty (blocks authored before the field was required), it is the placeholder `mediaContacts` ("Media contacts") at that level, built in the browser only. The group headings are one level below (H3 under an H2, at most H6).
 - **The sheet's columns:** `id`, `name`, `designation`, `email`, `phone`, `region`. A row needs an id, a name, an e-mail address or a phone number. Rows with the same designation and region (case and spacing ignored) are one group, in the sheet's order; the group heading is "designation & region", or the one that is set. A name, when set, is shown above its contact's links.
 - **Additional tab:** Anchor ID, Hide block, the animations (the title and the groups animate one after another) and Padding / Margin, as described in AGENTS.md "Additional tab".
 
@@ -246,9 +246,9 @@ A page whose `region` is Global (or empty, or without matching rows) lists every
 
 A page whose `region` matches rows of the sheet (e.g. `Europe`) lists only those rows.
 
-### Without a Title
+### Without a Title (blocks authored before)
 
-The heading is the placeholder "Media contacts".
+The Title is required for new blocks. A block authored before without one keeps the placeholder heading "Media contacts", added in the browser (not in the delivered HTML): add the Title to such blocks.
 
 ## Complete Authoring Example
 
@@ -270,7 +270,7 @@ Pre-publish checklist: the sheet is published; the designations and regions are 
 
 ## Content and Asset Guidelines
 
-- **Title:** short ("TCS media contacts", "Press contacts").
+- **Title:** short ("TCS media contacts", "Press contacts"); always author it: the placeholder heading of a block without one is added in the browser only, so crawlers that don't run JavaScript see no heading. Validate: the page's `.plain.html` has the Title as an `h2` (or the Title Type level).
 - **Sheet:** one row per e-mail address or phone number; write phone numbers as they should read (+65 9270 4560); the link keeps only the digits and a leading +.
 - **Personal data:** the sheet is published as JSON (`/{locale}/data/media-contacts.json`); list business contact details that may be public only.
 - **Icons:** `icons/mail.svg` and `icons/phone.svg`, coloured by CSS (brand blue).
@@ -415,7 +415,8 @@ graph LR
 | ------- | -------- | ------------- | --------------- |
 | MC-QA-01 | Grouping | Three rows with the same designation and region | One heading, three links one below the other |
 | MC-QA-02 | Heading | Designation empty, region "Asia Pacific" | Heading "Asia Pacific" |
-| MC-QA-03 | Default title | Title empty | "Media contacts" at the Title Type level |
+| MC-QA-03 | Default title (legacy) | Title empty (block authored before) | "Media contacts" at the Title Type level; Universal Editor flags the required Title |
+| MC-QA-03b | Authored heading in the HTML (B.17) | Title "TCS media contacts", Title Type H2 | The page's `.plain.html` and View Page Source have `<h2>TCS media contacts</h2>`; the rendered heading is the same element |
 | MC-QA-04 | Heading levels | Title Type H2 | Group headings H3 |
 | MC-QA-05 | Region | Page `region` Europe, rows for Europe | Only the Europe rows |
 | MC-QA-06 | Region fallback | Page `region` Global | All rows |
@@ -480,3 +481,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | ------- | ------ | ------ | ---- |
 | 1.0 | New block: the media contacts of the Media Contacts sheet as an authorable block, grouped by designation and region; the Press Release template no longer appends them | Feature branch feature/media-contacts-block | 22 October 2026 |
 | — | Design system alignment: H2 / H4 heading tokens, header-to-content and item gaps, colour tokens instead of fixed RGB values, page gutter in full-width sections, focus offset token | KB-D-087 | 1 December 2026 |
+| — | AI crawlability audit B.17: Title required (`required: true`), so the heading is authored and in the delivered HTML; the placeholder heading stays as the fallback for blocks authored before | KB-D-123 | 15 December 2026 |

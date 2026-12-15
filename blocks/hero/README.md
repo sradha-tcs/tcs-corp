@@ -806,14 +806,14 @@ Pre-publish checklist:
 
 ## Content and Asset Guidelines
 
-- **Titles.** One message; use H1 only for the page's main Hero.
+- **Titles.** One message; set Title heading level to H1 only for the page's main Hero and H2 for later Heroes (AI crawlability audit B.15: the level is authored and in the delivered HTML; Title size sets only the look).
 - **Descriptions.** One or two sentences; the description is limited to 42.5rem (680px) wide, the title to 62.5rem (1000px) in every variation but Article and case study (which follows the Page Header layout).
 - **Eyebrows.** A short topic label; shown only with a title.
 - **CTAs and links.** Action-oriented labels that make sense out of context; use Down arrows only for in-page anchors (`#anchor-...`). No verified technical limit on the number of CTAs was identified; the row wraps.
 - **Images and alt text.** Wide images with the subject in the centre (the cover crop keeps the centre); describe informative images, leave the alt empty only for decorative ones. No verified aspect ratio or minimum size is enforced by the code.
 - **Icons.** A small square image or SVG; shown at the `--icon-size-l` token size (2.5rem), 3rem from 641px.
 - **Lottie.** A Lottie JSON for the SVG renderer from AEM Assets; it must be published separately (non-image DAM files aren't delivered with the page).
-- **Tags and metadata.** None: the Hero has no tag field and reads no metadata.
+- **Tags and metadata.** The Hero has no tag field. Article and case study reads the meta row (tags, content type, published date, reading time) from the page's metadata, added in the browser; for crawlable values turn **Block metadata** on and fill Content type, Published date and Reading time, which are then authored text in the delivered HTML (B.15).
 - **Min / max items.** No verified technical limit was identified (CTAs, description length).
 - **Asset source.** AEM Assets (DAM).
 - **Loading.** In the first section of the page the hero image gets `loading="eager"` and `fetchpriority="high"`; elsewhere the delivered loading applies. The Lottie player loads lazily near the viewport.
