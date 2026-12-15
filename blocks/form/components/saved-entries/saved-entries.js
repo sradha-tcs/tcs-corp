@@ -8,6 +8,7 @@
  */
 import { subscribe } from '../../rules/index.js';
 import { getPlaceholders } from '../../../../utils/placeholders.js';
+import { scoreText } from '../../tcs-score.js';
 
 /** the panel's fields in the runtime model (its direct items) */
 const fieldsOf = (panel) => (panel?.items || []).filter((item) => item.fieldType !== 'button');
@@ -110,9 +111,19 @@ export default async function decorate(fieldDiv, fieldJson, container, formId) {
         return;
       }
       const data = Object.fromEntries(items.map((item) => [item.name, item.value ?? '']));
-      const summary = items.map((item) => shownValue(item, t)).filter(Boolean).join(' / ');
+      // a Score's unit (components/score) with its number: 93.1% or 9.2 CGPA on the card
+      const unitOf = (item) => element.querySelector(`[data-id="${CSS.escape(item.id)}"] select[data-score-unit]`);
+      items.forEach((item) => {
+        const unit = unitOf(item);
+        if (unit) data[unit.dataset.scoreUnit] = unit.value;
+      });
+      const summary = items.map((item) => {
+        const unit = unitOf(item);
+        return unit ? scoreText(item.value ?? '', unit.value) : shownValue(item, t);
+      }).filter(Boolean).join(' / ');
       entries.push({ data, summary });
       items.forEach((item) => item.reset());
+      element.querySelectorAll('.score-wrapper').forEach((field) => field.dispatchEvent(new CustomEvent('score:reset')));
       render();
       sync();
       status.textContent = t('entrySaved', 'Entry saved.');

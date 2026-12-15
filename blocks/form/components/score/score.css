@@ -1,0 +1,32 @@
+/*
+ * Score (site component): the number on the left half of the line, the unit selector (upper case,
+ * the chevron at the end) on the right half, one line under both (the Form Variations Combined
+ * Input Field in the TCS theme)
+ */
+main .form .score-wrapper .score-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: var(--border-width-100) solid var(--tcs-form-line, #b2b2b2);
+}
+
+main .form .score-wrapper .score-row:focus-within {
+  border-bottom-color: var(--tcs-form-text, #0c0c0d);
+}
+
+main .form .score-wrapper.field-invalid .score-row {
+  border-bottom-color: var(--color-border-error);
+}
+
+main .form .score-wrapper .score-row > input:not([type='checkbox']) {
+  flex: 1 1 50%;
+  min-width: 0;
+  border-bottom: 0;
+}
+
+main .form .score-wrapper .score-row > select.score-unit:not([multiple]) {
+  flex: 1 1 50%;
+  min-width: 0;
+  border-bottom: 0;
+  padding-inline-start: var(--space-300);
+  text-transform: uppercase;
+}

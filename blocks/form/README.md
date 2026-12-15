@@ -117,10 +117,11 @@ Added with Add inside the form, like the AEM Forms components (Universal Editor 
 | Component | Based on | Properties (besides the base component's) | Behaviour |
 | --------- | -------- | ----------------------------------------- | --------- |
 | **Date Range (Start / End)** (`date-range`) | Date Input | Date range: Start date / End date | A Start date is today or later; an End date after the nearest Start date above it (in the same panel), else today or later; the date picker starts at the first allowed day, an earlier date shows "Choose today or a later date." (`dateNotPast`) or "Choose a date after {start}." (`dateAfterStart`); a changed Start date re-checks its End date |
+| **Score (with unit)** (`score`) | Number Input | Units (comma separated, `scoreUnits`, default CGPA, Percentage) | The number on the left half, the unit selector (upper case) on the right half, one line under both; CGPA checked from 0 to 10, Percentage from 0 to 100 ("Enter a CGPA from 0 to 10." / "Enter a percentage from 0 to 100.", `fieldCgpa` / `fieldPercentage`), checked again when the unit changes; the unit is sent as `{Name}Unit` (in a Saved Entries panel with each entry, shown as `9.2 CGPA` / `93.1%` on its card) |
 | **Saved Entries (Save Details)** (`saved-entries`) | Panel | Save button label (`saveLabel`, empty: Save Details), Minimum entries (`minEntries`, default 1) | The panel's fields are checked by Save Details (not on submit), saved as a grey card above them (values joined with ` / `, a delete button) and emptied; the entries are sent as a list under the panel's Name; the form can't be sent with fewer than Minimum entries ("Save at least {count} entries.", `repeaterMinimum`) |
 | **Contact Card** (`contact-card`) | Text | Show when dropdown value equals (`showWhen`), Contact name, Emails, Phones (comma separated) | A regional contact (name in the brand colour, `mailto:` / `tel:` links) shown while a dropdown or radio group of the form has the Show when value (always in the editor) |
 
-Code: `components/<name>/<name>.js|css|_<name>.json`, registered in `mappings.js` (`customComponents`) and the `form` filter (`_form.json`); the date rules in `tcs-dates.js` (unit tested).
+Code: `components/<name>/<name>.js|css|_<name>.json`, registered in `mappings.js` (`customComponents`) and the `form` filter (`_form.json`); the date rules in `tcs-dates.js`, the score rules in `tcs-score.js` (unit tested).
 
 ### Default, Dark and Custom path
 
@@ -169,7 +170,7 @@ The forms block's 12-column grid (field widths from the components' layout); the
 ## For Developers
 
 - **Vendored code:** `blocks/form` (form.js, components, models, rules, runtime) and `scripts/form-editor-support.js` / `.css` come from `adobe-rnd/aem-boilerplate-forms` (commit `172a99f`); they are excluded from the repository's lint (`.eslintignore`, `.stylelintignore`) and are updated from the boilerplate, not edited by hand, except for the site changes below.
-- **Site changes:** `tcs-submit.js` (Submit URL: JSON `{ formTitle, data }` POST, `form:result`), its call in `form.js` `decorate`; the **Submit URL** field and the **TCS** theme option (default) in `_form.json`; `themes/tcs/tcs.css`; the form accordion and modal models named `form-accordion` / `form-modal` (`components/*/_*.json`, `SITE_MODEL_IDS` in `scripts/form-editor-support.js`) because `accordion` and `modal` are the site's own blocks; `scripts/editor-support.js` leaves form updates to the forms editor support.
+- **Site changes:** `tcs-submit.js` (Submit URL: JSON `{ formTitle, data }` POST, `form:result`), its call in `form.js` `decorate`; the **Submit URL** field and the **TCS** theme option (default) in `_form.json`; `themes/tcs/tcs.css`; the form accordion and modal models named `form-accordion` / `form-modal` (`components/*/_*.json`, `SITE_MODEL_IDS` in `scripts/form-editor-support.js`) because `accordion` and `modal` are the site's own blocks; `scripts/editor-support.js` leaves form updates to the forms editor support and, after it renders a section or the main again, annotates their forms again (`instrumentFormsIn` in `scripts/form-editor-support.js`, so the fields stay in the content tree); the forms editor support applies the TCS theme (`tcs-theme.js`) to a form it updated.
 - **Model limits:** the forms components' cell limits in `.eslintrc.js` (the boilerplate's), `xwalk/no-orphan-collapsible-fields` off (the forms properties need it, as in the boilerplate).
 - **AEM author:** needs the AEM Forms add-on (`fd/franklin/components/form/v1/form`, `core/fd/components/form/*`; present on the author, checked 15 December 2026).
 
@@ -191,6 +192,7 @@ blocks/form/
 ├── rules-doc
 ├── submit.js
 ├── tcs-dates.js
+├── tcs-score.js
 ├── tcs-submit.js
 ├── tcs-theme.js
 ├── themes
@@ -272,3 +274,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `feature/html-to-eds-forms` | AEM Forms block added from `adobe-rnd/aem-boilerplate-forms` (`172a99f`) with the TCS theme (Form Variations design), the Submit URL (`{ formTitle, data }`), the form accordion / modal models renamed; offered in Sections, Columns Container and Tabs instead of Form Variations | User request; KB-D-119 (Proposed) | 15 December 2026 |
 | Branch `feature/html-to-eds-forms` | Form Variations removed; its features as site components: Date Range, Back Button, Saved Entries (sent as a list with the Submit URL), Contact Card; draft `drafts/form-aem-internship.html` | User request | 15 December 2026 |
 | Branch `feature/html-to-eds-forms` | Form Title / Heading, Form Description and Back button as form properties (the Back Button component removed); the TCS theme rebuilt to Figma Form 4880-113: labels in the fields, the 88px fields with the `#B2B2B2` line, the 12px counter / error row, the dropdown chevron, the 13px consent box, Send grey until the form is complete; `tcs-theme.js`; draft `drafts/form-aem-partnerships.html` | User request, Figma Form 4880-113 | 15 December 2026 |
+| Branch `feature/html-to-eds-forms` | Universal Editor: an updated form keeps its TCS header, labels in fields and counters, and the forms of a section or main rendered again are annotated again (their fields stay in the content tree without a refresh); Score (with unit) component: number and unit (CGPA 0 to 10, Percentage 0 to 100), sent as `{Name}Unit`, in Saved Entries cards as `9.2 CGPA` / `93.1%` | User request | 15 December 2026 |

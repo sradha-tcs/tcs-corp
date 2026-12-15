@@ -47,6 +47,18 @@ export function withSavedEntries(data, panels) {
   return result;
 }
 
+/**
+ * The units of the form's Score fields (components/score), sent as {name}Unit; the Score fields
+ * of a Saved Entries panel are sent with its entries.
+ * @param {HTMLFormElement} form
+ * @returns {object}
+ */
+export function scoreUnitsOf(form) {
+  return Object.fromEntries([...form.querySelectorAll('select[data-score-unit]')]
+    .filter((select) => !select.closest('[data-saved-entries-name]'))
+    .map((select) => [select.dataset.scoreUnit, select.value]));
+}
+
 /** the form's Saved Entries panels: their name, saved entries, fields and minimum */
 const savedEntriesOf = (form) => [...form.querySelectorAll('[data-saved-entries-name]')]
   .filter((panel) => !panel.closest('[hidden], [data-visible="false"]'))
@@ -119,12 +131,16 @@ export function useSubmitUrl(form, afbForm, formDef) {
       const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ formTitle, data: withSavedEntries(model.exportData(), panels) }),
+        body: JSON.stringify({
+          formTitle,
+          data: { ...withSavedEntries(model.exportData(), panels), ...scoreUnitsOf(form) },
+        }),
       });
       if (!response.ok) throw new Error(`${response.status}`);
       announce(form, true);
       submitSuccess({ payload: {} }, form);
       panels.forEach(({ panel }) => panel.dispatchEvent(new CustomEvent('saved-entries:clear')));
+      form.querySelectorAll('.score-wrapper').forEach((field) => field.dispatchEvent(new CustomEvent('score:reset')));
     } catch (error) {
       announce(form, false, 'formError');
       submitFailure(error, form);

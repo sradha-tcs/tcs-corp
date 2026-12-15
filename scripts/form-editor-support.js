@@ -21,6 +21,7 @@ import decorate, {
   generateFormRendition, fetchForm, loadFormCustomStyles, resolveFormTheme,
 } from '../blocks/form/form.js';
 import { loadCSS } from './aem.js';
+import decorateTcsForm from '../blocks/form/tcs-theme.js';
 import { handleAccordionNavigation } from '../blocks/form/components/accordion/accordion.js';
 import { createButton as createRepeatButton } from '../blocks/form/components/repeat/repeat.js';
 
@@ -363,6 +364,9 @@ export async function applyChanges(event) {
           }
           await generateFormRendition(parentDef, parent, formDef?.id, getItems);
           annotateItems(getContainerChildNodes(parent, parentDef), formDef, {});
+          // site change: the TCS theme's header, labels in fields and counters on the updated form
+          const updatedForm = block.querySelector('form');
+          if (updatedForm) await decorateTcsForm(block, updatedForm, formDef);
           return true;
         }
         return false;
@@ -370,6 +374,21 @@ export async function applyChanges(event) {
     }
   }
   return true;
+}
+
+/**
+ * Site change: annotates the forms of a part of the page that the site's editor support rendered
+ * again (a section, the main), so their fields stay in the content tree; a form already in edit
+ * mode is left as it is.
+ * @param {Element} root the re-rendered element
+ */
+export async function instrumentFormsIn(root) {
+  if (window.currentMode === 'preview') return;
+  const forms = [...(root?.querySelectorAll('.block[data-aue-resource] form') || [])];
+  await Promise.all(forms.map(async (form) => {
+    const { formEl, formDef } = (await renderFormBlock(form, true)) || {};
+    if (formEl && formDef) annotateFormForEditing(formEl, formDef);
+  }));
 }
 
 export function attachEventListners(main) {

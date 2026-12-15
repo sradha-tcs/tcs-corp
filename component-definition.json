@@ -1820,6 +1820,23 @@
           }
         },
         {
+          "title": "Score (with unit)",
+          "id": "score",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/fd/components/form/numberinput/v1/numberinput",
+                "template": {
+                  "jcr:title": "Score",
+                  "fieldType": "number-input",
+                  "fd:viewType": "score",
+                  "scoreUnits": "CGPA, Percentage"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Saved Entries (Save Details)",
           "id": "saved-entries",
           "plugins": {

@@ -240,7 +240,7 @@ main .form.theme-tcs form .field-wrapper {
   color: var(--tcs-form-text);
 }
 
-main .form.theme-tcs form .field-wrapper:has(> :is(input:not([type='checkbox'], [type='radio']), select, textarea)) {
+main .form.theme-tcs form .field-wrapper:has(> :is(input:not([type='checkbox'], [type='radio']), select, textarea, .score-row)) {
   min-height: 5.5rem;
 }
 

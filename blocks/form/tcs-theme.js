@@ -65,7 +65,7 @@ function buildHeader(block, form, formDef, t) {
 function labelInField(form) {
   form.querySelectorAll('.field-wrapper').forEach((wrapper) => {
     const label = wrapper.querySelector(':scope > label');
-    const control = wrapper.querySelector(':scope > input, :scope > textarea, :scope > select');
+    const control = wrapper.querySelector(':scope > input, :scope > textarea, :scope > select, :scope > .score-row > input');
     if (!label || !control || control.type === 'date') return;
     const isText = control.tagName === 'TEXTAREA' || (control.tagName === 'INPUT' && TEXT_TYPES.includes(control.type));
     const isSelect = control.tagName === 'SELECT' && !control.multiple;
@@ -131,7 +131,11 @@ function readyState(form) {
     const ready = form.checkValidity();
     form.querySelectorAll('button[type="submit"]').forEach((button) => button.classList.toggle('is-ready', ready));
   };
-  ['input', 'change'].forEach((type) => form.addEventListener(type, update));
+  // once per form (the editor decorates an updated form again)
+  if (!form.dataset.tcsReady) {
+    form.dataset.tcsReady = 'true';
+    ['input', 'change'].forEach((type) => form.addEventListener(type, update));
+  }
   update();
 }
 

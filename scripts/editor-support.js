@@ -14,6 +14,16 @@ import {
 
 let promiseChanges$ = Promise.resolve();
 
+/**
+ * The AEM forms of a re-rendered part of the page are annotated again for the editor (their
+ * fields in the content tree): forms editor support (form-editor-support.js), loaded on demand.
+ */
+async function instrumentForms(root) {
+  if (!root?.querySelector('.form.block form, .block.form form')) return;
+  const { instrumentFormsIn } = await import('./form-editor-support.js');
+  await instrumentFormsIn(root);
+}
+
 /** removes the ids of an element that is about to be replaced (its replacement takes them) */
 function dropIds(el) {
   [el, ...el.querySelectorAll('[id]')].forEach((node) => node.removeAttribute('id'));
@@ -52,6 +62,7 @@ async function applyChanges(event) {
       await loadSections(newMain);
       element.remove();
       newMain.style.display = null;
+      await instrumentForms(newMain);
       // eslint-disable-next-line no-use-before-define
       attachEventListeners(newMain);
       return true;
@@ -100,6 +111,7 @@ async function applyChanges(event) {
           await loadSections(parentElement);
           element.remove();
           newSection.style.display = null;
+          await instrumentForms(newSection);
         } else {
           element.replaceWith(...newElements);
           decorateButtons(parentElement);
