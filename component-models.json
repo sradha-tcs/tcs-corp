@@ -23,6 +23,13 @@
         "description": "Combined with the metadata sheet's meta-keywords as its keyword-action column says: default (or empty), these win; override, the sheet's win; merge, both, these first."
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "json-ld",
+        "label": "JSON-LD (structured data)",
+        "description": "Optional: one schema.org JSON object (e.g. a VideoObject for a page with a Video) that Edge Delivery adds to the page's delivered HTML as <script type=\"application/ld+json\">, readable without JavaScript. Must be valid JSON, one object per page. Empty: none."
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "page-type",

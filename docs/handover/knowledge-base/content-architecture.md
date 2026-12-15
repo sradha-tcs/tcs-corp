@@ -74,6 +74,7 @@ The Home URL ends with `/` (`/language-masters/en` without it is a 404, as `/en`
 | Title | `jcr:title` | `<title>`, `og:title` |
 | Description | `jcr:description` | `description` meta |
 | Keywords | `keywords` | `keywords` meta |
+| JSON-LD (structured data) | `json-ld` | Optional schema.org JSON object; Edge Delivery renders it server side as `<script type="application/ld+json">` (one per page, valid JSON, else publishing reports an error; aem.live special metadata `json-ld`). Code adds none for it; the Article / Blog / Press Release templates still add their own Article JSON-LD in the browser (KB-D-122) |
 | Page Type | `page-type` | Default (empty), Home `home`, Article `article`, Blog `blog`, Press Release `press-release`: body class and template; the metadata sheet's `sheet-page-type` overrides it |
 | Navigation | `nav` | Header page, inherited by child pages |
 | Footer | `footer` | Footer page, inherited by child pages |
