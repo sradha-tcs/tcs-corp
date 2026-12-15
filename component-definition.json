@@ -1820,22 +1820,6 @@
           }
         },
         {
-          "title": "Back Button",
-          "id": "back-button",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/fd/components/form/button/v1/button",
-                "template": {
-                  "jcr:title": "Back",
-                  "fieldType": "button",
-                  "fd:viewType": "back-button"
-                }
-              }
-            }
-          }
-        },
-        {
           "title": "Saved Entries (Save Details)",
           "id": "saved-entries",
           "plugins": {

@@ -10,13 +10,14 @@ import { getPlaceholders } from '../../utils/placeholders.js';
 import { submitFailure, submitSuccess } from './submit.js';
 
 /**
- * The form's title as authored (its Title, else its label), sent next to the data so the receiver
- * can tell the forms apart; '' without one.
+ * The form's title as authored (its Form Title / Heading, else its Title or label), sent next
+ * to the data so the receiver can tell the forms apart; '' without one.
  * @param {object} formDef the form definition
  * @returns {string}
  */
 export function formTitleOf(formDef) {
-  const title = formDef?.title ?? formDef?.properties?.['jcr:title'] ?? formDef?.label?.value;
+  const title = formDef?.properties?.formHeading || formDef?.title
+    || formDef?.properties?.['jcr:title'] || formDef?.label?.value;
   return typeof title === 'string' ? title.trim() : '';
 }
 

@@ -47,9 +47,6 @@
           "...": "../blocks/form/components/date-range/_date-range.json#/definitions"
         },
         {
-          "...": "../blocks/form/components/back-button/_back-button.json#/definitions"
-        },
-        {
           "...": "../blocks/form/components/saved-entries/_saved-entries.json#/definitions"
         },
         {

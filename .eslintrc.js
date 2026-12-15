@@ -84,9 +84,8 @@ module.exports = {
       password: 20,
       tnc: 12,
       range: 19,
-      // the site's form components (blocks/form/components): Date Range, Back Button, Saved Entries
+      // the site's form components (blocks/form/components): Date Range, Saved Entries
       'date-range': 22,
-      'back-button': 6,
       'saved-entries': 13,
     }],
     // the AEM Forms field properties use collapsible names without their base field (as in the

@@ -43,6 +43,43 @@
       "fields": [
         {
           "component": "text",
+          "name": "formHeading",
+          "label": "Form Title / Heading",
+          "valueType": "string",
+          "description": "Shown above the form (TCS theme), e.g. Partnerships; also sent as formTitle with the data."
+        },
+        {
+          "component": "text",
+          "name": "formDescription",
+          "label": "Form Description",
+          "valueType": "string",
+          "description": "One or two sentences under the title (TCS theme)."
+        },
+        {
+          "component": "boolean",
+          "name": "backButton",
+          "label": "Back button",
+          "valueType": "boolean",
+          "value": true,
+          "description": "The blue Back pill at the top left (TCS theme); it goes to the previous page."
+        },
+        {
+          "component": "text",
+          "name": "backUrl",
+          "label": "Back: page without history",
+          "valueType": "string",
+          "description": "The page Back opens when there is no previous page. Empty: the site's home page.",
+          "condition": {
+            "===": [
+              {
+                "var": "backButton"
+              },
+              true
+            ]
+          }
+        },
+        {
+          "component": "text",
           "name": "submitUrl",
           "label": "Submit URL",
           "valueType": "string",
@@ -166,7 +203,6 @@
         "wizard",
         "range",
         "date-range",
-        "back-button",
         "saved-entries",
         "contact-card"
       ]

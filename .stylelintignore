@@ -2,6 +2,5 @@
 blocks/form/**/*.css
 !blocks/form/themes/tcs/tcs.css
 !blocks/form/components/date-range/date-range.css
-!blocks/form/components/back-button/back-button.css
 !blocks/form/components/saved-entries/saved-entries.css
 !blocks/form/components/contact-card/contact-card.css

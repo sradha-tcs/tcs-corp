@@ -7,6 +7,7 @@ import GoogleReCaptcha from './integrations/recaptcha.js';
 import componentDecorator from './mappings.js';
 import { handleSubmit } from './submit.js';
 import { useSubmitUrl } from './tcs-submit.js';
+import decorateTcsForm from './tcs-theme.js';
 import DocBasedFormToAF from './transform.js';
 import {
   checkValidation,
@@ -636,6 +637,8 @@ export default async function decorate(block) {
     // site addition (tcs-submit.js): a form with a Submit URL posts { formTitle, data } there
     if (!editMode) useSubmitUrl(form, afbForm, formDef);
     container.replaceWith(form);
+    // site addition (tcs-theme.js): the TCS theme's header, labels in fields, counters
+    await decorateTcsForm(block, form, formDef);
   }
   return { form, afbForm };
 }

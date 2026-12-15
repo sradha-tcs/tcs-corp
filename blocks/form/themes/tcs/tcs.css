@@ -1,48 +1,100 @@
 /*
  * TCS form theme (site addition, Form Theme "TCS (site design)", the default): the AEM Forms block
- * in the Form Variations design (Figma Form 7809-30126 / 11976-12374 / 11976-14632): underlined
- * fields 88px high with 12px inside, 20px between two columns, rows 24px apart (12px from 1024px),
- * captions in the Label type, errors in the error tokens, the 13px consent box, pill buttons. Site
- * tokens only (styles/styles.css); every rule is scoped to .form.theme-tcs.
+ * as Figma Form 4880-113 (desktop 1440px; tablet 11976-12374, mobile 11976-14632), the Form
+ * Variations design. The header (Back pill, title, description), the labels in their fields, the
+ * counters and the ready state of the submit button come from tcs-theme.js. Every rule is scoped
+ * to .form.theme-tcs.
+ *
+ * Desktop (Figma): the title 193px below the top, the 846px form 40px below the description,
+ * fields 88px high (12px inside, the label 12px below their top, the 1px #B2B2B2 line 12px below
+ * the label, a 12px row for the counter or the error), rows 12px apart, two columns 20px apart,
+ * 40px before the consent, the text and Send, 171px below Send; Back 80 / 37px.
  */
 
-/* the form's tokens (the forms block's --form-* variables, blocks/form/form.css) */
 .form.theme-tcs {
-  --form-background-color: transparent;
-  --form-label-color: var(--color-text-default);
-  --form-paragraph-color: var(--color-text-default);
-  --form-paragraph-font-size: var(--body-font-size-m);
-  --form-label-font-size: var(--label-font-size);
-  --form-fieldset-legend-color: var(--color-text-default);
-  --form-input-background-color: transparent;
-  --form-input-border-color: var(--color-border-neutral-secondary); /* #767676, 4.5:1 */
-  --form-input-font-size: var(--body-font-size-m);
-  --form-input-disable-color: var(--color-bg-secondary);
-  --form-invalid-border-color: var(--color-border-error);
-  --form-error-color: var(--color-text-error);
-  --form-button-color: var(--color-text-secondary);
-  --form-button-background-color: var(--color-bg-tertiary);
-  --form-button-background-hover-color: var(--color-bg-brand);
-  --form-field-gap: 0;
+  --tcs-form-line: #b2b2b2; /* Figma Divider Line */
+  --tcs-form-text: #0c0c0d; /* Text Default */
   --tcs-form-row-gap: var(--space-600);
+  --tcs-form-group-gap: var(--space-600);
+  --tcs-form-submit-gap: 3.1875rem;
+  --form-background-color: transparent;
+  --form-label-color: var(--tcs-form-text);
 
+  position: relative;
   box-sizing: border-box;
   width: 100%;
-  max-width: 52.875rem; /* design: the 846px form */
-  margin-inline: auto;
-  color: var(--color-text-default);
+  max-width: none;
+  margin: 0;
+
+  /* mobile: the title 162px below the top, 20px sides, 87px below Send */
+  padding: 10.125rem var(--space-500) 5.4375rem;
+  background-color: var(--color-bg-default);
+  color: var(--tcs-form-text);
   font-family: var(--body-font-family);
-  background-color: transparent;
+
+  /* the glows are clipped to the block */
+  overflow: clip;
 }
 
-@media (width >= 1024px) {
+/* tablet: the title 190px below the top, 40px sides, 185px below Send, 58px before it */
+@media (width >= 768px) {
   .form.theme-tcs {
-    --tcs-form-row-gap: var(--space-300);
+    --tcs-form-submit-gap: 3.625rem;
+
+    padding: 11.875rem var(--space-1000) 11.5625rem;
   }
 }
 
-/* no card around the form (the forms block's white, shaded wrapper): the form lies on the
-   section, as Form Variations did */
+/* desktop: the title 193px below the top, 171px below Send; rows 12px apart, 40px before the
+   consent, the text and Send */
+@media (width >= 1024px) {
+  .form.theme-tcs {
+    --tcs-form-row-gap: var(--space-300);
+    --tcs-form-group-gap: var(--space-1000);
+    --tcs-form-submit-gap: var(--space-1000);
+
+    padding: 12.0625rem var(--page-gutter) 10.6875rem;
+  }
+}
+
+/* the glows of the design behind the form: blue at the bottom left, yellow at the bottom right */
+.form.theme-tcs::before,
+.form.theme-tcs::after {
+  position: absolute;
+  z-index: 0;
+  opacity: 0.3;
+  filter: blur(13.875rem);
+  pointer-events: none;
+  content: '';
+}
+
+.form.theme-tcs::before {
+  bottom: -29.8125rem;
+  left: 0;
+  width: 45rem;
+  height: 32.125rem;
+  background: #4673db; /* Figma blue (no design token) */
+}
+
+.form.theme-tcs::after {
+  right: -10rem;
+  bottom: -24.625rem;
+  width: 41.5rem;
+  height: 29.625rem;
+  background: #e8b931; /* Figma yellow (no design token) */
+}
+
+.form.theme-tcs :is(form, .form-header, .form-message) {
+  position: relative;
+  z-index: 1;
+}
+
+/* the section holding the form: no side padding of the forms block's own (it is the block's) */
+main .form-container:has(.form.theme-tcs) {
+  padding: 0;
+}
+
+/* no card around the form (the forms block's white, shaded wrapper) */
 main div.form-wrapper:has(> .form.theme-tcs) {
   border-radius: 0;
   padding: 0;
@@ -50,30 +102,168 @@ main div.form-wrapper:has(> .form.theme-tcs) {
   box-shadow: none;
 }
 
-/* the grid: rows 24px apart (desktop 12px), two columns 20px apart */
+/* the Back pill (Figma: 106 x 50px, 12px 24px, the 16px arrow 8px before the label), 37px from
+   the top, at the form's side (20 / 40 / 80px) */
+.form.theme-tcs .form-back {
+  position: absolute;
+  z-index: 1;
+  top: 2.3125rem;
+  left: var(--space-500);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-200);
+  box-sizing: border-box;
+  width: auto;
+  min-height: 3.125rem;
+  border: var(--border-width-100) solid var(--color-bg-brand);
+  border-radius: var(--radius-full);
+  padding: var(--space-300) calc(var(--space-600) - var(--border-width-100));
+  background: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+  font-family: inherit;
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  letter-spacing: calc(0.01 * var(--button-font-size));
+  cursor: pointer;
+}
+
+.form.theme-tcs .form-back::before {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentcolor;
+  content: '';
+  mask: url('../../../../icons/arrow-left.svg') center / contain no-repeat;
+}
+
+.form.theme-tcs .form-back:is(:hover, :focus-visible) {
+  border-color: var(--color-bg-brand-hover);
+  background: var(--color-bg-brand-hover);
+}
+
+.form.theme-tcs .form-back:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (width >= 768px) {
+  .form.theme-tcs .form-back {
+    left: var(--space-1000);
+  }
+}
+
+@media (width >= 1024px) {
+  .form.theme-tcs .form-back {
+    left: var(--space-2000);
+  }
+}
+
+/* the header: the title (Figma 40 / 56px semibold, -0.025em, upper case; 32 / 45px on tablet,
+   28 / 39px on mobile), 12px above the description (20 / 28px medium #5a5a5a; 16 / 22px,
+   14 / 20px), 40px above the first field (24px below 1024px) */
+.form.theme-tcs .form-header {
+  max-width: 52.875rem;
+  margin: 0 auto var(--space-600);
+  text-align: center;
+}
+
+.form.theme-tcs .form-title {
+  --tcs-form-title-size: 1.75rem;
+
+  margin: 0 0 var(--space-300);
+  color: var(--tcs-form-text);
+  font-size: var(--tcs-form-title-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  letter-spacing: calc(-0.025 * var(--tcs-form-title-size));
+  text-transform: uppercase;
+}
+
+.form.theme-tcs .form-description {
+  margin: 0;
+  color: var(--color-text-secondary); /* #5a5a5a */
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25rem;
+}
+
+@media (width >= 641px) {
+  .form.theme-tcs .form-title {
+    --tcs-form-title-size: 2rem;
+  }
+}
+
+@media (width >= 768px) {
+  .form.theme-tcs .form-description {
+    font-size: 1rem;
+    line-height: 1.375rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .form.theme-tcs .form-header {
+    margin-bottom: var(--space-1000);
+  }
+
+  .form.theme-tcs .form-title {
+    --tcs-form-title-size: 2.5rem;
+  }
+
+  .form.theme-tcs .form-description {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
+/* the form: 846px, centred; rows 24px apart (12px from 1024px), columns 20px apart */
 main .form.theme-tcs form {
+  max-width: 52.875rem;
+  margin: 0 auto;
   gap: var(--tcs-form-row-gap) 1.25rem;
 }
 
-/* a field: 12px inside (Figma Form Fill), no box of its own */
+/* one column below 768px (the design's mobile and the Form Variations layout) */
+@media (width < 768px) {
+  main .form.theme-tcs form > .field-wrapper,
+  main .form.theme-tcs form fieldset > .field-wrapper {
+    grid-column: 1 / -1;
+  }
+}
+
+/* a field (Figma Form Fill): 88px high, 12px inside, no box of its own */
 main .form.theme-tcs form .field-wrapper {
   box-sizing: border-box;
   margin: 0;
   padding: var(--space-300);
-  color: var(--color-text-default);
+  color: var(--tcs-form-text);
 }
 
-/* the caption above the field: the Label type, as the Form Variations date caption */
-main .form.theme-tcs form .field-wrapper > label,
+main .form.theme-tcs form .field-wrapper:has(> :is(input:not([type='checkbox'], [type='radio']), select, textarea)) {
+  min-height: 5.5rem;
+}
+
+/* the label is in the field (tcs-theme.js): kept for assistive technology */
+main .form.theme-tcs .form-label-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* a caption above the field (a date field): Body 3, as the label in a field */
+main .form.theme-tcs form .field-wrapper > label:not(.form-label-hidden),
 main .form.theme-tcs form fieldset > legend {
   display: block;
   margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--label-font-size);
+  color: var(--tcs-form-text);
+  font-size: var(--body-font-size-m);
   font-weight: var(--font-weight-regular);
-  line-height: var(--label-line-height);
-  letter-spacing: calc(0.08 * var(--label-font-size));
-  text-transform: uppercase;
+  line-height: 1.6;
+  letter-spacing: calc(0.01 * var(--body-font-size-m));
 }
 
 /* the required marker in the text colour (design: First name*) */
@@ -83,101 +273,123 @@ main .form.theme-tcs label.required::after {
   padding-inline-start: 0;
 }
 
-/* underlined fields: no box, the line darkens while the field is in use */
+/* the field: the label (Body 3, 14 / 22px, 0.01em, #0c0c0d) 12px below the field's top, the
+   line 12px below it */
 main .form.theme-tcs :is(input, select, textarea):not([type='checkbox'], [type='radio'], [type='file']) {
+  display: block;
   box-sizing: border-box;
   width: 100%;
-  height: auto;
-  min-height: 3rem;
+  height: 2.9375rem;
+  min-height: 2.9375rem;
   margin: 0;
   border: 0;
-  border-bottom: var(--border-width-100) solid var(--form-input-border-color);
+  border-bottom: var(--border-width-100) solid var(--tcs-form-line);
   border-radius: 0;
   padding: var(--space-300) 0;
   background-color: transparent;
-  color: var(--color-text-default);
+  color: var(--tcs-form-text);
   font-family: inherit;
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.375rem;
   letter-spacing: calc(0.01 * var(--body-font-size-m));
   transition: border-color 0.2s ease;
 }
 
-main .form.theme-tcs :is(input, select, textarea)::placeholder {
-  color: var(--color-text-neutral-tertiary);
+main .form.theme-tcs :is(input, textarea)::placeholder {
+  color: var(--tcs-form-text);
   opacity: 1;
 }
 
 main .form.theme-tcs :is(input, select, textarea):not([type='checkbox'], [type='radio']):hover {
-  border-color: var(--form-input-border-color);
+  border-color: var(--tcs-form-line);
 }
 
 main .form.theme-tcs :is(input, select, textarea):not([type='checkbox'], [type='radio']):focus {
-  border-bottom-color: var(--color-text-default);
+  border-bottom-color: var(--tcs-form-text);
   outline: none;
 }
 
+/* the text area: one line as in the design (no resize handle; it scrolls when the text is longer) */
 main .form.theme-tcs textarea {
-  min-height: 3rem;
-  resize: vertical;
+  overflow-y: auto;
+  resize: none;
 }
 
-/* the dropdown: the Form Variations chevron at the end of the line */
+/* the dropdown: the 24px chevron (Figma: #d9d9d9, 1.8px) at the end of the line */
 main .form.theme-tcs select {
   appearance: none;
   padding-inline-end: var(--space-800);
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23767676' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9d9d9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right center;
-  background-size: 1rem;
+  background-size: 1.5rem;
   cursor: pointer;
 }
 
-/* errors: the error tokens (#a32121, 7.5:1 on white), the line red */
-main .form.theme-tcs form .field-invalid :is(input, select, textarea):not([type='checkbox'], [type='radio']) {
-  border-bottom-color: var(--color-border-error);
-}
-
-main .form.theme-tcs form .field-wrapper .field-description {
-  margin: var(--space-100) 0 0;
-  color: var(--color-text-neutral-tertiary);
-  font-size: var(--label-font-size);
+/* the 12px row below the line (Figma Frame 1): the counter, the error or the help text (10 / 12px,
+   0.4px) */
+main .form.theme-tcs form .field-wrapper .field-description,
+main .form.theme-tcs .form-counter {
+  display: block;
+  margin: 0.3125rem 0 0;
+  color: var(--tcs-form-text);
+  font-size: 0.625rem;
   font-weight: var(--font-weight-regular);
-  line-height: var(--label-line-height);
-}
-
-/* the consent's error on its own line, below the text (as Form Variations) */
-main .form.theme-tcs form :is(.checkbox-wrapper, .radio-wrapper) > .field-description {
-  flex-basis: 100%;
-  margin-inline-start: calc(0.8125rem + var(--space-300));
+  line-height: 0.75rem;
+  letter-spacing: 0.025rem;
 }
 
 main .form.theme-tcs form .field-invalid .field-description {
   color: var(--color-text-error);
 }
 
-/* the consent: a 13px box 12px before the 14 / 20px text (0.6px) */
-main .form.theme-tcs form .checkbox-wrapper,
-main .form.theme-tcs form .radio-wrapper {
+main .form.theme-tcs form .field-invalid :is(input, select, textarea):not([type='checkbox'], [type='radio']) {
+  border-bottom-color: var(--color-border-error);
+}
+
+/* the consent (Figma CHeck Box): 40px below the fields (24px below 1024px), 12px in, the 13px box
+   (1px #0c0c0d, 3px corners) 12px before the 14 / 20px text (0.6px) */
+main .form.theme-tcs form .checkbox-wrapper {
   display: flex;
   flex-flow: row wrap;
   align-items: flex-start;
   gap: var(--space-300);
+  min-height: 0;
+  margin-top: calc(var(--tcs-form-group-gap) - var(--tcs-form-row-gap));
+  padding: 0 var(--space-300);
 }
 
-main .form.theme-tcs form :is(.checkbox-wrapper, .radio-wrapper) > input {
+main .form.theme-tcs form .checkbox-wrapper > input[type='checkbox'] {
   flex: none;
+  box-sizing: border-box;
   width: 0.8125rem;
   height: 0.8125rem;
-  margin: var(--space-100) 0 0;
-  accent-color: var(--color-bg-brand);
+  margin: var(--space-100) 0;
+  border: var(--border-width-100) solid var(--tcs-form-text);
+  border-radius: 0.1875rem;
+  padding: 0;
+  background: transparent;
+  appearance: none;
   cursor: pointer;
 }
 
-main .form.theme-tcs form :is(.checkbox-wrapper, .radio-wrapper) > label {
+main .form.theme-tcs form .checkbox-wrapper > input[type='checkbox']:checked {
+  border-color: var(--color-bg-brand);
+  background: var(--color-bg-brand) url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='2.5 6.2 5 8.5 9.5 3.5'%3e%3c/polyline%3e%3c/svg%3e") center / 0.625rem no-repeat;
+}
+
+main .form.theme-tcs form .checkbox-wrapper > input[type='checkbox']:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+main .form.theme-tcs form .checkbox-wrapper > label:not(.form-label-hidden),
+main .form.theme-tcs form .radio-wrapper > label:not(.form-label-hidden) {
   flex: 1;
   min-width: 0;
-  color: var(--color-text-default);
+  margin: 0;
+  color: var(--tcs-form-text);
   font-size: var(--body-font-size-m);
   line-height: 1.25rem;
   letter-spacing: 0.0375rem; /* design: 0.6px */
@@ -185,16 +397,27 @@ main .form.theme-tcs form :is(.checkbox-wrapper, .radio-wrapper) > label {
   cursor: pointer;
 }
 
-main .form.theme-tcs form :is(.checkbox-wrapper, .radio-wrapper) > input:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus);
-  outline-offset: var(--focus-ring-offset);
+/* the consent's marker after its text, its error on its own line below it */
+main .form.theme-tcs form .checkbox-wrapper[data-required='true'] > label::after {
+  content: '*';
 }
 
-/* text (the privacy notice): 14 / 20px, links semibold and underlined */
+main .form.theme-tcs form .checkbox-wrapper > .field-description {
+  flex-basis: 100%;
+  margin-inline-start: calc(0.8125rem + var(--space-300));
+}
+
+/* text (Figma Text/Bullet Row: the privacy notice): 40px below the consent, 12px in, at most
+   738px wide, 14 / 20px, 0.6px; links semibold and underlined */
+main .form.theme-tcs form .plain-text-wrapper {
+  margin-top: calc(var(--tcs-form-group-gap) - var(--tcs-form-row-gap));
+  padding: 0 var(--space-300);
+}
+
 main .form.theme-tcs form p {
+  max-width: 46.125rem;
   margin: 0;
-  padding-inline: var(--space-300);
-  color: var(--color-text-default);
+  color: var(--tcs-form-text);
   font-size: var(--body-font-size-m);
   line-height: 1.25rem;
   letter-spacing: 0.0375rem;
@@ -206,39 +429,44 @@ main .form.theme-tcs form p a {
   text-decoration: underline;
 }
 
-/* panels and repeatable panels: the Form Variations section heading */
+/* panels: the section heading (Saved Entries) */
 main .form.theme-tcs form fieldset.panel-wrapper > legend {
   padding-inline: var(--space-300);
-  color: var(--color-text-default);
-  font-size: var(--body-font-size-m);
   font-weight: var(--font-weight-semibold);
   letter-spacing: calc(0.1 * var(--body-font-size-m));
+  text-transform: uppercase;
 }
 
-/* buttons: the Figma pill (50px, hug width), grey until hovered or focused, then the brand blue */
+/* buttons (Figma Button): 50px pills, 12px 16px 12px 24px, 8px to the 24px arrow; Send grey
+   (#e6e6e6 at 70%, #949494 label and arrow) until every required field is filled in (is-ready),
+   then the brand blue; the brand blue on hover and focus */
 main .form.theme-tcs button:not(.form-back, .saved-entries-delete) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-200);
+  box-sizing: border-box;
   width: auto;
   min-height: 3.125rem;
-  border: var(--border-width-100) solid transparent;
+  border: 0;
   border-radius: var(--radius-full);
   padding: var(--space-300) var(--space-400) var(--space-300) var(--space-600);
-  background: var(--form-button-background-color);
-  color: var(--form-button-color);
+  background: var(--color-bg-tertiary); /* #e6e6e6 */
+  color: var(--slate-500); /* #949494 */
   font-family: inherit;
   font-size: var(--button-font-size);
   font-weight: var(--font-weight-medium);
   line-height: 1;
+  letter-spacing: calc(0.01 * var(--button-font-size));
+  opacity: 0.7;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
-main .form.theme-tcs button:not(.form-back, .saved-entries-delete):is(:hover, :focus-visible) {
-  background: var(--form-button-background-hover-color);
+main .form.theme-tcs button:not(.form-back, .saved-entries-delete):is(.is-ready, :hover, :focus-visible) {
+  background: var(--color-bg-brand);
   color: var(--color-text-on-brand);
+  opacity: 1;
 }
 
 main .form.theme-tcs button:not(.form-back, .saved-entries-delete):focus-visible {
@@ -247,39 +475,38 @@ main .form.theme-tcs button:not(.form-back, .saved-entries-delete):focus-visible
 }
 
 main .form.theme-tcs button:not(.form-back, .saved-entries-delete):disabled {
-  background: var(--form-input-disable-color);
-  color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-/* the submit button's trailing arrow (Figma Button, 16px) */
+/* the submit button's 24px arrow (Figma Arrow icon) */
 main .form.theme-tcs .submit-wrapper button::after {
-  width: 1rem;
-  height: 1rem;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
   background-color: currentcolor;
   content: '';
-  mask: url('../../../../icons/arrow-right.svg') center / contain no-repeat;
+  mask: url('../../../../icons/arrow-right.svg') center / 1.5rem no-repeat;
 }
 
-main .form.theme-tcs .submit-wrapper {
+/* Send: at the form's start, 40px below the text (51 / 58px below 1024px) */
+main .form.theme-tcs form .submit-wrapper {
   width: auto;
-  margin-top: var(--space-1000);
+  margin-top: calc(var(--tcs-form-submit-gap) - var(--tcs-form-row-gap));
+  padding: 0;
 }
 
 /* the outcome after sending: the site's success and error colours */
 main .form.theme-tcs .form-message {
+  max-width: 52.875rem;
+  margin: 0 auto var(--space-600);
   border-radius: var(--radius-200, 0.5rem);
   padding: var(--space-400);
+  background-color: var(--color-bg-secondary);
+  color: var(--tcs-form-text);
   font-size: var(--body-font-size-m);
 }
 
-main .form.theme-tcs .form-message.success-message {
-  background-color: var(--color-bg-secondary);
-  color: var(--color-text-default);
-}
-
 main .form.theme-tcs .form-message.error-message {
-  background-color: var(--color-bg-secondary);
   color: var(--color-text-error);
 }
 

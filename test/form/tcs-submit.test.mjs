@@ -26,3 +26,9 @@ describe('form title', () => {
     assert.equal(formTitleOf({}), '');
   });
 });
+
+describe('form title from the form properties', () => {
+  it('sends the Form Title / Heading first', () => {
+    assert.equal(formTitleOf({ title: 'AEM title', properties: { formHeading: 'Partnerships' } }), 'Partnerships');
+  });
+});

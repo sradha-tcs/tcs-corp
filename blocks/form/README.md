@@ -1,6 +1,6 @@
 # Form (AEM Forms)
 
-Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor: an **Adaptive Form** container holding field components (text, email, telephone, number, date, dropdown, checkbox, radio group, file, panels, repeatable panels and buttons) with rules and validation, in the site's form design (theme **TCS**). It replaced the custom HTML forms of the Form Variations block, removed on this branch (KB-D-119, Proposed); the site components Date Range, Back Button, Saved Entries and Contact Card carry its features.
+Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor: an **Adaptive Form** container holding field components (text, email, telephone, number, date, dropdown, checkbox, radio group, file, panels, repeatable panels and buttons) with rules and validation, in the site's form design (theme **TCS**). It replaced the custom HTML forms of the Form Variations block, removed on this branch (KB-D-119, Proposed); the form properties Title, Description and Back button and the site components Date Range, Saved Entries and Contact Card carry its features.
 
 | Attribute | Value |
 | --------- | ----- |
@@ -40,11 +40,15 @@ Purpose:
 The dialog of the Adaptive Form properties in Universal Editor, with the fields of the table "Fields — Adaptive Form" in Authorable Fields below.
 
 Annotations:
-A = Submit URL
-B = Form Specific Custom Functions Path
-C = Theme
-D = Form Specific styles path
-E = Theme name
+A = Form Title / Heading
+B = Form Description
+C = Back button
+D = Back: page without history
+E = Submit URL
+F = Form Specific Custom Functions Path
+G = Theme
+H = Form Specific styles path
+I = Theme name
 ```
 
 <!-- END GENERATED: screenshots -->
@@ -52,9 +56,8 @@ E = Theme name
 ## For Content Authors
 
 1. **Add the form.** In Universal Editor select a Section (or a Columns Container column, or a Tabs Container) and choose Add › **Adaptive Form**.
-2. **Set its properties.** Select the form: **Submit URL** (where the data is sent, ask the development team), **Theme** (TCS, the site design, by default).
+2. **Set its properties.** Select the form: **Form Title / Heading** and **Form Description** (shown centred above the fields), **Back button** (the blue Back pill, on by default; **Back: page without history**), **Submit URL** (where the data is sent, ask the development team), **Theme** (TCS, the site design, by default).
 3. **Add the fields.** With the form selected use Add and pick the components in the order visitors fill them in (Text Input, Email Input, Telephone Input, Date Input, Drop-down, Check Box, Panel, Submit Button, ...). Set each field's **Name** (the data key, e.g. `firstName`, the same in every language), **Title** (the caption), **Required** and its validation.
-4. **Add the title and description** above the form as the section's Title and Text.
 5. **Preview and publish**, then test the published page: an empty submit shows the errors; a complete form is sent and shows the thank-you message.
 
 ## Authorable Fields
@@ -71,6 +74,10 @@ Stored on a new component (definition template): `fieldType` = `"form"`, `fd:ver
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Form Title / Heading | `formHeading` | text | No | — | — | Shown above the form (TCS theme), e.g. Partnerships; also sent as formTitle with the data. | — |
+| Form Description | `formDescription` | text | No | — | — | One or two sentences under the title (TCS theme). | — |
+| Back button | `backButton` | boolean | No | `true` | on / off | The blue Back pill at the top left (TCS theme); it goes to the previous page. | — |
+| Back: page without history | `backUrl` | text | No | — | — | The page Back opens when there is no previous page. Empty: the site's home page. Shown when `backButton` is `true`. | — |
 | Submit URL | `submitUrl` | text | No | — | — | Where the form data is sent: a POST of JSON { formTitle, data } (e.g. your endpoint). Empty: the form's AEM submit action. | — |
 | Form Specific Custom Functions Path | `customFunctionsPath` | text | No | — | — | — | — |
 | Theme | `theme` | select | No | `tcs` | TCS (site design) (`tcs`), Default (""), Dark (`dark`), Custom path… (`custom`) | TCS: the site's form design (blocks/form/themes/tcs). Or a theme from blocks/form/themes, or 'Custom path' to load your own stylesheet. | — |
@@ -87,7 +94,21 @@ No screenshots were captured yet: Blocked: screenshots of the Adaptive Form in U
 
 ### Theme TCS (default)
 
-Purpose: the site's form design (Figma Form 7809-30126 / 11976-12374 / 11976-14632, as Form Variations): fields without a box, a `#767676` line under each (darker while in use, red when wrong), 12px inside each field, rows 24px apart (12px from 1024px), two columns 20px apart, captions in the Label type (12px upper case), the 13px consent box with its 14 / 20px text, the pill buttons (grey, the brand blue on hover and focus) with the submit arrow, the 846px form centred. Stylesheet `themes/tcs/tcs.css` (`.form.theme-tcs`, site tokens).
+Purpose: the site's form design, Figma Form 4880-113 (desktop 1440px; tablet 11976-12374, mobile 11976-14632), as the Form Variations block had it. `themes/tcs/tcs.css` (`.form.theme-tcs`) with `tcs-theme.js`:
+
+| Part | Desktop (Figma) | Tablet / mobile |
+| ---- | --------------- | --------------- |
+| Block | White, the blue (`#4673DB`) and yellow (`#E8B931`) glows at 30% blurred at the bottom; the title 193px below the top, 171px below Send | Title 190 / 162px below the top; 185 / 87px below Send; sides 40 / 20px |
+| Back (form property Back button) | 106 x 50px blue pill (12px 24px, 16px arrow, 8px gap, 14px medium) at 80 / 37px | At 40 / 37px and 20 / 37px |
+| Title / description (Form Title / Heading, Form Description) | 846px centred; 40 / 56px semibold, -0.025em, upper case; 12px; 20 / 28px medium `#5A5A5A`; 40px to the first field | 32 / 45px and 28 / 39px; 16 / 22px and 14 / 20px; 24px |
+| Field (Form Fill) | 88px high, 12px inside: the label in the field (Body 3, 14 / 22px, 0.01em, `#0C0C0D`, `*` when required) 12px below its top, the 1px `#B2B2B2` line 12px below it, a 12px row (10 / 12px, 0.4px) for the counter or the error; half width 413px, full 846px; rows 12px apart, columns 20px | Rows 24px apart; one column below 768px |
+| Dropdown | The label as its first option, the 24px chevron (`#D9D9D9`, 1.8px) at the end | Same |
+| Text area | One line as the other fields, the counter `0/150` below the line (its Maximum length) | Same |
+| Consent | 40px below the fields; 13px box (1px `#0C0C0D`, 3px corners), 12px before the 14 / 20px text (0.6px) | 24px below |
+| Text (privacy notice) | 40px below, at most 738px, 14 / 20px, 0.6px, links semibold underlined | 24px below |
+| Send | 107 x 50px pill (12px 16px 12px 24px, 8px to the 24px arrow), `#E6E6E6` at 70% with a `#949494` label until every required field is filled in, then the brand blue; 40px below the text | 58 / 51px below |
+
+The labels stay in the page for assistive technology (visually hidden); a date field shows its label too and opens the date picker when focused.
 
 ### Site components (Custom Form Components)
 
@@ -96,7 +117,6 @@ Added with Add inside the form, like the AEM Forms components (Universal Editor 
 | Component | Based on | Properties (besides the base component's) | Behaviour |
 | --------- | -------- | ----------------------------------------- | --------- |
 | **Date Range (Start / End)** (`date-range`) | Date Input | Date range: Start date / End date | A Start date is today or later; an End date after the nearest Start date above it (in the same panel), else today or later; the date picker starts at the first allowed day, an earlier date shows "Choose today or a later date." (`dateNotPast`) or "Choose a date after {start}." (`dateAfterStart`); a changed Start date re-checks its End date |
-| **Back Button** (`back-button`) | Button | Page without history (`backUrl`) | The blue Back pill (arrow left); goes to the previous page, else the Page without history, else `/`; never sends the form; label from its Title, else the `back` placeholder |
 | **Saved Entries (Save Details)** (`saved-entries`) | Panel | Save button label (`saveLabel`, empty: Save Details), Minimum entries (`minEntries`, default 1) | The panel's fields are checked by Save Details (not on submit), saved as a grey card above them (values joined with ` / `, a delete button) and emptied; the entries are sent as a list under the panel's Name; the form can't be sent with fewer than Minimum entries ("Save at least {count} entries.", `repeaterMinimum`) |
 | **Contact Card** (`contact-card`) | Text | Show when dropdown value equals (`showWhen`), Contact name, Emails, Phones (comma separated) | A regional contact (name in the brand colour, `mailto:` / `tel:` links) shown while a dropdown or radio group of the form has the Show when value (always in the editor) |
 
@@ -131,7 +151,7 @@ Form properties: Submit URL (the endpoint), Theme TCS.
 ## Accessibility
 
 - Every field has its caption (label) and its error linked to it by the forms runtime; a wrong field gets the focus on submit.
-- The TCS theme keeps the line contrast at 4.5:1 (`#767676`), the error text at 7.5:1 (`#a32121`), a keyboard focus ring on the checkbox and the buttons; for reduced motion there are no transitions.
+- The TCS theme uses the design's `#B2B2B2` field line (by the user's choice, 15 December 2026: about 2.1:1 on white, below the 3:1 of WCAG 1.4.11 for a field's outline; the label in the field and the darker line while typing mark the field), the error text at 7.5:1 (`#a32121`), a keyboard focus ring on the checkbox and the buttons; for reduced motion there are no transitions.
 - WCAG 2.2 AA review of the AEM Forms components: Not recorded.
 
 ## Data Layer and Analytics
@@ -172,6 +192,7 @@ blocks/form/
 ├── submit.js
 ├── tcs-dates.js
 ├── tcs-submit.js
+├── tcs-theme.js
 ├── themes
 ├── transform.js
 └── util.js
@@ -183,6 +204,8 @@ blocks/form/
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `mappings.js`: { loadCSS } |
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `tcs-submit.js`: { isSafeUrl } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `tcs-submit.js`: { getPlaceholders } |
+| [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `tcs-theme.js`: { getPlaceholders } |
+| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `tcs-theme.js`: { isSafeUrl } |
 
 <!-- END GENERATED: files -->
 
@@ -248,3 +271,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | ------- | ------ | ------ | ---- |
 | Branch `feature/html-to-eds-forms` | AEM Forms block added from `adobe-rnd/aem-boilerplate-forms` (`172a99f`) with the TCS theme (Form Variations design), the Submit URL (`{ formTitle, data }`), the form accordion / modal models renamed; offered in Sections, Columns Container and Tabs instead of Form Variations | User request; KB-D-119 (Proposed) | 15 December 2026 |
 | Branch `feature/html-to-eds-forms` | Form Variations removed; its features as site components: Date Range, Back Button, Saved Entries (sent as a list with the Submit URL), Contact Card; draft `drafts/form-aem-internship.html` | User request | 15 December 2026 |
+| Branch `feature/html-to-eds-forms` | Form Title / Heading, Form Description and Back button as form properties (the Back Button component removed); the TCS theme rebuilt to Figma Form 4880-113: labels in the fields, the 88px fields with the `#B2B2B2` line, the 12px counter / error row, the dropdown chevron, the 13px consent box, Send grey until the form is complete; `tcs-theme.js`; draft `drafts/form-aem-partnerships.html` | User request, Figma Form 4880-113 | 15 December 2026 |

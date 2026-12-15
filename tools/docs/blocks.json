@@ -154,7 +154,7 @@
       "category": "interactive",
       "status": "Active (Proposed, KB-D-119)",
       "purpose": "Forms built with AEM Forms for Edge Delivery Services (Universal Editor): a form container with field components, rules and validation, in the TCS design (theme tcs); posts { formTitle, data } to its Submit URL",
-      "variations": "Theme (TCS, Default, Dark, Custom path); the AEM Forms field components and the site components Date Range, Back Button, Saved Entries, Contact Card",
+      "variations": "Theme (TCS, Default, Dark, Custom path); form properties Title, Description, Back button, Submit URL; the AEM Forms field components and the site components Date Range, Saved Entries, Contact Card",
       "replaces": "blocks/form-variations (Form Variations, removed: its forms are re-authored as AEM forms, KB-D-119)",
       "children": [
         "the AEM Forms field components (filter form)"
