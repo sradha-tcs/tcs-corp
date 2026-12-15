@@ -254,7 +254,8 @@ The Page tab of the Filter Page properties in Universal Editor, with the fields 
 
 Annotations:
 A = Page
-B = Use
+B = Link text
+C = Use
 ```
 
 <!-- END GENERATED: screenshots -->
@@ -348,13 +349,14 @@ C = Load more button
 6. **Add filters.** Either set a **Primary filter category** (its tags used by the pages become pills) or add **Filter Tag** items (one pill per tag, in item order). For the advanced filter, keep Enable advanced filter on and add **Filter Category** items (Category label, Taxonomy root). Choose Allow multi select, Show All filter and Filter logic.
 7. **Select the presentation.** In the Cards tab choose Card style, and turn on featured cards (Featured rule, count; Manual: Filter Page items with Use = Featured) or the hero card (Hero rule; Manual: Hero page).
 8. **Add / reorder items** with Add (+) on the block; drag them in the content tree. Filter Tags render in item order; Filter Pages in their order for a Manual List and Manual featured rule.
+   - **Crawler links (Query Index lists).** The cards are built in the browser, so crawlers that don't run JavaScript (AI crawlers) find no page links in the block. For key listing pages, add a few **Filter Page** items with **Use = Crawler link** (e.g. the most important or latest pages) and their **Link text** (the page title): they're page links in the delivered HTML, and the cards replace them in the browser. The XML sitemap remains how crawlers find every page.
 9. **Preview** on the preview URL (aem.page): Universal Editor and AEM author show a hint instead of cards, because AEM author has no query index.
 10. **Publish** the page (and the listed pages, the taxonomy and the Authors sheet when they changed).
 11. **Validate the published output:** cards appear with images and labels; pills and the panel filter the cards; Load more adds cards; the count is right.
 
 - **Minimum required:** none in the model; with the defaults the block lists every indexed page of the locale. A Manual List needs Filter Pages (Use = Listed); a Filter Category needs a Taxonomy root.
 - **Recommended:** a Title (the block's `h2`), a Root path, filter tags or a Primary filter category, Show result count for large lists.
-- **Optional:** Description, hero and featured spotlights, sorting, the card mapping fields, the Additional tab.
+- **Optional:** Description, hero and featured spotlights, sorting, the card mapping fields, crawler links (Filter Page, Use = Crawler link, with Link text), the Additional tab.
 
 ## Authorable Fields
 
@@ -467,7 +469,8 @@ Model `filter-list-page`; template name "Filter Page" (the block class AEM rende
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Page | `page` | aem-content | Yes | — | — | — | — |
-| Use | `pageRole` | select | No | `listed` | Listed (Manual List) (`listed`), Featured (`featured`) | Listed: a page of the Manual List (Datasource). Featured: a featured page (Featured rule Manual). | — |
+| Link text | `pageText` | text | No | — | — | Optional: the text of the page link in the delivered HTML (e.g. the page title), which crawlers read; without it, the page path. Delivered with `page` (field collapse). | — |
+| Use | `pageRole` | select | No | `listed` | Listed (Manual List) (`listed`), Featured (`featured`), Crawler link (in the HTML, replaced by the cards) (`crawler`) | Listed: a page of the Manual List (Datasource). Featured: a featured page (Featured rule Manual). Crawler link: a link in the delivered HTML for crawlers that don't run JavaScript (e.g. the key pages of a Query Index list); the cards replace it in the browser. | — |
 
 <!-- END GENERATED: fields -->
 
@@ -485,6 +488,7 @@ Notes on the fields (see the tables above for labels, properties, defaults and v
 - **Card style:** see Variations. **Enable featured cards / Featured rule / Featured card count**, **Enable hero card / Hero rule / Hero page:** see Variations "Hero spotlight" and "Featured spotlights"; a page is used once (hero, then featured, then standard cards).
 - **Card mapping (Image source … Author source):** metadata column names (e.g. `featured-image`, read as the index column `featuredImage`). Image: Image source, else Fallback image, else the page's own image (index `image`, og:image). Title: Title source, else the page title, else the path. Url: Url source, else the path (on AEM author, the AEM page). Eyebrow: Eyebrow source; a `content-type` value is shown with its taxonomy label (e.g. "Case study"). Tags: the first two tags of Tag source plus the reading time (a whole number becomes "{n}m", placeholder `minutesShort`). Author: the Author source value looked up as an Authors sheet id, else the page's `author-id`, else the value as a name. A misspelt column empties that part of every card.
 - **Legacy mapping (still read):** the composite multifields `pageItems` (Pages), `featuredItems` (Featured pages), `primaryTags`, `advancedCategories`; the multi-value fields `pages` and `featuredPages` of lists made before them; the older `filters` multifield (tag title and tags, read when `primaryTags` is empty) and `filtersLabel` (replaces the "Filters" label). Their values come before those of the items.
+- **Crawler links:** Filter Page items with Use = Crawler link (`pageRole` `crawler`, `filter-list-items.js` `pageRoleOf`) are read into `items.crawlerPages` and never listed (not in the Manual List or the featured pages); their links stay in the delivered HTML (`pageText`, Link text, collapses into the `page` link as its text) and the decorated block replaces them with the cards.
 - **Additional tab:** as in AGENTS.md "Additional tab"; the Filter List isn't in `CONTENT_TARGETS`, so its Animation Type animates the block as a whole, released after the skeleton.
 
 ## Screenshot-Based Authoring Steps
@@ -1161,6 +1165,7 @@ Spacing follows the design's collection section (KB-D-087, the design's MixedGri
 blocks/filter-list/
 ├── README.md
 ├── _filter-list.json
+├── filter-list-items.js
 ├── filter-list-pages.js
 ├── filter-list.css
 └── filter-list.js
@@ -1345,7 +1350,7 @@ Evidence to collect (no secrets): page URL, viewport, a screenshot, the block's 
 | Card CTA labels are global placeholders; the report "Download" opens the page, not a file | Generic button labels | Make the report page offer the download | Not recorded |
 | Numeric maximums are only in the model; the code enforces the minimum of 1 | Values authored outside the dialog aren't capped | None | Not recorded |
 | The card mapping fields are free text | A typo empties that part of every card | Keep the defaults | Not recorded (audit D-A-18: mapping fields kept) |
-| Cards aren't server-rendered | Not in the delivered HTML for crawlers without JavaScript | Listed pages are in the sitemap | Not recorded |
+| Cards aren't server-rendered | Not in the delivered HTML for crawlers without JavaScript | Crawler links (Filter Page, Use = Crawler link) for the key pages; listed pages are in the sitemap | Partly addressed (crawler links, 15 December 2026) |
 
 ## Related Documentation
 
@@ -1372,6 +1377,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Crawler links: Filter Page Use = Crawler link (page links in the delivered HTML for crawlers without JavaScript, replaced by the cards) and an optional Link text (AI crawlability audit B.6) | Requested change | 15 December 2026 |
 | — | Type aligned with the design's styles (KB-D-087 type follow-up): display titles with the display tracking | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.8 | Dialog reduced to the tabs Content / Cards / Additional (fields and stored values unchanged) | docs/handover revision history | 17 October 2026 |

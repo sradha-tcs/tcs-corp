@@ -5,6 +5,7 @@ import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-d
 import { createIconButton } from '../../decorators/icon-button-decorator.js';
 import { layoutMasonry } from '../../decorators/masonry-decorator.js';
 import { pageCount, pageItems } from './filter-list-pages.js';
+import { pageRoleOf } from './filter-list-items.js';
 import { bone, renderWhenLoaded, skeletonElement } from '../../decorators/skeleton-decorator.js';
 import { buildImage } from '../../decorators/responsive-image-decorator.js';
 import { toClassName } from '../../scripts/aem.js';
@@ -39,6 +40,8 @@ import { currentBreakpoint } from '../../utils/viewport.js';
  * - Load more adds the next cards, or with Disable load more, page numbers (Previous / Next)
  *   show a page of Cards per page cards; filtering re-renders from the index loaded once
  * - Clear filters (shown while a filter is selected) clears the pills and advanced options
+ * Crawler links (Filter Page items with Use = Crawler link) are page links in the delivered HTML,
+ * for crawlers that don't run JavaScript; the block ignores them and its cards replace them.
  * Primary filter tags, Advanced filter categories and the manual and featured pages are items
  * added with Add (Filter Tag, Filter Category, Filter Page), after the ones of the multifields
  * authored before them. Every label comes from the placeholders.
@@ -106,12 +109,20 @@ function readCategories(cell) {
 
 /**
  * The item rows: a Filter Tag (one cell, a tag), a Filter Category (a label and a taxonomy root)
- * or a Filter Page (a page, listed or featured); in the editor they carry their model.
+ * or a Filter Page (a page, listed, featured or a crawler link: in the HTML only, not listed); in
+ * the editor they carry their model.
  */
 function readItems(block) {
   const rows = itemRows(block, ITEM_MODELS, KEY_VALUE_ITEM);
   const items = {
-    rows, tags: [], categories: [], pages: [], featuredPages: [], summaries: new Map(),
+    rows,
+    tags: [],
+    categories: [],
+    pages: [],
+    featuredPages: [],
+    // in the delivered HTML for crawlers only: not listed
+    crawlerPages: [],
+    summaries: new Map(),
   };
   rows.forEach((row) => {
     const model = row.dataset.aueModel || '';
@@ -120,7 +131,12 @@ function readItems(block) {
       const [page, role] = withoutTabCells([...row.children], PAGE_LAYOUT).slice(-2);
       const [path] = pathsOf(page);
       if (!path) return;
-      (textOf(role) === 'featured' ? items.featuredPages : items.pages).push(path);
+      const lists = {
+        listed: items.pages,
+        featured: items.featuredPages,
+        crawler: items.crawlerPages,
+      };
+      lists[pageRoleOf(textOf(role))].push(path);
       items.summaries.set(row, path);
     } else if (model ? model === 'filter-list-tag' : row.children.length === 1) {
       const id = readTagValues(row.lastElementChild).find(isTagId);

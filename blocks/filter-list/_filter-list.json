@@ -1451,12 +1451,19 @@
           "required": true
         },
         {
+          "component": "text",
+          "valueType": "string",
+          "name": "pageText",
+          "label": "Link text",
+          "description": "Optional: the text of the page link in the delivered HTML (e.g. the page title), which crawlers read; without it, the page path."
+        },
+        {
           "component": "select",
           "valueType": "string",
           "name": "pageRole",
           "label": "Use",
           "value": "listed",
-          "description": "Listed: a page of the Manual List (Datasource). Featured: a featured page (Featured rule Manual).",
+          "description": "Listed: a page of the Manual List (Datasource). Featured: a featured page (Featured rule Manual). Crawler link: a link in the delivered HTML for crawlers that don't run JavaScript (e.g. the key pages of a Query Index list); the cards replace it in the browser.",
           "options": [
             {
               "name": "Listed (Manual List)",
@@ -1465,6 +1472,10 @@
             {
               "name": "Featured",
               "value": "featured"
+            },
+            {
+              "name": "Crawler link (in the HTML, replaced by the cards)",
+              "value": "crawler"
             }
           ]
         }
