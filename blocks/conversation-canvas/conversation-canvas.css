@@ -491,17 +491,45 @@
   }
 }
 
+/* the hint for a question that means nothing (conversation-canvas.js): just above the bar, so
+   nothing moves; empty (not shown) until needed */
+.conversation-canvas .conversation-canvas-search-message {
+  position: absolute;
+  bottom: calc(100% + var(--space-200));
+  left: 50%;
+  z-index: 1;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  border: var(--border-width-100) solid var(--color-border-error);
+  border-radius: 1rem;
+  padding: var(--space-100) var(--space-400);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-error);
+  font-size: var(--label-font-size);
+  line-height: var(--label-line-height);
+  text-align: center;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.conversation-canvas .conversation-canvas-search-message:empty {
+  display: none;
+}
+
 /* the mic: the default icon or an authored image (Search bar audio icon) */
 .conversation-canvas .conversation-canvas-audio {
   display: grid;
   flex: none;
   place-items: center;
+  box-sizing: border-box;
   width: 2.25rem;
   height: 2.25rem;
   margin: 0;
   border: 0;
   border-radius: var(--radius-full);
-  padding: 0;
+  padding: var(--space-200);
   background: none;
   color: var(--conversation-canvas-secondary);
   cursor: pointer;
@@ -929,14 +957,18 @@ html:has(.conversation-canvas-owner) {
   scroll-padding-bottom: var(--conversation-canvas-obscured, 0);
 }
 
+/* centred with its margins, not a transform: the hand-over glide and the fade-in animate the
+   transform (canvas-controller.js handOver), so a row that starts or stops floating while one runs
+   can't be pushed sideways by half its width (a flash from the side) */
 .conversation-canvas .conversation-canvas-search.conversation-canvas-floating {
   position: fixed;
+  right: 0;
   bottom: var(--conversation-canvas-float-offset);
-  left: 50%;
+  left: 0;
   z-index: var(--conversation-canvas-z-floating);
-  width: auto;
+  width: fit-content;
   max-width: calc(100vw - 2 * var(--conversation-canvas-gutter));
-  transform: translateX(-50%);
+  margin-inline: auto;
   translate: 0 calc(-1 * var(--conversation-canvas-lift, 0rem));
   animation: conversation-canvas-float-in 0.3s ease-out;
 }
@@ -961,12 +993,12 @@ html:has(.conversation-canvas-owner) {
 @keyframes conversation-canvas-float-in {
   from {
     opacity: 0;
-    transform: translate(-50%, var(--space-400));
+    transform: translateY(var(--space-400));
   }
 
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: none;
   }
 }
 
@@ -1095,6 +1127,23 @@ html:has(.conversation-canvas-owner) {
   opacity: 0;
   pointer-events: none;
   content: '';
+}
+
+/* the search bar's glow only round the bar, never through its glass: the glow layer's middle,
+   exactly the bar's outline (its content box: the bar and its 2px border), is masked out.
+   It paints where it did (its padding box: the bar and the spread); a transparent border as
+   wide as twice the blur leaves room for the blur's soft outer edge */
+.conversation-canvas .conversation-canvas-search-form::before {
+  --conversation-canvas-glow-room: calc(2 * var(--conversation-canvas-glow-blur));
+
+  inset: calc(-1 * (var(--conversation-canvas-glow-spread) + var(--conversation-canvas-glow-room)));
+  border: var(--conversation-canvas-glow-room) solid transparent;
+  border-radius: var(--radius-full);
+  padding: max(0rem, var(--conversation-canvas-glow-spread) - 0.125rem);
+  background-clip: padding-box;
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-clip: content-box, border-box;
+  mask-composite: exclude;
 }
 
 @keyframes conversation-canvas-glow-turn {

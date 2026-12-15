@@ -51,7 +51,7 @@ module.exports = {
       'field-textarea': 7,
       'field-checkbox': 6,
       'field-richtext': 5,
-      // the TCS Header model, kept so components authored before KB-D-113 stay editable: a
+      // the TCS Header model, kept so components authored before KB-D-117 stay editable: a
       // key-value model without a definition of its own (new ones use the Header block's model)
       'tcs-header': 11,
       // Form Variations items: Field type, the item's fields (calendar: name, label, width,
@@ -65,6 +65,8 @@ module.exports = {
       'page-header-cta': 5,
       'media-contact': 10,
       'history-timeline-item': 5,
+      // Time Line Milestone: the tab, year, title, description and image (alt text collapses)
+      'time-line-item': 5,
     }],
   },
   overrides: [

@@ -1,5 +1,5 @@
 {
-  "description": "DUMMY answers of the Canvas answers page (scripts/canvas/canvas-page.js) until an AI model answers: each topic has a pattern (a case-insensitive regular expression tested on the questions, in topicOrder), an answer (Markdown: paragraphs, ## headings, - lists, **bold**), keywords (to find related site pages) and refinements (Where next?). Not approved copy.",
+  "description": "DUMMY answers of the Canvas answers page (scripts/canvas/canvas-page.js) until an AI model answers. Each topic has a label (the kind of answer), a pattern (a case-insensitive regular expression tested on the questions, in topicOrder: the specific industries before the general topics), keywords (to find related site pages), intros, headings, points, closings and refinements (Where next?). An answer is composed for the question (canvas-response.js composeAnswer): one intro, one heading, a random 3 to 6 of the points in a random order, one closing and the preview note; {subject} is the question. Not approved copy.",
   "emptyTitle": "What would you like to explore?",
   "starters": [
     "Agentic AI",
@@ -8,54 +8,1041 @@
     "Create a phased roadmap"
   ],
   "expertPrompt": "Speak to an expert",
-  "topicOrder": ["expert", "roadmap", "industry", "cloud", "ai", "careers", "investors"],
+  "previewNote": "This is a local preview using the site's own pages, not a live search of TCS systems.",
+  "topicOrder": [
+    "expert",
+    "roadmap",
+    "banking",
+    "insurance",
+    "retail",
+    "manufacturing",
+    "healthcare",
+    "telecom",
+    "energy",
+    "travel",
+    "public",
+    "sustainability",
+    "cybersecurity",
+    "experience",
+    "workplace",
+    "supply",
+    "industry",
+    "cloud",
+    "ai",
+    "data",
+    "innovation",
+    "partners",
+    "careers",
+    "investors",
+    "about"
+  ],
   "topics": {
-    "ai": {
-      "pattern": "\\bai\\b|agentic|artificial intelligence|genai|gen ai|machine learning|\\bdata\\b|analytics",
-      "keywords": ["ai", "agentic", "data", "intelligence", "analytics", "automation", "digital"],
-      "answer": "A useful starting point is to connect your question to a specific business outcome. TCS capabilities span AI and data, cloud modernisation, customer experience and industry-led transformation.\n\n## Frame the opportunity\n\n- **Start with the problem:** which workflow, customer need or operational constraint matters most?\n- **Establish a baseline:** how do you measure performance today?\n- **Check readiness:** what data, skills, systems and controls are already in place?\n- **Choose a bounded next step:** test the approach before making a wider commitment.\n\nThe related content below offers examples to explore. Tell me your industry and the outcome you want to achieve, and we can narrow the discussion.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
-      "refinements": ["Explore AI and data", "Modernise our cloud", "Show me industry examples", "Create a phased roadmap"]
-    },
-    "cloud": {
-      "pattern": "cloud|migrat|moderni[sz]|infrastructure|data cent",
-      "keywords": ["cloud", "modernisation", "modernization", "migration", "infrastructure", "platform"],
-      "answer": "A modern cloud starts with what the business needs next: speed, resilience or lower cost. The right path is rarely the same for every application.\n\n## A practical path\n\n- **Assess:** map applications, data and dependencies, and what each one is worth to the business.\n- **Move:** rehost, replatform or rebuild, application by application, starting where the value is clearest.\n- **Run:** operate with security, residency and cost controls built in from the start.\n- **Improve:** use the platform to release faster and to bring AI to the data.\n\nTell me which applications or regions matter most, and we can look at the options in more detail.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
-      "refinements": ["Which migration approach fits us?", "How do you handle security and data residency?", "Show me industry examples", "Create a phased roadmap"]
-    },
-    "industry": {
-      "pattern": "industr|example|case stud|customer stor|retail|bank|manufactur|insurance|health|energy|telecom|stream|media",
-      "keywords": ["industry", "case", "study", "customer", "banking", "manufacturing", "retail", "streaming", "workforce"],
-      "answer": "Industry examples show how the same capabilities create different results in each sector. A few patterns come up again and again.\n\n## Where organisations start\n\n- **Manufacturing:** digital twins that test changes to plants and logistics before they are made.\n- **Banking and financial services:** faster onboarding and lending, with controls built in.\n- **Retail and consumer:** personalised journeys across stores, apps and service.\n- **Media and communications:** growing audiences in markets that have stopped growing.\n\nThe related content below has stories to explore. Tell me your sector, and we can focus on the examples closest to it.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
-      "refinements": ["Explore AI and data", "Modernise our cloud", "Create a phased roadmap", "Speak to an expert"]
+    "expert": {
+      "label": "Talk to an expert",
+      "pattern": "expert|speak to|talk to|contact|call me|sales",
+      "keywords": [
+        "contact",
+        "consulting",
+        "services"
+      ],
+      "intros": [
+        "Happy to connect you with the right people. A short conversation with a TCS specialist is usually the fastest way to test an idea against your context.",
+        "A TCS expert can take this further with you. It helps to arrive with a little context, so the first conversation is useful from the start."
+      ],
+      "headings": [
+        "Before the conversation",
+        "Make the first call count"
+      ],
+      "points": [
+        "**Your goal:** the outcome you want, in a sentence.",
+        "**Your industry and region:** so the right specialists join.",
+        "**Where you are today:** systems, data and teams involved.",
+        "**Constraints:** budget, timeline, regulation or skills.",
+        "**What good looks like:** how you will measure success.",
+        "**Who decides:** the people who need to be part of it.",
+        "**Questions to answer first:** the two or three that block progress."
+      ],
+      "closings": [
+        "Use the contact options on the site and mention what you explored here; the team can pick up from there.",
+        "Share the outcome you want and your timeline, and a specialist will suggest the next step."
+      ],
+      "refinements": [
+        "Explore AI and data",
+        "Modernise our cloud",
+        "Show me industry examples",
+        "Create a phased roadmap"
+      ]
     },
     "roadmap": {
+      "label": "Transformation roadmap",
       "pattern": "roadmap|phase|plan|next step|where to start|get started",
-      "keywords": ["transformation", "strategy", "roadmap", "foundation", "next"],
-      "answer": "A phased roadmap keeps ambition and risk in balance: each phase earns the next one.\n\n## Three phases\n\n1. **Discover (4 to 6 weeks):** agree the outcome, the baseline and the use cases worth testing.\n2. **Prove (8 to 12 weeks):** build one use case end to end, with real data and real users.\n3. **Scale (6 to 18 months):** extend what worked, with the platform, skills and governance to run it.\n\n## What to decide first\n\n- **Owner:** who is accountable for the outcome?\n- **Measure:** which number will show that it worked?\n- **Guardrails:** which data, risks and controls set the limits?\n\nTell me your starting point, and we can shape the first phase together.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
-      "refinements": ["Explore AI and data", "Modernise our cloud", "Show me industry examples", "Speak to an expert"]
+      "keywords": [
+        "transformation",
+        "strategy",
+        "roadmap",
+        "foundation",
+        "next"
+      ],
+      "intros": [
+        "A phased plan keeps ambition and risk in balance: start where the value is clear, then scale what works.",
+        "A roadmap works best when each phase delivers something measurable before the next one starts."
+      ],
+      "headings": [
+        "A phased approach",
+        "From pilot to scale",
+        "Three horizons"
+      ],
+      "points": [
+        "**Phase 1, discover:** agree the outcomes, baseline the metrics and map the dependencies.",
+        "**Phase 2, prove:** run a bounded pilot with real users and real data.",
+        "**Phase 3, scale:** industrialise what worked, with the platforms and governance to support it.",
+        "**Phase 4, optimise:** measure, learn and reinvest the savings.",
+        "**Quick wins:** pick one or two visible improvements to build momentum.",
+        "**Governance:** decide early who owns decisions, risk and value tracking.",
+        "**Skills:** plan the training and change management alongside the technology.",
+        "**Funding:** release investment phase by phase, against results."
+      ],
+      "closings": [
+        "Tell me where you are today and the outcome you want, and we can sketch the first phase together.",
+        "Share your timeline and constraints, and the plan can be narrowed to the first ninety days."
+      ],
+      "refinements": [
+        "Explore AI and data",
+        "Modernise our cloud",
+        "Show me industry examples",
+        "Speak to an expert"
+      ]
+    },
+    "banking": {
+      "label": "Banking and financial services",
+      "pattern": "\\bbank|banking|financial services|fintech|payments?\\b|lending|wealth|capital markets",
+      "keywords": [
+        "banking",
+        "financial",
+        "payments",
+        "bank",
+        "finance",
+        "core"
+      ],
+      "intros": [
+        "Banks are using technology to grow, serve customers better and run more efficiently, while staying compliant.",
+        "In banking and financial services, progress usually comes down to three things: customer experience, operational resilience and regulation."
+      ],
+      "headings": [
+        "Where banks start",
+        "What matters in banking",
+        "Moving forward in financial services"
+      ],
+      "points": [
+        "**Core modernisation:** move from legacy cores to modular, cloud-ready platforms in steps.",
+        "**Personalised journeys:** use data and AI to tailor offers and service.",
+        "**Payments:** real-time, instant and cross-border payments with lower cost.",
+        "**Risk and compliance:** automate monitoring, reporting and fraud detection.",
+        "**Operations:** straight-through processing for onboarding, lending and servicing.",
+        "**Resilience:** design for availability, recovery and cyber security from the start.",
+        "**Ecosystems:** open APIs and partnerships to reach customers where they are.",
+        "**Agentic AI:** assistants that support relationship managers and operations teams."
+      ],
+      "closings": [
+        "Tell me which line of business matters most, and we can look at examples from TCS work in banking.",
+        "Share your current platforms and priorities, and the discussion can focus on the first step."
+      ],
+      "refinements": [
+        "Modernise our core banking",
+        "Show me industry examples",
+        "Explore AI and data",
+        "Speak to an expert"
+      ]
+    },
+    "insurance": {
+      "label": "Insurance",
+      "pattern": "insur|underwrit|claims?\\b|policyholder|actuar",
+      "keywords": [
+        "insurance",
+        "claims",
+        "underwriting",
+        "policy",
+        "customer"
+      ],
+      "intros": [
+        "For insurers, this is a chance to make underwriting sharper, claims faster and service simpler.",
+        "Insurers usually begin where speed and accuracy matter most: claims and underwriting."
+      ],
+      "headings": [
+        "Where insurers see value",
+        "An insurance perspective"
+      ],
+      "points": [
+        "**Claims:** automate first notice of loss, triage and settlement.",
+        "**Underwriting:** combine internal and external data for faster, better decisions.",
+        "**Policy administration:** modernise platforms to launch products quickly.",
+        "**Distribution:** support agents, brokers and direct channels with the same view.",
+        "**Fraud:** detect patterns early with analytics and AI.",
+        "**Customer service:** self-service and assisted journeys that resolve issues the first time.",
+        "**Regulation:** build reporting and controls into the platforms."
+      ],
+      "closings": [
+        "Tell me whether your focus is life, general or commercial lines, and we can narrow the examples.",
+        "Share the process that hurts most today, and we can look at how others have improved it."
+      ],
+      "refinements": [
+        "Show me industry examples",
+        "Explore AI and data",
+        "Modernise our cloud",
+        "Speak to an expert"
+      ]
+    },
+    "retail": {
+      "label": "Retail and consumer goods",
+      "pattern": "retail|e-?commerce|shopp|store|consumer goods|\\bcpg\\b|merchandis",
+      "keywords": [
+        "retail",
+        "consumer",
+        "commerce",
+        "store",
+        "customer",
+        "supply"
+      ],
+      "intros": [
+        "Retailers want to meet customers wherever they shop, with the right product at the right price.",
+        "In retail, change touches everything from the store to the supply chain to the loyalty app."
+      ],
+      "headings": [
+        "What leading retailers do",
+        "Retail priorities"
+      ],
+      "points": [
+        "**Unified commerce:** one view of stock, orders and customers across channels.",
+        "**Personalisation:** relevant offers and content based on real behaviour.",
+        "**Store operations:** tools that free colleagues to serve customers.",
+        "**Demand forecasting:** AI-driven planning to reduce waste and stock-outs.",
+        "**Supply chain visibility:** know where every product is, end to end.",
+        "**Pricing and promotions:** test, learn and optimise with data.",
+        "**Loyalty:** programmes that reward and understand customers.",
+        "**Sustainability:** traceable sourcing and lower-impact logistics."
+      ],
+      "closings": [
+        "Tell me whether you sell online, in stores or both, and we can focus on the right examples.",
+        "Share your biggest customer or margin challenge, and we can explore where to start."
+      ],
+      "refinements": [
+        "Show me industry examples",
+        "Explore AI and data",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "manufacturing": {
+      "label": "Manufacturing",
+      "pattern": "manufactur|factory|factories|plant|industrial|\\biot\\b|production line|smart factory",
+      "keywords": [
+        "manufacturing",
+        "engineering",
+        "iot",
+        "industry",
+        "operations",
+        "supply"
+      ],
+      "intros": [
+        "Manufacturers usually want more resilient operations, higher quality and products that keep improving.",
+        "For manufacturers, digital change connects the shop floor, the supply chain and the customer."
+      ],
+      "headings": [
+        "Where manufacturers start",
+        "A manufacturing view"
+      ],
+      "points": [
+        "**Smart factory:** connect machines and data to see and improve performance.",
+        "**Predictive maintenance:** fix equipment before it fails.",
+        "**Quality:** use vision and analytics to catch defects early.",
+        "**Digital twins:** simulate products and processes before changing them.",
+        "**Engineering:** faster product development with connected design data.",
+        "**Supply chain:** plan with suppliers on shared, real-time information.",
+        "**Aftermarket services:** new revenue from connected products.",
+        "**Sustainability:** measure and reduce energy and material use."
+      ],
+      "closings": [
+        "Tell me whether you are discrete or process manufacturing, and we can look at relevant examples.",
+        "Share one plant or line that matters most, and we can explore a pilot."
+      ],
+      "refinements": [
+        "Show me industry examples",
+        "Explore AI and data",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "healthcare": {
+      "label": "Life sciences and healthcare",
+      "pattern": "health|hospital|patient|pharma|life sciences|clinical|medical|biotech",
+      "keywords": [
+        "healthcare",
+        "life",
+        "sciences",
+        "patient",
+        "clinical",
+        "pharma"
+      ],
+      "intros": [
+        "In life sciences and healthcare, the aim is better outcomes for patients, delivered safely and efficiently.",
+        "Healthcare organisations move forward with care for data privacy, regulation and the people involved."
+      ],
+      "headings": [
+        "What matters in healthcare",
+        "A life sciences perspective"
+      ],
+      "points": [
+        "**Clinical trials:** faster, more diverse trials with digital tools.",
+        "**Patient experience:** connected journeys from first contact to follow-up.",
+        "**Data and interoperability:** bring records together securely.",
+        "**AI in research:** accelerate discovery and analysis.",
+        "**Regulatory compliance:** quality and validation built into systems.",
+        "**Supply of medicines:** visibility and resilience across the chain.",
+        "**Operations:** reduce administrative load so clinicians can focus on care."
+      ],
+      "closings": [
+        "Tell me whether you are a provider, payer or life sciences company, and we can narrow the examples.",
+        "Share the process you want to improve, and we can explore where others started."
+      ],
+      "refinements": [
+        "Show me industry examples",
+        "Explore AI and data",
+        "Modernise our cloud",
+        "Speak to an expert"
+      ]
+    },
+    "telecom": {
+      "label": "Communications and media",
+      "pattern": "telecom|telco|5g|network operator|\\bmedia\\b|streaming|broadcast|entertainment",
+      "keywords": [
+        "communications",
+        "media",
+        "network",
+        "5g",
+        "streaming",
+        "customer"
+      ],
+      "intros": [
+        "Communications and media companies want to launch services faster, run networks smarter and keep audiences engaged.",
+        "For telecom and media, the opportunity sits where networks, content and customers meet."
+      ],
+      "headings": [
+        "Where operators start",
+        "A communications and media view"
+      ],
+      "points": [
+        "**Network automation:** self-optimising, self-healing networks.",
+        "**5G and edge:** new services for enterprises and consumers.",
+        "**Customer experience:** fewer calls, faster fixes, clearer bills.",
+        "**Product launches:** catalogue-driven offers live in days, not months.",
+        "**Content and streaming:** personalised discovery and smooth delivery.",
+        "**Monetisation:** new revenue from data, partnerships and advertising.",
+        "**Cost to serve:** simplify IT and operations stacks."
+      ],
+      "closings": [
+        "Tell me whether your focus is networks, customers or content, and we can look at examples.",
+        "Share your next launch or cost goal, and we can explore the first step."
+      ],
+      "refinements": [
+        "Show me industry examples",
+        "Explore AI and data",
+        "Modernise our cloud",
+        "Speak to an expert"
+      ]
+    },
+    "energy": {
+      "label": "Energy and utilities",
+      "pattern": "energy|utilit|oil|gas|power|grid|renewable|electric",
+      "keywords": [
+        "energy",
+        "utilities",
+        "grid",
+        "renewable",
+        "sustainability"
+      ],
+      "intros": [
+        "Energy and utility companies balance reliability, affordability and the energy transition.",
+        "For energy and utilities, the task is keeping the lights on today while building the system of tomorrow."
+      ],
+      "headings": [
+        "Energy priorities",
+        "Where utilities start"
+      ],
+      "points": [
+        "**Grid modernisation:** visibility and control across a more distributed grid.",
+        "**Asset management:** predict failures and plan maintenance.",
+        "**Renewables integration:** forecast and balance variable supply.",
+        "**Customer engagement:** clear information and new tariffs.",
+        "**Field operations:** mobile tools and smart scheduling for crews.",
+        "**Trading and forecasting:** better decisions with data and AI.",
+        "**Emissions tracking:** measure and report progress."
+      ],
+      "closings": [
+        "Tell me which part of the value chain you work in, and we can narrow the discussion.",
+        "Share your transition goals, and we can explore where technology helps most."
+      ],
+      "refinements": [
+        "Show me industry examples",
+        "How can we be more sustainable?",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "travel": {
+      "label": "Travel, transport and hospitality",
+      "pattern": "travel|airline|airport|hotel|hospitality|logistics|transport|rail",
+      "keywords": [
+        "travel",
+        "transportation",
+        "hospitality",
+        "logistics",
+        "customer"
+      ],
+      "intros": [
+        "In travel, transport and hospitality, the aim is smoother journeys and more reliable operations.",
+        "Companies in travel and logistics need to keep people and goods moving, even when plans change."
+      ],
+      "headings": [
+        "What matters in travel",
+        "A travel and logistics view"
+      ],
+      "points": [
+        "**Disruption management:** re-plan and inform customers quickly.",
+        "**Personalised journeys:** offers and service that fit each traveller.",
+        "**Operations:** optimise crews, fleets and turnaround times.",
+        "**Loyalty:** programmes that keep customers coming back.",
+        "**Revenue management:** price and allocate capacity with data.",
+        "**Contactless service:** self-service from booking to arrival.",
+        "**Sustainability:** track and reduce emissions per journey."
+      ],
+      "closings": [
+        "Tell me whether you move people or goods, and we can look at examples.",
+        "Share the moment in the journey you want to improve, and we can explore options."
+      ],
+      "refinements": [
+        "Show me industry examples",
+        "Explore AI and data",
+        "Modernise our cloud",
+        "Speak to an expert"
+      ]
+    },
+    "public": {
+      "label": "Public services",
+      "pattern": "public sector|government|citizen|public service|education|universit|school",
+      "keywords": [
+        "public",
+        "government",
+        "citizen",
+        "education",
+        "services"
+      ],
+      "intros": [
+        "Public bodies want to serve citizens better and spend public money wisely.",
+        "For public services and education, the goal is accessible, secure and trusted digital services."
+      ],
+      "headings": [
+        "Public service priorities",
+        "Where public bodies start"
+      ],
+      "points": [
+        "**Citizen services:** simple, accessible online journeys.",
+        "**Legacy modernisation:** move critical systems safely to modern platforms.",
+        "**Data sharing:** join up services while protecting privacy.",
+        "**Security:** protect critical services and data.",
+        "**Workforce:** tools that help staff spend time on what matters.",
+        "**Education:** digital learning platforms and student services.",
+        "**Value for money:** measure outcomes, not only outputs."
+      ],
+      "closings": [
+        "Tell me which service or department matters most, and we can narrow the examples.",
+        "Share your policy goal, and we can explore how technology supports it."
+      ],
+      "refinements": [
+        "Show me industry examples",
+        "Modernise our cloud",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "sustainability": {
+      "label": "Sustainability",
+      "pattern": "sustainab|\\besg\\b|net zero|carbon|climate|emission|green",
+      "keywords": [
+        "sustainability",
+        "esg",
+        "carbon",
+        "climate",
+        "energy"
+      ],
+      "intros": [
+        "Sustainability goals are easier to reach when they are measured, owned and built into everyday decisions.",
+        "Technology helps sustainability in two ways: measuring the impact accurately and reducing it at scale."
+      ],
+      "headings": [
+        "Making sustainability practical",
+        "From commitment to action"
+      ],
+      "points": [
+        "**Measure:** a reliable baseline of emissions and resource use.",
+        "**Report:** automate ESG reporting for regulators and investors.",
+        "**Reduce:** target the biggest sources first, from energy to logistics.",
+        "**Design:** build circularity into products and packaging.",
+        "**Supply chain:** work with suppliers on shared data and goals.",
+        "**Green IT:** run technology itself more efficiently.",
+        "**Engage people:** make progress visible to teams and customers."
+      ],
+      "closings": [
+        "Tell me which targets you have committed to, and we can explore the next step.",
+        "Share where your data on impact lives today, and we can look at measurement first."
+      ],
+      "refinements": [
+        "Show me industry examples",
+        "Explore AI and data",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "cybersecurity": {
+      "label": "Cyber security",
+      "pattern": "cyber|security|secure|threat|ransomware|zero trust|identity|privacy",
+      "keywords": [
+        "cyber",
+        "security",
+        "risk",
+        "identity",
+        "resilience"
+      ],
+      "intros": [
+        "The goal is resilience: prevent what you can, detect what you cannot, and recover quickly.",
+        "Cyber security works best when it is designed in, not added on."
+      ],
+      "headings": [
+        "Building cyber resilience",
+        "A security perspective"
+      ],
+      "points": [
+        "**Zero trust:** verify every user, device and request.",
+        "**Identity:** strong, simple access for people and systems.",
+        "**Threat detection:** monitor around the clock with automation and AI.",
+        "**Cloud security:** secure configurations and workloads by default.",
+        "**Data protection:** classify, encrypt and control sensitive data.",
+        "**Incident response:** rehearsed plans and fast recovery.",
+        "**Regulation:** controls and evidence for audits.",
+        "**Awareness:** help people recognise and report threats."
+      ],
+      "closings": [
+        "Tell me what worries you most today, and we can focus on the controls that matter.",
+        "Share your current set-up, and we can explore a resilience assessment as a first step."
+      ],
+      "refinements": [
+        "Modernise our cloud",
+        "Explore AI and data",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "experience": {
+      "label": "Customer experience",
+      "pattern": "customer experience|\\bcx\\b|marketing|personali[sz]|loyalty|contact cent|service desk",
+      "keywords": [
+        "customer",
+        "experience",
+        "marketing",
+        "personalisation",
+        "digital"
+      ],
+      "intros": [
+        "Great experiences come from understanding customers and joining up every touchpoint.",
+        "The best place to start is the moment that matters most to your customers."
+      ],
+      "headings": [
+        "Designing better experiences",
+        "Customer experience priorities"
+      ],
+      "points": [
+        "**Journey mapping:** see the experience through the customer’s eyes.",
+        "**Personalisation:** relevant content and offers in real time.",
+        "**Contact centres:** AI assistants that resolve more, faster.",
+        "**Omnichannel:** a consistent experience across web, app, store and phone.",
+        "**Marketing technology:** data and tools working together.",
+        "**Feedback loops:** measure satisfaction and act on it.",
+        "**Accessibility:** experiences that work for everyone."
+      ],
+      "closings": [
+        "Tell me which customer journey you want to improve, and we can explore examples.",
+        "Share how you measure satisfaction today, and we can look for the quickest gains."
+      ],
+      "refinements": [
+        "Explore AI and data",
+        "Show me industry examples",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "workplace": {
+      "label": "Future of work",
+      "pattern": "future of work|workplace|employee experience|hybrid work|productivity|collaboration|workforce",
+      "keywords": [
+        "workplace",
+        "employee",
+        "productivity",
+        "workforce",
+        "skills"
+      ],
+      "intros": [
+        "When work changes, people and technology need to change together.",
+        "The aim is a workplace where people have the tools, skills and flexibility to do their best work."
+      ],
+      "headings": [
+        "Shaping the future of work",
+        "Employee experience priorities"
+      ],
+      "points": [
+        "**Digital workplace:** secure tools that work anywhere.",
+        "**AI assistants:** help people find information and automate routine tasks.",
+        "**Skills:** continuous learning and reskilling programmes.",
+        "**Employee experience:** simple HR, IT and finance services.",
+        "**Collaboration:** spaces and tools for hybrid teams.",
+        "**Wellbeing:** sustainable ways of working.",
+        "**Measurement:** track productivity and engagement fairly."
+      ],
+      "closings": [
+        "Tell me how your teams work today, and we can explore the next step.",
+        "Share the friction people feel most, and we can look at where to start."
+      ],
+      "refinements": [
+        "Explore AI and data",
+        "How can I build my skills?",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "supply": {
+      "label": "Supply chain",
+      "pattern": "supply chain|procurement|sourcing|inventory|warehouse|fulfil",
+      "keywords": [
+        "supply",
+        "chain",
+        "logistics",
+        "procurement",
+        "inventory"
+      ],
+      "intros": [
+        "A resilient supply chain depends on visibility, planning and partners working from the same data.",
+        "In supply chains, small improvements in planning and visibility often add up to big savings."
+      ],
+      "headings": [
+        "Building a resilient supply chain",
+        "Supply chain priorities"
+      ],
+      "points": [
+        "**Visibility:** track orders, stock and shipments end to end.",
+        "**Planning:** AI-driven demand and supply planning.",
+        "**Procurement:** smarter sourcing and supplier collaboration.",
+        "**Warehousing:** automation and better slotting.",
+        "**Risk:** spot disruptions early and plan alternatives.",
+        "**Sustainability:** lower-impact transport and packaging.",
+        "**Control tower:** one place to see and act on exceptions."
+      ],
+      "closings": [
+        "Tell me where your supply chain breaks most often, and we can explore remedies.",
+        "Share your planning cycle today, and we can look at quick improvements."
+      ],
+      "refinements": [
+        "Show me industry examples",
+        "Explore AI and data",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "industry": {
+      "label": "Industry insight",
+      "pattern": "industr|example|case stud|customer stor|sector",
+      "keywords": [
+        "industry",
+        "case",
+        "study",
+        "customer",
+        "banking",
+        "manufacturing",
+        "retail",
+        "workforce"
+      ],
+      "intros": [
+        "TCS works across many industries, and the best examples are the ones closest to your own context.",
+        "Industry examples show what worked, how long it took and what others learned along the way."
+      ],
+      "headings": [
+        "Exploring industry examples",
+        "Learning from others"
+      ],
+      "points": [
+        "**Banking and financial services:** modern cores, instant payments and AI-assisted operations.",
+        "**Retail:** unified commerce and AI-driven demand planning.",
+        "**Manufacturing:** smart factories and predictive maintenance.",
+        "**Life sciences and healthcare:** faster trials and connected patient journeys.",
+        "**Communications and media:** network automation and personalised content.",
+        "**Energy and utilities:** grid modernisation and the energy transition.",
+        "**Travel and logistics:** disruption management and connected operations.",
+        "**Public services:** accessible citizen services on modern platforms."
+      ],
+      "closings": [
+        "Tell me your industry, and the examples can be narrowed to the most relevant ones.",
+        "Pick an industry above, or ask about a specific outcome, and we can go deeper."
+      ],
+      "refinements": [
+        "Explore AI and data",
+        "Modernise our cloud",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "cloud": {
+      "label": "Cloud",
+      "pattern": "cloud|migrat|moderni[sz]|infrastructure|data cent",
+      "keywords": [
+        "cloud",
+        "modernisation",
+        "modernization",
+        "migration",
+        "infrastructure",
+        "platform"
+      ],
+      "intros": [
+        "Cloud modernisation is less about moving servers and more about how fast you can change and scale.",
+        "The right cloud approach depends on your applications, data and regulations."
+      ],
+      "headings": [
+        "Moving to the cloud with confidence",
+        "A cloud perspective"
+      ],
+      "points": [
+        "**Assess:** understand your applications, dependencies and costs.",
+        "**Choose the path:** rehost, replatform, refactor or replace, application by application.",
+        "**Landing zone:** secure, governed foundations before migration.",
+        "**Data residency:** keep sensitive data where regulation requires.",
+        "**FinOps:** keep cloud costs visible and under control.",
+        "**Modern engineering:** automation, DevOps and platform teams.",
+        "**Resilience:** design for availability and recovery.",
+        "**Sovereign and hybrid:** combine public cloud with private and edge where needed."
+      ],
+      "closings": [
+        "Tell me how many applications you are considering, and we can sketch the first wave.",
+        "Share your main driver, cost, speed or resilience, and we can explore the right approach."
+      ],
+      "refinements": [
+        "Which migration approach fits us?",
+        "How do you handle security and data residency?",
+        "Show me industry examples",
+        "Create a phased roadmap"
+      ]
+    },
+    "ai": {
+      "label": "AI and data",
+      "pattern": "\\bai\\b|agentic|artificial intelligence|genai|gen ai|machine learning|\\bdata\\b|analytics",
+      "keywords": [
+        "ai",
+        "agentic",
+        "data",
+        "intelligence",
+        "analytics",
+        "automation",
+        "digital"
+      ],
+      "intros": [
+        "A useful starting point is to connect your question to a specific business outcome. TCS capabilities span AI and data, cloud modernisation, customer experience and industry-led transformation.",
+        "The value of AI comes from applying it where it changes a decision or a workflow, on data you can trust.",
+        "AI, including agentic AI, helps most when it is grounded in your data, processes and controls."
+      ],
+      "headings": [
+        "Frame the opportunity",
+        "Getting value from AI",
+        "From idea to impact"
+      ],
+      "points": [
+        "**Start with the problem:** which workflow, customer need or operational constraint matters most?",
+        "**Establish a baseline:** how do you measure performance today?",
+        "**Check readiness:** what data, skills, systems and controls are already in place?",
+        "**Choose a bounded next step:** test the approach before making a wider commitment.",
+        "**Data foundations:** quality, ownership and access come first.",
+        "**Responsible AI:** fairness, transparency and human oversight by design.",
+        "**Agentic workflows:** AI agents that act within clear limits and hand over to people.",
+        "**Scale:** platforms and operating models to move from pilot to production."
+      ],
+      "closings": [
+        "The related content below offers examples to explore. Tell me your industry and the outcome you want to achieve, and we can narrow the discussion.",
+        "Share the process or decision you want to improve, and we can explore where AI fits."
+      ],
+      "refinements": [
+        "Explore AI and data",
+        "Modernise our cloud",
+        "Show me industry examples",
+        "Create a phased roadmap"
+      ]
+    },
+    "data": {
+      "label": "Data and analytics",
+      "pattern": "data platform|data strategy|data governance|data quality|warehouse|lakehouse|\\bbi\\b|dashboard|reporting",
+      "keywords": [
+        "data",
+        "analytics",
+        "platform",
+        "governance",
+        "insights"
+      ],
+      "intros": [
+        "A modern data foundation turns information into decisions people trust.",
+        "Data and analytics work starts with the questions the business needs answered."
+      ],
+      "headings": [
+        "Building a data foundation",
+        "A data and analytics view"
+      ],
+      "points": [
+        "**Data strategy:** agree the decisions and products data must support.",
+        "**Platform:** a scalable lakehouse or warehouse on cloud.",
+        "**Governance:** ownership, quality and lineage that people trust.",
+        "**Self-service:** tools that let teams find and use data safely.",
+        "**Real-time:** streaming data for decisions in the moment.",
+        "**AI readiness:** data prepared for machine learning and AI.",
+        "**Value tracking:** measure the impact of every data product."
+      ],
+      "closings": [
+        "Tell me where your data lives today, and we can explore the first step.",
+        "Share the question your leaders cannot answer today, and we can start there."
+      ],
+      "refinements": [
+        "Explore AI and data",
+        "Modernise our cloud",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "innovation": {
+      "label": "Research and innovation",
+      "pattern": "innovat|research|quantum|emerging tech|blockchain|metaverse|future tech|r&d",
+      "keywords": [
+        "innovation",
+        "research",
+        "quantum",
+        "emerging",
+        "technology"
+      ],
+      "intros": [
+        "Exploring emerging technology early helps you understand what is ready now and what to prepare for.",
+        "Innovation works best as a portfolio: a few experiments, clear learning goals and a path to scale."
+      ],
+      "headings": [
+        "Exploring what comes next",
+        "An innovation perspective"
+      ],
+      "points": [
+        "**Horizon scanning:** track the technologies that matter to your industry.",
+        "**Experiments:** small, time-boxed pilots with clear questions.",
+        "**Co-innovation:** work with research labs, startups and partners.",
+        "**Quantum readiness:** understand use cases and prepare for new security needs.",
+        "**Talent:** give teams time and space to explore.",
+        "**Scale what works:** a clear route from prototype to production.",
+        "**Measure learning:** value insights, not only launches."
+      ],
+      "closings": [
+        "Tell me which technology interests you most, and we can explore the use cases.",
+        "Share your innovation goals, and we can look at how others organise it."
+      ],
+      "refinements": [
+        "Explore AI and data",
+        "Show me industry examples",
+        "Create a phased roadmap",
+        "Speak to an expert"
+      ]
+    },
+    "partners": {
+      "label": "Partnerships",
+      "pattern": "partner|alliance|ecosystem|hyperscaler|aws|azure|google cloud|microsoft|sap|salesforce|oracle",
+      "keywords": [
+        "partners",
+        "alliances",
+        "ecosystem",
+        "platform"
+      ],
+      "intros": [
+        "TCS works with a wide ecosystem of technology partners, so the approach can fit the platforms you already use.",
+        "Partnerships combine the best platforms with TCS industry and engineering expertise."
+      ],
+      "headings": [
+        "Working with the ecosystem",
+        "A partnership view"
+      ],
+      "points": [
+        "**Hyperscalers:** cloud platforms for scale and innovation.",
+        "**Enterprise platforms:** ERP, CRM and industry solutions.",
+        "**Specialist partners:** security, data and AI tools.",
+        "**Startups:** new ideas through innovation networks.",
+        "**Joint solutions:** pre-built offerings that shorten time to value.",
+        "**Neutral advice:** choose the platform that fits your needs."
+      ],
+      "closings": [
+        "Tell me which platforms you use today, and we can explore how they fit.",
+        "Share your technology landscape, and we can look at the right partners."
+      ],
+      "refinements": [
+        "Modernise our cloud",
+        "Explore AI and data",
+        "Show me industry examples",
+        "Speak to an expert"
+      ]
     },
     "careers": {
-      "pattern": "career|\\bjobs?\\b|skills|vacanc|work at tcs|life at tcs|\\broles?\\b|hiring",
-      "keywords": ["careers", "jobs", "people", "workforce", "skills", "life"],
-      "answer": "TCS offers roles in technology, consulting and business in more than 50 countries, with learning built into every career.\n\n## Explore careers\n\n- **Find roles:** search open roles by location and skill.\n- **Build skills:** learning programmes for every stage of a career.\n- **Life at TCS:** stories from colleagues around the world.\n\nTell me the kind of role or location you are interested in.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
-      "refinements": ["How do I find roles that fit me?", "How can I build my skills?", "What is life at TCS like?", "Speak to an expert"]
+      "label": "Careers",
+      "pattern": "career|\\bjobs?\\b|skills|vacanc|work at tcs|life at tcs|\\broles?\\b|hiring|join tcs|joining tcs|apply to tcs|work for tcs",
+      "keywords": [
+        "careers",
+        "jobs",
+        "people",
+        "workforce",
+        "skills",
+        "life"
+      ],
+      "intros": [
+        "Thanks for your interest. TCS offers careers across technology, consulting and business, in many countries.",
+        "Whether you are starting out or experienced, a career at TCS can take many directions."
+      ],
+      "headings": [
+        "Finding your path at TCS",
+        "Careers at TCS"
+      ],
+      "points": [
+        "**Explore roles:** search by skill, location and experience.",
+        "**Early careers:** graduate and internship programmes.",
+        "**Experienced professionals:** roles across technology and consulting.",
+        "**Learning:** continuous training and certifications.",
+        "**Life at TCS:** a global, diverse community.",
+        "**Mobility:** opportunities to move across teams and countries.",
+        "**Apply:** prepare your CV and the skills you want to highlight."
+      ],
+      "closings": [
+        "Visit the careers pages to search current openings that fit you.",
+        "Tell me your skills and location, and we can point you to the right part of the careers site."
+      ],
+      "refinements": [
+        "How do I find roles that fit me?",
+        "How can I build my skills?",
+        "What is life at TCS like?",
+        "Speak to an expert"
+      ]
     },
     "investors": {
+      "label": "Investors",
       "pattern": "invest|shareholder|financial results|annual report|dividend|earnings",
-      "keywords": ["investors", "results", "annual", "report", "financial"],
-      "answer": "The latest financial results, annual reports and shareholder services are in the investor section.\n\n## For investors\n\n- **Results:** quarterly and annual results with their presentations.\n- **Reports:** annual reports, filings and governance documents.\n- **Services:** shareholder services and contacts.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
-      "refinements": ["Show me the latest financial results", "Where are the shareholder resources?", "Explore AI and data", "Speak to an expert"]
+      "keywords": [
+        "investors",
+        "results",
+        "annual",
+        "report",
+        "financial"
+      ],
+      "intros": [
+        "The investor relations pages are the official source for results, reports and announcements.",
+        "Information for shareholders and analysts is published regularly."
+      ],
+      "headings": [
+        "Investor information",
+        "Where to find it"
+      ],
+      "points": [
+        "**Quarterly results:** financial statements and presentations.",
+        "**Annual reports:** strategy, performance and governance.",
+        "**Shareholder services:** dividends, meetings and contacts.",
+        "**Announcements:** filings and press releases.",
+        "**Governance:** board, policies and disclosures.",
+        "**ESG reporting:** sustainability performance and goals."
+      ],
+      "closings": [
+        "Visit the investor relations pages for the latest official information.",
+        "For specific shareholder questions, use the investor contact details on the site."
+      ],
+      "refinements": [
+        "Show me the latest financial results",
+        "Where are the shareholder resources?",
+        "Explore AI and data",
+        "Speak to an expert"
+      ]
     },
-    "expert": {
-      "pattern": "expert|speak to|talk to|contact|call me|sales",
-      "keywords": ["contact", "consulting", "services"],
-      "answer": "Our specialists can take the conversation further with your goals and your context.\n\n## Before you get in touch\n\n- **Your outcome:** what would success look like in a year?\n- **Your context:** industry, region and the systems involved.\n- **Your timing:** when do you need to decide?\n\nUse the contact page of the site to reach the right team. This is a local preview: nothing you type here is sent anywhere.",
-      "refinements": ["Explore AI and data", "Modernise our cloud", "Show me industry examples", "Create a phased roadmap"]
+    "about": {
+      "label": "About TCS",
+      "pattern": "who (are|is) tcs|about tcs|tata consultancy|history|founded|headquarter|how big|what does tcs do|tcs offer",
+      "keywords": [
+        "about",
+        "company",
+        "history",
+        "services",
+        "global"
+      ],
+      "intros": [
+        "Tata Consultancy Services is a global IT services, consulting and business solutions organisation, part of the Tata group.",
+        "TCS partners with many of the world’s largest businesses on their transformation journeys."
+      ],
+      "headings": [
+        "TCS at a glance",
+        "What TCS does"
+      ],
+      "points": [
+        "**Services:** consulting, technology, engineering and business process services.",
+        "**Industries:** banking, retail, manufacturing, life sciences, communications and more.",
+        "**Global reach:** delivery centres and offices around the world.",
+        "**People:** a large, diverse and skilled workforce.",
+        "**Innovation:** research and co-innovation networks.",
+        "**Purpose:** building a better future through technology."
+      ],
+      "closings": [
+        "Explore the Who we are pages for more about TCS.",
+        "Tell me what you would like to know more about, and we can go deeper."
+      ],
+      "refinements": [
+        "Explore AI and data",
+        "Show me industry examples",
+        "What is life at TCS like?",
+        "Speak to an expert"
+      ]
     },
     "general": {
-      "keywords": ["transformation", "services", "industry", "ai", "cloud"],
-      "answer": "A useful starting point is to connect your question to a specific business outcome. TCS capabilities span AI and data, cloud modernisation, customer experience and industry-led transformation.\n\n## Frame the opportunity\n\n- **Start with the problem:** which workflow, customer need or operational constraint matters most?\n- **Establish a baseline:** how do you measure performance today?\n- **Check readiness:** what data, skills, systems and controls are already in place?\n- **Choose a bounded next step:** test the approach before making a wider commitment.\n\nThe related content below offers examples to explore. Tell me your industry and the outcome you want to achieve, and we can narrow the discussion.\n\nThis is a local preview using the site's own pages, not a live search of TCS systems.",
-      "refinements": ["Explore AI and data", "Modernise our cloud", "Show me industry examples", "Create a phased roadmap"]
+      "label": "Overview",
+      "keywords": [
+        "transformation",
+        "services",
+        "industry",
+        "ai",
+        "cloud"
+      ],
+      "intros": [
+        "You asked about **{subject}**. A useful starting point is to connect it to a specific business outcome.",
+        "On **{subject}**: the best answers start from the outcome you want and the context you work in.",
+        "Thanks for asking about **{subject}**. Here is a way to think it through with TCS."
+      ],
+      "headings": [
+        "Frame the opportunity",
+        "A way to approach it",
+        "Where to begin"
+      ],
+      "points": [
+        "**Start with the problem:** which workflow, customer need or operational constraint matters most?",
+        "**Establish a baseline:** how do you measure performance today?",
+        "**Check readiness:** what data, skills, systems and controls are already in place?",
+        "**Choose a bounded next step:** test the approach before making a wider commitment.",
+        "**Learn from others:** look at examples from your industry.",
+        "**Involve the right people:** business, technology and risk together.",
+        "**Plan for scale:** decide early how a success would grow."
+      ],
+      "closings": [
+        "The related content below offers examples to explore. Tell me your industry and the outcome you want, and we can narrow the discussion.",
+        "Ask a more specific question, or pick one of the suggestions below, and we can go deeper."
+      ],
+      "refinements": [
+        "Explore AI and data",
+        "Modernise our cloud",
+        "Show me industry examples",
+        "Create a phased roadmap"
+      ]
     }
   }
 }

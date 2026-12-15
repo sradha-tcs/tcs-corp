@@ -179,13 +179,21 @@ function buildCarousel(rail) {
   };
   const button = (direction, label, iconName, type) => {
     const control = createIconButton({
-      label, icon: iconName, type, className: `canvas-carousel-button canvas-carousel-${direction < 0 ? 'previous' : 'next'}`, onClick: () => step(direction),
+      label,
+      icon: iconName,
+      type,
+      className: `canvas-carousel-button canvas-carousel-${direction < 0 ? 'previous' : 'next'}`,
+      onClick: (event) => {
+        // the arrow last used turns blue (styles/canvas.css), the other stays white
+        carousel.querySelectorAll('.canvas-carousel-button').forEach((b) => b.classList.toggle('is-active', b === event.currentTarget));
+        step(direction);
+      },
     });
     control.setAttribute('aria-controls', rail.id);
     return control;
   };
   const previous = button(-1, state.t('canvasPrevious', 'Previous'), 'arrow-left', 'secondary');
-  const next = button(1, state.t('canvasNext', 'Next'), 'arrow-right', 'primary');
+  const next = button(1, state.t('canvasNext', 'Next'), 'arrow-right', 'secondary');
   // where the rail is: at its start no Previous, at its end no Next (read in a frame, on scroll)
   let frame = 0;
   const update = () => {
@@ -441,13 +449,18 @@ async function reveal(turn, signal) {
   // the words due in a frame (16ms) show together: at most one style change per frame
   const batch = Math.max(1, Math.ceil(16 / interval));
   node.classList.add('canvas-prose-typing');
+  // a list item's bullet (or number) shows with its first word, not before (styles/canvas.css)
+  const show = (word) => {
+    word.classList.add('canvas-word-shown');
+    word.closest('li')?.classList.add('canvas-item-shown');
+  };
   for (let i = 0; i < words.length && !signal.aborted; i += batch) {
-    words.slice(i, i + batch).forEach((word) => word.classList.add('canvas-word-shown'));
+    words.slice(i, i + batch).forEach(show);
     // eslint-disable-next-line no-await-in-loop
     await wait(interval * batch, signal);
   }
   // stopped: the rest shows at once
-  words.forEach((word) => word.classList.add('canvas-word-shown'));
+  words.forEach(show);
   node.classList.remove('canvas-prose-typing');
 }
 

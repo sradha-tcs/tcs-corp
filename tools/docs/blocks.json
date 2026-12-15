@@ -376,7 +376,7 @@
         "conversation-canvas",
         "fragment"
       ],
-      "replaces": "blocks/tcs-header (the TCS Header block, merged into Header: KB-D-113; components authored as TCS Header are read as Header)"
+      "replaces": "blocks/tcs-header (the TCS Header block, merged into Header: KB-D-117; components authored as TCS Header are read as Header)"
     },
     "teaser": {
       "name": "Teaser",
@@ -400,6 +400,17 @@
       "variations": "Milestone heading level, closing panel text or hidden",
       "children": [
         "history-timeline-item (Milestone)"
+      ]
+    },
+    "time-line": {
+      "name": "Time Line",
+      "type": "Container",
+      "category": "content",
+      "status": "Active (Proposed, KB-D-111)",
+      "purpose": "A horizontal timeline of milestone cards (image, year, title, description) of the same height, the image filling what the text leaves, with a progress line and round arrows",
+      "variations": "Start / End labels, Milestone heading level, Image position (Top, Bottom), Background color (Grey, White), closing panel (on / off, text)",
+      "children": [
+        "time-line-item (Time Line Milestone)"
       ]
     },
     "image-collage": {

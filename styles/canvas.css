@@ -244,6 +244,12 @@
   animation: canvas-word-reveal 0.26s ease-out both;
 }
 
+/* a list item's bullet (or number) shows with its first word (canvas-page.js reveal), so the
+   list builds up in step with the text, not ahead of it */
+.canvas-conversation .canvas-prose-typing li:not(.canvas-item-shown)::marker {
+  color: transparent;
+}
+
 @keyframes canvas-word-reveal {
   from {
     opacity: 0;
@@ -607,8 +613,10 @@
   display: none;
 }
 
-/* Previous (white) and Next (blue): round 3.5rem buttons over the row, shown on hover and focus
-   (always on touch screens); each hidden where there is nothing more to see */
+/* Previous and Next: round 3.5rem white buttons over the row, the one last clicked blue; shown
+   while the mouse is over the carousel or an arrow has keyboard focus, hidden when it leaves
+   (always shown on touch screens, which have no hover); each hidden where there is nothing more
+   to see */
 .canvas-conversation .canvas-carousel-button.button.icon-button {
   position: absolute;
   top: 50%;
@@ -637,6 +645,11 @@
 
 .canvas-conversation .canvas-carousel-next.button.icon-button {
   right: var(--space-400);
+  background-color: var(--white-1000);
+  color: var(--black-1000);
+}
+
+.canvas-conversation .canvas-carousel-button.button.icon-button.is-active {
   background-color: var(--brand-400);
   color: var(--white-1000);
 }
@@ -645,7 +658,7 @@
   display: none;
 }
 
-.canvas-conversation .canvas-carousel:is(:hover, :focus-within) .canvas-carousel-button {
+.canvas-conversation .canvas-carousel:is(:hover, :has(:focus-visible)) .canvas-carousel-button {
   opacity: 1;
 }
 

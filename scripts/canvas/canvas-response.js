@@ -42,15 +42,36 @@ const patternOf = (source) => {
 export const wordsOf = (value) => (text(value).toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
   .filter((word) => word.length > 1 && !STOP_WORDS.has(word));
 
+/** a character of a script where one character can be a word (Chinese, Japanese, Korean) */
+const WORD_CHARACTER = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+
 /**
- * Checks a question: empty, too long, or valid.
+ * Whether a question means something: at least one letter and two letters or digits ("AI",
+ * "5G"; one character is enough in Chinese, Japanese and Korean), not one character repeated.
+ * A single letter ("A", "a?"), only digits or punctuation ("123", "!!!") or "aaaa" don't.
  * @param {string} prompt
- * @returns {'empty' | 'too-long' | ''} the error, '' when valid
+ * @returns {boolean}
+ */
+export function isMeaningful(prompt) {
+  const value = text(prompt);
+  const letters = value.match(/\p{L}/gu) || [];
+  if (!letters.length) return false;
+  if (WORD_CHARACTER.test(value)) return true;
+  const alphanumerics = value.match(/[\p{L}\p{N}]/gu) || [];
+  if (alphanumerics.length < 2) return false;
+  return new Set(alphanumerics.map((c) => c.toLowerCase())).size > 1;
+}
+
+/**
+ * Checks a question: empty, too long, meaningless (isMeaningful), or valid.
+ * @param {string} prompt
+ * @returns {'empty' | 'too-long' | 'unclear' | ''} the error, '' when valid
  */
 export function validatePrompt(prompt) {
   const value = text(prompt);
   if (!value) return 'empty';
   if (value.length > MAX_PROMPT_LENGTH) return 'too-long';
+  if (!isMeaningful(value)) return 'unclear';
   return '';
 }
 
@@ -105,22 +126,81 @@ export function refinementsFor(candidates, { prompt = '', feedback = '', expert 
   return list.slice(0, 4);
 }
 
+/** the fewest and most points a composed answer lists */
+const MIN_POINTS = 3;
+const MAX_POINTS = 6;
+
+/** a question as the answer can name it: no closing punctuation, no Markdown, 90 characters */
+export const subjectOf = (prompt) => text(prompt)
+  .replace(/[*_`#[\]\\]/g, '')
+  .replace(/\s+/g, ' ')
+  .replace(/[\s?!.:;,]+$/, '')
+  .slice(0, 90)
+  .trim();
+
+/** a copy of a list in a random order (Fisher-Yates) */
+const shuffled = (list, random) => {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
+
 /**
- * The dummy model's answer to the last question of a conversation: its topic's answer (Markdown:
- * paragraphs, ## headings, lists, **bold**), the topic's keywords for the related pages and the
- * refinements. A real model returns the same shape (see scripts/canvas/README.md).
+ * A topic's answer to a question, composed (Markdown): one of its intros, one of its headings, a
+ * random 3 to 6 of its points in a random order, one of its closings and the preview note;
+ * `{subject}` in them is the question (subjectOf). A topic without points answers its `answer`.
+ * @param {{ intros?: string[], headings?: string[], points?: string[], closings?: string[],
+ *   answer?: string }} topic
+ * @param {string} prompt the question
+ * @param {{ random?: () => number, previewNote?: string }} [options] random: [0, 1) (tests pass
+ *   their own)
+ * @returns {string}
+ */
+export function composeAnswer(topic, prompt, { random = Math.random, previewNote = '' } = {}) {
+  const points = listOf(topic?.points);
+  if (!points.length) return text(topic?.answer);
+  const subject = subjectOf(prompt) || 'this';
+  const fill = (value) => text(value).replaceAll('{subject}', subject);
+  const pick = (list) => {
+    const items = listOf(list);
+    return items.length ? items[Math.min(items.length - 1, Math.floor(random() * items.length))] : '';
+  };
+  const most = Math.min(MAX_POINTS, points.length);
+  const least = Math.min(MIN_POINTS, most);
+  const count = least + Math.min(most - least, Math.floor(random() * (most - least + 1)));
+  const heading = fill(pick(topic.headings));
+  return [
+    fill(pick(topic.intros)),
+    heading ? `## ${heading}` : '',
+    shuffled(points, random).slice(0, count).map((point) => `- ${fill(point)}`).join('\n'),
+    fill(pick(topic.closings)),
+    text(previewNote),
+  ].filter(Boolean).join('\n\n');
+}
+
+/**
+ * The dummy model's answer to the last question of a conversation: its topic's answer composed
+ * for the question (composeAnswer; Markdown: paragraphs, ## headings, lists, **bold**), the
+ * topic's keywords for the related pages and the refinements. A real model returns the same
+ * shape (see scripts/canvas/README.md).
  * @param {{ role: string, content: string }[]} messages the context and the question (last)
- * @param {{ topics: Object, topicOrder?: string[], expertPrompt?: string }} data
- * @param {{ feedback?: string }} [options] the feedback given on the previous answer
+ * @param {{ topics: Object, topicOrder?: string[], expertPrompt?: string, previewNote?: string }}
+ *   data
+ * @param {{ feedback?: string, random?: () => number }} [options] the feedback given on the
+ *   previous answer; random: [0, 1) (tests pass their own)
  * @returns {{ answer: string, keywords: string[], refinements: string[], topic: string }}
  */
-export function answerFor(messages, data, { feedback = '' } = {}) {
-  const { topics = {}, expertPrompt = '' } = data || {};
+export function answerFor(messages, data, { feedback = '', random = Math.random } = {}) {
+  const { topics = {}, expertPrompt = '', previewNote = '' } = data || {};
   const prompt = text(messages?.filter((m) => m.role === 'user').at(-1)?.content);
   const topic = detectTopic(messages, data);
   const source = topics[topic] || topics.general || {};
   return {
-    answer: text(source.answer) || text(topics.general?.answer) || prompt,
+    answer: composeAnswer(source, prompt, { random, previewNote })
+      || composeAnswer(topics.general, prompt, { random, previewNote }) || prompt,
     keywords: listOf(source.keywords),
     refinements: refinementsFor(source.refinements, { prompt, feedback, expert: expertPrompt }),
     topic,

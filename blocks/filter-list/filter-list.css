@@ -358,15 +358,15 @@
   color: var(--color-text-default);
 }
 
-/* content card titles (every card but the spotlights): 18px on mobile, 20px from 641px
-   (--heading-font-size-s), weight 600 at every width */
+/* content card titles (every card but the spotlights): H3 (--heading-font-size-l: 24px on
+   mobile, 28px from 641px), line height 1.25, weight 600 at every width */
 .filter-list .filter-list-card-title {
   margin: 0;
   color: var(--color-text-default);
-  font-size: var(--heading-font-size-s);
+  font-size: var(--heading-font-size-l);
   font-weight: var(--font-weight-semibold);
-  line-height: var(--heading-line-height-s);
-  letter-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
+  line-height: var(--heading-line-height-l);
+  letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
 }
 
 .filter-list .filter-list-card-description {
