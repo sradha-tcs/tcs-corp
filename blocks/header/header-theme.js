@@ -1,7 +1,7 @@
 /**
- * Header logo theme, without the DOM (unit tested: test/tcs-header/header-theme.test.mjs): whether
+ * Header logo theme, without the DOM (unit tested: test/header/header-theme.test.mjs): whether
  * the TCS and TATA logos are white (dark: a dark background behind the header) or black (light),
- * from what lies behind the header bar. tcs-header.js measures the page and sets
+ * from what lies behind the header bar. header.js measures the page and sets
  * <html data-header-theme>.
  */
 

@@ -69,7 +69,7 @@ test('first visit, nav set to Auto: automatic once the header loads, remembered 
   assert.equal(store.get('header-overlay-v1'), 'auto');
 });
 
-test('first visit, nav without a TCS Header: the guess goes back to automatic', async () => {
+test('first visit, nav without a Header block: the guess goes back to automatic', async () => {
   fakeBrowser();
   const m = await freshModule();
   m.reserveHeaderSpace();
