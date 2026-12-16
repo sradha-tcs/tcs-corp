@@ -22,7 +22,7 @@ import { uniqueId } from '../../utils/ids.js';
 import { isInEditor, prefersReducedMotion } from '../../utils/environment.js';
 import { pageHides } from '../../utils/page-visibility.js';
 import { fillPlaceholder, getPlaceholders } from '../../utils/placeholders.js';
-import registerCanvas from './canvas-controller.js';
+import registerCanvas, { toneBehind } from './canvas-controller.js';
 import { bone, skeletonElement, skeletonWhile } from '../../decorators/skeleton-decorator.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
 
@@ -938,6 +938,7 @@ function buildSearch(config, id) {
     window.removeEventListener('resize', schedulePlace);
     document.removeEventListener('pointerdown', onOutsideClick);
     ['lift', 'x', 'y'].forEach((v) => row.style.removeProperty(`--conversation-canvas-menu-${v}`));
+    delete row.dataset.menuTone;
   };
 
   const form = buildSearchForm(config, id);
@@ -948,6 +949,8 @@ function buildSearch(config, id) {
       closeMenu();
       return;
     }
+    // the backdrop and the menu take the tone of the page behind the bar (frosted light or dark)
+    row.dataset.menuTone = toneBehind(row);
     menu.hidden = false;
     menuToggle.setAttribute('aria-expanded', 'true');
     floatedAtOpen = row.classList.contains('conversation-canvas-floating');

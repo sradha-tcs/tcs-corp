@@ -867,7 +867,9 @@
   visibility: hidden;
 }
 
-/* the backdrop behind the open menu */
+/* the backdrop behind the open menu: frosted glass over the whole window, the page showing through
+   blurred under a veil in the tone of the page behind the bar (data-menu-tone, set as the menu
+   opens: canvas-controller.js toneBehind): white on a light page, near black on a dark one */
 .conversation-canvas .conversation-canvas-search:has(> .conversation-canvas-menu:not([hidden]))::before {
   content: '';
   position: absolute;
@@ -876,8 +878,13 @@
   z-index: -1;
   width: 100vw;
   height: 100vh;
-  background: linear-gradient(0deg, var(--color-bg-secondary) 55%, var(--color-bg-neutral-tertiary-hover) 100%);
+  background-color: rgb(255 255 255 / 70%);
+  backdrop-filter: blur(0.75rem);
   pointer-events: none;
+}
+
+.conversation-canvas .conversation-canvas-search[data-menu-tone='dark']:has(> .conversation-canvas-menu:not([hidden]))::before {
+  background-color: rgb(12 12 13 / 75%);
 }
 
 .conversation-canvas .conversation-canvas-menu-panel {
@@ -1557,7 +1564,7 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
 .conversation-canvas .conversation-canvas-menu-levels .conversation-canvas-nav-item,
 .conversation-canvas .conversation-canvas-menu-levels .conversation-canvas-nav-group {
   border: var(--border-width-100) solid var(--conversation-canvas-pill-border);
-  background-color: var(--color-bg-default);
+  background-color: var(--conversation-canvas-pill-surface, var(--color-bg-default));
   color: var(--conversation-canvas-pill-text);
 }
 
@@ -1607,6 +1614,25 @@ main > .section:has(> .conversation-canvas-wrapper:only-child > .conversation-ca
 
 .conversation-canvas .conversation-canvas-menu-levels:not([data-view='root']) .conversation-canvas-nav-open > :is(.conversation-canvas-nav-item, .conversation-canvas-nav-chevron) {
   color: var(--color-text-on-brand);
+}
+
+/* the menu on a dark page (data-menu-tone dark): the pills and the home / back buttons transparent
+   with a translucent white outline, white text and chevrons; hover, focus and the open item as on
+   a light page */
+.conversation-canvas .conversation-canvas-search[data-menu-tone='dark'] .conversation-canvas-menu-levels {
+  --conversation-canvas-pill-border: rgb(255 255 255 / 40%);
+  --conversation-canvas-pill-surface: transparent;
+  --conversation-canvas-pill-text: var(--white-1000);
+}
+
+.conversation-canvas .conversation-canvas-search[data-menu-tone='dark'] .conversation-canvas-menu :is(.conversation-canvas-nav-chevron, .conversation-canvas-menu-empty) {
+  color: var(--white-1000);
+}
+
+.conversation-canvas .conversation-canvas-search[data-menu-tone='dark'] .conversation-canvas-menu :is(.conversation-canvas-nav-home, .conversation-canvas-nav-back) {
+  border-color: rgb(255 255 255 / 40%);
+  background-color: transparent;
+  color: var(--white-1000);
 }
 
 /* a Primary Canvas on a dark background (Background: dark) */
