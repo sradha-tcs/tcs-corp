@@ -12,12 +12,15 @@
  * - Privacy: privacy-enhanced mode (youtube-nocookie.com, Vimeo do not track)
  * Videos never autoplay for visitors who prefer reduced motion. Blocks authored before the
  * key-value model (link, poster, "autoplay" option) still work.
+ * A video with a Title (not a background video) adds its schema.org VideoObject JSON-LD to the
+ * head (name, caption, poster, the page's publish date; AI crawlability audit B.14).
  */
 import { toClassName } from '../../scripts/aem.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
 import { createIconButton } from '../../decorators/icon-button-decorator.js';
 import { fromCell } from '../../decorators/content-decorator.js';
 import { pictureOf } from '../../decorators/image-decorator.js';
+import { addVideoStructuredData } from '../../decorators/structured-data-decorator.js';
 import {
   createVideoElement, createVimeoFrame, createYoutubeFrame,
 } from '../../decorators/media-decorator.js';
@@ -311,6 +314,17 @@ function buildPoster(config, label, onPlay) {
 export default async function decorate(block) {
   const config = readConfig(block);
   const t = await getPlaceholders();
+  // the video's VideoObject JSON-LD (read before the cells are moved): named videos only; a
+  // background video is decorative
+  if (config.link && config.title && config.playback !== 'background') {
+    const poster = config.poster?.querySelector('img');
+    addVideoStructuredData({
+      name: config.title,
+      link: config.link,
+      description: textOf(config.caption),
+      thumbnail: poster?.getAttribute('src') || '',
+    });
+  }
   const caption = config.caption ? fromCell(config.caption, 'div', 'video-caption') : null;
   block.textContent = '';
   block.dataset.embedLoaded = false;

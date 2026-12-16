@@ -450,6 +450,7 @@ What the tables don't show:
 - **Title (`label`)** becomes the iframe `title` (YouTube, Vimeo) or the `aria-label` of the
   `video` element, the hidden heading that names the pop-up dialog and the Play button's name
   "Play video: {title}". Empty: the placeholder `video` ("Video") and the button "Play video".
+- **Structured data (AI crawlability audit B.14, KB-D-124):** a video with a **Title** (not a background video) adds a schema.org `VideoObject` JSON-LD to the head (`addVideoStructuredData`, `decorators/structured-data-decorator.js`; one per video URL): `name` = Title, `description` = Caption text, `thumbnailUrl` = Poster Image (a YouTube video without a poster: its YouTube thumbnail), `embedUrl` (YouTube / Vimeo) or `contentUrl` (a file with an absolute URL; a `/content/dam` path isn't served and gets none), `uploadDate` = the page's `publish-date` (else `modified-date`) metadata, `inLanguage`. It is added in the browser: Google reads it after rendering; crawlers that don't run JavaScript read the Caption and Transcript link in the HTML, so author those.
 - **Caption** is rich text shown below the video (`div.video-caption`). **Transcript** becomes a
   link below it; its text is the authored link text, or "Read the transcript" (placeholder
   `readTheTranscript`) when the link shows its own URL. It opens in the same tab.
@@ -834,7 +835,8 @@ Anchor ID); Play pushes `cmp:click`; play / pause / ended of the file push `cmp:
   `object-fit: cover`); alt text describes the image; the poster of a background video is
   decorative content shown to reduced-motion visitors.
 - **Icons:** generated (`icons/play.svg`, `icons/pause.svg`); not authorable.
-- **Tags and metadata:** none; the block reads no tags or page metadata.
+- **Tags and metadata:** no tags; the VideoObject JSON-LD takes the page's `publish-date` (else `modified-date`) and `language` metadata as its upload date and language.
+- **Crawlable text:** the video itself can't be read by crawlers: write a 2–3 sentence summary in **Caption** and link **Transcript** to a normal HTML page (a long transcript can sit in an Accordion there), and give every important video a **Title** and a **Poster Image** (the VideoObject's name and thumbnail).
 - **Min / max items:** one video per block; one captions track. No verified technical limit on
   file size was identified.
 - **Asset source:** AEM Assets (`/content/dam/tcs-corp/…`), YouTube or Vimeo. Video and VTT files
@@ -938,6 +940,7 @@ blocks/video/
 | [`decorators/icon-button-decorator.js`](../../decorators/icon-button-decorator.js) | `createIconButton` | `video.js`: { createIconButton } |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `video.js`: { fromCell } |
 | [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `video.js`: { pictureOf } |
+| [`decorators/structured-data-decorator.js`](../../decorators/structured-data-decorator.js) | default `addArticleStructuredData` (the page's schema.org JSON-LD in the head, from its metadata), `addVideoStructuredData` (a video's VideoObject JSON-LD, once per video URL) | `video.js`: { addVideoStructuredData } |
 | [`decorators/media-decorator.js`](../../decorators/media-decorator.js) | `createFrame`, `createYoutubeFrame`, `createVimeoFrame`, `createVideoElement`, `createBackgroundVideo` (a muted, looping background video loaded near the viewport in idle time, paused off screen and for reduced motion, i | `video.js`: { createVideoElement, createVimeoFrame, createYoutubeFrame, } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `video.js`: { prefersReducedMotion } |
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `video.js`: { linkOf } |
@@ -1145,7 +1148,7 @@ player requests, and the block's `window.adobeDataLayer` entries.
 | Posters of the former Placeholder Image group not delivered | Older blocks show no poster | Re-select in Poster Image | Content migration (R-D-7) |
 | Non-image DAM files served only once published | 404 on preview / live | Publish with references | Operations (R-D-6) |
 | No consent management for provider players | Provider cookies once loaded | Privacy-enhanced Mode | Not recorded (owner: privacy / legal) |
-| No VideoObject structured data, chapters or playlists | No rich results | Describe the video in page text | Not recorded |
+| VideoObject JSON-LD added in the browser (no chapters, duration or playlists) | Crawlers that don't run JavaScript don't see it; file videos with a `/content/dam` link get none | Caption and Transcript as authored text; a page publish-date for the upload date | Not recorded |
 
 ## Related Documentation
 
@@ -1176,3 +1179,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.27 | Block audit: the poster field renamed `poster` (the grouped field wasn't delivered in a key-value block) | docs/handover revision history | 19 October 2026 |
 | Handover 2.29 | Re-audit: Vimeo URLs, the Video pop-up (name, focus, double click), sample content removed from templates; non-image DAM assets to be published | docs/handover revision history | 20 October 2026 |
 | Not recorded | Design system alignment (KB-D-087): Rounded Corners use `--radius-image`; the Play button is the design's video card play button (56px, 72px from 641px, translucent dark overlay, hover scale off for reduced motion) instead of a black icon button scaled 1.4×; the caption takes the body small line height | feature/design-system-v4 | 1 December 2026 |
+| — | AI crawlability audit B.14: a named video (not a background video) adds its schema.org VideoObject JSON-LD (name, caption, poster, embed / content URL, the page's publish date); guidelines for a Caption summary and an HTML Transcript page | KB-D-124 | 16 December 2026 |

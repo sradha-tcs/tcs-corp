@@ -306,10 +306,11 @@ function tintIcon(block, content) {
  * read by hero.css as --hero-title-font-size / --hero-title-line-height; Article and case study
  * also its --STYLE-spacing), so any style there can be offered
  * with just a dialog option. Display 2 is the default, also for heroes without a Title size. The
- * heading element follows the chosen size: a Display style or Heading 1 makes the title an h1,
- * Heading 2 to 5 an h2 to h5; without one it keeps the element AEM delivers (Title heading level:
- * h1 for new heroes).
- * One h1 per page: an h1 earlier in main makes it an h2. Call it once the title is in the page.
+ * size is visual only: the title keeps the heading element AEM delivers, the authored Title
+ * heading level (Name heading level in Profile Hero; h1 for new heroes), so the delivered HTML and
+ * the page have the same level (AI crawlability audit B.15).
+ * One h1 per page: an h1 earlier in main makes it an h2, and in Universal Editor the block is
+ * flagged (data-heading-warning) so the author sets H2. Call it once the title is in the page.
  *
  * @param {Element} block The Hero block
  * @param {Element|null} title The Hero title
@@ -331,12 +332,21 @@ function sizeTitle(block, title) {
     }
     title.classList.add('hero-title-sized');
   }
+  // the authored heading level (Title heading level; Name heading level in Profile Hero)
   let level = title.localName;
-  if (chosen) level = kind === 'display' ? 'h1' : `h${step}`;
   const earlierH1 = [...(block.closest('main') || document).querySelectorAll('h1')]
     // eslint-disable-next-line no-bitwise
     .some((h1) => h1.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING);
-  if (level === 'h1' && earlierH1) level = 'h2';
+  if (level === 'h1' && earlierH1) {
+    level = 'h2';
+    // in Universal Editor: tell the author to choose H2 (the page already has an H1)
+    if (isEditing()) {
+      block.dataset.headingWarning = 'h1';
+      getPlaceholders().then((t) => {
+        block.title = t('heroHeadingWarning', 'Another H1 comes earlier on this page: set the heading level to H2');
+      });
+    }
+  }
   if (level === title.localName) return title;
   const heading = document.createElement(level);
   [...title.attributes].forEach(({ name, value }) => heading.setAttribute(name, value));
@@ -473,7 +483,9 @@ function takeMetaParts(cell) {
 function buildContentType(cell) {
   const parts = takeMetaParts(cell);
   const authored = readAuthoredMeta(parts).contentType || '';
-  const text = String(getPageMetadata().contentType || '').trim() || authored;
+  // the authored Content type first: it is in the delivered HTML, so crawlers read the same
+  // label as visitors (AI crawlability audit B.15); else the page's metadata (content-type)
+  const text = authored || String(getPageMetadata().contentType || '').trim();
   if (!text) return null;
   const label = document.createElement('p');
   label.className = 'hero-content-type';
