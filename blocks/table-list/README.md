@@ -190,11 +190,10 @@ The dialog of the Table List Item properties in Universal Editor, with the field
 Annotations:
 A = Number
 B = Title
-C = Title heading level
-D = Trademark
-E = Description
-F = Link
-G = Button text
+C = Trademark
+D = Description
+E = Link
+F = Button text
 ```
 
 <!-- END GENERATED: screenshots -->
@@ -283,11 +282,11 @@ C = Diagonal arrow
 3. **Choose the Variation first (Content tab).** It sets the defaults of the call to action Style, Numbers and Item link.
 4. **Enter the heading and call to action (Content tab).** Heading and Heading Type (H2, H3, H4); Maximum items (1–10, default 4); the call to action Text, Link and Style.
 5. **Set the item options (Items tab).** Numbers, Item link and, for buttons, the Button text (default "Explore" in the page language).
-6. **Add items.** Select the Table List and use **Add (+)** → **Table List Item**. Fill Title, Title heading level (one below the Heading Type: H3 under H2, H4 under H3), Description and Link; Number (blank for automatic 01, 02, …), Trademark and Button text are optional. Drag items in the content tree to reorder them.
-7. **Raise Maximum items** when you add more than 4 items; items above it aren't shown on the page (dimmed in the editor) but stay in the page's HTML, so delete outdated items (or move them to an archive page) instead of hiding them with Maximum items.
+6. **Add items.** Select the Table List and use **Add (+)** → **Table List Item**. Fill Title, Description and Link; Number (blank for automatic 01, 02, …), Trademark and Button text are optional. Drag items in the content tree to reorder them.
+7. **Raise Maximum items** when you add more than 4 items; items above it aren't shown on the page (dimmed in the editor).
 8. **Preview** in Universal Editor Preview or on aem.page, at mobile (up to 640px), tablet (641–1023px) and desktop (1024px and wider).
 9. **Publish** the page from AEM; make sure the linked pages are published.
-10. **Validate the published output:** every arrow or button opens its page, the call to action renders, numbers and trademark signs are right; the page's `.plain.html` has the Heading and the item titles as headings (`h2`, `h3`, …) with their formatting.
+10. **Validate the published output:** every arrow or button opens its page, the call to action renders, numbers and trademark signs are right.
 
 - **Minimum required:** no field is required in the model; for a useful list: a Heading and items with a Title and a Link.
 - **Recommended:** Variation; Heading; call to action Text and Link; a Description per item; Maximum items matching the item count.
@@ -350,15 +349,12 @@ Stored on a new component (definition template): `variations` = `"industries"`, 
 
 Model `table-list-card`; template name "Table List Item" (the block class AEM renders).
 
-Stored on a new component (definition template): `titleType` = `"h3"`.
-
 #### Fields — Table List Item
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Number | `number` | text | No | "" | — | Optional. Leave blank to number items automatically (01, 02, ...). | — |
 | Title | `title` | text | No | — | — | — | — |
-| Title heading level | `titleType` | select | No | `h3` | H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`) | Makes the title a heading in the page's HTML: a level below the list's Heading Type (H3 under H2, H4 under H3, H5 under H4). Collapses into Title. Delivered with `title` (field collapse). | — |
 | Trademark | `trademark` | select | No | "" | None (""), ™ Trademark (`tm`), ® Registered (`r`) | A trademark sign after the title, e.g. TwinX™. | — |
 | Description | `description` | richtext | No | — | — | — | — |
 | Link | `link` | aem-content | No | "" | — | Destination page of the item. | — |
@@ -369,8 +365,8 @@ Stored on a new component (definition template): `titleType` = `"h3"`.
 Notes the tables can't show:
 
 - **Variation:** becomes the block class (`industries`, `solutions`, `products`); any other value gives `industries`. Defaults per variation: industries = filled button, numbers on mobile only, arrow; solutions = outline button, numbers hidden, button; products = text link, numbers shown, diagonal arrow. An explicit Style, Numbers or Item link overrides them.
-- **Heading / Heading Type:** Heading Type collapses into the Heading (field collapse): the delivered heading element is kept as authored (moved, not rebuilt: its level `h2`, `h3` or `h4` and its formatting stay; a plain text Heading becomes an `h2`), so the page and its HTML have the same heading (AI crawlability audit B.15/B.16). Item titles: the item's **Title heading level** (`titleType`, H2–H5, H3 for new items; collapses into Title, so the title is delivered as that heading and kept as authored); a title without one (items authored before) becomes a heading one level below the list heading (`h3` under `h2`), `h2` without a heading.
-- **Maximum items:** clamped to 1–10, 4 when empty or not a number. Items above it are left out on the page; in Universal Editor they stay selectable, dimmed (`table-list-item-hidden`). It only limits the display: the items stay in the delivered HTML (and for crawlers), so outdated items are deleted in the content.
+- **Heading / Heading Type:** Heading Type collapses into the Heading (field collapse): the level is read from the delivered heading element (`h2`, `h3` or `h4`, else `h2`); only the text is kept. Item titles are one level below the heading (`h3` under `h2`); without a heading they are `h2`.
+- **Maximum items:** clamped to 1–10, 4 when empty or not a number. Items above it are left out on the page; in Universal Editor they stay selectable, dimmed (`table-list-item-hidden`).
 - **Text / Link / Style (call to action):** rendered when a Link or Text is set; on the page only with a Link (the editor shows a non-focusable preview without one). Text defaults to "View all" (placeholder `viewAll`). Link values: a page, `/path`, `#anchor` or `http(s)://…`; AEM content paths become published paths (`toSitePath`); other values (e.g. `mailto:`) are ignored.
 - **Numbers:** Show renders the item's Number or the zero-padded position (01, 02, …); Show on mobile only hides the numbers from 641px (`numbers-mobile`); Hide renders none.
 - **Item link:** Arrow and Diagonal arrow are links covering the whole row (accessible name "Explore {title}", placeholder `exploreItem`); Button is an outline button (accessible name "{text}: {title}", placeholder `itemLinkLabel`). Without a Link an arrow is a decorative `span` and a button is shown only in the editor.
@@ -663,7 +659,7 @@ Steps: add the Table List; choose Variation 3; fill the heading and call to acti
 ## Content and Asset Guidelines
 
 - **Heading:** up to about 50 characters (recommendation from the handover, not enforced).
-- **Item titles:** Variation 1 up to about 40 characters, Variation 2 about 25, Variation 3 about 15 (very large type); the title is the delivered heading with its inline formatting; items authored before the Title heading level field are plain text until re-authored. Expect longer titles in other languages.
+- **Item titles:** Variation 1 up to about 40 characters, Variation 2 about 25, Variation 3 about 15 (very large type); plain text (formatting is dropped). Expect longer titles in other languages.
 - **Descriptions:** about 120 characters (Variation 3: 160); one sentence that makes sense without the title.
 - **CTAs and links:** a specific call to action ("View all industries"); short verbs for item buttons ("Explore", "Discover"); link to canonical published pages with the page picker. Only `/`, `#` and `http(s)` links are supported.
 - **Images and icons:** none authored; the arrows are `icons/arrow-right.svg` and `icons/arrow-up-right.svg` masks.
@@ -673,7 +669,7 @@ Steps: add the Table List; choose Variation 3; fill the heading and call to acti
 
 ## Accessibility
 
-- **Semantic HTML:** the items container is `role="list"`, each row `role="listitem"`; the block heading and the item titles are the authored heading elements (Heading Type, Title heading level), so they are already headings in the page's `.plain.html`; set the item level one below the list heading (H3 under H2).
+- **Semantic HTML:** the items container is `role="list"`, each row `role="listitem"`; item titles are headings one level below the list heading.
 - **Headings:** the list heading at Heading Type (H2–H4); items one level lower (`h2` without a heading).
 - **Keyboard and focus:** arrows are links with a visible focus outline; on focus and hover the arrow turns brand coloured and moves; buttons follow the button decorator; links inside descriptions stay reachable and clickable.
 - **Accessible names:** arrows "Explore {title}" (else "Explore"); item buttons "{text}: {title}"; the call to action uses its text. The name uses the title, else the description, else the link text.
@@ -736,7 +732,6 @@ blocks/table-list/
 | ----------------- | ------- | ----------------------------- |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `table-list.js`: { moveInstrumentation } |
 | [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `table-list.js`: { decorateButton } |
-| [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `table-list.js`: { buildHeading } |
 | [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES` (primary, secondary, tertiary, outline), `BUTTON_LEADING_ICONS` (mail), `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `table-list.js`: { pick } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `table-list.js`: { isEditing } |
 | [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `table-list.js`: { matchCells } |
@@ -818,7 +813,7 @@ graph LR
 | TABLE-LIST-QA-03 | Variation 3 | Variation 3, trademarks | Text link, numbers 01–04, diagonal arrows, ™ / ® after titles |
 | TABLE-LIST-QA-04 | Option overrides | Style Text link, Numbers Hide, Item link Button on Variation 1 | Overrides applied |
 | TABLE-LIST-QA-05 | Maximum items | 6 items, Maximum items 4 | 4 rows on the page; 2 dimmed in the editor |
-| TABLE-LIST-QA-06 | Heading Type | H3, items with Title heading level H4 | `h3` heading, `h4` item titles |
+| TABLE-LIST-QA-06 | Heading Type | H3 | `h3` heading, `h4` item titles |
 | TABLE-LIST-QA-07 | Missing links | Item without Link (Arrow, then Button) | Decorative arrow; no button on the page, preview in the editor |
 | TABLE-LIST-QA-08 | Unsupported link | Call to action Link `mailto:` | No call to action |
 | TABLE-LIST-QA-09 | AEM path | Link `/content/tcs-corp/us/en/products.html` | `href="/en/products"` |
@@ -830,8 +825,6 @@ graph LR
 | TABLE-LIST-QA-15 | Legacy motion | Block with stored `motion` = fade | Rows fade in (Animation Type Fade in, slow) outside the editor |
 | TABLE-LIST-QA-16 | Legacy header regression | Block with a heading / link header row | Header rendered from it |
 | TABLE-LIST-QA-17 | Reduced motion | `prefers-reduced-motion: reduce` | No animation, no arrow transition |
-| TABLE-LIST-QA-18 | Authored headings (B.16) | Heading with bold / italic text; item Title heading level H3 | The same `h2` and `h3` elements in the page's `.plain.html` and on the page, formatting kept; the item link's accessible name still names the title |
-| TABLE-LIST-QA-19 | Items authored before | Item without Title heading level | Title becomes a heading one level below the list heading (as before) |
 
 ## Troubleshooting
 
@@ -906,4 +899,3 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.31 | Verified on aem.live: Table List items without sample text | docs/handover revision history | 20 October 2026 |
 | — | Design system alignment: page gutter instead of the fixed 402 / 1024 / 1440px widths, `--page-block-padding`, header-to-content and item gaps, H1 / H2 heading tokens, button-type call to action, divider and dark secondary text tokens | KB-D-087 | 1 December 2026 |
 | — | Block heading sizes follow the selected H2, H3 or H4 global responsive typography; H1 remains supported for legacy content | KB-D-105 | 7 December 2026 |
-| — | AI crawlability audit B.16: the authored block heading and item titles are kept (moved, not rebuilt from their text); new item field Title heading level (`titleType`, H2–H5, H3 by default); Maximum items only limits the display, delete outdated items in the content | KB-D-121 | 15 December 2026 |

@@ -1010,8 +1010,7 @@
                 "resourceType": "core/franklin/components/block/v1/block/item",
                 "template": {
                   "name": "Table List Item",
-                  "model": "table-list-card",
-                  "titleType": "h3"
+                  "model": "table-list-card"
                 }
               }
             }

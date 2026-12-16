@@ -1,6 +1,5 @@
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { decorateButton } from '../../decorators/button-decorator.js';
-import { buildHeading } from '../../decorators/heading-decorator.js';
 import { pick } from '../../utils/buttons.js';
 import { isEditing } from '../../utils/environment.js';
 import { matchCells } from '../../utils/cells.js';
@@ -181,8 +180,6 @@ function readBlock(block) {
     variation,
     backgroundColor,
     heading: textOf(headingCell),
-    // the delivered heading element (Heading Type collapses into Heading), kept as authored
-    headingCell,
     headingType: pick(headingCell?.querySelector('h1, h2, h3, h4, h5, h6')?.tagName, HEADINGS, 'h2'),
     eyebrow: textOf(cells.listeyebrow),
     headerPosition: pick(textOf(cells.headerposition), HEADER_POSITIONS, ''),
@@ -233,16 +230,12 @@ function buildHeader(config) {
     header.append(eyebrow);
   }
 
-  // the authored heading is kept (its element, inline formatting and editor instrumentation),
-  // so the delivered HTML and the page agree (AI crawlability audit B.16); a list authored with
-  // the former header row gets a heading built from its text
-  const heading = buildHeading(config.headingCell, null, 'table-list-heading', config.headingType);
-  if (heading) header.append(heading);
-  else if (textOf(legacyHeading)) {
-    const legacy = document.createElement(config.headingType);
-    legacy.className = 'table-list-heading';
-    legacy.textContent = textOf(legacyHeading);
-    header.append(legacy);
+  const text = config.heading || textOf(legacyHeading);
+  if (text) {
+    const heading = document.createElement(config.headingType);
+    heading.className = 'table-list-heading';
+    heading.textContent = text;
+    header.append(heading);
   }
 
   const href = config.ctaLink || linkOf(legacyLink);
@@ -324,12 +317,7 @@ function decorateItem(row, index, config) {
     if (!number.textContent) number.textContent = String(index + 1).padStart(2, '0');
     main.append(number);
   }
-  // the title as authored: a heading delivered by Title heading level (titleType collapses into
-  // Title) keeps its level, a plain title becomes a heading a level below the list heading; an
-  // empty one stays in the editor, to be filled in (its text read first: buildHeading moves it)
-  const titleText = textOf(titleCell);
-  const title = buildHeading(titleCell, null, 'table-list-title', config.itemHeadingType)
-    || fromCell(titleCell, config.itemHeadingType, 'table-list-title');
+  const title = fromCell(titleCell, config.itemHeadingType, 'table-list-title');
   const trademark = TRADEMARKS[textOf(trademarkCell).toLowerCase()];
   if (trademark) {
     const sup = document.createElement('sup');
@@ -343,7 +331,7 @@ function decorateItem(row, index, config) {
   const parts = [main];
   if (descriptionCell) parts.push(buildDescription(descriptionCell));
   // the link's name: the title, else the description or the link text
-  const name = titleText || textOf(descriptionCell) || linkTextOf(linkCell);
+  const name = textOf(titleCell) || textOf(descriptionCell) || linkTextOf(linkCell);
   const action = buildAction(linkCell, name, config);
   if (action) parts.push(action);
 

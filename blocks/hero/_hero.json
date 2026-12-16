@@ -199,9 +199,9 @@
           "valueType": "string",
           "name": "content_titleType",
           "label": "Title heading level",
-          "description": "The title's heading level, the same in the page and in its HTML. Use H1 for the first hero of a page, H2 for the others; Title size sets only its size.",
+          "description": "Use H1 for the first hero of a page, H2 for the others.",
           "value": "h1",
-          "condition": { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] },
+          "condition": { "===": [true, false] },
           "options": [
             {
               "name": "H1",
@@ -210,18 +210,6 @@
             {
               "name": "H2",
               "value": "h2"
-            },
-            {
-              "name": "H3",
-              "value": "h3"
-            },
-            {
-              "name": "H4",
-              "value": "h4"
-            },
-            {
-              "name": "H5",
-              "value": "h5"
             }
           ]
         },
@@ -238,9 +226,9 @@
           "valueType": "string",
           "name": "content_nameType",
           "label": "Name heading level",
-          "description": "The name's heading level, the same in the page and in its HTML. Use H1 for the first hero of a page, H2 for the others; Name size sets only its size.",
+          "description": "Makes the name a heading; Name size sets its level.",
           "value": "h1",
-          "condition": { "===": [{ "var": "classes_variation" }, "variation-profile-hero"] },
+          "condition": { "===": [true, false] },
           "options": [
             {
               "name": "H1",
@@ -249,18 +237,6 @@
             {
               "name": "H2",
               "value": "h2"
-            },
-            {
-              "name": "H3",
-              "value": "h3"
-            },
-            {
-              "name": "H4",
-              "value": "h4"
-            },
-            {
-              "name": "H5",
-              "value": "h5"
             }
           ]
         },
@@ -269,7 +245,7 @@
           "valueType": "string",
           "name": "classes_titlesize",
           "label": "Title size",
-          "description": "The title's size from the site's type styles (Display 2 by default, also for heroes without a Title size). Only the size: the heading level is Title heading level. Every variation (in Article and case study it replaces the Page Header's Title Font).",
+          "description": "The title's size from the site's type styles (Display 2 by default, also for heroes without a Title size). Display 1 to 3 and H1 make the title the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level. Every variation (in Article and case study it replaces the Page Header's Title Font).",
           "condition": { "!==": [{ "var": "classes_variation" }, "variation-profile-hero"] },
           "value": "title-size-display-2",
           "options": [
@@ -312,7 +288,7 @@
           "valueType": "string",
           "name": "classes_namesize",
           "label": "Name size",
-          "description": "The name's size from the site's type styles (Display 2 by default). Only the size: the heading level is Name heading level.",
+          "description": "The name's size from the site's type styles (Display 2 by default). Display 1 to 3 and H1 make the name the page's main heading (the first one on the page; a later one is a level 2 heading), H2 to H5 a heading of that level.",
           "condition": { "===": [{ "var": "classes_variation" }, "variation-profile-hero"] },
           "value": "name-size-display-2",
           "options": [

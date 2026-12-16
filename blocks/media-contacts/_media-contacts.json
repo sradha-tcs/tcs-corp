@@ -77,8 +77,7 @@
           "valueType": "string",
           "name": "title",
           "label": "Title",
-          "required": true,
-          "description": "The heading above the contacts, e.g. \"TCS media contacts\", delivered in the page's HTML as a heading at the Title Type level (crawlable). Required; blocks authored before without one show \"Media contacts\" (placeholder mediaContacts), only in the browser. Add Media Contact items to author the contact details."
+          "description": "The heading above the contacts, e.g. \"TCS media contacts\". Empty: \"Media contacts\" (placeholder mediaContacts). Add Media Contact items to author the contact details."
         },
         {
           "component": "select",

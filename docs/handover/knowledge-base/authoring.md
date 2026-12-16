@@ -72,7 +72,6 @@ The page model is `page-metadata` in [models/_page.json](../../../models/_page.j
 | Title | `jcr:title` | Browser, SEO and social title; Page Header heading; card title fallback |
 | Description | `jcr:description` | Meta description; Page Header description; card description fallback |
 | Keywords | `keywords` | Meta keywords |
-| JSON-LD (structured data) | `json-ld` | Optional: one valid schema.org JSON object (e.g. a VideoObject for a page with a Video), delivered by Edge Delivery as `<script type="application/ld+json">` in the page's HTML, no JavaScript needed (KB-D-122) |
 | Page Type | `page-type` | Default, Home, Article, Blog, Press Release: loads `templates/{name}/` ([templates/README.md](../../../templates/README.md)); the metadata sheet's `sheet-page-type` column overrides it |
 | Navigation | `nav` | Inherited (see [References](#references-navigation-footer-and-404)) |
 | Footer | `footer` | Inherited |
@@ -225,7 +224,7 @@ For one page: fix the content (or restore a version), check it in Preview mode, 
 
 | Source | What it sets | Notes |
 | --- | --- | --- |
-| Page properties | Title, Description, Keywords, JSON-LD, Page Type, Navigation, Footer, 404 Page, Hide Header, Hide Footer, Hide Conversation Canvas | [models/_page.json](../../../models/_page.json) |
+| Page properties | Title, Description, Keywords, Page Type, Navigation, Footer, 404 Page, Hide Header, Hide Footer, Hide Conversation Canvas | [models/_page.json](../../../models/_page.json) |
 | Bulk metadata sheet `{locale}/metadata` | Every other page-level value: `author-id`, `publish-date`, `reading-time`, `region`, `content-type`, `featured-image`, card values (`card-title`, `card-style`, ...), SEO and social columns | Column list in [AGENTS.md](../../../AGENTS.md#site-structure-and-site-data); URL patterns must start with the locale (`/de-de/**`) |
 
 The bulk sheets apply only once the administrator lists all 13 in the site configuration's `metadata.source`; whether that is done is not recorded (handover open item O-04). The Page Header takes all its content from metadata (only its Layout and CTAs are authored). Republish a page after its card values changed so the query index row updates. Field reference: handover Part 8 — Metadata Documentation.
