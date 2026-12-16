@@ -422,7 +422,8 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'conversation-canvas-nav-item conversation-canvas-nav-suggestion';
-        btn.textContent = text;
+        // shown in quotes ("Key Capabilities"): a question to ask, not a page; asked without them
+        btn.textContent = `"${text}"`;
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           onSuggestionSelect?.(text);
