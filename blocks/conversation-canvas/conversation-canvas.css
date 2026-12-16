@@ -869,7 +869,8 @@
 
 /* the backdrop behind the open menu: frosted glass over the whole window, the page showing through
    blurred under a veil in the tone of the page behind the bar (data-menu-tone, set as the menu
-   opens: canvas-controller.js toneBehind): white on a light page, near black on a dark one */
+   opens: canvas-controller.js toneBehind): Figma #FFFFFF 70% on a light page, #1D1D1D 70% on a
+   dark one, Background blur 24 (Figma's blur is twice the CSS radius: its CSS is blur(12px)) */
 .conversation-canvas .conversation-canvas-search:has(> .conversation-canvas-menu:not([hidden]))::before {
   content: '';
   position: absolute;
@@ -884,7 +885,7 @@
 }
 
 .conversation-canvas .conversation-canvas-search[data-menu-tone='dark']:has(> .conversation-canvas-menu:not([hidden]))::before {
-  background-color: rgb(12 12 13 / 75%);
+  background-color: rgb(29 29 29 / 70%);
 }
 
 .conversation-canvas .conversation-canvas-menu-panel {
