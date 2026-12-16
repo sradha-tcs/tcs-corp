@@ -793,8 +793,9 @@ export default async function decorate(block) {
       form.setAttribute('aria-busy', 'true');
       console.log('Authored formAction:', action);
       try {
-        const response = await fetch('https://localhost:9080/api/v1/web/app-form/api-form', {
-        // const response = await fetch('https://4293454-387dimrabbit-development.adobeioruntime.net/api/v1/web/app-form/api-form', {
+        // const response = await fetch('http://127.0.0.1:7676/api/form', {
+        // const response = await fetch('https://localhost:9080/api/v1/web/app-form/api-form', {
+        const response = await fetch('https://4293454-387dimrabbit-development.adobeioruntime.net/api/v1/web/app-form/api-form', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ endpoint: action, data }),
