@@ -425,20 +425,26 @@ footer .footer .footer-social img {
 }
 
 /* ==========================================================================
-   5. Footer flyout (Variation Footer flyout, block class flyout): below the Canvas the Logo at
-      the left and the Secondary logo at the right above a line, then the bar: the country or
-      region selector at the left, the copyright and links in the middle, the social links at
-      the right (desktop); tablet: the selector and the social links, the rest below; mobile:
-      one centred column. The Default Footer's bar sizes don't apply
+   5. Footer flyout (Variation Footer flyout, block class flyout), the Figma "Footer utility
+      strip" (TCS Designs - Prototypes 13561:43788 desktop, 13561:43795 tablet, 13561:43796
+      mobile): the Logo at the left and the Secondary logo at the right, a 1px line, then the bar,
+      24px apart. Tablet and desktop: one row, the country or region selector at the left, the
+      copyright and links centred in the middle, the social links at the right; mobile: one
+      column 16px apart, the selector and the social links at the left, the copyright and links
+      centred. The Default Footer's bar sizes don't apply
    ========================================================================== */
+
+footer .footer.flyout {
+  --footer-flyout-text-size: 0.875rem;
+}
 
 footer .footer.flyout .footer-brand {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-600);
+  gap: var(--space-800);
   margin-top: auto;
-  border-bottom: var(--border-width-100) solid var(--color-border-default);
+  border-bottom: var(--border-width-100) solid var(--slate-300);
   padding-bottom: var(--space-600);
 }
 
@@ -451,15 +457,15 @@ footer .footer.flyout .footer-logo-secondary {
   margin-inline-start: auto;
 }
 
-/* the logos as in the header: TCS 26.89px and TATA 26px high below 1024px, 35px and 44px from */
+/* the logos at every width: TCS 146 x 34.8px, TATA 50 x 43.125px */
 footer .footer.flyout .footer-logo img {
   display: block;
   width: auto;
-  height: 1.6806rem;
+  height: 2.175rem;
 }
 
 footer .footer.flyout .footer-logo-secondary img {
-  height: 1.625rem;
+  height: 2.6953rem;
 }
 
 footer .footer.flyout .footer-bar {
@@ -469,48 +475,60 @@ footer .footer.flyout .footer-bar {
     'legal'
     'social';
   grid-template-columns: minmax(0, 1fr);
-  place-items: center;
+  place-items: center start;
   gap: var(--space-400);
   width: 100%;
   height: auto;
   margin: var(--space-600) 0 0;
 }
 
+/* the copyright and the links flow together, centred: 12px apart, lines 8px apart (Regular 14px,
+   line height 14px, letter spacing 1%, secondary text) */
 footer .footer.flyout .footer-legal {
   display: flex;
   flex-wrap: wrap;
   grid-area: legal;
   justify-content: center;
+  justify-self: stretch;
   align-items: center;
-  gap: var(--space-200) var(--space-400);
+  gap: var(--space-200) var(--space-300);
+  min-width: 14.6875rem;
   text-align: center;
 }
 
-footer .footer.flyout .footer-copyright {
-  min-width: 0;
-}
-
+footer .footer.flyout .footer-links,
 footer .footer.flyout .footer-links ul {
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-200) var(--space-400);
-  min-width: 0;
-  height: auto;
+  display: contents;
 }
 
+footer .footer.flyout .footer-copyright,
 footer .footer.flyout .footer-links a:any-link {
   width: auto;
   min-width: 0;
+  min-height: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--footer-flyout-text-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--footer-flyout-text-size);
+  letter-spacing: calc(0.01 * var(--footer-flyout-text-size));
 }
 
+/* the social links: 24px icons, 16px apart */
 footer .footer.flyout .footer-social {
   grid-area: social;
   align-items: center;
+  gap: var(--space-400);
 }
 
-/* the country or region selector (decorators/locale-selector-decorator.js): a globe, the current
-   country and a chevron; the list of the site's locales opens above it */
+footer .footer.flyout .footer-social > li {
+  display: flex;
+}
+
+/* the country or region selector (decorators/locale-selector-decorator.js): a 20px globe, the
+   current country (Semibold 14px, line height 14px, letter spacing 1.25%) and a 16px chevron,
+   8px apart; the list of the site's locales opens above it, from its start */
 footer .footer.flyout .footer-locale {
+  display: flex;
   position: relative;
   grid-area: locale;
 }
@@ -519,17 +537,17 @@ footer .footer.flyout .footer-locale-toggle {
   display: inline-flex;
   align-items: center;
   gap: var(--space-200);
-  min-height: 1.5rem;
+  min-height: 1.25rem;
   margin: 0;
   border: 0;
-  padding: var(--space-100) 0;
+  padding: 0;
   background: none;
-  color: var(--footer-text-color);
+  color: var(--color-text-default);
   font-family: inherit;
-  font-size: var(--body-small-size);
+  font-size: var(--footer-flyout-text-size);
   font-weight: var(--font-weight-semibold);
-  line-height: var(--body-small-line-height);
-  letter-spacing: var(--body-small-spacing);
+  line-height: var(--footer-flyout-text-size);
+  letter-spacing: calc(0.0125 * var(--footer-flyout-text-size));
   cursor: pointer;
 }
 
@@ -537,13 +555,15 @@ footer .footer.flyout .footer-locale-toggle::before,
 footer .footer.flyout .footer-locale-toggle::after {
   content: '';
   flex: none;
-  width: 1rem;
-  height: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
   background-color: currentcolor;
   mask: url('../../icons/globe.svg') center / contain no-repeat;
 }
 
 footer .footer.flyout .footer-locale-toggle::after {
+  width: 1rem;
+  height: 1rem;
   mask-image: url('../../icons/chevron-down.svg');
   transition: transform 0.2s;
 }
@@ -555,7 +575,7 @@ footer .footer.flyout .footer-locale-toggle[aria-expanded='true']::after {
 footer .footer.flyout .footer-locale-list {
   position: absolute;
   bottom: calc(100% + var(--space-200));
-  left: 50%;
+  left: 0;
   z-index: 30;
   min-width: 15rem;
   max-height: min(22rem, 60vh);
@@ -567,7 +587,6 @@ footer .footer.flyout .footer-locale-list {
   background-color: var(--color-bg-default);
   box-shadow: var(--shadow-400);
   list-style: none;
-  translate: -50% 0;
 }
 
 footer .footer.flyout .footer-locale-list[hidden] {
@@ -578,7 +597,7 @@ footer .footer.flyout .footer-locale-list a:any-link {
   display: block;
   border-radius: var(--radius-m);
   padding: var(--space-200) var(--space-300);
-  color: var(--footer-text-color);
+  color: var(--color-text-default);
   font-size: var(--body-small-size);
   line-height: var(--body-small-line-height);
   letter-spacing: var(--body-small-spacing);
@@ -594,44 +613,12 @@ footer .footer.flyout .footer-locale-list a[aria-current] {
   font-weight: var(--font-weight-semibold);
 }
 
-/* tablet: the selector at the left and the social links at the right, the copyright and links
-   on their own line below; the list opens from the selector's start */
+/* tablet and desktop: one row, the copyright and links centred in the space between the
+   selector and the social links (wrapping there on tablet) */
 @media (width > 640px) {
   footer .footer.flyout .footer-bar {
-    grid-template-areas:
-      'locale social'
-      'legal legal';
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  footer .footer.flyout .footer-locale {
-    justify-self: start;
-  }
-
-  footer .footer.flyout .footer-social {
-    justify-self: end;
-  }
-
-  footer .footer.flyout .footer-locale-list {
-    left: 0;
-    translate: none;
-  }
-}
-
-/* desktop: one row, the copyright and links centred between the selector and the social links;
-   the logos 35px (TCS) and 44px (TATA) high, as in the header */
-@media (width >= 1024px) {
-  footer .footer.flyout .footer-bar {
     grid-template-areas: 'locale legal social';
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: var(--space-600);
-  }
-
-  footer .footer.flyout .footer-logo img {
-    height: 2.1875rem;
-  }
-
-  footer .footer.flyout .footer-logo-secondary img {
-    height: 2.75rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0;
   }
 }
