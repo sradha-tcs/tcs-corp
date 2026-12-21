@@ -102,6 +102,32 @@ main div.form-wrapper:has(> .form.theme-tcs) {
   box-shadow: none;
 }
 
+/* a form at the end of the page reaches the bottom of the window: below a short form its
+   background (the glows at its bottom) fills the page, not the page's white */
+body.appear:has(main > .section:last-child .form.theme-tcs) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+body.appear:has(main > .section:last-child .form.theme-tcs) > main,
+main > .section:last-child:has(.form.theme-tcs),
+main > .section:last-child > div.form-wrapper:has(> .form.theme-tcs) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+/* the wrapper is centred with auto margins: full width, as outside the column */
+main > .section:last-child > div.form-wrapper:has(> .form.theme-tcs) {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+main > .section:last-child > div.form-wrapper > .form.theme-tcs {
+  flex: 1 0 auto;
+}
+
 /* the Back pill (Figma: 106 x 50px, 12px 24px, the 16px arrow 8px before the label), 37px from
    the top, at the form's side (20 / 40 / 80px) */
 .form.theme-tcs .form-back {
