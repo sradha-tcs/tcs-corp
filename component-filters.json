@@ -301,8 +301,7 @@
     "id": "teaser",
     "components": [
       "teaser-link",
-      "teaser-stat",
-      "teaser-text-block"
+      "teaser-stat"
     ]
   },
   {

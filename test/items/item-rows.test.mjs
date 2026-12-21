@@ -16,8 +16,6 @@ const ITEMS = [
   ['page-header', 'page-header-cta', KEY_VALUE_ITEM, ['link', 'linkTarget', 'linkStyle', 'buttonBackground', 'buttonShape']],
   ['teaser', 'teaser-link', KEY_VALUE_ITEM, ['link', 'linkTarget', 'linkStyle', 'buttonBackground', 'buttonShape']],
   ['teaser', 'teaser-stat', KEY_VALUE_ITEM, [null, 'statLabel', 'statValue']],
-  // a Text Block added to the Teaser (its Short Description, KB-D-117; utils/text-block-item.js)
-  ['teaser', 'teaser-text-block', KEY_VALUE_ITEM, [null, 'text', 'textSecondary', null, 'textAnimation', 'secondTextColor', 'textSize', 'textAlign', 'textWidth', 'textColumns']],
   // the retired Teaser layout (KB-D-102): teaser.js still recognises these rows
   ['teaser', 'teaser-collage-image', KEY_VALUE_ITEM, [null, 'image', 'imageTreatment']],
   // the Image alt text collapses into the image (image-collage-data.js COLLAGE_TREATMENTS)

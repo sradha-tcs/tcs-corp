@@ -53,9 +53,6 @@ module.exports = {
       'field-richtext': 5,
       'contact-card': 8,
       'teaser-link': 5,
-      // Teaser Text Block item (the Short Description, KB-D-117): the Text Block's Text, Second
-      // Text and its six Style options
-      'teaser-text-block': 8,
       'page-header-cta': 5,
       'media-contact': 10,
       'history-timeline-item': 5,

@@ -25,7 +25,7 @@ Rich text with the built-in Text component's toolbar and output, plus a text siz
 
 **Data source.** The block's own properties.
 
-**Related blocks.** The built-in Text (default content, still offered); [Title Block](../title-block/README.md), [Image Block](../image-block/README.md), [Button](../button-block/README.md). The [Teaser](../teaser/README.md) offers it as a child item for its Short Description (`teaser-text-block`, KB-D-117), rendered as this block.
+**Related blocks.** The built-in Text (default content, still offered); [Title Block](../title-block/README.md), [Image Block](../image-block/README.md), [Button](../button-block/README.md).
 
 **When to use.** A lead paragraph, centred text, a shorter line length or text in two columns.
 

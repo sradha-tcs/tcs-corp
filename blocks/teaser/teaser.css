@@ -494,15 +494,6 @@
   }
 
   /*
-   * Text Block items (the Short Description, KB-D-117): real Text Blocks (blocks/text-block), in
-   * the Teaser's text colour; on the dark layouts their Gray Highlighted Text takes the Teaser's
-   * light secondary text colour (as the Text Block does in dark sections)
-   */
-  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-text-block .text-block.second-text-gray .second-text {
-    color: var(--teaser-text-color);
-  }
-
-  /*
    * Image position Middle: title, Description, the image, then the links and the Short
    * Description, stacked on every screen (Figma "Cardiovascular care pathway" with "Text Section
    * - Single Left Column 70%"), on the D2 spacing tokens: 12px below the title (--spacing-xsmall),
@@ -829,12 +820,10 @@
     border-radius: 0;
   }
 
-
   /* an image in the text column (e.g. a chart) shows whole, without corners */
   .teaser.no-image:not(.ratio-8-9, .ratio-1-1, .ratio-1280-875) .teaser-media :is(img, .teaser-animation) {
     aspect-ratio: auto;
   }
-
 
   /* Background image and Card: the image behind the text, under an overlay */
   .teaser:is(.background, .card) {
