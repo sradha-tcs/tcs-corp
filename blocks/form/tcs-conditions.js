@@ -48,6 +48,64 @@ export function hiddenFields(conditions, valuesOf) {
   return hidden;
 }
 
+const COLUMNS = 12;
+
+/**
+ * The columns a field spans (its Column Span, the forms block's col-N class; else the full row).
+ * @param {Element} wrapper the field's wrapper
+ * @returns {number}
+ */
+export function spanOf(wrapper) {
+  const match = [...(wrapper?.classList || [])].map((name) => /^col-(\d+)$/.exec(name)).find(Boolean);
+  const span = match ? Number(match[1]) : COLUMNS;
+  return span >= 1 && span <= COLUMNS ? span : COLUMNS;
+}
+
+/**
+ * The span of a dropdown sharing its row with the field it shows (e.g. Industry Others and Other
+ * Industries, 6 columns): what the shown field leaves, or null when both fit already or the
+ * shown field takes the whole row.
+ * @param {number} dropdownSpan
+ * @param {number} shownSpan
+ * @returns {number|null}
+ */
+export function sharedSpan(dropdownSpan, shownSpan) {
+  if (shownSpan >= COLUMNS || dropdownSpan + shownSpan <= COLUMNS) return null;
+  return COLUMNS - shownSpan;
+}
+
+/** whether a field's dropdown or radio group has the value (its text or value) */
+function hasValue(wrapper, value) {
+  return [...wrapper.querySelectorAll('select, input[type="radio"]:checked')].some((control) => {
+    if (!control.value) return false;
+    const texts = [control.value];
+    if (control.tagName === 'SELECT') texts.push(control.selectedOptions[0]?.textContent || '');
+    return texts.some((text) => normalize(text) === value);
+  });
+}
+
+/**
+ * A shown field right after the dropdown (or radio group) whose value shows it shares that
+ * dropdown's row: the dropdown narrows to the columns the field leaves (from 768px; one column
+ * below) and takes its own span back once the field is hidden.
+ */
+function shareRows(form, conditions, hidden) {
+  form.querySelectorAll('[data-condition-row]').forEach((wrapper) => {
+    delete wrapper.dataset.conditionRow;
+    wrapper.style.removeProperty('--tcs-condition-span');
+  });
+  conditions.forEach(({ id, dependsOn }) => {
+    if (hidden.has(id)) return;
+    const wrapper = form.querySelector(`[data-id="${CSS.escape(id)}"]`);
+    const dropdown = wrapper?.previousElementSibling;
+    if (!dropdown?.classList.contains('field-wrapper') || !hasValue(dropdown, dependsOn)) return;
+    const span = sharedSpan(spanOf(dropdown), spanOf(wrapper));
+    if (!span) return;
+    dropdown.dataset.conditionRow = '';
+    dropdown.style.setProperty('--tcs-condition-span', String(span));
+  });
+}
+
 /** the values chosen in the form's dropdowns and radio groups outside the hidden fields */
 function chosenValues(form, hidden) {
   const isHidden = (el) => [...hidden].some((id) => el.closest(`[data-id="${CSS.escape(id)}"]`));
@@ -96,6 +154,7 @@ export default async function applyConditions(form, formDef) {
         });
       }
     });
+    shareRows(form, conditions, hidden);
     // the submit button's ready state (tcs-theme.js) follows
     form.dispatchEvent(new CustomEvent('form-conditions:change'));
   };

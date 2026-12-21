@@ -258,6 +258,14 @@ main .form.theme-tcs form {
   }
 }
 
+/* a dropdown sharing its row with the field its value shows, e.g. Industry Others and Other
+   Industries side by side (tcs-conditions.js sets the span the shown field leaves) */
+@media (width >= 768px) {
+  main .form.theme-tcs form .field-wrapper[data-condition-row] {
+    grid-column: span var(--tcs-condition-span, 12);
+  }
+}
+
 /* a field (Figma Form Fill): 88px high, 12px inside, no box of its own */
 main .form.theme-tcs form .field-wrapper {
   box-sizing: border-box;
