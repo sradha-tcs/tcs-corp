@@ -21,7 +21,7 @@ A key-value block with the TCS and TATA logos, their alt texts and their links (
 
 **Data source.** Its own fields; UI text (fallback names) from the locale's placeholders.
 
-**Header behavior.** The Display tab has independent Desktop, Tablet and Mobile behavior controls. Desktop defaults to Float (scrolls away with the page); tablet and mobile default to Sticky (stay at the viewport top). Breakpoints are 1024px and 641px (KB-D-088). Each device can instead select the other behavior, or Use shared behavior to inherit the retained Shared header behavior field. This is independent of **Header over the first block**: Auto overlays an opening light Hero, Always overlays any first block, and Never leaves the page below a solid bar. The nav fragment applies the settings; a standalone logo block changes neither. The shared value remains `header-position-v1`; validated device overrides are saved as `header-position-views-v1` and restored before the header loads. Missing device fields use the Figma defaults even on pages authored before these controls were added.
+**Header behavior.** The Display tab has independent Desktop, Tablet and Mobile behavior controls. Desktop defaults to Float (scrolls away with the page); tablet and mobile default to Sticky (stay at the viewport top). Breakpoints are 1024px and 641px (KB-D-088). Each device can instead select the other behavior, or Use shared behavior to inherit the retained Shared header behavior field. This is independent of **Header over the first block**: Auto overlays an opening light Hero, Always overlays any first block, and Never leaves the page below a solid bar. **Header background** (Display tab, every width, 21 December 2026) sets the bar's own background: Default (transparent over the first block, white once scrolled), Dark background (the site's Dark, `--color-bg-neutral`, white logos), White (static) or Colour gradient (white with a blue glow at the bottom left and a gold one at the bottom right: `radial-gradient(60% 70% at 15% 110%, rgb(70 115 219 / 22%), transparent 75%), radial-gradient(55% 65% at 85% 110%, rgb(232 185 49 / 22%), transparent 75%)`); the three stay the same at the top and while scrolling and combine with every Header over the first block mode; white while the menu is open. `header.js` sets `<html data-header-background>` (`header-theme.js` `headerBackgroundOf`, unit tested) when the nav loads (paint only, no layout shift); `header.css` draws it. Only the Header model has it (the legacy TCS Header model is at the editor's field limit). The nav fragment applies the settings; a standalone logo block changes neither. The shared value remains `header-position-v1`; validated device overrides are saved as `header-position-views-v1` and restored before the header loads. Missing device fields use the Figma defaults even on pages authored before these controls were added.
 
 **Author controls.** Open the Navigation page's Header properties, then Display. Set Desktop behavior, Tablet behavior and Mobile behavior separately. The Figma arrangement is Float / Sticky / Sticky. Float means scrolling with the document, not pinning to the bottom. Resizing automatically applies the new device's selection. Content and Additional fields retain their values; moving the existing overlay and shared behavior controls to Display does not change key-value delivery.
 
@@ -135,9 +135,10 @@ The Display tab of the Header properties in Universal Editor, with the fields of
 
 Annotations:
 A = Header over the first block
-B = Desktop behavior
-C = Tablet behavior
-D = Mobile behavior
+B = Header background
+C = Desktop behavior
+D = Tablet behavior
+E = Mobile behavior
 ```
 
 ```text
@@ -268,6 +269,7 @@ Model `header`; template name "Header" (the block class AEM renders); key-value 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Header over the first block | `headerOverlay` | select | No | "" | Auto (based on first block) (""), Always (over the first block) (`always`), Never (the page starts below the header) (`never`) | At every width: whether the logo bar lies transparent over the page's first block. Auto: detects dark/light background. | — |
+| Header background | `headerBackground` | select | No | "" | Default (transparent over the first block) (""), Dark background (`dark`), White (static) (`white`), Colour gradient (`gradient`) | At every width. Default: transparent over the first block, white once scrolled. Dark, White and Colour gradient stay the same at the top and while scrolling. | — |
 | Desktop behavior | `headerDesktopPosition` | select | No | `float` | Float (scrolls with the page) (`float`), Sticky (stays at the top) (`sticky`) | From 1024px. Float scrolls away with the page; Sticky stays at the top. | — |
 | Tablet behavior | `headerTabletPosition` | select | No | `sticky` | Sticky (stays at the top) (`sticky`), Float (scrolls with the page) (`float`) | From 641px to 1023px. Sticky stays at the top; Float scrolls away with the page. | — |
 | Mobile behavior | `headerMobilePosition` | select | No | `sticky` | Sticky (stays at the top) (`sticky`), Float (scrolls with the page) (`float`) | Up to 640px. Sticky stays at the top; Float scrolls away with the page. | — |
@@ -753,3 +755,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `harsha` | The menu's AI search bar (below the L1 pages, tablet / mobile) in the Conversation Canvas search bar's design: a 72px pill with a 2px outline (`rgb(12 12 13 / 80%)`) and the Canvas's soft shade (`--shadow-400`), the field 8px in (16px, medium; light from 641px), 36px mic and submit buttons with 16px icons (`icons/mic.svg`, `icons/arrow-right.svg`), the submit grey (`#e8e8e8`) until something is typed, then the brand blue; the prompt "Ask us about transformational AI" (placeholder `headerSearchPlaceholder`). Its behaviour is unchanged (the header's own field, not the Canvas's) | User request | 10 December 2026 |
 | — | The header Canvas row rests where it floats (the bottom of the first screen, its host pinned to the window: no jump down from the hero as the page scrolls; `data-canvas-at-window` on `<header>`), below the opening section's content where that reaches lower; never over the hero's content (KB-D-112) | Design request (main) | 9 December 2026 |
 | — | The header Canvas row always rests at its floating place, whatever the opening section holds (it came after all of the section's content when that reached lower) (KB-D-112); merged into harsha | Design request (main) | 10 December 2026 |
+| Branch `harsha` | Header background option (Display tab): Default, Dark background, White (static), Colour gradient (blue and gold glows on white); the logos follow it (white on Dark); `<html data-header-background>` | User request | 21 December 2026 |

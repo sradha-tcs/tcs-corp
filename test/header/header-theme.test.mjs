@@ -2,7 +2,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  headerTheme, luminance, parseColor, themeOfElement,
+  headerBackgroundOf, headerTheme, luminance, parseColor, themeOfElement,
 } from '../../blocks/header/header-theme.js';
 
 describe('header theme colours', () => {
@@ -71,5 +71,32 @@ describe('header theme', () => {
     assert.equal(headerTheme({ block: darkHero, section: { classes: ['section'] }, hasHero: true }), 'dark');
     assert.equal(headerTheme({ block: { classes: ['cards'] }, section: { classes: ['section'] } }), 'light');
     assert.equal(headerTheme(), 'light');
+  });
+});
+
+describe('header background option', () => {
+  it('reads the authored option, Default for anything else', () => {
+    assert.equal(headerBackgroundOf('dark'), 'dark');
+    assert.equal(headerBackgroundOf(' White '), 'white');
+    assert.equal(headerBackgroundOf('gradient'), 'gradient');
+    assert.equal(headerBackgroundOf(''), '');
+    assert.equal(headerBackgroundOf('blue'), '');
+    assert.equal(headerBackgroundOf(undefined), '');
+  });
+
+  it('gives white logos on Dark, at the top and once scrolled', () => {
+    assert.equal(headerTheme({ background: 'dark' }), 'dark');
+    assert.equal(headerTheme({ background: 'dark', progress: 1, barColor: 'rgb(12, 12, 13)' }), 'dark');
+    assert.equal(headerTheme({ background: 'dark', overlay: 'never' }), 'dark');
+  });
+
+  it('gives black logos on White and Colour gradient, even over a dark hero', () => {
+    const darkHero = { block: { classes: ['hero', 'bg-dark'] }, hasHero: true };
+    assert.equal(headerTheme({ background: 'white', overlay: 'always', ...darkHero }), 'light');
+    assert.equal(headerTheme({ background: 'gradient', overlay: 'always', ...darkHero }), 'light');
+  });
+
+  it('gives black logos while the menu is open', () => {
+    assert.equal(headerTheme({ background: 'dark', menuOpen: true }), 'light');
   });
 });

@@ -9,6 +9,19 @@ export const DARK_CLASSES = ['bg-dark', 'bg-dark-subtle', 'bg-dark-green', 'bg-b
   'bg-charcoal-80', 'bg-navy-60', 'bg-charcoal-40', 'bg-navy-color'];
 export const LIGHT_CLASSES = ['bg-light', 'bg-grey', 'bg-white', 'light', 'highlight'];
 
+/** the Header background options (Header dialog, <html data-header-background>); '' Default */
+export const HEADER_BACKGROUNDS = ['dark', 'white', 'gradient'];
+
+/**
+ * The Header background option as authored: 'dark', 'white', 'gradient' or '' (Default: the
+ * bar transparent over the first block, white once scrolled).
+ * @param {string} value
+ */
+export function headerBackgroundOf(value) {
+  const mode = String(value || '').trim().toLowerCase();
+  return HEADER_BACKGROUNDS.includes(mode) ? mode : '';
+}
+
 /** at or above this the bar's own background (scroll progress or alpha) is white enough */
 export const OPAQUE = 0.6;
 
@@ -44,14 +57,17 @@ export function themeOfElement({ classes = [], color = '' } = {}) {
 
 /**
  * The header theme, the first that applies:
- * 1. light while the menu is open, with Header over the first block Never, or once the bar has
+ * 1. light while the menu is open; dark with the Header background Dark, light with White or
+ *    Colour gradient (the bar's own background, the same at the top and while scrolling)
+ * 2. light with Header over the first block Never, or once the bar has
  *    turned (nearly) white (scroll progress or its background alpha 0.6 and up)
- * 2. the opening block of the section behind the bar (e.g. a Hero), then that section: their
+ * 3. the opening block of the section behind the bar (e.g. a Hero), then that section: their
  *    theme classes, else their background colour's luminance
- * 3. dark when that section has a Hero without a light class, else light
+ * 4. dark when that section has a Hero without a light class, else light
  * @param {Object} state
  * @param {boolean} [state.menuOpen]
  * @param {string} [state.overlay] <html data-header-overlay>
+ * @param {string} [state.background] <html data-header-background> ('dark', 'white', 'gradient')
  * @param {number} [state.progress] the bar's --header-scroll-progress (0 to 1)
  * @param {string} [state.barColor] the bar's computed background colour
  * @param {{ classes?: string[], color?: string }} [state.block] the section's opening block
@@ -60,10 +76,12 @@ export function themeOfElement({ classes = [], color = '' } = {}) {
  * @returns {'dark'|'light'}
  */
 export function headerTheme({
-  menuOpen = false, overlay = '', progress = 0, barColor = '', block = null, section = null,
-  hasHero = false,
+  menuOpen = false, overlay = '', background = '', progress = 0, barColor = '', block = null,
+  section = null, hasHero = false,
 } = {}) {
-  if (menuOpen || overlay === 'never') return 'light';
+  if (menuOpen) return 'light';
+  if (background === 'dark') return 'dark';
+  if (HEADER_BACKGROUNDS.includes(background) || overlay === 'never') return 'light';
   if (progress >= OPAQUE || (parseColor(barColor)?.a ?? 0) >= OPAQUE) return 'light';
   const theme = themeOfElement(block || {}) || themeOfElement(section || {});
   if (theme) return theme;

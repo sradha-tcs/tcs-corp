@@ -115,6 +115,20 @@
         {
           "component": "select",
           "valueType": "string",
+          "name": "headerBackground",
+          "label": "Header background",
+          "value": "",
+          "description": "At every width. Default: transparent over the first block, white once scrolled. Dark, White and Colour gradient stay the same at the top and while scrolling.",
+          "options": [
+            { "name": "Default (transparent over the first block)", "value": "" },
+            { "name": "Dark background", "value": "dark" },
+            { "name": "White (static)", "value": "white" },
+            { "name": "Colour gradient", "value": "gradient" }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
           "name": "headerDesktopPosition",
           "label": "Desktop behavior",
           "value": "float",

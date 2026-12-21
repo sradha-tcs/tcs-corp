@@ -13,7 +13,7 @@ import { getLocale, resolvePagePath } from '../../utils/site.js';
 import { getPages } from '../../utils/query-index.js';
 import { sortMenuChildren } from '../../utils/menu-order.js';
 import { uniqueId } from '../../utils/ids.js';
-import { LIGHT_CLASSES, headerTheme } from './header-theme.js';
+import { LIGHT_CLASSES, headerBackgroundOf, headerTheme } from './header-theme.js';
 
 /*
  * Header (blocks/header/_header.json), the only header block, in two roles (KB-D-117):
@@ -67,6 +67,7 @@ function setupDynamicLogoTheme(toggleBtn) {
     const theme = headerTheme({
       menuOpen: toggleBtn?.getAttribute('aria-expanded') === 'true',
       overlay: html.dataset.headerOverlay || '',
+      background: html.dataset.headerBackground || '',
       progress: parseFloat(wrapper?.style.getPropertyValue('--header-scroll-progress')) || 0,
       barColor: wrapper ? getComputedStyle(wrapper).backgroundColor : '',
       block: describe(section?.querySelector('.block')),
@@ -534,6 +535,10 @@ export default async function decorate(block) {
   const inHeader = !block.isConnected || !!block.closest('header') || !!block.closest('.nav-wrapper');
   if (inHeader) {
     setHeaderOverlay(textOf(props.headeroverlay).toLowerCase());
+    // the bar's own background (paint only, no layout: set when the nav loads)
+    const background = headerBackgroundOf(textOf(props.headerbackground));
+    if (background) document.documentElement.dataset.headerBackground = background;
+    else delete document.documentElement.dataset.headerBackground;
 
     const positions = {
       desktop: textOf(props.headerdesktopposition).toLowerCase() || 'float',
