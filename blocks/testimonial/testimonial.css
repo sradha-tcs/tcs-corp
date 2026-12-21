@@ -229,3 +229,102 @@ main > .section > div:has(> .testimonial.bg-navy) {
     max-width: 68rem;
   }
 }
+
+/*
+ * Expert Cards (Variant, testimonial.js buildExpertCard): the author (a 158px round image, the
+ * name in Heading 2, the designation in Label) and the description (Body) with its button
+ * (the button decorator's button, Body small label). Mobile (below 600px): everything stacked;
+ * tablet (600-1199px): the image beside the name and designation, the description and button
+ * below; desktop (1200px and up): image, name / designation and description / button side by side.
+ */
+.testimonial.expert-cards .testimonial-expert {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-600);
+  width: 100%;
+  text-align: start;
+}
+
+.testimonial.expert-cards .testimonial-author {
+  flex-flow: column nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--space-400);
+}
+
+.testimonial.expert-cards .testimonial-author-image img {
+  width: 9.875rem;
+  height: 9.875rem;
+}
+
+.testimonial.expert-cards .testimonial-author-text {
+  gap: var(--space-200);
+}
+
+.testimonial.expert-cards .testimonial-author-name {
+  color: var(--color-text-default);
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--heading-2-weight);
+  line-height: var(--heading-2-line-height);
+  letter-spacing: var(--heading-2-spacing);
+}
+
+.testimonial.expert-cards .testimonial-author-details {
+  color: var(--color-text-default);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--label-line-height);
+  letter-spacing: var(--label-spacing);
+}
+
+.testimonial.expert-cards .testimonial-expert-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-600);
+}
+
+.testimonial.expert-cards .testimonial-expert-description {
+  color: var(--color-text-secondary);
+  font-size: var(--body-size);
+  font-weight: var(--body-weight);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-spacing);
+}
+
+.testimonial.expert-cards .testimonial-expert-description > * {
+  margin: 0;
+}
+
+.testimonial.expert-cards .testimonial-expert-description > * + * {
+  margin-top: var(--space-400);
+}
+
+.testimonial.expert-cards .testimonial-expert-body .button-wrapper {
+  margin: 0;
+}
+
+.testimonial.expert-cards .testimonial-expert-body .button {
+  font-size: var(--body-small-size);
+  letter-spacing: var(--body-small-spacing);
+}
+
+@media (width >= 600px) {
+  .testimonial.expert-cards .testimonial-expert {
+    gap: var(--space-800);
+  }
+
+  .testimonial.expert-cards .testimonial-author {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-600);
+  }
+}
+
+@media (width >= 1200px) {
+  .testimonial.expert-cards .testimonial-expert {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

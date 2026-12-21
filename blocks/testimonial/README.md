@@ -104,8 +104,8 @@ E = Author
 F = Author Image
 G = Author Image Alt Text
 H = Designation & Location
-I = Stats
-J = Stats › Stats Title
+I = Button link
+J = Button text
 ```
 
 ```text
@@ -118,11 +118,15 @@ Purpose:
 The Style tab of the Testimonial properties in Universal Editor, with the fields of the table "Style tab — Testimonial" in Authorable Fields below.
 
 Annotations:
-A = BG Color
-B = Hide Eyebrow
-C = Hide Title
-D = Show Description
-E = Hide Author Details
+A = Variant
+B = Button view
+C = Button type
+D = Button icon
+E = BG Color
+F = Hide Eyebrow
+G = Hide Title
+H = Show Description
+I = Hide Author Details
 ```
 
 ```text
@@ -238,15 +242,18 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Eyebrow | `eyebrow` | text | No | — | — | — | Client testimonial |
-| Title | `title` | text | No | — | — | — | What our clients say |
-| Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | Delivered with `title` (field collapse). | h2 |
+| Eyebrow | `eyebrow` | text | No | — | — | Shown when `variant` is not `expert-cards`. | Client testimonial |
+| Title | `title` | text | No | — | — | Shown when `variant` is not `expert-cards`. | What our clients say |
+| Title Type | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`), H5 (`h5`), H6 (`h6`) | Shown when `variant` is not `expert-cards`. Delivered with `title` (field collapse). | h2 |
 | Description | `description` | richtext | No | "" | — | The testimonial quote. | — |
 | Author | `authorName` | text | No | — | — | The person’s name, e.g. Ranil Boteju. | Anita Rao |
 | Author Image | `authorImage` | reference | No | — | — | — | /content/dam/tcs-corp/block-library/images/avatar-sample-1.svg |
 | Author Image Alt Text | `authorImageAlt` | text | No | — | — | Leave empty if the name is next to the image. Delivered with `authorImage` (field collapse). | — |
 | Designation & Location | `designationLocation` | richtext | No | "" | — | e.g. Chief Data & Analytics Officer, Lloyds Banking Group, London. | — |
-| Stats | `stats` | container (multiple) | No | — | — | Stats authored before Stat items. Add stats to the testimonial with Add (Stat) instead. | — |
+| Button link | `ctaLink` | aem-content | No | — | — | Expert Cards: the button's AEM page, asset or URL (as the Button block's Link). Shown when `variant` is `expert-cards`. | — |
+| Button text | `ctaLinkText` | text | No | — | — | The label of the button (the accessible name of an icon button). Shown when `variant` is `expert-cards`. Delivered with `ctaLink` (field collapse). | — |
+| Button title | `ctaLinkTitle` | text | No | — | — | Optional tooltip (most buttons need none). Shown when `variant` is `expert-cards`. Delivered with `ctaLink` (field collapse). | — |
+| Stats | `stats` | container (multiple) | No | — | — | Stats authored before Stat items. Add stats to the testimonial with Add (Stat) instead. Shown when `variant` is not `expert-cards`. | — |
 | Stats › Stats Title | `statLabel` | richtext | No | "" | — | — | — |
 | Stats › Stats Value | `statValue` | richtext | No | "" | — | A single line, e.g. 40%. | — |
 
@@ -254,9 +261,13 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `showDesc
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Variant | `variant` | select | No | "" | Default (""), Expert Cards (`expert-cards`) | Expert Cards: only the Description, Author, Author Image, Image Alt Text and Designation are authored; the other fields keep their values and come back with Default. | — |
+| Button view | `ctaView` | select | No | `button` | Button (`button`), Icon (`icon`), Link (`link`) | Expert Cards: Button, an icon-only button (choose its Icon) or a text link. Shown when `variant` is `expert-cards`. | — |
+| Button type | `ctaVariant` | select | No | `primary` | Primary (`primary`), Secondary (`secondary`), Tertiary (`tertiary`) | The emphasis of the Button and Icon views. Shown when `variant` is `expert-cards` and `ctaView` is off or empty or `ctaView` is `button` or `ctaView` is `icon`. | — |
+| Button icon | `ctaIcon` | select | No | `arrow-right` | Arrow right (`arrow-right`), Chevron right (`chevron-right`), Chevron down (`chevron-down`), Search (`search`) | The icon of the Icon view; the Button text becomes its accessible name. Shown when `variant` is `expert-cards` and `ctaView` is `icon`. | — |
 | BG Color | `bgColor` | select | No | "" | Default (""), Grey (`grey`), Navy (`navy`) | — | grey |
-| Hide Eyebrow | `hideEyebrow` | boolean | No | `false` | on / off | — | true |
-| Hide Title | `titleHidden` | boolean | No | `false` | on / off | The title stays available to screen readers. | true |
+| Hide Eyebrow | `hideEyebrow` | boolean | No | `false` | on / off | Shown when `variant` is not `expert-cards`. | true |
+| Hide Title | `titleHidden` | boolean | No | `false` | on / off | The title stays available to screen readers. Shown when `variant` is not `expert-cards`. | true |
 | Show Description | `showDescription` | boolean | No | `true` | on / off | — | true |
 | Hide Author Details | `hideAuthor` | boolean | No | `false` | on / off | Hides the author, author image and designation & location | true |
 
@@ -542,6 +553,13 @@ Annotations:
 A = Eyebrow (first visible element)
 ```
 
+### Expert Cards (Variant)
+
+- **Purpose:** an expert's quote card: the quote and the person only. **Configuration:** Style tab **Variant** = Expert Cards (`variant`: `''` Default, `expert-cards`).
+- **Dialog:** with Expert Cards the Content tab shows only Description, Author, Author Image, Author Image Alt Text and Designation & Location; Eyebrow, Title, Title Type and Stats (the multifield authored before Stat items) are hidden, and in the Style tab Hide Eyebrow and Hide Title (conditions on `variant`). Hidden fields keep their values: switching back to Default shows them again, nothing is lost. Stat items added with Add aren't controlled by the Variant (Universal Editor filters can't depend on a field).
+- **Button (Expert Cards only):** Button link, Button text, Button title (Content tab; `ctaLink` with `ctaLinkText` / `ctaLinkTitle` folded into its link) and Button view, Button type, Button icon (Style tab; `ctaView` button / icon / link, `ctaVariant` primary / secondary / tertiary, `ctaIcon`), the Button block's options; shown only for Expert Cards (the Button block itself can't be placed inside a block). To be drawn with the shared button decorator (`decorateButton`), as the Button block.
+- **Rendering:** block class `expert-cards` (`testimonial.js` `buildExpertCard`): `div.testimonial-expert` with the author (`.testimonial-author`: a 158px round image, `object-fit: cover`; the name in Heading 2, `--heading-font-size-xl` with the H2 weight, line height and letter spacing; the designation in Label, `--label-size`) and `div.testimonial-expert-body` (the description in Body, `--body-size`, `--color-text-secondary`; the button from Button link / view / type / icon, drawn with `decorateButton` as the Button block, its label in Body small). Eyebrow, title and stats aren't rendered; Show Description and Hide Author Details still apply; BG Color still colours the row. Layout (`testimonial.css`, `.testimonial.expert-cards`): below 600px everything stacked; 600-1199px the image beside the name and designation, the description and button below; from 1200px image, name / designation and description / button side by side (two equal columns, top aligned). Testimonials authored before have no Variant value and are Default (unchanged).
+
 ## Complete Authoring Example
 
 Scenario: a case study page shows the client's statement and its results.
@@ -639,12 +657,15 @@ blocks/testimonial/
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
 | [`decorators/a11y-decorator.js`](../../decorators/a11y-decorator.js) | `hideVisually`, `createHiddenText` (with `.visually-hidden` in `styles/styles.css`); `addSkipLink` (the "Skip to main content" link, WCAG 2.4.1) | `testimonial.js`: { hideVisually } |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `testimonial.js`: { decorateButton } |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `testimonial.js`: { fromCell } |
 | [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `testimonial.js`: { editorItemHint } |
 | [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `testimonial.js`: { buildHeading } |
 | [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `testimonial.js`: { pictureOf } |
 | [`decorators/stats-decorator.js`](../../decorators/stats-decorator.js) | `buildStats` (Stat items, and the Stats composite multifield authored before them, as a description list) | `testimonial.js`: { buildStats } |
+| [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES` (primary, secondary, tertiary, outline), `BUTTON_LEADING_ICONS` (mail), `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `testimonial.js`: { BUTTON_TYPES, BUTTON_VIEWS, pick } |
 | [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `testimonial.js`: { KEY_VALUE_ITEM, itemRows } |
+| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `testimonial.js`: { linkOf } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `testimonial.js`: { isOn, isOnByDefault, optionOf, readProperties, textOf, } |
 
 <!-- END GENERATED: files -->
@@ -825,3 +846,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | The quote is rendered as text between the two quote-mark images (it was parsed as HTML) | Quality review (KB-D-074, KB-D-075) | 22 November 2026 |
 | Not recorded | Design system alignment (KB-D-087): the page block padding and gutter (one padding instead of the row's and the block's), the section header gap between title, quote and stats, the title in Heading 2 regular, the quote in Heading 4 on mobile and Heading 2 from 641px (medium), eyebrow and author in Body small; Navy sets the light tokens (stats and focus legible); the quote marks scoped to the block, in rem; a Grey Testimonial in a dark Section is a light island (`styles/styles.css`) | feature/design-system-v4 | 1 December 2026 |
 | Not recorded | Quote marks keep the Text plugin's formatting: `testimonial.js` no longer replaces a quote that starts with a quotation mark with plain text; the quote icons go inside its first and last text and only the typed quotation marks are removed, so an H2 (or bold, links) stays and gets the global H2 typography (28 / 36 / 40px, weight, line height, letter spacing); plain-text quotes unchanged; `testimonial.css` unchanged | Branch feature/bala | 8 December 2026 |
+| Not recorded | Style tab **Variant** (`variant`: Default `''`, Expert Cards `expert-cards`, default Default): Expert Cards hides Eyebrow, Title, Title Type and Stats (Content tab) and Hide Eyebrow, Hide Title (Style tab) through `condition`s; values kept when switching; the page rendering of Expert Cards is pending its design (renders as Default) | Branch feature/bala | 21 December 2026 |
+| Not recorded | Expert Cards button fields: `ctaLink` (Link, with `ctaLinkText`, `ctaLinkTitle`), `ctaView`, `ctaVariant`, `ctaIcon` (the Button block's options), shown only for Variant = Expert Cards; not rendered yet (pending the Expert Cards design) | Branch feature/bala | 21 December 2026 |
+| Not recorded | Expert Cards rendering: author (158px round image, name Heading 2, designation Label), description (Body) and button (Button block options, `decorateButton`, Body small label); stacked below 600px, image beside name 600-1199px, side by side from 1200px; scoped to `.testimonial.expert-cards`; Default unchanged | Branch feature/bala | 21 December 2026 |

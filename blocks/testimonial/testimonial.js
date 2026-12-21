@@ -1,10 +1,13 @@
 import { hideVisually } from '../../decorators/a11y-decorator.js';
+import { decorateButton } from '../../decorators/button-decorator.js';
 import { fromCell } from '../../decorators/content-decorator.js';
 import { editorItemHint } from '../../decorators/editor-item-decorator.js';
 import { buildHeading } from '../../decorators/heading-decorator.js';
 import { pictureOf } from '../../decorators/image-decorator.js';
 import { buildStats } from '../../decorators/stats-decorator.js';
+import { BUTTON_TYPES, BUTTON_VIEWS, pick } from '../../utils/buttons.js';
 import { KEY_VALUE_ITEM, itemRows } from '../../utils/cells.js';
+import { linkOf } from '../../utils/links.js';
 import {
   isOn, isOnByDefault, optionOf, readProperties, textOf,
 } from '../../utils/properties.js';
@@ -17,6 +20,8 @@ import {
  */
 
 const BG_COLORS = ['grey', 'navy'];
+/** the Variant (Style tab): '' Default, expert-cards */
+const VARIANTS = ['expert-cards'];
 
 function buildAuthor(props) {
   const author = document.createElement('div');
@@ -41,6 +46,43 @@ function buildAuthor(props) {
 }
 
 /**
+ * Expert Cards (Variant): the author (image, name, designation) and the description with the
+ * button (Button link / text / title, view, type, icon: the Button block's options and button
+ * decorator). The Default fields hidden in the dialog (eyebrow, title, stats) aren't rendered;
+ * Show Description and Hide Author Details still apply.
+ * @param {Object} props the block's properties (readProperties)
+ * @returns {Element|null} the card
+ */
+function buildExpertCard(props) {
+  const card = document.createElement('div');
+  card.className = 'testimonial-expert';
+  const author = isOn(props.hideauthor) ? null : buildAuthor(props);
+  if (author) card.append(author);
+
+  const body = document.createElement('div');
+  body.className = 'testimonial-expert-body';
+  if (isOnByDefault(props.showdescription) && textOf(props.description)) {
+    body.append(fromCell(props.description, 'div', 'testimonial-expert-description'));
+  }
+  const link = linkOf(props.ctalink);
+  if (link) {
+    const view = pick(textOf(props.ctaview), BUTTON_VIEWS, 'button');
+    const wrapper = document.createElement('p');
+    wrapper.className = 'button-wrapper';
+    link.removeAttribute('class');
+    wrapper.append(link);
+    decorateButton(link, {
+      view,
+      type: pick(textOf(props.ctavariant), BUTTON_TYPES, 'primary'),
+      icon: view === 'icon' ? textOf(props.ctaicon) || 'arrow-right' : '',
+    });
+    body.append(wrapper);
+  }
+  if (body.children.length) card.append(body);
+  return card.children.length ? card : null;
+}
+
+/**
  * loads and decorates the block
  * @param {Element} block The block element
  */
@@ -48,6 +90,16 @@ export default async function decorate(block) {
   const props = readProperties(block);
   const statRows = itemRows(block, ['testimonial-stat'], KEY_VALUE_ITEM);
   const bgColor = optionOf(block, props.bgcolor, BG_COLORS);
+  const variant = optionOf(block, props.variant, VARIANTS);
+
+  block.classList.remove(...VARIANTS);
+  if (variant === 'expert-cards') {
+    block.classList.add(variant);
+    block.classList.remove(...BG_COLORS.map((color) => `bg-${color}`));
+    if (bgColor) block.classList.add(`bg-${bgColor}`);
+    block.replaceChildren(...[buildExpertCard(props)].filter(Boolean));
+    return;
+  }
 
   const title = buildHeading(props.title, props.titletype, 'testimonial-title');
   // Hide Title: kept for screen readers
