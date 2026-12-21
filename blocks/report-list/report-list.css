@@ -1,0 +1,243 @@
+/*
+ * Report List (TCS Figma "advance Tab1 - Redesign", Compliance Reports): a heading, the
+ * financial year tabs (with a More menu for older years) and the reports of the selected year,
+ * each a row with its title, a download icon and a divider. Mobile first; from 641px the 3rem
+ * heading. Spacing follows the design's collection section: the block padding
+ * (--page-block-padding) and, in a full-width section, the page gutter.
+ * Figma colours mapped to the semantic tokens: #0c0c0c / #242424 text -> --color-text-default,
+ * #525252 -> --color-text-secondary, #626262 dividers -> --color-border-neutral-secondary,
+ * #1853a0 selected tab -> --color-border-brand-secondary.
+ */
+.report-list {
+  /* Figma: 51px between the heading, the tabs and the list; 32px between the tabs */
+  --report-list-gap: 3.1875rem;
+  --report-list-tab-gap: var(--space-800);
+  --report-list-item-gap: var(--space-400);
+  --report-list-item-padding: var(--space-300);
+  --report-list-icon-gap: 1.875rem;
+  --report-list-icon-size: var(--space-500);
+  --report-list-chevron-size: var(--space-400);
+  --report-list-divider: var(--border-width-100) solid var(--color-border-neutral-secondary);
+  --report-list-title-size: 1.75rem;
+  --report-list-title-line-height: 2.125rem;
+
+  box-sizing: border-box;
+  padding-block: var(--page-block-padding);
+  color: var(--color-text-default);
+}
+
+/*
+ * in a full-width section (no section gutter, styles/styles.css): the page gutter; :where() keeps
+ * the Additional tab's Padding classes in front
+ */
+:where(main > .section:not(.fixed-width) > div) > .report-list {
+  padding-inline: var(--page-gutter);
+}
+
+/* heading: Figma Inter semibold 28 / 34px on mobile, 48 / 58px from 641px, -3% tracking */
+.report-list .report-list-title {
+  margin: 0 0 var(--report-list-gap);
+  font-family: var(--heading-font-family);
+  font-size: var(--report-list-title-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--report-list-title-line-height);
+  letter-spacing: calc(-0.03 * var(--report-list-title-size));
+  color: var(--color-text-default);
+}
+
+/* year tabs and More: underlined labels that wrap onto more lines on small screens */
+.report-list .report-list-years {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--report-list-tab-gap);
+  margin-bottom: var(--report-list-gap);
+  padding-inline: var(--space-300);
+}
+
+.report-list .report-list-tabs {
+  display: contents;
+}
+
+.report-list .report-list-tab,
+.report-list .report-list-more-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-300);
+  margin: 0;
+  padding: var(--space-100) var(--space-300);
+  border: 0;
+  border-bottom: var(--report-list-divider);
+  border-radius: 0;
+  background: none;
+  font-family: var(--body-font-family);
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.report-list .report-list-tab:hover,
+.report-list .report-list-more-button:hover {
+  color: var(--color-text-default);
+}
+
+/* the selected year: bold, default text, brand underline */
+.report-list .report-list-tab[aria-selected='true'],
+.report-list .report-list-more-button.is-selected {
+  border-bottom-color: var(--color-border-brand-secondary);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-default);
+}
+
+.report-list .report-list-more {
+  position: relative;
+}
+
+.report-list .report-list-chevron {
+  flex: none;
+  width: var(--report-list-chevron-size);
+  height: var(--report-list-chevron-size);
+  background-color: currentcolor;
+  mask: url('../../icons/chevron-down.svg') center / contain no-repeat;
+}
+
+.report-list .report-list-more-button[aria-expanded='true'] .report-list-chevron {
+  transform: rotate(180deg);
+}
+
+/* the menu of older years (not drawn in the Figma file: plain tokens of the design system) */
+.report-list .report-list-more-menu {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + var(--space-100));
+  left: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: var(--space-100) 0;
+  border: var(--border-width-100) solid var(--color-border-default);
+  background-color: var(--color-bg-default);
+  box-shadow: 0 var(--space-100) var(--space-400) var(--color-shadow);
+  list-style: none;
+}
+
+.report-list .report-list-more-menu[hidden] {
+  display: none;
+}
+
+.report-list .report-list-more-option {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-200) var(--space-300);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--body-font-family);
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  text-align: left;
+  color: var(--color-text-default);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.report-list .report-list-more-option:hover,
+.report-list .report-list-more-option:focus-visible {
+  background-color: var(--color-bg-hover-subtle);
+}
+
+.report-list .report-list-more-option:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.report-list .report-list-more-option[aria-current='true'] {
+  font-weight: var(--font-weight-bold);
+}
+
+.report-list .report-list-panel[hidden] {
+  display: none;
+}
+
+.report-list .report-list-panel:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* the reports: rows 16px apart, 12px padding, the divider inside the padding */
+.report-list .report-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--report-list-item-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-list .report-list-pending {
+  margin-top: var(--report-list-item-gap);
+}
+
+.report-list .report-list-item {
+  margin: 0;
+  padding: var(--report-list-item-padding);
+}
+
+.report-list .report-list-link {
+  display: flex;
+  align-items: center;
+  gap: var(--report-list-icon-gap);
+  padding-bottom: var(--report-list-item-padding);
+  border-bottom: var(--report-list-divider);
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
+.report-list .report-list-link:hover {
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
+.report-list .report-list-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.report-list .report-list-link:hover .report-list-name {
+  text-decoration: underline;
+}
+
+.report-list .report-list-icon {
+  flex: none;
+  width: var(--report-list-icon-size);
+  height: var(--report-list-icon-size);
+  background-color: currentcolor;
+  mask: url('../../icons/download.svg') center / contain no-repeat;
+}
+
+.report-list .report-list-empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .report-list .report-list-chevron {
+    transition: transform 200ms ease;
+  }
+}
+
+/* tablet and desktop: the 48 / 58px heading */
+@media (width > 640px) {
+  .report-list {
+    --report-list-title-size: 3rem;
+    --report-list-title-line-height: 3.625rem;
+  }
+}

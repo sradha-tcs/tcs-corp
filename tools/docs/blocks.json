@@ -356,6 +356,21 @@
         "table-list-card (Table List Item)"
       ]
     },
+    "report-list": {
+      "name": "Report List",
+      "type": "Container",
+      "category": "listing",
+      "status": "Active",
+      "purpose": "Downloadable reports (compliance, governance, filings) grouped into financial year tabs, older years under More",
+      "variations": "Heading Type H2-H4, Years shown as tabs (1-10), Year order newest first / as authored",
+      "children": [
+        "report-list-item (Report)"
+      ],
+      "related": [
+        "table-list",
+        "tabs"
+      ]
+    },
     "tabs": {
       "name": "Tabs",
       "type": "Container (section) and block",
