@@ -1,22 +1,38 @@
 /* Configurable Media Contacts: the regions of a media-contacts-config row with their contacts
-   (Figma "Media contacts", node 5834:16648; markup of decorators/contact-list-decorator.js). */
+   (Figma TCS Design System V2 "Media contacts": desktop 7813:16681, tablet 7813:16724, mobile
+   7813:16761; markup of decorators/contact-list-decorator.js). */
 
-/*
- * in a full-width section (no section gutter, styles/styles.css): the page gutter, as the text
- * around it; :where() keeps the Additional tab's Padding classes in front
- */
-:where(main > .section:not(.fixed-width) > div) > .conf-med-cont {
-  padding-inline: var(--page-gutter);
+/* the design's sizes per device (mobile; tablet from 641px and desktop from 1024px below) */
+.conf-med-cont {
+  --conf-med-cont-padding-block: var(--space-2000);
+  --conf-med-cont-padding-inline: var(--space-600);
+  --conf-med-cont-title-size: 1.75rem;
+  --conf-med-cont-title-line-height: 2.4375rem;
+  --conf-med-cont-region-size: 1.5rem;
+  --conf-med-cont-region-line-height: 2.125rem;
 }
 
-/* the title, the design's header-to-content gap below it; its line height the global heading's
-   (styles/styles.css h1 to h6) */
+/*
+ * the design's 80px above and below the block; in a full-width section (no section gutter,
+ * styles/styles.css) its 24 / 60 / 80px at the sides. :where() keeps the Additional tab's
+ * Padding classes in front
+ */
+:where(main > .section > div) > .conf-med-cont {
+  padding-block: var(--conf-med-cont-padding-block);
+}
+
+:where(main > .section:not(.fixed-width) > div) > .conf-med-cont {
+  padding-inline: var(--conf-med-cont-padding-inline);
+}
+
+/* the title (Medium, letter spacing -2.5%), 40px above the regions */
 .conf-med-cont .conf-med-cont-title {
-  margin: 0 0 var(--section-header-content-gap);
+  margin: 0 0 var(--space-1000);
   color: var(--color-text-default);
-  font-size: var(--heading-font-size-xl);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
+  font-size: var(--conf-med-cont-title-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--conf-med-cont-title-line-height);
+  letter-spacing: calc(-0.025 * var(--conf-med-cont-title-size));
 }
 
 /* Media contacts title type: the big and small title styles (an H2) */
@@ -28,6 +44,7 @@
 
 .conf-med-cont .conf-med-cont-title.media-contacts-small-title {
   font-size: var(--heading-font-size-l);
+  line-height: 1.4;
   letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
 }
 
@@ -38,11 +55,15 @@
   list-style: none;
 }
 
-/* the regions: one column, two from 768px, filled column by column (conf-med-cont.js) */
+/*
+ * the regions: one column on mobile, in pairs (24px within a pair, 40px between pairs, as the
+ * design's rows); two columns from 641px (24px apart, rows 40px apart), filled column by column
+ * (conf-med-cont.js)
+ */
 .conf-med-cont .contact-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-1000) var(--collection-section-item-gap);
+  gap: var(--space-600);
 }
 
 .conf-med-cont .contact-list-contact {
@@ -51,15 +72,19 @@
   gap: var(--space-600);
 }
 
-/* a region's name in the global H5 style (size, weight, line height, letter spacing), whatever
-   its heading level (one below the title) */
+.conf-med-cont .contact-list > .contact-list-contact:nth-child(2n + 3) {
+  margin-top: calc(var(--space-1000) - var(--space-600));
+}
+
+/* a region's name (Light, brand blue, letter spacing -1%), whatever its heading level (one
+   below the title) */
 .conf-med-cont .contact-list-heading {
   margin: 0;
   color: var(--color-text-brand);
-  font-size: var(--heading-5-size);
-  font-weight: var(--heading-5-weight);
-  line-height: var(--heading-5-line-height);
-  letter-spacing: var(--heading-5-spacing);
+  font-size: var(--conf-med-cont-region-size);
+  font-weight: var(--font-weight-light);
+  line-height: var(--conf-med-cont-region-line-height);
+  letter-spacing: calc(-0.01 * var(--conf-med-cont-region-size));
 }
 
 /* the lines of a region one below the other; people with a name or description apart */
@@ -72,15 +97,17 @@
   gap: var(--space-500);
 }
 
-/* the contact details (name, description, email, phone) in the global Body style (14px) */
+/* the contact details (name, description, email, phone): Regular 16px / 26px, letter spacing
+   -0.5% */
 .conf-med-cont .contact-list-name,
 .conf-med-cont .contact-list-description,
 .conf-med-cont .contact-list-email,
 .conf-med-cont .contact-list-phone {
   margin: 0;
-  font-size: var(--body-size);
-  line-height: var(--body-line-height);
-  letter-spacing: var(--body-spacing);
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.625rem;
+  letter-spacing: -0.005rem;
 }
 
 .conf-med-cont .contact-list-name {
@@ -114,9 +141,20 @@
   color: var(--color-text-secondary);
 }
 
-@media (width >= 768px) {
+@media (width > 640px) {
+  .conf-med-cont {
+    --conf-med-cont-padding-inline: 3.75rem;
+    --conf-med-cont-title-size: 2rem;
+    --conf-med-cont-title-line-height: 2.8125rem;
+  }
+
   .conf-med-cont .contact-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1000) var(--space-600);
+  }
+
+  .conf-med-cont .contact-list > .contact-list-contact:nth-child(2n + 3) {
+    margin-top: 0;
   }
 
   /* top to bottom in the first column, then the second: as many rows as the first column holds
@@ -124,5 +162,15 @@
   .conf-med-cont .contact-list.contact-list-by-column {
     grid-template-rows: repeat(var(--conf-med-cont-rows), auto);
     grid-auto-flow: column;
+  }
+}
+
+@media (width >= 1024px) {
+  .conf-med-cont {
+    --conf-med-cont-padding-inline: var(--space-2000);
+    --conf-med-cont-title-size: 2.5rem;
+    --conf-med-cont-title-line-height: 3.5rem;
+    --conf-med-cont-region-size: 1.25rem;
+    --conf-med-cont-region-line-height: 1.75rem;
   }
 }
