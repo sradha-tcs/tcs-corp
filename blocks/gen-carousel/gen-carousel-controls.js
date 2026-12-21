@@ -37,7 +37,7 @@ export const ARROW_STYLES = {
   'arrows-counter': {
     placement: 'counter', prev: 'arrow-left', next: 'arrow-right', type: 'secondary', loop: false,
   },
-  // Arrow navigation style "White Circle Arrows (hide at ends)": white 40px circles with thin
+  // Arrow navigation style "White Circle Arrows (hide at ends)": white 64px circles with thin
   // arrows on the slide edges, no dots; at the first / last slide that arrow is hidden
   'arrows-white-circle': {
     placement: 'overlay', prev: 'arrow-left', next: 'arrow-right', type: 'secondary', loop: false, dots: false, hideEnds: true,

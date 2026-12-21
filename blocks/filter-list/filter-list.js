@@ -168,7 +168,7 @@ function readConfig(block) {
     featured: flag(props.enablefeatured, true),
     // Card style Featured: Hide Read more link (the title becomes the card's link)
     hideReadMore: flag(props.hidereadmore, false),
-    // Card style Combined data: Disable content type (no content type | date line)
+    // Card styles Combined data and Featured: Disable content type (no content type | date line)
     hideContentMeta: flag(props.disablecontentmeta, false),
     featuredRule: pick(props.featuredrule, FEATURED_RULES, 'featured'),
     featuredPages: [
@@ -435,7 +435,7 @@ export default async function decorate(block) {
           return card('large', [
             media(page, CARD_IMAGE), tagRow(page),
             hideReadMore ? titleLink(page) : element('h3', 'filter-list-card-title', titleOf(page)),
-            description(page), meta(page),
+            description(page), config.hideContentMeta ? null : meta(page),
             hideReadMore ? null : action(page, t('readMore', 'Read more'), 'tertiary'),
           ]);
         }

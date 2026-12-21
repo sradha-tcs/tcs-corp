@@ -209,7 +209,7 @@ None. No Target, AJO or consent integration exists.
 
 ## Responsive Behavior
 
-One column and the full width up to 640px; the Maximum width and Columns apply from 641px. Every Text Block has side padding of 16px, 24px from 641px and 80px from 1024px, in every section (in a fixed-width section on top of the section's gutter; the Additional tab's Padding options win). The text sizes are the site's tokens.
+One column and the full width up to 640px; the Maximum width and Columns apply from 641px. In a Full Width section a Text Block takes the page gutter (`--page-gutter`, 14 / 64 / 100px); with Maximum width Fixed Width it has side padding of 16px, 24px from 641px and 80px from 1024px instead, in every section (in a fixed-width section on top of the section's gutter; the Additional tab's Padding options win). The text sizes are the site's tokens.
 
 ## For Developers
 
@@ -234,7 +234,7 @@ blocks/text-block/
 <!-- END GENERATED: files -->
 
 - **JavaScript (`text-block.js`):** `readTextBlock` reads the rich text rows `text` and `textSecondary` (`readProperties`: the row name arrives as `textsecondary`; each null without content); `fromCell` moves the Text into `div.text-block-content` with its instrumentation, or, with a Second Text, both into `div.primary-text` and `div.second-text` inside it, joined by a space. Without either text: an empty block, and in the editor a hint (placeholder `textBlockEmpty`). With `textanimation`, `revealWords` wraps each word of the content's text nodes in `span.text-block-word` (numbered on across both texts, `--text-block-word`) and gives each word its place along the scroll (`--text-block-word-progress`, 0 to 1); with scroll-driven animations (`CSS.supports('animation-timeline: view()')`) the content gets `text-block-scroll-reveal` and the CSS view timeline does the rest; elsewhere it toggles `text-block-revealed` with the content's visibility, so the reveal plays again on every visit (`watchVisibility`, `utils/viewport.js`; skipped for `isEditing` and `prefersReducedMotion`, `utils/environment.js`).
-- **CSS (`text-block.css`):** Text size, Alignment, Maximum width and Columns (from 641px), the side padding of every Text Block (16 / 24 / 80px), the Second Text (`display: contents` wrappers, the joined paragraphs inline) and its colour, the word reveal (`--text-block-word-*` timing, `text-block-word-reveal` keyframes), and the editor hint; the text itself keeps styles/styles.css.
+- **CSS (`text-block.css`):** Text size, Alignment, Maximum width and Columns (from 641px), the page gutter in Full Width sections and the Fixed Width side padding (16 / 24 / 80px), the Second Text (`display: contents` wrappers, the joined paragraphs inline) and its colour, the word reveal (`--text-block-word-*` timing, `text-block-word-reveal` keyframes), and the editor hint; the text itself keeps styles/styles.css.
 - **Input DOM (what AEM delivers):** `<div class="text-block size-large width-66 align-center"><div><div>text</div><div><p>…</p><ul>…</ul></div></div></div>`.
 - **Rendered DOM:** `<div class="text-block …"><div class="text-block-content"><p>…</p><ul>…</ul><p class="button-wrapper"><a class="button primary">…</a></p></div></div>`.
 - **Model (`_text-block.json`):** Content: the built-in Text's rich text `text` and the Second Text `textSecondary` (not `second_text`: an underscore name is a grouped field, which key-value blocks don't deliver); Style: `classes_textanimation`, `classes_secondtextcolor`, `classes_textsize`, `classes_textalign`, `classes_textwidth`, `classes_textcolumns`; Additional (shared). The definition's template names the Text component's `richtext` filter (its RTE toolbar).
@@ -300,6 +300,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| 12 December 2026 | The 16 / 24 / 80px side padding applies only with Maximum width Fixed Width; other Text Blocks take the page gutter in Full Width sections again (14 / 64 / 100px) | — |
 | 10 December 2026 | Maximum width Fixed Width (`width-fixed-824`, 824px); Maximum width and Columns from 641px (was 768px); side padding 16 / 24 / 80px on every Text Block, in every section (was the page gutter 14 / 64 / 100px in Full Width sections); bold text in list items medium; Highlighted Text Gray as `--color-text-neutral-tertiary` (#767676) | — |
 | 8 December 2026 | Enable Text Animation: the words fade in on their line (no longer rise from below) | — |
 | 8 December 2026 | Enable Text Animation: words not reached yet are fully hidden (were faint, 15%) | — |

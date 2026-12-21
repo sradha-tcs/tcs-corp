@@ -247,8 +247,7 @@ export function renderCard(card, listConfig, { t, level, kind }) {
   const linked = config.linkItems && !!card.url;
 
   // Card hover effect Reveal on hover (Panel cards, revealsOnHover; styles/card-list.css): the call
-  // to action appears on hover and focus, so the title is the card's link (always visible, with
-  // its focus ring) and the call to action only its visual
+  // to action appears on hover and focus and is the card's only link (KB-D-113)
   const reveal = revealsOnHover(card, listConfig, kind);
   if (reveal) article.classList.add('hover-reveal');
 
@@ -261,19 +260,16 @@ export function renderCard(card, listConfig, { t, level, kind }) {
   // the title stays visible
   const cta = linked && ctaLabel
     ? cardLink(card, ctaLabel, t, card.title ? `${ctaLabel}: ${card.title}` : '') : null;
-  const titleLinked = linked && (!cta || reveal);
+  // without Reveal on hover the call to action covers the card (the whole card is its link); with
+  // it, on any Panel (with or without a background image), the call to action is the card's only
+  // link: focusable (it shows on focus as on hover), not the title and not the whole card
+  const ctaOnly = !!cta && reveal;
+  const titleLinked = linked && !cta;
   if (titleLinked) config.titleHidden = false;
   if (cta) {
     decorateButton(cta, { view: 'button', type: ctaType });
   }
-  if (cta && reveal) {
-    // the title link covers the card: the call to action is out of the tab order and hidden from
-    // screen readers (the title link names the card), its overlay off (styles/card-list.css)
-    cta.classList.add('list-card-cta-visual');
-    cta.setAttribute('aria-hidden', 'true');
-    cta.tabIndex = -1;
-    cta.removeAttribute('aria-label');
-  }
+  if (ctaOnly) cta.classList.add('list-card-cta-only');
   // a card without a title (e.g. an image and a description) has no heading
   const title = card.title ? element(level, 'list-card-title') : null;
   if (title && titleLinked) title.append(cardLink(card, card.title, t));
