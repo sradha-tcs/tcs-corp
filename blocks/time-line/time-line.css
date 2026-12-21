@@ -43,9 +43,15 @@
   /* a card's width: mobile (the next one peeks in); tablet and desktop below */
   --time-line-card: 17.5rem;
 
-  /* the image's least height, a share of the card's width (design: 312px of 317px) */
-  --time-line-image-ratio: 0.985;
-  --time-line-image-min: calc(var(--time-line-card) * var(--time-line-image-ratio));
+  /*
+   * a card's height, a share of its width: every card is this tall whatever its text (524px for
+   * the 317px desktop card); the image fills what the text leaves and can shrink to nothing
+   */
+  --time-line-card-ratio: 1.653;
+  --time-line-card-height: calc(var(--time-line-card) * var(--time-line-card-ratio));
+
+  /* the description's lines when its card is full, set by time-line.js (cut with an ellipsis) */
+  --time-line-description-lines: 1;
 
   /* the closing panel after the last milestone (Show closing panel) */
   --time-line-closing-width: 14rem; /* design: 225px */
@@ -196,10 +202,10 @@
   outline-offset: var(--time-line-focus-inset);
 }
 
-/* the cards stretch to the tallest one: every card is as high as the others */
+/* the cards, all of the same height */
 .time-line .time-line-list {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   gap: var(--space-300);
   width: max-content;
   margin: var(--space-0);
@@ -213,7 +219,9 @@
   flex: none;
   flex-basis: var(--time-line-card);
   flex-direction: column;
+  overflow: hidden;
   width: var(--time-line-card);
+  height: var(--time-line-card-height);
   scroll-snap-align: start;
 }
 
@@ -236,14 +244,14 @@
 }
 
 /*
- * the image fills what the text leaves of the card: less text, a taller image; the card with the
- * most text has the least image height (--time-line-image-min)
+ * the image fills what the text leaves of the card: less text, a taller image, more text, a
+ * smaller one (down to none); the card's height never changes
  */
 .time-line .time-line-media {
   position: relative;
   flex: auto;
   overflow: hidden;
-  min-height: var(--time-line-image-min);
+  min-height: var(--space-0);
   border-radius: var(--radius-m);
   background-color: var(--time-line-image-bg);
 }
@@ -264,9 +272,13 @@
   object-fit: cover;
 }
 
+/* the text: its own height, but never more than the card (then cut, see is-clamped) */
 .time-line .time-line-text {
   display: flex;
+  flex: initial;
   flex-direction: column;
+  overflow: hidden;
+  min-height: var(--space-0);
   gap: var(--space-200);
   padding: var(--space-400) var(--space-200) var(--space-0);
 }
@@ -311,6 +323,21 @@
 
 .time-line .time-line-item-description > * {
   margin: var(--space-0);
+}
+
+/*
+ * text longer than its card: no image (not a sliver of one), and the description shows the
+ * lines that fit, then an ellipsis
+ */
+.time-line .time-line-item.is-clamped .time-line-media {
+  display: none;
+}
+
+.time-line .time-line-item.is-clamped .time-line-item-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--time-line-description-lines);
 }
 
 .time-line .time-line-item-description > * + * {

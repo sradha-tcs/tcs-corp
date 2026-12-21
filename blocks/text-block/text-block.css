@@ -42,7 +42,7 @@
 }
 
 .text-block.second-text-gray .second-text {
-  color: var(--slate-600);
+  color: var(--color-text-neutral-tertiary);
 }
 
 main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .text-block.second-text-gray:not(:is(.teaser, .block.columns-container).bg-grey *) .second-text {
@@ -129,6 +129,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
+/* Semibold text inside list items should render as Medium (500) */
+.text-block .text-block-content li strong,
+.text-block .text-block-content li b {
+  font-weight: var(--font-weight-medium);
+}
+
 /* Text size: the lead and small body tokens */
 .text-block.size-large .text-block-content {
   font-size: var(--body-font-size-l);
@@ -150,7 +156,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /* Maximum width and Columns: from 768px (full width and one column on smaller screens) */
-@media (width >= 768px) {
+@media (width >= 641px) {
   .text-block.width-75 .text-block-content {
     max-width: 75%;
   }
@@ -161,6 +167,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
   .text-block.width-50 .text-block-content {
     max-width: 50%;
+  }
+
+  .text-block.width-fixed-824 .text-block-content {
+    max-width: 51.5rem !important;
   }
 
   .text-block.align-center .text-block-content {
@@ -185,6 +195,27 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
+/*
+ * Maximum width Fixed Width: side padding 16px, 24px from 641px, 80px from 1024px, in every
+ * section (in a fixed-width section on top of the section's own gutter); the Additional tab
+ * padding classes still win (they are more specific)
+ */
+.text-block.width-fixed-824 {
+  padding-inline: var(--space-400);
+}
+
+@media (width >= 641px) {
+  .text-block.width-fixed-824 {
+    padding-inline: var(--space-600);
+  }
+}
+
+@media (width >= 1024px) {
+  .text-block.width-fixed-824 {
+    padding-inline: var(--space-2000);
+  }
+}
+
 /* Universal Editor: a Text Block without text yet */
 .text-block .text-block-empty {
   margin: 0;
@@ -198,9 +229,4 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
    :where() keeps the Additional tab padding classes winning */
 :where(main > .section:not(.fixed-width) > div) > .text-block {
   padding-inline: var(--page-gutter);
-}
-
-.text-block .text-block-content li strong,
-.text-block .text-block-content li b {
-  font-weight: var(--font-weight-medium);
 }

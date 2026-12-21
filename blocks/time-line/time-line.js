@@ -147,6 +147,49 @@ function buildHeader(props, years) {
 }
 
 /**
+ * Text longer than its card: the description of such a card shows the lines that fit, then an
+ * ellipsis (class is-clamped, --time-line-description-lines; time-line.css). The cards keep their
+ * height and the image shrinks first (down to none). Measured after layout, never while
+ * decorating: once per animation frame when the strip or a card's text changes size, all reads
+ * before all writes. The whole text stays in the page for assistive technology.
+ * @param {HTMLElement} viewport
+ * @param {HTMLOListElement} list
+ */
+function clampLongText(viewport, list) {
+  if (!('ResizeObserver' in window)) return;
+  let frame = 0;
+  const fit = () => {
+    frame = 0;
+    const items = [...list.querySelectorAll(':scope > .time-line-item')];
+    // writes: back to the whole description, to measure it
+    items.forEach((item) => item.classList.remove('is-clamped'));
+    // reads
+    const cuts = items.map((item) => {
+      const text = item.querySelector('.time-line-text');
+      const description = item.querySelector('.time-line-item-description');
+      if (!text || !description) return 0;
+      const over = text.scrollHeight - text.clientHeight;
+      if (over <= 0) return 0;
+      const line = parseFloat(getComputedStyle(description).lineHeight) || 1;
+      return Math.max(1, Math.floor((description.offsetHeight - over) / line));
+    });
+    // writes
+    items.forEach((item, i) => {
+      if (!cuts[i]) return;
+      item.style.setProperty('--time-line-description-lines', String(cuts[i]));
+      item.classList.add('is-clamped');
+    });
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(fit);
+  };
+  const observer = new ResizeObserver(schedule);
+  observer.observe(viewport);
+  list.querySelectorAll('.time-line-text').forEach((text) => observer.observe(text));
+  document.fonts?.ready.then(schedule);
+}
+
+/**
  * loads and decorates the block
  * @param {Element} block The block element
  */
@@ -200,4 +243,5 @@ export default async function decorate(block) {
   createScroller(viewport, {
     list, previous, next, indicator: line,
   });
+  clampLongText(viewport, list);
 }

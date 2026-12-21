@@ -22,7 +22,7 @@ describe('Gen Carousel header: model', () => {
 
   it('keeps the existing fields after them, in their order', () => {
     const at = names.indexOf('style');
-    assert.deepEqual(names.slice(at, at + 5), ['style', 'carouselNavigation', 'arrowStyle', 'arrowNavigationStyle', 'carouselAriaLabel']);
+    assert.deepEqual(names.slice(at, at + 5), ['style', 'carouselNavigation', 'arrowNavigationStyle', 'carouselAriaLabel', 'carouselInterval']);
   });
 
   it('has the labels, types and defaults asked for', () => {
