@@ -13,7 +13,7 @@
     9. Primary Canvas: the bottom dock, its navigation and menu levels
    10. Bar glass and tone (light / dark background)
    11. Page integration (header, sections, Universal Editor)
-   12. Devices (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px
+   12. Devices (the design system's width ranges): mobile below 600px, tablet 600px to 1199px, desktop from 1200px
    13. Reduced motion
 
    The Canvas keeps its own look on the design system stylesheet (KB-D-093): its text size, the
@@ -26,11 +26,11 @@
    ========================================================================== */
 
 .conversation-canvas {
-  /* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from
-     641px, 100px from 1024px; the Canvas's side padding and the search bars' screen margin */
+  /* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px below 600px, 64px from
+     600px, 100px from 1200px; the Canvas's side padding and the search bars' screen margin */
   --conversation-canvas-gutter: 0.875rem;
 
-  /* the Canvas's own text size (16px, 18px from 900px): it doesn't follow the global body text of
+  /* the Canvas's own text size (16px, 18px from 1200px): it doesn't follow the global body text of
      the design system stylesheet (14px, styles/styles.css) */
   --conversation-canvas-text-size: 1rem;
 
@@ -100,19 +100,19 @@
   --conversation-canvas-float-offset: calc(1.25rem + env(safe-area-inset-bottom, 0rem));
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   .conversation-canvas {
     --conversation-canvas-gutter: 4rem;
   }
 }
 
-@media (width >= 900px) {
+@media (width >= 1200px) {
   .conversation-canvas {
     --conversation-canvas-text-size: 1.125rem;
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .conversation-canvas {
     --conversation-canvas-gutter: 6.25rem;
 
@@ -1230,7 +1230,7 @@ html:has(.conversation-canvas-owner) {
 }
 
 /* desktop: on hover only (Search bar state Default; the Focused state glows on focus, below) */
-@media (width >= 1024px) and (hover: hover) {
+@media (width >= 1200px) and (hover: hover) {
   .conversation-canvas:not(.search-focus-glow) .conversation-canvas-search-form:hover::before,
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button):hover::before {
     opacity: var(--conversation-canvas-glow-opacity);
@@ -1240,7 +1240,7 @@ html:has(.conversation-canvas-owner) {
 }
 
 /* tablet and mobile: on click (the bar while it has focus) or tap (a pill, one cycle) */
-@media (width < 1024px) {
+@media (width < 1200px) {
   .conversation-canvas .conversation-canvas-search-form:focus-within::before,
   :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons .conversation-canvas-glow-tapped::before {
     opacity: var(--conversation-canvas-glow-opacity);
@@ -1813,15 +1813,15 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /* ==========================================================================
-   12. Devices (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px; the
+   12. Devices (the design system's width ranges): mobile below 600px, tablet 600px to 1199px, desktop from 1200px; the
        Figma sizes of the intro, the search bar and the quick actions
-       The ranges meet without a gap, as in styles/styles.css (`width <= 640px`, `width > 640px`,
-       `640px < width < 1024px`, `width >= 1024px`): a width between 640 and 641px (display scaling,
-       browser zoom, some tablets) gets the tablet rules, not neither
+       The ranges meet without a gap (`width < 600px`, `width >= 600px`, `600px <= width < 1200px`,
+       `width >= 1200px`): every width, also a fractional one (display scaling, browser zoom), gets
+       one device's rules
    ========================================================================== */
 
 /* mobile: the Figma frame (22.125rem, 399px; narrower on smaller phones) */
-@media (width <= 640px) {
+@media (width < 600px) {
   .conversation-canvas .conversation-canvas-content {
     width: 22.125rem;
     max-width: 100%;
@@ -1899,7 +1899,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 }
 
 /* tablet and desktop: the search row of the Figma frame (42.1875rem x 4.5rem) */
-@media (width > 640px) {
+@media (width >= 600px) {
   .conversation-canvas .conversation-canvas-search-slot {
     width: 42.1875rem;
     max-width: 100%;
@@ -1947,7 +1947,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 /* tablet: no menu toggle; the bar is as wide docked as floating (no shrinking); the bar itself as
    on desktop (tablet and desktop, above) */
-@media (640px < width < 1024px) {
+@media (600px <= width < 1200px) {
   .conversation-canvas .conversation-canvas-menu-toggle {
     display: none !important;
   }
@@ -1980,8 +1980,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* the Primary dock below 900px: its navigation scrolls sideways */
-@media (width < 900px) {
+/* the Primary dock below 1200px: its navigation scrolls sideways */
+@media (width < 1200px) {
   .conversation-canvas .conversation-canvas-dock {
     gap: 1rem;
     padding: var(--space-300) var(--space-300) var(--conversation-canvas-float-offset);
@@ -2001,8 +2001,8 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
   }
 }
 
-/* the Primary dock from 900px: its navigation wraps */
-@media (width >= 900px) {
+/* the Primary dock from 1200px: its navigation wraps */
+@media (width >= 1200px) {
   .conversation-canvas .conversation-canvas-dock {
     gap: 2.3125rem;
     padding: var(--space-2000) var(--space-600) var(--conversation-canvas-float-offset);
@@ -2030,7 +2030,7 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
 
 /* desktop: the bar a bit narrower while it floats, full width again while the visitor is in it
    (tablet and desktop share its docked size, above); the width eases with the hand-over */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .conversation-canvas .conversation-canvas-content {
     gap: 5rem;
   }

@@ -6,8 +6,8 @@
    1. Base: the footer, its page gutter and its layout
    2. The footer Canvas (on top of the Conversation Canvas stylesheet)
    3. The bottom bar
-   4. Devices (KB-D-077, as the Conversation Canvas): mobile up to 640px (Figma 399 x 800),
-      tablet 641px to 1023px (1024 x 800), desktop from 1024px (1440 x 1000)
+   4. Devices (the design system's width ranges, as the Conversation Canvas): mobile below 600px
+      (Figma 399 x 800), tablet 600px to 1199px (1024 x 800), desktop from 1200px (1440 x 1000)
    5. Footer flyout (Variation, block class flyout): the logos, a line, the bar with the country
       or region selector, the copyright and links, the social links
 
@@ -26,7 +26,7 @@ footer *::after {
 }
 
 footer {
-  /* the footer's own text size (16px, 18px from 900px): it doesn't follow the global body text of
+  /* the footer's own text size (16px, 18px from 1200px): it doesn't follow the global body text of
      the design system stylesheet (14px, styles/styles.css) */
   --footer-text-size: 1rem;
   --footer-text-color: var(--black-1000);
@@ -50,16 +50,26 @@ footer {
   overflow-x: clip;
 }
 
-@media (width >= 900px) {
-  footer {
-    --footer-text-size: 1.125rem;
+/* the side padding of the footer's content (and of its Canvas), the design system's LR Padding:
+   16px (Space/400) below 600px, 24px (Space/600) from 600px, 80px (Space/2000) from 1200px */
+footer > .footer {
+  --footer-gutter: var(--space-400);
+}
+
+@media (width >= 600px) {
+  footer > .footer {
+    --footer-gutter: var(--space-600);
   }
 }
 
-/* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from
-   641px, 100px from 1024px; the side padding of the footer's content (and of its Canvas) */
-footer > .footer {
-  --footer-gutter: 0.875rem;
+@media (width >= 1200px) {
+  footer {
+    --footer-text-size: 1.125rem;
+  }
+
+  footer > .footer {
+    --footer-gutter: var(--space-2000);
+  }
 }
 
 /* the content and the bottom bar, the bar pinned to the bottom */
@@ -180,7 +190,7 @@ footer .footer-bar {
 }
 
 /* the copyright and Privacy & Terms: the global Body small style (styles/styles.css: 14px, line
-   height 1.4, 1.6 from 641px); the link keeps the footer's text colour */
+   height 1.4, 1.6 from 641px: the global token); the link keeps the footer's text colour */
 footer .footer-copyright {
   flex: none;
   min-height: 1.25rem;
@@ -239,16 +249,16 @@ footer .footer .footer-social img {
 }
 
 /* ==========================================================================
-   4. Devices (KB-D-077): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px
-       The ranges meet without a gap, as in styles/styles.css (`width <= 640px`, `width > 640px`,
-       `640px < width < 1024px`, `width >= 1024px`): a width between 640 and 641px (display scaling,
-       browser zoom, some tablets) gets the tablet rules, not neither
+   4. Devices (the design system's width ranges): mobile below 600px, tablet 600px to 1199px, desktop from 1200px
+       The ranges meet without a gap (`width < 600px`, `width >= 600px`, `600px <= width < 1200px`,
+       `width >= 1200px`): every width, also a fractional one (display scaling, browser zoom), gets
+       one device's rules
    ========================================================================== */
 
 /* mobile (Figma 399 x 800), fluid on every phone: the Canvas content keeps its 22.125rem at most,
    centred; the bar spans the footer inside the page gutter, the copyright at the left and
    Privacy & Terms at the right, on a line of their own only where both don't fit */
-@media (width <= 640px) {
+@media (width < 600px) {
   footer {
     --footer-canvas-min-height: 56.875rem;
     --footer-glow-blue-x: 6%;
@@ -301,11 +311,7 @@ footer .footer .footer-social img {
 }
 
 /* tablet and desktop: the Canvas row and the bar of the Figma frames */
-@media (width > 640px) {
-  footer > .footer {
-    --footer-gutter: 4rem;
-  }
-
+@media (width >= 600px) {
   footer > .footer > div {
     gap: var(--space-2000);
   }
@@ -326,7 +332,7 @@ footer .footer .footer-social img {
 }
 
 /* tablet (Figma 1024 x 800): four quick actions on the first row, the fifth centred below */
-@media (640px < width < 1024px) {
+@media (600px <= width < 1200px) {
   footer {
     --footer-canvas-min-height: 50rem;
   }
@@ -360,9 +366,10 @@ footer .footer .footer-social img {
     line-height: 1.25rem;
   }
 
-  /* the bar: 61rem x 1.25rem; the copyright 14.625rem, Privacy & Terms 6.75rem wide */
+  /* the bar: the footer's width inside its gutter (61rem at the Figma frame's 1024px) x 1.25rem;
+     the copyright 14.625rem, Privacy & Terms 6.75rem wide */
   footer .footer-bar {
-    width: 61rem;
+    width: 100%;
     height: 1.25rem;
   }
 
@@ -381,13 +388,9 @@ footer .footer .footer-social img {
 }
 
 /* desktop (Figma 1440 x 1000) */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   footer {
     --footer-canvas-min-height: 62.5rem;
-  }
-
-  footer > .footer {
-    --footer-gutter: 6.25rem;
   }
 
   footer > .footer > div {
@@ -615,7 +618,7 @@ footer .footer.flyout .footer-locale-list a[aria-current] {
 
 /* tablet and desktop: one row, the copyright and links centred in the space between the
    selector and the social links (wrapping there on tablet) */
-@media (width > 640px) {
+@media (width >= 600px) {
   footer .footer.flyout .footer-bar {
     grid-template-areas: 'locale legal social';
     grid-template-columns: auto minmax(0, 1fr) auto;

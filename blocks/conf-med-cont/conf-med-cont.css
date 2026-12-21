@@ -2,10 +2,11 @@
    (Figma TCS Design System V2 "Media contacts": desktop 7813:16681, tablet 7813:16724, mobile
    7813:16761; markup of decorators/contact-list-decorator.js). */
 
-/* the design's sizes per device (mobile; tablet from 641px and desktop from 1024px below) */
+/* the design's sizes per device (the design system's width ranges: mobile below 600px; tablet
+   600 to 1199px and desktop from 1200px below) */
 .conf-med-cont {
   --conf-med-cont-padding-block: var(--space-2000);
-  --conf-med-cont-padding-inline: var(--space-600);
+  --conf-med-cont-padding-inline: var(--space-400);
   --conf-med-cont-title-size: 1.75rem;
   --conf-med-cont-title-line-height: 2.4375rem;
   --conf-med-cont-region-size: 1.5rem;
@@ -14,7 +15,8 @@
 
 /*
  * the design's 80px above and below the block; in a full-width section (no section gutter,
- * styles/styles.css) its 24 / 60 / 80px at the sides. :where() keeps the Additional tab's
+ * styles/styles.css) the design system's LR Padding at the sides: 16px (Space/400) below 600px,
+ * 24px (Space/600) from 600px, 80px (Space/2000) from 1200px. :where() keeps the Additional tab's
  * Padding classes in front
  */
 :where(main > .section > div) > .conf-med-cont {
@@ -23,6 +25,11 @@
 
 :where(main > .section:not(.fixed-width) > div) > .conf-med-cont {
   padding-inline: var(--conf-med-cont-padding-inline);
+}
+
+/* in a fixed-width section the section's gutter is the same LR Padding (16 / 24 / 80px) */
+main > .section.fixed-width.conf-med-cont-container {
+  --section-padding-inline: var(--space-400);
 }
 
 /* the title (Medium, letter spacing -2.5%), 40px above the regions */
@@ -57,7 +64,7 @@
 
 /*
  * the regions: one column on mobile, in pairs (24px within a pair, 40px between pairs, as the
- * design's rows); two columns from 641px (24px apart, rows 40px apart), filled column by column
+ * design's rows); two columns from 600px (24px apart, rows 40px apart), filled column by column
  * (conf-med-cont.js)
  */
 .conf-med-cont .contact-list {
@@ -141,11 +148,16 @@
   color: var(--color-text-secondary);
 }
 
-@media (width > 640px) {
+/* tablet (600 to 1199px) and desktop */
+@media (width >= 600px) {
   .conf-med-cont {
-    --conf-med-cont-padding-inline: 3.75rem;
+    --conf-med-cont-padding-inline: var(--space-600);
     --conf-med-cont-title-size: 2rem;
     --conf-med-cont-title-line-height: 2.8125rem;
+  }
+
+  main > .section.fixed-width.conf-med-cont-container {
+    --section-padding-inline: var(--space-600);
   }
 
   .conf-med-cont .contact-list {
@@ -165,12 +177,17 @@
   }
 }
 
-@media (width >= 1024px) {
+/* desktop (from 1200px) */
+@media (width >= 1200px) {
   .conf-med-cont {
     --conf-med-cont-padding-inline: var(--space-2000);
     --conf-med-cont-title-size: 2.5rem;
     --conf-med-cont-title-line-height: 3.5rem;
     --conf-med-cont-region-size: 1.25rem;
     --conf-med-cont-region-line-height: 1.75rem;
+  }
+
+  main > .section.fixed-width.conf-med-cont-container {
+    --section-padding-inline: var(--space-2000);
   }
 }

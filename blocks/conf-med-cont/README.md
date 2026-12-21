@@ -206,13 +206,13 @@ None. Different pages show different contacts through different config rows.
 
 ## Responsive Behavior
 
-- The sizes follow the Figma frames of the TCS Design System V2 (desktop 7813:16681, tablet 7813:16724, mobile 7813:16761), set in `--conf-med-cont-*` custom properties per device (mobile up to 640px, tablet from 641px, desktop from 1024px).
+- The sizes follow the Figma frames of the TCS Design System V2 (desktop 7813:16681, tablet 7813:16724, mobile 7813:16761), set in `--conf-med-cont-*` custom properties per device (the design system's width ranges: mobile below 600px, tablet 600 to 1199px, desktop from 1200px).
 - Title (Medium, letter spacing -2.5%): 28px / 39px on mobile, 32px / 45px on tablet, 40px / 56px on desktop; 40px above the regions at every width. The Big and Small title types keep their own sizes.
 - Region names (Light, brand blue `--color-text-brand`, letter spacing -1%): 24px / 34px on mobile and tablet, 20px / 28px on desktop; 24px above their contact lines.
 - Contact lines (name, description, email, phone): Regular 16px / 26px, letter spacing -0.08px, at every width; long addresses wrap anywhere.
-- The block has 80px above and below it; in a full-width section 24 / 60 / 80px at the sides (mobile / tablet / desktop), in a fixed-width section the section's gutter. The Additional tab's Padding classes replace these values.
+- The block has 80px above and below it and the design system's LR Padding at the sides: 16px below 600px, 24px from 600px, 80px from 1200px: the block's own padding in a full-width section, the section's gutter (`--section-padding-inline` of `.section.fixed-width.conf-med-cont-container`) in a fixed-width one. The Additional tab's Padding classes replace these values.
 - Mobile: one column, the regions in pairs as the design's rows: 24px within a pair, 40px between pairs.
-- From 641px: two columns 24px apart, rows 40px apart, filled **column by column**: the regions read top to bottom down the first column, then the second (the first column holds half the regions, rounded up: 3 of 5, 5 of 10; `--conf-med-cont-rows`, set by `conf-med-cont.js`), so the `order_contacts` order runs down each column.
+- From 600px: two columns 24px apart, rows 40px apart, filled **column by column**: the regions read top to bottom down the first column, then the second (the first column holds half the regions, rounded up: 3 of 5, 5 of 10; `--conf-med-cont-rows`, set by `conf-med-cont.js`), so the `order_contacts` order runs down each column.
 
 ## For Developers
 
@@ -349,3 +349,5 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 1 December 2026 | Design system alignment (KB-D-087): the page gutter in full-width sections, the header-to-content gap below the title, the item gap between the columns, underline and focus offset tokens |
 | 8 December 2026 | Typography on the global styles: the title's own line height removed (the global heading's: 1.2 for the h2, 40px / 48px at 1440px; it was 1.4); the region names in the H5 style (`--heading-5-*`: semibold, 1.35; they were light, 1.4); the contact details (name, description, email, phone) in the Body style (`--body-*`: 14px, 1.4; they were 16px / 26px); branch Praneeth |
 | 21 December 2026 | Styles from the Figma frames of the TCS Design System V2 (7813:16681 / 16724 / 16761): title Medium 28 / 32 / 40px (line heights 39 / 45 / 56px, -2.5%), 40px below it; region names Light 24 / 24 / 20px (34 / 34 / 28px, -1%); contact lines Regular 16px / 26px (they were the 14px Body style); 80px above and below the block, 24 / 60 / 80px at the sides in full-width sections (it was the page gutter); two columns from 641px (it was 768px), 24px apart, rows 40px apart; mobile pairs 24px / 40px apart; branch Praneeth |
+| 21 December 2026 | Side padding from the design system's LR Padding: 16px below 600px, 24px from 600px, 80px from 1200px, also in fixed-width sections (the section's gutter there; it was the page gutter 14 / 64 / 100px; full-width sections 24 / 60 / 80px); branch Praneeth |
+| 21 December 2026 | Media queries on the design system's width ranges: mobile below 600px, tablet 600 to 1199px, desktop from 1200px (they were 640 / 1024px); branch Praneeth |

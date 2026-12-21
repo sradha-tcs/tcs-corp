@@ -30,7 +30,7 @@ let t = (key, fallback, values) => fillPlaceholder(fallback, values);
 
 // desktop (the site's breakpoints, KB-D-088): the glow (conversation-canvas.css) on hover from
 // this width, on click / tap below it
-const DESKTOP = '(min-width: 1024px)';
+const DESKTOP = '(min-width: 1200px)';
 const GLOW_TAPPED = 'conversation-canvas-glow-tapped';
 
 const FIELDS = [
