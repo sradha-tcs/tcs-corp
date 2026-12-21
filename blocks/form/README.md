@@ -98,7 +98,7 @@ Purpose: the site's form design, Figma Form 4880-113 (desktop 1440px; tablet 119
 
 | Part | Desktop (Figma) | Tablet / mobile |
 | ---- | --------------- | --------------- |
-| Block | White, the blue (`#4673DB`) and yellow (`#E8B931`) glows at 30% blurred at the bottom; the title 193px below the top, 171px below Send | Title 190 / 162px below the top; 185 / 87px below Send; sides 40 / 20px |
+| Block | White, the blue (`#1853A0`, Figma bg › blue) and yellow (`#E8B931`) glows at 30% blurred at the bottom; the title 193px below the top, 171px below Send | Title 190 / 162px below the top; 185 / 87px below Send; sides 40 / 20px |
 | Back (form property Back button) | 106 x 50px blue pill (12px 24px, 16px arrow, 8px gap, 14px medium) at 80 / 37px | At 40 / 37px and 20 / 37px |
 | Title / description (Form Title / Heading, Form Description) | 846px centred; 40 / 56px semibold, -0.025em, upper case; 12px; 20 / 28px medium `#5A5A5A`; 40px to the first field | 32 / 45px and 28 / 39px; 16 / 22px and 14 / 20px; 24px |
 | Field (Form Fill) | 88px high, 12px inside: the label in the field (Body 3, 14 / 22px, 0.01em, `#0C0C0D`, `*` when required) 12px below its top, the 1px `#B2B2B2` line 12px below it, a 12px row (10 / 12px, 0.4px) for the counter or the error; half width 413px, full 846px; rows 12px apart, columns 20px | Rows 24px apart; one column below 768px |
@@ -283,3 +283,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `feature/html-to-eds-forms` | Universal Editor: an updated form keeps its TCS header, labels in fields and counters, and the forms of a section or main rendered again are annotated again (their fields stay in the content tree without a refresh); Score (with unit) component: number and unit (CGPA 0 to 10, Percentage 0 to 100), sent as `{Name}Unit`, in Saved Entries cards as `9.2 CGPA` / `93.1%` | User request | 15 December 2026 |
 | Branch `feature/html-to-eds-forms` | Show only if dropdown value equals (`dependsOn`) on every field (Basic tab): shown only for the chosen dropdown / radio value, hidden fields neither required nor sent, chains resolved (`tcs-conditions.js`); draft: Partnerships "Please specify your sector" for Sector Other | User request | 21 December 2026 |
 | Branch `feature/html-to-eds-forms` | Universal Editor: the form's fields stay in the content tree after every update (self-healing annotations, a failed update renders the form again from its model instead of leaving it unannotated) | User request | 21 December 2026 |
+| Branch `feature/html-to-eds-forms` | TCS theme: the blue glow behind the form in the design's blue `#1853A0` (Figma Form 4880-115 bg, was the lighter `#4673DB`) | User request, Figma Form 4880-115 | 21 December 2026 |

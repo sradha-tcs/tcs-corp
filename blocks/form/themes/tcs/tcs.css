@@ -73,7 +73,7 @@
   left: 0;
   width: 45rem;
   height: 32.125rem;
-  background: #4673db; /* Figma blue (no design token) */
+  background: #1853a0; /* Figma bg › blue: Legacy Background Brand Default (no site token) */
 }
 
 .form.theme-tcs::after {
