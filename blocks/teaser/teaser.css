@@ -31,6 +31,19 @@
     padding-inline: max(0rem, calc(var(--page-gutter) - var(--section-padding-inline, 0rem)));
   }
 
+  /*
+   * Image ratio Landscape (1280 × 875), the design's content section ("Cardiovascular care
+   * pathway"): above and below D2 --spacing-medium (24 / 40 / 40px) and, at the sides, the global
+   * inline padding of full-width content (--page-inline-padding, D2 --padding-lr: 16 / 24 / 80px)
+   * instead of the page gutter, so the
+   * image is 1280 × 875.1 at 1440px (720 × 492.24 at 768px); the title and text line up with it.
+   * Low specificity: the Padding fields still win; Background image and Card keep their own
+   */
+  :where(main > .section > div) > .teaser.ratio-1280-875:not(.background, .card) {
+    padding-block: var(--spacing-medium);
+    padding-inline: max(0rem, calc(var(--page-inline-padding) - var(--section-padding-inline, 0rem)));
+  }
+
   /* BG Color: only the background colour (the space around the content: the Padding fields) */
   .teaser.bg-grey {
     background-color: var(--color-bg-secondary);
@@ -473,11 +486,16 @@
   /*
    * Image position Middle: title, Description, the image, then the links and the Short
    * Description, stacked on every screen (Figma "Cardiovascular care pathway" with "Text Section
-   * - Single Left Column 70%"): 12px below the title, the body gap (24 / 32 / 40px) around the
-   * image, the Short Description at most 1008px wide
+   * - Single Left Column 70%"), on the D2 spacing tokens: 12px below the title (--spacing-xsmall),
+   * --spacing-medium (24 / 40 / 40px) between the body's parts, around the image, the Short
+   * Description at most 1008px wide
    */
+  .teaser.image-middle {
+    --teaser-body-gap: var(--spacing-medium);
+  }
+
   .teaser.image-middle .teaser-content {
-    gap: var(--space-300);
+    gap: var(--spacing-xsmall);
   }
 
   .teaser.image-middle .teaser-short-description {
@@ -1153,6 +1171,14 @@
   .teaser {
     --teaser-gap: var(--space-2000);
     --teaser-body-gap: var(--space-1000);
+  }
+
+  /*
+   * Landscape (1280 × 875) in a full-width section above 1728px: the content keeps filling a
+   * centred 1728px page (--page-max-width) with the 80px sides, as the page gutter does
+   */
+  :where(main > .section:not(.fixed-width) > div) > .teaser.ratio-1280-875:not(.background, .card) {
+    padding-inline: max(var(--page-inline-padding), calc((100vw - var(--page-max-width)) / 2 + var(--page-inline-padding)));
   }
 
   .teaser.spacing-header {

@@ -197,6 +197,8 @@ Also: links in running text (`p a:not(.button)`) are underlined on the dark colo
 
 The `--spacing-xs` … `--spacing-xl` aliases and `--space-6000` were unused and removed (KB-D-088); use the `--space-*` steps or the page tokens.
 
+The D2 spacing tokens (KB-D-115, on the site's 641 / 1024px breakpoints) name steps of that scale: `--spacing-xlarge` 80 / 160 / 200px, `--spacing-large` 40 / 80 / 80px, `--spacing-medium` 24 / 40 / 40px, `--spacing-small` 16 / 16 / 24px, `--spacing-xsmall` 12px (mobile / tablet / desktop). D2's `--padding-lr` is `--page-inline-padding` (16 / 24 / 80px), its `--padding-tb` `--page-block-padding` (40 / 80 / 120px).
+
 The Additional tab's Padding / Margin fields (`classes_padding*` / `classes_margin*`) offer Default and `0`, `100` … `3000` as classes `pl-*`, `pr-*`, `pt-*`, `pb-*`, `ml-*`, `mr-*`, `mt-*`, `mb-*`, each mapped to the `--space-*` token of the same number (for example `pt-400` = `var(--space-400)`). The handover recommends leaving them on Default (handover Part 5, 5.6).
 
 ## Layout and grid
