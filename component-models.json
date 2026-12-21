@@ -14311,32 +14311,10 @@
       {
         "component": "select",
         "valueType": "string",
-        "name": "headerOverlay",
-        "label": "Header over the first block",
-        "value": "",
-        "description": "At every width: whether the logo bar lies transparent over the page's first block. Auto: detects dark/light background.",
-        "options": [
-          {
-            "name": "Auto (based on first block)",
-            "value": ""
-          },
-          {
-            "name": "Always (over the first block)",
-            "value": "always"
-          },
-          {
-            "name": "Never (the page starts below the header)",
-            "value": "never"
-          }
-        ]
-      },
-      {
-        "component": "select",
-        "valueType": "string",
         "name": "headerBackground",
         "label": "Header background",
         "value": "",
-        "description": "At every width. Default: transparent over the first block, white once scrolled. Dark, White and Colour gradient stay the same at the top and while scrolling.",
+        "description": "At every width. Default: transparent over the first block, white once scrolled. Dark, White and Colour gradient: a solid bar, the page starts below it.",
         "options": [
           {
             "name": "Default (transparent over the first block)",
@@ -14519,22 +14497,26 @@
       {
         "component": "select",
         "valueType": "string",
-        "name": "headerOverlay",
-        "label": "Header over the first block",
+        "name": "headerBackground",
+        "label": "Header background",
         "value": "",
-        "description": "At every width: whether the logo bar lies transparent over the page's first block. Auto: detects dark/light background.",
+        "description": "At every width. Default: transparent over the first block, white once scrolled. Dark, White and Colour gradient: a solid bar, the page starts below it.",
         "options": [
           {
-            "name": "Auto (based on first block)",
+            "name": "Default (transparent over the first block)",
             "value": ""
           },
           {
-            "name": "Always (over the first block)",
-            "value": "always"
+            "name": "Dark background",
+            "value": "dark"
           },
           {
-            "name": "Never (the page starts below the header)",
-            "value": "never"
+            "name": "White (static)",
+            "value": "white"
+          },
+          {
+            "name": "Colour gradient",
+            "value": "gradient"
           }
         ]
       },
