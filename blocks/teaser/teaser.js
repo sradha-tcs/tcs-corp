@@ -628,9 +628,8 @@ export default async function decorate(block) {
   const titleSize = toClassName(textOf(props.titletype));
   block.classList.remove(...TITLE_SIZES);
   if (TITLE_SIZES.includes(titleSize)) block.classList.add(titleSize);
-  // Theme Dark (classes_theme): light text only, no background of its own (KB-D-103); not on
-  // BG Color Grey, where light text wouldn't be readable
-  if (bgColor === 'grey') block.classList.remove('theme-dark');
+  // Theme (classes_theme) is no longer offered (KB-D-118): a Theme Dark saved before has no effect
+  block.classList.remove('theme-dark');
   // the image beside, above or below the text (Image & Text) or behind it (Background image, Card);
   // Image position Middle keeps it in the text (body above)
   const beside = media && layout !== 'no-image';

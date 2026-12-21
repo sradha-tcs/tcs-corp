@@ -349,14 +349,14 @@ The Style tab of the Teaser properties in Universal Editor, with the fields of t
 Annotations:
 A = Layout
 B = BG Color
-C = Theme
-D = Text alignment
-E = Vertical alignment
-F = Title color
-G = Description size
-H = Description Color
-I = Eyebrow Style
-J = Eyebrow Font size
+C = Text alignment
+D = Vertical alignment
+E = Title color
+F = Description size
+G = Description Color
+H = Eyebrow Style
+I = Eyebrow Font size
+J = Eyebrow Font weight
 ```
 
 ```text
@@ -679,7 +679,6 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Layout | `classes` | select | No | "" | Image & Text (""), Text split (title left, text right) (`no-image`), Background image (`background`), Card (`card`) | Image & Text: image and text side by side. Text split: title left, text, links and stats right. Background image: the image behind centered text. Card: a rounded card with the image behind its text. | no-image |
 | BG Color | `bgColor` | select | No | "" | Default (""), Grey (`grey`), Dark (`dark`), Dark green (`dark-green`), Navy (`navy`) | Only the background colour; set the space around the content with the Padding fields of the Additional tab. | grey |
-| Theme | `classes_theme` | select | No | "" | Light (""), Dark (`theme-dark`) | The text colours only; the background is BG Color. Light (default): the colours of the background, dark text on light ones. Dark: light text, links and buttons, for a Teaser on a dark background such as a dark section image; no effect with BG Color Grey. Delivered as a block class. | — |
 | Text alignment | `textAlignment` | select | No | "" | Layout default (""), Left (`text-left`), Center (`text-center`), Right (`text-right`), Justify (`text-justify`) | Controls content alignment. Left, Center, Right and Justify use the same content width. Justify applies to paragraph content while headings and buttons remain normally spaced. | text-left |
 | Vertical alignment | `verticalAlignment` | select | No | "" | Layout default (""), Top (`valign-top`), Center (`valign-middle`), Bottom (`valign-bottom`) | How the text and the image (or the two text columns) line up. Layout default: center, top for Text split. | valign-top |
 | Title color | `titleColor` | select | No | "" | Style default (""), Dark (`title-dark`), White (`title-white`), Light blue (`title-light-blue`), Royal blue (`title-royal-blue`), Soft Gray (`title-soft-gray`) | Overrides the layout's default title colour. Dark uses rgb(48 48 48). | — |
@@ -1090,7 +1089,7 @@ B = Pause / play button
 - **Purpose:** a coloured panel. **Configuration:** BG Color (`bg-grey`, `bg-dark`, `bg-dark-green`). It sets only the colour; use the Additional tab's Padding for space.
 - **Rendering:** Grey uses `--color-bg-secondary`. Dark (`--color-bg-neutral`), Dark green (`--color-bg-dark-green`) and Navy (`--color-bg-brand-hover`) switch the text to light (secondary text `--color-text-inverse-secondary`, the design's inverse secondary), the eyebrow, stat values, links and focus ring to brand 300 (the design's light blue), and secondary and text-link buttons to light (KB-D-087). Background image and Card do the same. In a dark Section or Columns Container, a Grey Teaser sets the text tokens back to dark (`styles/styles.css` theme contract).
 - **Accessibility:** primary buttons aren't adapted on the Teaser's own Dark / Dark green (see Known Limitations).
-- **Theme** (Style tab, `classes_theme`; KB-D-103): the text colours only, the background is BG Color's. Light (default, empty) follows the background; Dark (`theme-dark`) switches to the dark layouts' light text, links and buttons (white-fill buttons turn transparent with a light border on hover and focus), for a Teaser on a dark background such as a dark section image, without painting one (before KB-D-103 it painted `--color-bg-neutral`, the same as BG Color Dark). With BG Color Grey, `teaser.js` drops Theme Dark so the text stays readable.
+- **Theme** (Style tab, `classes_theme`) was removed (KB-D-118): the light text of the dark layouts comes only from BG Color Dark / Dark green / Navy, Background image and Card. A Theme Dark saved before has no effect (`teaser.js` removes `theme-dark`), so a Teaser set to it shows the default dark text.
 - **Description size** (one option for every width, KB-D-103): the site type scale with the style's size, line height and tracking: Display 2 (`description-4rem`, 43–64px), Heading 1 (`description-3rem`, 32–48px), Heading 2 (`description-2.5rem`, 28–40px), Heading 3 (`description-1.75rem`, 24–28px), Heading 5 (`description-1.25rem`, 18–20px), 16px (`text-normal`, `--heading-font-size-xs`, 14px up to 640px), Body large (`text-large`, 18px) and Body (`text-regular`, 14px). Values authored before keep working: 2.25rem and 2rem take Heading 2, 0.875rem (`description-0-875rem`) Body; the description weight is the type style's.
 
 ```text
@@ -1528,6 +1527,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Theme option removed (KB-D-118): the Style tab's Theme field (Light / Dark) and its `theme-dark` styles are gone; a Theme Dark saved before has no effect, so those Teasers show the default dark text; light text comes only from BG Color Dark / Dark green / Navy, Background image and Card | User request (feature/teaser) | 21 December 2026 |
 | — | Image ratio Fixed height (`ratio-fixed-height`): from 1024px a 540px high image filling its column's width (cropped to fit), the Default ratio below 1024px | User request (feature/teaser) | 9 December 2026 |
 | — | Eyebrow Font weight (Style tab, `eyebrowFontWeight`): Regular (default, 400) or Semibold (600, `eyebrow-weight-semibold`), at every width | User request (feature/teaser) | 9 December 2026 |
 | — | Text split with Link CTA Alignment Left (from 1024px): the links right below the title in its column (before above the title without an eyebrow, tags or date, or below the whole body) | User report (feature/teaser) | 9 December 2026 |

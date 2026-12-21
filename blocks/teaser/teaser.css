@@ -66,13 +66,11 @@
   }
 
   /*
-   * Theme Dark (classes_theme, KB-D-103) only switches the text colours below: the background is
-   * BG Color's (teaser.js drops Theme Dark with BG Color Grey).
-   * the dark layouts: light text (design --color-inverse-secondary for the secondary text), the
+   * The dark layouts: light text (design --color-inverse-secondary for the secondary text), the
    * light brand (design --palette-blue-light) for eyebrow, stats, links and the focus ring (the
    * brand text colour is too dark on dark, 2.3:1), as the dark sections' theme contract
    */
-  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) {
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) {
     --teaser-divider: var(--color-border-neutral-secondary);
     --teaser-title-color: var(--color-text-on-neutral);
     --teaser-text-color: var(--color-text-inverse-secondary);
@@ -655,7 +653,7 @@
     align-items: start;
   }
 
-  .teaser.no-image:is(.bg-dark, .bg-dark-green, .bg-navy, .theme-dark) {
+  .teaser.no-image:is(.bg-dark, .bg-dark-green, .bg-navy) {
     --teaser-text-color: var(--color-text-inverse-secondary);
   }
 
@@ -664,8 +662,7 @@
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card,
-    .theme-dark) a.button.tertiary:not(:hover, :focus-visible) {
+    .card) a.button.tertiary:not(:hover, :focus-visible) {
     color: var(--color-text-on-neutral);
   }
 
@@ -673,28 +670,25 @@
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card,
-    .theme-dark) a.button.tertiary:is(:hover, :focus-visible),
+    .card) a.button.tertiary:is(:hover, :focus-visible),
   .teaser:where(.bg-dark,
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card,
-    .theme-dark) .teaser-link-list-item:is(:hover, :focus-visible) {
+    .card) .teaser-link-list-item:is(:hover, :focus-visible) {
     color: var(--brand-300);
   }
 
   /*
-   * Secondary on the dark layouts (BG Color Dark, Dark green, Navy, Background image, Card, dark
-   * theme): the global dark theme of styles/styles.css (dark sections): dark grey fill #1e1e1e,
+   * Secondary on the dark layouts (BG Color Dark, Dark green, Navy, Background image, Card): the
+   * global dark theme of styles/styles.css (dark sections): dark grey fill #1e1e1e,
    * #767676 outline, white text; hover and focus #303030. An authored CTA background keeps its own
    */
   .teaser:where(.bg-dark,
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card,
-    .theme-dark) a.button.secondary:not(.button-bg-white,
+    .card) a.button.secondary:not(.button-bg-white,
     .button-bg-blue,
     .button-bg-translucent) {
     border-color: var(--color-border-neutral-secondary);
@@ -706,8 +700,7 @@
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card,
-    .theme-dark) a.button.secondary:not(.button-bg-white,
+    .card) a.button.secondary:not(.button-bg-white,
     .button-bg-blue,
     .button-bg-translucent):is(:hover, :focus-visible) {
     border-color: var(--color-border-neutral-secondary);
@@ -722,7 +715,7 @@
     color: var(--slate-900);
   }
 
-  .teaser:where(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links .button.button-bg-white:is(:hover, :focus-visible),
+  .teaser:where(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) .teaser-links .button.button-bg-white:is(:hover, :focus-visible),
   main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .teaser:not(.bg-grey) .teaser-links .button.button-bg-white:is(:hover, :focus-visible) {
     border-color: var(--color-border-on-neutral);
     background-color: transparent;
@@ -1675,22 +1668,22 @@ main .section .teaser.block.mb-3000 {
    * its own border: #F3F3F3 on white is 1.1:1, so a Secondary button (no fill) would lose its
    * edge (WCAG 1.4.11). Hover and focus keep the button's.
    */
-  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible),
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible),
   main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .teaser:not(.bg-grey) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible) {
     border-color: var(--color-border-on-neutral);
   }
 
   /*
    * Outline (pill) CTAs on the Teaser's dark layouts (BG Color Dark / Dark green / Navy, Background
-   * image, Card, Theme Dark): white border and text, white with dark text on hover and focus, as
+   * image, Card): white border and text, white with dark text on hover and focus, as
    * the outline in the dark sections (styles/styles.css)
    */
-  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.outline {
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) .teaser-links a.button.outline {
     border-color: var(--white-1000);
     color: var(--white-1000);
   }
 
-  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.outline:is(:hover, :focus-visible) {
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) .teaser-links a.button.outline:is(:hover, :focus-visible) {
     border-color: var(--white-1000);
     background-color: var(--white-1000);
     color: var(--black-1000);

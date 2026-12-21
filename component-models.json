@@ -33406,24 +33406,6 @@
       {
         "component": "select",
         "valueType": "string",
-        "name": "classes_theme",
-        "label": "Theme",
-        "value": "",
-        "options": [
-          {
-            "name": "Light",
-            "value": ""
-          },
-          {
-            "name": "Dark",
-            "value": "theme-dark"
-          }
-        ],
-        "description": "The text colours only; the background is BG Color. Light (default): the colours of the background, dark text on light ones. Dark: light text, links and buttons, for a Teaser on a dark background such as a dark section image; no effect with BG Color Grey."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
         "name": "textAlignment",
         "label": "Text alignment",
         "value": "",
