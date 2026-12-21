@@ -16,6 +16,16 @@
     --teaser-body-gap: var(--space-600);
     --teaser-aligned-content-width: 37.5rem;
 
+    /* responsive Padding and Margin steps, mobile values (see Responsive Padding and Margin) */
+    --teaser-space-600: var(--spacing-small);
+    --teaser-space-800: var(--space-400);
+    --teaser-space-1000: var(--spacing-medium);
+    --teaser-space-1200: var(--space-600);
+    --teaser-space-1600: var(--space-800);
+    --teaser-space-2000: var(--page-inline-padding);
+    --teaser-space-2400: var(--space-1000);
+    --teaser-space-3000: var(--page-block-padding);
+
     display: grid;
     gap: var(--teaser-gap);
     align-items: center;
@@ -481,6 +491,15 @@
 
   .teaser .teaser-short-description > :last-child {
     margin-bottom: 0;
+  }
+
+  /*
+   * Text Block items (the Short Description, KB-D-117): real Text Blocks (blocks/text-block), in
+   * the Teaser's text colour; on the dark layouts their Gray Highlighted Text takes the Teaser's
+   * light secondary text colour (as the Text Block does in dark sections)
+   */
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-text-block .text-block.second-text-gray .second-text {
+    color: var(--teaser-text-color);
   }
 
   /*
@@ -1124,6 +1143,272 @@
     order: -1;
   }
 
+/*
+ * Responsive Padding and Margin (Additional tab, Teaser only, KB-D-116): the authored Space value
+ * is the desktop size; from Space 600 up it is smaller on tablet and mobile, on the D2 spacing
+ * tokens where they match (desktop / tablet / mobile): Space 600 24 / 16 / 16px (--spacing-small),
+ * 800 32 / 24 / 16px, 1000 40 / 40 / 24px (--spacing-medium), 1200 48 / 40 / 24px, 1600 64 / 48 /
+ * 32px, 2000 80 / 24 / 16px (--page-inline-padding, D2 --padding-lr), 2400 96 / 80 / 40px, 3000 120 / 80 / 40px
+ * (--page-block-padding). None and Space 100 to 500 stay fixed (styles.css). The selectors
+ * outrank the global block option classes (main .section :is(.block, ...).pl-*)
+ */
+
+main .section .teaser.block.pl-600 {
+  padding-left: var(--teaser-space-600);
+}
+
+main .section .teaser.block.pr-600 {
+  padding-right: var(--teaser-space-600);
+}
+
+main .section .teaser.block.pt-600 {
+  padding-top: var(--teaser-space-600);
+}
+
+main .section .teaser.block.pb-600 {
+  padding-bottom: var(--teaser-space-600);
+}
+
+main .section .teaser.block.ml-600 {
+  margin-left: var(--teaser-space-600);
+}
+
+main .section .teaser.block.mr-600 {
+  margin-right: var(--teaser-space-600);
+}
+
+main .section .teaser.block.mt-600 {
+  margin-top: var(--teaser-space-600);
+}
+
+main .section .teaser.block.mb-600 {
+  margin-bottom: var(--teaser-space-600);
+}
+
+main .section .teaser.block.pl-800 {
+  padding-left: var(--teaser-space-800);
+}
+
+main .section .teaser.block.pr-800 {
+  padding-right: var(--teaser-space-800);
+}
+
+main .section .teaser.block.pt-800 {
+  padding-top: var(--teaser-space-800);
+}
+
+main .section .teaser.block.pb-800 {
+  padding-bottom: var(--teaser-space-800);
+}
+
+main .section .teaser.block.ml-800 {
+  margin-left: var(--teaser-space-800);
+}
+
+main .section .teaser.block.mr-800 {
+  margin-right: var(--teaser-space-800);
+}
+
+main .section .teaser.block.mt-800 {
+  margin-top: var(--teaser-space-800);
+}
+
+main .section .teaser.block.mb-800 {
+  margin-bottom: var(--teaser-space-800);
+}
+
+main .section .teaser.block.pl-1000 {
+  padding-left: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.pr-1000 {
+  padding-right: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.pt-1000 {
+  padding-top: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.pb-1000 {
+  padding-bottom: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.ml-1000 {
+  margin-left: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.mr-1000 {
+  margin-right: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.mt-1000 {
+  margin-top: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.mb-1000 {
+  margin-bottom: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.pl-1200 {
+  padding-left: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.pr-1200 {
+  padding-right: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.pt-1200 {
+  padding-top: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.pb-1200 {
+  padding-bottom: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.ml-1200 {
+  margin-left: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.mr-1200 {
+  margin-right: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.mt-1200 {
+  margin-top: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.mb-1200 {
+  margin-bottom: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.pl-1600 {
+  padding-left: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.pr-1600 {
+  padding-right: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.pt-1600 {
+  padding-top: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.pb-1600 {
+  padding-bottom: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.ml-1600 {
+  margin-left: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.mr-1600 {
+  margin-right: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.mt-1600 {
+  margin-top: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.mb-1600 {
+  margin-bottom: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.pl-2000 {
+  padding-left: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.pr-2000 {
+  padding-right: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.pt-2000 {
+  padding-top: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.pb-2000 {
+  padding-bottom: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.ml-2000 {
+  margin-left: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.mr-2000 {
+  margin-right: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.mt-2000 {
+  margin-top: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.mb-2000 {
+  margin-bottom: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.pl-2400 {
+  padding-left: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.pr-2400 {
+  padding-right: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.pt-2400 {
+  padding-top: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.pb-2400 {
+  padding-bottom: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.ml-2400 {
+  margin-left: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.mr-2400 {
+  margin-right: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.mt-2400 {
+  margin-top: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.mb-2400 {
+  margin-bottom: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.pl-3000 {
+  padding-left: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.pr-3000 {
+  padding-right: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.pt-3000 {
+  padding-top: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.pb-3000 {
+  padding-bottom: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.ml-3000 {
+  margin-left: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.mr-3000 {
+  margin-right: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.mt-3000 {
+  margin-top: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.mb-3000 {
+  margin-bottom: var(--teaser-space-3000);
+}
+
 /* mobile: a fixed-width Teaser's text takes the full width */
 @media (width <= 640px) {
   .teaser.teaser-fixed-width .teaser-content {
@@ -1140,6 +1425,10 @@
   .teaser {
     --teaser-gap: var(--space-1000);
     --teaser-body-gap: var(--space-800);
+    --teaser-space-800: var(--space-600);
+    --teaser-space-1200: var(--space-1000);
+    --teaser-space-1600: var(--space-1200);
+    --teaser-space-2400: var(--space-2000);
   }
 
   .teaser.teaser-has-media:not(.image-top, .image-bottom, .image-middle) {
@@ -1171,6 +1460,10 @@
   .teaser {
     --teaser-gap: var(--space-2000);
     --teaser-body-gap: var(--space-1000);
+    --teaser-space-800: var(--space-800);
+    --teaser-space-1200: var(--space-1200);
+    --teaser-space-1600: var(--space-1600);
+    --teaser-space-2400: var(--space-2400);
   }
 
   /*

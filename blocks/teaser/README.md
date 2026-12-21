@@ -332,7 +332,7 @@ D = Title Type
 E = Hide Title
 F = Description
 G = Show Description
-H = Short Description
+H = Short Description (authored before Text Block items)
 I = View All Text
 J = View All Link
 ```
@@ -411,6 +411,38 @@ The Stat tab of the Stat properties in Universal Editor, with the fields of the 
 Annotations:
 A = Stats Title
 B = Stats Value
+```
+
+```text
+[Screenshot Placeholder]
+
+File name:
+teaser-text-block-dialog-content-desktop.png
+
+Purpose:
+The Content tab of the Text Block properties in Universal Editor, with the fields of the table "Content tab — Text Block" in Authorable Fields below.
+
+Annotations:
+A = Text
+B = Highlighted Text
+```
+
+```text
+[Screenshot Placeholder]
+
+File name:
+teaser-text-block-dialog-style-desktop.png
+
+Purpose:
+The Style tab of the Text Block properties in Universal Editor, with the fields of the table "Style tab — Text Block" in Authorable Fields below.
+
+Annotations:
+A = Enable Text Animation
+B = Highlighted Text Color
+C = Text size
+D = Alignment
+E = Maximum width
+F = Columns
 ```
 
 ```text
@@ -596,7 +628,7 @@ Minimum content: a Title, or any other content part. Recommended: Eyebrow, Title
 
 ### Teaser (`teaser`)
 
-Model `teaser`; template name "Teaser" (the block class AEM renders); key-value block (one row per property); children: `teaser-link`, `teaser-stat`.
+Model `teaser`; template name "Teaser" (the block class AEM renders); key-value block (one row per property); children: `teaser-link`, `teaser-stat`, `teaser-text-block`.
 
 Stored on a new component (definition template): `titleType` = `"h2"`, `titleTypeTablet` = `"h2"`, `titleTypeMobile` = `"h2"`, `imagePosition` = `"left"`, `showEyebrow` = `true`, `showDescription` = `true`, `dateFormat` = `"dd-mm-yyyy"`, `primaryCtaStyle` = `"primary"`, `secondaryCtaStyle` = `"secondary"`.
 
@@ -611,7 +643,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `titleTyp
 | Hide Title | `titleHidden` | boolean | No | `false` | on / off | The title stays available to screen readers. | true |
 | Description | `description` | richtext | No | "" | — | — | — |
 | Show Description | `showDescription` | boolean | No | `true` | on / off | — | false |
-| Short Description | `shortDescription` | richtext | No | "" | — | Shown after the links (with Image position Middle, below the image). Styled as a Text Block: headings (H2 to H6) and paragraphs in the site's styles. | — |
+| Short Description (authored before Text Block items) | `shortDescription` | richtext | No | "" | — | Kept for Teasers authored before: add a Text Block item instead (Add > Text Block), shown in the same place, after the links (with Image position Middle, below the image). | — |
 | View All Text | `viewAllText` | text | No | — | — | Delivered with `viewAll` (field collapse). | View all |
 | View All Link | `viewAll` | aem-content | No | — | — | — | /design-block-master/en/curated-design-pages/insights |
 | Show Date | `showDate` | boolean | No | `false` | on / off | — | true |
@@ -739,6 +771,28 @@ Model `teaser-stat`; template name "Stat" (the block class AEM renders).
 | Stats Title | `statLabel` | richtext | No | "" | — | — | — |
 | Stats Value | `statValue` | richtext | No | "" | — | A single line, e.g. 40%. | — |
 
+### Text Block (`teaser-text-block`)
+
+Model `teaser-text-block`; template name "Text Block" (the block class AEM renders); children: `richtext`.
+
+#### Content tab — Text Block
+
+| Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
+| ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Text | `text` | richtext | No | "" | — | — | — |
+| Highlighted Text | `textSecondary` | richtext | No | "" | — | Optional: continues the Text's last paragraph on the same line, in the Second Text Color (Style tab). | — |
+
+#### Style tab — Text Block
+
+| Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
+| ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Enable Text Animation | `textAnimation` | boolean | No | `false` | on / off | Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion). | — |
+| Highlighted Text Color | `secondTextColor` | select | No | `second-text-gray` | Default (`second-text-default`), Gray (`second-text-gray`) | Color applied only to the Second Text field. | — |
+| Text size | `textSize` | select | No | "" | Regular (""), Large (`size-large`), Small (`size-small`) | Large: the lead text size; Small: the small body size. | — |
+| Alignment | `textAlign` | select | No | "" | Left (""), Center (`align-center`), Right (`align-right`) | Alignment of the text. | — |
+| Maximum width | `textWidth` | select | No | "" | Full width (""), 75% (`width-75`), 66% (`width-66`), 50% (`width-50`), Fixed Width (`width-fixed-824`) | Limits the line length (from 641px; full width on smaller screens). Fixed Width: at most 824px. | — |
+| Columns | `textColumns` | select | No | "" | One column (""), Two columns (`columns-2`) | Flows the text into two columns from 641px. | — |
+
 ### Collage image (`teaser-collage-image`)
 
 Model `teaser-collage-image`; template name "Collage image" (the block class AEM renders).
@@ -763,7 +817,9 @@ What the tables don't show:
 - **Layout (`classes`):** `no-image` (Text split), `background`, `card`, or empty (Image & Text). The value is read from the row, else from a block class.
 - **Image collage (retired, KB-D-102):** the Layout option and the Collage image item (`teaser-collage-image`) are no longer offered; the item's definition and model stay so items authored before stay in the content. A Teaser authored with Layout `image-collage` renders as Image & Text (`teaser.js` removes the class, so the Image Collage block's styles never reach it). Its Collage image items aren't shown, on the page or in Universal Editor: a one-line guard (`oldCollageItem`) skips item rows whose last cell is an Image treatment (`black-white` / `normal`), which a stat's value never is, so they aren't read as Stats; stats with an image in their title are shown. Rebuild such sections with the [Image Collage](../image-collage/README.md) block.
 - **Title color:** Style default, Dark, White or Light blue (`title-light-blue`).
-- **Short Description:** styled as a [Text Block](../text-block/README.md) in every layout: its rich text takes the site's paragraph, heading (H2 to H6), list and link styles of `styles/styles.css` (paragraphs 14px, H2 40 / 36 / 28px), without the first and last margins, so authors can write a heading and paragraphs. Description size, Description Color and Justify apply to the Description only; the Short Description keeps the Teaser's text colour (light on the dark layouts) and text alignment.
+- **Padding and Margin (Additional tab), responsive (KB-D-116):** the authored Space value is the desktop size; Space 600 and up are smaller on tablet and mobile (desktop / tablet / mobile): 600 24 / 16 / 16px, 800 32 / 24 / 16px, 1000 40 / 40 / 24px, 1200 48 / 40 / 24px, 1600 64 / 48 / 32px, 2000 80 / 24 / 16px (`--page-inline-padding`), 2400 96 / 80 / 40px, 3000 120 / 80 / 40px, on the D2 spacing tokens where they match (`--teaser-space-*` in `teaser.css`). None and Space 100 to 500 stay the same on every screen. Other blocks keep fixed values.
+- **Text Block items (the Short Description, KB-D-117):** authors add the Short Description as a **Text Block** item (Add > Text Block, model `teaser-text-block`) with the Text Block's fields: Text, Highlighted Text, Enable Text Animation, Highlighted Text Color, Text size, Alignment, Maximum width and Columns (no Additional tab). Each item is rendered as a real [Text Block](../text-block/README.md) (`decorators/text-block-item-decorator.js`: its script and stylesheet) where the Short Description is: after the links, with Image position Middle below the image; several items show in order. The rich text field stays as **Short Description (authored before Text Block items)** and still renders, before the items. On the page a Text Block item row is told from Link (5 cells) and Stat (3 cells) rows by its 10 cells (8 without the tab cells, `utils/text-block-item.js`).
+- **Short Description (rich text, authored before):** styled as a [Text Block](../text-block/README.md) in every layout: its rich text takes the site's paragraph, heading (H2 to H6), list and link styles of `styles/styles.css` (paragraphs 14px, H2 40 / 36 / 28px), without the first and last margins, so authors can write a heading and paragraphs. Description size, Description Color and Justify apply to the Description only; the Short Description keeps the Teaser's text colour (light on the dark layouts) and text alignment.
 - **Image:** with Hide Image on or no image, there is no media. With Image type Lotto and a `.json` link, the block plays a Lottie animation with a pause / play button. Its accessible name is Image alt text, else the delivered link text (`animationLabel`); without either it is decorative. Behind the text (Background image, Card), the animation fills its box like a cover image. With Lotto but a picture, the picture is shown.
 - **Image position:** Left (default), Right, Top, Bottom or Middle, for Image & Text with media. It sets `image-right`, `image-top`, `image-bottom` or `image-middle` and `teaser-has-media`. A legacy `image-*` block class is read too. **Middle** puts the image inside the text, in the body right after the Description (then the stats, the links and the Short Description), stacked on every screen, on the D2 spacing tokens (KB-D-115): 12px (`--spacing-xsmall`) between the title and the Description, `--spacing-medium` around the image (24 / 40 / 40px on mobile / tablet / desktop), a 16:9 image by default and the Short Description at most 63rem (1008px) wide; Image position (mobile) doesn't apply to it. In a Gen Carousel Sticky Scroll the image keeps its ratio (the other positions fill the slide's height).
 - **Image position (mobile):** up to 640px (Image & Text) or 767px (Text split). Default keeps the image above (Left / Right) or in the text order (Text split).
@@ -1305,6 +1361,7 @@ blocks/teaser/
 | [`decorators/link-decorator.js`](../../decorators/link-decorator.js) | `setLinkTarget` (open in a new window), `announceNewTab` (tells screen reader users a link opens in a new tab: hidden text, or added to its aria-label) | `teaser.js`: { announceNewTab, setLinkTarget } |
 | [`decorators/stats-decorator.js`](../../decorators/stats-decorator.js) | `buildStats` (Stat items, and the Stats composite multifield authored before them, as a description list) | `teaser.js`: { buildStats } |
 | [`decorators/tag-decorator.js`](../../decorators/tag-decorator.js) | `buildTagList` | `teaser.js`: { buildTagList } |
+| [`decorators/text-block-item-decorator.js`](../../decorators/text-block-item-decorator.js) | `buildTextBlockItems` (Text Block items, a Text Block added with Add inside another block, rendered as real Text Blocks: a `.text-block` block per item with its Text / Second Text and its Style values as classes, decorat | `teaser.js`: { buildTextBlockItems } |
 | [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES` (primary, secondary, tertiary, outline), `BUTTON_LEADING_ICONS` (mail), `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `teaser.js`: { BUTTON_LEADING_ICONS } |
 | [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `teaser.js`: { KEY_VALUE_ITEM, itemRows } |
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `teaser.js`: { NEW_WINDOW, linkOf, readLinkItems, readLinkRows, } |
@@ -1312,6 +1369,7 @@ blocks/teaser/
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `teaser.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `teaser.js`: { isOn, isOnByDefault, optionOf as option, readProperties, textOf, } |
 | [`utils/tags.js`](../../utils/tags.js) | `readTagValues`, `parseTag`, `readTags` (tag IDs; ID-derived labels as the taxonomy fallback) | `teaser.js`: { readTagValues } |
+| [`utils/text-block-item.js`](../../utils/text-block-item.js) | `TEXT_BLOCK_ITEM_LAYOUT`, `TEXT_BLOCK_ITEM_FIELDS` (the cells AEM renders for a Text Block item), `isTextBlockItemRow` (such a row on the page: a cell per field, more than a Link or Stat item), `textBlockItemClasses` (it | `teaser.js`: { isTextBlockItemRow } |
 | [`utils/taxonomy.js`](../../utils/taxonomy.js) | `loadTaxonomy`, `resolveTags` (tag labels from the locale's taxonomy) | `teaser.js`: { resolveTags } |
 
 <!-- END GENERATED: files -->
@@ -1569,3 +1627,5 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Not recorded | Image position Middle (`image-middle`): the image between the Description and the Short Description, stacked on every screen (12px below the title, the body gap around the image, the Short Description at most 1008px); Image ratio Landscape (1280 × 875) (`ratio-1280-875`, 1280 / 875.1 at every width); the Short Description is styled as a Text Block in every layout (the site's paragraphs and headings; Description size, Description Color and Justify no longer apply to it) | User request (feature/teaser) | 21 December 2026 |
 | Not recorded | Image ratio Landscape (1280 × 875): the Teaser takes 40px above and below and the global `--page-inline-padding` at the sides (16 / 24 / 80px, before the page gutter 14 / 64 / 100px), so the image is 1280 × 875.1 at 1440px as in the design; the Padding fields still override it | User request (feature/teaser) | 21 December 2026 |
 | Not recorded | Image position Middle and Image ratio Landscape on the D2 spacing tokens (KB-D-115): title to Description `--spacing-xsmall` (12px), the body gap `--spacing-medium` (24 / 40 / 40px, before 24 / 32 / 40px), Landscape top and bottom `--spacing-medium` (before 40px at every width) | User request (feature/teaser) | 21 December 2026 |
+| Not recorded | Responsive Padding and Margin (KB-D-116): the Additional tab's Space 600 to 3000 are the desktop size and smaller on tablet and mobile (e.g. Space 1000 40 / 40 / 24px, Space 1600 64 / 48 / 32px; before the same on every screen) | User report (feature/teaser, block library Image options and colours) | 21 December 2026 |
+| Not recorded | Short Description as a Text Block item (KB-D-117): Add > Text Block in the Teaser, rendered as a real Text Block where the Short Description is; the rich text field relabelled Short Description (authored before Text Block items) | User request (feature/teaser) | 21 December 2026 |

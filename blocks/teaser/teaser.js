@@ -13,6 +13,7 @@ import { pictureOf } from '../../decorators/image-decorator.js';
 import { announceNewTab, setLinkTarget } from '../../decorators/link-decorator.js';
 import { buildStats } from '../../decorators/stats-decorator.js';
 import { buildTagList } from '../../decorators/tag-decorator.js';
+import { buildTextBlockItems } from '../../decorators/text-block-item-decorator.js';
 import { BUTTON_LEADING_ICONS } from '../../utils/buttons.js';
 import { KEY_VALUE_ITEM, itemRows } from '../../utils/cells.js';
 import {
@@ -24,6 +25,7 @@ import {
   isOn, isOnByDefault, optionOf as option, readProperties, textOf,
 } from '../../utils/properties.js';
 import { readTagValues } from '../../utils/tags.js';
+import { isTextBlockItemRow } from '../../utils/text-block-item.js';
 import { resolveTags } from '../../utils/taxonomy.js';
 
 // the new-tab hint of the links (placeholder opensInNewTab), set per decoration
@@ -509,9 +511,14 @@ export default async function decorate(block) {
   // layout ends with its Image treatment (black-white / normal), never a stat's value
   const hasLink = (row) => !!row.firstElementChild?.querySelector('a[href]');
   const oldCollageItem = (row) => ['black-white', 'normal'].includes(textOf(row.lastElementChild));
-  const linkRows = itemRows(block, ['teaser-link'], (row) => KEY_VALUE_ITEM(row) && hasLink(row));
+  // Text Block items (the Short Description, KB-D-117): a cell per Text Block field, more than a
+  // Link (5) or a Stat (3) item ever has
+  const textBlockRows = itemRows(block, ['teaser-text-block'], (row) => KEY_VALUE_ITEM(row)
+    && isTextBlockItemRow(row));
+  const linkRows = itemRows(block, ['teaser-link'], (row) => KEY_VALUE_ITEM(row) && hasLink(row)
+    && !isTextBlockItemRow(row));
   const statRows = itemRows(block, ['teaser-stat'], (row) => KEY_VALUE_ITEM(row) && !hasLink(row)
-    && !oldCollageItem(row));
+    && !oldCollageItem(row) && !isTextBlockItemRow(row));
   const [t, hint] = await Promise.all([
     getPlaceholders(),
     editorItemHint([...linkRows, ...statRows]),
@@ -591,9 +598,12 @@ export default async function decorate(block) {
   const linksLeft = textOf(props.linkctaalignment).toLowerCase() === 'left';
   const links = buildLinks(props, linkRows, hint);
   if (links && !linksLeft) body.append(links);
+  // Short Description: the rich text field authored before Text Block items, then the Text Block
+  // items (real Text Blocks, decorators/text-block-item-decorator.js)
   if (textOf(props.shortdescription)) {
     body.append(fromCell(props.shortdescription, 'div', 'teaser-short-description'));
   }
+  body.append(...await buildTextBlockItems(textBlockRows, 'teaser-short-description teaser-text-block'));
 
   const content = document.createElement('div');
   content.className = 'teaser-content';

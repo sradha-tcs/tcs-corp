@@ -1295,6 +1295,22 @@
           }
         },
         {
+          "title": "Text Block",
+          "id": "teaser-text-block",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Text Block",
+                  "model": "teaser-text-block",
+                  "filter": "richtext"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Collage image",
           "id": "teaser-collage-image",
           "plugins": {
