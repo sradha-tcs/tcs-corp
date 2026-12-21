@@ -122,6 +122,9 @@ footer .footer-canvas {
 }
 
 footer .footer-canvas .conversation-canvas {
+  /* the room for the tablet title (conversation-canvas.css): between the footer's gutters */
+  --conversation-canvas-title-room: calc(100vw - 2 * var(--footer-gutter));
+
   display: flex;
   flex: 1;
   flex-direction: column;

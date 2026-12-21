@@ -106,14 +106,24 @@
   }
 }
 
-@media (width >= 1200px) {
+/*
+ * the title on tablet (600 to 1199px): the design's tablet Display 1 (80px) across the whole range
+ * (the global token is 52px up to 640px and 96px from 1024px, on the site's other breakpoints),
+ * smaller only where a line of the two-line title ("future together", 7.1 times the size wide)
+ * wouldn't fit the room between the gutters (--conversation-canvas-title-room; the footer's
+ * gutter in the footer, footer.css)
+ */
+@media (600px <= width < 1200px) {
   .conversation-canvas {
-    --conversation-canvas-text-size: 1.125rem;
+    --conversation-canvas-title-room: calc(100vw - 2 * var(--conversation-canvas-gutter));
+    --display-1-size: min(5rem, calc(var(--conversation-canvas-title-room) / 7.4));
+    --display-1-spacing: calc(var(--display-letter-spacing-1) * var(--display-1-size));
   }
 }
 
 @media (width >= 1200px) {
   .conversation-canvas {
+    --conversation-canvas-text-size: 1.125rem;
     --conversation-canvas-gutter: 6.25rem;
 
     padding: var(--space-3000) var(--conversation-canvas-gutter) var(--space-2000);
@@ -1964,19 +1974,26 @@ main > .section:not(.fixed-width) .conversation-canvas:not(.primary) {
     margin: 0 auto;
   }
 
-  /* the fifth quick action on a line of its own, centred */
   .conversation-canvas .conversation-canvas-buttons {
     max-width: 61rem;
     min-height: 6.5rem;
   }
 
+  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button) {
+    font-size: 0.875rem;
+  }
+}
+
+/*
+ * the fifth quick action on a line of its own, centred (the design's four, then one), where four
+ * fit on the first line: from 768px (also where all five would fit on one). On narrower tablets
+ * the pills wrap by themselves (three and two), so no line is left with a single pill in the
+ * middle
+ */
+@media (768px <= width < 1200px) {
   .conversation-canvas .conversation-canvas-buttons > li:nth-child(5) {
     flex-basis: 100%;
     justify-content: center;
-  }
-
-  :is(main .conversation-canvas:not(.action-buttons), .conversation-canvas.action-pills) .conversation-canvas-buttons :is(.button, .link-button) {
-    font-size: 0.875rem;
   }
 }
 
