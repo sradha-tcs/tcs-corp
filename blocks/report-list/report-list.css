@@ -6,7 +6,8 @@
  * (--page-block-padding) and, in a full-width section, the page gutter.
  * Figma colours mapped to the semantic tokens: #0c0c0c / #242424 text -> --color-text-default,
  * #525252 -> --color-text-secondary, #626262 dividers -> --color-border-neutral-secondary,
- * #1853a0 selected tab -> --color-border-brand-secondary.
+ * #1853a0 selected tab -> --color-text-brand (#216ac3; light blue on the dark backgrounds, whose
+ * theme contract in styles/styles.css turns the text tokens light).
  */
 .report-list {
   /* Figma: 51px between the heading, the tabs and the list; 32px between the tabs */
@@ -88,7 +89,7 @@
 /* the selected year: bold, default text, brand underline */
 .report-list .report-list-tab[aria-selected='true'],
 .report-list .report-list-more-button.is-selected {
-  border-bottom-color: var(--color-border-brand-secondary);
+  border-bottom-color: var(--color-text-brand);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-default);
 }
@@ -109,8 +110,14 @@
   transform: rotate(180deg);
 }
 
-/* the menu of older years (not drawn in the Figma file: plain tokens of the design system) */
+/*
+ * the menu of older years (not drawn in the Figma file: plain tokens of the design system); a
+ * light surface everywhere, so on the dark backgrounds it keeps dark text (--color-text-neutral,
+ * which their theme contract leaves as is) and a focus ring that shows on white
+ */
 .report-list .report-list-more-menu {
+  --color-focus: var(--color-border-brand-secondary);
+
   position: absolute;
   z-index: 2;
   top: calc(100% + var(--space-100));
@@ -141,7 +148,7 @@
   font-weight: var(--font-weight-regular);
   line-height: 1.5;
   text-align: left;
-  color: var(--color-text-default);
+  color: var(--color-text-neutral);
   white-space: nowrap;
   cursor: pointer;
 }

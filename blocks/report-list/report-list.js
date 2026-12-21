@@ -4,7 +4,7 @@ import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-d
 import { buildHeading } from '../../decorators/heading-decorator.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { pushComponentEvent, pushComponents } from '../../utils/analytics.js';
-import { itemRows, KEY_VALUE_ITEM, matchCells } from '../../utils/cells.js';
+import { itemRows, matchCells } from '../../utils/cells.js';
 import { isAuthor, isEditing } from '../../utils/environment.js';
 import { availableId, uniqueId } from '../../utils/ids.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
@@ -25,15 +25,47 @@ import {
 
 const ITEM_MODEL = 'report-list-item';
 const ITEM_FIELDS = ['title', 'year', 'file'];
+// block properties (_report-list.json), in model order; Heading Type collapses into the Heading
+const FIELDS = ['title', 'visibleyears', 'yearorder'];
+
 const isLinkCell = (cell) => {
   const a = cell.querySelector('a[href]');
   return a ? textOf(cell) === textOf(a) : /^(\/|https?:\/\/)\S*$/i.test(textOf(cell));
 };
+const isNumberCell = (cell) => /^\d{1,3}$/.test(textOf(cell));
+const isYearOrderCell = (cell) => YEAR_ORDERS.includes(textOf(cell).toLowerCase());
 const ITEM_MATCHERS = {
   title: (cell) => !isLinkCell(cell),
   year: (cell) => !isLinkCell(cell),
   file: isLinkCell,
 };
+const PROPERTY_MATCHERS = {
+  title: (cell) => !isNumberCell(cell) && !isYearOrderCell(cell) && !isLinkCell(cell),
+  visibleyears: isNumberCell,
+  yearorder: isYearOrderCell,
+};
+
+/**
+ * A Report row: in Universal Editor by its model; on the page a row of three or more cells
+ * (title, year, file). Property rows have two cells (name | value) or, when AEM or the
+ * importer writes them without names, one cell per property in model order.
+ */
+const isItemRow = (row) => row.children.length > 2;
+
+/**
+ * Reads the block properties: key-value rows (name | value), else the single-cell rows matched
+ * to the fields in model order by their content (a field never set may be left out).
+ * @param {Element} block
+ * @returns {Object<string, Element>} the value cell of each property
+ */
+function readSettings(block) {
+  const keyed = readProperties(block);
+  if (FIELDS.some((field) => keyed[field])) return keyed;
+  const cells = [...block.children]
+    .filter((row) => !row.dataset.aueModel && row.children.length === 1)
+    .map((row) => row.firstElementChild);
+  return matchCells(cells, FIELDS, PROPERTY_MATCHERS);
+}
 
 // the year shown per Report List, so a Report List re-rendered after an edit keeps its year
 const shownYears = new Map();
@@ -57,7 +89,11 @@ function fileHrefOf(cell) {
  */
 function readReports(rows) {
   return rows.map((row) => {
-    const cells = matchCells([...row.children], ITEM_FIELDS, ITEM_MATCHERS);
+    const all = [...row.children];
+    // rows written by the importer may start with the component id
+    const withId = all.length > ITEM_FIELDS.length && textOf(all[0]) === ITEM_MODEL;
+    const own = withId ? all.slice(1) : all;
+    const cells = matchCells(own, ITEM_FIELDS, ITEM_MATCHERS);
     return {
       row,
       title: textOf(cells.title),
@@ -301,8 +337,8 @@ function buildYears(block, groups, visible, t) {
  * @param {Element} block The block element
  */
 export default async function decorate(block) {
-  const props = readProperties(block);
-  const rows = itemRows(block, [ITEM_MODEL], KEY_VALUE_ITEM);
+  const props = readSettings(block);
+  const rows = itemRows(block, [ITEM_MODEL], isItemRow);
   const [t, itemHint] = await Promise.all([getPlaceholders(), editorItemHint(rows)]);
   const reports = readReports(rows);
   const complete = reports.filter(({ title, href }) => title && href);
