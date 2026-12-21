@@ -32257,7 +32257,7 @@
         "valueType": "string",
         "name": "shortDescription",
         "label": "Short Description",
-        "description": "Shown after the links.",
+        "description": "Shown after the links (with Image position Middle, below the image). Styled as a Text Block: headings (H2 to H6) and paragraphs in the site's styles.",
         "value": ""
       },
       {
@@ -32491,9 +32491,13 @@
           {
             "name": "Bottom",
             "value": "bottom"
+          },
+          {
+            "name": "Middle",
+            "value": "middle"
           }
         ],
-        "description": "Image & Text: the image left or right of the text (from tablet; above it on mobile), or above or below the text on every screen."
+        "description": "Image & Text: the image left or right of the text (from tablet; above it on mobile), above or below the text on every screen, or Middle: between the Description and the Short Description on every screen."
       },
       {
         "component": "select",
@@ -32568,6 +32572,10 @@
           {
             "name": "Fixed height",
             "value": "ratio-fixed-height"
+          },
+          {
+            "name": "Landscape (1280 × 875)",
+            "value": "ratio-1280-875"
           }
         ],
         "condition": {
@@ -32599,7 +32607,7 @@
             }
           ]
         },
-        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio. Fixed height: on desktop the design's fixed image height, the width filling its column (the photo is cropped to fit); the Default ratio on tablet and mobile."
+        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio. Landscape (1280 × 875): the design's wide image, 1280 / 875.1 at every width. Fixed height: on desktop the design's fixed image height, the width filling its column (the photo is cropped to fit); the Default ratio on tablet and mobile."
       },
       {
         "component": "select",

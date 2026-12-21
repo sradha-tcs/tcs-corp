@@ -211,9 +211,14 @@
     object-fit: cover;
   }
 
-  /* above or below the text: a wide image */
-  .teaser:is(.image-top, .image-bottom) .teaser-media :is(img, .teaser-animation) {
+  /* above, below or in the middle of the text: a wide image */
+  .teaser:is(.image-top, .image-bottom, .image-middle) .teaser-media :is(img, .teaser-animation) {
     aspect-ratio: 16 / 9;
+  }
+
+  /* Landscape (1280 × 875): the design's wide image (1280 × 875.1, 720 × 492.24, 370 × 252.96) */
+  .teaser.ratio-1280-875 .teaser-media :is(img, .teaser-animation) {
+    aspect-ratio: 1280 / 875.1;
   }
 
   .teaser.ratio-8-9 .teaser-media :is(img, .teaser-animation) {
@@ -433,18 +438,50 @@
     flex: none;
   }
 
-  .teaser :is(.teaser-description, .teaser-short-description) {
+  .teaser .teaser-description {
     color: var(--teaser-text-color);
     font-size: var(--body-font-size-m);
     line-height: var(--body-line-height);
   }
 
-  .teaser :is(.teaser-description, .teaser-short-description)>* {
+  .teaser .teaser-description>* {
     margin: 0;
   }
 
-  .teaser :is(.teaser-description, .teaser-short-description)>*+* {
+  .teaser .teaser-description>*+* {
     margin-top: var(--space-600);
+  }
+
+  /*
+   * Short Description: styled as a Text Block (blocks/text-block), so authors can write headings
+   * (H2 to H6) and paragraphs: the site's paragraph, heading, list and link styles (styles.css),
+   * without the first and last margins. Description size and colour don't apply to it; the
+   * Teaser keeps only its text colour (light on the dark layouts) and its text alignment
+   */
+  .teaser .teaser-short-description {
+    color: var(--teaser-title-color);
+  }
+
+  .teaser .teaser-short-description > :first-child {
+    margin-top: 0;
+  }
+
+  .teaser .teaser-short-description > :last-child {
+    margin-bottom: 0;
+  }
+
+  /*
+   * Image position Middle: title, Description, the image, then the links and the Short
+   * Description, stacked on every screen (Figma "Cardiovascular care pathway" with "Text Section
+   * - Single Left Column 70%"): 12px below the title, the body gap (24 / 32 / 40px) around the
+   * image, the Short Description at most 1008px wide
+   */
+  .teaser.image-middle .teaser-content {
+    gap: var(--space-300);
+  }
+
+  .teaser.image-middle .teaser-short-description {
+    max-width: min(100%, 63rem);
   }
 
   /* stats: the title above a large brand value (Figma "Text Section - 2 Columns" with stats) */
@@ -745,7 +782,7 @@
     font-weight: var(--font-weight-regular);
   }
 
-  .teaser.no-image :is(.teaser-description, .teaser-short-description) {
+  .teaser.no-image .teaser-description {
     color: var(--teaser-text-color);
     font-size: var(--body-font-size-l);
     line-height: var(--body-line-height);
@@ -757,7 +794,7 @@
 
 
   /* an image in the text column (e.g. a chart) shows whole, without corners */
-  .teaser.no-image:not(.ratio-8-9, .ratio-1-1) .teaser-media :is(img, .teaser-animation) {
+  .teaser.no-image:not(.ratio-8-9, .ratio-1-1, .ratio-1280-875) .teaser-media :is(img, .teaser-animation) {
     aspect-ratio: auto;
   }
 
@@ -950,7 +987,7 @@
     margin-inline: 0 auto;
   }
 
-  .teaser.text-justify :is(.teaser-description, .teaser-short-description) {
+  .teaser.text-justify .teaser-description {
     text-align: justify;
     text-align-last: start;
   }
@@ -1087,7 +1124,7 @@
     --teaser-body-gap: var(--space-800);
   }
 
-  .teaser.teaser-has-media:not(.image-top, .image-bottom) {
+  .teaser.teaser-has-media:not(.image-top, .image-bottom, .image-middle) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1193,11 +1230,11 @@
    * Description Color (descriptionColor): Black or White whatever the layout and BG Color; last
    * in the file, so it wins over the layouts' own description colours
    */
-  .teaser.description-black :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-black .teaser-description {
     color: var(--black-1000);
   }
 
-  .teaser.description-white :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-white .teaser-description {
     color: var(--white-1000);
   }
 
@@ -1207,55 +1244,55 @@
    * headings do; last in the file, so the chosen option wins over every layout's own; Layout
    * default keeps it. 2.25rem and 2rem (no longer offered, KB-D-103) take Heading 2, 0.875rem Body
    */
-  .teaser.description-4rem :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-4rem .teaser-description {
     font-size: var(--display-font-size-2);
     line-height: var(--display-line-height);
     letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
   }
 
-  .teaser.description-3rem :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-3rem .teaser-description {
     font-size: var(--heading-font-size-xxl);
     line-height: var(--heading-line-height-xxl);
     letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
   }
 
-  .teaser:is(.description-2-5rem, .description-2-25rem, .description-2rem) :is(.teaser-description, .teaser-short-description) {
+  .teaser:is(.description-2-5rem, .description-2-25rem, .description-2rem) .teaser-description {
     font-size: var(--heading-font-size-xl);
     line-height: var(--heading-line-height-xl);
     letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
   }
 
-  .teaser.description-1-75rem :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-1-75rem .teaser-description {
     font-size: var(--heading-font-size-l);
     line-height: var(--heading-line-height-l);
     letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
   }
 
-  .teaser.description-1-25rem :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-1-25rem .teaser-description {
     font-size: var(--heading-font-size-s);
     line-height: var(--heading-line-height-s);
     letter-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
   }
 
-  .teaser.text-normal :is(.teaser-description, .teaser-short-description) {
+  .teaser.text-normal .teaser-description {
     font-size: var(--heading-font-size-xs);
     line-height: var(--heading-line-height-xs);
     letter-spacing: calc(var(--heading-letter-spacing-xs) * var(--heading-font-size-xs));
   }
 
-  .teaser.text-large :is(.teaser-description, .teaser-short-description) {
+  .teaser.text-large .teaser-description {
     font-size: var(--body-font-size-l);
     line-height: var(--body-line-height);
   }
 
-  .teaser:is(.text-regular, .description-0-875rem) :is(.teaser-description, .teaser-short-description) {
+  .teaser:is(.text-regular, .description-0-875rem) .teaser-description {
     font-size: var(--body-font-size-m);
     line-height: var(--body-line-height);
     letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
   }
 
   /* a description authored as headings (h1 to h6 in its rich text) takes the chosen size too */
-  .teaser:is(.text-normal, .text-regular, .text-large, .description-0-875rem, .description-4rem, .description-3rem, .description-2-5rem, .description-2-25rem, .description-2rem, .description-1-75rem, .description-1-25rem) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
+  .teaser:is(.text-normal, .text-regular, .text-large, .description-0-875rem, .description-4rem, .description-3rem, .description-2-5rem, .description-2-25rem, .description-2rem, .description-1-75rem, .description-1-25rem) .teaser-description :is(h1, h2, h3, h4, h5, h6) {
     font-size: inherit;
     line-height: inherit;
     letter-spacing: inherit;

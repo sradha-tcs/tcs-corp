@@ -538,9 +538,11 @@
   /*
    * Teaser Image & Text (image left / right / top / bottom): the image fills its column at the
    * slide's height, cropped (object-fit: cover, as the Card's), instead of its Image ratio
-   * (10:9 by default) making the Teaser taller than the slide on most desktop screens
+   * (10:9 by default) making the Teaser taller than the slide on most desktop screens. Image
+   * position Middle (the image inside the text) keeps its ratio: a slide that doesn't fit turns
+   * the carousel back into a plain one (slidesFit)
    */
-  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card) {
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card, .image-middle) {
     grid-template-rows: minmax(0, 1fr);
   }
 
@@ -552,12 +554,12 @@
     grid-template-rows: auto minmax(0, 1fr);
   }
 
-  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card) .teaser-media {
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card, .image-middle) .teaser-media {
     min-height: 0;
     height: 100%;
   }
 
-  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card) .teaser-media :is(picture, img, .teaser-animation) {
+  .gen-carousel.gen-carousel-scroll-driven .teaser.teaser-has-media:not(.background, .card, .image-middle) .teaser-media :is(picture, img, .teaser-animation) {
     height: 100%;
     aspect-ratio: auto;
   }
