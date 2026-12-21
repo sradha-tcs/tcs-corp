@@ -94,26 +94,31 @@ The lists are complete (KB-D-088 removed 47 tokens no file used, none of them in
 
 ## Typography
 
-| Token | Mobile (up to 640px) | Tablet (641 to 1023px) | Desktop (from 1024px) |
+| Token | Mobile (below 600px) | Tablet (600 to 1199px) | Desktop (from 1200px) |
 | --- | --- | --- | --- |
 | `--body-font-family` | `inter, inter-fallback, inter-fallback-roboto, inter-fallback-dejavu, sans-serif` | — | — |
 | `--heading-font-family` | `var(--body-font-family)` | — | — |
 | `--code-font-family` | `'Roboto Mono', ui-monospace, menlo, consolas, monospace` | — | — |
 | `--font-weight-light` / `-regular` / `-medium` / `-semibold` / `-bold` | 300 / 400 / 500 / 600 / 700 | — | — |
-| `--display-font-size-1` / `-2` / `-3` | 3.25 / 2.6875 / 2.25rem | 5 / 3.5 / 2.75rem | 6 / 4 / 3rem |
-| `--display-line-height` / `--display-line-height-3` | 1.1 / 1.15 | — | — |
-| `--heading-font-size-xxl` / `-xl` / `-l` | 2 / 1.75 / 1.5rem | 2.5 / 2.25 / 1.75rem | 3 / 2.5 / 1.75rem |
-| `--heading-font-size-m` / `-s` / `-xs` | 1.25 / 1.125 / 0.875rem | 1.375 / 1.25 / 1rem | 1.5 / 1.25 / 1rem |
-| `--heading-line-height-xxl` … `-xs` | 1.15 / 1.2 / 1.25 / 1.3 / 1.35 / 1.4 | — | — |
+| `--font-family-primary` (D2) | `var(--body-font-family)` | — | — |
+| `--display-font-size-1` / `-2` / `-3` | 2.75 / 2.5 / 1.5rem | 4 / 3.125 / 2.25rem | 6 / 4 / 3rem |
+| `--display-line-height` / `--display-line-height-3`; `--display-letter-spacing-*` | 1.2 / 1.2; 0 | — | — |
+| `--heading-font-size-xxl` / `-xl` / `-l` | 2 / 1.75 / 1.5rem | 2.5 / 2 / 1.75rem | 3 / 2.5 / 2rem |
+| `--heading-font-size-m` / `-s` / `-xs` | 1.25 / 1.125 / 0.875rem | 1.5 / 1.25 / 1rem | 1.75 / 1.5 / 1rem |
+| `--heading-line-height-xxl` … `-xs` | 1.2 / 1.4 / 1.4 / 1.4 / 1.4 / 1.4 | — | — |
+| `--heading-1-weight` … `--heading-5-weight` | 600 (semibold) | — | — |
 | `--body-font-size-l` / `-m` / `-s` / `-xs` (body large / body / body small / label size) | 1.125 / 0.875 / 0.875 / 0.75rem | — | — |
-| `--body-line-height` / `--body-small-line-height` | 1.4 / 1.4 | — / 1.6 | — |
+| `--body-line-height` / `--body-small-line-height` | 1.4 / 1.6 | — | — |
+| `--body-1-size` / `--body-2-size` / `--body-3-size` / `--label-1-size` (D2) | `var(--body-font-size-l)` / 1rem / `var(--body-font-size-s)` / 1rem | — | — |
 | `--label-font-size` / `--label-line-height` | 0.75rem / 1.4 | — | — |
-| `--statistic-font-size` / `--statistic-line-height` | 2.75rem / 1.1 | 4rem | 6rem |
+| `--statistic-font-size` / `--statistic-line-height` (layout step: 641 / 1024px) | 2.75rem / 1.1 | 4rem | 6rem |
 | `--button-font-size` / `--button-line-height` / `--button-height` / `--icon-button-size` | 0.875rem / 1.6 / 3.125rem / 2.75rem | — | — |
 
 The values are the design system's Figma export (sradha-tcs/tcs-corp-design V4, KB-D-086), at the site's three breakpoints (KB-D-088, KB-D-104): its mobile values up to 640px, its 768-1023px values for the whole tablet range from 641px (its 641-767px step was dropped, KB-D-104), its desktop values from 1024px. Where the Word style guide differs (Heading 5 14px on desktop, 18px mobile body, three breakpoints, `normal` Display 2 line height) the Figma values apply.
 
-Element defaults (`styles/styles.css`): `h1` … `h6` use `--heading-font-size-xxl` … `-xs` in order with the line height of their level (`--heading-line-height-*`), regular weight except `h3` medium and `h5` / `h6` semibold (the design's weights), margins derived from the font size (`0.8 ×` above, `0.25 ×` below) and a negative letter-spacing derived from the size (`h1` `-0.03 ×`, `h2` `-0.025 ×`, `h3` `-0.02 ×`, `h4` `-0.015 ×`, `h5` `-0.01 ×`). The body is `--body-font-size-m` at regular weight with `letter-spacing: calc(-0.005 * var(--body-font-size-m))`; `strong` / `b` are semibold. AGENTS.md requires letter-spacing to be derived from the rule's font size and re-set wherever a rule resizes a heading, button or tag.
+D2 (KB-D-125, Proposed): the Display and Heading sizes, line heights, tracking and weights are D2's and step at D2's 600 / 1200px; the running text stays 14px (`--body-font-size-m`) and the Label 12px (`--label-font-size`); D2 Body 2 (16px) and Label 1 (16px, medium) are the classes `.body-2` and `.label-1`. The D2 classes `.display-1` … `-3`, `.heading-1` … `-5`, `.body-1` … `-3` and `.label-1` apply a style to any element.
+
+Element defaults (`styles/styles.css`): `h1` … `h6` use `--heading-font-size-xxl` … `-xs` in order with the line height of their level (`--heading-line-height-*`), semibold (`--heading-1-weight` … `-5-weight`, D2; `h6` semibold), margins derived from the font size (`0.8 ×` above, `0.25 ×` below) and a negative letter-spacing derived from the size (`h1` `-0.03 ×`, `h2` `-0.025 ×`, `h3` `-0.02 ×`, `h4` `-0.015 ×`, `h5` `-0.01 ×`). The body is `--body-font-size-m` at regular weight with `letter-spacing: calc(-0.005 * var(--body-font-size-m))`; `strong` / `b` are semibold. AGENTS.md requires letter-spacing to be derived from the rule's font size and re-set wherever a rule resizes a heading, button or tag.
 
 Blocks with an authored heading level render the element of that level and size it accordingly (for example the Teaser's Title Type H1–H6, labelled 64 / 48 / 40 / 28 / 24 / 20px in the dialog; the Hero's Title heading level H1 / H2).
 
@@ -197,6 +202,8 @@ Also: links in running text (`p a:not(.button)`) are underlined on the dark colo
 
 The `--spacing-xs` … `--spacing-xl` aliases and `--space-6000` were unused and removed (KB-D-088); use the `--space-*` steps or the page tokens.
 
+D2 spacing (KB-D-125, Proposed), mobile / from 600px / from 1200px: `--padding-lr` (= `--page-inline-padding`) 16 / 24 / 80px, `--padding-tb` (= `--page-block-padding`) 40 / 80 / 120px, `--spacing-xlarge` 80 / 160 / 200px, `--spacing-large` 40 / 80 / 80px, `--spacing-medium` 24 / 40 / 40px, `--spacing-small` 16 / 16 / 24px, `--spacing-xsmall` 12px; classes `.padding-lr`, `.padding-tb`, `.padding-section`, `.gap-*`, `.margin-bottom-*` (a block's own rule wins: the Columns Container's Gap classes keep its gaps).
+
 The Additional tab's Padding / Margin fields (`classes_padding*` / `classes_margin*`) offer Default and `0`, `100` … `3000` as classes `pl-*`, `pr-*`, `pt-*`, `pb-*`, `ml-*`, `mr-*`, `mt-*`, `mb-*`, each mapped to the `--space-*` token of the same number (for example `pt-400` = `var(--space-400)`). The handover recommends leaving them on Default (handover Part 5, 5.6).
 
 ## Layout and grid
@@ -229,6 +236,8 @@ There is no global column grid token. Grids are per block:
 The breakpoints are the design system's (KB-D-088, before 600 / 900 / 1200px): CSS `@media (width > 640px)`, `(width >= 768px)`, `(width >= 1024px)` and the ranges `(width <= 640px)`, `(640px < width < 1024px)`, `(width < 768px)`, `(width < 1024px)`; JS and `<picture>` sources `(min-width: 641px)`, `(min-width: 768px)`, `(min-width: 1024px)`. Component exceptions of the design are kept in their block: the List / Cards panel cards of a grid with four or more columns are two per row from 1024px to 1151px (the design's theme grid).
 
 `utils/viewport.js` `currentBreakpoint()` reports mobile (<= 640px), tablet (641–1023px) and desktop (>= 1024px); the header switches to its desktop logo bar at 1024px (`matchMedia('(min-width: 1024px)')` in `blocks/header/header.js`). A few block rules use ranges (`width <= 640px`, `640px < width < 1024px`).
+
+D2 (KB-D-125, Proposed): the type tokens and the D2 spacing (`--page-block-padding`, `--page-inline-padding`, `--spacing-*`) step at D2's `@media (width >= 600px)` and `(width >= 1200px)`; the layout tokens and every block media query keep 641 / 1024px, so from 600 to 640px mobile layouts get the tablet type and from 1024 to 1199px desktop layouts the tablet type and section padding.
 
 Exception: the [Image Collage](../../../blocks/image-collage/README.md) block switches at its own breakpoints, mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (`width <= 640px`, `641px <= width < 1024px`, `width >= 1024px` in `blocks/image-collage/image-collage.css`; KB-D-097, Proposed); from 1024px to 1199px it shows its desktop layout next to blocks in their tablet layout.
 
@@ -355,6 +364,7 @@ Mapping checklist for a new Figma variation (practice from AGENTS.md "Blocks" an
 | 1 December 2026 | KB-D-086 | Global tokens on the Figma export V4: type scale with line heights per level, 14px body, spacing tokens, `--radius-image`, focus, error, palette and overlay tokens, buttons, filter pill, icon buttons, motion 560ms | `styles/styles.css`, `styles/motion.css`, `styles/card-list.css`, `utils/motion.js`; hero, teaser, table-list, list, filter-list CSS; 13 block focus rings |
 | 1 December 2026 | KB-D-087 | 1728px page; Full Width gutter; every block and template on the tokens per breakpoint (below) | below |
 | 1 December 2026 | KB-D-087 | Conversation Canvas active search motion from the design repository (glow outline, prompt rise-in every 2.8s, submit transition) | `blocks/conversation-canvas/conversation-canvas.css`, `conversation-canvas.js`, its README |
+| 21 December 2026 | KB-D-125 (Proposed) | D2 typography and spacing on the site tokens at 600 / 1200px, h1-h5 semibold, D2 alias tokens and classes | `styles/styles.css`, this page, `styles/README.md`, the decision log |
 | 1 December 2026 | KB-D-088 | The design's breakpoints 641 / 768 / 1024px instead of 600 / 900 / 1200px; 51 unused tokens and the legacy aliases `--background-color`, `--text-color`, `--light-color`, `--dark-color` removed; panel cards two per row at 1024-1151px; open items in [styles/README.md](../../../styles/README.md#action-required) | `styles/styles.css`, `styles/card-list.css`, every block and template stylesheet with a media query (35 files), `scripts/scripts.js`, `utils/viewport.js`, `utils/header-space.js`, `decorators/card-list-decorator.js`, `decorators/responsive-image-decorator.js`, `blocks/tcs-header/tcs-header.js`, `blocks/page-header/page-header.js`, `blocks/filter-list/filter-list.js`, `blocks/conf-med-cont/conf-med-cont.js`, 11 model files (dialog help texts, Columns Container "Side by side from" labels), AGENTS.md, the knowledge base and 70 READMEs |
 | 1 December 2026 | KB-D-088 (follow-up) | The boilerplate's global colour names `--background-color`, `--light-color`, `--dark-color`, `--text-color` restored (the Edge Delivery boilerplate's contract); the first-visit header overlay starts in Always (layout shift 0.09-0.11 to about 0) | `styles/styles.css`, `utils/header-space.js`, `test/tcs-header/header-overlay.test.mjs`, `styles/README.md`, the header READMEs |
 | 2 December 2026 | KB-D-087 (type follow-up) | Letter-spacing tokens per style (`--display-letter-spacing-*`, `--heading-letter-spacing-*`, `--body-letter-spacing`, `--body-small-letter-spacing`, `--label-letter-spacing`) used by the element defaults and 50 block rules; the text and image overlap tokens (Quote); `font-synthesis: style`; rendered type audited against the design at 390 / 768 / 1440px and aligned: section titles, labels and kickers, Teaser eyebrows and the Canvas / Title Block eyebrows regular; image card titles Heading 5 semibold; list rows Display 3 medium (Heading 3 up to 640px); featured title Heading 1 regular; statistic values the statistic size without tracking, labels medium; Teaser titles the weight of their level; Image Collage title regular; Quote text Heading 3 (28px, was 32px), title and author regular; Testimonial attribution regular; display titles of Page Header, Filter List and Title Block with the display tracking; History Timeline year and title without tracking | `styles/styles.css`, `styles/card-list.css`, the CSS of teaser, image-collage, quote, testimonial, anchor-list, conversation-canvas, title-block, page-header, filter-list, conf-med-cont, media-contacts, history-timeline, form-variations; `styles/README.md` |

@@ -16,6 +16,14 @@
  * (KB-D-086). Mobile first, at the site's three breakpoints (KB-D-088, KB-D-104): mobile up to
  * 640px, tablet 641 to 1023px, desktop from 1024px. The design's
  * light / dark site theme is not implemented.
+ *
+ * D2 (TCS Design System V2, KB-D-125, Proposed): the typography (Display 1-3, Heading 1-5,
+ * Body 1-3, Label 1) and spacing (LR / TB padding, XLarge to XSmall) values are D2's, at D2's
+ * breakpoints: mobile below 600px, tablet 600 to 1199px, desktop from 1200px. The layout tokens
+ * the header and the block layouts switch with (page gutter, nav height, text and image
+ * overlap, statistic, collection sections, footer) keep the site's 641 / 1024px steps. The D2
+ * names (--font-family-primary, --padding-lr, --padding-tb, --spacing-*, --body-1-size ...)
+ * are aliases of the site tokens, so every name used before keeps its meaning.
  */
 :root {
   /* ---------- primitive palette ---------- */
@@ -207,6 +215,9 @@
   /* families */
   --body-font-family: inter, inter-fallback, inter-fallback-roboto, inter-fallback-dejavu, sans-serif;
   --heading-font-family: var(--body-font-family);
+
+  /* D2 Primary font: Inter with the site's metric-matched fallbacks (no layout shift) */
+  --font-family-primary: var(--body-font-family);
   --code-font-family: 'Roboto Mono', ui-monospace, menlo, consolas, monospace;
 
   /* weights */
@@ -216,33 +227,39 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* display sizes (design Display 1-3: 52 / 43 / 36px on mobile, 96 / 64 / 48px on desktop) */
-  --display-font-size-1: 3.25rem;
-  --display-font-size-2: 2.6875rem;
-  --display-font-size-3: 2.25rem;
-  --display-line-height: 1.1;
-  --display-line-height-3: 1.15;
+  /*
+   * display sizes (D2 Display 1-3: 44 / 40 / 24px on mobile, 64 / 50 / 36px from 600px,
+   * 96 / 64 / 48px from 1200px; regular, 120%, no tracking)
+   */
+  --display-font-size-1: 2.75rem;
+  --display-font-size-2: 2.5rem;
+  --display-font-size-3: 1.5rem;
+  --display-line-height: 1.2;
+  --display-line-height-3: 1.2;
 
   /*
    * letter spacing per style (design --type-*-tracking), unitless factors of the style's size:
    * letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl))
    */
-  --display-letter-spacing-1: -0.04;
-  --display-letter-spacing-2: -0.035;
-  --display-letter-spacing-3: -0.03;
+  --display-letter-spacing-1: 0;
+  --display-letter-spacing-2: 0;
+  --display-letter-spacing-3: 0;
 
-  /* heading sizes (h1-h6; design Heading 1-5) and line heights per level */
+  /*
+   * heading sizes (h1-h6; D2 Heading 1-5 = xxl to s; xs is the site's h6) and line heights per
+   * level (D2: Heading 1 120%, Heading 2-5 140%; semibold, see --heading-N-weight)
+   */
   --heading-font-size-xxl: 2rem;
   --heading-font-size-xl: 1.75rem;
   --heading-font-size-l: 1.5rem;
   --heading-font-size-m: 1.25rem;
   --heading-font-size-s: 1.125rem;
   --heading-font-size-xs: 0.875rem;
-  --heading-line-height-xxl: 1.15;
-  --heading-line-height-xl: 1.2;
-  --heading-line-height-l: 1.25;
-  --heading-line-height-m: 1.3;
-  --heading-line-height-s: 1.35;
+  --heading-line-height-xxl: 1.2;
+  --heading-line-height-xl: 1.4;
+  --heading-line-height-l: 1.4;
+  --heading-line-height-m: 1.4;
+  --heading-line-height-s: 1.4;
   --heading-line-height-xs: 1.4;
   --heading-letter-spacing-xxl: -0.03;
   --heading-letter-spacing-xl: -0.025;
@@ -253,14 +270,16 @@
 
   /*
    * body sizes, the same at every width (design Body large 18px, Body 14px, Body small 14px,
-   * Label 12px): l = body large, m = body (running text), s = body small, xs = label size
+   * Label 12px): l = body large, m = body (running text), s = body small, xs = label size.
+   * D2 Body 1 is body large (18px, 140%), D2 Body 3 is body small (14px, 160%, +1%); D2 Body 2
+   * (16px, 160%, -0.5%) has no site counterpart: --body-2-size (the running text stays 14px)
    */
   --body-font-size-l: 1.125rem;
   --body-font-size-m: 0.875rem;
   --body-font-size-s: 0.875rem;
   --body-font-size-xs: 0.75rem;
   --body-line-height: 1.4;
-  --body-small-line-height: 1.4; /* design Body small: 1.4 on mobile, 1.6 from 641px */
+  --body-small-line-height: 1.6; /* D2 Body 3: 160% at every width */
   --body-letter-spacing: -0.005;
   --body-small-letter-spacing: 0.01;
 
@@ -282,10 +301,10 @@
   /*
    * the Word style guide's type tokens (--{style}-size / -weight / -spacing / -line-height), as
    * lengths like its px values, computed from the site's type tokens: they follow every breakpoint
-   * (the design repository's values where the two sources differ: Heading 5 20px semibold, Body
-   * 14px on mobile, Display 2 line height 1.1). --body-line-height, --body-small-line-height,
-   * --label-line-height and --statistic-line-height are the site's own tokens (unitless ratios,
-   * the same result in line-height as the guide's px)
+   * (D2's sizes, line heights and tracking for Display 1-3 and Heading 1-5, Heading 1-5 semibold
+   * as in D2; the design repository's Body 14px on mobile). --body-line-height,
+   * --body-small-line-height, --label-line-height and --statistic-line-height are the site's own
+   * tokens (unitless ratios, the same result in line-height as the guide's px)
    */
   --display-1-size: var(--display-font-size-1);
   --display-1-weight: var(--font-weight-regular);
@@ -300,19 +319,19 @@
   --display-3-spacing: calc(var(--display-letter-spacing-3) * var(--display-font-size-3));
   --display-3-line-height: calc(var(--display-line-height-3) * var(--display-font-size-3));
   --heading-1-size: var(--heading-font-size-xxl);
-  --heading-1-weight: var(--font-weight-regular);
+  --heading-1-weight: var(--font-weight-semibold);
   --heading-1-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
   --heading-1-line-height: calc(var(--heading-line-height-xxl) * var(--heading-font-size-xxl));
   --heading-2-size: var(--heading-font-size-xl);
-  --heading-2-weight: var(--font-weight-regular);
+  --heading-2-weight: var(--font-weight-semibold);
   --heading-2-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
   --heading-2-line-height: calc(var(--heading-line-height-xl) * var(--heading-font-size-xl));
   --heading-3-size: var(--heading-font-size-l);
-  --heading-3-weight: var(--font-weight-medium);
+  --heading-3-weight: var(--font-weight-semibold);
   --heading-3-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
   --heading-3-line-height: calc(var(--heading-line-height-l) * var(--heading-font-size-l));
   --heading-4-size: var(--heading-font-size-m);
-  --heading-4-weight: var(--font-weight-regular);
+  --heading-4-weight: var(--font-weight-semibold);
   --heading-4-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
   --heading-4-line-height: calc(var(--heading-line-height-m) * var(--heading-font-size-m));
   --heading-5-size: var(--heading-font-size-s);
@@ -335,6 +354,16 @@
   --statistic-size: var(--statistic-font-size);
   --statistic-weight: var(--font-weight-medium);
   --statistic-small-size: var(--statistic-font-size-small);
+
+  /*
+   * D2 type sizes by D2 name (KB-D-125): Body 1 and Body 3 are the site's body large and body
+   * small; Body 2 (16px) and Label 1 (16px, medium) are D2 styles the site has no token for (the
+   * site's running text stays 14px, its Label 12px): used by the D2 classes (.body-2, .label-1)
+   */
+  --body-1-size: var(--body-font-size-l);
+  --body-2-size: 1rem;
+  --body-3-size: var(--body-font-size-s);
+  --label-1-size: 1rem;
 
   /* the small statistic card (design --type-statistic-small-card: 44px) */
   --statistic-font-size-small: 2.75rem;
@@ -393,6 +422,21 @@
 
   /* inline padding inside full-width content (design --page-inline-padding: 16 / 24 / 80px) */
   --page-inline-padding: var(--space-400);
+
+  /*
+   * D2 spacing (KB-D-125), mobile / from 600px / from 1200px: LR padding 16 / 24 / 80px and TB
+   * padding 40 / 80 / 120px (the site's --page-inline-padding and --page-block-padding, which step
+   * at D2's breakpoints), XLarge 80 / 160 / 200px, Large 40 / 80 / 80px, Medium 24 / 40 / 40px,
+   * Small 16 / 16 / 24px, XSmall 12px. --section-header-content-gap (20 / 40 / 40px) and
+   * --collection-section-item-gap (16 / 24 / 24px) stay the Figma values (no D2 counterpart)
+   */
+  --padding-lr: var(--page-inline-padding);
+  --padding-tb: var(--page-block-padding);
+  --spacing-xlarge: var(--space-2000);
+  --spacing-large: var(--space-1000);
+  --spacing-medium: var(--space-600);
+  --spacing-small: var(--space-400);
+  --spacing-xsmall: var(--space-300);
 
   /* image and card corners (design --radius-image: 8px on small screens, 16px from 1440px) */
   --radius-image: clamp(0.5rem, 1.11vw, 1rem);
@@ -463,24 +507,37 @@
 }
 
 /*
- * tablet, 641 to 1023px: one step (KB-D-104); the type sizes are the design's 768-1023px values
- * (its 641-767px step, 4 / 3 / 2.5 / 2.25 / 2rem and Heading XS 0.875rem, was dropped)
+ * D2 tablet, 600 to 1199px (KB-D-125): the D2 type sizes and spacing (the layout tokens step at
+ * 641 / 1024px below)
+ */
+@media (width >= 600px) {
+  :root {
+    --display-font-size-1: 4rem;
+    --display-font-size-2: 3.125rem;
+    --display-font-size-3: 2.25rem;
+    --heading-font-size-xxl: 2.5rem;
+    --heading-font-size-xl: 2rem;
+    --heading-font-size-l: 1.75rem;
+    --heading-font-size-m: 1.5rem;
+    --heading-font-size-s: 1.25rem;
+    --heading-font-size-xs: 1rem;
+    --page-block-padding: var(--space-2000);
+    --page-inline-padding: var(--space-600);
+    --spacing-xlarge: var(--space-4000);
+    --spacing-large: var(--space-2000);
+    --spacing-medium: var(--space-1000);
+  }
+}
+
+/*
+ * tablet layout, 641 to 1023px: one step (KB-D-104); the gutter, statistic, collection section
+ * and overlap tokens the block layouts switch with (the type sizes and D2 spacing step at 600px,
+ * above)
  */
 @media (width > 640px) {
   :root {
-    --display-font-size-1: 5rem;
-    --display-font-size-2: 3.5rem;
-    --display-font-size-3: 2.75rem;
-    --heading-font-size-xxl: 2.5rem;
-    --heading-font-size-xl: 2.25rem;
-    --heading-font-size-l: 1.75rem;
-    --heading-font-size-m: 1.375rem;
-    --heading-font-size-s: 1.25rem;
-    --heading-font-size-xs: 1rem;
-    --body-small-line-height: 1.6;
     --statistic-font-size: 4rem;
     --page-gutter: var(--space-1600);
-    --page-block-padding: var(--space-2000);
     --collection-section-block-padding: var(--space-2000);
     --section-header-content-gap: var(--space-1000);
     --collection-section-item-gap: var(--space-600);
@@ -490,32 +547,41 @@
     --text-image-overlap-bottom-padding: var(--space-600);
     --text-image-overlap-card-inline-padding: var(--space-600);
     --text-image-overlap-card-block-padding: var(--space-600);
-    --page-inline-padding: var(--space-600);
   }
 }
 
-/* the design's desktop values */
+/* the design's desktop layout values (the header's desktop switch, KB-D-077) */
 @media (width >= 1024px) {
   :root {
-    --display-font-size-1: 6rem;
-    --display-font-size-2: 4rem;
-    --display-font-size-3: 3rem;
-    --heading-font-size-xxl: 3rem;
-    --heading-font-size-xl: 2.5rem;
-    --heading-font-size-m: 1.5rem;
     --statistic-font-size: 6rem;
     --page-gutter: 6.25rem;
-    --page-block-padding: var(--space-3000);
     --collection-section-block-padding: var(--space-3000);
     --footer-title-top-padding: var(--space-3000);
     --text-image-overlap-inline-padding: var(--space-2000);
     --text-image-overlap-top-padding: var(--space-3000);
     --text-image-overlap-bottom-padding: var(--space-3000);
     --text-image-overlap-card-inline-padding: var(--space-1000);
-    --page-inline-padding: var(--space-2000);
 
     /* the desktop header is the TCS logo bar (Figma: 124px) */
     --nav-height: 7.75rem;
+  }
+}
+
+/* D2 desktop, from 1200px (KB-D-125): the D2 type sizes and spacing */
+@media (width >= 1200px) {
+  :root {
+    --display-font-size-1: 6rem;
+    --display-font-size-2: 4rem;
+    --display-font-size-3: 3rem;
+    --heading-font-size-xxl: 3rem;
+    --heading-font-size-xl: 2.5rem;
+    --heading-font-size-l: 2rem;
+    --heading-font-size-m: 1.75rem;
+    --heading-font-size-s: 1.5rem;
+    --page-block-padding: var(--space-3000);
+    --page-inline-padding: var(--space-2000);
+    --spacing-xlarge: var(--space-5000);
+    --spacing-small: var(--space-600);
   }
 }
 
@@ -619,11 +685,12 @@ h6 {
   scroll-margin: 2.5rem;
 }
 
-/* weights and line heights per level as in the design: h3 medium, h5 and h6 semibold */
+/* sizes, weights, line heights and tracking per level: D2 Heading 1-5 (semibold); h6 semibold */
 h1 {
   margin-top: calc(0.8 * var(--heading-font-size-xxl));
   margin-bottom: calc(0.25 * var(--heading-font-size-xxl));
   font-size: var(--heading-font-size-xxl);
+  font-weight: var(--heading-1-weight);
   line-height: var(--heading-line-height-xxl);
   letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
 }
@@ -632,6 +699,7 @@ h2 {
   margin-top: calc(0.8 * var(--heading-font-size-xl));
   margin-bottom: calc(0.25 * var(--heading-font-size-xl));
   font-size: var(--heading-font-size-xl);
+  font-weight: var(--heading-2-weight);
   line-height: var(--heading-line-height-xl);
   letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
@@ -640,7 +708,7 @@ h3 {
   margin-top: calc(0.8 * var(--heading-font-size-l));
   margin-bottom: calc(0.25 * var(--heading-font-size-l));
   font-size: var(--heading-font-size-l);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--heading-3-weight);
   line-height: var(--heading-line-height-l);
   letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
 }
@@ -649,6 +717,7 @@ h4 {
   margin-top: calc(0.8 * var(--heading-font-size-m));
   margin-bottom: calc(0.25 * var(--heading-font-size-m));
   font-size: var(--heading-font-size-m);
+  font-weight: var(--heading-4-weight);
   line-height: var(--heading-line-height-m);
   letter-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
 }
@@ -657,7 +726,7 @@ h5 {
   margin-top: calc(0.8 * var(--heading-font-size-s));
   margin-bottom: calc(0.25 * var(--heading-font-size-s));
   font-size: var(--heading-font-size-s);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--heading-5-weight);
   line-height: var(--heading-line-height-s);
   letter-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
 }
@@ -709,6 +778,170 @@ textarea,
 select,
 button {
   font: inherit;
+}
+
+/*
+ * D2 type styles as classes (KB-D-125): the D2 sizes per breakpoint from the tokens above, line
+ * heights as unitless ratios, tracking from the style's size (calc, no em)
+ */
+.display-1,
+.display-2,
+.display-3 {
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--display-line-height);
+  overflow-wrap: anywhere;
+}
+
+.display-1 {
+  font-size: var(--display-1-size);
+  letter-spacing: var(--display-1-spacing);
+}
+
+.display-2 {
+  font-size: var(--display-2-size);
+  letter-spacing: var(--display-2-spacing);
+}
+
+.display-3 {
+  font-size: var(--display-3-size);
+  line-height: var(--display-line-height-3);
+  letter-spacing: var(--display-3-spacing);
+}
+
+.heading-1,
+.heading-2,
+.heading-3,
+.heading-4,
+.heading-5 {
+  font-family: var(--font-family-primary);
+  overflow-wrap: anywhere;
+}
+
+.heading-1 {
+  font-size: var(--heading-1-size);
+  font-weight: var(--heading-1-weight);
+  line-height: var(--heading-line-height-xxl);
+  letter-spacing: var(--heading-1-spacing);
+}
+
+.heading-2 {
+  font-size: var(--heading-2-size);
+  font-weight: var(--heading-2-weight);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: var(--heading-2-spacing);
+}
+
+.heading-3 {
+  font-size: var(--heading-3-size);
+  font-weight: var(--heading-3-weight);
+  line-height: var(--heading-line-height-l);
+  letter-spacing: var(--heading-3-spacing);
+}
+
+.heading-4 {
+  font-size: var(--heading-4-size);
+  font-weight: var(--heading-4-weight);
+  line-height: var(--heading-line-height-m);
+  letter-spacing: var(--heading-4-spacing);
+}
+
+.heading-5 {
+  font-size: var(--heading-5-size);
+  font-weight: var(--heading-5-weight);
+  line-height: var(--heading-line-height-s);
+  letter-spacing: var(--heading-5-spacing);
+}
+
+.body-1,
+.body-2,
+.body-3 {
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-regular);
+  overflow-wrap: anywhere;
+}
+
+.body-1 {
+  font-size: var(--body-1-size);
+  line-height: var(--body-line-height);
+  letter-spacing: 0;
+}
+
+.body-2 {
+  font-size: var(--body-2-size);
+  line-height: 1.6;
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-2-size));
+}
+
+.body-3 {
+  font-size: var(--body-3-size);
+  line-height: var(--body-small-line-height);
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-3-size));
+}
+
+.label-1 {
+  font-family: var(--font-family-primary);
+  font-size: var(--label-1-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--label-line-height);
+  letter-spacing: 0;
+}
+
+/*
+ * D2 spacing classes (KB-D-125). A block's own rule wins over them (e.g. the Columns Container's
+ * Gap classes gap-small / gap-large / gap-xlarge, which set its --columns-container-gap)
+ */
+.padding-lr {
+  padding-inline: var(--padding-lr);
+}
+
+.padding-tb {
+  padding-block: var(--padding-tb);
+}
+
+.padding-section {
+  padding-block: var(--padding-tb);
+  padding-inline: var(--padding-lr);
+}
+
+.gap-xlarge {
+  gap: var(--spacing-xlarge);
+}
+
+.gap-large {
+  gap: var(--spacing-large);
+}
+
+.gap-medium {
+  gap: var(--spacing-medium);
+}
+
+.gap-small {
+  gap: var(--spacing-small);
+}
+
+.gap-xsmall {
+  gap: var(--spacing-xsmall);
+}
+
+.margin-bottom-xlarge {
+  margin-bottom: var(--spacing-xlarge);
+}
+
+.margin-bottom-large {
+  margin-bottom: var(--spacing-large);
+}
+
+.margin-bottom-medium {
+  margin-bottom: var(--spacing-medium);
+}
+
+.margin-bottom-small {
+  margin-bottom: var(--spacing-small);
+}
+
+.margin-bottom-xsmall {
+  margin-bottom: var(--spacing-xsmall);
 }
 
 /* links */
