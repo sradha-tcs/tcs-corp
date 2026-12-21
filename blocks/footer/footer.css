@@ -8,6 +8,8 @@
    3. The bottom bar
    4. Devices (KB-D-077, as the Conversation Canvas): mobile up to 640px (Figma 399 x 800),
       tablet 641px to 1023px (1024 x 800), desktop from 1024px (1440 x 1000)
+   5. Footer flyout (Variation, block class flyout): the logos, a line, the bar with the country
+      or region selector, the copyright and links, the social links
 
    The footer keeps its own look on the design system stylesheet (KB-D-093): its text size and
    the Figma sizes below.
@@ -419,5 +421,217 @@ footer .footer .footer-social img {
 
   footer .footer-links ul {
     gap: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   5. Footer flyout (Variation Footer flyout, block class flyout): below the Canvas the Logo at
+      the left and the Secondary logo at the right above a line, then the bar: the country or
+      region selector at the left, the copyright and links in the middle, the social links at
+      the right (desktop); tablet: the selector and the social links, the rest below; mobile:
+      one centred column. The Default Footer's bar sizes don't apply
+   ========================================================================== */
+
+footer .footer.flyout .footer-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-600);
+  margin-top: auto;
+  border-bottom: var(--border-width-100) solid var(--color-border-default);
+  padding-bottom: var(--space-600);
+}
+
+footer .footer.flyout .footer-logo {
+  display: block;
+  line-height: 0;
+}
+
+footer .footer.flyout .footer-logo-secondary {
+  margin-inline-start: auto;
+}
+
+/* the logos as in the header: TCS 26.89px and TATA 26px high below 1024px, 35px and 44px from */
+footer .footer.flyout .footer-logo img {
+  display: block;
+  width: auto;
+  height: 1.6806rem;
+}
+
+footer .footer.flyout .footer-logo-secondary img {
+  height: 1.625rem;
+}
+
+footer .footer.flyout .footer-bar {
+  display: grid;
+  grid-template-areas:
+    'locale'
+    'legal'
+    'social';
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  gap: var(--space-400);
+  width: 100%;
+  height: auto;
+  margin: var(--space-600) 0 0;
+}
+
+footer .footer.flyout .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: legal;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-200) var(--space-400);
+  text-align: center;
+}
+
+footer .footer.flyout .footer-copyright {
+  min-width: 0;
+}
+
+footer .footer.flyout .footer-links ul {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-200) var(--space-400);
+  min-width: 0;
+  height: auto;
+}
+
+footer .footer.flyout .footer-links a:any-link {
+  width: auto;
+  min-width: 0;
+}
+
+footer .footer.flyout .footer-social {
+  grid-area: social;
+  align-items: center;
+}
+
+/* the country or region selector (decorators/locale-selector-decorator.js): a globe, the current
+   country and a chevron; the list of the site's locales opens above it */
+footer .footer.flyout .footer-locale {
+  position: relative;
+  grid-area: locale;
+}
+
+footer .footer.flyout .footer-locale-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  min-height: 1.5rem;
+  margin: 0;
+  border: 0;
+  padding: var(--space-100) 0;
+  background: none;
+  color: var(--footer-text-color);
+  font-family: inherit;
+  font-size: var(--body-small-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--body-small-line-height);
+  letter-spacing: var(--body-small-spacing);
+  cursor: pointer;
+}
+
+footer .footer.flyout .footer-locale-toggle::before,
+footer .footer.flyout .footer-locale-toggle::after {
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentcolor;
+  mask: url('../../icons/globe.svg') center / contain no-repeat;
+}
+
+footer .footer.flyout .footer-locale-toggle::after {
+  mask-image: url('../../icons/chevron-down.svg');
+  transition: transform 0.2s;
+}
+
+footer .footer.flyout .footer-locale-toggle[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+
+footer .footer.flyout .footer-locale-list {
+  position: absolute;
+  bottom: calc(100% + var(--space-200));
+  left: 50%;
+  z-index: 30;
+  min-width: 15rem;
+  max-height: min(22rem, 60vh);
+  overflow-y: auto;
+  margin: 0;
+  border: var(--border-width-100) solid var(--color-border-default);
+  border-radius: var(--radius-l);
+  padding: var(--space-200);
+  background-color: var(--color-bg-default);
+  box-shadow: var(--shadow-400);
+  list-style: none;
+  translate: -50% 0;
+}
+
+footer .footer.flyout .footer-locale-list[hidden] {
+  display: none;
+}
+
+footer .footer.flyout .footer-locale-list a:any-link {
+  display: block;
+  border-radius: var(--radius-m);
+  padding: var(--space-200) var(--space-300);
+  color: var(--footer-text-color);
+  font-size: var(--body-small-size);
+  line-height: var(--body-small-line-height);
+  letter-spacing: var(--body-small-spacing);
+  text-decoration: none;
+}
+
+footer .footer.flyout .footer-locale-list a:any-link:is(:hover, :focus-visible) {
+  background-color: var(--color-bg-secondary);
+}
+
+footer .footer.flyout .footer-locale-list a[aria-current] {
+  color: var(--color-text-brand);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* tablet: the selector at the left and the social links at the right, the copyright and links
+   on their own line below; the list opens from the selector's start */
+@media (width > 640px) {
+  footer .footer.flyout .footer-bar {
+    grid-template-areas:
+      'locale social'
+      'legal legal';
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  footer .footer.flyout .footer-locale {
+    justify-self: start;
+  }
+
+  footer .footer.flyout .footer-social {
+    justify-self: end;
+  }
+
+  footer .footer.flyout .footer-locale-list {
+    left: 0;
+    translate: none;
+  }
+}
+
+/* desktop: one row, the copyright and links centred between the selector and the social links;
+   the logos 35px (TCS) and 44px (TATA) high, as in the header */
+@media (width >= 1024px) {
+  footer .footer.flyout .footer-bar {
+    grid-template-areas: 'locale legal social';
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: var(--space-600);
+  }
+
+  footer .footer.flyout .footer-logo img {
+    height: 2.1875rem;
+  }
+
+  footer .footer.flyout .footer-logo-secondary img {
+    height: 2.75rem;
   }
 }

@@ -101,12 +101,16 @@ Purpose:
 The dialog of the Footer properties in Universal Editor, with the fields of the table "Fields — Footer" in Authorable Fields below.
 
 Annotations:
-A = Conversation Canvas Page
-B = Copyright Text
-C = Link List
-D = Link List › Link Title
-E = Link List › Link Path
-F = Link List › Link Type
+A = Variation
+B = Conversation Canvas Page
+C = Copyright Text
+D = Link List
+E = Link List › Link Title
+F = Link List › Link Path
+G = Link List › Link Type
+H = Logo
+I = Logo alt text
+J = Logo link
 ```
 
 ```text
@@ -177,7 +181,7 @@ F = Social icons
 
 1. **Open the footer page** of the locale (`references/footer`) or of the area (for example `references/footer-campaign`) in Universal Editor.
 2. **Add the block** if the page has none: section › Add › **Footer**.
-3. **Open its properties.** Fill in **Conversation Canvas Page** (optional: a page with a Conversation Canvas block, e.g. `references/footer-conversation-canvas`) and **Copyright Text** (use `{year}` for the current year).
+3. **Open its properties.** Choose the **Variation**: **Default Footer** (the footer as before) or **Footer flyout** (the Canvas, then the two logos above a line and the bar with the country or region selector, the copyright and links, and the social links). For Footer flyout, also set **Logo** and **Secondary logo** (with their alt texts and optional links). Fill in **Conversation Canvas Page** (optional: a page with a Conversation Canvas block, e.g. `references/footer-conversation-canvas`) and **Copyright Text** (use `{year}` for the current year).
 4. **Add links** with Add › **Footer Link** inside the Footer block: Link Path (required), Link text, Open in (Same tab / New tab). Reorder them in the content tree; they render in that order.
 5. **Social channels** are not in the block: maintain the locale's `data/social-links` sheet (platform, url, icon, sort-order).
 6. **Preview** a content page (desktop, tablet, mobile) and check the bar, the Canvas and the social row.
@@ -200,12 +204,19 @@ Model `footer`; template name "Footer" (the block class AEM renders); children: 
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Variation | `classes` | select | No | "" | Default Footer (""), Footer flyout (`flyout`) | Default Footer: the Canvas above the copyright and links, the social links below. Footer flyout: the Canvas, then a row with the two logos, a line, and the bar with the country or region selector (the site's locales), the copyright and links, and the social links. | — |
 | Conversation Canvas Page | `conversationCanvas` | aem-content | No | — | — | A page with the conversation-canvas block (e.g. references/conversation-canvas), shown above the copyright and links | — |
 | Copyright Text | `copyright` | richtext | No | — | — | e.g. ©TATA Consultancy Services {year}; {year} is replaced with the current year | — |
 | Link List | `links` | container (multiple) | No | — | — | Links authored before Footer Link items. Add links with Add (Footer Link) instead. | — |
 | Link List › Link Title | `linkText` | text | No | — | — | — | — |
 | Link List › Link Path | `link` | aem-content | No | — | — | — | — |
 | Link List › Link Type | `linkTarget` | select | No | "" | Default (""), Open in new window (`new-window`) | — | — |
+| Logo | `logo` | reference | No | — | — | Footer flyout: the logo at the left (e.g. the TCS logo) Shown when `classes` is `flyout`. | — |
+| Logo alt text | `logoAlt` | text | No | — | — | e.g. Tata Consultancy Services Shown when `classes` is `flyout`. Delivered with `logo` (field collapse). | — |
+| Logo link | `logoLink` | aem-content | No | — | — | Optional: the page the logo opens (e.g. the locale's Home page) Shown when `classes` is `flyout`. | — |
+| Secondary logo | `secondaryLogo` | reference | No | — | — | Footer flyout: the logo at the right (e.g. the TATA logo) Shown when `classes` is `flyout`. | — |
+| Secondary logo alt text | `secondaryLogoAlt` | text | No | — | — | e.g. Tata Group Shown when `classes` is `flyout`. Delivered with `secondaryLogo` (field collapse). | — |
+| Secondary logo link | `secondaryLogoLink` | aem-content | No | — | — | Optional: the page or site the secondary logo opens Shown when `classes` is `flyout`. | — |
 
 ### Footer Link (`footer-link`)
 
@@ -363,6 +374,16 @@ A = Footer
 Validation: a child page in a new private window. Common mistake: a typo in the path: the page footer then shows only the social row (no fallback to `references/footer`).
 
 ## Variations
+
+### Footer flyout (Variation)
+
+- **Purpose:** the TCS footer of the design with the brand row and the country or region selector.
+- **Fields / configuration:** Footer › **Variation** Footer flyout (`classes` `flyout`); **Logo** and **Secondary logo** (`logo`, `secondaryLogo`: images, with **Logo alt text** / **Secondary logo alt text**, and the optional **Logo link** / **Secondary logo link**), shown only for Footer flyout; Conversation Canvas Page, Copyright Text and Footer Links as for the Default Footer; social links from the Social Links sheet.
+- **Rendering:** the Canvas, then `div.footer-brand` (the Logo at the left, the Secondary logo at the right, a 1px line below), then `div.footer-bar` with `div.footer-locale` (the country or region selector), `div.footer-legal` (the copyright and `nav.footer-links`) and `ul.footer-social` (moved into the bar by the page footer).
+- **Country or region selector:** a button with a globe, the current locale's country (in the page's language) and a chevron, opening a list of the site's 13 locales above it (`decorators/locale-selector-decorator.js`, `utils/site.js` `localeChoices`): each country in its own language (Deutschland, 日本, ...), linking to its locale's Home page (`/de-de/`; the AEM page on author), the current one marked (`aria-current`, blue, semibold). Pages below a review root are in the default locale (United States). Built from the code, nothing to author.
+- **Desktop / tablet / mobile:** desktop one row (selector at the left, copyright and links centred, social links at the right; logos 35px and 44px high); tablet the selector and social links on one line, the copyright and links centred below; mobile one centred column (logos 26.89px and 26px high).
+- **Accessibility:** the selector is a disclosure (`aria-expanded`, `aria-controls`; named "Country or region: " and the current country, the list "Choose your country or region"); Escape closes it and returns the focus, a click outside or the focus leaving closes it; each country link has `lang` / `hreflang`.
+- **Data layer:** the country links carry `data-cmp-interaction="locale-select"` and `data-cmp-value` (the locale code).
 
 ### Default locale footer
 
@@ -543,8 +564,9 @@ Developer responsibilities: keep the `nav` / list names, `announceNewTab`, `rel=
 
 | Key | Expected behavior |
 | --- | ----------------- |
-| Tab / Shift+Tab | Moves through the Canvas controls, the bar links and the social links |
-| Enter | Follows the focused link (a new tab for New tab / external social links) |
+| Tab / Shift+Tab | Moves through the Canvas controls, the bar links and the social links (Footer flyout: also the country or region selector and, while open, its countries) |
+| Enter | Follows the focused link (a new tab for New tab / external social links); on the Footer flyout's selector, opens or closes the list of countries |
+| Escape | Footer flyout: closes the list of countries and returns the focus to the selector |
 
 ## Data Layer and Analytics
 
@@ -592,6 +614,8 @@ blocks/footer/
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `footer.js`: { moveInstrumentation } |
 | [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `footer.js`: { removeButtonDecoration } |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `footer.js`: { fromCell } |
+| [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `footer.js`: { pictureOf } |
+| [`decorators/locale-selector-decorator.js`](../../decorators/locale-selector-decorator.js) | `buildLocaleSelector` (the country or region selector: a disclosure button with a globe, the current locale's country and a chevron, opening the site's locales from `utils/site.js` `localeChoices`, each in its own langua | `footer.js`: { buildLocaleSelector } |
 | [`decorators/editor-item-decorator.js`](../../decorators/editor-item-decorator.js) | `buildEditorItems`, `editorItemHint` (in Universal Editor, an item the block doesn't render yet, e.g. a CTA just added, as a dashed placeholder the author can select; styles in `styles/lazy-styles.css`; the hint loaded o | `footer.js`: { buildEditorItems, editorItemHint } |
 | [`decorators/link-decorator.js`](../../decorators/link-decorator.js) | `setLinkTarget` (open in a new window), `announceNewTab` (tells screen reader users a link opens in a new tab: hidden text, or added to its aria-label) | `footer.js`: { announceNewTab, setLinkTarget } |
 | [`decorators/social-links-decorator.js`](../../decorators/social-links-decorator.js) | `buildSocialLinks` (Social Links data sheet as an icon list) | `footer.js`: { buildSocialLinks } |
@@ -790,3 +814,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | The footer Canvas title on two lines on tablet ("Let's build the" / "future together"): 36.25rem wide (it was 32rem, too narrow for "future together" at 80px), the size easing down just enough below 648px | Design request (screenshot), branch Praneeth, not committed | 7 December 2026 |
 | — | The footer Canvas title keeps the global Display 1 size at every width (the size no longer eases down below 648px); two lines come from its width (as every Canvas title, conversation-canvas.css) | Design request, branch Praneeth, not committed | 7 December 2026 |
 | — | The Canvas search bar's parts 1rem apart on tablet as on desktop (with the Canvas bar's tablet sizes now those of desktop) | Design request | 8 December 2026 |
+| — | Variation Footer flyout (`flyout`), the Default Footer unchanged: the Canvas, the Logo and Secondary logo (new fields) above a line, the bar with the country or region selector (the site's 13 locales, `decorators/locale-selector-decorator.js`, `utils/site.js` `localeChoices`), the copyright and links in the middle and the social links at the right; lint `max-cells` 8 for the footer | Design request (screenshot), branch Praneeth, not committed | 21 December 2026 |
