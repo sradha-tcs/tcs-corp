@@ -8,6 +8,7 @@ import componentDecorator from './mappings.js';
 import { handleSubmit } from './submit.js';
 import { useSubmitUrl } from './tcs-submit.js';
 import decorateTcsForm from './tcs-theme.js';
+import applyConditions from './tcs-conditions.js';
 import DocBasedFormToAF from './transform.js';
 import {
   checkValidation,
@@ -639,6 +640,8 @@ export default async function decorate(block) {
     container.replaceWith(form);
     // site addition (tcs-theme.js): the TCS theme's header, labels in fields, counters
     await decorateTcsForm(block, form, formDef);
+    // site addition (tcs-conditions.js): Show only if dropdown value equals
+    if (!editMode) await applyConditions(form, formDef);
   }
   return { form, afbForm };
 }

@@ -11356,6 +11356,13 @@
         ]
       },
       {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
         "component": "tab",
         "label": "Help Content",
         "name": "help"
@@ -11494,6 +11501,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "text",
@@ -11736,6 +11750,13 @@
         ]
       },
       {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
         "component": "select",
         "label": "Save value as",
         "name": "type",
@@ -11951,6 +11972,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "text",
@@ -12198,6 +12226,13 @@
       },
       {
         "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
+        "component": "text",
         "name": "enum",
         "label": "Options (Data Value)",
         "valueType": "string",
@@ -12429,6 +12464,13 @@
       },
       {
         "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
+        "component": "text",
         "name": "placeholder",
         "label": "Placeholder text",
         "valueType": "string"
@@ -12648,6 +12690,13 @@
       },
       {
         "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
+        "component": "text",
         "name": "buttonText",
         "label": "Button Title",
         "valueType": "string"
@@ -12847,6 +12896,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "aem-content",
@@ -13146,6 +13202,13 @@
       },
       {
         "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
+        "component": "text",
         "name": "placeholder",
         "label": "Placeholder text",
         "valueType": "string"
@@ -13368,6 +13431,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "text",
@@ -13622,6 +13692,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "tab",
@@ -13897,6 +13974,13 @@
       },
       {
         "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
+        "component": "text",
         "name": "enum",
         "label": "Options (Data Value)",
         "valueType": "string",
@@ -14123,6 +14207,13 @@
         ]
       },
       {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
         "component": "tab",
         "label": "Help Content",
         "name": "help"
@@ -14237,6 +14328,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "tab",
@@ -14377,6 +14475,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "text",
@@ -14585,6 +14690,13 @@
       },
       {
         "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
+        "component": "text",
         "name": "placeholder",
         "label": "Placeholder text",
         "valueType": "string"
@@ -14766,6 +14878,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown."
       }
     ]
   },
@@ -14889,6 +15008,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "tab",
@@ -15133,6 +15259,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "text",
@@ -15402,6 +15535,13 @@
         ]
       },
       {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
         "component": "tab",
         "label": "Help Content",
         "name": "help"
@@ -15540,6 +15680,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "tab",
@@ -15749,6 +15896,13 @@
         ]
       },
       {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
         "component": "tab",
         "label": "Validation",
         "name": "validation"
@@ -15954,6 +16108,13 @@
         ]
       },
       {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
         "component": "tab",
         "label": "Validation",
         "name": "validation"
@@ -16147,6 +16308,13 @@
         ]
       },
       {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
         "component": "tab",
         "label": "Help Content",
         "name": "help"
@@ -16305,6 +16473,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "text",
@@ -16574,6 +16749,13 @@
         ]
       },
       {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
+      },
+      {
         "component": "boolean",
         "name": "showLink",
         "label": "Replace consent text with weblink(s)",
@@ -16718,6 +16900,13 @@
             "value": "12"
           }
         ]
+      },
+      {
+        "component": "text",
+        "name": "dependsOn",
+        "label": "Show only if dropdown value equals",
+        "valueType": "string",
+        "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
         "component": "tab",

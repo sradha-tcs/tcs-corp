@@ -7,6 +7,7 @@ blocks/form/*
 !blocks/form/tcs-dates.js
 !blocks/form/tcs-theme.js
 !blocks/form/tcs-score.js
+!blocks/form/tcs-conditions.js
 !blocks/form/_form.json
 !blocks/form/components
 blocks/form/components/*

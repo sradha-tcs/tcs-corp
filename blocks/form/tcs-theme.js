@@ -134,7 +134,7 @@ function readyState(form) {
   // once per form (the editor decorates an updated form again)
   if (!form.dataset.tcsReady) {
     form.dataset.tcsReady = 'true';
-    ['input', 'change'].forEach((type) => form.addEventListener(type, update));
+    ['input', 'change', 'form-conditions:change'].forEach((type) => form.addEventListener(type, update));
   }
   update();
 }

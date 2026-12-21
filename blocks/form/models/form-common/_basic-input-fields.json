@@ -112,6 +112,13 @@
                     "value": "12"
                 }
             ]
+        },
+        {
+            "component": "text",
+            "name": "dependsOn",
+            "label": "Show only if dropdown value equals",
+            "valueType": "string",
+            "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
         }
     ]
 }

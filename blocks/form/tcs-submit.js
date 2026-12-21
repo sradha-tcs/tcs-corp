@@ -59,6 +59,23 @@ export function scoreUnitsOf(form) {
     .map((select) => [select.dataset.scoreUnit, select.value]));
 }
 
+/**
+ * The data without the fields a condition hides (tcs-conditions.js: Show only if dropdown value
+ * equals), nor their units.
+ * @param {object} data
+ * @param {HTMLFormElement} form
+ * @returns {object}
+ */
+export function withoutHidden(data, form) {
+  const result = { ...data };
+  form.querySelectorAll('[data-condition-hidden="true"]').forEach((wrapper) => {
+    wrapper.querySelectorAll('[name]').forEach((field) => { delete result[field.name]; });
+    const panel = wrapper.dataset.savedEntriesName;
+    if (panel) delete result[panel];
+  });
+  return result;
+}
+
 /** the form's Saved Entries panels: their name, saved entries, fields and minimum */
 const savedEntriesOf = (form) => [...form.querySelectorAll('[data-saved-entries-name]')]
   .filter((panel) => !panel.closest('[hidden], [data-visible="false"]'))
@@ -133,7 +150,9 @@ export function useSubmitUrl(form, afbForm, formDef) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           formTitle,
-          data: { ...withSavedEntries(model.exportData(), panels), ...scoreUnitsOf(form) },
+          data: withoutHidden({
+            ...withSavedEntries(model.exportData(), panels), ...scoreUnitsOf(form),
+          }, form),
         }),
       });
       if (!response.ok) throw new Error(`${response.status}`);

@@ -123,6 +123,10 @@ Added with Add inside the form, like the AEM Forms components (Universal Editor 
 
 Code: `components/<name>/<name>.js|css|_<name>.json`, registered in `mappings.js` (`customComponents`) and the `form` filter (`_form.json`); the date rules in `tcs-dates.js`, the score rules in `tcs-score.js` (unit tested).
 
+### Show only if dropdown value equals (every field)
+
+Every field component has **Show only if dropdown value equals** in its Basic tab (`dependsOn`, the shared Basic fields of `models/form-common`, and the Text component): the field is shown only while a dropdown or radio group of the form has that value (the option's text or value; upper / lower case doesn't matter), e.g. "Please specify your sector" with `Other`. While hidden it isn't required, checked or sent (the runtime's `visible`, its controls disabled, its data left out by `tcs-submit.js`); conditions can be chained (a hidden dropdown's value doesn't count). In Universal Editor every field stays shown. Code: `tcs-conditions.js` (unit tested), called in `form.js` `decorate`; the Contact Card has its own Show when dropdown value equals.
+
 ### Default, Dark and Custom path
 
 The forms boilerplate's own looks (`form.css`, `themes/dark/dark.css`) or an authored stylesheet path; not the site design.
@@ -191,6 +195,7 @@ blocks/form/
 ├── rules
 ├── rules-doc
 ├── submit.js
+├── tcs-conditions.js
 ├── tcs-dates.js
 ├── tcs-score.js
 ├── tcs-submit.js
@@ -275,3 +280,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `feature/html-to-eds-forms` | Form Variations removed; its features as site components: Date Range, Back Button, Saved Entries (sent as a list with the Submit URL), Contact Card; draft `drafts/form-aem-internship.html` | User request | 15 December 2026 |
 | Branch `feature/html-to-eds-forms` | Form Title / Heading, Form Description and Back button as form properties (the Back Button component removed); the TCS theme rebuilt to Figma Form 4880-113: labels in the fields, the 88px fields with the `#B2B2B2` line, the 12px counter / error row, the dropdown chevron, the 13px consent box, Send grey until the form is complete; `tcs-theme.js`; draft `drafts/form-aem-partnerships.html` | User request, Figma Form 4880-113 | 15 December 2026 |
 | Branch `feature/html-to-eds-forms` | Universal Editor: an updated form keeps its TCS header, labels in fields and counters, and the forms of a section or main rendered again are annotated again (their fields stay in the content tree without a refresh); Score (with unit) component: number and unit (CGPA 0 to 10, Percentage 0 to 100), sent as `{Name}Unit`, in Saved Entries cards as `9.2 CGPA` / `93.1%` | User request | 15 December 2026 |
+| Branch `feature/html-to-eds-forms` | Show only if dropdown value equals (`dependsOn`) on every field (Basic tab): shown only for the chosen dropdown / radio value, hidden fields neither required nor sent, chains resolved (`tcs-conditions.js`); draft: Partnerships "Please specify your sector" for Sector Other | User request | 21 December 2026 |
