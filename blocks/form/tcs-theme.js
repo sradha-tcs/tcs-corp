@@ -149,6 +149,8 @@ function readyState(form) {
 export default async function decorateTcsForm(block, form, formDef) {
   if (!block?.classList.contains('theme-tcs') || !form) return;
   const t = await getPlaceholders();
+  // a form replaced meanwhile (the editor renders it again) keeps its successor's header
+  if (!form.isConnected) return;
   const title = buildHeader(block, form, formDef, t);
   if (title) {
     title.id = title.id || `${form.dataset.id || 'form'}-title`;

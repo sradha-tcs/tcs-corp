@@ -29,6 +29,8 @@ window.currentMode = 'preview';
 let activeWizardStep;
 let activeAccordionPanel;
 const OOTBViewTypeComponentsWithoutModel = ['wizard', 'toggleable-link', 'modal'];
+// site change: each form block's latest definition (from the model or the editor's update)
+const formDefs = new WeakMap();
 
 export function getItems(container) {
   if (container[':itemsOrder'] && container[':items']) {
@@ -265,6 +267,8 @@ export async function renderFormBlock(form, editMode) {
       return null;
     }
 
+    // site change: the definition the form's fields are annotated from (healForms)
+    formDefs.set(block, formDef);
     div.replaceChildren();
     const pre = document.createElement('pre');
     const code = document.createElement('code');
@@ -348,6 +352,7 @@ export async function applyChanges(event) {
         const jsonContent = codeEl?.textContent;
         if (jsonContent) {
           const formDef = decode(jsonContent);
+          formDefs.set(block, formDef);
           const { themeClass = '', cssPath = '' } = resolveFormTheme(formDef?.properties);
           if ((block.dataset.formStyle ?? '') !== cssPath
             || (block.dataset.formTheme ?? '') !== themeClass) {
@@ -391,6 +396,67 @@ export async function instrumentFormsIn(root) {
   }));
 }
 
+/**
+ * Site change: whether a form has fields the editor can't see (no data-aue-resource); the fields
+ * of a form fragment are the fragment's (not annotated one by one).
+ * @param {HTMLFormElement} form
+ */
+export function hasUnannotatedFields(form) {
+  return [...form.querySelectorAll('.field-wrapper[data-id]')]
+    .some((field) => !field.hasAttribute('data-aue-resource')
+      && !field.parentElement?.closest('.fragment-wrapper'));
+}
+
+/**
+ * Site change: keeps every form's fields in the content tree, whatever rendered them last (an
+ * update, a section or the main rendered again, the rules engine): a form rendered for the site
+ * (not for editing) is rendered for editing, an editing form whose fields lost their annotations
+ * is annotated again. A form being rendered for editing (edit-mode, no definition yet) is left.
+ */
+export async function healForms() {
+  if (window.currentMode === 'preview') return;
+  const blocks = [...document.querySelectorAll('.block[data-aue-model="form"][data-aue-resource]')];
+  await Promise.all(blocks.map(async (block) => {
+    const form = block.querySelector('form');
+    if (!form) return;
+    if (!block.classList.contains('edit-mode')) {
+      const { formEl, formDef } = (await renderFormBlock(form, true)) || {};
+      if (formEl && formDef) annotateFormForEditing(formEl, formDef);
+      return;
+    }
+    const formDef = formDefs.get(block);
+    if (formDef && hasUnannotatedFields(form)) annotateFormForEditing(form, formDef);
+  }));
+}
+
+/**
+ * Site change: an update that couldn't be applied in place renders its form again from the model
+ * (which has the change), instead of leaving the fields without their annotations.
+ * @param {Event} event the editor's event
+ * @returns {Promise<boolean>} whether a form was rendered again
+ */
+async function renderAgain(event) {
+  const block = event.target?.closest?.('.block[data-aue-model="form"]');
+  const form = block?.querySelector('form');
+  if (!form) return false;
+  block.classList.remove('edit-mode');
+  const { formEl, formDef } = (await renderFormBlock(form, true)) || {};
+  if (!formEl || !formDef) return false;
+  annotateFormForEditing(formEl, formDef);
+  return true;
+}
+
+let healTimer;
+const healer = new MutationObserver((records) => {
+  if (window.currentMode === 'preview') return;
+  if (!records.some(({ addedNodes, removedNodes }) => addedNodes.length || removedNodes.length)) {
+    return;
+  }
+  clearTimeout(healTimer);
+  healTimer = setTimeout(healForms, 250);
+});
+healer.observe(document.body, { childList: true, subtree: true });
+
 export function attachEventListners(main) {
   [
     'aue:content-patch',
@@ -400,7 +466,15 @@ export function attachEventListners(main) {
     'aue:content-remove',
   ].forEach((eventType) => main?.addEventListener(eventType, async (event) => {
     event.stopPropagation();
-    const applied = await applyChanges(event);
+    let applied;
+    try {
+      applied = await applyChanges(event);
+    } catch (error) {
+      // site change: a change that fails half way renders the form again (healForms, renderAgain)
+      // eslint-disable-next-line no-console
+      console.error('Failed to apply the change to the form', error);
+      applied = await renderAgain(event).catch(() => false);
+    }
     if (!applied) window.location.reload();
   }));
 
