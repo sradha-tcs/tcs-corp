@@ -24,7 +24,7 @@ The site footer, with two roles under one block name (`blocks/footer/footer.js`)
 **Footer page at any path.** The Footer value may name a page at any path and depth, e.g. `/content/tcs-corporate/language-masters/en/references/footer-collection/tcsfooter`, `references/footer-collection/tcsfooter` or a URL; keep it below `references/`, choose the page and not its folder page (an empty page counts as missing: the default `references/footer` is used), and publish it to the site that serves the pages (KB-D-078).
 
 - The footer page: the page's own **Footer** page property (or the metadata sheet's `footer` column), else the nearest parent page's up to the locale Home (`utils/inherited-metadata.js`), else the locale's `references/footer` (`utils/site.js` `resolvePagePath`).
-- The locale's Social Links data sheet (`/{locale}/data/social-links.json`: platform, url, icon, sort-order; `utils/data.js` `getSocialLinks`).
+- The locale's Social Links data sheet (`/{locale}/data/social-links.json`: platform, url, icon, sort-order; `utils/data.js` `getSocialLinks`): only for the Footer flyout variation; the Default Footer shows no social links (and doesn't request the sheet).
 - The Footer block's fields and Footer Link items; the Conversation Canvas page it names.
 
 **Related blocks.** [Header](../header/README.md) (same loading and inheritance), [Fragment](../fragment/README.md) (`loadFragment`), [Conversation Canvas](../conversation-canvas/README.md) (the footer Canvas, the final stop of the floating journey).
@@ -183,7 +183,7 @@ F = Social icons
 2. **Add the block** if the page has none: section › Add › **Footer**.
 3. **Open its properties.** Choose the **Variation**: **Default Footer** (the footer as before) or **Footer flyout** (the Canvas, then the two logos above a line and the bar with the country or region selector, the copyright and links, and the social links). For Footer flyout, also set **Logo** and **Secondary logo** (with their alt texts and optional links). Fill in **Conversation Canvas Page** (optional: a page with a Conversation Canvas block, e.g. `references/footer-conversation-canvas`) and **Copyright Text** (use `{year}` for the current year).
 4. **Add links** with Add › **Footer Link** inside the Footer block: Link Path (required), Link text, Open in (Same tab / New tab). Reorder them in the content tree; they render in that order.
-5. **Social channels** are not in the block: maintain the locale's `data/social-links` sheet (platform, url, icon, sort-order).
+5. **Social channels** are not in the block: maintain the locale's `data/social-links` sheet (platform, url with `https://`, icon (optional: empty uses the platform's own icon for Facebook, Instagram, LinkedIn, YouTube and X; else an icon name or an image URL), sort-order). They show only in the **Footer flyout** variation, not in the Default Footer.
 6. **Preview** a content page (desktop, tablet, mobile) and check the bar, the Canvas and the social row.
 7. **Publish** the footer page, the Conversation Canvas page and, after changes, the Social Links sheet.
 8. **Choose the footer for an area (optional):** Page Properties › **Footer** on the area's top page (inherited by child pages; empty: the parent's, else `references/footer`), or the metadata sheet's `footer` column.
@@ -204,7 +204,7 @@ Model `footer`; template name "Footer" (the block class AEM renders); children: 
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Variation | `classes` | select | No | "" | Default Footer (""), Footer flyout (`flyout`) | Default Footer: the Canvas above the copyright and links, the social links below. Footer flyout: the Canvas, then a row with the two logos, a line, and the bar with the country or region selector (the site's locales), the copyright and links, and the social links. | — |
+| Variation | `classes` | select | No | "" | Default Footer (""), Footer flyout (`flyout`) | Default Footer: the Canvas above the copyright and links (no social links). Footer flyout: the Canvas, then a row with the two logos, a line, and the bar with the country or region selector (the site's locales), the copyright and links, and the social links (the Social Links sheet). | — |
 | Conversation Canvas Page | `conversationCanvas` | aem-content | No | — | — | A page with the conversation-canvas block (e.g. references/conversation-canvas), shown above the copyright and links | — |
 | Copyright Text | `copyright` | richtext | No | — | — | e.g. ©TATA Consultancy Services {year}; {year} is replaced with the current year | — |
 | Link List | `links` | container (multiple) | No | — | — | Links authored before Footer Link items. Add links with Add (Footer Link) instead. | — |
@@ -371,7 +371,7 @@ A = Footer
 | ------- | ----- | ----- | ------ | --------------- |
 | A | Footer | `references/footer-campaign` | Campaign footer | The area's pages show the campaign footer |
 
-Validation: a child page in a new private window. Common mistake: a typo in the path: the page footer then shows only the social row (no fallback to `references/footer`).
+Validation: a child page in a new private window. Common mistake: a typo in the path: the page footer then stays empty (no fallback to `references/footer`).
 
 ## Variations
 
@@ -389,10 +389,10 @@ Validation: a child page in a new private window. Common mistake: a typo in the 
 
 - **Purpose:** the footer of every page without a Footer value: `/{locale}/references/footer`.
 - **Fields / configuration:** none on the content page.
-- **Rendering:** the footer page's sections in `footer > div.footer > div`, then `ul.footer-social`.
+- **Rendering:** the footer page's sections in `footer > div.footer > div`; no social links (only the Footer flyout has them).
 - **Desktop / tablet / mobile:** see [Responsive Behavior](#responsive-behavior).
 - **Accessibility / data layer:** `<footer>` landmark; clicks on `footer-1` / `footer-2`.
-- **Personalization / fallback:** none; a failing footer page leaves the social row.
+- **Personalization / fallback:** none; a failing footer page leaves the footer empty.
 
 ```text
 [Screenshot Placeholder]
@@ -472,7 +472,7 @@ B = Search
 
 ### Social links (icons, images, text)
 
-- **Purpose:** the locale's channels from the Social Links sheet.
+- **Purpose:** the locale's channels from the Social Links sheet, at the right of the Footer flyout's bar (the Default Footer has none).
 - **Rendering:** `ul.footer-social[aria-label="Follow us"] > li > a` with `span.icon.icon-{name}` (1.5rem), an image for an icon URL (`alt=""`), or the visible label text; the label "Follow us on {platform}" is visually hidden behind an icon.
 - **Accessibility:** external links open a new tab and say so in the label.
 
@@ -634,7 +634,7 @@ blocks/footer/
 
 **Decoration flow.**
 
-- `decoratePageFooter`: `getInheritedMetadata('footer')` (own value, else inherited up to the root page in either URL form, KB-D-078) → `loadFragment` of the configured page, else (no value, or it can't load) the locale's `references/footer`; `getSocialLinks`, `getPlaceholders` in parallel; moves the fragment's sections into a `div`; appends `buildSocialLinks(…, 'footer-social', …)` with `aria-label`; `prepareMotion(block)` for the footer page's block animations.
+- `decoratePageFooter`: `getInheritedMetadata('footer')` (own value, else inherited up to the root page in either URL form, KB-D-078) → `loadFragment` of the configured page, else (no value, or it can't load) the locale's `references/footer`; `getPlaceholders` in parallel; moves the fragment's sections into a `div`; for a Footer flyout (`.footer.flyout .footer-bar`) only, `getSocialLinks` and appends `buildSocialLinks(…, 'footer-social', …)` with `aria-label` to its bar; `prepareMotion(block)` for the footer page's block animations.
 - `decorateFooterBar`: placeholders, `buildCanvas` (link `href` or text → `loadFragment(resolvePagePath(value, ''))`) and `editorItemHint` in parallel; `fromCell` + `fillYear` for the copyright; `buildLinkList` (legacy `readLinkItems`, then `readLinkRows`; `removeButtonDecoration`, `setLinkTarget`, `announceNewTab`, `moveInstrumentation(row, li)`; editor placeholders for items without a link); `block.replaceChildren(canvas, bar)`.
 
 **Rendered DOM contract.**
@@ -678,11 +678,11 @@ footer
 
 | Dependency | Purpose | Location | Impact if unavailable |
 | ---------- | ------- | -------- | --------------------- |
-| Default footer page | Footer content | `/{locale}/references/footer` | Only the social row |
-| Area footer page | Area footer | e.g. `references/footer-campaign` | Only the social row (no fallback) |
+| Default footer page | Footer content | `/{locale}/references/footer` | No footer content |
+| Area footer page | Area footer | e.g. `references/footer-campaign` | No footer content (no fallback) |
 | Footer page property / `footer` metadata column | Choose the footer page | Page properties; `/{locale}/metadata.json` | Default footer page |
 | Conversation Canvas page | Footer Canvas | e.g. `references/footer-conversation-canvas` | Bar without Canvas |
-| Social Links sheet | Social row | `/{locale}/data/social-links.json` | No social row |
+| Social Links sheet | Social row (Footer flyout only) | `/{locale}/data/social-links.json` | No social row |
 | `/icons` SVGs | Social icons | `icons/linkedin.svg`, `x.svg`, `facebook.svg`, `instagram.svg`, `youtube.svg` | Broken icon for a named icon |
 | Placeholders `footerLinks`, `followUs`, `followUsOn`, `opensInNewTab`, `itemEditorHint` | UI text | `/{locale}/placeholders.json` | English fallbacks |
 
@@ -719,9 +719,9 @@ graph LR
 
 | Test ID | Scenario | Configuration | Expected result |
 | ------- | -------- | ------------- | --------------- |
-| FOOTER-QA-01 | Default footer | Page without Footer value | `references/footer` content and the social row |
+| FOOTER-QA-01 | Default footer | Page without Footer value | `references/footer` content, no social row |
 | FOOTER-QA-02 | Area footer | Area top page with Footer `references/footer-campaign` | Child pages show the campaign footer (new session) |
-| FOOTER-QA-03 | Missing footer page | Footer pointing to an unpublished page | Only the social row; no error |
+| FOOTER-QA-03 | Missing footer page | Footer pointing to an unpublished page | No footer content; no error |
 | FOOTER-QA-04 | Year | Copyright `© Tata Consultancy Services {year}` | Current year |
 | FOOTER-QA-05 | Canvas | Conversation Canvas Page set | Canvas above the bar; min height; bar at the bottom |
 | FOOTER-QA-06 | Canvas missing | Canvas page unpublished | Bar only |
@@ -739,9 +739,9 @@ graph LR
 
 | Symptom | Likely cause | Diagnostic steps | Resolution | Verification |
 | ------- | ------------ | ---------------- | ---------- | ------------ |
-| Footer shows only social icons | Footer page not published or wrong Footer value | Network: `{footer}.plain.html` status; `<meta name="footer">` of the page and parents | Publish / correct the path | Bar visible |
+| Footer empty | Footer page not published or wrong Footer value | Network: `{footer}.plain.html` status; `<meta name="footer">` of the page and parents | Publish / correct the path | Bar visible |
 | `{year}` shown or wrong year | Year typed, or `{year}` misspelled; visitor's clock | Inspect the copyright text | Use `{year}` | Current year |
-| Social links missing or in the wrong order | Sheet not published, rows without `url`, `sort-order` not numeric | Open `/{locale}/data/social-links.json` | Fix and publish the sheet | Row in order |
+| Social links missing or in the wrong order | The footer is the Default Footer (social links only in the Footer flyout), sheet not published, rows without `url`, `sort-order` not numeric | Open `/{locale}/data/social-links.json` | Fix and publish the sheet | Row in order |
 | Broken social icon | Icon name without a file in `/icons` (F-16) | Inspect `span.icon-{name}` | Use a supported name or an image URL | Icon visible |
 | Canvas missing | Canvas page unpublished or without content | Network for the Canvas page | Publish it | Canvas visible |
 | Footer unstyled | Footer block placed on a content page | Inspect the block's position | Remove it from the content page | — |
@@ -815,3 +815,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | The footer Canvas title keeps the global Display 1 size at every width (the size no longer eases down below 648px); two lines come from its width (as every Canvas title, conversation-canvas.css) | Design request, branch Praneeth, not committed | 7 December 2026 |
 | — | The Canvas search bar's parts 1rem apart on tablet as on desktop (with the Canvas bar's tablet sizes now those of desktop) | Design request | 8 December 2026 |
 | — | Variation Footer flyout (`flyout`), the Default Footer unchanged: the Canvas, the Logo and Secondary logo (new fields) above a line, the bar with the country or region selector (the site's 13 locales, `decorators/locale-selector-decorator.js`, `utils/site.js` `localeChoices`), the copyright and links in the middle and the social links at the right; lint `max-cells` 8 for the footer | Design request (screenshot), branch Praneeth, not committed | 21 December 2026 |
+| — | Social links only in the Footer flyout (at the right of its bar); the Default Footer shows none and doesn't request the Social Links sheet | Design request, branch Praneeth, not committed | 21 December 2026 |

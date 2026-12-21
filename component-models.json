@@ -11072,7 +11072,7 @@
         "valueType": "string",
         "name": "classes",
         "label": "Variation",
-        "description": "Default Footer: the Canvas above the copyright and links, the social links below. Footer flyout: the Canvas, then a row with the two logos, a line, and the bar with the country or region selector (the site's locales), the copyright and links, and the social links.",
+        "description": "Default Footer: the Canvas above the copyright and links (no social links). Footer flyout: the Canvas, then a row with the two logos, a line, and the bar with the country or region selector (the site's locales), the copyright and links, and the social links (the Social Links sheet).",
         "value": "",
         "options": [
           {

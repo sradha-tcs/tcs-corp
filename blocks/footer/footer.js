@@ -29,7 +29,7 @@ import { resolvePagePath } from '../../utils/site.js';
  * Variation (classes): Default Footer, or Footer flyout (`flyout`): the Canvas, then a row with
  * the Logo at the left and the Secondary logo at the right, a line, and the bar with the country
  * or region selector (the site's locales), the copyright and links in the middle and the social
- * links at the right (moved into the bar by the page footer).
+ * links at the right (added to the bar by the page footer; the Default Footer has none).
  */
 
 // the Footer flyout's fields after the Link List, in model order (alt texts collapse into their
@@ -171,7 +171,8 @@ async function decorateFooterBar(block) {
 }
 
 /**
- * The page footer: the footer page as a fragment, plus the locale's Social Links.
+ * The page footer: the footer page as a fragment, plus the locale's Social Links in the bar of a
+ * Footer flyout.
  * @param {Element} block
  */
 async function decoratePageFooter(block) {
@@ -187,26 +188,24 @@ async function decoratePageFooter(block) {
     if (fragment || footerPath === defaultPath) return fragment;
     return withContent(await loadFragment(defaultPath));
   });
-  const [fragment, socialLinks, t] = await Promise.all([
-    footerFragment, getSocialLinks(), getPlaceholders(),
-  ]);
+  const [fragment, t] = await Promise.all([footerFragment, getPlaceholders()]);
 
   block.textContent = '';
   const footer = document.createElement('div');
   while (fragment?.firstElementChild) footer.append(fragment.firstElementChild);
 
-  // the locale's Social Links data sheet, in Sort Order
-  const social = buildSocialLinks(
-    socialLinks,
+  // the locale's Social Links data sheet, in Sort Order: only in the Footer flyout, at the right
+  // of its bar (the Default Footer has none, so the sheet isn't requested for it)
+  const flyoutBar = footer.querySelector('.footer.flyout .footer-bar');
+  const social = flyoutBar && buildSocialLinks(
+    await getSocialLinks(),
     'footer-social',
     (platform) => t('followUsOn', 'Follow us on {platform}', { platform }),
     t('opensInNewTab', '(opens in a new tab)'),
   );
   if (social) {
     social.setAttribute('aria-label', t('followUs', 'Follow us'));
-    // the Footer flyout has them at the right of its bar, the Default Footer below everything
-    const flyoutBar = footer.querySelector('.footer.flyout .footer-bar');
-    (flyoutBar || footer).append(social);
+    flyoutBar.append(social);
   }
 
   block.append(footer);
