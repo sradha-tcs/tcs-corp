@@ -269,17 +269,33 @@ export async function renderFormBlock(form, editMode) {
 
     // site change: the definition the form's fields are annotated from (healForms)
     formDefs.set(block, formDef);
-    div.replaceChildren();
+    // site change: the form is rendered (and, for editing, annotated) in a copy of the block off
+    // the page, then its content swapped in at once: the page never holds the block without its
+    // fields, which Universal Editor's content tree would keep showing. The block element stays
+    // (its instrumentation); its classes and theme data come from the copy.
+    const staged = block.cloneNode(false);
+    staged.replaceChildren(...[...block.childNodes].map((node) => node.cloneNode(true)));
+    const path = [];
+    for (let node = div; node && node !== block; node = node.parentElement) {
+      path.unshift([...node.parentElement.children].indexOf(node));
+    }
+    const stagedDiv = path.reduce((node, index) => node?.children[index], staged) || staged;
     const pre = document.createElement('pre');
     const code = document.createElement('code');
     code.textContent = JSON.stringify(formDef);
     pre.appendChild(code);
-    div.appendChild(pre);
-    await decorate(block);
-    return {
-      formEl: block.querySelector('form'),
-      formDef,
-    };
+    stagedDiv.replaceChildren(pre);
+    await decorate(staged);
+    const formEl = staged.querySelector('form');
+    if (editMode && formEl) annotateFormForEditing(formEl, formDef);
+    block.className = staged.className;
+    ['formTheme', 'formStyle', 'aueFilter'].forEach((key) => {
+      if (key in staged.dataset) block.dataset[key] = staged.dataset[key];
+    });
+    block.replaceChildren(...staged.childNodes);
+    // the TCS theme's header and labels need the form on the page (tcs-theme.js)
+    if (formEl) await decorateTcsForm(block, formEl, formDef);
+    return { formEl, formDef };
   }
   return null;
 }
@@ -363,12 +379,16 @@ export async function applyChanges(event) {
           }
           const parent = element.closest('.panel-wrapper') || element.closest('form') || element.querySelector('form');
           const parentDef = getFieldById(formDef, parent.dataset.id, {});
-          parent.replaceChildren();
-          if (parent.hasAttribute('data-component-status')) {
-            parent.removeAttribute('data-component-status');
+          // site change: the updated fields are rendered and annotated off the page, then swapped
+          // in at once (as the site's editor support swaps other blocks): the page never holds a
+          // form without its fields, which Universal Editor's content tree would keep showing
+          const staged = parent.cloneNode(false);
+          if (staged.hasAttribute('data-component-status')) {
+            staged.removeAttribute('data-component-status');
           }
-          await generateFormRendition(parentDef, parent, formDef?.id, getItems);
-          annotateItems(getContainerChildNodes(parent, parentDef), formDef, {});
+          await generateFormRendition(parentDef, staged, formDef?.id, getItems);
+          annotateItems(getContainerChildNodes(staged, parentDef), formDef, {});
+          parent.replaceWith(staged);
           // site change: the TCS theme's header, labels in fields and counters on the updated form
           const updatedForm = block.querySelector('form');
           if (updatedForm) await decorateTcsForm(block, updatedForm, formDef);
