@@ -238,6 +238,18 @@ const isWithin = (node, ancestor) => {
   return false;
 };
 
+/*
+ * The level a menu opens on for the current page: its own children for the home page and the
+ * first level (L1); for a page from L2 down that has child pages, the level it is on (its parent's
+ * children: on Industries the L2 pages, Industries marked current), not the pages below it; a
+ * page without child pages opens on itself (from L2: the suggestions)
+ */
+const menuLevelOf = (tree, current) => {
+  if (!current || current === tree) return tree;
+  if (current.level >= 2 && current.children.length) return current.parent || tree;
+  return current;
+};
+
 const HOVER_CLOSE_DELAY = 300;
 
 async function buildMenuList(root, depth, onSuggestionSelect) {
@@ -447,7 +459,7 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
     opener?.focus();
   });
 
-  const targetInitialNode = (current && current !== tree) ? current : tree;
+  const targetInitialNode = menuLevelOf(tree, current);
   container.reset = () => render(targetInitialNode);
   render(targetInitialNode);
   return container;
@@ -1058,7 +1070,10 @@ function buildDock(config, id, block) {
   const defaultView = () => {
     const { tree, current } = state;
     if (!current || current === tree) return { type: 'root' };
-    if (current.children.length) return { type: 'section', node: current };
+    if (current.children.length) {
+      const level = menuLevelOf(tree, current);
+      return level === tree ? { type: 'root' } : { type: 'section', node: level };
+    }
     if (state.suggestions.length) return { type: 'suggestions' };
     return current.parent === tree ? { type: 'root' } : { type: 'section', node: current.parent };
   };
