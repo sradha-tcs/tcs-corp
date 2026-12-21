@@ -48,6 +48,15 @@ export default async function decorate(fieldDiv, fieldJson, container, formId) {
       }
       model.minimum = range ? range.min : undefined;
       model.maximum = range ? range.max : undefined;
+      // the browser's own range on the number too (the runtime doesn't pass a changed one to the
+      // input): Save Details' ready state checks it (components/saved-entries)
+      if (range) {
+        input.min = String(range.min);
+        input.max = String(range.max);
+      } else {
+        input.removeAttribute('min');
+        input.removeAttribute('max');
+      }
       // a number already typed is checked again for the new unit (set again, so the runtime
       // shows the new unit's message: validate() alone keeps an error already shown)
       const { value } = model;
@@ -56,7 +65,12 @@ export default async function decorate(fieldDiv, fieldJson, container, formId) {
         model.value = value;
       }
     };
-    unit.addEventListener('change', apply);
+    unit.addEventListener('change', () => {
+      apply();
+      // the unit's own change stops here (the runtime would take it as the score): the panel hears
+      // this one instead
+      fieldDiv.dispatchEvent(new CustomEvent('score:unit-change', { bubbles: true }));
+    });
     apply();
   });
 

@@ -8,6 +8,8 @@ blocks/form/*
 !blocks/form/tcs-theme.js
 !blocks/form/tcs-score.js
 !blocks/form/tcs-conditions.js
+!blocks/form/tcs-calendar.js
+!blocks/form/tcs-entries.js
 !blocks/form/_form.json
 !blocks/form/components
 blocks/form/components/*

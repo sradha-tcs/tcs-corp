@@ -39,3 +39,36 @@ export function rangeMinimum(role, start, today) {
   return afterStart && afterStart > today
     ? { min: afterStart, reason: 'start' } : { min: today, reason: 'past' };
 }
+
+/**
+ * The 42 days (six weeks, Sunday first) a calendar shows for a month, as yyyy-mm-dd: the month's
+ * days with the end of the month before and the start of the month after.
+ * @param {number} year
+ * @param {number} month 1 to 12
+ * @returns {string[]}
+ */
+export function monthGrid(year, month) {
+  const first = new Date(year, month - 1, 1);
+  const start = new Date(year, month - 1, 1 - first.getDay());
+  return Array.from({ length: 42 }, (_, index) => isoDate(
+    new Date(start.getFullYear(), start.getMonth(), start.getDate() + index),
+  ));
+}
+
+/**
+ * The same day some months later (or earlier), the month's last day when it is shorter
+ * (31 January + 1 month = 28 / 29 February).
+ * @param {string} iso yyyy-mm-dd
+ * @param {number} months
+ * @returns {string}
+ */
+export function addMonths(iso, months) {
+  const date = dateOf(iso);
+  if (!date) return '';
+  const last = new Date(date.getFullYear(), date.getMonth() + months + 1, 0).getDate();
+  const day = Math.min(date.getDate(), last);
+  return isoDate(new Date(date.getFullYear(), date.getMonth() + months, day));
+}
+
+/** whether a day is one a date field may take (its min / max, yyyy-mm-dd, '' for none) */
+export const inRange = (iso, min, max) => !!iso && (!min || iso >= min) && (!max || iso <= max);

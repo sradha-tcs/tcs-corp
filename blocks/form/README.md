@@ -118,7 +118,7 @@ Added with Add inside the form, like the AEM Forms components (Universal Editor 
 | --------- | -------- | ----------------------------------------- | --------- |
 | **Date Range (Start / End)** (`date-range`) | Date Input | Date range: Start date / End date | A Start date is today or later; an End date after the nearest Start date above it (in the same panel), else today or later; the date picker starts at the first allowed day, an earlier date shows "Choose today or a later date." (`dateNotPast`) or "Choose a date after {start}." (`dateAfterStart`); a changed Start date re-checks its End date |
 | **Score (with unit)** (`score`) | Number Input | Units (comma separated, `scoreUnits`, default CGPA, Percentage) | The number on the left half, the unit selector (upper case) on the right half, one line under both; CGPA checked from 0 to 10, Percentage from 0 to 100 ("Enter a CGPA from 0 to 10." / "Enter a percentage from 0 to 100.", `fieldCgpa` / `fieldPercentage`), checked again when the unit changes; the unit is sent as `{Name}Unit` (in a Saved Entries panel with each entry, shown as `9.2 CGPA` / `93.1%` on its card) |
-| **Saved Entries (Save Details)** (`saved-entries`) | Panel | Save button label (`saveLabel`, empty: Save Details), Minimum entries (`minEntries`, default 1) | The panel's fields are checked by Save Details (not on submit), saved as a grey card above them (values joined with ` / `, a delete button) and emptied; the entries are sent as a list under the panel's Name; the form can't be sent with fewer than Minimum entries ("Save at least {count} entries.", `repeaterMinimum`) |
+| **Saved Entries (Save Details)** (`saved-entries`) | Panel | Save button label (`saveLabel`, empty: Save Details), Minimum entries (`minEntries`, default 1) | The panel's fields are checked by Save Details (not on submit), saved as a grey card above them (one column per value, a delete button with a bin icon) and emptied; Save Details turns blue only once every required field is filled in with a valid value (a score within its unit's range) and grey again after saving; the entries are sent as a list under the panel's Name; the form can't be sent with fewer than Minimum entries ("Save at least {count} entries.", `repeaterMinimum`) |
 | **Contact Card** (`contact-card`) | Text | Show when dropdown value equals (`showWhen`), Contact name, Emails, Phones (comma separated) | A regional contact (name in the brand colour, `mailto:` / `tel:` links) shown while a dropdown or radio group of the form has the Show when value (always in the editor) |
 
 Code: `components/<name>/<name>.js|css|_<name>.json`, registered in `mappings.js` (`customComponents`) and the `form` filter (`_form.json`); the date rules in `tcs-dates.js`, the score rules in `tcs-score.js` (unit tested).
@@ -195,8 +195,10 @@ blocks/form/
 ├── rules
 ├── rules-doc
 ├── submit.js
+├── tcs-calendar.js
 ├── tcs-conditions.js
 ├── tcs-dates.js
+├── tcs-entries.js
 ├── tcs-score.js
 ├── tcs-submit.js
 ├── tcs-theme.js
@@ -287,3 +289,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `feature/html-to-eds-forms` | TCS theme: a form at the end of the page reaches the bottom of the window, so its background (the glows at its bottom) fills the page below a short form instead of a white gap (the page, main, the last section and the form a flex column; `themes/tcs/tcs.css`) | User request | 21 December 2026 |
 | Branch `feature/html-to-eds-forms` | Universal Editor: an updated form's fields are rendered and annotated off the page and swapped in at once (before, the form was emptied first: the content tree, rebuilt on save, lost the fields until a refresh) | User request | 21 December 2026 |
 | Branch `feature/html-to-eds-forms` | Show only if: the dropdown shares its row with the field its value shows (Industry `Others` half width beside Other Industries, Column Span 6), full width again for another value; one column below 768px (`tcs-conditions.js` `spanOf` / `sharedSpan`, unit tested) | User request | 21 December 2026 |
+| Branch `feature/html-to-eds-forms` | TCS theme: date fields open the site calendar (`tcs-calendar.js`: round days, the chosen day a blue circle, today ringed, days outside the field's min / max not available, keyboard and Escape, placeholders `chooseDate`, `previousMonth`, `nextMonth`, `clearDate`, `today`, `dateUnavailable`); Save Details ready only with every required field valid (`tcs-entries.js`, unit tested; the Score input takes its unit's min / max); Saved Entries cards show the values in columns with a bin delete icon (`icons/trash.svg`) | User request | 21 December 2026 |

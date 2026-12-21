@@ -474,7 +474,7 @@ main .form.theme-tcs form fieldset.panel-wrapper > legend {
 /* buttons (Figma Button): 50px pills, 12px 16px 12px 24px, 8px to the 24px arrow; Send grey
    (#e6e6e6 at 70%, #949494 label and arrow) until every required field is filled in (is-ready),
    then the brand blue; the brand blue on hover and focus */
-main .form.theme-tcs button:not(.form-back, .saved-entries-delete) {
+main .form.theme-tcs button:not(.form-back, .saved-entries-delete, [class^='tcs-calendar']) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -497,18 +497,18 @@ main .form.theme-tcs button:not(.form-back, .saved-entries-delete) {
   transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
-main .form.theme-tcs button:not(.form-back, .saved-entries-delete):is(.is-ready, :hover, :focus-visible) {
+main .form.theme-tcs button:not(.form-back, .saved-entries-delete, [class^='tcs-calendar']):is(.is-ready, :hover, :focus-visible) {
   background: var(--color-bg-brand);
   color: var(--color-text-on-brand);
   opacity: 1;
 }
 
-main .form.theme-tcs button:not(.form-back, .saved-entries-delete):focus-visible {
+main .form.theme-tcs button:not(.form-back, .saved-entries-delete, [class^='tcs-calendar']):focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
-main .form.theme-tcs button:not(.form-back, .saved-entries-delete):disabled {
+main .form.theme-tcs button:not(.form-back, .saved-entries-delete, [class^='tcs-calendar']):disabled {
   cursor: not-allowed;
 }
 
@@ -548,4 +548,174 @@ main .form.theme-tcs .form-message.error-message {
   main .form.theme-tcs :is(input, select, textarea, button) {
     transition: none;
   }
+}
+
+/*
+ * The date fields' calendar (tcs-calendar.js), as the Form Variations calendar: the calendar
+ * button in the field (the browser's own picker hidden), a popup below it with round 44px days:
+ * today outlined, the chosen day the brand blue, other months muted, the days the field can't
+ * take grey (not-allowed, no fill on hover)
+ */
+main .form.theme-tcs form .field-wrapper[data-tcs-calendar] {
+  position: relative;
+}
+
+main .form.theme-tcs form .field-wrapper[data-tcs-calendar] > input {
+  padding-inline-end: 2.75rem;
+}
+
+main .form.theme-tcs form .field-wrapper[data-tcs-calendar] > input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+main .form.theme-tcs .tcs-calendar-toggle {
+  display: grid;
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-end: 0.75rem;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.9375rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--tcs-form-text);
+  cursor: pointer;
+}
+
+main .form.theme-tcs .tcs-calendar-toggle::before {
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentcolor;
+  content: '';
+  mask: url('../../../../icons/calendar.svg') center / contain no-repeat;
+}
+
+main .form.theme-tcs .tcs-calendar-toggle:focus-visible,
+main .form.theme-tcs .tcs-calendar :is(button):focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: -0.125rem;
+}
+
+main .form.theme-tcs .tcs-calendar {
+  position: absolute;
+  top: calc(100% - 0.75rem);
+  inset-inline-start: 0.75rem;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 20.25rem;
+  max-width: calc(100vw - 2.5rem);
+  border: 0.0625rem solid var(--color-border-default);
+  border-radius: var(--radius-m);
+  padding: var(--space-200);
+  background: var(--color-bg-default);
+  box-shadow: var(--shadow-400);
+  color: var(--tcs-form-text);
+  font-size: var(--body-font-size-s);
+}
+
+main .form.theme-tcs .tcs-calendar[hidden] {
+  display: none;
+}
+
+main .form.theme-tcs .tcs-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: var(--space-200);
+}
+
+main .form.theme-tcs .tcs-calendar-title {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+  font-weight: var(--font-weight-semibold);
+}
+
+main .form.theme-tcs .tcs-calendar-navs {
+  display: flex;
+}
+
+main .form.theme-tcs .tcs-calendar :is(.tcs-calendar-nav, .tcs-calendar-day, .tcs-calendar-action) {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+main .form.theme-tcs .tcs-calendar .tcs-calendar-nav {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+}
+
+main .form.theme-tcs .tcs-calendar .tcs-calendar-nav::before {
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentcolor;
+  content: '';
+  mask: url('../../../../icons/arrow-down.svg') center / contain no-repeat;
+}
+
+main .form.theme-tcs .tcs-calendar .tcs-calendar-previous::before {
+  transform: rotate(180deg);
+}
+
+main .form.theme-tcs .tcs-calendar-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+main .form.theme-tcs .tcs-calendar-grid :is(th, td) {
+  padding: 0;
+  text-align: center;
+}
+
+main .form.theme-tcs .tcs-calendar-grid th {
+  height: 2.25rem;
+  font-weight: var(--font-weight-medium);
+}
+
+main .form.theme-tcs .tcs-calendar .tcs-calendar-day {
+  width: 2.75rem;
+}
+
+main .form.theme-tcs .tcs-calendar .tcs-calendar-day.is-outside {
+  color: var(--color-text-secondary);
+}
+
+main .form.theme-tcs .tcs-calendar .tcs-calendar-day[aria-current='date'] {
+  box-shadow: inset 0 0 0 0.0625rem var(--tcs-form-text);
+}
+
+main .form.theme-tcs .tcs-calendar :is(.tcs-calendar-nav, .tcs-calendar-day, .tcs-calendar-action):hover {
+  background-color: var(--color-bg-secondary);
+}
+
+main .form.theme-tcs .tcs-calendar .tcs-calendar-day[aria-pressed='true'] {
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+  font-weight: var(--font-weight-semibold);
+}
+
+main .form.theme-tcs .tcs-calendar :is(.tcs-calendar-day, .tcs-calendar-action)[aria-disabled='true'] {
+  background: transparent;
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+main .form.theme-tcs .tcs-calendar-foot {
+  display: flex;
+  justify-content: space-between;
+}
+
+main .form.theme-tcs .tcs-calendar .tcs-calendar-action {
+  padding-inline: var(--space-300);
+  color: var(--color-text-brand);
+  font-weight: var(--font-weight-medium);
 }

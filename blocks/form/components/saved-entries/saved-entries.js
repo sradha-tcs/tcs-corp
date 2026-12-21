@@ -9,6 +9,7 @@
 import { subscribe } from '../../rules/index.js';
 import { getPlaceholders } from '../../../../utils/placeholders.js';
 import { scoreText } from '../../tcs-score.js';
+import { VALUE_CHECKS, entryReady as ready } from '../../tcs-entries.js';
 
 /** the panel's fields in the runtime model (its direct items) */
 const fieldsOf = (panel) => (panel?.items || []).filter((item) => item.fieldType !== 'button');
@@ -23,6 +24,27 @@ const shownValue = (item, t) => {
   const label = at >= 0 ? names[at] : value;
   return label == null ? '' : String(typeof label === 'object' ? label.value ?? '' : label);
 };
+
+/**
+ * Whether the panel's entry can be saved, from its shown fields on the page: required ones (the
+ * data-saved-required marker) filled in, every value valid (a Score's unit isn't a value)
+ * @param {Element} fieldDiv the panel
+ */
+function entryReady(fieldDiv) {
+  const fields = [...fieldDiv.querySelectorAll(':scope > .field-wrapper')]
+    .filter((wrapper) => !wrapper.hidden && !wrapper.classList.contains('button-wrapper'))
+    .map((wrapper) => {
+      const controls = [...wrapper.querySelectorAll('input, select, textarea')]
+        .filter((control) => !control.matches('[data-score-unit]')
+          && !control.disabled && control.type !== 'hidden');
+      const filled = controls.some((control) => (['checkbox', 'radio'].includes(control.type)
+        ? control.checked : String(control.value ?? '').trim() !== ''));
+      const valid = controls
+        .every((control) => !VALUE_CHECKS.some((check) => control.validity?.[check]));
+      return { required: wrapper.dataset.savedRequired === 'true', filled, valid };
+    });
+  return ready(fields);
+}
 
 export default async function decorate(fieldDiv, fieldJson, container, formId) {
   const t = await getPlaceholders();
@@ -59,13 +81,24 @@ export default async function decorate(fieldDiv, fieldJson, container, formId) {
     fieldDiv.dispatchEvent(new CustomEvent('saved-entries:change', { bubbles: true, detail: { name, count: entries.length } }));
   };
 
+  // Save Details turns the brand blue (is-ready, the TCS theme) once the panel's required fields
+  // are filled in and every value is valid; it stays operable before (a click shows the errors)
+  const refresh = () => {
+    save.classList.toggle('is-ready', entryReady(fieldDiv));
+  };
+  ['input', 'change', 'score:unit-change'].forEach((type) => fieldDiv.addEventListener(type, refresh));
+
   const render = () => {
-    list.replaceChildren(...entries.map(({ summary }, index) => {
+    list.replaceChildren(...entries.map(({ values }, index) => {
       const item = document.createElement('li');
       item.className = 'saved-entries-card';
-      const text = document.createElement('span');
-      text.className = 'saved-entries-summary';
-      text.textContent = summary;
+      // one column per value (Degree, Course, Year, Score), as the Form Variations entries
+      values.forEach((value) => {
+        const text = document.createElement('span');
+        text.className = 'saved-entries-value';
+        text.textContent = value;
+        item.append(text);
+      });
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'saved-entries-delete';
@@ -77,7 +110,7 @@ export default async function decorate(fieldDiv, fieldJson, container, formId) {
         status.textContent = t('entryDeleted', 'Entry deleted.');
         save.focus();
       });
-      item.append(text, remove);
+      item.append(remove);
       return item;
     }));
   };
@@ -117,17 +150,21 @@ export default async function decorate(fieldDiv, fieldJson, container, formId) {
         const unit = unitOf(item);
         if (unit) data[unit.dataset.scoreUnit] = unit.value;
       });
-      const summary = items.map((item) => {
+      const values = items.map((item) => {
         const unit = unitOf(item);
         return unit ? scoreText(item.value ?? '', unit.value) : shownValue(item, t);
-      }).filter(Boolean).join(' / ');
-      entries.push({ data, summary });
+      }).filter(Boolean);
+      entries.push({ data, values });
       items.forEach((item) => item.reset());
       element.querySelectorAll('.score-wrapper').forEach((field) => field.dispatchEvent(new CustomEvent('score:reset')));
       render();
       sync();
       status.textContent = t('entrySaved', 'Entry saved.');
+      // the emptied fields: Save Details is grey again (the runtime empties them a moment later)
+      refresh();
+      setTimeout(refresh, 100);
     });
+    refresh();
   });
 
   return fieldDiv;

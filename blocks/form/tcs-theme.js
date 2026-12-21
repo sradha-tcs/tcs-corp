@@ -6,10 +6,12 @@
  * - the label in the field: a text field, text area or dropdown shows its label (with * when
  *   required) as its placeholder; the label stays for assistive technology (visually hidden);
  * - the character counter under a text area with a maximum length (0/1500);
+ * - the calendar of the date fields (tcs-calendar.js: round days, keyboard, min / max);
  * - the submit button turns the brand blue once every required field is filled in (is-ready).
  */
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { isSafeUrl } from '../../utils/links.js';
+import decorateCalendars from './tcs-calendar.js';
 
 const TEXT_TYPES = ['text', 'email', 'tel', 'number', 'url', 'password', 'search'];
 
@@ -157,6 +159,8 @@ export default async function decorateTcsForm(block, form, formDef) {
     form.setAttribute('aria-labelledby', title.id);
   }
   labelInField(form);
+  // the date fields' calendar with round days (tcs-calendar.js)
+  decorateCalendars(form, t);
   counters(form, formDef, t);
   readyState(form);
 }

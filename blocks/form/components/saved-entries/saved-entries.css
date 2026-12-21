@@ -17,23 +17,35 @@
   display: none;
 }
 
+/* a saved entry: the grey card with one column per value (Degree, Course, Year, Score) and the
+   delete (bin) button at the end, as the Form Variations entries */
 .form fieldset.saved-entries .saved-entries-card {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-400);
-  border-radius: var(--radius-200, 0.5rem);
-  padding: var(--space-400);
+  gap: var(--space-100) var(--space-400);
+  min-height: 3.5rem;
+  border-radius: var(--radius-m);
+  padding: 0.375rem 0.375rem 0.375rem var(--space-400);
   background-color: var(--color-bg-secondary);
   color: var(--color-text-default);
   font-size: var(--body-font-size-m);
   line-height: 1.6;
 }
 
+.form fieldset.saved-entries .saved-entries-value {
+  flex: 1 1 0;
+  min-width: 4rem;
+  overflow-wrap: anywhere;
+}
+
 .form fieldset.saved-entries button.saved-entries-delete {
+  display: grid;
   flex: none;
-  width: 2.25rem;
-  min-height: 2.25rem;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  margin-inline-start: auto;
   border: 0;
   border-radius: var(--radius-full);
   padding: 0;
@@ -44,12 +56,11 @@
 
 .form fieldset.saved-entries button.saved-entries-delete::before {
   display: block;
-  width: 1rem;
-  height: 1rem;
-  margin: auto;
+  width: 1.25rem;
+  height: 1.25rem;
   background-color: currentcolor;
   content: '';
-  mask: url('../../../../icons/close.svg') center / contain no-repeat;
+  mask: url('../../../../icons/trash.svg') center / contain no-repeat;
 }
 
 .form fieldset.saved-entries button.saved-entries-delete:is(:hover, :focus-visible) {
