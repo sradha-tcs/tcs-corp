@@ -235,6 +235,15 @@
   --gen-carousel-counter-color: var(--color-text-on-neutral);
 }
 
+/* over a Testimonial: as over a light Teaser, white only over its Navy BG Color */
+.gen-carousel.arrows-counter:has(.gen-carousel-slide-active .testimonial:not(.bg-grey, .bg-navy)) {
+  --gen-carousel-counter-color: var(--color-text-default);
+}
+
+.gen-carousel.arrows-counter:has(.gen-carousel-slide-active .testimonial.bg-grey) {
+  --gen-carousel-counter-color: var(--color-text-neutral);
+}
+
 /*
  * over a light Teaser (no dark layout, BG Color or theme): the text colour, which follows the
  * section (light on the dark Section styles); a Grey Teaser is light everywhere, so always dark

@@ -811,6 +811,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.30 | The Additional tab fields are `container*` (AEM doesn't deliver a section's `classes_*`), applied to the carousel block | docs/handover revision history | 20 October 2026 |
 | Handover 2.31 | Container sections' Additional tab verified on aem.live (`data-containeranimation`, `data-containeranimationspeed`) | docs/handover revision history | 20 October 2026 |
 | — | Controls 1rem below the slides at every width and 0.5rem apart (design CarouselNavigation); inactive dots #767676 for 3:1 non-text contrast | KB-D-087 | 1 December 2026 |
+| Not recorded | Fix: 01 / 05 Counter with Arrows was invisible over Testimonial slides (white on white): the counter and arrows are dark over a Default / Grey Testimonial, white over Navy | Branch feature/carousel | 22 December 2026 |
 | Not recorded | Testimonial allowed as a slide (`gen-carousel` filter); its BG Color Grey / Navy fills the slide | Branch feature/carousel | 22 December 2026 |
 | Not recorded | White Circle Arrows (both options): 64px circles, 72px on hover / focus (scale 1.125); arrows 24px | Branch feature/carousel | 10 December 2026 |
 | Not recorded | White Circle Arrows (both options): 72px circles with 24px arrows, hover / focus brand blue with a white arrow and 110% scale; 01 / 05 Counter with Arrows: 44px circles with 24px arrows (bar height follows) | Branch feature/carousel | 10 December 2026 |
