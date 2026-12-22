@@ -12,8 +12,8 @@ import { readProperties, textOf } from '../../utils/properties.js';
 import { toSitePath } from '../../utils/urls.js';
 import {
   BLOCK_FIELDS, FOLDER_FIELDS, FOLDER_MODEL, ITEM_FIELDS, ITEM_MODEL, SOURCE_FOLDER_CLASS,
-  damFolderOf, fieldKey, groupByYear, normalizeYear, parseYearList, resourcePathOf, splitYears,
-  visibleYearsOf,
+  damFolderOf, decodeFolderReports, fieldKey, folderOfFile, groupByYear, normalizeYear,
+  parseYearList, resourcePathOf, splitYears, visibleYearsOf,
 } from './report-list-data.js';
 
 /*
@@ -33,15 +33,17 @@ import {
  *                                                      per tab (report-source-folder)
  *   Folder Tab (children)     folderYear            -> a year tab (the Folder Tabs' order first)
  *                             folderPath            -> its DAM folder: in Universal Editor the
- *                                                      tab lists the PDFs below it, and the
- *                                                      Report Items follow them, for the page
- *                                                      (report-list-dam.js); not on the page
+ *                                                      tab lists the PDFs below it
+ *                                                      (report-list-dam.js)
+ *                             folderReports         -> (hidden in the dialog) the folder's PDF
+ *                                                      list the editor saves; the page lists it
  */
 
 const ITEM_KEYS = ITEM_FIELDS.map(fieldKey);
 const FOLDER_KEYS = FOLDER_FIELDS.map(fieldKey);
-// a Folder Tab row: the cell of its dialog tab, then Financial Year and DAM Folder
+// a Folder Tab row: the cell of its dialog tab, then Financial Year, DAM Folder and PDF list
 const FOLDER_LAYOUT = [null, ...FOLDER_KEYS];
+const isListCell = (cell) => textOf(cell).startsWith('[');
 // the property rows; headingType is delivered as the heading's level, not as a row of its own
 const PROPERTY_KEYS = BLOCK_FIELDS.filter((name) => name !== 'headingType').map(fieldKey);
 
@@ -78,17 +80,19 @@ const isItemRow = (row) => row.children.length > 2;
 const cellValue = (cell) => (cell?.querySelector('a[href]')?.getAttribute('href') || textOf(cell)).trim();
 
 /**
- * A Folder Tab row: in Universal Editor by its model; on the page three cells, the first (its
- * dialog tab) empty and the last a DAM folder.
+ * A Folder Tab row: in Universal Editor by its model; on the page the cell of its dialog tab
+ * (empty), Financial Year, DAM Folder and, once the editor saved it, the PDF list (a Folder Tab
+ * saved before the list existed has three cells).
  */
 const isFolderRow = (row) => {
   const cells = [...row.children];
-  return cells.length === FOLDER_LAYOUT.length && !textOf(cells[0])
-    && !!damFolderOf(cellValue(cells.at(-1)));
+  return cells.length >= 3 && cells.length <= FOLDER_LAYOUT.length && !textOf(cells[0])
+    && !!damFolderOf(cellValue(cells[2]));
 };
 const FOLDER_MATCHERS = {
-  [fieldKey('folderYear')]: (cell) => !damFolderOf(cellValue(cell)),
+  [fieldKey('folderYear')]: (cell) => !damFolderOf(cellValue(cell)) && !isListCell(cell),
   [fieldKey('folderPath')]: (cell) => !!damFolderOf(cellValue(cell)),
+  [fieldKey('folderReports')]: isListCell,
 };
 
 /**
@@ -150,7 +154,9 @@ function readReports(rows) {
 /**
  * Reads the Folder Tab items, in authored order.
  * @param {Element[]} rows
- * @returns {{ row: Element, year: string, folder: string, path: string }[]} path: as authored
+ * @returns {{ row: Element, year: string, folder: string, path: string, saved: string,
+ *   pdfs: { path: string, title: string }[] }[]} path: the DAM Folder as authored; saved: the
+ *   saved PDF list as delivered; pdfs: that list
  */
 function readFolders(rows) {
   return rows.map((row) => {
@@ -159,13 +165,16 @@ function readFolders(rows) {
     // in Universal Editor by the field's name (data-aue-prop), else by its place
     const field = (name) => row.querySelector(`[data-aue-prop="${name}"]`) || cells[fieldKey(name)];
     // a DAM Folder that isn't a folder path is still read, so the editor can show it
-    const last = own.length > 1 && own.at(-1) !== field('folderYear') ? own.at(-1) : null;
-    const path = cellValue(field('folderPath')) || cellValue(last);
+    const second = own.length > 1 && own[1] !== field('folderYear') ? own[1] : null;
+    const path = cellValue(field('folderPath')) || (isListCell(second) ? '' : cellValue(second));
+    const saved = textOf(field('folderReports'));
     return {
       row,
       year: normalizeYear(textOf(field('folderYear'))),
       folder: damFolderOf(path),
       path,
+      saved,
+      pdfs: decodeFolderReports(saved),
     };
   });
 }
@@ -191,31 +200,28 @@ async function readFolderPdfs(folders) {
   }
 }
 
-// changes already saved per block in this editor session, so a re-render doesn't repeat them
-const savedChanges = new Map();
+// lists already saved in this editor session, so a re-render doesn't save them again
+const savedChanges = new Set();
 
 /**
- * Keeps the block's Report Items in step with the folders on AEM author (planSync, applySync)
- * and tells the author in the status line; the published page shows them once published.
+ * Saves each Folder Tab's PDF list when the folder changed (planSync, applySync), so the
+ * published page lists the same PDFs, deletes the Report Items of PDFs a Folder Tab lists, and
+ * tells the author in the status line.
  */
-async function syncFolders(dam, blockPath, folders, items, status, t) {
-  const saved = savedChanges.get(blockPath) || new Set();
-  savedChanges.set(blockPath, saved);
+async function syncFolders(dam, folders, items, status, t) {
   const plan = dam.planSync(folders, items);
-  plan.add = plan.add.filter(({ reportFile }) => !saved.has(`add ${dam.pathOf(reportFile)}`));
-  plan.update = plan.update.filter(({ resource, financialYear }) => !saved.has(`update ${resource} ${financialYear}`));
-  plan.remove = plan.remove.filter((resource) => !saved.has(`remove ${resource}`));
-  if (!plan.add.length && !plan.update.length && !plan.remove.length) return;
-  status.textContent = t('reportListFolderSaving', 'Updating the reports of the page from the DAM folders…');
+  plan.folders = plan.folders.filter(({ resource, value }) => !savedChanges.has(`${resource} ${value}`));
+  plan.remove = plan.remove.filter((resource) => !savedChanges.has(`remove ${resource}`));
+  if (!plan.folders.length && !plan.remove.length) return;
+  status.textContent = t('reportListFolderSaving', 'Saving the PDF lists of the DAM folders in the page…');
   try {
-    const changes = await dam.applySync(plan, { block: blockPath });
-    plan.add.forEach(({ reportFile }) => saved.add(`add ${dam.pathOf(reportFile)}`));
-    plan.update.forEach(({ resource, financialYear }) => saved.add(`update ${resource} ${financialYear}`));
-    plan.remove.forEach((resource) => saved.add(`remove ${resource}`));
-    status.textContent = t('reportListFolderSaved', 'The reports of the page were updated from the DAM folders ({count} changes): publish the page to show them on the site.')
+    const changes = await dam.applySync(plan);
+    plan.folders.forEach(({ resource, value }) => savedChanges.add(`${resource} ${value}`));
+    plan.remove.forEach((resource) => savedChanges.add(`remove ${resource}`));
+    status.textContent = t('reportListFolderSaved', 'The PDF lists of the DAM folders were saved in the page ({count} changes): publish the page to show them on the site.')
       .replace('{count}', changes);
   } catch {
-    status.textContent = t('reportListFolderSaveError', 'The reports of the page could not be updated from the DAM folders: reload the page; check your permissions on it.');
+    status.textContent = t('reportListFolderSaveError', 'The PDF lists of the DAM folders could not be saved in the page: reload the page; check your permissions on it.');
   }
 }
 
@@ -488,32 +494,28 @@ export default async function decorate(block) {
   const folderMode = block.classList.contains(SOURCE_FOLDER_CLASS);
   // Universal Editor: the block's and the Report Items' AEM paths (before instrumentation moves)
   const blockPath = resourcePathOf(block.dataset.aueResource);
-  reports.forEach((report) => {
+  [...reports, ...folders].forEach((entry) => {
     // eslint-disable-next-line no-param-reassign
-    report.resource = resourcePathOf(report.row.dataset.aueResource);
+    entry.resource = resourcePathOf(entry.row.dataset.aueResource);
   });
 
   /*
-   * DAM folder per tab in the editor: the tabs show the PDFs below the Folder Tabs' folders as
-   * they are now (a PDF's Report Item gives its title and instrumentation), with the Report
-   * Items of other PDFs (authored by hand); on the page, the Report Items
+   * DAM folder per tab: each Folder Tab lists the PDFs below its folder, in the editor as they
+   * are now (read from the DAM), on the page as the editor saved them; Report Items of other
+   * files (authored by hand) are listed too, those of the folders' PDFs not (they are deleted)
    */
-  const live = folderMode && blockPath && folders.length ? await readFolderPdfs(folders) : null;
+  const valid = folders.filter(({ year, folder }) => year && folder);
+  const live = folderMode && blockPath && valid.length ? await readFolderPdfs(folders) : null;
+  const listed = live && !live.error ? live.folders : valid;
   let shown = reports;
-  if (live && !live.error) {
-    const { dam } = live;
-    const byPath = new Map(reports.map((report) => [dam.pathOf(report.file), report]));
-    const fromFolders = live.folders.flatMap((tab) => tab.pdfs.map((pdf) => {
-      const item = byPath.get(dam.pathOf(pdf.path));
-      return {
-        row: item?.row || null,
-        title: item?.title || pdf.title,
-        year: tab.year,
-        href: toSitePath(pdf.path),
-      };
-    }));
-    const byHand = reports.filter(({ file }) => !dam.folderOfFile(file, live.folders));
-    shown = [...fromFolders, ...byHand];
+  if (folderMode) {
+    const fromFolders = listed.flatMap((tab) => tab.pdfs.map((pdf) => ({
+      row: null,
+      title: pdf.title,
+      year: tab.year,
+      href: toSitePath(pdf.path),
+    })));
+    shown = [...fromFolders, ...reports.filter(({ file }) => !folderOfFile(file, valid))];
   }
   const complete = shown.filter(({ title, href }) => title && href);
   const incomplete = shown.filter((report) => !complete.includes(report) && report.row);
@@ -556,7 +558,7 @@ export default async function decorate(block) {
         .replace('{value}', path)}`;
     }
     if (live?.error) return `${label}: ${t('reportListFolderReadError', 'the DAM folder could not be read: check its path and your access to it.')}`;
-    const count = live?.folders.find((tab) => tab.folder === folder)?.pdfs.length || 0;
+    const count = listed.find((tab) => tab.folder === folder)?.pdfs.length || 0;
     if (!count) return `${label}: ${t('reportListFolderNoPdfs', 'no PDFs found in {folder} or its subfolders.').replace('{folder}', folder)}`;
     return `${label}: ${t('reportListFolderCount', '{count} PDFs.').replace('{count}', count)}`;
   };
@@ -597,7 +599,7 @@ export default async function decorate(block) {
 
   if (live && !live.error) {
     const items = reports.filter(({ resource }) => resource)
-      .map(({ resource, file, year }) => ({ resource, file, year }));
-    syncFolders(live.dam, blockPath, live.folders, items, status, t);
+      .map(({ resource, file }) => ({ resource, file }));
+    syncFolders(live.dam, live.folders, items, status, t);
   }
 }

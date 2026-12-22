@@ -3,12 +3,11 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  FOLDER_FIELDS, FOLDER_MODEL, ITEM_MODEL, ITEM_NAME, ITEM_RESOURCE_TYPE, SOURCE_FOLDER_CLASS,
-  damFolderOf, resourcePathOf,
+  FOLDER_FIELDS, FOLDER_MODEL, SOURCE_FOLDER_CLASS,
+  damFolderOf, decodeFolderReports, encodeFolderReports, folderOfFile, pathOf, resourcePathOf,
 } from '../../blocks/report-list/report-list-data.js';
 import {
-  FolderError, applySync, assignPdfs, folderOfFile, listFolderPdfs, pathOf, pdfQueryUrl, pdfsOf,
-  planSync, reportItemForm, reportTitleOf,
+  FolderError, applySync, assignPdfs, listFolderPdfs, pdfQueryUrl, pdfsOf, planSync, reportTitleOf,
 } from '../../blocks/report-list/report-list-dam.js';
 
 const FOLDER = '/content/dam/tcs-corp/investors/compliance/2025-26';
@@ -54,6 +53,7 @@ describe('Report List folder PDFs', () => {
         { 'jcr:path': `${FOLDER}/logo.png`, 'jcr:content': { metadata: { 'dc:format': 'image/png' } } },
         { 'jcr:path': `${FOLDER}/Annual%20Return`, 'jcr:content/metadata/dc:format': 'application/pdf' },
         { 'jcr:path': `${FOLDER}/q2-audit.PDF`, 'jcr:content': { metadata: { 'dc:title': ['', ' Q2 Audit '] } } },
+        { 'jcr:path': `${FOLDER}/q2-audit.PDF/subassets/page1.pdf` },
         {},
       ],
     });
@@ -94,50 +94,69 @@ describe('Report List Folder Tabs of the PDFs', () => {
   });
 });
 
-describe('Report List Report Items in step with the folders', () => {
+describe('Report List saved PDF lists', () => {
+  const pdfs = [{ path: `${FOLDER}/a.pdf`, title: 'A' }, { path: `${FOLDER}/q1/b c.pdf`, title: 'B' }];
+  it('are saved as JSON and read back in order', () => {
+    assert.deepEqual(decodeFolderReports(encodeFolderReports(pdfs)), pdfs);
+  });
+  it('are empty when not saved yet or not a list', () => {
+    assert.deepEqual(decodeFolderReports(''), []);
+    assert.deepEqual(decodeFolderReports('not json'), []);
+    assert.deepEqual(decodeFolderReports('{"a":1}'), []);
+  });
+  it('skip entries that are not paths and title untitled ones by their file name', () => {
+    assert.deepEqual(decodeFolderReports(`[["javascript:x","X"],[1,"Y"],["${FOLDER}/c.pdf",""]]`), [{ path: `${FOLDER}/c.pdf`, title: 'c' }]);
+  });
+});
+
+describe('Report List page saves of the folders', () => {
   const folders = [{
-    year: '2025-26',
-    folder: FOLDER,
-    pdfs: [{ path: `${FOLDER}/a.pdf`, title: 'A' }, { path: `${FOLDER}/b c.pdf`, title: 'B' }, { path: `${FOLDER}/new.pdf`, title: 'New' }],
+    resource: '/p/folder1', year: '2025-26', folder: FOLDER, saved: '', pdfs: [{ path: `${FOLDER}/a.pdf`, title: 'A' }],
+  }, {
+    resource: '/p/folder2', year: '2024-25', folder: `${FOLDER}-b`, saved: encodeFolderReports([{ path: `${FOLDER}-b/x.pdf`, title: 'X' }]), pdfs: [{ path: `${FOLDER}-b/x.pdf`, title: 'X' }],
   }];
-  const item = (resource, file, year = '2025-26') => ({ resource, file, year });
-  it('add the new PDFs in the folder order, keep the listed ones, delete those that left', () => {
-    const plan = planSync(folders, [
-      item('/p/i1', `${FOLDER}/a.pdf`),
-      item('/p/i2', `https://author.example${FOLDER}/b%20c.pdf`),
-      item('/p/i3', `${FOLDER}/gone.pdf`),
-    ]);
-    assert.deepEqual(plan.add, [{ reportName: 'New', financialYear: '2025-26', reportFile: `${FOLDER}/new.pdf` }]);
-    assert.deepEqual(plan.update, []);
-    assert.deepEqual(plan.remove, ['/p/i3']);
-  });
-  it('move a listed PDF to its Folder Tab year', () => {
-    const plan = planSync(folders, [item('/p/i1', `${FOLDER}/a.pdf`, '2024-25')]);
-    assert.deepEqual(plan.update, [{ resource: '/p/i1', financialYear: '2025-26' }]);
-  });
-  it('leave Report Items of other files (authored by hand) as they are', () => {
-    const plan = planSync(folders, [item('/p/x', '/content/dam/other/x.pdf', 'Archive'), item('/p/y', '')]);
+  it('save the PDF list of each Folder Tab whose saved list differs, add no Report Items', () => {
+    const plan = planSync(folders, []);
+    assert.deepEqual(plan.folders, [{ resource: '/p/folder1', value: encodeFolderReports(folders[0].pdfs) }]);
     assert.deepEqual(plan.remove, []);
-    assert.deepEqual(plan.update, []);
+    assert.equal(plan.add, undefined);
   });
-  it('delete a second Report Item of the same PDF', () => {
-    const plan = planSync(folders, [item('/p/i1', `${FOLDER}/a.pdf`), item('/p/i9', `${FOLDER}/a.pdf`)]);
-    assert.deepEqual(plan.remove, ['/p/i9']);
+  it('delete the Report Items of the folders PDFs, keep those of other files', () => {
+    const plan = planSync(folders, [
+      { resource: '/p/i1', file: `${FOLDER}/a.pdf` },
+      { resource: '/p/i2', file: `https://author.example${FOLDER}-b/x.pdf` },
+      { resource: '/p/i3', file: '/content/dam/other/y.pdf' },
+      { resource: '/p/i4', file: '' },
+    ]);
+    assert.deepEqual(plan.remove, ['/p/i1', '/p/i2']);
   });
-  it('are saved with the properties Universal Editor gives a new Report Item', () => {
-    const form = reportItemForm({ reportName: 'D', financialYear: '2025-26', reportFile: `${FOLDER}/d.pdf` });
-    assert.equal(form.get('sling:resourceType'), ITEM_RESOURCE_TYPE);
-    assert.equal(form.get('name'), ITEM_NAME);
-    assert.equal(form.get('model'), ITEM_MODEL);
-    assert.deepEqual(
-      [form.get('reportName'), form.get('financialYear'), form.get('reportFile')],
-      ['D', '2025-26', `${FOLDER}/d.pdf`],
-    );
+  it('save nothing when the lists are saved already', () => {
+    const plan = planSync([{ ...folders[1] }], []);
+    assert.deepEqual(plan, { folders: [], remove: [] });
+  });
+});
+
+describe('Report List Folder Tabs of the PDFs', () => {
+  const tabs = [
+    { year: '2025-26', folder: FOLDER },
+    { year: 'Q1', folder: `${FOLDER}/q1` },
+  ];
+  it('give a PDF to the most specific folder holding it', () => {
+    assert.equal(folderOfFile(`${FOLDER}/q1/a.pdf`, tabs).year, 'Q1');
+    assert.equal(folderOfFile(`${FOLDER}/b.pdf`, tabs).year, '2025-26');
+    assert.equal(folderOfFile(`${FOLDER}-old/c.pdf`, tabs), null);
+  });
+  it('list each PDF under one Folder Tab only', () => {
+    const pdfs = [{ path: `${FOLDER}/b.pdf` }, { path: `${FOLDER}/q1/a.pdf` }];
+    const assigned = assignPdfs([{ ...tabs[0], pdfs }, { ...tabs[1], pdfs: [pdfs[1]] }]);
+    assert.deepEqual(assigned.map(({ pdfs: list }) => list.map(({ path }) => path)), [[`${FOLDER}/b.pdf`], [`${FOLDER}/q1/a.pdf`]]);
+  });
+  it('compare paths decoded', () => {
+    assert.equal(pathOf(`${FOLDER}/b%20c.pdf`), `${FOLDER}/b c.pdf`);
   });
 });
 
 describe('Report List DAM folder requests', () => {
-  const BLOCK = '/content/site/page/jcr:content/root/section/report_list';
   const json = (body, status = 200) => ({ ok: status < 400, status, json: async () => body });
   const author = (answers) => {
     const calls = [];
@@ -160,30 +179,28 @@ describe('Report List DAM folder requests', () => {
     await assert.rejects(listFolderPdfs(FOLDER, fetch), (error) => error instanceof FolderError
       && error.step === 'folder' && error.status === 403 && error.folder === FOLDER);
   });
-  it('add, update and delete Report Items one after another with the CSRF token', async () => {
+  it('save the lists on the Folder Tabs and delete Report Items, with the CSRF token', async () => {
     const { fetch, calls } = author({});
     const done = await applySync({
-      add: [{ reportName: 'N', financialYear: '2025-26', reportFile: `${FOLDER}/n.pdf` }],
-      update: [{ resource: `${BLOCK}/item_1`, financialYear: '2025-26' }],
-      remove: [`${BLOCK}/item_2`],
-    }, { block: BLOCK, fetch });
-    assert.equal(done, 3);
+      folders: [{ resource: '/p/folder1', value: '[["/content/dam/a/x.pdf","X"]]' }],
+      remove: ['/p/item1'],
+    }, { fetch });
+    assert.equal(done, 2);
     const posts = calls.filter(({ method }) => method === 'POST');
-    assert.deepEqual(posts.map(({ url }) => url), [`${BLOCK}/*`, `${BLOCK}/item_1`, `${BLOCK}/item_2`]);
-    assert.equal(posts[0].body.get('reportFile'), `${FOLDER}/n.pdf`);
-    assert.equal(posts[1].body.get('financialYear'), '2025-26');
-    assert.equal(posts[2].body.get(':operation'), 'delete');
+    assert.deepEqual(posts.map(({ url }) => url), ['/p/folder1', '/p/item1']);
+    assert.equal(posts[0].body.get('folderReports'), '[["/content/dam/a/x.pdf","X"]]');
+    assert.equal(posts[1].body.get(':operation'), 'delete');
     assert.ok(posts.every(({ headers, credentials }) => headers['CSRF-Token'] === 'csrf-1' && credentials === 'same-origin'));
   });
   it('make no request when nothing changes', async () => {
     const { fetch, calls } = author({});
-    assert.equal(await applySync({ add: [], update: [], remove: [] }, { block: BLOCK, fetch }), 0);
+    assert.equal(await applySync({ folders: [], remove: [] }, { fetch }), 0);
     assert.equal(calls.length, 0);
   });
   it('fail as save when the page cannot be updated', async () => {
     const { fetch } = author({ saves: [json({}, 500)] });
     await assert.rejects(
-      applySync({ add: [], update: [], remove: [`${BLOCK}/item_2`] }, { block: BLOCK, fetch }),
+      applySync({ folders: [], remove: ['/p/item2'] }, { fetch }),
       (error) => error.step === 'save' && error.status === 500,
     );
   });
@@ -198,17 +215,14 @@ describe('Report List DAM folder per tab and _report-list.json', () => {
     assert.equal(source.value, '');
     assert.deepEqual(source.options.map(({ value }) => value), ['', SOURCE_FOLDER_CLASS]);
   });
-  it('reads every Folder Tab field, after its dialog tab, all mandatory', () => {
+  it('reads every Folder Tab field, after its dialog tab; year and folder mandatory, the PDF list hidden', () => {
     const folder = fields(FOLDER_MODEL);
     assert.equal(folder[0].component, 'tab');
     assert.deepEqual(folder.slice(1).map(({ name }) => name), FOLDER_FIELDS);
-    assert.ok(folder.slice(1).every(({ required }) => required === true));
-  });
-  it('saves Report Items with the Report Item template of the JSON', () => {
-    const item = model.definitions.find(({ id }) => id === ITEM_MODEL).plugins.xwalk.page;
-    assert.equal(item.resourceType, ITEM_RESOURCE_TYPE);
-    assert.equal(item.template.name, ITEM_NAME);
-    assert.equal(item.template.model, ITEM_MODEL);
+    const byName = Object.fromEntries(folder.map((f) => [f.name, f]));
+    assert.ok(byName.folderYear.required && byName.folderPath.required);
+    assert.ok(byName.folderReports.condition, 'the PDF list is hidden in the dialog');
+    assert.ok(!byName.folderReports.required);
   });
   it('lets the Report List hold Folder Tabs', () => {
     const folder = model.definitions.find(({ id }) => id === FOLDER_MODEL).plugins.xwalk.page.template;

@@ -889,6 +889,21 @@
             "regExp": "/content/dam/.+",
             "customErrorMsg": "Enter the DAM folder's path, e.g. /content/dam/tcs-corp/investors/compliance/2025-26 (an AEM Assets address of the folder works too)."
           }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "folderReports",
+          "label": "PDF list (saved by the editor)",
+          "description": "Filled automatically from the DAM Folder when the page is open in the editor, so the published page lists the folder's PDFs. Not shown in the dialog.",
+          "condition": {
+            "===": [
+              {
+                "var": "folderTab"
+              },
+              "never shown"
+            ]
+          }
         }
       ]
     }

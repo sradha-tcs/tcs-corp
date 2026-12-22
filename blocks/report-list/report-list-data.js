@@ -15,17 +15,14 @@ export const BLOCK_MODEL = 'report-list';
 export const ITEM_MODEL = 'report-list-item';
 export const BLOCK_FIELDS = ['heading', 'headingType', 'financialYears', 'visibleYears', 'moreLabel'];
 export const ITEM_FIELDS = ['reportName', 'financialYear', 'reportFile'];
-/** the Report Item's template name and resource type, as AEM stores a new Report Item */
-export const ITEM_NAME = 'Report Item';
-export const ITEM_RESOURCE_TYPE = 'core/franklin/components/block/v1/block/item';
 /*
  * Report Source DAM folder per tab (classes_reportsource, a block class): Folder Tab children
- * (a tab cell, then Financial Year and DAM Folder) whose Load PDFs adds the folder's PDFs as
- * Report Items
+ * (a tab cell, then Financial Year, DAM Folder and the folder's PDF list, a field hidden in the
+ * dialog that the editor fills from the folder, so the published page can list the PDFs)
  */
 export const SOURCE_FOLDER_CLASS = 'report-source-folder';
 export const FOLDER_MODEL = 'report-list-folder';
-export const FOLDER_FIELDS = ['folderYear', 'folderPath'];
+export const FOLDER_FIELDS = ['folderYear', 'folderPath', 'folderReports'];
 
 /** the AEM path of an editor resource (urn:aemconnection:/content/... -> /content/...) */
 export const resourcePathOf = (resource) => String(resource ?? '').replace(/^urn:[^:]+:/, '');
@@ -54,6 +51,61 @@ export function damFolderOf(value) {
   const folder = text.slice(start).split(/[?#&]/)[0].replace(/\.html$/i, '').replace(/\/+$/, '').trim();
   if (folder.length <= '/content/dam/'.length || /\.[a-z][a-z0-9]{1,4}$/i.test(folder)) return '';
   return folder;
+}
+
+/** a path or URL as a decoded path, so a DAM path and its link compare equal */
+export function pathOf(value) {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '';
+  try {
+    return decodeURI(new URL(raw, 'https://localhost').pathname);
+  } catch {
+    return raw;
+  }
+}
+
+/**
+ * The Folder Tab a file belongs to: the one with the most specific folder holding it.
+ * @template {{ folder: string }} F
+ * @param {string} file a path or link
+ * @param {F[]} folders
+ * @returns {F|null}
+ */
+export function folderOfFile(file, folders) {
+  const path = pathOf(file);
+  return folders
+    .filter(({ folder }) => folder && path.startsWith(`${folder}/`))
+    .sort((a, b) => b.folder.length - a.folder.length)[0] || null;
+}
+
+/**
+ * A Folder Tab's PDF list as saved in its hidden field: JSON, [[path, title], ...] in order.
+ * @param {{ path: string, title: string }[]} pdfs
+ * @returns {string}
+ */
+export const encodeFolderReports = (pdfs) => JSON.stringify(
+  pdfs.map(({ path, title }) => [path, title]),
+);
+
+/**
+ * The PDF list saved in a Folder Tab (encodeFolderReports); [] when empty or not a list.
+ * @param {string} text
+ * @returns {{ path: string, title: string }[]}
+ */
+export function decodeFolderReports(text) {
+  let list;
+  try {
+    list = JSON.parse(String(text ?? '').trim() || '[]');
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((entry) => Array.isArray(entry) && typeof entry[0] === 'string' && entry[0].startsWith('/'))
+    .map(([path, title]) => ({
+      path,
+      title: (typeof title === 'string' && title.trim()) || path.split('/').pop().replace(/\.pdf$/i, ''),
+    }));
 }
 
 /**

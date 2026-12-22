@@ -1,26 +1,15 @@
 /*
  * Report List, Report Source DAM folder per tab (AEM author only, in Universal Editor): lists the
  * PDFs below each Folder Tab's DAM folder with the author's QueryBuilder, so the editor shows the
- * tabs with them at once, and keeps the block's Report Items in step with the folders (Sling POST
- * servlet, with the author's CSRF token): a Report Item is added for a new PDF, moved to the
- * Folder Tab's year, or deleted when its PDF left the folder. The published page renders those
- * Report Items (it can't read the DAM), so it matches the editor once the page is published.
+ * tabs with them at once, and saves each folder's PDF list in its Folder Tab (the hidden field
+ * folderReports; Sling POST servlet, with the author's CSRF token), so the published page, which
+ * can't read the DAM, lists the same PDFs once the page is published. No Report Items are added;
+ * Report Items of PDFs in a Folder Tab's folder (added by an earlier version) are deleted.
  * The page in the editor is served by AEM author, so the requests are same-origin and use the
  * author's own login: no host, credential or environment id in the code. Imported only in the
  * editor (report-list.js). Tested in test/report-list/report-list-dam.test.mjs.
  */
-import { ITEM_MODEL, ITEM_NAME, ITEM_RESOURCE_TYPE } from './report-list-data.js';
-
-/** a path or URL as a decoded path, so the DAM path and its link compare equal */
-export function pathOf(value) {
-  const raw = String(value ?? '').trim();
-  if (!raw) return '';
-  try {
-    return decodeURI(new URL(raw, 'https://localhost').pathname);
-  } catch {
-    return raw;
-  }
-}
+import { encodeFolderReports, folderOfFile, pathOf } from './report-list-data.js';
 
 /** the QueryBuilder request of the assets below the folder (subfolders too), by path */
 export function pdfQueryUrl(folder) {
@@ -60,7 +49,9 @@ export function reportTitleOf(path, title) {
 export function pdfsOf(json) {
   return (json?.hits || [])
     .map((hit) => ({ hit, path: hit?.['jcr:path'] || '' }))
-    .filter(({ hit, path }) => path && (/\.pdf$/i.test(path)
+    // not the page-by-page copies AEM may make of a PDF (its subassets)
+    .filter(({ path }) => path && !path.includes('/subassets/'))
+    .filter(({ hit, path }) => (/\.pdf$/i.test(path)
       || firstText(metadataOf(hit, 'dc:format')).toLowerCase() === 'application/pdf'))
     .map(({ hit, path }) => ({ path, title: reportTitleOf(path, metadataOf(hit, 'dc:title')) }));
 }
@@ -87,14 +78,6 @@ export async function listFolderPdfs(folder, fetch = window.fetch.bind(window)) 
   return pdfsOf(await answer.json());
 }
 
-/** the Folder Tab a file belongs to: the one with the most specific folder holding it */
-export function folderOfFile(file, folders) {
-  const path = pathOf(file);
-  return folders
-    .filter(({ folder }) => folder && path.startsWith(`${folder}/`))
-    .sort((a, b) => b.folder.length - a.folder.length)[0] || null;
-}
-
 /**
  * The PDFs of each Folder Tab: those below its folder that no more specific Folder Tab holds
  * (a Folder Tab of a subfolder takes its PDFs).
@@ -109,66 +92,37 @@ export function assignPdfs(folders) {
 }
 
 /**
- * What to change so the Report Items match the folders. Only Report Items whose PDF is below a
- * Folder Tab's folder are managed; the others (authored by hand) are left as they are. A
- * managed Report Item keeps its title (an author may have changed it).
- * @param {{ year: string, folder: string, pdfs: Object[] }[]} folders read (assignPdfs)
- * @param {{ resource: string, file: string, year: string }[]} items the block's Report Items
- * @returns {{ add: Object[], update: { resource: string, financialYear: string }[],
- *   remove: string[] }}
+ * What to save so the page lists the folders' PDFs: the PDF list of each Folder Tab whose saved
+ * list differs, and the Report Items of PDFs in a Folder Tab's folder to delete (the tab lists
+ * them already). Report Items of other files (authored by hand) are left as they are.
+ * @param {{ resource: string, saved: string, folder: string, pdfs: Object[] }[]} folders
+ *   read (assignPdfs); resource: the Folder Tab's AEM path; saved: its saved list
+ * @param {{ resource: string, file: string }[]} items the block's Report Items
+ * @returns {{ folders: { resource: string, value: string }[], remove: string[] }}
  */
 export function planSync(folders, items) {
-  const plan = { add: [], update: [], remove: [] };
-  const byPath = new Map();
-  items.forEach((item) => {
-    const path = pathOf(item.file);
-    if (!path || !folderOfFile(path, folders)) return;
-    if (byPath.has(path)) plan.remove.push(item.resource); // the same PDF listed twice
-    else byPath.set(path, item);
-  });
-  const kept = new Set();
-  folders.forEach(({ year, pdfs }) => pdfs.forEach(({ path, title }) => {
-    const key = pathOf(path);
-    const item = byPath.get(key);
-    if (!item) {
-      plan.add.push({ reportName: title, financialYear: year, reportFile: path });
-      return;
-    }
-    kept.add(key);
-    if (item.year !== year) plan.update.push({ resource: item.resource, financialYear: year });
-  }));
-  byPath.forEach((item, path) => {
-    if (!kept.has(path)) plan.remove.push(item.resource);
-  });
-  return plan;
-}
-
-/** the Sling POST form of a new Report Item (the properties Universal Editor gives one) */
-export function reportItemForm(report) {
-  return new URLSearchParams({
-    'sling:resourceType': ITEM_RESOURCE_TYPE,
-    name: ITEM_NAME,
-    model: ITEM_MODEL,
-    reportName: report.reportName,
-    financialYear: report.financialYear,
-    reportFile: report.reportFile,
-    ':nameHint': 'item',
-    _charset_: 'utf-8',
-  });
+  return {
+    folders: folders
+      .filter(({ resource }) => resource)
+      .map(({ resource, saved, pdfs }) => ({ resource, value: encodeFolderReports(pdfs), saved }))
+      .filter(({ value, saved }) => value !== String(saved ?? '').trim())
+      .map(({ resource, value }) => ({ resource, value })),
+    remove: items
+      .filter(({ resource, file }) => resource && pathOf(file) && folderOfFile(file, folders))
+      .map(({ resource }) => resource),
+  };
 }
 
 /**
- * Applies a plan (planSync) to the block on AEM author: adds the new Report Items at its end in
- * the folders' order, updates the years, deletes the Report Items whose PDF left the folder.
- * @param {{ add: Object[], update: Object[], remove: string[] }} plan
- * @param {{ block: string, fetch?: Function }} options block: the block's AEM path
+ * Saves a plan (planSync) on AEM author, one request after another.
+ * @param {{ folders: { resource: string, value: string }[], remove: string[] }} plan
+ * @param {{ fetch?: Function }} [options]
  * @returns {Promise<number>} the changes made
  */
-export async function applySync(plan, { block, fetch = window.fetch.bind(window) }) {
+export async function applySync(plan, { fetch = window.fetch.bind(window) } = {}) {
   const form = (fields) => new URLSearchParams({ ...fields, _charset_: 'utf-8' });
   const requests = [
-    ...plan.add.map((report) => [`${block}/*`, reportItemForm(report)]),
-    ...plan.update.map(({ resource, financialYear }) => [resource, form({ financialYear })]),
+    ...plan.folders.map(({ resource, value }) => [resource, form({ folderReports: value })]),
     ...plan.remove.map((resource) => [resource, form({ ':operation': 'delete' })]),
   ];
   if (!requests.length) return 0;
@@ -176,7 +130,6 @@ export async function applySync(plan, { block, fetch = window.fetch.bind(window)
   if (!tokenAnswer.ok) throw new FolderError('save', tokenAnswer.status);
   const { token } = await tokenAnswer.json();
   let done = 0;
-  // one after another, so the new Report Items keep the folders' order
   // eslint-disable-next-line no-restricted-syntax
   for (const [url, body] of requests) {
     // eslint-disable-next-line no-await-in-loop
