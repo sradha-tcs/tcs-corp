@@ -70,6 +70,10 @@
             {
               "name": "Gray",
               "value": "second-text-gray"
+            },
+            {
+              "name": "Blue",
+              "value": "second-text-blue"
             }
           ]
         },
