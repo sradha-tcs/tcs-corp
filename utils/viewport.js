@@ -50,10 +50,13 @@ export function watchVisibility(el, callback, options = {}) {
 }
 
 /**
- * The current breakpoint (the project's: mobile <= 640px, tablet 641-1023px, desktop >= 1024px).
+ * The current breakpoint (by default the project's: mobile <= 640px, tablet 641-1023px, desktop
+ * >= 1024px; a block on other breakpoints passes their minimum widths, e.g. the List and Cards
+ * the D2 600 / 1200px).
+ * @param {{ tablet: number, desktop: number }} [breakpoints] the minimum widths in px
  * @returns {'desktop'|'tablet'|'mobile'}
  */
-export function currentBreakpoint() {
-  if (window.matchMedia('(min-width: 1024px)').matches) return 'desktop';
-  return window.matchMedia('(min-width: 641px)').matches ? 'tablet' : 'mobile';
+export function currentBreakpoint({ tablet = 641, desktop = 1024 } = {}) {
+  if (window.matchMedia(`(min-width: ${desktop}px)`).matches) return 'desktop';
+  return window.matchMedia(`(min-width: ${tablet}px)`).matches ? 'tablet' : 'mobile';
 }

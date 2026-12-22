@@ -3,11 +3,3 @@
  * variations 1-14), in styles/card-list.css.
  */
 @import url('../../styles/card-list.css');
-
-/*
- * Heading type H1 (Cards only): the site's H1 (design Heading 1: 32 / 36 / 40 / 48px, 1.15,
- * -0.03em) in medium, as the design's collection section headings (FourColumnSlider)
- */
-.cards.card-list h1.list-title {
-  font-weight: var(--font-weight-medium);
-}

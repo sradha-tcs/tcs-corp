@@ -1563,7 +1563,7 @@
             }
           ],
           "value": "",
-          "description": "The card title's font size: the site's heading sizes (larger from the tablet up); the heading level stays as it is. Default: the card style's size."
+          "description": "The card title's size: the site's D2 heading styles with their line height and letter spacing (larger from the tablet up); the heading level stays as it is. Default: the card style's size."
         },
         {
           "component": "select",

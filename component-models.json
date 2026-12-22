@@ -4090,7 +4090,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on desktop (1024px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on desktop (1200px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -4217,7 +4217,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on tablet (641 to 1023px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on tablet (600 to 1199px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -4344,7 +4344,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on mobile (up to 640px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on mobile (below 600px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -5842,11 +5842,11 @@
             "value": ""
           },
           {
-            "name": "96px",
+            "name": "Display 1 (44 / 64 / 96px)",
             "value": "96"
           },
           {
-            "name": "48px",
+            "name": "Display 3 (24 / 36 / 48px)",
             "value": "48"
           },
           {
@@ -5875,7 +5875,7 @@
           }
         ],
         "value": "",
-        "description": "The title's font size on every card style; H1 to H6 are the site's heading sizes (larger from the tablet up). The heading level stays as it is."
+        "description": "The title's size on every card style, in the site's D2 type with its line height and letter spacing (larger from the tablet up): Display 1, Display 3 or H1 to H6. The heading level stays as it is."
       },
       {
         "component": "richtext",
@@ -21658,7 +21658,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on desktop (1024px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on desktop (1200px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -21785,7 +21785,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on tablet (641 to 1023px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on tablet (600 to 1199px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -21912,7 +21912,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on mobile (up to 640px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on mobile (below 600px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -23684,7 +23684,7 @@
           }
         ],
         "value": "",
-        "description": "The card title's font size: the site's heading sizes (larger from the tablet up); the heading level stays as it is. Default: the card style's size."
+        "description": "The card title's size: the site's D2 heading styles with their line height and letter spacing (larger from the tablet up); the heading level stays as it is. Default: the card style's size."
       },
       {
         "component": "select",

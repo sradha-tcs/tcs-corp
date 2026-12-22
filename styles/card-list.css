@@ -3,7 +3,8 @@
  * List and Cards blocks (imported by their block CSS; markup from
  * decorators/card-list-decorator.js). A header (title, description, CTA), then cards (image,
  * panel, report, statistic, feature) or rows of links, in a grid or a horizontal scroller
- * chosen per breakpoint: mobile (<= 640px), tablet (641-1023px), desktop (>= 1024px), with the
+ * chosen per breakpoint (D2, KB-D-126): mobile (< 600px), tablet (600-1199px), desktop
+ * (>= 1200px), with the
  * classes {breakpoint}-grid / -scroll, -controls, -indicator and the custom properties
  * --list-{columns,gap,visible,card-width}-{breakpoint} set by the decorator.
  * Type, spacing, colours and radii are the design system's tokens (KB-D-086 / KB-D-087: the
@@ -39,16 +40,18 @@
 
   /*
    * type scale (the type tokens step per breakpoint): image card title Heading 5 semibold (design
-   * article-card), panel and report title Heading 3 medium (design theme-card), statistic (design
-   * stat-card), label kicker and meta regular (design article-card metadata), row title Display 3
-   * at every width, medium (design list-showcase article-row; KB-D-107), feature
-   * title Heading 2 regular (the global H2, KB-D-114; was Heading 1)
+   * article-card), panel title Heading 3 semibold and report title Heading 3 medium (design
+   * theme-card), statistic (design stat-card), kicker and meta Label 1 on panel, image and feature
+   * cards and rows (KB-D-128 to KB-D-131), else the 12px label regular (design article-card
+   * metadata), row title Display 3 at every width, regular (the global D2 Display 3, KB-D-131; was
+   * medium, KB-D-107; design list-showcase article-row), feature
+   * title Heading 2 semibold (the global D2 Heading 2, KB-D-130; was regular, KB-D-114)
    */
   --list-card-title-size: var(--heading-font-size-s);
   --list-card-title-line: var(--heading-line-height-s);
   --list-stat-text-size: var(--body-font-size-m);
 
-  /* the row title: global Display 3 at every width (36 / 44 / 48px, KB-D-107) */
+  /* the row title: global D2 Display 3 at every width (24 / 36 / 48px; KB-D-107, KB-D-131) */
   --list-row-title-size: var(--display-font-size-3);
   --list-row-title-line: var(--display-line-height-3);
   --list-row-title-tracking: var(--display-letter-spacing-3);
@@ -92,12 +95,11 @@
   min-width: 0;
 }
 
-/* the heading's size, line height and letter spacing are its level's (H1-H6, styles/styles.css);
-   regular, as the design's section-heading h2 */
+/* the heading's size, line height, letter spacing and weight are its level's (H1-H6, the D2
+   Heading styles in styles/styles.css; KB-D-127) */
 .card-list .list-title {
   margin: 0;
   color: var(--color-text-default);
-  font-weight: var(--font-weight-regular);
 }
 
 .card-list .list-description {
@@ -359,6 +361,17 @@
   text-transform: none;
 }
 
+/*
+ * the image cards' eyebrow (uppercase) and reading time, and their meta (content type, date): the
+ * global D2 Label 1 (16px, 1.4, medium, 0; KB-D-129)
+ */
+.card-list .list-card-image :is(.list-card-kicker, .list-card-meta) {
+  font-size: var(--label-1-size);
+  font-weight: var(--label-1-weight);
+  line-height: var(--label-line-height-1);
+  letter-spacing: calc(var(--label-letter-spacing-1) * var(--label-1-size));
+}
+
 .card-list :is(.list-card-kicker, .list-card-meta) > * + *::before {
   content: '|' / '';
   margin-right: var(--space-200);
@@ -375,7 +388,7 @@
   margin: 0;
   color: inherit;
   font-size: var(--list-card-title-size);
-  font-weight: var(--list-card-title-weight, var(--font-weight-semibold));
+  font-weight: var(--list-card-title-weight, var(--heading-5-weight));
   line-height: var(--list-card-title-line);
   letter-spacing: calc(var(--list-card-title-tracking, var(--heading-letter-spacing-s)) * var(--list-card-title-size));
 }
@@ -412,8 +425,15 @@
   line-height: var(--body-line-height);
 }
 
-/* image cards: the description at most three lines, the rest cut with an ellipsis */
+/*
+ * image cards: the description in the global D2 Body 3 (14px, 1.6, regular, +1%; KB-D-129), at
+ * most three lines, the rest cut with an ellipsis
+ */
 .card-list .list-card-image .list-card-description {
+  font-size: var(--body-3-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-3-size));
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
@@ -516,25 +536,50 @@
   --list-card-kicker: var(--slate-300);
 }
 
+/* the panel cards' eyebrow: the global D2 Label 1 (16px, 1.4, medium, 0; KB-D-128), uppercase */
 .card-list .list-card-panel .list-card-kicker {
   color: var(--list-card-kicker, var(--list-card-muted));
+  font-size: var(--label-1-size);
+  font-weight: var(--label-1-weight);
+  line-height: var(--label-line-height-1);
+  letter-spacing: calc(var(--label-letter-spacing-1) * var(--label-1-size));
 }
 
 /*
- * panel and report cards (design theme-card and insight-card--report): the title H3 (24 / 28px)
- * medium, -0.02em; the description body 14px / 1.4; long words wrap in narrow cards
+ * panel and report cards (design theme-card and insight-card--report): the title the global D2
+ * Heading 3 in full (24 / 28 / 32px, 140%, -2%, 600; KB-D-128, KB-D-137); long words wrap in
+ * narrow cards
  */
 .card-list :is(.list-card-panel, .list-card-report) .list-card-title {
   font-size: var(--heading-font-size-l);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--heading-3-weight);
   line-height: var(--heading-line-height-l);
   letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
   overflow-wrap: break-word;
 }
 
-.card-list :is(.list-card-panel, .list-card-report) .list-card-description {
-  font-size: var(--body-font-size-m);
-  line-height: var(--body-line-height);
+/* the report cards' eyebrow: the global D2 Body 3 (14px, 1.6, regular, +1%; KB-D-137), uppercase */
+.card-list .list-card-report .list-card-kicker {
+  font-size: var(--body-3-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-3-size));
+}
+
+/* the report cards' description: the global D2 Body 2 (16px, 1.6, regular, -0.5%; KB-D-137) */
+.card-list .list-card-report .list-card-description {
+  font-size: var(--body-2-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--body-line-height-2);
+  letter-spacing: calc(var(--body-letter-spacing-2) * var(--body-2-size));
+}
+
+/* the panel cards' description: the global D2 Body 3 (14px, 1.6, regular, +1%; KB-D-128) */
+.card-list .list-card-panel .list-card-description {
+  font-size: var(--body-3-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-3-size));
 }
 
 .card-list .list-card-report {
@@ -566,17 +611,26 @@
   gap: var(--space-400);
 }
 
+/* the statistic cards' eyebrow: the global D2 Label 1 (16px, 1.4, medium, 0; KB-D-132), uppercase */
 .card-list .list-card-stat .list-card-kicker {
   color: var(--list-card-strong, var(--color-text-neutral));
+  font-size: var(--label-1-size);
+  font-weight: var(--label-1-weight);
+  line-height: var(--label-line-height-1);
+  letter-spacing: calc(var(--label-letter-spacing-1) * var(--label-1-size));
 }
 
-/* the number (design stat-card: Statistic 44 / 64 / 96px) scales down to fit narrow cards */
+/*
+ * the number: the global D2 Display 1 (44 / 64 / 96px, 120%, 0, regular; KB-D-132; was semibold,
+ * line 1.1), scaled down to fit narrow cards
+ */
 .card-list .list-card-stat .list-card-title {
-  --list-stat-size: min(var(--statistic-font-size), 40cqi);
+  --list-stat-size: min(var(--display-font-size-1), 40cqi);
 
   font-size: var(--list-stat-size);
-  line-height: var(--statistic-line-height);
-  letter-spacing: 0; /* design stat-card value: normal */
+  font-weight: var(--display-1-weight);
+  line-height: var(--display-line-height);
+  letter-spacing: calc(var(--display-letter-spacing-1) * var(--list-stat-size));
   overflow-wrap: anywhere;
 }
 
@@ -600,16 +654,19 @@
 }
 
 /*
- * statistic cards (design stat-card): Label and description body 14px / 1.4, -0.005em, 1.5rem
- * apart; the description #5a5a5a on the default and light Card colours (Dark, Navy, Brand blue
- * and Image background keep their muted text)
+ * statistic cards: Label and description in the global D2 Body 2 (16px, 1.6, regular, -0.5%;
+ * KB-D-132) at every width and row length, 1.5rem apart; the description #5a5a5a on the default
+ * and light Card colours (Dark, Navy, Brand blue and Image background keep their muted text)
  */
 .card-list .list-card-stat .list-card-bottom {
   gap: var(--space-600);
 }
 
 .card-list .list-card-stat :is(.list-card-subtitle, .list-card-description) {
-  letter-spacing: calc(-0.005 * var(--list-stat-text-size));
+  font-size: var(--body-2-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--body-line-height-2);
+  letter-spacing: calc(var(--body-letter-spacing-2) * var(--body-2-size));
 }
 
 .card-list .list-card-stat:not(.theme-dark, .theme-navy, .theme-brand, .theme-blue, .theme-image) .list-card-description {
@@ -617,39 +674,21 @@
 }
 
 /*
- * wide statistic cards (Figma "Content Section", three per row): the description 1.25rem / 1.6
- * (20px / 32px) on desktop in rows of one to three cards; four or more per row keep 1rem
- * ("Collection Section")
+ * rows of one to three statistic cards below 1200px (Figma tablet "Content Section", 1024 frame;
+ * its mobile frame is unfinished, so mobile follows tablet): 1.5rem padding (and the 1.5rem gaps);
+ * their description is Body 2 as in every row (KB-D-132; was 18px / 1.611 here and 20px / 1.6
+ * from 1200px)
  */
-@media (width >= 1024px) {
-  .card-list:is(.desktop-columns-1, .desktop-columns-2, .desktop-columns-3) .list-card-stat .list-card-description {
-    --list-stat-text-size: 1.25rem;
-
-    line-height: 1.6;
-  }
-}
-
-/*
- * the same rows of one to three statistic cards below 1024px (Figma tablet "Content Section",
- * 1024 frame; its mobile frame is unfinished, so mobile follows tablet): 1.5rem padding (and the
- * 1.5rem gaps), the description 1.125rem / 1.611 (18px / 29px); the title keeps its Title size
- */
-@media (width < 1024px) {
+@media (width < 1200px) {
   .card-list:is(.desktop-columns-1, .desktop-columns-2, .desktop-columns-3) .list-card-stat {
     --list-card-padding: var(--space-600);
-  }
-
-  .card-list:is(.desktop-columns-1, .desktop-columns-2, .desktop-columns-3) .list-card-stat .list-card-description {
-    --list-stat-text-size: 1.125rem;
-
-    line-height: 1.611;
   }
 }
 
 /*
  * the feature card (design featured-insight, editorial): the image behind tags, title,
  * description, author and call to action, under a dark fade, the text light; 555px high on
- * mobile, 650px from 641px (design), 1.25rem / 2.5rem padding; without an image a dark card.
+ * mobile, 650px from 600px (design), 1.25rem / 2.5rem padding; without an image a dark card.
  * Only its call to action is a link (no card link, no title hover)
  */
 .card-list .list-feature {
@@ -688,9 +727,21 @@
   padding: var(--space-500);
 }
 
-/* the feature card's kicker: #cdcdcd (--color-text-inverse-secondary) on its dark image fade */
+/*
+ * the feature card's kicker: #cdcdcd (--color-text-inverse-secondary) on its dark image fade, in
+ * the global D2 Label 1 (16px, 1.4, medium, 0; KB-D-130), the eyebrow uppercase
+ */
 .card-list .list-feature .list-card-kicker {
   color: var(--color-text-inverse-secondary);
+  font-size: var(--label-1-size);
+  font-weight: var(--label-1-weight);
+  line-height: var(--label-line-height-1);
+  letter-spacing: calc(var(--label-letter-spacing-1) * var(--label-1-size));
+}
+
+/* its reading time in the kicker's #cdcdcd too (the image cards' #767676 is too dark on the fade) */
+.card-list .list-feature .list-card-kicker .list-card-reading-time {
+  color: inherit;
 }
 
 .card-list .list-feature-title {
@@ -698,27 +749,28 @@
   margin: 0;
   color: var(--color-text-on-neutral);
 
-  /* the global H2 type: 28 / 36 / 40px, line height 1.2, -0.025em, regular (KB-D-114) */
+  /* the global D2 Heading 2 in full: 28 / 32 / 40px, 140%, -2.5%, 600 (KB-D-130; was regular, KB-D-114) */
   font-size: var(--heading-font-size-xl);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--heading-2-weight);
   line-height: var(--heading-line-height-xl);
   letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
 
-/* the description (global body type: 14px / 19.6px, 400), white, without a hover effect */
+/* the description (the global D2 Body 3: 14px, 1.6, regular, +1%; KB-D-130), white, without a hover effect */
 .card-list .list-feature-description {
   max-width: 45rem;
   margin: 0;
   color: var(--color-text-on-neutral);
-  font-size: var(--body-font-size-m);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--body-line-height);
+  font-size: var(--body-3-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-3-size));
 }
 
 /*
  * the call to action, the feature card's one link: at the bottom left (after the author, if
  * any), its own size (no overlay over the card) with its own focus ring; 5rem (80px) from the
- * left and bottom edges from 1024px (below)
+ * left and bottom edges from 1200px (below)
  */
 .card-list .list-feature .list-feature-action {
   align-self: flex-start;
@@ -770,16 +822,17 @@
 }
 
 /*
- * the feature card's author name and role (design author: body 14px medium); light on the
- * card's dark fade, also on the dark section backgrounds
+ * the feature card's author name and role (the global D2 Label 1: 16px, 1.4, medium, 0;
+ * KB-D-130); light on the card's dark fade, also on the dark section backgrounds
  */
 .card-list .list-author-details {
   display: flex;
   flex-direction: column;
   color: var(--color-text-on-neutral);
-  font-size: var(--body-font-size-m);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--body-small-line-height);
+  font-size: var(--label-1-size);
+  font-weight: var(--label-1-weight);
+  line-height: var(--label-line-height-1);
+  letter-spacing: calc(var(--label-letter-spacing-1) * var(--label-1-size));
 }
 
 .card-list :is(.list-author-name, .list-author-designation) {
@@ -880,12 +933,11 @@
 }
 
 /*
- * panel cards without a background image: Explore (the call to action) in the global Body small
- * type (14px, line height 1.4 on mobile and 1.6 from 641px, regular, 0.14px), white (#ffffff) on
- * the dark Card colours (default, Dark, Navy, Brand blue, Blue); the light colours keep their dark
- * text
+ * panel and image cards: the call to action (Explore, Read more) in the global D2 Body 3 (14px,
+ * 1.6, regular, +1%; Image background panels too, KB-D-128, KB-D-129); on panels white (#ffffff) on the dark Card colours (default,
+ * Dark, Navy, Brand blue, Blue); the light colours and Image background keep their dark text
  */
-.card-list .list-card-panel:not(.theme-image) .list-card-action .button.tertiary {
+.card-list :is(.list-card-panel, .list-card-image, .list-card-half-image, .list-card-report) .list-card-action .button.tertiary {
   font-size: var(--body-small-size);
   font-weight: var(--body-small-weight);
   line-height: var(--body-small-line-height);
@@ -911,7 +963,7 @@
 
 /*
  * rows of links (design ListShowcase article row): eyebrow and tag, a large title, an arrow;
- * 1.25rem above and 1.5rem below on mobile, 1.5rem / 2rem from 641px
+ * 1.25rem above and 1.5rem below on mobile, 1.5rem / 2rem from 600px
  */
 .card-list .list-row {
   /* hover (design system News List): 320ms, the background tint --color-bg-secondary (#f5f5f5) */
@@ -936,9 +988,19 @@
   gap: var(--space-100) var(--space-400);
 }
 
+/*
+ * rows and link cards: the kicker (label, tag) and the date in the global D2 Label 1 (16px, 1.4,
+ * medium, 0; KB-D-131, link cards KB-D-134)
+ */
+.card-list .list-row :is(.list-card-kicker, .list-card-meta) {
+  font-size: var(--label-1-size);
+  font-weight: var(--label-1-weight);
+  line-height: var(--label-line-height-1);
+  letter-spacing: calc(var(--label-letter-spacing-1) * var(--label-1-size));
+}
+
 .card-list .list-row .list-card-kicker > * + * {
   color: var(--color-text-default);
-  font-size: var(--body-font-size-m);
   text-transform: none;
 }
 
@@ -946,21 +1008,24 @@
   content: none;
 }
 
+/* rows and link cards: the title the global D2 Display 3 in full (24 / 36 / 48px, 120%, 0, 400; KB-D-131, KB-D-134) */
 .card-list .list-row-title {
   margin: var(--space-300) 0 0;
   color: var(--color-text-default);
   font-size: var(--list-row-title-size);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--display-3-weight);
   line-height: var(--list-row-title-line);
   letter-spacing: calc(var(--list-row-title-tracking) * var(--list-row-title-size));
 }
 
+/* the description: the global D2 Body 3 (14px, 1.6, regular, +1%; KB-D-131) */
 .card-list .list-row-description {
   margin: var(--space-400) 0 0;
   color: var(--color-text-default);
-  font-size: var(--body-font-size-m);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.375;
+  font-size: var(--body-3-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-3-size));
 }
 
 .card-list .list-row .list-card-meta {
@@ -972,14 +1037,10 @@
  * the kicker (eyebrow | tag | date) and the title stacked at the top, 1rem apart, at most
  * 18.75rem (300px) wide, the arrow at the bottom right; 15rem (240px) high at least and
  * 1.25rem 0.625rem 1rem 0 inside on mobile, 18.5rem (296px) and 1.5rem 0.625rem 1.25rem 0 from
- * 641px; a 1px --color-border-default (#e6e6e6) line below at every width. The hover is the rows'
+ * 600px; a 1px --color-border-default (#e6e6e6) line below at every width. The hover is the rows'
  * (tint, slide, arrow, below), the arrow 36px / 48px as theirs.
  */
 .card-list.links-cards .list-row {
-  --list-row-title-size: 1.25rem;
-  --list-row-title-line: 1.3;
-  --list-row-title-tracking: -0.01;
-
   display: flex;
   flex-direction: column;
   gap: var(--space-400);
@@ -1020,7 +1081,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 /*
  * the row's action (design ListShowcase article arrow): a circle with the arrow, 36px on mobile
- * and 48px from 641px, at the right; circle and arrow are one mask, so they change colour
+ * and 48px from 600px, at the right; circle and arrow are one mask, so they change colour
  * together: #767676 (design border-strong), the text colour on hover or focus anywhere on the
  * row (light on the dark backgrounds of the theme contract), 200ms, when the arrow also turns
  * -45deg (320ms, the circle looks the same)
@@ -1075,60 +1136,64 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * Cards: Title size, at every width: 96px (6rem), 48px (3rem) or a heading size (H1 to H6, the
- * --heading-font-size-* tokens, larger from the tablet up); long words wrap in narrow cards
+ * Title size (List Item, Card): the global D2 styles in full apart from the weight (the card
+ * style's): 96 is Display 1 (44 / 64 / 96px) and 48 Display 3 (24 / 36 / 48px), Cards only; H1 to
+ * H5 the D2 Heading 1 to 5 and H6 the site's h6, each with its line height and letter spacing
+ * (KB-D-136); long words wrap in narrow cards
  */
 .card-list .list-card.title-size-96 {
-  --list-title-size: 6rem;
-  --list-title-line: 1;
+  --list-title-size: var(--display-font-size-1);
+  --list-title-line: var(--display-line-height);
+  --list-title-tracking: var(--display-letter-spacing-1);
 }
 
 .card-list .list-card.title-size-48 {
-  --list-title-size: 3rem;
-  --list-title-line: 1.1;
+  --list-title-size: var(--display-font-size-3);
+  --list-title-line: var(--display-line-height-3);
+  --list-title-tracking: var(--display-letter-spacing-3);
 }
 
 .card-list .list-card.title-size-h1 {
   --list-title-size: var(--heading-font-size-xxl);
-  --list-title-line: 1.2;
+  --list-title-line: var(--heading-line-height-xxl);
+  --list-title-tracking: var(--heading-letter-spacing-xxl);
 }
 
 .card-list .list-card.title-size-h2 {
   --list-title-size: var(--heading-font-size-xl);
-  --list-title-line: 1.3;
+  --list-title-line: var(--heading-line-height-xl);
+  --list-title-tracking: var(--heading-letter-spacing-xl);
 }
 
 .card-list .list-card.title-size-h3 {
   --list-title-size: var(--heading-font-size-l);
-  --list-title-line: 1.3;
+  --list-title-line: var(--heading-line-height-l);
+  --list-title-tracking: var(--heading-letter-spacing-l);
 }
 
 .card-list .list-card.title-size-h4 {
   --list-title-size: var(--heading-font-size-m);
-  --list-title-line: 1.3;
+  --list-title-line: var(--heading-line-height-m);
+  --list-title-tracking: var(--heading-letter-spacing-m);
 }
 
 .card-list .list-card.title-size-h5 {
   --list-title-size: var(--heading-font-size-s);
-  --list-title-line: 1.4;
+  --list-title-line: var(--heading-line-height-s);
+  --list-title-tracking: var(--heading-letter-spacing-s);
 }
 
 .card-list .list-card.title-size-h6 {
   --list-title-size: var(--heading-font-size-xs);
-  --list-title-line: 1.4;
+  --list-title-line: var(--heading-line-height-xs);
+  --list-title-tracking: var(--heading-letter-spacing-xs);
 }
 
 .card-list .list-card:is(.title-size-96, .title-size-48, .title-size-h1, .title-size-h2, .title-size-h3, .title-size-h4, .title-size-h5, .title-size-h6) .list-card-title {
   font-size: var(--list-title-size);
   line-height: var(--list-title-line);
-  letter-spacing: calc(-0.02 * var(--list-title-size));
+  letter-spacing: calc(var(--list-title-tracking) * var(--list-title-size));
   overflow-wrap: break-word;
-}
-
-/* a statistic card's number in a Title size: 1.1 and -0.05em as the number (Figma: 96 / 106px, -4.8px) */
-.card-list .list-card-stat:is(.title-size-96, .title-size-48, .title-size-h1, .title-size-h2, .title-size-h3, .title-size-h4, .title-size-h5, .title-size-h6) .list-card-title {
-  line-height: 1.1;
-  letter-spacing: calc(-0.05 * var(--list-title-size));
 }
 
 /* List Item Title colour (the variables at the end of the file); image cards keep their hover colour */
@@ -1137,11 +1202,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * Half image cards' title: regular weight (Figma); its size and line height are the card's
- * --list-card-title-size / -line (Half image cards, below), so a Cards Title size still wins
+ * Half image cards' title: the global D2 Heading 3 weight (600; KB-D-133, was regular); its size,
+ * line height and tracking are the card's --list-card-title-* (Half image cards, below), so a
+ * Cards Title size still wins
  */
 .card-list .list-card.list-card-half-image .list-card-title {
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--heading-3-weight);
   overflow-wrap: break-word;
 }
 
@@ -1214,8 +1280,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-/* tablet (Figma 1024 frames) */
-@media (width > 640px) {
+/* tablet from 600px (D2 Tablet, Figma 1024 frames) */
+@media (width >= 600px) {
   .card-list {
     --list-columns: var(--list-columns-tablet, 4);
     --list-gap: var(--list-gap-tablet, var(--collection-section-item-gap));
@@ -1240,10 +1306,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
     height: var(--space-1200);
   }
 
-  /* link cards from 641px (desktop and tablet): 18.5rem high, a 1.5rem title */
+  /* link cards from 600px (desktop and tablet): 18.5rem high */
   .card-list.links-cards .list-row {
-    --list-row-title-size: 1.5rem;
-
     min-height: 18.5rem;
     padding: var(--space-600) 0.625rem var(--space-500) 0;
     border-bottom-color: var(--color-border-default);
@@ -1339,24 +1403,15 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (width >= 768px) {
+/* the cards' padding from the tablet (600px) up: 1.5rem (was from 768px before D2, KB-D-126) */
+@media (width >= 600px) {
   .card-list {
     --list-card-padding: var(--space-600);
   }
 }
 
-/*
- * small desktop (1024-1151px): panel cards of a grid with four or more columns two per row, as
- * the design's theme grid (theme-grid: two columns up to 1151px), so their titles keep whole words
- */
-@media (1024px <= width < 1152px) {
-  .card-list.style-panel.desktop-grid:is(.desktop-columns-4, .desktop-columns-5, .desktop-columns-6) {
-    --list-columns: 2;
-  }
-}
-
-/* desktop (Figma 1440 frames) */
-@media (width >= 1024px) {
+/* desktop from 1200px (D2 Desktop, Figma 1440 frames) */
+@media (width >= 1200px) {
   .card-list {
     --list-columns: var(--list-columns-desktop, 4);
     --list-gap: var(--list-gap-desktop, var(--collection-section-item-gap));
@@ -1471,7 +1526,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   container-type: inline-size;
 }
 
-@media (width <= 640px) {
+@media (width < 600px) {
   .card-list.mobile-carousel .list-nav {
     position: absolute;
     inset-inline: 0;
@@ -1534,7 +1589,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (640px < width < 1024px) {
+@media (600px <= width < 1200px) {
   .card-list.tablet-carousel .list-nav {
     position: absolute;
     inset-inline: 0;
@@ -1597,7 +1652,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .card-list.desktop-carousel .list-nav {
     position: absolute;
     inset-inline: 0;
@@ -1672,12 +1727,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * equal height. Image cards only: panel, report and statistic cards keep their own look.
  */
 .card-list.impact-cards {
-  /* the title in the global H4 type: size, line height, letter spacing and weight (20 / 22 /
-     24px, regular) */
+  /* the title in the global D2 Heading 4 in full (20 / 24 / 28px, 140%, -1.5%, 600; KB-D-135) */
   --list-card-title-size: var(--heading-font-size-m);
   --list-card-title-line: var(--heading-line-height-m);
   --list-card-title-tracking: var(--heading-letter-spacing-m);
-  --list-card-title-weight: var(--font-weight-regular);
+  --list-card-title-weight: var(--heading-4-weight);
 }
 
 .card-list.impact-cards .list-card-image {
@@ -1716,20 +1770,21 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 /*
  * Elevated cards (Style option elevated-cards, Figma "Cards / Perspective", e.g. ESG +): image
  * cards on a white card with a soft shadow, the image at the top, the text left-aligned with
- * 1.25rem (20px) padding on mobile and 1.5rem (24px) from 641px; the title in the global H4 type
- * (20 / 22 / 24px, regular), the description 0.5rem below it in the body type, the call to action
- * 1rem below the text in brand blue without a hover change; cards of a row of equal height. Image
+ * 1.25rem (20px) padding on mobile and 1.5rem (24px) from 600px; the title the global D2 Heading 4
+ * in full (20 / 24 / 28px, 600; KB-D-135; grey too), the description 0.5rem below it in D2 Body 3,
+ * the call to action 1rem below the text in brand blue without a hover change; cards of a row of
+ * equal height. Image
  * cards only; with Impact cards also chosen, Elevated cards wins (utils/card-list-config.js)
  */
 .card-list.elevated-cards {
   --list-card-title-size: var(--heading-font-size-m);
   --list-card-title-line: var(--heading-line-height-m);
   --list-card-title-tracking: var(--heading-letter-spacing-m);
-  --list-card-title-weight: var(--font-weight-regular);
+  --list-card-title-weight: var(--heading-4-weight);
   --list-elevated-padding: var(--space-500);
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   .card-list.elevated-cards {
     --list-elevated-padding: var(--space-600);
   }
@@ -1817,6 +1872,20 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
+ * the panel, image and statistic cards' buttons, the statistic cards' call to action (Explore)
+ * and the feature card's: the global D2 Body 3 (14px, 1.6, regular, +1%; KB-D-128 to KB-D-130,
+ * KB-D-132), at their height
+ */
+.card-list :is(.list-card-panel, .list-card-image, .list-card-half-image, .list-card-stat, .list-card-report) .list-card-ctas .button,
+.card-list .list-card-stat .list-card-action .button,
+.card-list .list-feature .list-feature-action .button {
+  font-size: var(--body-3-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-3-size));
+}
+
+/*
  * a Secondary Button on a light card (statistic and report cards, panels in a light Card colour):
  * #f5f5f5 with a #303030 border and text (Figma); dark cards keep theirs
  */
@@ -1831,8 +1900,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * Cards: a panel with CTA buttons (Figma): the title at the top; the Label (body, semibold),
- * the description and the buttons at the bottom
+ * Cards: a panel with CTA buttons (Figma): the title at the top; the Label (the global D2 Body 3:
+ * 14px, 1.6, regular, +1%; KB-D-128), the description and the buttons at the bottom
  */
 .card-list .list-card-panel > .list-card-bottom {
   gap: var(--space-600);
@@ -1841,7 +1910,10 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 .card-list .list-card-panel .list-card-bottom .list-card-subtitle {
   color: var(--list-card-fg);
-  font-size: var(--body-font-size-m);
+  font-size: var(--body-3-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--body-3-size));
 }
 
 .card-list .list-card-panel .list-card-subtitle + .list-card-description {
@@ -1902,11 +1974,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * Lists with a feature card (Feature first, Figma "Insights & Opinions" 1440 frame): from 1024px
+ * Lists with a feature card (Feature first, Figma "Insights & Opinions" 1440 frame): from 1200px
  * the image cards under the feature keep the H5 title (20px, design article-card); other lists
  * take H4 (24px)
  */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .card-list.feature-first .list-card-image {
     --list-card-title-size: var(--heading-font-size-s);
     --list-card-title-line: var(--heading-line-height-s);
@@ -1920,16 +1992,19 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * image is 4:3 of the card's width, half of a Portrait (2:3) card, the default Panel height; the
  * space left goes between the text and the image. The card has no Card colour (as image cards)
  * and grows with long text (the Panel height is a minimum); without an image it is a text card.
- * Type and spacing from the Figma card, per the List and Cards breakpoints (641 / 1024px).
+ * Spacing from the Figma card, per the List and Cards breakpoints (600 / 1200px); type as the
+ * panel cards' (KB-D-133): eyebrow D2 Label 1 (sentence case), title D2 Heading 3 (24 / 28 / 32px),
+ * description D2 Body 3, the call to action and buttons D2 Body 3.
  */
 .card-list .list-card-half-image {
   --list-half-padding: var(--space-600);
   --list-half-gap: var(--space-400);
-  --list-half-eyebrow-size: 1rem;
-  --list-card-title-size: 1.5rem;
-  --list-card-title-line: 1.25;
-  --list-half-text-size: 1rem;
-  --list-half-text-line: 1.5;
+  --list-half-eyebrow-size: var(--label-1-size);
+  --list-card-title-size: var(--heading-font-size-l);
+  --list-card-title-line: var(--heading-line-height-l);
+  --list-card-title-tracking: var(--heading-letter-spacing-l);
+  --list-half-text-size: var(--body-3-size);
+  --list-half-text-line: var(--body-small-line-height);
 
   /* its own width sets the type of narrow cards (below) */
   container: list-half-image / inline-size;
@@ -1951,9 +2026,9 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 .card-list .list-card.list-card-half-image .list-card-kicker {
   color: var(--color-text-secondary);
   font-size: var(--list-half-eyebrow-size);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.5;
-  letter-spacing: normal;
+  font-weight: var(--label-1-weight);
+  line-height: var(--label-line-height-1);
+  letter-spacing: calc(var(--label-letter-spacing-1) * var(--list-half-eyebrow-size));
   text-transform: none;
 }
 
@@ -1961,7 +2036,9 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 .card-list .list-card.list-card-half-image .list-card-description {
   color: var(--color-text-neutral-tertiary);
   font-size: var(--list-half-text-size);
+  font-weight: var(--body-small-weight);
   line-height: var(--list-half-text-line);
+  letter-spacing: calc(var(--body-small-letter-spacing) * var(--list-half-text-size));
 }
 
 /* the image: after the text, 4:3 whatever the Image ratio (Image cards), inside the border */
@@ -1972,18 +2049,9 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   aspect-ratio: 4 / 3;
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   .card-list .list-card-half-image {
     --list-half-padding: var(--space-800);
-    --list-card-title-size: 1.75rem;
-    --list-half-text-size: 1.125rem;
-    --list-half-text-line: 1.4;
-  }
-}
-
-@media (width >= 1024px) {
-  .card-list .list-card-half-image {
-    --list-card-title-size: 2rem;
   }
 }
 
@@ -2186,7 +2254,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * the buttons keep their place, focus and `aria-disabled` look (the rules above, same
  * breakpoints).
  */
-@media (hover: hover) and (pointer: fine) and (width <= 640px) {
+@media (hover: hover) and (pointer: fine) and (width < 600px) {
   html:not(.adobe-ue-edit) .card-list.mobile-carousel .list-stage .list-controls {
     opacity: 0;
     transition: opacity var(--list-hover-duration) ease;
@@ -2197,7 +2265,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (640px < width < 1024px) {
+@media (hover: hover) and (pointer: fine) and (600px <= width < 1200px) {
   html:not(.adobe-ue-edit) .card-list.tablet-carousel .list-stage .list-controls {
     opacity: 0;
     transition: opacity var(--list-hover-duration) ease;
@@ -2208,7 +2276,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (width >= 1024px) {
+@media (hover: hover) and (pointer: fine) and (width >= 1200px) {
   html:not(.adobe-ue-edit) .card-list.desktop-carousel .list-stage .list-controls {
     opacity: 0;
     transition: opacity var(--list-hover-duration) ease;
@@ -2232,7 +2300,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * chevrons the shared card list code sets.
  */
 
-@media (width <= 640px) {
+@media (width < 600px) {
   .card-list.mobile-carousel .list-controls .button.icon-button {
     --icon-button-size: 4rem;
 
@@ -2265,7 +2333,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (640px < width < 1024px) {
+@media (600px <= width < 1200px) {
   .card-list.tablet-carousel .list-controls .button.icon-button {
     --icon-button-size: 4rem;
 
@@ -2298,7 +2366,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .card-list.desktop-carousel .list-controls .button.icon-button {
     --icon-button-size: 4rem;
 
