@@ -454,6 +454,24 @@ function remeasureSettled() {
 }
 
 /**
+ * The tone of the page behind an element (light or dark): a row's own tone when the journey gave
+ * it one (data-background: the floating row, the header row on the opening section), else the
+ * page part under its middle (the sections and blocks, canvas-tone.js). Layout reads only: call it
+ * on demand (the menu opening), not while decorating or scrolling.
+ * @param {Element} element
+ * @returns {'light' | 'dark'}
+ */
+export function toneBehind(element) {
+  if (element.dataset.background) return element.dataset.background;
+  const box = element.getBoundingClientRect();
+  const { backgroundColor } = getComputedStyle(document.body);
+  const base = toneOf({ backgroundColor }) || LIGHT;
+  const { scrollY } = window;
+  const x = box.left + box.width / 2;
+  return toneAt(measureBands(scrollY), x, box.top + box.height / 2 + scrollY, base);
+}
+
+/**
  * Adds a Canvas to the journey; the shared listeners are attached once.
  * @param {Object} entry
  * @param {Element} entry.block The conversation canvas block

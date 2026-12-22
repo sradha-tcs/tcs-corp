@@ -251,6 +251,25 @@ export function pageLink(href, pathname = pagePath()) {
 }
 
 /**
+ * The locale sites to choose from (a country or region selector, e.g. the Footer flyout): each
+ * locale with the link to its Home page (its published root as a folder, /de-de/; its AEM page
+ * on author, pageLink) and whether it is the current page's locale (a page outside the locales,
+ * e.g. below a review root, is in the default locale).
+ * @param {string} [pathname] defaults to the current page
+ * @returns {{ country: string, code: string, lang: string, href: string, current: boolean }[]}
+ */
+export function localeChoices(pathname = pagePath()) {
+  const { code: currentCode } = getLocale(pathname);
+  return LOCALES.map(({ country, code, lang }) => ({
+    country,
+    code,
+    lang,
+    href: pageLink(`${rootOf({ code })}/`, pathname),
+    current: code === currentCode,
+  }));
+}
+
+/**
  * The path of a page in the current locale, e.g. references/nav: /de-de/references/nav
  * (/content/tcs-corp/de/de-de/references/nav when editing in AEM).
  * @param {string} path relative to the locale root
