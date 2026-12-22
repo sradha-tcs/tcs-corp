@@ -42,17 +42,18 @@
 
 .table.block table th,
 .table.block table td {
-  padding: var(--space-300) var(--space-400);
+  padding: calc(var(--space-300) - var(--space-100) / 2) var(--space-400);
   text-align: left;
   vertical-align: top;
 }
 
+/*
+ * paragraphs a cell apart: half the gap above and below each (the cell padding is that much
+ * smaller), not p + p, as Universal Editor and quick edit wrap each paragraph on its own
+ */
 .table.block table :is(th, td) p {
   margin: 0;
-}
-
-.table.block table td p + p {
-  margin-top: var(--space-100);
+  padding-block: calc(var(--space-100) / 2);
 }
 
 /* No Header */
@@ -109,7 +110,7 @@
 
 .table.block.financial table :is(th, td) {
   height: 5.3125rem;
-  padding: var(--space-300);
+  padding: calc(var(--space-300) - var(--space-100) / 2) var(--space-300);
   border: calc(var(--border-width-100) / 2) solid color-mix(in srgb, var(--color-text-default) 88%, transparent);
   text-align: center;
   vertical-align: middle;
