@@ -12297,6 +12297,28 @@
         "valueType": "string"
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "dropdownAlignment",
+        "label": "Alignment",
+        "value": "",
+        "description": "Where the dropdown sits when its Column Span is less than 12 (e.g. 6 columns), from tablet width. Center and Right give it a row of its own.",
+        "options": [
+          {
+            "name": "Left",
+            "value": ""
+          },
+          {
+            "name": "Center",
+            "value": "center"
+          },
+          {
+            "name": "Right",
+            "value": "right"
+          }
+        ]
+      },
+      {
         "component": "boolean",
         "label": "Allow multiple selection",
         "name": "multiSelect",

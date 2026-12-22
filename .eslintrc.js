@@ -67,7 +67,8 @@ module.exports = {
       'checkbox-group': 21,
       checkbox: 20,
       'date-input': 22,
-      'drop-down': 21,
+      // the Dropdown List's Alignment (blocks/form/tcs-layout.js)
+      'drop-down': 22,
       email: 23,
       'file-input': 21,
       'form-fragment': 17,

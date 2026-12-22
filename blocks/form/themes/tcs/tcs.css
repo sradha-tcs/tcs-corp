@@ -12,7 +12,11 @@
  */
 
 .form.theme-tcs {
-  --tcs-form-line: #b2b2b2; /* Figma Divider Line */
+  --tcs-form-line: #626262; /* Figma Form 7754-9802 Divider Line and chevron */
+  --tcs-form-list-line: #b2b2b2; /* the dropdown list's border and dividers */
+  --tcs-form-description: #525252; /* Figma Content Secondary */
+  --tcs-form-column-gap: 1.25rem;
+  --tcs-form-back: #1853a0; /* Figma Action Primary (the Back pill; no site token) */
   --tcs-form-text: #0c0c0d; /* Text Default */
   --tcs-form-row-gap: var(--space-600);
   --tcs-form-group-gap: var(--space-600);
@@ -142,10 +146,10 @@ main > .section:last-child > div.form-wrapper > .form.theme-tcs {
   box-sizing: border-box;
   width: auto;
   min-height: 3.125rem;
-  border: var(--border-width-100) solid var(--color-bg-brand);
+  border: var(--border-width-100) solid var(--tcs-form-back);
   border-radius: var(--radius-full);
   padding: var(--space-300) calc(var(--space-600) - var(--border-width-100));
-  background: var(--color-bg-brand);
+  background: var(--tcs-form-back);
   color: var(--color-text-on-brand);
   font-family: inherit;
   font-size: var(--button-font-size);
@@ -209,7 +213,7 @@ main > .section:last-child > div.form-wrapper > .form.theme-tcs {
 
 .form.theme-tcs .form-description {
   margin: 0;
-  color: var(--color-text-secondary); /* #5a5a5a */
+  color: var(--tcs-form-description);
   font-size: var(--body-font-size-m);
   font-weight: var(--font-weight-medium);
   line-height: 1.25rem;
@@ -238,8 +242,8 @@ main > .section:last-child > div.form-wrapper > .form.theme-tcs {
   }
 
   .form.theme-tcs .form-description {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
+    font-size: var(--body-font-size-l); /* 18px (Figma Form 7754-9802) */
+    line-height: 1.5625rem; /* 25px */
   }
 }
 
@@ -247,7 +251,7 @@ main > .section:last-child > div.form-wrapper > .form.theme-tcs {
 main .form.theme-tcs form {
   max-width: 52.875rem;
   margin: 0 auto;
-  gap: var(--tcs-form-row-gap) 1.25rem;
+  gap: var(--tcs-form-row-gap) var(--tcs-form-column-gap);
 }
 
 /* one column below 768px (the design's mobile and the Form Variations layout) */
@@ -350,11 +354,11 @@ main .form.theme-tcs textarea {
   resize: none;
 }
 
-/* the dropdown: the 24px chevron (Figma: #d9d9d9, 1.8px) at the end of the line */
+/* the dropdown: the 24px chevron (Figma: #626262, 1.8px) at the end of the line */
 main .form.theme-tcs select {
   appearance: none;
   padding-inline-end: var(--space-800);
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9d9d9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23626262' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right center;
   background-size: 1.5rem;
@@ -842,7 +846,7 @@ main .form.theme-tcs form .field-wrapper :is(button:disabled, a[aria-disabled='t
     min-inline-size: anchor-size(inline);
     max-block-size: min(32rem, 60dvh);
     margin: 0;
-    border: var(--border-width-100) solid var(--tcs-form-line);
+    border: var(--border-width-100) solid var(--tcs-form-list-line);
     border-radius: 0;
     padding: 0;
     background-color: var(--color-bg-default);
@@ -856,7 +860,7 @@ main .form.theme-tcs form .field-wrapper :is(button:disabled, a[aria-disabled='t
     gap: var(--space-400);
     box-sizing: border-box;
     min-block-size: 0;
-    border-bottom: 0.0417rem solid var(--tcs-form-line);
+    border-bottom: 0.0417rem solid var(--tcs-form-list-line);
     padding: 1.053rem;
     background-color: transparent;
     color: var(--tcs-form-text);
@@ -891,5 +895,27 @@ main .form.theme-tcs form .field-wrapper :is(button:disabled, a[aria-disabled='t
     order: 1;
     margin-inline-start: auto;
     color: var(--tcs-form-text);
+  }
+}
+
+/*
+ * Dropdown alignment (the Dropdown List's Alignment, tcs-layout.js): a dropdown narrower than the
+ * row (its Column Span) on a row of its own, centred or at the end, as wide as its span (Figma
+ * Form 7754-9802: the 413px Region dropdown centred). Left is the row as before. From 768px
+ * (one column below).
+ */
+@media (width >= 768px) {
+  main .form.theme-tcs form .field-wrapper:is(.field-align-center, .field-align-right) {
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    width: calc((100% - 11 * var(--tcs-form-column-gap)) * var(--tcs-field-span, 12) / 12 + (var(--tcs-field-span, 12) - 1) * var(--tcs-form-column-gap));
+  }
+
+  main .form.theme-tcs form .field-wrapper.field-align-center {
+    justify-self: center;
+  }
+
+  main .form.theme-tcs form .field-wrapper.field-align-right {
+    justify-self: end;
   }
 }

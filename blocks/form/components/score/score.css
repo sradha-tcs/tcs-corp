@@ -6,7 +6,7 @@
 main .form .score-wrapper .score-row {
   display: flex;
   align-items: stretch;
-  border-bottom: var(--border-width-100) solid var(--tcs-form-line, #b2b2b2);
+  border-bottom: var(--border-width-100) solid var(--tcs-form-line, #626262);
 }
 
 main .form .score-wrapper .score-row:focus-within {

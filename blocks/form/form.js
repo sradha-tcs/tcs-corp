@@ -10,6 +10,7 @@ import { useSubmitUrl } from './tcs-submit.js';
 import decorateTcsForm from './tcs-theme.js';
 import applyConditions from './tcs-conditions.js';
 import { styleButton } from './tcs-buttons.js';
+import alignField from './tcs-layout.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { announceNewTab } from '../../decorators/link-decorator.js';
 import DocBasedFormToAF from './transform.js';
@@ -308,6 +309,8 @@ export async function generateFormRendition(panel, container, formId, getItems =
       element.className += ` ${field.appliedCssClassNames}`;
     }
     colSpanDecorator(field, element);
+    // site change: the Dropdown List's Alignment (tcs-layout.js)
+    alignField(field, element);
     if (field?.fieldType === 'panel') {
       await generateFormRendition(field, element, formId, getItems);
       return element;

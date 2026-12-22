@@ -99,10 +99,10 @@ Purpose: the site's form design, Figma Form 4880-113 (desktop 1440px; tablet 119
 | Part | Desktop (Figma) | Tablet / mobile |
 | ---- | --------------- | --------------- |
 | Block | White, the blue (`#1853A0`, Figma bg › blue) and yellow (`#E8B931`) glows at 30% blurred at the bottom (a form at the end of the page reaches the bottom of the window, so the glows fill it); the title 193px below the top, 171px below Send | Title 190 / 162px below the top; 185 / 87px below Send; sides 40 / 20px |
-| Back (form property Back button) | 106 x 50px blue pill (12px 24px, 16px arrow, 8px gap, 14px medium) at 80 / 37px | At 40 / 37px and 20 / 37px |
-| Title / description (Form Title / Heading, Form Description) | 846px centred; 40 / 56px semibold, -0.025em, upper case; 12px; 20 / 28px medium `#5A5A5A`; 40px to the first field | 32 / 45px and 28 / 39px; 16 / 22px and 14 / 20px; 24px |
-| Field (Form Fill) | 88px high, 12px inside: the label in the field (Body 3, 14 / 22px, 0.01em, `#0C0C0D`, `*` when required) 12px below its top, the 1px `#B2B2B2` line 12px below it, a 12px row (10 / 12px, 0.4px) for the counter or the error; half width 413px, full 846px; rows 12px apart, columns 20px | Rows 24px apart; one column below 768px |
-| Dropdown | The label as its first option, the 24px chevron (`#D9D9D9`, 1.8px) at the end; the open list (Figma Select Region, in the form's colours: white, `#0C0C0D` text, `#B2B2B2` lines): each option 16.848px all round with an 18px / 26.32px label, a 0.667px divider between options, the chosen one highlighted (`--color-bg-secondary-hover`, medium) with a tick at the end; the customizable select (`appearance: base-select`, Chrome / Edge 135+; Firefox and Safari keep their own list) | Same (the list as wide as the field) |
+| Back (form property Back button) | 106 x 50px `#1853A0` pill (Figma Action Primary; `#011627` on hover) (12px 24px, 16px arrow, 8px gap, 14px medium) at 80 / 37px | At 40 / 37px and 20 / 37px |
+| Title / description (Form Title / Heading, Form Description) | 846px centred; 40 / 56px semibold, -0.025em, upper case; 12px; 18 / 25px medium `#525252` (Figma Form 7754-9802); 40px to the first field | 32 / 45px and 28 / 39px; 16 / 22px and 14 / 20px; 24px |
+| Field (Form Fill) | 88px high, 12px inside: the label in the field (Body 3, 14 / 22px, 0.01em, `#0C0C0D`, `*` when required) 12px below its top, the 1px `#626262` line 12px below it (Figma Form 7754-9802), a 12px row (10 / 12px, 0.4px) for the counter or the error; half width 413px, full 846px; rows 12px apart, columns 20px | Rows 24px apart; one column below 768px |
+| Dropdown | The label as its first option, the 24px chevron (`#626262`, 1.8px) at the end; Alignment (Left, Center, Right; `dropdownAlignment`, `tcs-layout.js`): a dropdown narrower than the row (its Column Span, e.g. 6 columns: 413px) on the left as before, or on a row of its own centred or at the end (from 768px; one column below); the open list (Figma Select Region, in the form's colours: white, `#0C0C0D` text, `#B2B2B2` border and dividers): each option 16.848px all round with an 18px / 26.32px label, a 0.667px divider between options, the chosen one highlighted (`--color-bg-secondary-hover`, medium) with a tick at the end; the customizable select (`appearance: base-select`, Chrome / Edge 135+; Firefox and Safari keep their own list) | Same (the list as wide as the field) |
 | Text area | One line as the other fields, the counter `0/150` below the line (its Maximum length) | Same |
 | Consent | 40px below the fields; 13px box (1px `#0C0C0D`, 3px corners), 12px before the 14 / 20px text (0.6px) | 24px below |
 | Text (privacy notice) | 40px below, at most 738px, 14 / 20px, 0.6px, links semibold underlined | 24px below |
@@ -157,7 +157,7 @@ Form properties: Submit URL (the endpoint), Theme TCS.
 ## Accessibility
 
 - Every field has its caption (label) and its error linked to it by the forms runtime; a wrong field gets the focus on submit.
-- The TCS theme uses the design's `#B2B2B2` field line (by the user's choice, 15 December 2026: about 2.1:1 on white, below the 3:1 of WCAG 1.4.11 for a field's outline; the label in the field and the darker line while typing mark the field), the error text at 7.5:1 (`#a32121`), a keyboard focus ring on the checkbox and the buttons; for reduced motion there are no transitions.
+- The TCS theme uses the design's `#626262` field line and chevron (Figma Form 7754-9802, 22 December 2026: about 5.9:1 on white, above the 3:1 of WCAG 1.4.11; before, `#B2B2B2` at about 2.1:1 by the user's choice of 15 December 2026), the error text at 7.5:1 (`#a32121`), a keyboard focus ring on the checkbox and the buttons; for reduced motion there are no transitions.
 - WCAG 2.2 AA review of the AEM Forms components: Not recorded.
 
 ## Data Layer and Analytics
@@ -201,6 +201,7 @@ blocks/form/
 ├── tcs-conditions.js
 ├── tcs-dates.js
 ├── tcs-entries.js
+├── tcs-layout.js
 ├── tcs-score.js
 ├── tcs-submit.js
 ├── tcs-theme.js
@@ -298,3 +299,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `feature/html-to-eds-forms` | TCS theme: date fields open the site calendar (`tcs-calendar.js`: round days, the chosen day a blue circle, today ringed, days outside the field's min / max not available, keyboard and Escape, placeholders `chooseDate`, `previousMonth`, `nextMonth`, `clearDate`, `today`, `dateUnavailable`); Save Details ready only with every required field valid (`tcs-entries.js`, unit tested; the Score input takes its unit's min / max); Saved Entries cards show the values in columns with a bin delete icon (`icons/trash.svg`) | User request | 21 December 2026 |
 | Branch `feature/html-to-eds-forms` | Contact Card: Show when dropdown value equals works (it is the form's Show only if, `tcs-conditions.js` reads `showWhen` as `dependsOn`: option text or value; before, the card looked for its form one frame after decoration, before it was in the form, and stayed hidden); in Universal Editor the card is a component "Contact Card: {Contact name}" (`scripts/form-editor-support.js` `SITE_TEXT_COMPONENTS`), no longer annotated as the rich text "Text" | User request | 22 December 2026 |
 | Branch `feature/html-to-eds-forms` | Button component: Link (a page or URL: a plain button with a Link is a link styled as the button; AEM pages at their published path), Open in a new tab (announced) and Button style (Default, Primary, Secondary, Tertiary, Outline; Disabled is Enable Component off) (`tcs-buttons.js`, unit tested); the dropdown's open list as Figma Select Region with a tick on the chosen option (customizable select) | User request | 22 December 2026 |
+| Branch `feature/html-to-eds-forms` | TCS theme in the colours of Figma Form 7754-9802: the field line and the dropdown chevron `#626262` (were `#B2B2B2` / `#D9D9D9`; 1px as in the design), the description `#525252` at 18 / 25px from 1024px (was 20 / 28px `#5A5A5A`), the Back pill `#1853A0`; Dropdown List Alignment (Left, Center, Right) for a dropdown narrower than the row (`tcs-layout.js`, unit tested) | User request, Figma Form 7754-9802 | 22 December 2026 |
