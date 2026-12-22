@@ -1,11 +1,13 @@
 /*
- * Report List, Report Source DAM folder per tab: Load PDFs of a Folder Tab (AEM author only, in
- * Universal Editor). Lists the PDFs of the Folder Tab's DAM folder with the author's QueryBuilder
- * and adds a Report Item to the block for each PDF it doesn't list yet (Sling POST servlet, with
- * the author's CSRF token), so the published page lists the reports like authored ones.
+ * Report List, Report Source DAM folder per tab (AEM author only, in Universal Editor): lists the
+ * PDFs below each Folder Tab's DAM folder with the author's QueryBuilder, so the editor shows the
+ * tabs with them at once, and keeps the block's Report Items in step with the folders (Sling POST
+ * servlet, with the author's CSRF token): a Report Item is added for a new PDF, moved to the
+ * Folder Tab's year, or deleted when its PDF left the folder. The published page renders those
+ * Report Items (it can't read the DAM), so it matches the editor once the page is published.
  * The page in the editor is served by AEM author, so the requests are same-origin and use the
- * author's own login: no host, credential or environment id in the code. Loaded only when Load
- * PDFs is chosen (report-list.js). Tested in test/report-list/report-list-dam.test.mjs.
+ * author's own login: no host, credential or environment id in the code. Imported only in the
+ * editor (report-list.js). Tested in test/report-list/report-list-dam.test.mjs.
  */
 import { ITEM_MODEL, ITEM_NAME, ITEM_RESOURCE_TYPE } from './report-list-data.js';
 
@@ -20,21 +22,20 @@ export function pathOf(value) {
   }
 }
 
-/** the QueryBuilder request of the assets directly in the folder (not its subfolders), by name */
+/** the QueryBuilder request of the assets below the folder (subfolders too), by path */
 export function pdfQueryUrl(folder) {
   const params = new URLSearchParams({
     path: folder,
-    'path.flat': 'true',
     type: 'dam:Asset',
-    orderby: 'nodename',
+    orderby: 'path',
     'p.limit': '-1',
-    'p.hits': 'selective',
-    'p.properties': 'jcr:path jcr:content/metadata/dc:title jcr:content/metadata/dc:format',
+    'p.hits': 'full',
+    'p.nodedepth': '2', // the asset, its jcr:content and its metadata (dc:title, dc:format)
   });
   return `/bin/querybuilder.json?${params}`;
 }
 
-// a metadata property of a selective hit: nested (jcr:content.metadata) or by its relative path
+// a metadata property of a hit: nested (jcr:content.metadata) or by its relative path
 const metadataOf = (hit, name) => hit?.['jcr:content']?.metadata?.[name]
   ?? hit?.[`jcr:content/metadata/${name}`];
 const firstText = (value) => [value].flat().find((v) => typeof v === 'string' && v.trim())?.trim() || '';
@@ -64,21 +65,82 @@ export function pdfsOf(json) {
     .map(({ hit, path }) => ({ path, title: reportTitleOf(path, metadataOf(hit, 'dc:title')) }));
 }
 
+/** a failed step: 'folder' (a folder couldn't be read) or 'save' (the page couldn't be updated) */
+export class FolderError extends Error {
+  constructor(step, status, folder = '') {
+    super(`Report List DAM folder: ${step} (${status})`);
+    this.step = step;
+    this.status = status;
+    this.folder = folder;
+  }
+}
+
 /**
- * The Report Items to add: the PDFs the block doesn't list yet (by their path), with the Folder
- * Tab's year.
- * @param {{ path: string, title: string }[]} pdfs
- * @param {string[]} listed the Report PDF paths or links of the block's Report Items
- * @param {string} year
- * @returns {{ reportName: string, financialYear: string, reportFile: string }[]}
+ * The PDFs below a DAM folder (subfolders too).
+ * @param {string} folder
+ * @param {Function} [fetch]
+ * @returns {Promise<{ path: string, title: string }[]>}
  */
-export function reportsToAdd(pdfs, listed, year) {
-  const known = new Set(listed.map(pathOf).filter(Boolean));
-  return pdfs.filter(({ path }) => !known.has(pathOf(path))).map(({ path, title }) => ({
-    reportName: title,
-    financialYear: year,
-    reportFile: path,
+export async function listFolderPdfs(folder, fetch = window.fetch.bind(window)) {
+  const answer = await fetch(pdfQueryUrl(folder), { credentials: 'same-origin' });
+  if (!answer.ok) throw new FolderError('folder', answer.status, folder);
+  return pdfsOf(await answer.json());
+}
+
+/** the Folder Tab a file belongs to: the one with the most specific folder holding it */
+export function folderOfFile(file, folders) {
+  const path = pathOf(file);
+  return folders
+    .filter(({ folder }) => folder && path.startsWith(`${folder}/`))
+    .sort((a, b) => b.folder.length - a.folder.length)[0] || null;
+}
+
+/**
+ * The PDFs of each Folder Tab: those below its folder that no more specific Folder Tab holds
+ * (a Folder Tab of a subfolder takes its PDFs).
+ * @param {{ year: string, folder: string, pdfs: Object[] }[]} folders
+ * @returns {{ year: string, folder: string, pdfs: Object[] }[]}
+ */
+export function assignPdfs(folders) {
+  return folders.map((tab) => ({
+    ...tab,
+    pdfs: (tab.pdfs || []).filter(({ path }) => folderOfFile(path, folders)?.folder === tab.folder),
   }));
+}
+
+/**
+ * What to change so the Report Items match the folders. Only Report Items whose PDF is below a
+ * Folder Tab's folder are managed; the others (authored by hand) are left as they are. A
+ * managed Report Item keeps its title (an author may have changed it).
+ * @param {{ year: string, folder: string, pdfs: Object[] }[]} folders read (assignPdfs)
+ * @param {{ resource: string, file: string, year: string }[]} items the block's Report Items
+ * @returns {{ add: Object[], update: { resource: string, financialYear: string }[],
+ *   remove: string[] }}
+ */
+export function planSync(folders, items) {
+  const plan = { add: [], update: [], remove: [] };
+  const byPath = new Map();
+  items.forEach((item) => {
+    const path = pathOf(item.file);
+    if (!path || !folderOfFile(path, folders)) return;
+    if (byPath.has(path)) plan.remove.push(item.resource); // the same PDF listed twice
+    else byPath.set(path, item);
+  });
+  const kept = new Set();
+  folders.forEach(({ year, pdfs }) => pdfs.forEach(({ path, title }) => {
+    const key = pathOf(path);
+    const item = byPath.get(key);
+    if (!item) {
+      plan.add.push({ reportName: title, financialYear: year, reportFile: path });
+      return;
+    }
+    kept.add(key);
+    if (item.year !== year) plan.update.push({ resource: item.resource, financialYear: year });
+  }));
+  byPath.forEach((item, path) => {
+    if (!kept.has(path)) plan.remove.push(item.resource);
+  });
+  return plan;
 }
 
 /** the Sling POST form of a new Report Item (the properties Universal Editor gives one) */
@@ -95,50 +157,37 @@ export function reportItemForm(report) {
   });
 }
 
-/** a failed step: 'folder' (the folder couldn't be read) or 'save' (an item couldn't be added) */
-export class LoadError extends Error {
-  constructor(step, status, added = 0) {
-    super(`Report List Load PDFs: ${step} (${status})`);
-    this.step = step;
-    this.status = status;
-    this.added = added; // the Report Items added before the failure
-  }
-}
-
 /**
- * Load PDFs: adds a Report Item for each PDF of the folder the block doesn't list yet, in the
- * folder's order, at the end of the block.
- * @param {Object} options
- *   {{ folder: string, year: string, block: string, listed: string[], fetch?: Function }}
- *   folder: the DAM folder; year: the Folder Tab's year; block: the block's AEM path;
- *   listed: the Report PDFs of the block's Report Items
- * @returns {Promise<{ found: number, added: number }>}
+ * Applies a plan (planSync) to the block on AEM author: adds the new Report Items at its end in
+ * the folders' order, updates the years, deletes the Report Items whose PDF left the folder.
+ * @param {{ add: Object[], update: Object[], remove: string[] }} plan
+ * @param {{ block: string, fetch?: Function }} options block: the block's AEM path
+ * @returns {Promise<number>} the changes made
  */
-export async function loadFolderReports({
-  folder, year, block, listed, fetch = window.fetch.bind(window),
-}) {
-  const answer = await fetch(pdfQueryUrl(folder), { credentials: 'same-origin' });
-  if (!answer.ok) throw new LoadError('folder', answer.status);
-  const pdfs = pdfsOf(await answer.json());
-  const reports = reportsToAdd(pdfs, listed, year);
-  if (!reports.length) return { found: pdfs.length, added: 0 };
-
+export async function applySync(plan, { block, fetch = window.fetch.bind(window) }) {
+  const form = (fields) => new URLSearchParams({ ...fields, _charset_: 'utf-8' });
+  const requests = [
+    ...plan.add.map((report) => [`${block}/*`, reportItemForm(report)]),
+    ...plan.update.map(({ resource, financialYear }) => [resource, form({ financialYear })]),
+    ...plan.remove.map((resource) => [resource, form({ ':operation': 'delete' })]),
+  ];
+  if (!requests.length) return 0;
   const tokenAnswer = await fetch('/libs/granite/csrf/token.json', { credentials: 'same-origin' });
-  if (!tokenAnswer.ok) throw new LoadError('save', tokenAnswer.status);
+  if (!tokenAnswer.ok) throw new FolderError('save', tokenAnswer.status);
   const { token } = await tokenAnswer.json();
-  let added = 0;
-  // one after another, so the Report Items keep the folder's order
+  let done = 0;
+  // one after another, so the new Report Items keep the folders' order
   // eslint-disable-next-line no-restricted-syntax
-  for (const report of reports) {
+  for (const [url, body] of requests) {
     // eslint-disable-next-line no-await-in-loop
-    const saved = await fetch(`${block}/*`, {
+    const saved = await fetch(url, {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'CSRF-Token': token },
-      body: reportItemForm(report),
+      body,
     });
-    if (!saved.ok) throw new LoadError('save', saved.status, added);
-    added += 1;
+    if (!saved.ok) throw new FolderError('save', saved.status);
+    done += 1;
   }
-  return { found: pdfs.length, added };
+  return done;
 }

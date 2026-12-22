@@ -32,8 +32,9 @@ import {
  *   Report Source             classes_reportsource  -> Individual PDFs (no class) or DAM folder
  *                                                      per tab (report-source-folder)
  *   Folder Tab (children)     folderYear            -> a year tab (the Folder Tabs' order first)
- *                             folderPath            -> its DAM folder: in Universal Editor, Load
- *                                                      PDFs adds a Report Item per PDF of it
+ *                             folderPath            -> its DAM folder: in Universal Editor the
+ *                                                      tab lists the PDFs below it, and the
+ *                                                      Report Items follow them, for the page
  *                                                      (report-list-dam.js); not on the page
  */
 
@@ -141,7 +142,7 @@ function readReports(rows) {
       title: textOf(field('reportName')),
       year: textOf(field('financialYear')),
       href: fileHrefOf(field('reportFile')),
-      file: cellValue(field('reportFile')), // as authored (a DAM path), for Load PDFs
+      file: cellValue(field('reportFile')), // as authored (a DAM path), for the DAM folders
     };
   });
 }
@@ -165,87 +166,52 @@ function readFolders(rows) {
 }
 
 /**
- * Load PDFs of a Folder Tab: adds the folder's PDFs as Report Items (report-list-dam.js, loaded
- * only now), reports the outcome in the status, then reloads the page so Universal Editor shows
- * the new Report Items.
+ * DAM folder per tab in Universal Editor: lists the PDFs below every Folder Tab's folder
+ * (report-list-dam.js, imported only here) for the tabs shown in the editor.
+ * @returns {Promise<{ dam: Object, folders: Object[], error: Object|null }>} folders with their
+ *   PDFs (each PDF under its most specific Folder Tab); error: a folder that couldn't be read
  */
-async function loadPdfs(button, status, {
-  folder, year, block, listed,
-}, t) {
-  button.disabled = true;
-  status.textContent = t('reportListFolderLoading', 'Loading the PDFs of the folder…');
+async function readFolderPdfs(folders) {
+  const dam = await import('./report-list-dam.js');
+  const valid = folders.filter(({ year, folder }) => year && folder);
   try {
-    const { loadFolderReports } = await import('./report-list-dam.js');
-    const { found, added } = await loadFolderReports({
-      folder, year, block, listed,
-    });
-    if (!added) {
-      status.textContent = found
-        ? t('reportListFolderUpToDate', 'Every PDF of this folder is listed already.')
-        : t('reportListFolderNoPdfs', 'This folder has no PDFs.');
-      button.disabled = false;
-      return;
-    }
-    status.textContent = t('reportListFolderAdded', '{count} Report Items added. Reloading…')
-      .replace('{count}', added);
-    window.setTimeout(() => window.location.reload(), 1200);
+    const lists = await Promise.all(valid.map(({ folder }) => dam.listFolderPdfs(folder)));
+    return {
+      dam,
+      folders: dam.assignPdfs(valid.map((tab, i) => ({ ...tab, pdfs: lists[i] }))),
+      error: null,
+    };
   } catch (error) {
-    if (error?.step === 'folder') {
-      status.textContent = t('reportListFolderReadError', 'The folder could not be read: check the DAM Folder and your access to it.');
-    } else if (error?.added) {
-      status.textContent = t('reportListFolderPartError', '{count} Report Items were added, then adding stopped: reload the page and choose Load PDFs again.')
-        .replace('{count}', error.added);
-    } else {
-      status.textContent = t('reportListFolderSaveError', 'The Report Items could not be added: reload the page and try again.');
-    }
-    button.disabled = false;
+    return { dam, folders: [], error };
   }
 }
 
+// changes already saved per block in this editor session, so a re-render doesn't repeat them
+const savedChanges = new Map();
+
 /**
- * The Folder Tabs in Universal Editor (selectable, with their instrumentation): each with its
- * year and folder and, with Report Source DAM folder per tab, its Load PDFs button. Nothing on
- * the page (rows without instrumentation).
- * @returns {Element|null}
+ * Keeps the block's Report Items in step with the folders on AEM author (planSync, applySync)
+ * and tells the author in the status line; the published page shows them once published.
  */
-function buildFolders(block, folders, reports, t) {
-  const editable = folders.filter(({ row }) => row.hasAttribute('data-aue-resource'));
-  if (!editable.length) return null;
-  const folderMode = block.classList.contains(SOURCE_FOLDER_CLASS);
-  const blockPath = resourcePathOf(block.dataset.aueResource);
-  const list = document.createElement('ul');
-  list.className = 'report-list-folders';
-  list.append(...editable.map(({ row, year, folder }) => {
-    const item = document.createElement('li');
-    item.className = 'report-list-folder';
-    moveInstrumentation(row, item);
-    const label = document.createElement('p');
-    label.className = 'report-list-folder-label';
-    label.textContent = `${t('reportListFolderTab', 'Folder Tab')} ${year || '–'}: ${folder
-      || t('reportListFolderNoPath', 'add a DAM Folder')}`;
-    item.append(label);
-    if (!folderMode) {
-      const note = document.createElement('p');
-      note.className = 'report-list-folder-status';
-      note.textContent = t('reportListFolderUnused', 'Used only with Report Source DAM folder per tab.');
-      item.append(note);
-      return item;
-    }
-    if (!year || !folder || !blockPath) return item;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'report-list-folder-load';
-    button.textContent = t('reportListFolderLoad', 'Load PDFs');
-    const status = document.createElement('p');
-    status.className = 'report-list-folder-status';
-    status.setAttribute('role', 'status');
-    button.addEventListener('click', () => loadPdfs(button, status, {
-      folder, year, block: blockPath, listed: reports.map(({ file }) => file),
-    }, t));
-    item.append(button, status);
-    return item;
-  }));
-  return list;
+async function syncFolders(dam, blockPath, folders, items, status, t) {
+  const saved = savedChanges.get(blockPath) || new Set();
+  savedChanges.set(blockPath, saved);
+  const plan = dam.planSync(folders, items);
+  plan.add = plan.add.filter(({ reportFile }) => !saved.has(`add ${dam.pathOf(reportFile)}`));
+  plan.update = plan.update.filter(({ resource, financialYear }) => !saved.has(`update ${resource} ${financialYear}`));
+  plan.remove = plan.remove.filter((resource) => !saved.has(`remove ${resource}`));
+  if (!plan.add.length && !plan.update.length && !plan.remove.length) return;
+  status.textContent = t('reportListFolderSaving', 'Updating the reports of the page from the DAM folders…');
+  try {
+    const changes = await dam.applySync(plan, { block: blockPath });
+    plan.add.forEach(({ reportFile }) => saved.add(`add ${dam.pathOf(reportFile)}`));
+    plan.update.forEach(({ resource, financialYear }) => saved.add(`update ${resource} ${financialYear}`));
+    plan.remove.forEach((resource) => saved.add(`remove ${resource}`));
+    status.textContent = t('reportListFolderSaved', 'The reports of the page were updated from the DAM folders ({count} changes): publish the page to show them on the site.')
+      .replace('{count}', changes);
+  } catch {
+    status.textContent = t('reportListFolderSaveError', 'The reports of the page could not be updated from the DAM folders: reload the page; check your permissions on it.');
+  }
 }
 
 /**
@@ -255,7 +221,7 @@ function buildFolders(block, folders, reports, t) {
 function buildReport(report, t) {
   const item = document.createElement('li');
   item.className = 'report-list-item';
-  moveInstrumentation(report.row, item);
+  if (report.row) moveInstrumentation(report.row, item);
   const row = document.createElement('div');
   row.className = 'report-list-row';
   const name = document.createElement('p');
@@ -322,6 +288,8 @@ function buildYears(block, groups, { visible, moreText }, t) {
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-controls', panels[i].id);
     button.textContent = labelOf(group.year);
+    // DAM folder per tab in the editor: the tab is its Folder Tab (selectable, editable)
+    if (group.source) moveInstrumentation(group.source, button);
     panels[i].setAttribute('aria-labelledby', button.id);
     tablist.append(button);
     return button;
@@ -364,7 +332,10 @@ function buildYears(block, groups, { visible, moreText }, t) {
       button.className = 'report-list-more-option';
       button.textContent = labelOf(group.year);
       button.dataset.index = index;
-      if (index >= tabGroups.length) panels[index].setAttribute('aria-labelledby', moreButton.id);
+      if (index >= tabGroups.length) {
+        panels[index].setAttribute('aria-labelledby', moreButton.id);
+        if (group.source) moveInstrumentation(group.source, button);
+      }
       option.append(button);
       menu.append(option);
       options.push(button);
@@ -490,7 +461,9 @@ function buildYears(block, groups, { visible, moreText }, t) {
   // Universal Editor: show the year of the Report selected in the editor
   block.addEventListener('aue:ui-select', (e) => {
     if (!e.detail?.selected) return;
-    const index = panels.findIndex((panel) => panel.contains(e.target));
+    const option = e.target.closest?.('.report-list-more-option');
+    const index = [tabs.indexOf(e.target), option ? Number(option.dataset.index) : -1,
+      panels.findIndex((panel) => panel.contains(e.target))].find((i) => i >= 0) ?? -1;
     if (index >= 0 && index !== current) select(index);
   });
 
@@ -507,38 +480,57 @@ export default async function decorate(block) {
   const folders = readFolders(itemRows(block, [FOLDER_MODEL], isFolderRow));
   const [t, itemHint] = await Promise.all([getPlaceholders(), editorItemHint(rows)]);
   const reports = readReports(rows);
-  const complete = reports.filter(({ title, href }) => title && href);
-  const pending = buildEditorItems(reports.filter((report) => !complete.includes(report))
+  const folderMode = block.classList.contains(SOURCE_FOLDER_CLASS);
+  // Universal Editor: the block's and the Report Items' AEM paths (before instrumentation moves)
+  const blockPath = resourcePathOf(block.dataset.aueResource);
+  reports.forEach((report) => {
+    // eslint-disable-next-line no-param-reassign
+    report.resource = resourcePathOf(report.row.dataset.aueResource);
+  });
+
+  /*
+   * DAM folder per tab in the editor: the tabs show the PDFs below the Folder Tabs' folders as
+   * they are now (a PDF's Report Item gives its title and instrumentation), with the Report
+   * Items of other PDFs (authored by hand); on the page, the Report Items
+   */
+  const live = folderMode && blockPath && folders.length ? await readFolderPdfs(folders) : null;
+  let shown = reports;
+  if (live && !live.error) {
+    const { dam } = live;
+    const byPath = new Map(reports.map((report) => [dam.pathOf(report.file), report]));
+    const fromFolders = live.folders.flatMap((tab) => tab.pdfs.map((pdf) => {
+      const item = byPath.get(dam.pathOf(pdf.path));
+      return {
+        row: item?.row || null,
+        title: item?.title || pdf.title,
+        year: tab.year,
+        href: toSitePath(pdf.path),
+      };
+    }));
+    const byHand = reports.filter(({ file }) => !dam.folderOfFile(file, live.folders));
+    shown = [...fromFolders, ...byHand];
+  }
+  const complete = shown.filter(({ title, href }) => title && href);
+  const incomplete = shown.filter((report) => !complete.includes(report) && report.row);
+  const pending = buildEditorItems(incomplete
     .map(({ row }) => row), itemHint, 'li');
 
   const heading = buildHeading(field('heading'), field('headingType'), 'report-list-title');
   // DAM folder per tab: the Folder Tabs' years first, in their order, then Financial Years
-  const folderMode = block.classList.contains(SOURCE_FOLDER_CLASS);
   const folderYears = folderMode ? folders.map(({ year }) => year) : [];
   const yearList = parseYearList([...folderYears, textOf(field('financialYears'))].join(','));
   const groups = groupByYear(complete, yearList);
-  const folderList = buildFolders(block, folders, reports, t);
   const content = [];
   if (heading) content.push(heading);
-  if (folderList) content.push(folderList);
-
-  if (!complete.length && !pending.length) {
-    if (!isEditing() && !isAuthor()) {
-      block.replaceChildren();
-      block.parentElement?.setAttribute('hidden', '');
-      return;
-    }
-    const hint = document.createElement('p');
-    hint.className = 'report-list-empty';
-    hint.textContent = folderMode
-      ? t('reportListFolderEmpty', 'Add a Folder Tab per financial year with its DAM folder, then choose Load PDFs on it (in Preview).')
-      : t('reportListEmpty', 'Add Report Items with a report title, a financial year and a report PDF.');
-    block.replaceChildren(...content, hint);
-    return;
-  }
 
   // tabs only when the reports have more than one year (or one year and reports without)
   if (groups.length > 1) {
+    if (folderMode) {
+      groups.forEach((group) => {
+        // eslint-disable-next-line no-param-reassign
+        group.source = folders.find(({ year }) => year && year === group.year)?.row;
+      });
+    }
     const { nav, panels } = buildYears(block, groups, {
       visible: visibleYearsOf(textOf(field('visibleYears'))),
       moreText: textOf(field('moreLabel')) || t('reportListMore', 'More'),
@@ -547,12 +539,55 @@ export default async function decorate(block) {
   } else if (groups.length) {
     content.push(buildList(groups[0].reports, t));
   }
-  if (pending.length) {
+
+  // editor only: the Folder Tabs not shown as a tab, as placeholders saying why
+  const folderHint = ({ year, folder }) => {
+    const label = `${t('reportListFolderTab', 'Folder Tab')} ${year || '–'}`;
+    if (!folderMode) return `${label}: ${t('reportListFolderUnused', 'used only with Report Source DAM folder per tab.')}`;
+    if (!year || !folder) return `${label}: ${t('reportListFolderIncomplete', 'add a Financial Year and a DAM Folder.')}`;
+    if (live?.error) return `${label}: ${t('reportListFolderReadError', 'the DAM folder could not be read: check its path and your access to it.')}`;
+    const count = live?.folders.find((tab) => tab.folder === folder)?.pdfs.length || 0;
+    if (!count) return `${label}: ${t('reportListFolderNoPdfs', 'no PDFs found in {folder} or its subfolders.').replace('{folder}', folder)}`;
+    return `${label}: ${t('reportListFolderCount', '{count} PDFs.').replace('{count}', count)}`;
+  };
+  const folderItems = folders.filter(({ row }) => row.hasAttribute('data-aue-resource'))
+    .flatMap((tab) => buildEditorItems([tab.row], folderHint(tab), 'li'));
+  const placeholders = [...pending, ...folderItems];
+
+  if (!complete.length && !placeholders.length) {
+    if (!isEditing() && !isAuthor()) {
+      block.replaceChildren();
+      block.parentElement?.setAttribute('hidden', '');
+      return;
+    }
+  }
+  if (!complete.length && (isEditing() || isAuthor())) {
+    const hint = document.createElement('p');
+    hint.className = 'report-list-empty';
+    hint.textContent = folderMode
+      ? t('reportListFolderEmpty', 'Add a Folder Tab per financial year with the DAM folder of its PDFs: its PDFs are listed here.')
+      : t('reportListEmpty', 'Add Report Items with a report title, a financial year and a report PDF.');
+    content.push(hint);
+  }
+  if (placeholders.length) {
     const list = document.createElement('ul');
     list.className = 'report-list-items report-list-pending';
-    list.append(...pending);
+    list.append(...placeholders);
     content.push(list);
+  }
+  let status = null;
+  if (live) {
+    status = document.createElement('p');
+    status.className = 'report-list-sync';
+    status.setAttribute('role', 'status');
+    content.push(status);
   }
   block.parentElement?.removeAttribute('hidden');
   block.replaceChildren(...content);
+
+  if (live && !live.error) {
+    const items = reports.filter(({ resource }) => resource)
+      .map(({ resource, file, year }) => ({ resource, file, year }));
+    syncFolders(live.dam, blockPath, live.folders, items, status, t);
+  }
 }

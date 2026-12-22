@@ -65,7 +65,7 @@
           "name": "classes_reportsource",
           "label": "Report Source",
           "value": "",
-          "description": "Individual PDFs: add a Report Item per report. DAM folder per tab: add a Folder Tab per financial year with its DAM folder, then choose Load PDFs on it (in Preview) to add a Report Item for each PDF of the folder.",
+          "description": "Individual PDFs: add a Report Item per report. DAM folder per tab: add a Folder Tab per financial year with the DAM folder of its PDFs; the tab lists every PDF below the folder (subfolders too). Opening the page in the editor brings its reports up to date with the folders; publish the page to show changes on the site.",
           "options": [
             {
               "name": "Individual PDFs",
@@ -883,7 +883,7 @@
           "valueType": "string",
           "name": "folderPath",
           "label": "DAM Folder",
-          "description": "The DAM folder of the year's PDFs, e.g. /content/dam/tcs-corp/investors/compliance/2025-26 (its own PDFs, not its subfolders).",
+          "description": "The DAM folder of the year's PDFs, e.g. /content/dam/tcs-corp/investors/compliance/2025-26: every PDF in it and its subfolders is listed, titled with its DAM Title (else its file name).",
           "required": true,
           "validation": {
             "regExp": "^/content/dam/\\S+$",
