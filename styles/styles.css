@@ -13,16 +13,15 @@
 /*
  * Design tokens of the TCS.com Design System: the Figma file, as exported to the design system
  * repository (sradha-tcs/tcs-corp-design, V4), which wins where the Word style guide differs
- * (KB-D-086). Mobile first, at the site's three breakpoints (KB-D-088, KB-D-104): mobile up to
- * 640px, tablet 641 to 1023px, desktop from 1024px. The design's
- * light / dark site theme is not implemented.
+ * (KB-D-086). The design's light / dark site theme is not implemented.
  *
  * D2 (TCS Design System V2, KB-D-125, Proposed): the typography (Display 1-3, Heading 1-5,
- * Body 1-3, Label 1) and spacing (LR / TB padding, XLarge to XSmall) values are D2's, at D2's
- * breakpoints: mobile below 600px, tablet 600 to 1199px, desktop from 1200px. The layout tokens
- * the header and the block layouts switch with (page gutter, nav height, text and image
- * overlap, statistic, collection sections, footer) keep the site's 641 / 1024px steps. The D2
- * names (--font-family-primary, --padding-tb, --spacing-*, --body-1-size ...)
+ * Body 1-3, Label 1) and spacing (LR / TB padding, XLarge to XSmall) values are D2's. Mobile
+ * first, at D2's breakpoints: mobile below 600px (min. 0), tablet 600 to 1199px (min. 600px),
+ * desktop from 1200px (min. 1200px), written `width >= 600px` and `width >= 1200px`. Exception:
+ * --nav-height switches at 1024px with the header's script (KB-D-077). The block stylesheets and
+ * scripts still use the site's 641 / 1024px (KB-D-088) until they move too. The D2
+ * names (--font-family-primary, --padding-lr, --padding-tb, --spacing-*, --body-1-size ...)
  * are aliases of the site tokens, so every name used before keeps its meaning.
  */
 :root {
@@ -412,7 +411,7 @@
   /*
    * text and image overlap (design --text-image-overlap-*, the Quote block): inline, top and
    * bottom padding of the section, inline and block padding of the card: 0 / 0 / 12 / 16 / 16px,
-   * 24 / 40 / 24 / 24 / 24px from 641px, 80 / 120 / 120 / 40 / 24px from 1024px
+   * 24 / 40 / 24 / 24 / 24px from 600px, 80 / 120 / 120 / 40 / 24px from 1200px
    */
   --text-image-overlap-inline-padding: 0rem;
   --text-image-overlap-top-padding: 0rem;
@@ -428,9 +427,9 @@
    * padding 40 / 80 / 120px (the site's --page-inline-padding and --page-block-padding, which step
    * at D2's breakpoints), XLarge 80 / 160 / 200px, Large 40 / 80 / 80px, Medium 24 / 40 / 40px,
    * Small 16 / 16 / 24px, XSmall 12px. --section-header-content-gap (20 / 40 / 40px) and
-   * --collection-section-item-gap (16 / 24 / 24px) stay the Figma values (no D2 counterpart).
-   * No --padding-lr: the side padding classes use the section's --section-padding-inline
+   * --collection-section-item-gap (16 / 24 / 24px) stay the Figma values (no D2 counterpart)
    */
+  --padding-lr: var(--page-inline-padding);
   --padding-tb: var(--page-block-padding);
   --spacing-xlarge: var(--space-2000);
   --spacing-large: var(--space-1000);
@@ -507,9 +506,11 @@
 }
 
 /*
- * D2 tablet, 600 to 1199px (KB-D-125): the D2 type sizes and spacing (the layout tokens step at
- * 641 / 1024px below)
+ * D2 breakpoints (KB-D-125): mobile below 600px (the base rules), tablet from 600px (600 to
+ * 1199px), desktop from 1200px; the inclusive minimum width is the threshold (width >= ...)
  */
+
+/* tablet, from 600px: the D2 type sizes and spacing, and the layout tokens */
 @media (width >= 600px) {
   :root {
     --display-font-size-1: 4rem;
@@ -526,16 +527,6 @@
     --spacing-xlarge: var(--space-4000);
     --spacing-large: var(--space-2000);
     --spacing-medium: var(--space-1000);
-  }
-}
-
-/*
- * tablet layout, 641 to 1023px: one step (KB-D-104); the gutter, statistic, collection section
- * and overlap tokens the block layouts switch with (the type sizes and D2 spacing step at 600px,
- * above)
- */
-@media (width > 640px) {
-  :root {
     --statistic-font-size: 4rem;
     --page-gutter: var(--space-1600);
     --collection-section-block-padding: var(--space-2000);
@@ -550,24 +541,18 @@
   }
 }
 
-/* the design's desktop layout values (the header's desktop switch, KB-D-077) */
+/*
+ * the desktop header (the TCS logo bar, Figma: 124px) from 1024px: its height has to switch with
+ * the header itself (blocks/tcs-header, matchMedia('(min-width: 1024px)'), KB-D-077), which is
+ * not on the D2 breakpoints yet
+ */
 @media (width >= 1024px) {
   :root {
-    --statistic-font-size: 6rem;
-    --page-gutter: 6.25rem;
-    --collection-section-block-padding: var(--space-3000);
-    --footer-title-top-padding: var(--space-3000);
-    --text-image-overlap-inline-padding: var(--space-2000);
-    --text-image-overlap-top-padding: var(--space-3000);
-    --text-image-overlap-bottom-padding: var(--space-3000);
-    --text-image-overlap-card-inline-padding: var(--space-1000);
-
-    /* the desktop header is the TCS logo bar (Figma: 124px) */
     --nav-height: 7.75rem;
   }
 }
 
-/* D2 desktop, from 1200px (KB-D-125): the D2 type sizes and spacing */
+/* desktop, from 1200px: the D2 type sizes and spacing, and the layout tokens */
 @media (width >= 1200px) {
   :root {
     --display-font-size-1: 6rem;
@@ -582,6 +567,14 @@
     --page-inline-padding: var(--space-2000);
     --spacing-xlarge: var(--space-5000);
     --spacing-small: var(--space-600);
+    --statistic-font-size: 6rem;
+    --page-gutter: 6.25rem;
+    --collection-section-block-padding: var(--space-3000);
+    --footer-title-top-padding: var(--space-3000);
+    --text-image-overlap-inline-padding: var(--space-2000);
+    --text-image-overlap-top-padding: var(--space-3000);
+    --text-image-overlap-bottom-padding: var(--space-3000);
+    --text-image-overlap-card-inline-padding: var(--space-1000);
   }
 }
 
@@ -890,11 +883,10 @@ button {
 /*
  * D2 spacing classes (KB-D-125). A block's own rule wins over them (e.g. the Columns Container's
  * Gap classes gap-small / gap-large / gap-xlarge, which set its --columns-container-gap).
- * The side padding is the section's: --section-padding-inline (the page gutter in Fixed Width
- * sections, 0 in Full Width sections)
+ * The side padding is D2's LR Padding (16 / 24 / 80px), not the section gutter
  */
 .padding-lr {
-  padding-inline: var(--section-padding-inline);
+  padding-inline: var(--padding-lr);
 }
 
 .padding-tb {
@@ -903,7 +895,7 @@ button {
 
 .padding-section {
   padding-block: var(--padding-tb);
-  padding-inline: var(--section-padding-inline);
+  padding-inline: var(--padding-lr);
 }
 
 .gap-xlarge {
@@ -1428,7 +1420,7 @@ button.tag:focus-visible {
   white-space: nowrap;
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   .tag-filter {
     min-height: var(--button-height);
     padding: var(--space-300) var(--space-800);
@@ -1603,7 +1595,7 @@ main > .section:not(.fixed-width) {
  * centred 1728px page while backgrounds and media stay edge to edge (100vw includes a classic
  * scrollbar: at most half its width off centre)
  */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   main > .section:not(.fixed-width) {
     --page-gutter: max(6.25rem, calc((100vw - var(--page-max-width)) / 2 + 6.25rem));
   }
@@ -1647,13 +1639,13 @@ main > .section[class*='text-width-'] > .default-content-wrapper > * {
   max-width: var(--section-text-width-mobile, none);
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   main > .section[class*='text-width-'] > .default-content-wrapper > * {
     max-width: var(--section-text-width-tablet, none);
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   main > .section[class*='text-width-'] > .default-content-wrapper > * {
     max-width: var(--section-text-width-desktop, none);
   }

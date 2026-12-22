@@ -398,7 +398,7 @@
         "name": "textWidthMobile",
         "label": "Text width (mobile)",
         "value": "",
-        "description": "Up to 640px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
+        "description": "Below 600px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
         "options": [
           {
             "name": "Full (100%)",
@@ -428,7 +428,7 @@
         "name": "textWidthTablet",
         "label": "Text width (tablet)",
         "value": "",
-        "description": "From 641px to 1023px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
+        "description": "From 600px to 1199px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
         "options": [
           {
             "name": "Full (100%)",
@@ -458,7 +458,7 @@
         "name": "textWidthDesktop",
         "label": "Text width (desktop)",
         "value": "",
-        "description": "From 1024px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
+        "description": "From 1200px: the share of the row the section's text (text, headings, buttons) takes, left-aligned. Blocks keep their own width.",
         "options": [
           {
             "name": "Full (100%)",

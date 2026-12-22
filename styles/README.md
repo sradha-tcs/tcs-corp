@@ -23,7 +23,7 @@ The design system's breakpoints, mobile first; the same in CSS, JS and the `<pic
 | Large tablet | 768px and up (the design's second tablet type step) | `@media (width >= 768px)` | `(min-width: 768px)` |
 | Desktop | 1024px and up | `@media (width >= 1024px)` | `(min-width: 1024px)` |
 
-D2 (KB-D-125, Proposed): the type tokens and the D2 spacing tokens of `styles.css` step at D2's breakpoints, `@media (width >= 600px)` (tablet) and `(width >= 1200px)` (desktop); the layout tokens and the block stylesheets keep the widths above. Write block media queries at the widths above until KB-D-125 decides otherwise.
+D2 (KB-D-125, Proposed): `styles.css` is on D2's breakpoints, Mobile below 600px, Tablet 600-1199px (`@media (width >= 600px)`), Desktop from 1200px (`@media (width >= 1200px)`), except `--nav-height` (1024px, with the header's script). The block stylesheets, `card-list.css` and the scripts keep the widths above; write block media queries at the widths above until KB-D-125 decides otherwise.
 
 Ranges: `(640px < width < 1024px)` (tablet only), `(width < 768px)`, `(width < 1024px)`. `utils/viewport.js` `currentBreakpoint()` returns mobile, tablet or desktop on the same widths; the header switches to the desktop logo bar at 1024px. Before KB-D-088 the site used 600 / 900 / 1200px (the Adobe boilerplate's).
 
