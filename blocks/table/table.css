@@ -94,7 +94,8 @@
  * Financial (Figma Table-1 / Table-2): a thin dark grid on every cell, equal columns that fit the
  * width (words break on mobile instead of scrolling), centred figures, left row headers and section
  * rows across the table; 14px on mobile, 16 / 18px from tablet, 18px bold on desktop. The grid
- * follows the text colour, so it turns light on the dark backgrounds
+ * follows the text colour, so it turns light on the dark backgrounds. Row labels are regular: bold
+ * with the rich text toolbar, or the whole column with First Column Header
  */
 .table.block.financial table {
   table-layout: fixed;
@@ -125,7 +126,12 @@
 }
 
 .table.block.financial table tbody th {
+  font-weight: var(--font-weight-regular);
   text-align: start;
+}
+
+.table.block.financial.row-header table tbody th {
+  font-weight: var(--font-weight-semibold);
 }
 
 .table.block.financial table tbody tr.table-section th {
@@ -156,6 +162,10 @@
     font-size: var(--body-font-size-l);
     font-weight: var(--font-weight-bold);
     line-height: 1.6111;
+  }
+
+  .table.block.financial.row-header table tbody th {
+    font-weight: var(--font-weight-bold);
   }
 }
 

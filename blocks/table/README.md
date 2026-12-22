@@ -389,7 +389,8 @@ B = The Table in the content tree
    Add the header Row first (unless No Header); reorder Rows by dragging them in the content tree.
    With **Financial**: leave Column 1 of the header Row empty for a corner cell (Figma Table-1);
    fill **only Column 1** of a Row for a section row across the table ("Assets", Figma Table-2);
-   make totals bold with the rich text toolbar.
+   row labels are regular: make a label or a total bold with the rich text toolbar, or the whole
+   first column with **First Column Header**.
 6. **Name the table.** Put a heading (Title) as the last element right before the Table in the same
    section.
 7. **Preview** at desktop, tablet and mobile widths; check that only the table scrolls on mobile.
@@ -746,6 +747,9 @@ and the region is called "Table".
   85px and is centred vertically; figures centred, the first cell of each body row a left-aligned
   row header (as First Column Header), column headers centred. Type: 14px (headers semibold 14 / 22)
   on mobile; from 641px figures 18px, headers semibold 16 / 26; from 1024px headers bold 18 / 29.
+- **Row labels (first column):** regular weight, so their weight is authored: bold per label with
+  the rich text toolbar (`strong`), or the whole column with First Column Header (`row-header`:
+  semibold, bold from 1024px, as in Figma). Column headers and section rows are always bold.
 - **Section rows:** a body Row with only Column 1 filled becomes `tr.table-section >
   th[scope=rowgroup][colspan=N]`, bold and centred across the table, and starts a new `tbody`
   (the group of rows it names). In other options such a Row stays an ordinary row.
@@ -1018,6 +1022,7 @@ graph LR
 | TABLE-QA-16 | Financial (Table-1) | Financial, 5 Columns, header Row with Column 1 empty | Grid on every cell, figures centred, row labels left, equal columns; 1440 / 768 / 390px don't scroll |
 | TABLE-QA-17 | Financial section rows (Table-2) | Financial + No Header, Rows with only Column 1 | `tr.table-section` with `th scope="rowgroup"` across the table, a `tbody` per section; without Financial the Row stays ordinary |
 | TABLE-QA-18 | Financial on dark | Financial in a Dark / Navy Section | Grid and text light |
+| TABLE-QA-19 | Financial row labels | Financial; one label bold with the toolbar; then First Column Header | Labels regular except the bold one; with First Column Header all labels bold |
 
 ## Troubleshooting
 
@@ -1086,3 +1091,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | Body 14px / 1.4 at every width (the 768px step removed), page gutter in full-width sections, focus offset token | KB-D-087 | 1 December 2026 |
 | — | Striped rows follow the background (readable on Dark, Dark green and Navy, visible on Grey); a Table without Rows is hidden on the page, with a hint in the editor; README: Row models up to 9 columns | Block review | 22 December 2026 |
 | — | Financial option (Figma Table-1 / Table-2, node 13561-43234): grid, centred figures, row headers, section rows across the table | Figma TCS Designs | 22 December 2026 |
+| — | Financial row labels regular by default (bold with the rich text toolbar, or the whole column with First Column Header) | Author request | 22 December 2026 |
