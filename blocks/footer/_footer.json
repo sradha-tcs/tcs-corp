@@ -37,6 +37,24 @@
       "id": "footer",
       "fields": [
         {
+          "component": "select",
+          "valueType": "string",
+          "name": "classes",
+          "label": "Variation",
+          "description": "Default Footer: the Canvas above the copyright and links (no social links). Footer flyout: the Canvas, then a row with the two logos, a line, and the bar with the country or region selector (the site's locales), the copyright and links, and the social links (the Social Links sheet).",
+          "value": "",
+          "options": [
+            {
+              "name": "Default Footer",
+              "value": ""
+            },
+            {
+              "name": "Footer flyout",
+              "value": "flyout"
+            }
+          ]
+        },
+        {
           "component": "aem-content",
           "valueType": "string",
           "name": "conversationCanvas",
@@ -87,6 +105,98 @@
             }
           ],
           "description": "Links authored before Footer Link items. Add links with Add (Footer Link) instead."
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logo",
+          "label": "Logo",
+          "description": "Footer flyout: the logo at the left (e.g. the TCS logo)",
+          "multi": false,
+          "condition": {
+            "===": [
+              {
+                "var": "classes"
+              },
+              "flyout"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logoAlt",
+          "label": "Logo alt text",
+          "description": "e.g. Tata Consultancy Services",
+          "condition": {
+            "===": [
+              {
+                "var": "classes"
+              },
+              "flyout"
+            ]
+          }
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "logoLink",
+          "label": "Logo link",
+          "description": "Optional: the page the logo opens (e.g. the locale's Home page)",
+          "condition": {
+            "===": [
+              {
+                "var": "classes"
+              },
+              "flyout"
+            ]
+          }
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "secondaryLogo",
+          "label": "Secondary logo",
+          "description": "Footer flyout: the logo at the right (e.g. the TATA logo)",
+          "multi": false,
+          "condition": {
+            "===": [
+              {
+                "var": "classes"
+              },
+              "flyout"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "secondaryLogoAlt",
+          "label": "Secondary logo alt text",
+          "description": "e.g. Tata Group",
+          "condition": {
+            "===": [
+              {
+                "var": "classes"
+              },
+              "flyout"
+            ]
+          }
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "secondaryLogoLink",
+          "label": "Secondary logo link",
+          "description": "Optional: the page or site the secondary logo opens",
+          "condition": {
+            "===": [
+              {
+                "var": "classes"
+              },
+              "flyout"
+            ]
+          }
         }
       ]
     },
