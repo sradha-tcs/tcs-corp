@@ -36,6 +36,7 @@
       "separator",
       "embed",
       "video",
+      "audio-clip",
       "modal",
       "form-variations",
       "filter-list",
@@ -56,6 +57,12 @@
     "id": "anchor-list",
     "components": [
       "anchor-list-item"
+    ]
+  },
+  {
+    "id": "audio-clip",
+    "components": [
+      "audio-clip-tab"
     ]
   },
   {
@@ -92,6 +99,7 @@
       "separator",
       "embed",
       "video",
+      "audio-clip",
       "modal",
       "form-variations",
       "filter-list",
@@ -280,6 +288,7 @@
       "separator",
       "embed",
       "video",
+      "audio-clip",
       "modal",
       "form-variations",
       "filter-list",
