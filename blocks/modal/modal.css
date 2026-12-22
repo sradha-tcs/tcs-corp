@@ -86,8 +86,8 @@ body.modal-open {
  * the visible area edge to edge on the page background (white); the page's sections keep their
  * own colours and are laid out as on a page (default content in the page gutter, blocks at their
  * own width) from the top of the dialog. The close button, the X circle (a dark ring and X on a
- * white circle, icons/x-circle.svg), lies over the content at the top right and stays there while
- * the content scrolls. Its size and distance from the top and right grow with the screen width,
+ * white circle, icons/x-circle.svg), sits over the content at the top right of the pop-up and
+ * scrolls with the content. Its size and distance from the top and right grow with the screen width,
  * through the Figma frames: 32px, 16px from the top and 32px from the right at 402px (mobile);
  * 40px, 16px / 24px at 768px (tablet); 40px, 56px / 80px at 1440px (desktop); constant below
  * 402px and above 1440px.
@@ -120,17 +120,43 @@ body.modal-open {
   padding-inline: var(--page-gutter);
 }
 
+/*
+ * Width Type Fixed width: on a page the section box (and its background) is capped at
+ * --content-max-width and centred (styles/styles.css), which leaves white space on both sides of
+ * wide screens. In the pop-up the section (its background) fills the width and its content keeps
+ * the page's fixed-width layout (main > .section > div, which doesn't reach the pop-up): at most
+ * the content width, centred, inside the page gutter
+ */
+.modal.full-screen dialog .section.fixed-width {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.modal.full-screen dialog .section.fixed-width > div:not(.section-background) {
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
 /* text at the very top keeps clear of the button */
 .modal.full-screen dialog .modal-content > .section:first-child > .default-content-wrapper:first-child {
   padding-inline-end: max(var(--page-gutter), calc(var(--modal-close-size) + var(--modal-close-right) + var(--space-400)));
 }
 
-/* the button takes no room: the content starts at the top, under it */
+/*
+ * in its place at the top right of the pop-up (position: absolute in the dialog, the scrolling
+ * box), out of the flow: the content starts at the top, under it, and the button scrolls away
+ * with the content (it doesn't follow the screen)
+ */
 .modal.full-screen dialog .close-button {
+  position: absolute;
   top: var(--modal-close-top);
+  right: var(--modal-close-right);
+  z-index: 2;
   width: var(--modal-close-size);
   height: var(--modal-close-size);
-  margin: var(--modal-close-top) var(--modal-close-right) calc(-1 * (var(--modal-close-size) + var(--modal-close-top))) 0;
+  margin: 0;
   border: 0;
   padding: 0;
   background-color: var(--color-bg-default);
