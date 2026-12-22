@@ -26,9 +26,9 @@
    ========================================================================== */
 
 .conversation-canvas {
-  /* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from
-     641px, 100px from 1024px; the Canvas's side padding and the search bars' screen margin */
-  --conversation-canvas-gutter: 0.875rem;
+  /* the page gutter (D2 LR Padding, styles/styles.css section 1: 16 / 24 / 80px at 600 / 1200px,
+     not growing above 1728px); the Canvas's side padding and the search bars' screen margin */
+  --conversation-canvas-gutter: var(--padding-lr);
 
   /* the Canvas's own text size (16px, 18px from 900px): it doesn't follow the global body text of
      the design system stylesheet (14px, styles/styles.css) */
@@ -100,12 +100,6 @@
   --conversation-canvas-float-offset: calc(1.25rem + env(safe-area-inset-bottom, 0rem));
 }
 
-@media (width > 640px) {
-  .conversation-canvas {
-    --conversation-canvas-gutter: 4rem;
-  }
-}
-
 @media (width >= 900px) {
   .conversation-canvas {
     --conversation-canvas-text-size: 1.125rem;
@@ -114,8 +108,6 @@
 
 @media (width >= 1024px) {
   .conversation-canvas {
-    --conversation-canvas-gutter: 6.25rem;
-
     padding: var(--space-3000) var(--conversation-canvas-gutter) var(--space-2000);
   }
 

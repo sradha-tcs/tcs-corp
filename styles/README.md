@@ -27,16 +27,29 @@ D2 (KB-D-125, Proposed): `styles.css` is on D2's breakpoints, Mobile below 600px
 
 Ranges: `(640px < width < 1024px)` (tablet only), `(width < 768px)`, `(width < 1024px)`. `utils/viewport.js` `currentBreakpoint()` returns mobile, tablet or desktop on the same widths; the header switches to the desktop logo bar at 1024px. Before KB-D-088 the site used 600 / 900 / 1200px (the Adobe boilerplate's).
 
+## Where to change the D2 values
+
+`styles.css` starts with a contents list. **Section 1, D2 design tokens,** holds every value of the D2 tables, once per breakpoint, with the px value in a comment:
+
+| Part | What it holds | Where |
+| --- | --- | --- |
+| 1.1 Text styles | Weights, line heights (ratios: 1.2 = 120%) and tracking (shares of the size: -0.03 = -3%) of Display 1-3, Heading 1-5, Body 1-3, Label 1; the same at every width | `:root` |
+| 1.2 Mobile (0-599px) | Sizes of the 12 text styles, LR / TB Padding (`--padding-lr`, also the page gutter; `--padding-tb`), XLarge to XSmall spacing (`--spacing-*`) | the same `:root` |
+| 1.3 Tablet (600-1199px) | The same list, tablet values | `@media (width >= 600px)` |
+| 1.4 Desktop (from 1200px) | The same list, desktop values | `@media (width >= 1200px)` |
+
+Section 2 holds the site tokens: colours, font families, the site's own sizes without a D2 style (h6, the 14px running text, the 12px label, statistic, buttons), the aliases (`--heading-2-size`, `--body-1-size`, ... computed from section 1: change the value, not the alias), the layout tokens (`--page-gutter` = `--padding-lr`, `--page-block-padding` = `--padding-tb`) and, in 2.2, the site's sizes per breakpoint and the header height at 1024px.
+
 ## Token conventions
 
 - **Primitives** (`--brand-*`, `--grey-*`, `--slate-*`, `--black-*`, `--white-*`, `--palette-*`, `--error-*`, `--warning-*`) hold raw values; blocks don't use them for text, backgrounds or borders.
 - **Semantic tokens** (`--color-{bg|text|icon|border}-{role}[-{state}]`, `--color-focus`, `--overlay-*`) are what blocks use, so the dark theme contract (Section Style and Columns Container BG Color Dark / Dark green / Navy) and the light islands (Teaser and Columns Container Grey, Quote, Testimonial Grey) can switch them.
-- **Letter spacing** per style as unitless factors of the style's size (design `--type-*-tracking`): `--display-letter-spacing-1..3` (-0.04 / -0.035 / -0.03), `--heading-letter-spacing-xxl..xs` (-0.03 … -0.01), `--body-letter-spacing` (-0.005), `--body-small-letter-spacing` and `--label-letter-spacing` (+0.01); use `letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl))`, never a literal factor for a design style.
-- **Weights** follow the design per style: Display, Heading 1, 2 and 4, Body, Body small and Label regular; Heading 3 medium; Heading 5 semibold; component exceptions are the design's own (list rows, statistic values and labels medium; footer meta medium).
+- **Letter spacing** per style as unitless factors of the style's size (design `--type-*-tracking`): `--display-letter-spacing-1..3` (D2: 0), `--heading-letter-spacing-xxl..xs` (-0.03 … -0.01), `--body-letter-spacing-1` / `-2` (D2 Body 1 / 2: 0 / -0.005), `--body-small-letter-spacing` (Body 3: +0.01), `--label-letter-spacing-1` (Label 1: 0); the site's running text `--body-letter-spacing` (-0.005) and label `--label-letter-spacing` (+0.01); use `letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl))`, never a literal factor for a design style.
+- **Weights** follow D2 per style (section 1): Display 400 (`--display-1-weight` …), Heading 1-5 600 (`--heading-1-weight` …), Body 400, Label 1 500 (`--label-1-weight`); the site's label 400; h6 semibold; component exceptions are the design's own (list rows, statistic values and labels medium; footer meta medium).
 - **Rendering:** `font-synthesis: style` on `body` (no faux bold: Inter loads 300-700; italics are still synthesized, there is no italic face). The design's `text-rendering: optimizeLegibility` is not used (browsers kern large text already; it slows long pages on Android).
 - **Type** `--display-font-size-1..3`, `--heading-font-size-xxl..xs` with `--heading-line-height-*`, `--body-font-size-l/m/s/xs`, `--label-*`, `--statistic-*`, `--button-*`: they change per breakpoint here, so blocks need no media queries for type.
 - **Spacing** `--space-0..5000` (rem steps of 0.25rem multiples) and the design's page tokens `--page-gutter`, `--page-block-padding`, `--collection-section-block-padding`, `--section-header-content-gap`, `--collection-section-item-gap`, `--footer-title-top-padding`; `--section-padding-inline` is the section's own gutter (the page gutter in Fixed Width sections, `0rem` in Full Width ones, so not a duplicate of `--page-gutter`); the space between sections is `--page-block-padding` (the former alias `--section-spacing` was removed, KB-D-089).
-- **Text and image overlap** `--text-image-overlap-inline-padding`, `-top-padding`, `-bottom-padding`, `-card-inline-padding`, `-card-block-padding` (24 / 40 / 24 / 24 / 24px, 80 / 120 / 120 / 40 / 24px from 1024px; the Quote block).
+- **Text and image overlap** `--text-image-overlap-inline-padding`, `-top-padding`, `-bottom-padding`, `-card-inline-padding`, `-card-block-padding` (24 / 40 / 24 / 24 / 24px from 600px, 80 / 120 / 120 / 40 / 24px from 1200px; the Quote block).
 - **Authored side margins** (Additional tab Margin Left / Right, `ml-*` / `mr-*`) also set `--block-margin-left` / `--block-margin-right` on the block (registered with `@property`, not inherited): a block that fills its row with `width: 100%` uses `width: calc(100% - var(--block-margin-left, 0rem) - var(--block-margin-right, 0rem))` (Filter List, Form Variations, Image Collage, Table, Testimonial), so a margin never pushes it past the page edge.
 - **Layout** `--page-max-width` 108rem (1728px: Full Width sections stay edge to edge and their gutter grows above it, KB-D-087), `--content-max-width` 90rem (Fixed Width sections).
 - **Sizes** in rem (at most four decimals); px only in media queries and in comments next to a Figma value.

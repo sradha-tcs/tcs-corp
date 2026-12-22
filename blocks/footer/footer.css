@@ -54,10 +54,10 @@ footer {
   }
 }
 
-/* the page gutter (Figma "Page gutter by breakpoint", KB-D-077): 14px up to 640px, 64px from
-   641px, 100px from 1024px; the side padding of the footer's content (and of its Canvas) */
+/* the page gutter (D2 LR Padding, styles/styles.css section 1: 16 / 24 / 80px at 600 / 1200px);
+   the side padding of the footer's content (and of its Canvas) */
 footer > .footer {
-  --footer-gutter: 0.875rem;
+  --footer-gutter: var(--page-gutter);
 }
 
 /* the content and the bottom bar, the bar pinned to the bottom */
@@ -300,10 +300,6 @@ footer .footer .footer-social img {
 
 /* tablet and desktop: the Canvas row and the bar of the Figma frames */
 @media (width > 640px) {
-  footer > .footer {
-    --footer-gutter: 4rem;
-  }
-
   footer > .footer > div {
     gap: var(--space-2000);
   }
@@ -382,10 +378,6 @@ footer .footer .footer-social img {
 @media (width >= 1024px) {
   footer {
     --footer-canvas-min-height: 62.5rem;
-  }
-
-  footer > .footer {
-    --footer-gutter: 6.25rem;
   }
 
   footer > .footer > div {

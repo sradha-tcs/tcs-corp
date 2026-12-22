@@ -6,7 +6,7 @@
   /* design: the who-we-are history section, --color-surface-secondary */
   --history-timeline-bg: var(--color-bg-secondary);
 
-  /* the strip's content takes the page gutter (14 / 64 / 100px) */
+  /* the strip's content takes the page gutter (D2 LR Padding, 16 / 24 / 80px) */
 
   /* the gutter the section doesn't give already (full width sections have none) */
   --history-timeline-inset: max(0rem, calc(var(--page-gutter) - var(--section-padding-inline)));

@@ -91,11 +91,12 @@
   margin-inline: auto;
 
   /*
-   * the content in the page gutter (14 / 64 / 100px); above 1728px the page gutter grows with the
-   * screen (styles/styles.css), but the hero stops growing, so it keeps the 100px inside its box
+   * the content in the page gutter (D2 LR Padding 16 / 24 / 80px); above 1728px the page gutter
+   * grows with the screen (styles/styles.css), but the hero stops growing, so it keeps the D2
+   * LR Padding inside its box
    */
   padding-block: var(--hero-padding-block);
-  padding-inline: min(var(--page-gutter), 6.25rem);
+  padding-inline: min(var(--page-gutter), var(--padding-lr));
   overflow: hidden;
   isolation: isolate;
   background-color: var(--color-bg-default);

@@ -11,7 +11,7 @@ This page summarises how the TCS.com Design System (Figma) is implemented in the
 
 ## Summary
 
-- The tokens in `styles/styles.css` are, by the file's own comment, "extracted from the TCS.com Design System (Figma)". Mobile values are declared first; the type tokens step up at 641px and 1024px (KB-D-104), the section gutter at 641px and 1024px, the section spacing at 641px and 1024px.
+- The tokens in `styles/styles.css` are, by the file's own comment, "extracted from the TCS.com Design System (Figma)". Mobile values are declared first; the type tokens, the page gutter and the spacing step up at D2's 600px and 1200px (KB-D-125, `styles/styles.css` section 1), the section spacing at 641px and 1024px.
 - Three token layers: a **primitive palette** (`--brand-*`, `--grey-*`, `--slate-*`, `--black-*`, `--white-*`, `--warning-500`), **semantic tokens** (`--color-bg-*`, `--color-text-*`, `--color-icon-*`, `--color-border-*`, type, spacing, size, effects) and a few **legacy aliases** used by boilerplate code (`--link-color`, `--text-color`, ...).
 - Blocks use the semantic tokens, so dark backgrounds can re-theme everything inside them by overriding a handful of tokens (the [theme contract](#theme-contract-of-the-dark-backgrounds)).
 - All sizes are in `rem` (1rem = 16px); only media query breakpoints are in px (600 / 900 / 1200). CSS is mobile first with `min-width` (range syntax `width >= …`) queries.
@@ -111,7 +111,7 @@ The lists are complete (KB-D-088 removed 47 tokens no file used, none of them in
 | `--body-line-height` / `--body-small-line-height` | 1.4 / 1.6 | — | — |
 | `--body-1-size` / `--body-2-size` / `--body-3-size` / `--label-1-size` (D2) | `var(--body-font-size-l)` / 1rem / `var(--body-font-size-s)` / 1rem | — | — |
 | `--label-font-size` / `--label-line-height` | 0.75rem / 1.4 | — | — |
-| `--statistic-font-size` / `--statistic-line-height` (layout step: 641 / 1024px) | 2.75rem / 1.1 | 4rem | 6rem |
+| `--statistic-font-size` / `--statistic-line-height` (600 / 1200px) | 2.75rem / 1.1 | 4rem | 6rem |
 | `--button-font-size` / `--button-line-height` / `--button-height` / `--icon-button-size` | 0.875rem / 1.6 / 3.125rem / 2.75rem | — | — |
 
 The values are the design system's Figma export (sradha-tcs/tcs-corp-design V4, KB-D-086), at the site's three breakpoints (KB-D-088, KB-D-104): its mobile values up to 640px, its 768-1023px values for the whole tablet range from 641px (its 641-767px step was dropped, KB-D-104), its desktop values from 1024px. Where the Word style guide differs (Heading 5 14px on desktop, 18px mobile body, three breakpoints, `normal` Display 2 line height) the Figma values apply.
@@ -212,8 +212,8 @@ The Additional tab's Padding / Margin fields (`classes_padding*` / `classes_marg
 | --- | --- |
 | `--page-max-width` | 108rem (1728px, the widest page, KB-D-087): the header and footer centre their content at it; in Full Width sections the gutter grows above it |
 | `--content-max-width` | 90rem (Fixed Width sections) |
-| `--section-padding-inline` (gutter of Fixed Width sections) | `var(--page-gutter)`: 0.875rem (14px); 4rem from 641px; 6.25rem (100px) from 1024px; `0rem` in Full Width sections |
-| `--page-gutter` in Full Width sections | From 1024px `max(6.25rem, (100vw - 108rem) / 2 + 6.25rem)`: the text lines up with a centred 1728px page while backgrounds and media stay edge to edge (KB-D-087) |
+| `--section-padding-inline` (gutter of Fixed Width sections) | `var(--page-gutter)` = `var(--padding-lr)`, D2 LR Padding: 1rem (16px); 1.5rem (24px) from 600px; 5rem (80px) from 1200px; `0rem` in Full Width sections (KB-D-125) |
+| `--page-gutter` in Full Width sections | From 1200px `max(var(--padding-lr), (100vw - 108rem) / 2 + var(--padding-lr))`: the text lines up with a centred 1728px page while backgrounds and media stay edge to edge (KB-D-087, KB-D-125) |
 | `--page-block-padding` (between sections; the former alias `--section-spacing` was removed, KB-D-089) | 2.5rem; 5rem from 641px; 7.5rem from 1024px |
 | `--collection-section-block-padding` / `--section-header-content-gap` / `--collection-section-item-gap` / `--footer-title-top-padding` | 4 / 1.25 / 1 / 3.5rem; 5 / 2.5 / 1.5 / 5rem from 641px; 7.5 / 2.5 / 1.5 / 7.5rem from 1024px (the design's tokens, for blocks to use) |
 | Section Width Type | Full Width (default, edge to edge: the default content and the text and collection blocks placed directly in the section take `--page-gutter`, media blocks bleed) or Fixed Width (`fixed-width`, centred at `--content-max-width`, inside the gutter) |
@@ -230,8 +230,8 @@ There is no global column grid token. Grids are per block:
 | Breakpoint | Query | Used for |
 | --- | --- | --- |
 | Mobile | default (up to 640px) | Base styles (design: `max-width: 640px`; Word guide: Mobile <= 640px) |
-| Tablet | `@media (width > 640px)` | Section gutter and spacing, the tablet type (the design's 768-1023px values, KB-D-104), side-by-side layouts (design / Word guide: Tablet 641-1023px) |
-| Desktop | `@media (width >= 1024px)` | Desktop type, gutter 100px and spacing, desktop header (logo bar, `--nav-height: 7.75rem`) (design / Word guide: Desktop >= 1024px) |
+| Tablet | `@media (width > 640px)` | The block layouts' tablet step (side-by-side layouts); the type, gutter and spacing step at D2's 600px (below) |
+| Desktop | `@media (width >= 1024px)` | The block layouts' desktop step and the desktop header (logo bar, `--nav-height: 7.75rem`); the type, gutter and spacing step at D2's 1200px (below) |
 
 The breakpoints are the design system's (KB-D-088, before 600 / 900 / 1200px): CSS `@media (width > 640px)`, `(width >= 768px)`, `(width >= 1024px)` and the ranges `(width <= 640px)`, `(640px < width < 1024px)`, `(width < 768px)`, `(width < 1024px)`; JS and `<picture>` sources `(min-width: 641px)`, `(min-width: 768px)`, `(min-width: 1024px)`. Component exceptions of the design are kept in their block: the List / Cards panel cards of a grid with four or more columns are two per row from 1024px to 1151px (the design's theme grid).
 
@@ -364,6 +364,7 @@ Mapping checklist for a new Figma variation (practice from AGENTS.md "Blocks" an
 | 1 December 2026 | KB-D-086 | Global tokens on the Figma export V4: type scale with line heights per level, 14px body, spacing tokens, `--radius-image`, focus, error, palette and overlay tokens, buttons, filter pill, icon buttons, motion 560ms | `styles/styles.css`, `styles/motion.css`, `styles/card-list.css`, `utils/motion.js`; hero, teaser, table-list, list, filter-list CSS; 13 block focus rings |
 | 1 December 2026 | KB-D-087 | 1728px page; Full Width gutter; every block and template on the tokens per breakpoint (below) | below |
 | 1 December 2026 | KB-D-087 | Conversation Canvas active search motion from the design repository (glow outline, prompt rise-in every 2.8s, submit transition) | `blocks/conversation-canvas/conversation-canvas.css`, `conversation-canvas.js`, its README |
+| 22 December 2026 | KB-D-125 (Proposed) | `styles/styles.css` restructured: section 1 holds every D2 value (text styles; mobile, tablet and desktop sizes and spacing, px in comments), section 2 the site tokens; the page gutter is D2 LR Padding (16 / 24 / 80px, was 14 / 64 / 100px), also in the footer, the Conversation Canvas and the Hero; Body 1 / Body 2 / Label 1 line height, tracking and weight tokens | `styles/styles.css`, `blocks/footer`, `blocks/conversation-canvas`, `blocks/hero`, `blocks/history-timeline` (CSS and READMEs), `styles/README.md`, this page, the decision log |
 | 22 December 2026 | KB-D-125 (Proposed) | Every `styles/styles.css` media query on D2's 600 / 1200px (layout tokens, tag filter, Full Width gutter, Section Text width) except `--nav-height` (1024px, the header); Section Text width help texts | `styles/styles.css`, `models/_section.json`, `component-models.json`, this page, `styles/README.md`, the decision log |
 | 21 December 2026 | KB-D-125 (Proposed) | D2 typography and spacing on the site tokens at 600 / 1200px, h1-h5 semibold, D2 alias tokens and classes | `styles/styles.css`, this page, `styles/README.md`, the decision log |
 | 1 December 2026 | KB-D-088 | The design's breakpoints 641 / 768 / 1024px instead of 600 / 900 / 1200px; 51 unused tokens and the legacy aliases `--background-color`, `--text-color`, `--light-color`, `--dark-color` removed; panel cards two per row at 1024-1151px; open items in [styles/README.md](../../../styles/README.md#action-required) | `styles/styles.css`, `styles/card-list.css`, every block and template stylesheet with a media query (35 files), `scripts/scripts.js`, `utils/viewport.js`, `utils/header-space.js`, `decorators/card-list-decorator.js`, `decorators/responsive-image-decorator.js`, `blocks/tcs-header/tcs-header.js`, `blocks/page-header/page-header.js`, `blocks/filter-list/filter-list.js`, `blocks/conf-med-cont/conf-med-cont.js`, 11 model files (dialog help texts, Columns Container "Side by side from" labels), AGENTS.md, the knowledge base and 70 READMEs |
