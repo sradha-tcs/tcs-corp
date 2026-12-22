@@ -13,12 +13,13 @@
 <body>
   <header></header>
   <main>
-    <div><h1>Report List</h1><p>Test content for the Report List block (blocks/report-list): the first block has its properties as single-cell rows in model order (the importer's layout), the second as name | value rows; both are followed by Report items (Title, Financial year, File). The file links are sample paths.</p></div>
+    <div><h1>Report List</h1><p>Test content for the Report List block (blocks/report-list): the first and third blocks have their properties as name | value rows, the second as single-cell rows in model order (the importer's layout); all are followed by Report Items (Report Title, Financial Year, Report PDF). The first block's Financial Years list ends at 2021-22, so 2020-21 follows it (newest first). The file links are sample paths.</p></div>
     <div>
       <div class="report-list">
-        <div><div><h2>Compliance Reports</h2></div></div>
-        <div><div>4</div></div>
-        <div><div></div></div>
+        <div><div>heading</div><div><h2>Compliance Reports</h2></div></div>
+        <div><div>financialYears</div><div>2025-26, 2024-25, 2023-24, 2022-23, 2021-22</div></div>
+        <div><div>visibleYears</div><div>4</div></div>
+        <div><div>moreLabel</div><div>Older years</div></div>
         <div><div><p>Integrated Filing - Governance Report for the quarter ended March 31, 2024</p></div><div><p>2023-24</p></div><div><p><a href="/drafts/reports/report-1.pdf">/drafts/reports/report-1.pdf</a></p></div></div>
         <div><div><p>Integrated Filing - Governance Report for the quarter ended March 31, 2025</p></div><div><p>2024-25</p></div><div><p><a href="/drafts/reports/report-2.pdf">/drafts/reports/report-2.pdf</a></p></div></div>
         <div><div><p>Share Capital Audit Report for the quarter ended March 31, 2025</p></div><div><p>2024-25</p></div><div><p><a href="/drafts/reports/report-3.pdf">/drafts/reports/report-3.pdf</a></p></div></div>
@@ -43,15 +44,17 @@
     </div>
     <div>
       <div class="report-list">
-        <div><div>title</div><div><h3>Annual Reports (two years, no More)</h3></div></div>
-        <div><div>visibleYears</div><div>4</div></div>
+        <div><div><h3>Annual Reports (two years, no More)</h3></div></div>
+        <div><div></div></div>
+        <div><div>4</div></div>
+        <div><div></div></div>
         <div><div><p>Annual Report 2025-26</p></div><div><p>2025-26</p></div><div><p><a href="/drafts/reports/report-90.pdf">/drafts/reports/report-90.pdf</a></p></div></div>
         <div><div><p>Annual Report 2024-25</p></div><div><p>2024-25</p></div><div><p><a href="/drafts/reports/report-91.pdf">/drafts/reports/report-91.pdf</a></p></div></div>
       </div>
     </div>
     <div>
       <div class="report-list">
-        <div><div>title</div><div><h3>Reports without a year (no tabs)</h3></div></div>
+        <div><div>heading</div><div><h3>Reports without a year (no tabs)</h3></div></div>
         <div><div><p>Integrated Annual Report</p></div><div><p></p></div><div><p><a href="/drafts/reports/report-92.pdf">/drafts/reports/report-92.pdf</a></p></div></div>
         <div><div><p>Corporate Governance Report</p></div><div><p></p></div><div><p><a href="/drafts/reports/report-93.pdf">/drafts/reports/report-93.pdf</a></p></div></div>
       </div>

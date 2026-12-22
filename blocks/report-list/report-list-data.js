@@ -1,13 +1,33 @@
 /*
- * Report List data (pure, no DOM): groups the authored reports by their financial year and
- * splits the years into the tabs shown and the ones under More. Tested in
+ * Report List data (pure, no DOM): groups the authored reports by their financial year, orders
+ * the years (the authored Financial Years list first, the other years newest first) and splits
+ * them into the tabs shown and the ones under More. Tested in
  * test/report-list/report-list-data.test.mjs.
  */
 
-/** Year Order values (_report-list.json yearOrder): '' newest first, 'authored' as authored */
-export const YEAR_ORDERS = ['', 'authored'];
+/*
+ * The model of the block (blocks/report-list/_report-list.json): the fields of the Report List
+ * (Content tab, in dialog order; the Additional tab's classes_* fields arrive as block classes)
+ * and of its Report Item children. test/report-list/report-list-data.test.mjs fails when these
+ * and the JSON differ, so a field renamed, added or removed there is changed here too.
+ */
+export const BLOCK_MODEL = 'report-list';
+export const ITEM_MODEL = 'report-list-item';
+export const BLOCK_FIELDS = ['heading', 'headingType', 'financialYears', 'visibleYears', 'moreLabel'];
+export const ITEM_FIELDS = ['reportName', 'financialYear', 'reportFile'];
 
-/** Years shown as tabs before More: the default, the smallest and the largest value */
+/**
+ * The key of a model field in the delivered block: AEM writes field names lower-cased
+ * (financialYears -> financialyears).
+ * @param {string} name the field name in _report-list.json
+ * @returns {string}
+ */
+export const fieldKey = (name) => name.toLowerCase();
+
+/**
+ * Years shown as tabs before More: the default, the smallest and the largest value (the value
+ * and validation of visibleYears in _report-list.json)
+ */
 export const VISIBLE_YEARS = { default: 4, min: 1, max: 10 };
 
 /**
@@ -24,6 +44,17 @@ export function visibleYearsOf(value) {
 
 /** a year label as authored, with its white space collapsed (e.g. " 2025-26 " -> "2025-26") */
 export const normalizeYear = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+
+/**
+ * The authored Financial Years list: comma separated (new lines and semicolons work too), each
+ * year once, empty entries left out.
+ * @param {string} value e.g. "2025-26, 2024-25,2023-24"
+ * @returns {string[]}
+ */
+export function parseYearList(value) {
+  const years = String(value ?? '').split(/[,;\n]/).map(normalizeYear).filter(Boolean);
+  return [...new Set(years)];
+}
 
 /**
  * Compares two year labels newest first: by their first number (2025-26 before 2024-25, 2025
@@ -44,23 +75,27 @@ export function compareYearsNewestFirst(a, b) {
 }
 
 /**
- * Groups reports by year. Reports keep their authored order inside their year. Reports
- * without a year form a last group whose year is '' (shown as Other), unless no report has a
- * year: then there is a single group and no tabs are needed.
+ * Groups reports by year. Reports keep their authored order inside their year. The years of
+ * the Financial Years list come first, in its order (a listed year without reports gets no
+ * tab); the other years follow, newest first, so no report is left out. Reports without a year
+ * form a last group whose year is '' (shown as Other); when no report has a year there is a
+ * single group and no tabs are needed.
  * @template {{ year?: string }} T
  * @param {T[]} reports
- * @param {string} [order] a YEAR_ORDERS value
+ * @param {string[]} [yearList] the authored Financial Years (parseYearList)
  * @returns {{ year: string, reports: T[] }[]}
  */
-export function groupByYear(reports, order = '') {
+export function groupByYear(reports, yearList = []) {
   const groups = new Map();
   reports.forEach((report) => {
     const year = normalizeYear(report.year);
     if (!groups.has(year)) groups.set(year, []);
     groups.get(year).push(report);
   });
-  const years = [...groups.keys()].filter(Boolean);
-  if (order !== 'authored') years.sort(compareYearsNewestFirst);
+  const listed = yearList.filter((year) => year && groups.has(year));
+  const others = [...groups.keys()].filter((year) => year && !listed.includes(year))
+    .sort(compareYearsNewestFirst);
+  const years = [...listed, ...others];
   if (groups.has('')) years.push('');
   return years.map((year) => ({ year, reports: groups.get(year) }));
 }

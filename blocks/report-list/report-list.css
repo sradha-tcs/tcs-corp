@@ -1,8 +1,10 @@
 /*
  * Report List (TCS Figma "advance Tab1 - Redesign", Compliance Reports): a heading, the
  * financial year tabs (with a More menu for older years) and the reports of the selected year,
- * each a row with its title, a download icon and a divider. Mobile first; from 641px the 3rem
- * heading. Spacing follows the design's collection section: the block padding
+ * each a row with its title, a download icon (the Download link) and a divider, on desktop,
+ * tablet and mobile alike: the tabs and More wrap onto more lines on small screens. Mobile first;
+ * from 641px the 3rem heading. Behaviour as on tcs.com (Compliance Reports): below desktop
+ * (1024px) More's menu lists every year, the selected one ticked; on desktop the older years. Spacing follows the design's collection section: the block padding
  * (--page-block-padding) and, in a full-width section, the page gutter.
  * Figma colours mapped to the semantic tokens: #0c0c0c / #242424 text -> --color-text-default,
  * #525252 -> --color-text-secondary, #626262 dividers -> --color-border-neutral-secondary,
@@ -91,6 +93,7 @@
 .report-list .report-list-more-button.is-selected {
   border-bottom-color: var(--color-text-brand);
   font-weight: var(--font-weight-bold);
+  letter-spacing: 0.0375rem;
   color: var(--color-text-default);
 }
 
@@ -122,9 +125,14 @@
   z-index: 2;
   top: calc(100% + var(--space-100));
   left: 0;
-  min-width: 100%;
+  box-sizing: border-box;
+  min-width: max(100%, 8rem);
+
+  /* about six years, the others by scrolling (as on tcs.com) */
+  max-height: 18.75rem;
   margin: 0;
   padding: var(--space-100) 0;
+  overflow-y: auto;
   border: var(--border-width-100) solid var(--color-border-default);
   background-color: var(--color-bg-default);
   box-shadow: 0 var(--space-100) var(--space-400) var(--color-shadow);
@@ -136,7 +144,10 @@
 }
 
 .report-list .report-list-more-option {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-400);
   width: 100%;
   margin: 0;
   padding: var(--space-200) var(--space-300);
@@ -164,6 +175,17 @@
 
 .report-list .report-list-more-option[aria-current='true'] {
   font-weight: var(--font-weight-bold);
+}
+
+/* the selected year is ticked */
+.report-list .report-list-more-option[aria-current='true']::after {
+  content: '';
+  flex: none;
+  width: 0.3125rem;
+  height: 0.625rem;
+  border: solid currentcolor;
+  border-width: 0 0.125rem 0.125rem 0;
+  transform: translateY(-0.125rem) rotate(45deg);
 }
 
 .report-list .report-list-panel[hidden] {
@@ -194,32 +216,45 @@
   padding: var(--report-list-item-padding);
 }
 
-.report-list .report-list-link {
+/* a report: its title and the download icon 30px apart, the divider 12px below (all widths) */
+.report-list .report-list-row {
   display: flex;
   align-items: center;
   gap: var(--report-list-icon-gap);
   padding-bottom: var(--report-list-item-padding);
   border-bottom: var(--report-list-divider);
+}
+
+/* Figma: 16 / 24px with 0.6px tracking */
+.report-list .report-list-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
   font-size: 1rem;
   font-weight: var(--font-weight-regular);
   line-height: 1.5;
+  letter-spacing: 0.0375rem;
+  color: var(--color-text-default);
+  overflow-wrap: anywhere;
+}
+
+/*
+ * the Download link: the 20px icon in a 28px target (WCAG 2.5.8), the negative margin keeps the
+ * icon where the design has it
+ */
+.report-list .report-list-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin: calc(-1 * var(--space-100));
+  padding: var(--space-100);
   color: var(--color-text-default);
   text-decoration: none;
 }
 
 .report-list .report-list-link:hover {
-  color: var(--color-text-default);
-  text-decoration: none;
-}
-
-.report-list .report-list-name {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.report-list .report-list-link:hover .report-list-name {
-  text-decoration: underline;
+  color: var(--color-text-brand);
 }
 
 .report-list .report-list-icon {
@@ -246,5 +281,12 @@
   .report-list {
     --report-list-title-size: 3rem;
     --report-list-title-line-height: 3.625rem;
+  }
+}
+
+/* desktop: More lists only the older years (below desktop every year, as on tcs.com) */
+@media (width >= 1024px) {
+  .report-list .report-list-more-option-tab {
+    display: none;
   }
 }

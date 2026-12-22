@@ -1,20 +1,20 @@
 # Report List
 
-The Report List shows downloadable reports (compliance reports, governance filings, audit reports) under a heading, grouped into financial year tabs. The newest years are tabs; the older years are in a **More** menu. Each report is a row with its title, a download icon and a divider; the whole row is the download link. It implements the TCS Figma "advance Tab1 - Redesign" (Compliance Reports, node 5578:25428, desktop, tablet and mobile frames). It is a key-value block: the reports are **Report** children added with Add, and the tabs are built from their Financial year, so authors never maintain the tabs.
+The Report List shows downloadable reports (compliance reports, governance filings, audit reports) under a heading, grouped into financial year tabs. The newest years are tabs; the older years are in a **More** menu (below desktop the menu lists every year). Each report is a row with its title, the download icon (the Download link) and a divider. It works as the Compliance Reports on tcs.com (Investor Relations, Corporate Sustainability) with the look of the TCS Figma "advance Tab1 - Redesign" (Compliance Reports, node 5578:25428, desktop, tablet and mobile frames). It is a key-value block: the reports are **Report Item** children added with Add, and the tabs are built from their Financial Year, in the order of the block's **Financial Years** list (years not listed follow, newest first).
 
 | Attribute | Value |
 | --------- | ----- |
 | Technical name | `report-list` (model `report-list`, template name "Report List"); item `report-list-item` (model `report-list-item`, template name "Report") |
-| Display name | Report List; item Report |
+| Display name | Report List; item Report Item |
 | Block type | Key-value block (`key-value: true`) with item children |
 | Status | Active |
-| Parent / children | Parent: Section (filter `section`). Children: Report (`report-list-item`), filter `report-list` |
+| Parent / children | Parent: Section (filter `section`). Children: Report Item (`report-list-item`), filter `report-list` |
 | Owner / version / date | Not recorded / Not recorded / 21 December 2026 |
 
 ## Overview
 
 - **Business purpose:** publishes regulatory and investor documents (quarterly governance filings, share capital audit reports, related party disclosures) by financial year, so visitors find the current year at once and older years one click away.
-- **User experience:** the heading, then a row of underlined year tabs (the selected one bold with a brand underline) and More with a chevron; More opens a menu of the older years. Below, the reports of the selected year, each with a download icon on the right and a divider below.
+- **User experience:** styled as the TCS Figma (desktop, tablet and mobile frames), working as the Compliance Reports on tcs.com (Investor Relations, Corporate Sustainability). The heading, then a row of underlined year tabs (the selected one bold with a brand underline) and More with a chevron, styled as a tab; they wrap onto more lines on small screens (3 + 2 on phones). More opens a menu: the older years on desktop (1024px and wider), every year below desktop (the selected one ticked). Below, the reports of the selected year: each row has its title, the download icon at its end (the Download link) and a divider, on all widths.
 - **Templates / page types:** any page (offered in Sections); typically investor relations and compliance pages.
 - **Data source:** authored fields only; UI text (More, Financial years, Download, Other) from the locale's placeholders. No query index, sheets or page metadata.
 - **Related blocks:** [Table List](../table-list/README.md) (linked items without years), [Tabs](../tabs/README.md) (tabs of any content).
@@ -42,8 +42,9 @@ The Content tab of the Report List properties in Universal Editor, with the fiel
 Annotations:
 A = Heading
 B = Heading Type
-C = Years shown as tabs
-D = Year order
+C = Financial Years (comma separated)
+D = Years shown as tabs
+E = More label
 ```
 
 ```text
@@ -75,12 +76,12 @@ File name:
 report-list-item-dialog-fields-desktop.png
 
 Purpose:
-The dialog of the Report properties in Universal Editor, with the fields of the table "Fields — Report" in Authorable Fields below.
+The dialog of the Report Item properties in Universal Editor, with the fields of the table "Fields — Report Item" in Authorable Fields below.
 
 Annotations:
-A = Title
-B = Financial year
-C = File
+A = Report Title
+B = Financial Year
+C = Report PDF
 ```
 
 <!-- END GENERATED: screenshots -->
@@ -124,7 +125,7 @@ File name:
 report-list-mobile-view.png
 
 Purpose:
-The Report List at 390px: the 28px heading, the tabs wrapped onto two lines, the report titles wrapped next to the download icon.
+The Report List at 390px: the 28px heading, the tabs wrapped 3 + 2 with More, the report titles wrapped next to the download icon.
 
 Annotations:
 A = Heading
@@ -137,15 +138,15 @@ C = Report row
 1. **Add the block.** In Universal Editor select a Section, use **Add (+)** and choose **Report List**.
 2. **Open its properties.** Select the Report List (not a report); the properties panel has the tabs **Content** and **Additional**.
 3. **Enter the heading (Content tab).** Heading (e.g. Compliance Reports) and Heading Type (H2, H3, H4).
-4. **Set the tabs (Content tab).** Years shown as tabs (1–10, default 4): the newest years shown as tabs, the others under More. Year order: Newest first (default) or As authored.
-5. **Add the reports.** Select the Report List and use **Add (+)** → **Report**. Fill Title, Financial year (e.g. 2025-26) and File (pick the PDF in the DAM). Repeat for every report; within a year the reports are listed in content tree order (drag to reorder).
+4. **Set the tabs (Content tab).** Financial Years (comma separated, e.g. 2025-26, 2024-25, 2023-24): the tab order; empty shows all years newest first. Years shown as tabs (1–10, default 4): the first years as tabs, the others under More. More label: the button's text (default More).
+5. **Add the reports.** Select the Report List and use **Add (+)** → **Report Item**. Fill Report Title, Financial Year (e.g. 2025-26) and Report PDF (pick the PDF in the DAM). Repeat for every report; within a year the reports are listed in content tree order (drag to reorder).
 6. **Preview** in Universal Editor Preview or on aem.page, at mobile (up to 640px), tablet (641–1023px) and desktop (1024px and wider).
 7. **Publish** the page and the PDFs: DAM files other than images are served only once published.
 8. **Validate the published output:** every year tab shows its reports; every row downloads its file.
 
-- **Minimum required:** reports with a Title and a File (reports without them aren't shown on the page; in the editor they are placeholders).
-- **Recommended:** a Heading; a Financial year on every report, written the same way for the same year.
-- **Optional:** Heading Type, Years shown as tabs, Year order, the Additional tab.
+- **Minimum required:** reports with a Report Title and a Report PDF (reports without them aren't shown on the page; in the editor they are placeholders).
+- **Recommended:** a Heading; a Financial Year on every report, written the same way for the same year (and in the Financial Years list).
+- **Optional:** Heading Type, Financial Years, Years shown as tabs, More label, the Additional tab.
 
 ## Authorable Fields
 
@@ -155,16 +156,17 @@ C = Report row
 
 Model `report-list`; template name "Report List" (the block class AEM renders); key-value block (one row per property); children: `report-list-item`.
 
-Stored on a new component (definition template): `titleType` = `"h2"`, `visibleYears` = `4`, `yearOrder` = `""`.
+Stored on a new component (definition template): `headingType` = `"h2"`, `visibleYears` = `4`.
 
 #### Content tab — Report List
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Heading | `title` | text | No | — | — | The heading above the year tabs, e.g. Compliance Reports. | — |
-| Heading Type | `titleType` | select | No | `h2` | H2 (`h2`), H3 (`h3`), H4 (`h4`) | Delivered with `title` (field collapse). | — |
-| Years shown as tabs | `visibleYears` | number | No | `4` | numberMin: 1; numberMax: 10; customErrorMsg: Years shown as tabs must be between 1 and 10. | How many financial years are shown as tabs; the older years are under More. | — |
-| Year order | `yearOrder` | select | No | "" | Newest first (""), As authored (`authored`) | Newest first: the years sorted by their first number (2025-26, 2024-25, ...). As authored: in the order of the first Report of each year. | — |
+| Heading | `heading` | text | No | — | — | The heading above the year tabs, e.g. Compliance Reports. | — |
+| Heading Type | `headingType` | select | No | `h2` | H2 (`h2`), H3 (`h3`), H4 (`h4`) | Delivered with `heading` (field collapse). | — |
+| Financial Years (comma separated) | `financialYears` | text | No | — | — | The year tabs in their order, e.g. 2025-26, 2024-25, 2023-24. Years of reports not listed follow, newest first; leave empty to show all years newest first. A year without reports gets no tab. | — |
+| Years shown as tabs | `visibleYears` | number | No | `4` | numberMin: 1; numberMax: 10; customErrorMsg: Years shown as tabs must be between 1 and 10. | How many years are shown as tabs; the others are under More. | — |
+| More label | `moreLabel` | text | No | — | — | The text of the button that opens the older years. Default: More (in the page language). | — |
 
 #### Additional tab — Report List
 
@@ -184,26 +186,27 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `visibleY
 | Margin top | `classes_margintop` | select | No | "" | Default (""), 0 (none) (`mt-0`), 0.25rem (space-100) (`mt-100`), 0.5rem (space-200) (`mt-200`), 0.75rem (space-300) (`mt-300`), 1rem (space-400) (`mt-400`), 1.25rem (space-500) (`mt-500`), 1.5rem (space-600) (`mt-600`), 2rem (space-800) (`mt-800`), 2.5rem (space-1000) (`mt-1000`), 3rem (space-1200) (`mt-1200`), 4rem (space-1600) (`mt-1600`), 5rem (space-2000) (`mt-2000`), 6rem (space-2400) (`mt-2400`), 7.5rem (space-3000) (`mt-3000`) | Delivered as a block class. | — |
 | Margin bottom | `classes_marginbottom` | select | No | "" | Default (""), 0 (none) (`mb-0`), 0.25rem (space-100) (`mb-100`), 0.5rem (space-200) (`mb-200`), 0.75rem (space-300) (`mb-300`), 1rem (space-400) (`mb-400`), 1.25rem (space-500) (`mb-500`), 1.5rem (space-600) (`mb-600`), 2rem (space-800) (`mb-800`), 2.5rem (space-1000) (`mb-1000`), 3rem (space-1200) (`mb-1200`), 4rem (space-1600) (`mb-1600`), 5rem (space-2000) (`mb-2000`), 6rem (space-2400) (`mb-2400`), 7.5rem (space-3000) (`mb-3000`) | Delivered as a block class. | — |
 
-### Report (`report-list-item`)
+### Report Item (`report-list-item`)
 
-Model `report-list-item`; template name "Report" (the block class AEM renders).
+Model `report-list-item`; template name "Report Item" (the block class AEM renders).
 
-#### Fields — Report
+#### Fields — Report Item
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Title | `title` | text | No | — | — | The report name shown in the list, e.g. Share Capital Audit Report for the quarter ended June 30, 2025. | — |
-| Financial year | `year` | text | No | — | — | The year tab the report is listed under, e.g. 2025-26. Reports with the same text are grouped in one tab. | — |
-| File | `file` | aem-content | No | — | — | The report to download: a PDF from the DAM or a URL. | — |
+| Report Title | `reportName` | text | No | — | — | The report name shown in the list, e.g. Share Capital Audit Report for the quarter ended June 30, 2025. | — |
+| Financial Year | `financialYear` | text | No | — | — | Example: 2025-26. Reports with the same year are listed in one tab. | — |
+| Report PDF | `reportFile` | aem-content | No | — | — | The report to download: a PDF from the DAM or a URL. | — |
 
 <!-- END GENERATED: fields -->
 
 Notes the tables can't show:
 
 - **Heading / Heading Type:** Heading Type collapses into the Heading (field collapse): the level is read from the delivered heading element; it changes the semantics only, the Figma size applies to every level.
-- **Years shown as tabs:** clamped to 1–10, 4 when empty or not a number. With more years than that, the rest are in the More menu; with fewer, there is no More.
-- **Year order:** Newest first sorts the years by their first number (2025-26, 2024-25, …; FY 2024 counts as 2024); labels without a number come last. As authored keeps the order of the first report of each year.
-- **Financial year:** free text; reports with the same text (white space ignored) are one tab. Reports without a year are a last tab "Other" (placeholder `reportListOtherYear`); when no report has a year there are no tabs, only the list. A single year shows its list without tabs.
+- **Years shown as tabs:** clamped to 1–10, 4 when empty or not a number. With more years than that, the rest are in the More menu (below desktop the menu lists every year); with fewer, there is no More.
+- **Financial Years:** the tab order, comma separated (semicolons and new lines work too; spaces and repeated years are ignored). A listed year without reports gets no tab; years of reports that aren't listed follow, newest first, so no report is hidden. Empty: all years newest first, sorted by their first number (2025-26, 2024-25, …; FY 2024 counts as 2024; labels without a number last).
+- **More label:** the text of More; empty: "More" from the placeholders (`reportListMore`). While an older year is shown, the button shows that year.
+- **Financial Year (Report Item):** free text; reports with the same text (white space ignored) are one tab. Reports without a year are a last tab "Other" (placeholder `reportListOtherYear`); when no report has a year there are no tabs, only the list. A single year shows its list without tabs.
 - **File:** a DAM path, a site path or an http(s) URL; AEM content paths become published paths (`toSitePath`); other values (e.g. `mailto:`, `javascript:`) are ignored and the report isn't shown.
 - **Data layer:** no field changes the data layer; see Data Layer and Analytics.
 - **Additional tab:** Anchor ID, Hide block, Animation Type / Motion Speed / Animation Trigger, padding and margin, as described in AGENTS.md "Additional tab" and "Animation and skeletons". The block isn't in the motion decorator's `CONTENT_TARGETS`, so an animation plays on the whole block (not report by report).
@@ -225,7 +228,8 @@ Annotations:
 A = Heading
 B = Heading Type
 C = Years shown as tabs
-D = Year order
+D = Financial Years
+E = More label
 ```
 
 ### Values to Enter
@@ -235,10 +239,11 @@ D = Year order
 | A | Heading | Compliance Reports | The list heading | H2 heading |
 | B | Heading Type | H2 | Under the page H1 | `h2` |
 | C | Years shown as tabs | 4 | Four recent years as tabs | Older years under More |
-| D | Year order | Newest first | Current year first | 2025-26 selected first |
+| D | Financial Years | 2025-26, 2024-25, 2023-24, 2022-23, 2021-22 | The tab order | 2025-26 selected first |
+| E | More label | (empty) | Default text | More |
 
 - **Author action:** Add (+) → Report List; select it and fill the Content tab.
-- **Expected preview:** the heading and the hint "Add Report items with a title, a financial year and a file." until reports are added.
+- **Expected preview:** the heading and the hint "Add Report Items with a report title, a financial year and a report PDF." until reports are added.
 - **Business rules:** Years shown as tabs accepts 1–10 (the dialog validates it).
 - **Validation:** heading level fits the page outline.
 - **Common mistakes:** setting Years shown as tabs to the number of reports instead of years.
@@ -252,25 +257,25 @@ File name:
 report-list-authoring-step-2.png
 
 Purpose:
-A Report selected in the content tree with its fields.
+A Report Item selected in the content tree with its fields.
 
 Annotations:
-A = Title
-B = Financial year
-C = File
+A = Report Title
+B = Financial Year
+C = Report PDF
 ```
 
 ### Values to Enter
 
 | Callout | Field | Value | Reason | Expected result |
 | ------- | ----- | ----- | ------ | --------------- |
-| A | Title | Share Capital Audit Report for the quarter ended June 30, 2025 | The name visitors read | Row text |
-| B | Financial year | 2025-26 | The tab of the report | Listed under 2025-26 |
-| C | File | The PDF in the DAM (asset picker) | The download | Row downloads the PDF |
+| A | Report Title | Share Capital Audit Report for the quarter ended June 30, 2025 | The name visitors read | Row text |
+| B | Financial Year | 2025-26 | The tab of the report | Listed under 2025-26 |
+| C | Report PDF | The PDF in the DAM (asset picker) | The download | Row downloads the PDF |
 
-- **Author action:** select the Report List, Add (+) → Report; repeat; drag to reorder within a year.
+- **Author action:** select the Report List, Add (+) → Report Item; repeat; drag to reorder within a year.
 - **Expected preview:** a tab per year; selecting a report in the content tree opens its year.
-- **Business rules:** a report without a Title or File is a placeholder in the editor and isn't shown on the page.
+- **Business rules:** a report without a Report Title or Report PDF is a placeholder in the editor and isn't shown on the page.
 - **Common mistakes:** writing the same year two ways (2025-26 and 2025–26 with an en dash) creates two tabs.
 
 ### Authoring Step 3: Preview, publish and validate
@@ -310,10 +315,10 @@ The block has no variations. Personalization and fallback: none; the authored re
 ### Default (`report-list`)
 
 - **Purpose / when to use:** downloadable reports by year.
-- **Fields:** Heading, Heading Type, Years shown as tabs, Year order; per Report Title, Financial year, File.
+- **Fields:** Heading, Heading Type, Financial Years, Years shown as tabs, More label; per Report Item: Report Title, Financial Year, Report PDF.
 - **Dialog:** Content and Additional.
 - **Rendering:** heading, year tabs with More (only with more than one year), one panel per year with a list of rows.
-- **Responsive:** tabs wrap onto more lines; titles wrap next to the icon.
+- **Responsive:** tabs and More wrap onto more lines; titles wrap next to the icon.
 - **Accessibility:** ARIA tabs; More is a disclosure button with a menu of buttons.
 - **Data layer:** `cmp:show` for the year shown; download clicks captured centrally.
 
@@ -325,16 +330,16 @@ Scenario: Compliance Reports of the investor relations page (the Figma content).
 | ----- | ------------- | -------- |
 | Heading | Compliance Reports | H2 |
 | Years shown as tabs | 4 | 2025-26 to 2022-23 as tabs |
-| Year order | Newest first | — |
+| Financial Years | 2025-26, 2024-25, 2023-24, 2022-23, 2021-22 | The tab order |
 | Report 1 | Integrated Filing - Governance Report for the quarter ended September 30, 2026 / 2025-26 / its PDF | Same year text for all 2025-26 reports |
 | Report 2 | Share Capital Audit Report for the quarter ended March 31, 2025 / 2024-25 / its PDF | — |
-| Reports of 2021-22 and older | Title / year / PDF | Shown under More |
+| Reports of 2021-22 and older | Report Title / Financial Year / Report PDF | Shown under More |
 
 Steps: add the Report List; fill the heading; add the reports; preview at 375, 768 and 1440px; publish the page and the PDFs.
 
 - **Expected output:** the tabs 2025-26, 2024-25, 2023-24, 2022-23 and More (2021-22, 2020-21); the 2025-26 reports listed first.
-- **Responsive:** tabs on two lines at 390px; one line at 768px and wider.
-- **Accessibility:** tabs announced as "2025-26, tab, selected, 1 of 4"; rows as "{title}, Download, link".
+- **Responsive:** tabs on two lines (3 + 2) at 390px; one line at 768px and wider (with the More label).
+- **Accessibility:** tabs announced as "2025-26, tab, selected, 1 of 4"; Download links as "Download {title}, link".
 - **Analytics / data layer:** `report-list-1` (or the Anchor ID) in the data layer; year panels `report-list-1-year-{n}`; `cmp:show` when a year is chosen; `cmp:click` with `xdm:linkType: download` on a report.
 - **Personalization fallback:** none.
 - **Pre-publish checklist:** every year written the same way; every report has a File; PDFs published; Years shown as tabs as intended.
@@ -343,7 +348,7 @@ Steps: add the Report List; fill the heading; add the reports; preview at 375, 7
 
 - **Heading:** up to about 50 characters (recommendation, not enforced).
 - **Report titles:** the document's full name, plain text; expect two to three lines on mobile.
-- **Financial year:** a short label, the same text for the same year (e.g. 2025-26); start with the year number so Newest first sorts it.
+- **Financial Year:** a short label, the same text for the same year (e.g. 2025-26) in the reports and the Financial Years list; start with the year number so unlisted years sort newest first.
 - **Files:** PDFs in the DAM, published with the page; descriptive file names.
 - **Images and icons:** none authored; the icons are `icons/download.svg` and `icons/chevron-down.svg` masks.
 - **Min / max items:** no limit in code; all reports of the selected year are shown. Recommended at most about 20 reports per year.
@@ -353,8 +358,8 @@ Steps: add the Report List; fill the heading; add the reports; preview at 375, 7
 
 - **Semantic HTML:** the year tabs are `role="tablist"` (`aria-label` "Financial years") with `role="tab"` buttons (`aria-selected`, `aria-controls`); each year is a `role="tabpanel"` labelled by its tab (older years by More) with a `ul` of reports.
 - **Headings:** the heading at Heading Type (H2–H4); the reports aren't headings.
-- **Keyboard and focus:** Tab reaches the selected tab, More, the panel and each report; the global focus ring shows on every control.
-- **Accessible names:** a report link reads "{title}, Download" (visually hidden text, placeholder `reportListDownload`); the icons are `aria-hidden`.
+- **Keyboard and focus:** Tab reaches the selected tab, More, the panel and each Download link; the global focus ring shows on every control.
+- **Accessible names:** the download icon is a link named "Download {title}" (visually hidden text: placeholder `reportListDownload` and the title); the icons and the tick are decorative (`aria-hidden`, CSS). Its target is 28 × 28px (WCAG 2.5.8).
 - **More:** a disclosure button (`aria-expanded`, `aria-controls`); the menu's buttons mark the year shown with `aria-current`; Escape closes it and returns focus; focus or a click elsewhere closes it.
 - **Reduced motion:** the chevron doesn't animate.
 - **Contrast:** text `--color-text-default` and `--color-text-secondary` (6.9:1); the selected tab is shown by weight, colour and underline, not by colour alone.
@@ -369,9 +374,9 @@ Steps: add the Report List; fill the heading; add the reports; preview at 375, 7
 | Tab / Shift+Tab | Moves through the selected tab, More, the year panel and the reports |
 | Arrow Left / Arrow Right | Moves between the year tabs and shows the year (wraps around) |
 | Home / End | First / last year tab |
-| Enter / Space on More | Opens or closes the menu of older years |
+| Enter / Space on More | Opens or closes the menu: the older years on desktop, every year below desktop |
 | Arrow Down on More | Opens the menu and focuses the year shown, else the first |
-| Arrow Up / Arrow Down, Home / End in the menu | Moves between the older years |
+| Arrow Up / Arrow Down, Home / End in the menu | Moves between the years shown in the menu |
 | Escape | Closes the menu and returns focus to More |
 | Enter on a report | Downloads the file |
 
@@ -385,7 +390,7 @@ Steps: add the Report List; fill the heading; add the reports; preview at 375, 7
 | ------- | ---------------- | ------------------- | ------------------ |
 | Block decorated | `component` state | `@type`, `parentId`, `dc:title` | Block and year panels known |
 | Year tab or More year chosen | `cmp:show` | `path: component.{panel id}`, `dc:title` (the year) | Year viewed |
-| Report row | `cmp:click` | `xdm:linkURL`, `xdm:linkType` `download`, `dc:title` ("{title}, Download") | Download |
+| Download link | `cmp:click` | `xdm:linkURL`, `xdm:linkType` `download`, `dc:title` ("Download {title}") | Download |
 
 ## Personalization
 
@@ -395,9 +400,9 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Mobile (up to 640px) | Heading 28 / 34px semibold; tabs wrap onto more lines (32px apart); titles wrap next to the 20px icon | No images; SVG masks | Tap a tab or More |
-| Tablet (641–1023px) | Heading 48 / 58px; tabs on one line when they fit | — | As mobile |
-| Desktop (1024px and wider) | As tablet, in the page gutter | — | Hover underlines the report title and darkens the tab text |
+| Mobile (up to 640px) | Heading 28 / 34px semibold; tabs and More wrap (32px apart, 3 + 2 on a 402px phone); More's menu lists every year, the selected one ticked; titles wrap next to the 20px icon | No images; SVG masks | Tap a tab or More |
+| Tablet (641–1023px) | Heading 48 / 58px; tabs and More on one line when they fit; More's menu as on mobile | — | As mobile |
+| Desktop (1024px and wider) | As tablet, in the page gutter; More's menu lists the older years only | — | Hover colours the download icon and darkens the tab text |
 
 Figma values (all widths unless noted): 51px between the heading, the tabs and the list; tabs 4 / 12px padding with a 1px underline, 32px apart, the row inset 12px; report rows 12px padding, 16px apart, 30px between title and icon, the divider 12px below the text; text 16 / 24px. The block padding is `--page-block-padding` (40 / 80 / 120px) and the page gutter in a full-width section (the Figma frames' 62px padding is the design canvas; the project's collection section spacing applies, KB-D-087). Colours are the semantic tokens listed in `report-list.css` (Figma #1853a0 underline → `--color-text-brand` #216ac3; #626262 → `--color-border-neutral-secondary` #767676), so dark sections invert them (the underline turns light blue). The More menu keeps a white surface on every background, with `--color-text-neutral` text and a `--color-border-brand-secondary` focus ring, which the dark theme contract doesn't change. The Figma file mixes Lato and Roboto in the tabs and rows; the block uses the site's Inter, with the same line height for selected and other tabs so choosing a year doesn't move the layout.
 
@@ -431,22 +436,23 @@ blocks/report-list/
 
 <!-- END GENERATED: files -->
 
-- **JavaScript (`report-list.js`):** `decorate` reads the properties (`readProperties`), the Report rows (`itemRows` with `KEY_VALUE_ITEM`; cells matched by `matchCells`: title, year, file), loads the placeholders, groups the complete reports (`groupByYear`), builds the heading (`buildHeading`), the tabs and More (`buildYears`, only with more than one group) and the panels, and replaces the block's children.
-- **Data (`report-list-data.js`, pure):** `visibleYearsOf`, `normalizeYear`, `compareYearsNewestFirst`, `groupByYear`, `splitYears`; unit tested in `test/report-list/report-list-data.test.mjs`.
-- **CSS (`report-list.css`):** mobile first, heading size from 641px; icons as CSS masks; the tablist uses `display: contents` so tabs and More wrap in one flex row.
-- **Input DOM:** key-value rows `title | <hN>`, `visibleYears | n`, `yearOrder | value`, or (as Table List reads them) single-cell rows in model order, matched by content (`readSettings`: a heading or text, a 1–3 digit number, `authored`). Report rows have three or more cells (title, year, file link; a leading `report-list-item` cell written by the importer is dropped). In the editor rows carry `data-aue-model="report-list-item"`.
-- **Rendered DOM:** `div.report-list` > `hN.report-list-title`, `div.report-list-years` (`div.report-list-tabs[role=tablist]` > `button.report-list-tab[role=tab]`, `div.report-list-more` > `button.report-list-more-button` + `ul.report-list-more-menu` > `li` > `button.report-list-more-option`), `div.report-list-panel[role=tabpanel]` > `ul.report-list-items` > `li.report-list-item` (the row's instrumentation) > `a.report-list-link[download]` > `span.report-list-name`, hidden text, `span.report-list-icon`. Without tabs: the `ul` directly. Editor only: `ul.report-list-pending` with editor item placeholders.
+- **Model and code:** the script reads exactly the fields of `_report-list.json`, by their names there: `BLOCK_FIELDS` (`heading`, `headingType`, `financialYears`, `visibleYears`, `moreLabel`), `ITEM_FIELDS` (`reportName`, `financialYear`, `reportFile`), `BLOCK_MODEL` / `ITEM_MODEL` and `VISIBLE_YEARS` (the default and limits of `visibleYears`) in `report-list-data.js`; `fieldKey` gives the lower-cased key AEM delivers. The Additional tab's `classes_*` fields arrive as block classes (shared decorators). `test/report-list/report-list-data.test.mjs` compares these lists with the JSON, so the test fails when a field is renamed, added or removed in only one of them.
+- **JavaScript (`report-list.js`):** `decorate` reads the properties (`readSettings`: `readProperties`, else single-cell rows), the Report Item rows (`itemRows` by their model, else rows of three or more cells; cells matched by `matchCells`: `reportName`, `financialYear`, `reportFile`), loads the placeholders, groups the complete reports (`groupByYear`), builds the heading (`buildHeading`), the tabs and More (`buildYears`, only with more than one group) and the panels, and replaces the block's children.
+- **Data (`report-list-data.js`, pure):** the model's field lists (above), `visibleYearsOf`, `normalizeYear`, `parseYearList`, `compareYearsNewestFirst`, `groupByYear`, `splitYears`; unit tested in `test/report-list/report-list-data.test.mjs`.
+- **CSS (`report-list.css`):** mobile first, heading size from 641px; from 1024px the tab years' options of More (`report-list-more-option-tab`) are hidden; icons as CSS masks, the tick drawn with borders; the tablist uses `display: contents` so tabs and More wrap in one flex row.
+- **Input DOM:** key-value rows `heading | <hN>`, `financialYears | list`, `visibleYears | n`, `moreLabel | text`, or (as Table List reads them) single-cell rows in model order, matched by content (`readSettings`: a heading or text, a comma separated year list, a 1–3 digit number, text). Report Item rows have three or more cells (Report Title, Financial Year, Report PDF link; a leading `report-list-item` cell written by the importer is dropped). In the editor rows carry `data-aue-model="report-list-item"`.
+- **Rendered DOM:** `div.report-list` > `hN.report-list-title`, `div.report-list-years` (`div.report-list-tabs[role=tablist]` > `button.report-list-tab[role=tab]`, `div.report-list-more` > `button.report-list-more-button` (`span.report-list-more-label`, `span.report-list-chevron`) + `ul.report-list-more-menu` > `li` (`li.report-list-more-option-tab` for the tab years) > `button.report-list-more-option` (`aria-current` on the year shown)), `div.report-list-panel[role=tabpanel]` > `ul.report-list-items` > `li.report-list-item` (the row's instrumentation) > `div.report-list-row` > `p.report-list-name`, `a.report-list-link[download]` > `span.report-list-icon`, hidden "Download {title}". Without tabs: the `ul` directly. Editor only: `ul.report-list-pending` with editor item placeholders.
 - **Decoration flow:** asynchronous (placeholders); click and key listeners on the tabs and More; one document click listener per block with More, removed once the block is re-rendered.
 - **Universal Editor:** the year shown is remembered per block resource across re-renders; `aue:ui-select` on a report opens its year.
 - **Exports:** default `decorate`; the data module's helpers.
 
 ## Extending the Block
 
-1. **A dialog field:** edit `blocks/report-list/_report-list.json`, run `npm run build:json`, `npm run lint` and `npm run build:docs`.
-2. **A Report field (e.g. a date or file size):** add it to the item model, `ITEM_FIELDS` and `ITEM_MATCHERS` (keep the matchers distinct so unset fields don't shift the cells), and render it in `buildReport`.
-3. **Delivery rules:** names ending in Text, Title, Type, Alt or MimeType collapse into their base field (`titleType` does on purpose).
+1. **A dialog field:** edit `blocks/report-list/_report-list.json` and `BLOCK_FIELDS` (plus `PROPERTY_MATCHERS` in `report-list.js`), read it with `field('<name>')`, run `npm run build:json`, `npm run lint` and `npm run build:docs`.
+2. **A Report field (e.g. a date or file size):** add it to the item model, `ITEM_FIELDS` (`report-list-data.js`) and `ITEM_MATCHERS` (keep the matchers distinct so unset fields don't shift the cells), and render it in `buildReport`.
+3. **Delivery rules:** names ending in Text, Title, Type, Alt or MimeType collapse into their base field (`headingType` does on purpose: it becomes the heading's level).
 4. **Accessibility and data layer:** names from placeholders (add keys to every locale sheet).
-5. **Tests:** extend `test/report-list/report-list-data.test.mjs` for new grouping logic.
+5. **Tests:** extend `test/report-list/report-list-data.test.mjs` for new grouping logic; its model test checks the field lists against the JSON.
 6. **Other containers:** to offer the block in Columns Container columns or Tabs Containers, add `report-list` to their filters (`blocks/columns-container/_columns-container.json`, `blocks/tabs/_tabs.json`) and run `npm run build:json`.
 
 ## For Site Administrators
@@ -465,7 +471,7 @@ blocks/report-list/
 ## For Architects
 
 - **Role:** a downloadable document list grouped by year.
-- **Content model:** key-value container (`report-list`) with item children (`report-list-item`); tabs derived from the items' Financial year.
+- **Content model:** key-value container (`report-list`) with item children (`report-list-item`); tabs derived from the items' Financial Year, ordered by the Financial Years list.
 - **Rendering and data source:** client-side decoration of authored HTML; only the placeholders sheet is fetched.
 - **Dependencies:** `decorators/heading-decorator.js`, `decorators/editor-item-decorator.js`, `decorators/a11y-decorator.js`, `decorators/data-layer-decorator.js`, `utils/cells.js`, `utils/properties.js`, `utils/urls.js`, `utils/ids.js`, `utils/environment.js`, `utils/placeholders.js`, `utils/analytics.js`, `scripts/scripts.js` (`moveInstrumentation`).
 - **Data layer / Web SDK / Target:** central tracking plus `cmp:show`; Tags, Web SDK and Target aren't configured.
@@ -495,13 +501,14 @@ graph LR
 | REPORT-LIST-QA-01 | Default | 6 years of reports, defaults | 4 tabs newest first, More with 2 years, newest selected |
 | REPORT-LIST-QA-02 | More | Choose a year in More | Its reports shown; More shows the year, bold with brand underline; no tab selected |
 | REPORT-LIST-QA-03 | Few years | 2 years | 2 tabs, no More |
-| REPORT-LIST-QA-04 | No years | Reports without Financial year | List without tabs |
+| REPORT-LIST-QA-04 | No years | Reports without Financial Year | List without tabs |
 | REPORT-LIST-QA-05 | Mixed | Some reports without year | Last tab "Other" |
-| REPORT-LIST-QA-06 | Year order | As authored | Tabs in authored order |
+| REPORT-LIST-QA-06 | Financial Years | 2023-24, 2025-26 with reports of 2025-26, 2024-25, 2023-24 | Tabs 2023-24, 2025-26, 2024-25 |
+| REPORT-LIST-QA-14 | More label | Older years | More reads Older years |
 | REPORT-LIST-QA-07 | Years shown as tabs | 2 | 2 tabs, the rest under More |
 | REPORT-LIST-QA-08 | Missing file | Report without File | Not on the page; placeholder in the editor |
 | REPORT-LIST-QA-09 | Keyboard | Arrow keys, Home / End, Arrow Down on More, Escape | As in the Accessibility table |
-| REPORT-LIST-QA-10 | Viewports | 390, 768, 1440px | Heading 28 / 48 / 48px; tabs wrap on mobile; no horizontal scroll |
+| REPORT-LIST-QA-10 | Viewports | 402, 768, 1440px | As the Figma frames: heading 28 / 48 / 48px; tabs 3 + 2 at 402px, one line at 768 and 1440px; the icon at the end of each row; no horizontal scroll |
 | REPORT-LIST-QA-11 | Data layer | Choose a year; click a report | `cmp:show` with the year; `cmp:click` with `xdm:linkType: download` |
 | REPORT-LIST-QA-12 | Editor | Select a report of an older year in the content tree | Its year opens |
 | REPORT-LIST-QA-13 | Dark section | Section Style Dark | Text and dividers light (theme tokens) |
@@ -510,10 +517,11 @@ graph LR
 
 | Symptom | Likely cause | Diagnostic steps | Resolution | Verification |
 | ------- | ------------ | ---------------- | ---------- | ------------ |
-| Two tabs for one year | The year written differently (dash, spaces) | Compare the reports' Financial year | Use the same text | One tab |
+| Two tabs for one year | The year written differently (dash, spaces) | Compare the reports' Financial Year | Use the same text | One tab |
 | A report is missing | No Title or File, or an unsupported File | Select the report in the editor | Fill Title and File | Row shown |
 | Download gives 404 | The PDF isn't published | Open the file URL on aem.live | Publish the asset | File downloads |
-| Tabs in a strange order | Year labels without a leading number, or Year order As authored | Check the labels and Year order | Start labels with the year; Newest first | Newest first |
+| Tabs in a strange order | The Financial Years list, or year labels without a leading number | Check the Financial Years list and the labels | List the years in order; start labels with the year | Expected order |
+| A listed year has no tab | No report has that Financial Year (spelling) | Compare the list with the reports | Same text in both | Tab shown |
 | Block missing on the page | No complete report | Check the reports | Add reports with Title and File | Block shown |
 
 Evidence to collect: page URL, viewport width, the block's `.plain.html` rows, console messages, the `window.adobeDataLayer` entries. No credentials or tokens.
@@ -541,7 +549,7 @@ Evidence to collect: page URL, viewport width, the block's `.plain.html` rows, c
 | Offered in Sections only | Not in Columns Container columns or Tabs Containers | Place it in a Section | Not recorded (add to those filters if needed) |
 | Year is free text | Different spellings create different tabs | Same text per year | Not recorded |
 | The More menu isn't drawn in the Figma file | Its look uses the design system's tokens | — | Design review |
-| Bulk import (md2jcr) drops the block's own properties | Content converted by the import tooling gets the template defaults (H2, 4 years, Newest first) and no Heading; key-value rows even become Report items. The same holds for Table List and Media Contacts (any key-value block with items) | Author the block in Universal Editor, or set the Heading after import | Converter limitation, not recorded |
+| Bulk import (md2jcr) drops the block's own properties | Content converted by the import tooling gets the template defaults (H2, 4 years) and no Heading, Financial Years or More label; key-value rows even become Report items. The same holds for Table List and Media Contacts (any key-value block with items) | Author the block in Universal Editor, or set the Heading after import | Converter limitation, not recorded |
 | The download attribute applies only to same-origin files | Files on another host open in the browser | — | Not recorded |
 | No file size or type shown | Visitors don't see the size | Put it in the Title | Not recorded |
 | No screenshots in this README yet | — | — | Capture on the feature preview |
@@ -566,3 +574,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | ------- | ------ | ------ | ---- |
 | — | New block from the TCS Figma "advance Tab1 - Redesign" (Compliance Reports) | Figma node 5578:25428 | 21 December 2026 |
 | — | Review: dark backgrounds (More menu readable, underline follows the theme); properties also read from single-cell rows; importer component id cell | Review | 21 December 2026 |
+| — | Model: Heading / Heading Type (`heading`), Financial Years list (tab order, replaces Year order), More label; Report Item with Report Title (`reportName`), Financial Year, Report PDF (`reportFile`) | User request | 22 December 2026 |
+| — | Code tied to the model: the script reads the fields by their `_report-list.json` names (`BLOCK_FIELDS`, `ITEM_FIELDS`), a test compares them with the JSON | User request | 22 December 2026 |
+| — | Behaviour of the tcs.com Compliance Reports: the download icon is the Download link ("Download {title}"), the title is text; below desktop More's menu lists every year (the selected one ticked) | tcs.com Corporate Sustainability (Investor Relations) page | 22 December 2026 |
+| — | Styling re-checked against the Figma desktop, tablet and mobile frames: icon only (no label), More styled as a tab at all widths, tabs wrap 3 + 2 on phones, title 16 / 24px with 0.6px tracking | Figma node 5578:25428 | 22 December 2026 |

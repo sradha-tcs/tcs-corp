@@ -12,23 +12,22 @@
               "model": "report-list",
               "key-value": true,
               "filter": "report-list",
-              "titleType": "h2",
-              "visibleYears": 4,
-              "yearOrder": ""
+              "headingType": "h2",
+              "visibleYears": 4
             }
           }
         }
       }
     },
     {
-      "title": "Report",
+      "title": "Report Item",
       "id": "report-list-item",
       "plugins": {
         "xwalk": {
           "page": {
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
-              "name": "Report",
+              "name": "Report Item",
               "model": "report-list-item"
             }
           }
@@ -48,14 +47,14 @@
         {
           "component": "text",
           "valueType": "string",
-          "name": "title",
+          "name": "heading",
           "label": "Heading",
           "description": "The heading above the year tabs, e.g. Compliance Reports."
         },
         {
           "component": "select",
           "valueType": "string",
-          "name": "titleType",
+          "name": "headingType",
           "label": "Heading Type",
           "value": "h2",
           "options": [
@@ -74,12 +73,19 @@
           ]
         },
         {
+          "component": "text",
+          "valueType": "string",
+          "name": "financialYears",
+          "label": "Financial Years (comma separated)",
+          "description": "The year tabs in their order, e.g. 2025-26, 2024-25, 2023-24. Years of reports not listed follow, newest first; leave empty to show all years newest first. A year without reports gets no tab."
+        },
+        {
           "component": "number",
           "valueType": "number",
           "name": "visibleYears",
           "label": "Years shown as tabs",
-          "description": "How many financial years are shown as tabs; the older years are under More.",
           "value": 4,
+          "description": "How many years are shown as tabs; the others are under More.",
           "validation": {
             "numberMin": 1,
             "numberMax": 10,
@@ -87,22 +93,11 @@
           }
         },
         {
-          "component": "select",
+          "component": "text",
           "valueType": "string",
-          "name": "yearOrder",
-          "label": "Year order",
-          "description": "Newest first: the years sorted by their first number (2025-26, 2024-25, ...). As authored: in the order of the first Report of each year.",
-          "value": "",
-          "options": [
-            {
-              "name": "Newest first",
-              "value": ""
-            },
-            {
-              "name": "As authored",
-              "value": "authored"
-            }
-          ]
+          "name": "moreLabel",
+          "label": "More label",
+          "description": "The text of the button that opens the older years. Default: More (in the page language)."
         },
         {
           "component": "tab",
@@ -812,21 +807,21 @@
         {
           "component": "text",
           "valueType": "string",
-          "name": "title",
-          "label": "Title",
+          "name": "reportName",
+          "label": "Report Title",
           "description": "The report name shown in the list, e.g. Share Capital Audit Report for the quarter ended June 30, 2025."
         },
         {
           "component": "text",
           "valueType": "string",
-          "name": "year",
-          "label": "Financial year",
-          "description": "The year tab the report is listed under, e.g. 2025-26. Reports with the same text are grouped in one tab."
+          "name": "financialYear",
+          "label": "Financial Year",
+          "description": "Example: 2025-26. Reports with the same year are listed in one tab."
         },
         {
           "component": "aem-content",
-          "name": "file",
-          "label": "File",
+          "name": "reportFile",
+          "label": "Report PDF",
           "description": "The report to download: a PDF from the DAM or a URL."
         }
       ]

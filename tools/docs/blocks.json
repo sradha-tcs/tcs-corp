@@ -362,9 +362,9 @@
       "category": "listing",
       "status": "Active",
       "purpose": "Downloadable reports (compliance, governance, filings) grouped into financial year tabs, older years under More",
-      "variations": "Heading Type H2-H4, Years shown as tabs (1-10), Year order newest first / as authored",
+      "variations": "Heading Type H2-H4, Financial Years list (tab order), Years shown as tabs (1-10), More label",
       "children": [
-        "report-list-item (Report)"
+        "report-list-item (Report Item)"
       ],
       "related": [
         "table-list",

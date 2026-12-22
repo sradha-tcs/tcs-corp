@@ -11,44 +11,55 @@ import { getPlaceholders } from '../../utils/placeholders.js';
 import { readProperties, textOf } from '../../utils/properties.js';
 import { toSitePath } from '../../utils/urls.js';
 import {
-  groupByYear, splitYears, visibleYearsOf, YEAR_ORDERS,
+  BLOCK_FIELDS, ITEM_FIELDS, ITEM_MODEL, fieldKey,
+  groupByYear, parseYearList, splitYears, visibleYearsOf,
 } from './report-list-data.js';
 
 /*
  * Report List (TCS Figma "advance Tab1 - Redesign", Compliance Reports): a heading, financial
  * year tabs with a More menu for the older years, and the downloadable reports of the selected
  * year, each a row with its title, a download icon and a divider.
- * A key-value block (Heading, Heading Type, Years shown as tabs, Year order) with Report item
- * children (Title, Financial year, File): the tabs are built from the items' years, so authors
- * add a report with its year and never maintain the tabs.
+ * The fields are those of _report-list.json (BLOCK_FIELDS, ITEM_FIELDS in report-list-data.js):
+ *   Report List (key-value)   heading, headingType  -> the heading (buildHeading)
+ *                             financialYears        -> the order of the year tabs
+ *                             visibleYears          -> the years shown as tabs, the rest in More
+ *                             moreLabel             -> the text of the More button
+ *                             classes_* (Additional)-> block classes (block-options-decorator)
+ *   Report Item (children)    reportName            -> the row's text
+ *                             financialYear         -> the year tab it is listed in
+ *                             reportFile            -> the download link
  */
 
-const ITEM_MODEL = 'report-list-item';
-const ITEM_FIELDS = ['title', 'year', 'file'];
-// block properties (_report-list.json), in model order; Heading Type collapses into the Heading
-const FIELDS = ['title', 'visibleyears', 'yearorder'];
+const ITEM_KEYS = ITEM_FIELDS.map(fieldKey);
+// the property rows; headingType is delivered as the heading's level, not as a row of its own
+const PROPERTY_KEYS = BLOCK_FIELDS.filter((name) => name !== 'headingType').map(fieldKey);
 
 const isLinkCell = (cell) => {
   const a = cell.querySelector('a[href]');
   return a ? textOf(cell) === textOf(a) : /^(\/|https?:\/\/)\S*$/i.test(textOf(cell));
 };
 const isNumberCell = (cell) => /^\d{1,3}$/.test(textOf(cell));
-const isYearOrderCell = (cell) => YEAR_ORDERS.includes(textOf(cell).toLowerCase());
+// a Financial Years list: comma separated parts that each have a year (a 2+ digit number)
+const isYearListCell = (cell) => !isNumberCell(cell) && textOf(cell).split(/[,;]/)
+  .every((part) => /\d{2,}/.test(part) && part.trim().length <= 12);
+const isTextCell = (cell) => !isNumberCell(cell) && !isYearListCell(cell) && !isLinkCell(cell);
+// how a cell without a field name is recognised, per field of _report-list.json
 const ITEM_MATCHERS = {
-  title: (cell) => !isLinkCell(cell),
-  year: (cell) => !isLinkCell(cell),
-  file: isLinkCell,
+  [fieldKey('reportName')]: (cell) => !isLinkCell(cell),
+  [fieldKey('financialYear')]: (cell) => !isLinkCell(cell),
+  [fieldKey('reportFile')]: isLinkCell,
 };
 const PROPERTY_MATCHERS = {
-  title: (cell) => !isNumberCell(cell) && !isYearOrderCell(cell) && !isLinkCell(cell),
-  visibleyears: isNumberCell,
-  yearorder: isYearOrderCell,
+  [fieldKey('heading')]: (cell) => !!cell.querySelector('h1, h2, h3, h4, h5, h6') || isTextCell(cell),
+  [fieldKey('financialYears')]: isYearListCell,
+  [fieldKey('visibleYears')]: isNumberCell,
+  [fieldKey('moreLabel')]: isTextCell,
 };
 
 /**
  * A Report row: in Universal Editor by its model; on the page a row of three or more cells
- * (title, year, file). Property rows have two cells (name | value) or, when AEM or the
- * importer writes them without names, one cell per property in model order.
+ * (Report Title, Financial Year, Report PDF). Property rows have two cells (name | value) or,
+ * when AEM or the importer writes them without names, one cell per property in model order.
  */
 const isItemRow = (row) => row.children.length > 2;
 
@@ -56,15 +67,18 @@ const isItemRow = (row) => row.children.length > 2;
  * Reads the block properties: key-value rows (name | value), else the single-cell rows matched
  * to the fields in model order by their content (a field never set may be left out).
  * @param {Element} block
- * @returns {Object<string, Element>} the value cell of each property
+ * @returns {(name: string) => Element} the value cell of a field, by its _report-list.json name
  */
 function readSettings(block) {
   const keyed = readProperties(block);
-  if (FIELDS.some((field) => keyed[field])) return keyed;
-  const cells = [...block.children]
-    .filter((row) => !row.dataset.aueModel && row.children.length === 1)
-    .map((row) => row.firstElementChild);
-  return matchCells(cells, FIELDS, PROPERTY_MATCHERS);
+  const props = PROPERTY_KEYS.some((key) => keyed[key]) ? keyed : matchCells(
+    [...block.children]
+      .filter((row) => !row.dataset.aueModel && row.children.length === 1)
+      .map((row) => row.firstElementChild),
+    PROPERTY_KEYS,
+    PROPERTY_MATCHERS,
+  );
+  return (name) => props[fieldKey(name)];
 }
 
 // the year shown per Report List, so a Report List re-rendered after an edit keeps its year
@@ -91,35 +105,42 @@ function readReports(rows) {
   return rows.map((row) => {
     const all = [...row.children];
     // rows written by the importer may start with the component id
-    const withId = all.length > ITEM_FIELDS.length && textOf(all[0]) === ITEM_MODEL;
+    const withId = all.length > ITEM_KEYS.length && textOf(all[0]) === ITEM_MODEL;
     const own = withId ? all.slice(1) : all;
-    const cells = matchCells(own, ITEM_FIELDS, ITEM_MATCHERS);
+    const cells = matchCells(own, ITEM_KEYS, ITEM_MATCHERS);
+    const field = (name) => cells[fieldKey(name)];
     return {
       row,
-      title: textOf(cells.title),
-      year: textOf(cells.year),
-      href: fileHrefOf(cells.file),
+      title: textOf(field('reportName')),
+      year: textOf(field('financialYear')),
+      href: fileHrefOf(field('reportFile')),
     };
   });
 }
 
-/** a report row: the whole row is the download link */
+/**
+ * A report row: the title and, at its end, the download icon (Figma), which is the Download link
+ * (as on tcs.com, Compliance Reports); its accessible name is "Download {title}".
+ */
 function buildReport(report, t) {
   const item = document.createElement('li');
   item.className = 'report-list-item';
   moveInstrumentation(report.row, item);
+  const row = document.createElement('div');
+  row.className = 'report-list-row';
+  const name = document.createElement('p');
+  name.className = 'report-list-name';
+  name.textContent = report.title;
   const link = document.createElement('a');
   link.className = 'report-list-link';
   link.href = report.href;
   link.setAttribute('download', '');
-  const name = document.createElement('span');
-  name.className = 'report-list-name';
-  name.textContent = report.title;
   const icon = document.createElement('span');
   icon.className = 'report-list-icon';
   icon.setAttribute('aria-hidden', 'true');
-  link.append(name, createHiddenText(`, ${t('reportListDownload', 'Download')}`), icon);
-  item.append(link);
+  link.append(icon, createHiddenText(`${t('reportListDownload', 'Download')} ${report.title}`));
+  row.append(name, link);
+  item.append(row);
   return item;
 }
 
@@ -133,9 +154,13 @@ function buildList(reports, t) {
 
 /**
  * The year tabs, the More menu and one panel per year.
- * @returns {{ nav: Element, panels: Element[], select: Function, indexOf: Function }}
+ * @param {Element} block
+ * @param {{ year: string, reports: Object[] }[]} groups
+ * @param {{ visible: number, moreText: string }} options the years shown as tabs, More's text
+ * @param {Function} t the placeholders
+ * @returns {{ nav: Element, panels: Element[] }}
  */
-function buildYears(block, groups, visible, t) {
+function buildYears(block, groups, { visible, moreText }, t) {
   const baseId = block.id || uniqueId('report-list');
   const labelOf = (year) => year || t('reportListOtherYear', 'Other');
   const { tabs: tabGroups, more: moreGroups } = splitYears(groups, visible);
@@ -172,7 +197,11 @@ function buildYears(block, groups, visible, t) {
     return button;
   });
 
-  // More: a disclosure button and the menu of the older years
+  /*
+   * More: a disclosure button (styled as a tab, Figma) with the older years on desktop; below
+   * desktop its menu lists every year, as on tcs.com (the tab years' options are hidden on
+   * desktop by the CSS, report-list-more-option-tab)
+   */
   let moreButton = null;
   let moreLabel = null;
   let menu = null;
@@ -187,7 +216,7 @@ function buildYears(block, groups, visible, t) {
     moreButton.setAttribute('aria-expanded', 'false');
     moreLabel = document.createElement('span');
     moreLabel.className = 'report-list-more-label';
-    moreLabel.textContent = t('reportListMore', 'More');
+    moreLabel.textContent = moreText;
     const chevron = document.createElement('span');
     chevron.className = 'report-list-chevron';
     chevron.setAttribute('aria-hidden', 'true');
@@ -197,15 +226,15 @@ function buildYears(block, groups, visible, t) {
     menu.id = availableId(`${baseId}-more-menu`);
     menu.hidden = true;
     moreButton.setAttribute('aria-controls', menu.id);
-    moreGroups.forEach((group, i) => {
-      const index = tabGroups.length + i;
+    groups.forEach((group, index) => {
       const option = document.createElement('li');
+      if (index < tabGroups.length) option.className = 'report-list-more-option-tab';
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'report-list-more-option';
       button.textContent = labelOf(group.year);
       button.dataset.index = index;
-      panels[index].setAttribute('aria-labelledby', moreButton.id);
+      if (index >= tabGroups.length) panels[index].setAttribute('aria-labelledby', moreButton.id);
       option.append(button);
       menu.append(option);
       options.push(button);
@@ -214,11 +243,15 @@ function buildYears(block, groups, visible, t) {
     nav.append(more);
   }
 
+  // the options shown at the current width (read on key presses, not while decorating)
+  const shownOptions = () => options.filter((option) => option.checkVisibility?.() ?? true);
   const setMenu = (open, { focus = false } = {}) => {
     if (!menu) return;
     menu.hidden = !open;
     moreButton.setAttribute('aria-expanded', open);
-    if (open && focus) (options.find((o) => o.getAttribute('aria-current')) || options[0]).focus();
+    if (!open || !focus) return;
+    const shown = shownOptions();
+    (shown.find((o) => o.getAttribute('aria-current')) || shown[0])?.focus();
   };
 
   const key = block.dataset.aueResource;
@@ -236,7 +269,7 @@ function buildYears(block, groups, visible, t) {
     });
     if (moreButton) {
       moreButton.classList.toggle('is-selected', inMore);
-      moreLabel.textContent = inMore ? labelOf(groups[index].year) : t('reportListMore', 'More');
+      moreLabel.textContent = inMore ? labelOf(groups[index].year) : moreText;
     }
     panels.forEach((panel, i) => { panel.hidden = i !== index; });
     if (focus) (inMore ? moreButton : tabs[index]).focus();
@@ -271,21 +304,23 @@ function buildYears(block, groups, visible, t) {
       e.preventDefault();
       setMenu(true, { focus: true });
     });
-    options.forEach((option, i) => {
+    options.forEach((option) => {
       option.addEventListener('click', () => {
         setMenu(false);
         select(Number(option.dataset.index), { focus: true });
       });
       option.addEventListener('keydown', (e) => {
+        const shown = shownOptions();
+        const at = shown.indexOf(option);
         const index = {
-          ArrowDown: Math.min(i + 1, options.length - 1),
-          ArrowUp: Math.max(i - 1, 0),
+          ArrowDown: Math.min(at + 1, shown.length - 1),
+          ArrowUp: Math.max(at - 1, 0),
           Home: 0,
-          End: options.length - 1,
+          End: shown.length - 1,
         }[e.key];
         if (index === undefined) return;
         e.preventDefault();
-        options[index].focus();
+        shown[index].focus();
       });
     });
     nav.addEventListener('keydown', (e) => {
@@ -337,7 +372,7 @@ function buildYears(block, groups, visible, t) {
  * @param {Element} block The block element
  */
 export default async function decorate(block) {
-  const props = readSettings(block);
+  const field = readSettings(block);
   const rows = itemRows(block, [ITEM_MODEL], isItemRow);
   const [t, itemHint] = await Promise.all([getPlaceholders(), editorItemHint(rows)]);
   const reports = readReports(rows);
@@ -345,9 +380,8 @@ export default async function decorate(block) {
   const pending = buildEditorItems(reports.filter((report) => !complete.includes(report))
     .map(({ row }) => row), itemHint, 'li');
 
-  const heading = buildHeading(props.title, props.titletype, 'report-list-title');
-  const order = YEAR_ORDERS.includes(textOf(props.yearorder)) ? textOf(props.yearorder) : '';
-  const groups = groupByYear(complete, order);
+  const heading = buildHeading(field('heading'), field('headingType'), 'report-list-title');
+  const groups = groupByYear(complete, parseYearList(textOf(field('financialYears'))));
   const content = [];
   if (heading) content.push(heading);
 
@@ -359,15 +393,17 @@ export default async function decorate(block) {
     }
     const hint = document.createElement('p');
     hint.className = 'report-list-empty';
-    hint.textContent = t('reportListEmpty', 'Add Report items with a title, a financial year and a file.');
+    hint.textContent = t('reportListEmpty', 'Add Report Items with a report title, a financial year and a report PDF.');
     block.replaceChildren(...content, hint);
     return;
   }
 
   // tabs only when the reports have more than one year (or one year and reports without)
   if (groups.length > 1) {
-    const visible = visibleYearsOf(textOf(props.visibleyears));
-    const { nav, panels } = buildYears(block, groups, visible, t);
+    const { nav, panels } = buildYears(block, groups, {
+      visible: visibleYearsOf(textOf(field('visibleYears'))),
+      moreText: textOf(field('moreLabel')) || t('reportListMore', 'More'),
+    }, t);
     content.push(nav, ...panels);
   } else if (groups.length) {
     content.push(buildList(groups[0].reports, t));

@@ -943,23 +943,22 @@
                   "model": "report-list",
                   "key-value": true,
                   "filter": "report-list",
-                  "titleType": "h2",
-                  "visibleYears": 4,
-                  "yearOrder": ""
+                  "headingType": "h2",
+                  "visibleYears": 4
                 }
               }
             }
           }
         },
         {
-          "title": "Report",
+          "title": "Report Item",
           "id": "report-list-item",
           "plugins": {
             "xwalk": {
               "page": {
                 "resourceType": "core/franklin/components/block/v1/block/item",
                 "template": {
-                  "name": "Report",
+                  "name": "Report Item",
                   "model": "report-list-item"
                 }
               }
