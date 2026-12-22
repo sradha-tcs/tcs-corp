@@ -8,8 +8,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
-  BARS, DEFAULT_SKIP, PRESET_AUDIO, SKIP_OPTIONS, fileNameOf, formatTime, jumpTo, playedBars,
-  presetAudioPath, skipSeconds,
+  BARS, DEFAULT_SKIP, PRESET_AUDIO, SKIP_OPTIONS, fileNameOf, formatTime, jumpTo, presetAudioPath,
+  progressOf, skipSeconds,
 } from '../../blocks/audio-clip/audio-clip-data.js';
 
 const root = new URL('../../', import.meta.url);
@@ -47,13 +47,14 @@ describe('Audio Clip data', () => {
     assert.equal(jumpTo(30, 20, NaN), 50, 'no upper limit while the length is unknown');
   });
 
-  it('counts the played bars of the waveform', () => {
-    assert.equal(playedBars(0, 95), 0);
-    assert.equal(playedBars(47.5, 95), 31);
-    assert.equal(playedBars(95, 95), BARS.length);
-    assert.equal(playedBars(200, 95), BARS.length);
-    assert.equal(playedBars(10, 0), 0);
-    assert.equal(playedBars(5, 10, 10), 5);
+  it('fills the waveform with the played share of the clip, to the second', () => {
+    assert.equal(progressOf(0, 60), 0);
+    assert.equal(progressOf(10, 60), 1 / 6, '10 seconds of a minute: a sixth white');
+    assert.equal(progressOf(30, 60), 0.5);
+    assert.equal(progressOf(60, 60), 1);
+    assert.equal(progressOf(90, 60), 1);
+    assert.equal(progressOf(10, NaN), 0, 'nothing while the length is unknown');
+    assert.equal(progressOf(10, Infinity), 0);
   });
 
   it('draws the design\'s 62 bars as a share of the highest', () => {

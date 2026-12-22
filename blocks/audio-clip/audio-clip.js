@@ -29,7 +29,7 @@ import {
   isOnByDefault, readProperties, textOf,
 } from '../../utils/properties.js';
 import {
-  BARS, fileNameOf, formatTime, jumpTo, playedBars, presetAudioPath, skipSeconds,
+  BARS, fileNameOf, formatTime, jumpTo, presetAudioPath, progressOf, skipSeconds,
 } from './audio-clip-data.js';
 
 const TAB_MODEL = 'audio-clip-tab';
@@ -66,10 +66,14 @@ function skipButton({
   return button;
 }
 
-/** the decorative waveform: a bar per BARS height */
-function buildBars() {
+/**
+ * The decorative waveform: a bar per BARS height. Two layers: the bars at 40% white and the same
+ * bars in white over them, cut at the played share (--audio-clip-progress), so the white fill
+ * follows the time to the pixel, also inside a bar.
+ */
+function buildBars(className = '') {
   const bars = document.createElement('div');
-  bars.className = 'audio-clip-bars';
+  bars.className = `audio-clip-bars ${className}`.trim();
   bars.setAttribute('aria-hidden', 'true');
   bars.append(...BARS.map((height) => {
     const bar = document.createElement('span');
@@ -135,6 +139,7 @@ function buildPlayer({
   const wave = document.createElement('div');
   wave.className = 'audio-clip-wave';
   const bars = buildBars();
+  const playedLayer = buildBars('audio-clip-bars-played');
   const seek = document.createElement('input');
   seek.type = 'range';
   seek.className = 'audio-clip-seek';
@@ -144,7 +149,7 @@ function buildPlayer({
   seek.value = '0';
   seek.disabled = true;
   seek.setAttribute('aria-label', t('audioSeek', 'Audio position'));
-  wave.append(bars, seek);
+  wave.append(bars, playedLayer, seek);
 
   const time = document.createElement('p');
   time.className = 'audio-clip-time';
@@ -190,20 +195,22 @@ function buildPlayer({
   player.append(status);
 
   // state
-  let played = -1;
+  const known = () => Number.isFinite(audio.duration) && audio.duration > 0;
+  const setDuration = () => {
+    if (!known()) return;
+    seek.max = String(Math.floor(audio.duration));
+    total.textContent = formatTime(audio.duration);
+    seek.disabled = false;
+  };
   const update = () => {
-    const { duration } = audio;
+    setDuration();
     const now = audio.currentTime;
     current.textContent = formatTime(now);
     seek.value = String(Math.floor(now));
     seek.setAttribute('aria-valuetext', t('audioPosition', '{current} of {total}', {
-      current: formatTime(now), total: Number.isFinite(duration) ? formatTime(duration) : '–',
+      current: formatTime(now), total: known() ? formatTime(audio.duration) : '–',
     }));
-    const count = playedBars(now, duration);
-    if (count !== played) {
-      [...bars.children].forEach((bar, i) => bar.classList.toggle('is-played', i < count));
-      played = count;
-    }
+    wave.style.setProperty('--audio-clip-progress', `${(progressOf(now, audio.duration) * 100).toFixed(3)}%`);
   };
   const setPlaying = (playing) => {
     player.classList.toggle('is-playing', playing);
@@ -223,14 +230,12 @@ function buildPlayer({
     setPlaying(false);
   };
 
+  // the length: from the metadata, else as soon as the browser knows it (durationchange)
   audio.addEventListener('loadedmetadata', () => {
-    if (Number.isFinite(audio.duration)) {
-      seek.max = String(Math.floor(audio.duration));
-      total.textContent = formatTime(audio.duration);
-    }
     seek.disabled = false;
     update();
   });
+  audio.addEventListener('durationchange', update);
   audio.addEventListener('timeupdate', update);
   audio.addEventListener('play', () => {
     // one Audio Clip at a time

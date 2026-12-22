@@ -14,7 +14,7 @@ The Audio Clip block (`audio-clip`) plays an audio file from AEM Assets in a bla
 ## Overview
 
 - **Business purpose:** podcasts, earnings calls and business updates as audio on the page, with the transcript and a summary next to the player.
-- **User experience:** the title (H2 by default) and the description; the player: Play / Pause, Back and Forward (20 seconds by default), Mute, the waveform (played bars white, the rest 40% white; click or drag it, or use the arrow keys, to move in the clip), the time ("0:48 / 1:35"), Download and Share; below it the tabs, the first one open.
+- **User experience:** the title (H2 by default) and the description; the player: Play / Pause, Back and Forward (20 seconds by default), Mute, the waveform (filled white up to the current time, to the pixel, the rest 40% white; click or drag it, or use the arrow keys, to move in the clip), the time ("0:48 / 1:35"), Download and Share; below it the tabs, the first one open.
 - **Templates / page types:** any; typically press releases, investor and newsroom pages.
 - **Data source:** authored content; the audio file from AEM Assets (DAM).
 - **Related blocks:** Video (`blocks/video`) for video; Tabs Container for tabs with other components.
@@ -101,7 +101,7 @@ B = Content
 
 <!-- END GENERATED: screenshots -->
 
-Figma: [TCS Designs - Prototypes, Audio Clip](https://www.figma.com/design/ymzA1VSmMIyb1wkF2DFbJj/TCS-Designs---Prototypes?node-id=13561-42527). Measured on the local preview: at 1440px the title 40px / 48px (global Heading 2), the description in Body large, the player 1240 x 193px (radius 20px, padding 20px, 40px between the controls), Play 107px, Back / Forward / Mute 32px, waveform 395 x 108px (62 bars of 1px), 2 x 86px dividers, time 140px wide in Body, Download and Share 40px; the tabs 40px below the player and the tab content 40px below the tabs. At 768px the player is one row 93px high (Play 52px, waveform 190px, 1 x 41px dividers); at 375px three rows (time and actions, waveform, Play and controls).
+Figma: [TCS Designs - Prototypes, Audio Clip](https://www.figma.com/design/ymzA1VSmMIyb1wkF2DFbJj/TCS-Designs---Prototypes?node-id=13561-42527). The block follows the design's sizes and spacing at its three frames (1440, 768, 402); measured on the local preview: the title 40px / 56px medium, -1px, at every width, 12px above the description (18px / 25px from 641px; 14px / 20px bold, 0.6px below); 40px between the header, the player, the tabs and the tab content. At 1440px the player 193px high (radius 20px, padding 20px, 40px between the items): Play 107px (icon 36px), Back / Forward / Mute 32px, 2 x 85.5px dividers, waveform 395 x 128px (padding 10px, 62 bars of 1px, the highest 108px), time 140px wide, 16px / 24px, 0.6px, Download and Share 40px. At 768px one row 93px high (radius and padding 9.6px, 18.3px apart): Play 51.6px (icon 17.4px), Back / Forward / Mute 15.4px, 1 x 41.2px dividers, waveform 190.4 x 61.5px, time 67.5px wide, 7.7px / 12px, Download and Share 19.3px. At 375px three rows (padding 16 x 18px, 197px high): the time (90px, 7.7px) and Download / Share (19.3px, 5px apart), the waveform (52px bars, padding 4.8px), Play 48px (icon 16.2px) with Back / Forward (14.4px, 12px apart) and Mute (16px, 24px after them). Tabs 16px / 19px, 4 x 12px padding, 24px apart, a 1px underline (#1853a0 selected, #626262); tab content 16px / 24px, 0.6px, paragraphs 24px apart. The width of the player follows the page gutter (the design's frames have 80 / 24 / 20px margins). Text is in the site font (the design's time, tabs and tab content are Lato and Roboto); the speed control of the mobile frame isn't implemented.
 
 ## For Content Authors
 
@@ -237,7 +237,8 @@ Audio Clip: Audio file `q4-fy2015-business-update.mp3`, Title `TCS Q4 FY2015 Bus
 - Errors are announced in a status line ("Audio unavailable"); the controls are disabled and Download is taken out of the tab order.
 - The tabs follow the ARIA tabs pattern: `tablist` / `tab` / `tabpanel`, Left / Right arrows, Home / End, one tab in the tab order.
 - Starting a clip pauses any other Audio Clip of the page; nothing plays by itself.
-- Tablet and mobile keep 24px controls and 12px time text (WCAG 2.2 target size; the design's are 15px and 7.7px).
+- Tablet and mobile use the design's sizes: 14.4px to 19.3px controls (WCAG 2.2 target size 2.5.8 is met by the spacing exception: 24px circles around them don't overlap) and 7.7px time text, which is small to read on phones and tablets.
+- Play / Pause has no hover state (as in the design); its focus ring shows for keyboard users.
 - The focus ring on the black player is brand-300, as on the dark backgrounds.
 
 ## Data Layer and Analytics
@@ -250,9 +251,9 @@ None.
 
 ## Responsive Behavior
 
-- Up to 640px: the player in three rows (time and Download / Share; the waveform full width; Play 48px and Back / Forward / Mute), 16 x 18px padding, radius 10px, dividers hidden.
-- From 641px: one row, centred, at least 93px high (Play 52px, waveform 190px, 18px apart, 1px dividers 41px high).
-- From 1024px: one row at least 193px high (Play 107px, controls 32px, waveform 395 x 108px, 40px apart, 2px dividers 86px high, time in Body, Download and Share 40px).
+- Up to 640px: the player in three rows (time and Download / Share; the waveform full width; Play 48px and Back / Forward / Mute), 16 x 18px padding, radius 9.6px, dividers hidden; the description 14px / 20px bold.
+- From 641px: one row, centred, at least 93px high (Play 51.6px, controls 15.4px, waveform 190.4px, time 7.7px, Download and Share 19.3px, 18.3px apart, 1px dividers 41.2px high).
+- From 1024px: one row at least 193px high (Play 107px, controls 32px, waveform 395 x 128px, 40px apart, 2px dividers 85.5px high, time 16px, Download and Share 40px).
 - In a full-width section the block keeps its content in the page gutter (`--page-gutter`), as the text around it; in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace it.
 
 ## For Developers
@@ -285,7 +286,7 @@ blocks/audio-clip/
 <!-- END GENERATED: files -->
 
 - `audio-clip.js` reads the properties (`readProperties`: `audio`, `audioname`, `title`, `titletype`, `description`, `skip`, `download`, `share`) and the Audio Clip Tab items (`itemRows` with `KEY_VALUE_ITEM`: a tab cell, the label, the content), builds the header, the player around a hidden `<audio preload="metadata">` and the tabs.
-- `audio-clip-data.js` (pure, unit tested in `test/audio-clip/audio-clip.test.mjs`): `formatTime`, `skipSeconds`, `jumpTo`, `playedBars`, `fileNameOf`, `BARS` (the design's 62 bar heights).
+- `audio-clip-data.js` (pure, unit tested in `test/audio-clip/audio-clip.test.mjs`): `formatTime`, `skipSeconds`, `jumpTo`, `progressOf` (the played share: the waveform's white layer is cut at it, `--audio-clip-progress`), `presetAudioPath` / `PRESET_AUDIO`, `fileNameOf`, `BARS` (the design's 62 bar heights).
 - Icons: `play.svg`, `pause.svg`, `download.svg` (shared) and `audio-back.svg`, `audio-forward.svg`, `volume.svg`, `share-arrow.svg` (drawn from the design), through the button decorators (`--icon-url`).
 - No `CONTENT_TARGETS` entry in `decorators/motion-decorator.js`: the block animates as a whole.
 
@@ -304,8 +305,9 @@ blocks/audio-clip/
       <span class="audio-clip-divider"></span>
       <button class="audio-clip-control audio-clip-mute …" aria-label="Mute" aria-pressed="false"></button>
     </div>
-    <div class="audio-clip-wave">
+    <div class="audio-clip-wave" style="--audio-clip-progress: 16.690%">
       <div class="audio-clip-bars" aria-hidden="true"><span class="audio-clip-bar" style="--bar-height: 0.352"></span>…</div>
+      <div class="audio-clip-bars audio-clip-bars-played" aria-hidden="true">…the same bars, white, cut at --audio-clip-progress…</div>
       <input class="audio-clip-seek" type="range" aria-label="Audio position">
     </div>
     <p class="audio-clip-time">0:00 / 1:35</p>
@@ -348,7 +350,7 @@ blocks/audio-clip/
 | 1 | Play, then Pause | The audio plays and stops; the label and icon switch between Play audio and Pause audio |
 | 2 | Forward and Back (Skip seconds 20) | The time moves 20 seconds, never before 0:00 or past the end |
 | 3 | Mute | The sound stops, the icon dims, `aria-pressed="true"`; Mute again restores it |
-| 4 | Click the middle of the waveform; Tab to it and press End | The time jumps to about half / the end; the played bars turn white |
+| 4 | Click the middle of the waveform; Tab to it and press End | The time jumps to about half / the end; the waveform is white up to that point |
 | 5 | Download | The browser saves the audio file under its own name |
 | 6 | Share | Nothing happens; not in the tab order |
 | 7 | Two Audio Clips: play one, then the other | The first pauses |
@@ -402,3 +404,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 |---|---|
 | 22 December 2026 | Created from the Figma "Audio Clip" (13561:42527); KB-D-110 Proposed; branch feature/sravan |
 | 22 December 2026 | Select audio (`audioPreset`: None, Audio 1): the site's own audio files in `blocks/audio-clip/media/` while the DAM has none; it wins over the Audio file, which is no longer required; branch feature/sravan |
+| 22 December 2026 | Matched to the Figma sizes and spacing at 1440 / 768 / 402 (title 40px / 56px medium, tablet and mobile controls and time at the design's sizes, tabs and tab content 16px, 1px tab underlines); Play / Pause without hover; the waveform's white fill follows the time continuously (it filled a bar per 1/62 of the clip: 26 seconds a bar for a 27-minute clip); the total time also from `durationchange`; branch feature/sravan |

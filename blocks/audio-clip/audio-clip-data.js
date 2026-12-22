@@ -1,8 +1,8 @@
 /*
  * Audio Clip data (blocks/audio-clip): what the player shows, without the DOM, so it is unit
- * tested (test/audio-clip/audio-clip-data.test.mjs): the time ("21:19 / 1:27:19"), the skip
- * seconds, the jumps clamped to the clip and the decorative waveform (TCS DS Figma "Audio Clip"
- * 13561:42527).
+ * tested (test/audio-clip/audio-clip.test.mjs): the time ("21:19 / 1:27:19"), the skip seconds,
+ * the jumps clamped to the clip, the played share and the decorative waveform (TCS DS Figma
+ * "Audio Clip" 13561:42527).
  */
 
 /** Skip seconds options of the dialog; 20 by default (the design's "20") */
@@ -79,16 +79,15 @@ export function jumpTo(current, delta, duration) {
 }
 
 /**
- * How many bars of the waveform are played.
+ * How much of the clip is played, for the waveform's white fill.
  * @param {number} current the current time
  * @param {number} duration the clip's length
- * @param {number} [count] the number of bars
- * @returns {number} 0 to count
+ * @returns {number} 0 to 1 (0 while the length is unknown)
  */
-export function playedBars(current, duration, count = BARS.length) {
+export function progressOf(current, duration) {
   const end = valid(duration);
   if (!end) return 0;
-  return Math.min(count, Math.round((Math.min(valid(current), end) / end) * count));
+  return Math.min(1, valid(current) / end);
 }
 
 /**
