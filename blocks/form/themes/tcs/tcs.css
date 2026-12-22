@@ -488,7 +488,9 @@ main .form.theme-tcs button:not(.form-back, .saved-entries-delete, [class^='tcs-
   min-height: 3.125rem;
   border: 0;
   border-radius: var(--radius-full);
-  padding: var(--space-300) var(--space-400) var(--space-300) var(--space-600);
+
+  /* 24px on both sides (Save Details, a Default button); the submit button's arrow side is 16px */
+  padding: var(--space-300) var(--space-600);
   background: var(--color-bg-tertiary); /* #e6e6e6 */
   color: var(--slate-500); /* #949494 */
   font-family: inherit;
@@ -516,7 +518,11 @@ main .form.theme-tcs button:not(.form-back, .saved-entries-delete, [class^='tcs-
   cursor: not-allowed;
 }
 
-/* the submit button's 24px arrow (Figma Arrow icon) */
+/* the submit button: 16px on its arrow's side, the 24px arrow (Figma Arrow icon) */
+main .form.theme-tcs .submit-wrapper button:not(.form-back) {
+  padding-inline-end: var(--space-400);
+}
+
 main .form.theme-tcs .submit-wrapper button::after {
   flex: none;
   width: 1.5rem;
