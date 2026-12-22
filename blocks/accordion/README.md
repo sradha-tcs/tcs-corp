@@ -207,7 +207,7 @@ Model `accordion-item`; template name "Accordion Item" (the block class AEM rend
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Summary | `summary` | text | No | "" | — | — | How do I apply for a role at TCS? |
+| Summary | `summary` | richtext | No | "" | — | — | How do I apply for a role at TCS? |
 | Text | `text` | richtext | No | "" | — | — | — |
 
 <!-- END GENERATED: fields -->
@@ -361,7 +361,7 @@ The Accordion has one option, **Accordion Icon** in the Display tab (`classes_ic
 | Optional fields | Text (recommended), Additional tab |
 | Dialog configuration | Accordion Icon Chevron (empty value) |
 | Rendering | `details.accordion-item` per item with `summary.accordion-item-label` and `div.accordion-item-body`; native marker hidden, chevron drawn by `summary::after` and rotated 180 degrees when open; the items share a `name` (exclusive) |
-| Desktop / tablet / mobile | Same layout at every width; the summary in `--heading-font-size-m` (20 / 22 / 24px at mobile / from 641px / from 1024px), regular; the body in `--body-font-size-m` (14px); the token sizes step at 641 / 1024px |
+| Desktop / tablet / mobile | Same layout at every width; the summary in `--heading-font-size-m` (20 / 22 / 24px at mobile / from 641px / from 1024px), semibold; the body in `--body-size` (14px); the token sizes step at 641 / 1024px |
 | Accessibility | Native disclosure semantics and keyboard support; visible focus outline; decorative chevron |
 | Data layer | `cmp:show` / `cmp:hide` per toggle, `dc:title` = summary |
 | Personalization and fallback | None; the authored items render |
@@ -479,11 +479,11 @@ This block does not currently expose verified personalization behavior. There is
 
 ## Responsive Behavior
 
-The rows: a 1px divider below each row (none above the first), summaries with 24px above and below and 10px between the chevron and the edge, regular weight (`--font-weight-regular`); the body in `--body-font-size-m` (14px / 1.4) in `--color-text-secondary`, 16px above and 24px below, below a 1px divider. The block CSS has no width media query; the sizes come from tokens in `styles/styles.css`.
+The rows: a 1px divider below each row (none above the first), summaries with 24px above and below and 10px between the chevron and the edge, semibold weight (`--font-weight-semibold`); the body in `--body-size` (14px / 1.4) in `--color-text-secondary`, 16px above and 24px below, below a 1px divider. The block CSS has no width media query; the sizes come from tokens in `styles/styles.css`.
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Up to 640px | Full-width rows; summary 20px (`--heading-font-size-m`, -0.015em, regular), body 14px; long summaries wrap | No images | Tap or keyboard toggles an item |
+| Up to 640px | Full-width rows; summary 20px (`--heading-font-size-m`, -0.015em, semibold), body 14px; long summaries wrap | No images | Tap or keyboard toggles an item |
 | 641px to 1023px | Same rows; summary 22px | No images | Hover and focus give the summary a light fill and move it in by 8px |
 | 1024px and wider | Same rows; summary 24px | No images | As above |
 
@@ -677,3 +677,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | Design system alignment: the ListShowcase accordion row (58px, H5 / H4 semibold summary, body large secondary body, no top divider), page gutter in full-width sections, focus offset token | KB-D-087 | 1 December 2026 |
 | — | Summary weight regular (was semibold), body `--body-font-size-m` 14px (was body large 18px) | Supplied stylesheet | 8 December 2026 |
 | — | No divider above the first row (`border-top: none`) | Requested change | 8 December 2026 |
+| — | Summary is a rich text field (was text); summary weight semibold (was regular); body on the shared `--body-size` token (14px, unchanged size) | Requested change | 22 December 2026 |
