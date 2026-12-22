@@ -1,0 +1,286 @@
+/*
+ * Earnings Reports (tcs.com Investor Relations "Financials"): the eyebrow and title with the TCS
+ * Data Sheet, the year dropdown, the year's Annual Report and Subsidiary Financials, the Q1 - Q4
+ * tabs, the quarter's months and its cards of document links. Mobile first; tablet from 641px,
+ * desktop from 1024px (the site's device breakpoints).
+ */
+.earnings-reports {
+  --earnings-reports-line: var(--border-width-100) solid var(--color-border-secondary);
+  --earnings-reports-icon: var(--icon-size-s);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1000);
+  box-sizing: border-box;
+  color: var(--color-text-default);
+}
+
+/* in a full-width section: the page gutter; :where() keeps the Additional tab's Padding first */
+:where(main > .section:not(.fixed-width) > div) > .earnings-reports {
+  padding-inline: var(--page-gutter);
+}
+
+/* header: eyebrow and title, the TCS Data Sheet beside them from 641px */
+.earnings-reports .earnings-reports-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-600);
+}
+
+.earnings-reports .earnings-reports-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+}
+
+.earnings-reports .earnings-reports-eyebrow {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--body-line-height);
+  text-transform: uppercase;
+  letter-spacing: calc(var(--label-letter-spacing) * var(--body-font-size-m));
+}
+
+.earnings-reports .earnings-reports-title {
+  margin: 0;
+  font-size: var(--heading-font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
+}
+
+/* the documents above the quarters (Data Sheet, Annual Report, Subsidiary Financials): an
+   underlined row with the label and the download icon at its end, an icon before it */
+.earnings-reports .earnings-reports-doc {
+  display: flex;
+  align-items: center;
+  gap: var(--space-300);
+  padding-block: var(--space-200);
+  border-bottom: var(--earnings-reports-line);
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-small-line-height);
+  text-decoration: none;
+}
+
+.earnings-reports .earnings-reports-doc::after,
+.earnings-reports .earnings-reports-doc[data-icon]::before {
+  content: '';
+  flex-shrink: 0;
+  width: var(--earnings-reports-icon);
+  height: var(--earnings-reports-icon);
+  background-color: currentcolor;
+  mask: url('../../icons/download.svg') center / 1.125rem no-repeat;
+}
+
+.earnings-reports .earnings-reports-doc::after {
+  margin-left: auto;
+}
+
+.earnings-reports .earnings-reports-doc[data-icon='calendar']::before {
+  mask-image: url('../../icons/calendar.svg');
+}
+
+.earnings-reports .earnings-reports-doc[data-icon='bar-chart']::before {
+  mask-image: url('../../icons/bar-chart.svg');
+}
+
+.earnings-reports .earnings-reports-doc:hover {
+  border-bottom-color: var(--color-border-brand);
+  color: var(--color-text-brand);
+}
+
+/* the year dropdown: underlined, with a chevron */
+.earnings-reports .earnings-reports-year-select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--icon-button-size);
+  padding: var(--space-200) var(--space-800) var(--space-200) 0;
+  border: 0;
+  border-bottom: var(--earnings-reports-line);
+  border-radius: 0;
+  background: transparent url('../../icons/chevron-down.svg') right center / 1rem no-repeat;
+  color: var(--color-text-default);
+  font: inherit;
+  font-size: var(--body-font-size-s);
+  appearance: none;
+  cursor: pointer;
+}
+
+.earnings-reports .earnings-reports-year-docs {
+  display: grid;
+  gap: var(--space-600);
+}
+
+.earnings-reports .earnings-reports-year-docs[hidden] {
+  display: none;
+}
+
+/* the quarter tabs: four equal columns, underlined; the current one in the brand colour */
+.earnings-reports .earnings-reports-quarters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-200);
+}
+
+.earnings-reports .earnings-reports-quarter {
+  min-height: var(--icon-button-size);
+  margin: 0;
+  padding: var(--space-200);
+  border: 0;
+  border-bottom: var(--earnings-reports-line);
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-small-line-height);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.earnings-reports .earnings-reports-quarter:disabled {
+  border-bottom-color: var(--color-border-default);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.earnings-reports .earnings-reports-quarter:hover:not(:disabled) {
+  color: var(--color-text-brand);
+}
+
+.earnings-reports .earnings-reports-quarter[aria-selected='true'] {
+  border-bottom: var(--border-width-200) solid var(--color-border-brand);
+  color: var(--color-text-default);
+  font-weight: var(--font-weight-medium);
+}
+
+/* the quarter: its months, then the cards */
+.earnings-reports .earnings-reports-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-800);
+}
+
+.earnings-reports .earnings-reports-quarter-title {
+  margin: 0;
+  font-size: var(--heading-font-size-l);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--heading-line-height-l);
+  letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
+}
+
+.earnings-reports .earnings-reports-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--collection-section-item-gap);
+}
+
+.earnings-reports .earnings-reports-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-800);
+  padding: var(--space-600);
+  border-radius: var(--radius-image);
+  background: var(--color-bg-secondary);
+}
+
+.earnings-reports .earnings-reports-card-title {
+  margin: 0;
+  font-size: var(--heading-font-size-m);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--heading-line-height-m);
+  letter-spacing: calc(var(--heading-letter-spacing-m) * var(--heading-font-size-m));
+}
+
+.earnings-reports .earnings-reports-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* a document link: the download (or play, for a webcast) icon, then the underlined label */
+.earnings-reports .earnings-reports-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-200);
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-small-line-height);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+}
+
+.earnings-reports .earnings-reports-link::before {
+  content: '';
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--color-icon-brand);
+  mask: url('../../icons/download.svg') center / contain no-repeat;
+}
+
+.earnings-reports .earnings-reports-link[data-kind='webcast']::before {
+  mask-image: url('../../icons/play.svg');
+}
+
+.earnings-reports .earnings-reports-link:hover {
+  color: var(--color-text-brand);
+}
+
+.earnings-reports .earnings-reports-empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Universal Editor: the Earnings Report and Earnings Year Document items */
+.earnings-reports .earnings-reports-editor-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .earnings-reports .earnings-reports-quarter {
+    transition: none;
+  }
+}
+
+/* tablet: the Data Sheet beside the title, the year documents side by side, two cards a row */
+@media (width > 640px) {
+  .earnings-reports .earnings-reports-header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-1000);
+  }
+
+  .earnings-reports .earnings-reports-data-sheet {
+    flex: 0 1 22rem;
+  }
+
+  .earnings-reports .earnings-reports-year {
+    max-width: 22rem;
+  }
+
+  .earnings-reports .earnings-reports-year-docs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1000) var(--collection-section-item-gap);
+  }
+
+  .earnings-reports .earnings-reports-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* desktop: three cards a row */
+@media (width >= 1024px) {
+  .earnings-reports .earnings-reports-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
