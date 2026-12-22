@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  BLOCK_FIELDS, BLOCK_MODEL, ITEM_FIELDS, ITEM_MODEL, fieldKey,
+  BLOCK_FIELDS, BLOCK_MODEL, FOLDER_MODEL, ITEM_FIELDS, ITEM_MODEL, fieldKey,
   compareYearsNewestFirst, groupByYear, normalizeYear, parseYearList, splitYears, visibleYearsOf,
   VISIBLE_YEARS,
 } from '../../blocks/report-list/report-list-data.js';
@@ -111,7 +111,7 @@ describe('Report List code and _report-list.json', () => {
     assert.deepEqual([block.id, block.model, block.filter], [BLOCK_MODEL, BLOCK_MODEL, BLOCK_MODEL]);
     assert.equal(block['key-value'], true);
     assert.deepEqual([item.id, item.model], [ITEM_MODEL, ITEM_MODEL]);
-    assert.deepEqual(json.filters, [{ id: BLOCK_MODEL, components: [ITEM_MODEL] }]);
+    assert.deepEqual(json.filters, [{ id: BLOCK_MODEL, components: [ITEM_MODEL, FOLDER_MODEL] }]);
   });
   it('has the default and limits of Years shown as tabs', () => {
     const visible = model(BLOCK_MODEL).fields.find(({ name }) => name === 'visibleYears');

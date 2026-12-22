@@ -15,6 +15,32 @@ export const BLOCK_MODEL = 'report-list';
 export const ITEM_MODEL = 'report-list-item';
 export const BLOCK_FIELDS = ['heading', 'headingType', 'financialYears', 'visibleYears', 'moreLabel'];
 export const ITEM_FIELDS = ['reportName', 'financialYear', 'reportFile'];
+/** the Report Item's template name and resource type, as AEM stores a new Report Item */
+export const ITEM_NAME = 'Report Item';
+export const ITEM_RESOURCE_TYPE = 'core/franklin/components/block/v1/block/item';
+/*
+ * Report Source DAM folder per tab (classes_reportsource, a block class): Folder Tab children
+ * (a tab cell, then Financial Year and DAM Folder) whose Load PDFs adds the folder's PDFs as
+ * Report Items
+ */
+export const SOURCE_FOLDER_CLASS = 'report-source-folder';
+export const FOLDER_MODEL = 'report-list-folder';
+export const FOLDER_FIELDS = ['folderYear', 'folderPath'];
+
+/** the AEM path of an editor resource (urn:aemconnection:/content/... -> /content/...) */
+export const resourcePathOf = (resource) => String(resource ?? '').replace(/^urn:[^:]+:/, '');
+
+/**
+ * A Folder Tab's DAM Folder: a /content/dam/... path without a file extension (a trailing
+ * slash dropped), else ''.
+ * @param {string} value
+ * @returns {string}
+ */
+export function damFolderOf(value) {
+  const folder = String(value ?? '').trim().replace(/\/+$/, '');
+  if (!/^\/content\/dam\/\S+$/.test(folder) || /\.[a-z][a-z0-9]{1,4}$/i.test(folder)) return '';
+  return folder;
+}
 
 /**
  * The key of a model field in the delivered block: AEM writes field names lower-cased

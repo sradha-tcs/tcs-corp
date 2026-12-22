@@ -26503,6 +26503,24 @@
         "label": "Content"
       },
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_reportsource",
+        "label": "Report Source",
+        "value": "",
+        "description": "Individual PDFs: add a Report Item per report. DAM folder per tab: add a Folder Tab per financial year with its DAM folder, then choose Load PDFs on it (in Preview) to add a Report Item for each PDF of the folder.",
+        "options": [
+          {
+            "name": "Individual PDFs",
+            "value": ""
+          },
+          {
+            "name": "DAM folder per tab",
+            "value": "report-source-folder"
+          }
+        ]
+      },
+      {
         "component": "text",
         "valueType": "string",
         "name": "heading",
@@ -27284,6 +27302,36 @@
         "label": "Report PDF",
         "description": "The report to download: a PDF from the DAM or a URL.",
         "required": true
+      }
+    ]
+  },
+  {
+    "id": "report-list-folder",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "folderTab",
+        "label": "Folder Tab"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "folderYear",
+        "label": "Financial Year",
+        "description": "The tab of the folder's reports, e.g. 2025-26. Folder Tabs give the tab order.",
+        "required": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "folderPath",
+        "label": "DAM Folder",
+        "description": "The DAM folder of the year's PDFs, e.g. /content/dam/tcs-corp/investors/compliance/2025-26 (its own PDFs, not its subfolders).",
+        "required": true,
+        "validation": {
+          "regExp": "^/content/dam/\\S+$",
+          "customErrorMsg": "Enter a DAM folder path starting with /content/dam/."
+        }
       }
     ]
   },

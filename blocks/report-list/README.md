@@ -16,7 +16,7 @@ The Report List shows downloadable reports (compliance reports, governance filin
 - **Business purpose:** publishes regulatory and investor documents (quarterly governance filings, share capital audit reports, related party disclosures) by financial year, so visitors find the current year at once and older years one click away.
 - **User experience:** styled as the TCS Figma (desktop, tablet and mobile frames), working as the Compliance Reports on tcs.com (Investor Relations, Corporate Sustainability). The heading, then a row of underlined year tabs (the selected one bold with a brand underline) and More with a chevron, styled as a tab; they wrap onto more lines on small screens (3 + 2 on phones). More opens a menu: the older years on desktop (1024px and wider), every year below desktop (the selected one ticked). Below, the reports of the selected year: each row has its title, the download icon at its end (the Download link) and a divider, on all widths.
 - **Templates / page types:** any page (offered in Sections); typically investor relations and compliance pages.
-- **Data source:** authored fields only; UI text (More, Financial years, Download, Other) from the locale's placeholders. No query index, sheets or page metadata.
+- **Data source:** authored fields only; UI text (More, Financial years, Download, Other) from the locale's placeholders. No query index, sheets or page metadata. With **Report Source DAM folder per tab**, the Report Items are added from a DAM folder per tab in Universal Editor (Load PDFs, KB-D-115); the published page still reads only the authored Report Items.
 - **Related blocks:** [Table List](../table-list/README.md) (linked items without years), [Tabs](../tabs/README.md) (tabs of any content).
 - **When to use:** a list of files to download, grouped by financial or calendar year.
 - **When not to use:** links to pages (Table List, List); tabs that hold other components (Tabs Container).
@@ -40,11 +40,12 @@ Purpose:
 The Content tab of the Report List properties in Universal Editor, with the fields of the table "Content tab — Report List" in Authorable Fields below.
 
 Annotations:
-A = Heading
-B = Heading Type
-C = Financial Years (comma separated)
-D = Years shown as tabs
-E = More label
+A = Report Source
+B = Heading
+C = Heading Type
+D = Financial Years (comma separated)
+E = Years shown as tabs
+F = More label
 ```
 
 ```text
@@ -82,6 +83,20 @@ Annotations:
 A = Report Title
 B = Financial Year
 C = Report PDF
+```
+
+```text
+[Screenshot Placeholder]
+
+File name:
+report-list-folder-dialog-folder-tab-desktop.png
+
+Purpose:
+The Folder Tab tab of the Folder Tab properties in Universal Editor, with the fields of the table "Folder Tab tab — Folder Tab" in Authorable Fields below.
+
+Annotations:
+A = Financial Year
+B = DAM Folder
 ```
 
 <!-- END GENERATED: screenshots -->
@@ -139,14 +154,17 @@ C = Report row
 2. **Open its properties.** Select the Report List (not a report); the properties panel has the tabs **Content** and **Additional**.
 3. **Enter the heading (Content tab).** Heading (e.g. Compliance Reports) and Heading Type (H2, H3, H4).
 4. **Set the tabs (Content tab).** Financial Years (comma separated, e.g. 2025-26, 2024-25, 2023-24): the tab order; empty shows all years newest first. Years shown as tabs (1–10, default 4): the first years as tabs, the others under More. More label: the button's text (default More).
-5. **Add the reports.** Select the Report List and use **Add (+)** → **Report Item**. Fill Report Title, Financial Year (e.g. 2025-26) and Report PDF (pick the PDF in the DAM). Repeat for every report; within a year the reports are listed in content tree order (drag to reorder).
-6. **Preview** in Universal Editor Preview or on aem.page, at mobile (up to 640px), tablet (641–1023px) and desktop (1024px and wider).
-7. **Publish** the page and the PDFs: DAM files other than images are served only once published.
-8. **Validate the published output:** every year tab shows its reports; every row downloads its file.
+5. **Choose the Report Source (Content tab).** **Individual PDFs** (the default; every Report List authored before uses it): add each report yourself (step 6). **DAM folder per tab**: the PDFs of a DAM folder per financial year are added for you (step 6b).
+6. **Add the reports (Individual PDFs).** Select the Report List and use **Add (+)** → **Report Item**. Fill Report Title, Financial Year (e.g. 2025-26) and Report PDF (pick the PDF in the DAM). Repeat for every report; within a year the reports are listed in content tree order (drag to reorder).
+   **6b. Add the folders (DAM folder per tab).** Select the Report List and use **Add (+)** → **Folder Tab**; fill **Financial Year** (e.g. 2025-26, the tab) and **DAM Folder** (e.g. `/content/dam/tcs-corp/investors/compliance/2025-26`); add one Folder Tab per year, in the tab order. Switch Universal Editor to **Preview** and choose **Load PDFs** on a Folder Tab (shown above the tabs, in the editor only): a Report Item is added for each PDF directly in the folder (not its subfolders) that the block doesn't list yet, titled with the PDF's DAM Title (else its file name), with the Folder Tab's year; the editor then reloads. Edit or reorder the new Report Items like authored ones. When PDFs are added to the folder later, choose Load PDFs again (PDFs already listed are skipped; PDFs removed from the folder stay until you delete their Report Item).
+7. **Preview** in Universal Editor Preview or on aem.page, at mobile (up to 640px), tablet (641–1023px) and desktop (1024px and wider).
+8. **Publish** the page and the PDFs: DAM files other than images are served only once published (Load PDFs doesn't publish them).
+9. **Validate the published output:** every year tab shows its reports; every row downloads its file.
 
 - **Minimum required:** reports with a Report Title and a Report PDF (reports without them aren't shown on the page; in the editor they are placeholders).
 - **Recommended:** a Heading; a Financial Year on every report, written the same way for the same year (and in the Financial Years list).
 - **Optional:** Heading Type, Financial Years, Years shown as tabs, More label, the Additional tab.
+- **DAM folder per tab:** a Folder Tab with a Financial Year and a DAM Folder for every year, then Load PDFs on each (in Preview).
 
 ## Authorable Fields
 
@@ -154,7 +172,7 @@ C = Report row
 
 ### Report List (`report-list`)
 
-Model `report-list`; template name "Report List" (the block class AEM renders); key-value block (one row per property); children: `report-list-item`.
+Model `report-list`; template name "Report List" (the block class AEM renders); key-value block (one row per property); children: `report-list-item`, `report-list-folder`.
 
 Stored on a new component (definition template): `headingType` = `"h2"`, `visibleYears` = `4`.
 
@@ -162,6 +180,7 @@ Stored on a new component (definition template): `headingType` = `"h2"`, `visibl
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Report Source | `classes_reportsource` | select | No | "" | Individual PDFs (""), DAM folder per tab (`report-source-folder`) | Individual PDFs: add a Report Item per report. DAM folder per tab: add a Folder Tab per financial year with its DAM folder, then choose Load PDFs on it (in Preview) to add a Report Item for each PDF of the folder. Delivered as a block class. | — |
 | Heading | `heading` | text | No | — | — | The heading above the year tabs, e.g. Compliance Reports. | — |
 | Heading Type | `headingType` | select | No | `h2` | H2 (`h2`), H3 (`h3`), H4 (`h4`) | Delivered with `heading` (field collapse). | — |
 | Financial Years (comma separated) | `financialYears` | text | No | — | — | The year tabs in their order, e.g. 2025-26, 2024-25, 2023-24. Years of reports not listed follow, newest first; leave empty to show all years newest first. A year without reports gets no tab. | — |
@@ -198,6 +217,17 @@ Model `report-list-item`; template name "Report Item" (the block class AEM rende
 | Financial Year | `financialYear` | text | Yes | — | — | Example: 2025-26. Reports with the same year are listed in one tab. | — |
 | Report PDF | `reportFile` | aem-content | Yes | — | — | The report to download: a PDF from the DAM or a URL. | — |
 
+### Folder Tab (`report-list-folder`)
+
+Model `report-list-folder`; template name "Folder Tab" (the block class AEM renders).
+
+#### Folder Tab tab — Folder Tab
+
+| Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
+| ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
+| Financial Year | `folderYear` | text | Yes | — | — | The tab of the folder's reports, e.g. 2025-26. Folder Tabs give the tab order. | — |
+| DAM Folder | `folderPath` | text | Yes | — | regExp: ^/content/dam/\S+$; customErrorMsg: Enter a DAM folder path starting with /content/dam/. | The DAM folder of the year's PDFs, e.g. /content/dam/tcs-corp/investors/compliance/2025-26 (its own PDFs, not its subfolders). | — |
+
 <!-- END GENERATED: fields -->
 
 Notes the tables can't show:
@@ -209,6 +239,9 @@ Notes the tables can't show:
 - **Report Item fields are mandatory:** Report Title, Financial Year and Report PDF are required in the dialog (Universal Editor marks an item missing one of them as invalid). An item still missing its title or PDF is shown in the editor as a placeholder and isn't published.
 - **Financial Year (Report Item):** free text; reports with the same text (white space ignored) are one tab. Reports without a year (items authored before the field was mandatory, or imported) are a last tab "Other" (placeholder `reportListOtherYear`); when no report has a year there are no tabs, only the list. A single year shows its list without tabs.
 - **File:** a DAM path, a site path or an http(s) URL; AEM content paths become published paths (`toSitePath`); other values (e.g. `mailto:`, `javascript:`) are ignored and the report isn't shown.
+- **Report Source (`classes_reportsource`):** Individual PDFs (no class, the default) or DAM folder per tab (`report-source-folder`). It changes what the editor offers, not how the page renders: in both, the page lists the Report Items. With DAM folder per tab, the Folder Tabs' years come first in the tab order, in their content tree order, then the Financial Years list. With Individual PDFs, Folder Tabs are ignored (the editor marks them "Used only with Report Source DAM folder per tab").
+- **Folder Tab (`report-list-folder`):** Financial Year (`folderYear`) and DAM Folder (`folderPath`, a path starting with `/content/dam/`; both mandatory). A Folder Tab isn't shown on the published page; in the editor it is listed above the tabs with Load PDFs. Its row has three cells (its dialog tab, then the two fields), so it is told apart from a Report Item on the page by its empty first cell and its folder path.
+- **Load PDFs:** works only in Universal Editor (the page is then served by AEM author, and the requests use your own AEM login and permissions: you need read access to the folder and write access to the page). In edit mode a click may select the Folder Tab instead; use Preview. It adds Report Items to the page on AEM author; it doesn't publish the page or the PDFs.
 - **Data layer:** no field changes the data layer; see Data Layer and Analytics.
 - **Additional tab:** Anchor ID, Hide block, Animation Type / Motion Speed / Animation Trigger, padding and margin, as described in AGENTS.md "Additional tab" and "Animation and skeletons". The block isn't in the motion decorator's `CONTENT_TARGETS`, so an animation plays on the whole block (not report by report).
 
@@ -311,7 +344,7 @@ C = Report rows
 
 ## Variations
 
-The block has no variations. Personalization and fallback: none; the authored reports render.
+Two Report Sources share the rendering. Personalization and fallback: none; the authored reports render.
 
 ### Default (`report-list`)
 
@@ -322,6 +355,15 @@ The block has no variations. Personalization and fallback: none; the authored re
 - **Responsive:** tabs and More wrap onto more lines; titles wrap next to the icon.
 - **Accessibility:** ARIA tabs; More is a disclosure button with a menu of buttons.
 - **Data layer:** `cmp:show` for the year shown; download clicks captured centrally.
+
+### DAM folder per tab (`report-source-folder`)
+
+- **Purpose / when to use:** many reports per year kept in one DAM folder per year, so authors don't add every report by hand.
+- **Fields:** Report Source DAM folder per tab; per Folder Tab: Financial Year, DAM Folder; the Report Items Load PDFs adds (editable as usual).
+- **Dialog:** Content and Additional; the Folder Tab has one tab.
+- **Rendering:** as Default; the Folder Tabs give the tab order; editor only: `ul.report-list-folders` with each Folder Tab's Load PDFs.
+- **Accessibility:** Load PDFs is a `button`; its outcome is announced in a `role="status"` line.
+- **Data layer:** as Default.
 
 ## Complete Authoring Example
 
@@ -415,6 +457,7 @@ Figma values (all widths unless noted): 51px between the heading, the tabs and t
 blocks/report-list/
 ├── README.md
 ├── _report-list.json
+├── report-list-dam.js
 ├── report-list-data.js
 ├── report-list.css
 └── report-list.js
@@ -428,7 +471,7 @@ blocks/report-list/
 | [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `report-list.js`: { buildHeading } |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `report-list.js`: { moveInstrumentation } |
 | [`utils/analytics.js`](../../utils/analytics.js) | `pushToDataLayer`, `pushComponents`, `pushComponentEvent` (Adobe Client Data Layer, Core Components schema; never throws); since KB-D-074 `pushDataLayerEvent`, `createDataLayerEvent`, `generateEventId`, `sanitizeDataLaye | `report-list.js`: { pushComponentEvent, pushComponents } |
-| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `report-list.js`: { itemRows, matchCells } |
+| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `m | `report-list.js`: { itemRows, matchCells, withoutTabCells } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `report-list.js`: { isAuthor, isEditing } |
 | [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `report-list.js`: { availableId, uniqueId } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `report-list.js`: { getPlaceholders } |
@@ -439,7 +482,8 @@ blocks/report-list/
 
 - **Model and code:** the script reads exactly the fields of `_report-list.json`, by their names there: `BLOCK_FIELDS` (`heading`, `headingType`, `financialYears`, `visibleYears`, `moreLabel`), `ITEM_FIELDS` (`reportName`, `financialYear`, `reportFile`), `BLOCK_MODEL` / `ITEM_MODEL` and `VISIBLE_YEARS` (the default and limits of `visibleYears`) in `report-list-data.js`; `fieldKey` gives the lower-cased key AEM delivers. The Additional tab's `classes_*` fields arrive as block classes (shared decorators). `test/report-list/report-list-data.test.mjs` compares these lists with the JSON, so the test fails when a field is renamed, added or removed in only one of them.
 - **JavaScript (`report-list.js`):** `decorate` reads the properties (`readSettings`: `readProperties`, else single-cell rows), the Report Item rows (`itemRows` by their model, else rows of three or more cells; cells matched by `matchCells`: `reportName`, `financialYear`, `reportFile`), loads the placeholders, groups the complete reports (`groupByYear`), builds the heading (`buildHeading`), the tabs and More (`buildYears`, only with more than one group) and the panels, and replaces the block's children.
-- **Data (`report-list-data.js`, pure):** the model's field lists (above), `visibleYearsOf`, `normalizeYear`, `parseYearList`, `compareYearsNewestFirst`, `groupByYear`, `splitYears`; unit tested in `test/report-list/report-list-data.test.mjs`.
+- **DAM folder per tab:** `report-list.js` reads the Folder Tab rows (`itemRows` by `report-list-folder`, else `isFolderRow`: three cells, the first empty, the last a DAM folder; `readFolders` with `withoutTabCells` / `matchCells`), leaves them out of the reports, puts their years first in the year list (with `report-source-folder`) and, in the editor only (rows with instrumentation), builds `ul.report-list-folders` > `li.report-list-folder` (the Folder Tab's instrumentation) > `p.report-list-folder-label`, `button.report-list-folder-load`, `p.report-list-folder-status[role=status]`. Load PDFs imports `report-list-dam.js` (not loaded otherwise): `loadFolderReports` asks the author's QueryBuilder for the assets directly in the folder (`pdfQueryUrl`: `path.flat`, `type=dam:Asset`, by node name, all hits, `jcr:path`, `dc:title`, `dc:format`), keeps the PDFs (`pdfsOf`: `.pdf` or `application/pdf`; title `reportTitleOf`: DAM Title, else the file name), drops those a Report Item lists already (`reportsToAdd`, by decoded path), fetches the CSRF token (`/libs/granite/csrf/token.json`) and creates each Report Item with the Sling POST servlet at `{block path}/*` (`reportItemForm`: `sling:resourceType` `core/franklin/components/block/v1/block/item`, `name` "Report Item", `model` `report-list-item`, the three fields), one after another, then the page reloads. Errors: `LoadError` (`step` folder / save, `status`, `added`). All requests are same-origin with the author's session (no host, token or id in the code); unit tested with a stand-in `fetch` in `test/report-list/report-list-dam.test.mjs`.
+- **Data (`report-list-data.js`, pure):** the model's field lists (above), `SOURCE_FOLDER_CLASS`, `FOLDER_MODEL`, `FOLDER_FIELDS`, `ITEM_NAME`, `ITEM_RESOURCE_TYPE`, `damFolderOf`, `resourcePathOf`, `visibleYearsOf`, `normalizeYear`, `parseYearList`, `compareYearsNewestFirst`, `groupByYear`, `splitYears`; unit tested in `test/report-list/report-list-data.test.mjs`.
 - **CSS (`report-list.css`):** mobile first, heading size from 641px; from 1024px the tab years' options of More (`report-list-more-option-tab`) are hidden; icons as CSS masks, the tick drawn with borders; the tablist uses `display: contents` so tabs and More wrap in one flex row.
 - **Input DOM:** key-value rows `heading | <hN>`, `financialYears | list`, `visibleYears | n`, `moreLabel | text`, or (as Table List reads them) single-cell rows in model order, matched by content (`readSettings`: a heading or text, a comma separated year list, a 1–3 digit number, text). Report Item rows have three or more cells (Report Title, Financial Year, Report PDF link; a leading `report-list-item` cell written by the importer is dropped). In the editor rows carry `data-aue-model="report-list-item"`.
 - **Rendered DOM:** `div.report-list` > `hN.report-list-title`, `div.report-list-years` (`div.report-list-tabs[role=tablist]` > `button.report-list-tab[role=tab]`, `div.report-list-more` > `button.report-list-more-button` (`span.report-list-more-label`, `span.report-list-chevron`) + `ul.report-list-more-menu` > `li` (`li.report-list-more-option-tab` for the tab years) > `button.report-list-more-option` (`aria-current` on the year shown)), `div.report-list-panel[role=tabpanel]` > `ul.report-list-items` > `li.report-list-item` (the row's instrumentation) > `div.report-list-row` > `p.report-list-name`, `a.report-list-link[download]` > `span.report-list-icon`, hidden "Download {title}". Without tabs: the `ul` directly. Editor only: `ul.report-list-pending` with editor item placeholders.
@@ -465,14 +509,16 @@ blocks/report-list/
 
 | Dependency | Purpose | Location | Impact if unavailable |
 | ---------- | ------- | -------- | --------------------- |
-| Placeholders sheet | `reportListYears` (Financial years), `reportListMore` (More), `reportListDownload` (Download), `reportListOtherYear` (Other), `reportListEmpty` (editor hint) | `/{locale}/placeholders.json` | English fallbacks |
+| Placeholders sheet | `reportListYears` (Financial years), `reportListMore` (More), `reportListDownload` (Download), `reportListOtherYear` (Other), `reportListEmpty` (editor hint); editor only (DAM folder per tab): `reportListFolderTab`, `reportListFolderNoPath`, `reportListFolderUnused`, `reportListFolderLoad`, `reportListFolderLoading`, `reportListFolderAdded`, `reportListFolderUpToDate`, `reportListFolderNoPdfs`, `reportListFolderReadError`, `reportListFolderPartError`, `reportListFolderSaveError`, `reportListFolderEmpty` | `/{locale}/placeholders.json` | English fallbacks |
 | Icons | Download and chevron masks | `icons/download.svg`, `icons/chevron-down.svg` | No visible icons |
 | DAM files | The reports | AEM Assets (published) | 404 on download |
+| AEM author QueryBuilder and Sling POST servlet (DAM folder per tab) | Load PDFs lists a folder and adds Report Items, with the author's own session and permissions | AEM author (`/bin/querybuilder.json`, `/libs/granite/csrf/token.json`, the page's block node) | Load PDFs reports that the folder couldn't be read or the items couldn't be added; the page is unaffected |
 
 ## For Architects
 
 - **Role:** a downloadable document list grouped by year.
-- **Content model:** key-value container (`report-list`) with item children (`report-list-item`); tabs derived from the items' Financial Year, ordered by the Financial Years list.
+- **Content model:** key-value container (`report-list`) with item children (`report-list-item`; with Report Source DAM folder per tab also `report-list-folder`); tabs derived from the items' Financial Year, ordered by the Folder Tabs and the Financial Years list.
+- **DAM folder per tab (KB-D-115, Proposed):** an author-time import, not a runtime integration: Load PDFs (Universal Editor only) lists the folder with the author's QueryBuilder and writes Report Items with the Sling POST servlet, both same-origin with the author's session; the published page renders authored Report Items only. Not chosen: listing the folder on the published page (Dynamic Media with OpenAPI search, needs configuration and approved assets) or an AEM backend list per folder.
 - **Rendering and data source:** client-side decoration of authored HTML; only the placeholders sheet is fetched.
 - **Dependencies:** `decorators/heading-decorator.js`, `decorators/editor-item-decorator.js`, `decorators/a11y-decorator.js`, `decorators/data-layer-decorator.js`, `utils/cells.js`, `utils/properties.js`, `utils/urls.js`, `utils/ids.js`, `utils/environment.js`, `utils/placeholders.js`, `utils/analytics.js`, `scripts/scripts.js` (`moveInstrumentation`).
 - **Data layer / Web SDK / Target:** central tracking plus `cmp:show`; Tags, Web SDK and Target aren't configured.
@@ -513,6 +559,12 @@ graph LR
 | REPORT-LIST-QA-11 | Data layer | Choose a year; click a report | `cmp:show` with the year; `cmp:click` with `xdm:linkType: download` |
 | REPORT-LIST-QA-12 | Editor | Select a report of an older year in the content tree | Its year opens |
 | REPORT-LIST-QA-13 | Dark section | Section Style Dark | Text and dividers light (theme tokens) |
+| REPORT-LIST-QA-15 | Report Source default | An existing Report List | Individual PDFs; renders as before |
+| REPORT-LIST-QA-16 | Folder Tabs | DAM folder per tab, Folder Tabs 2025-26 and 2024-25 | Listed above the tabs in the editor with Load PDFs; not on the published page; tabs in the Folder Tabs' order |
+| REPORT-LIST-QA-17 | Load PDFs | Preview, Load PDFs on a folder with 3 PDFs, 1 already listed | 2 Report Items added at the end with the DAM Title (or file name) and the Folder Tab's year; the editor reloads |
+| REPORT-LIST-QA-18 | Load PDFs again | Nothing new in the folder | "Every PDF of this folder is listed already."; nothing added |
+| REPORT-LIST-QA-19 | Load PDFs errors | A folder without read access / a page without write access | The read or save message in the status line; nothing else changes |
+| REPORT-LIST-QA-20 | Individual PDFs with Folder Tabs | Report Source Individual PDFs | Folder Tabs marked "Used only with…", no Load PDFs; ignored on the page |
 
 ## Troubleshooting
 
@@ -524,6 +576,10 @@ graph LR
 | Tabs in a strange order | The Financial Years list, or year labels without a leading number | Check the Financial Years list and the labels | List the years in order; start labels with the year | Expected order |
 | A listed year has no tab | No report has that Financial Year (spelling) | Compare the list with the reports | Same text in both | Tab shown |
 | Block missing on the page | No complete report | Check the reports | Add reports with Title and File | Block shown |
+| Load PDFs selects the Folder Tab instead | Universal Editor edit mode takes the click | — | Switch to Preview, choose Load PDFs | Status line shows the outcome |
+| "The folder could not be read" | Wrong DAM Folder, or no read access | Open the folder in AEM Assets | Correct the path or ask for access | PDFs added |
+| "could not be added" | No write access to the page, or the session expired | Reload the editor | Sign in again; ask for page permissions | PDFs added |
+| A folder's new PDF isn't listed | Load PDFs not run since, or the PDF is in a subfolder | Check the folder | Load PDFs again; move the PDF into the folder | Report shown |
 
 Evidence to collect: page URL, viewport width, the block's `.plain.html` rows, console messages, the `window.adobeDataLayer` entries. No credentials or tokens.
 
@@ -531,7 +587,7 @@ Evidence to collect: page URL, viewport width, the block's `.plain.html` rows, c
 
 - **Initialization:** decorated with its section; waits for the placeholders sheet (shared, cached).
 - **Images:** none; icons are CSS masks.
-- **Dynamic imports / requests:** none of its own.
+- **Dynamic imports / requests:** none on the page; in the editor, Load PDFs imports `report-list-dam.js` and makes its author requests only when chosen.
 - **DOM size:** every report of every year is rendered (hidden panels).
 - **Listeners / observers:** tab and menu listeners; one document click listener per block with More.
 - **Layout shift risks:** the block rebuilds its children on decoration; selected and other tabs have the same height.
@@ -542,6 +598,7 @@ Evidence to collect: page URL, viewport width, the block's `.plain.html` rows, c
 - File values are accepted only as `/path` or `http(s)://…`; anything else (e.g. `javascript:`) is ignored. Same-origin paths are normalized with `toSitePath`.
 - Titles and years are set with `textContent`.
 - No external content, query strings or personal data.
+- Load PDFs (editor only) sends same-origin requests to AEM author with the author's own session and CSRF token; it never sends credentials, hosts or ids from the code, and AEM's permissions decide what it may read and write.
 
 ## Known Limitations
 
@@ -553,6 +610,9 @@ Evidence to collect: page URL, viewport width, the block's `.plain.html` rows, c
 | Bulk import (md2jcr) drops the block's own properties | Content converted by the import tooling gets the template defaults (H2, 4 years) and no Heading, Financial Years or More label; key-value rows even become Report items. The same holds for Table List and Media Contacts (any key-value block with items) | Author the block in Universal Editor, or set the Heading after import | Converter limitation, not recorded |
 | The download attribute applies only to same-origin files | Files on another host open in the browser | — | Not recorded |
 | No file size or type shown | Visitors don't see the size | Put it in the Title | Not recorded |
+| DAM folder per tab doesn't follow the folder by itself | PDFs added to or removed from the folder later aren't reflected until Load PDFs is chosen again (removed ones stay until deleted) | Load PDFs after changing the folder | Not recorded (a live listing needs KB-D-115's alternatives) |
+| Load PDFs reads only the folder itself | PDFs in subfolders aren't added | One folder per year | Not recorded |
+| Load PDFs not yet verified on AEM author | Built on the standard QueryBuilder and Sling POST servlet, tested with a stand-in | — | Check on the feature preview in Universal Editor (REPORT-LIST-QA-16 to 19) |
 | No screenshots in this README yet | — | — | Capture on the feature preview |
 
 ## Related Documentation
@@ -580,3 +640,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | Behaviour of the tcs.com Compliance Reports: the download icon is the Download link ("Download {title}"), the title is text; below desktop More's menu lists every year (the selected one ticked) | tcs.com Corporate Sustainability (Investor Relations) page | 22 December 2026 |
 | — | Styling re-checked against the Figma desktop, tablet and mobile frames: icon only (no label), More styled as a tab at all widths, tabs wrap 3 + 2 on phones, title 16 / 24px with 0.6px tracking | Figma node 5578:25428 | 22 December 2026 |
 | — | Report Item fields (Report Title, Financial Year, Report PDF) mandatory | User request | 22 December 2026 |
+| — | Report Source (Individual PDFs, the default; DAM folder per tab): Folder Tab items (Financial Year, DAM Folder) whose Load PDFs adds the folder's PDFs as Report Items in Universal Editor (KB-D-115, Proposed) | User request | 22 December 2026 |

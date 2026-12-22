@@ -198,7 +198,8 @@
   {
     "id": "report-list",
     "components": [
-      "report-list-item"
+      "report-list-item",
+      "report-list-folder"
     ]
   },
   {

@@ -362,7 +362,7 @@
       "category": "listing",
       "status": "Active",
       "purpose": "Downloadable reports (compliance, governance, filings) grouped into financial year tabs, older years under More",
-      "variations": "Heading Type H2-H4, Financial Years list (tab order), Years shown as tabs (1-10), More label",
+      "variations": "Report Source (Individual PDFs, DAM folder per tab with Load PDFs), Heading Type H2-H4, Financial Years list (tab order), Years shown as tabs (1-10), More label",
       "children": [
         "report-list-item (Report Item)"
       ],

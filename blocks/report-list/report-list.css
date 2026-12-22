@@ -270,6 +270,58 @@
   color: var(--color-text-secondary);
 }
 
+/* editor only: the Folder Tabs (Report Source DAM folder per tab) with their Load PDFs */
+.report-list .report-list-folders {
+  display: grid;
+  gap: var(--space-200);
+  margin: 0 0 var(--space-600);
+  padding: 0;
+  list-style: none;
+}
+
+.report-list .report-list-folder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200) var(--space-400);
+  align-items: center;
+  margin: 0;
+  padding: var(--space-300) var(--space-400);
+  border: var(--border-width-100) dashed var(--color-border-default);
+  font-size: var(--body-font-size-s);
+}
+
+.report-list .report-list-folder-label {
+  flex: 1 1 16rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.report-list .report-list-folder-load {
+  padding: var(--space-200) var(--space-400);
+  border: var(--border-width-100) solid currentcolor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.report-list .report-list-folder-load:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.report-list .report-list-folder-load:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.report-list .report-list-folder-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .report-list .report-list-chevron {
     transition: transform 200ms ease;
