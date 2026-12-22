@@ -351,9 +351,9 @@ This block does not currently expose verified personalization behavior; every vi
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Up to 640px | Everything stacked; the year documents one below the other; one card a row | No images | Four quarter tabs in a row |
-| 641px to 1023px | The Data Sheet beside the title (22rem); the year dropdown 22rem; the year documents side by side; two cards a row | No images | As above |
-| 1024px and wider | Three cards a row | No images | As above |
+| Up to 640px | Everything stacked at full width (Data Sheet below the title, the year dropdown, the year documents one below the other); the quarter heading centred; one card a row | No images | Four quarter tabs in a row |
+| 641px to 1023px | Stacked at full width as on mobile; the quarter heading at the start; two cards a row in a grid of at most 37.5rem (the cards don't stretch) | No images | As above |
+| 1024px and wider | The Data Sheet beside the title (22rem); the year dropdown 22rem; the year documents side by side; three cards a row across the width | No images | As above |
 
 In a full-width section the block keeps its content in the page gutter (`--page-gutter`); the Additional tab's Padding classes replace it.
 
@@ -460,3 +460,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
 | — | New block: year dropdown, Q1 - Q4 tabs and document cards from authored DAM references | Investor Relations requirement (tcs.com financial statements) | 22 December 2026 |
+| — | Tablet and mobile as in the design: stacked at full width below 1024px, two narrower cards a row on tablet, the quarter heading centred on mobile | Design (tablet and mobile references) | 22 December 2026 |

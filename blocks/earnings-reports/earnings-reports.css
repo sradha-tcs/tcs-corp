@@ -1,8 +1,8 @@
 /*
  * Earnings Reports (tcs.com Investor Relations "Financials"): the eyebrow and title with the TCS
  * Data Sheet, the year dropdown, the year's Annual Report and Subsidiary Financials, the Q1 - Q4
- * tabs, the quarter's months and its cards of document links. Mobile first; tablet from 641px,
- * desktop from 1024px (the site's device breakpoints).
+ * tabs, the quarter's months and its cards of document links. Mobile first (stacked, the
+ * quarter heading centred); tablet from 641px (stacked, two cards a row); desktop from 1024px.
  */
 .earnings-reports {
   --earnings-reports-line: var(--border-width-100) solid var(--color-border-secondary);
@@ -163,8 +163,10 @@
   gap: var(--space-800);
 }
 
+/* the quarter's months: centred on mobile (design), at the start from 641px */
 .earnings-reports .earnings-reports-quarter-title {
   margin: 0;
+  text-align: center;
   font-size: var(--heading-font-size-l);
   font-weight: var(--font-weight-semibold);
   line-height: var(--heading-line-height-l);
@@ -251,8 +253,22 @@
   }
 }
 
-/* tablet: the Data Sheet beside the title, the year documents side by side, two cards a row */
+/* tablet (design): everything stacked at full width as on mobile, the quarter heading at the
+   start, two cards a row in a narrower grid (the cards don't stretch to the full width) */
 @media (width > 640px) {
+  .earnings-reports .earnings-reports-quarter-title {
+    text-align: start;
+  }
+
+  .earnings-reports .earnings-reports-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 37.5rem;
+  }
+}
+
+/* desktop: the Data Sheet beside the title, the year dropdown 22rem, the year documents side
+   by side, three cards a row across the width */
+@media (width >= 1024px) {
   .earnings-reports .earnings-reports-header {
     flex-direction: row;
     align-items: flex-start;
@@ -274,13 +290,7 @@
   }
 
   .earnings-reports .earnings-reports-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* desktop: three cards a row */
-@media (width >= 1024px) {
-  .earnings-reports .earnings-reports-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
   }
 }
