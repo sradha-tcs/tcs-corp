@@ -16,6 +16,16 @@
     --teaser-body-gap: var(--space-600);
     --teaser-aligned-content-width: 37.5rem;
 
+    /* responsive Padding and Margin steps, mobile values (see Responsive Padding and Margin) */
+    --teaser-space-600: var(--spacing-small);
+    --teaser-space-800: var(--space-400);
+    --teaser-space-1000: var(--spacing-medium);
+    --teaser-space-1200: var(--space-600);
+    --teaser-space-1600: var(--space-800);
+    --teaser-space-2000: var(--page-inline-padding);
+    --teaser-space-2400: var(--space-1000);
+    --teaser-space-3000: var(--page-block-padding);
+
     display: grid;
     gap: var(--teaser-gap);
     align-items: center;
@@ -31,6 +41,19 @@
     padding-inline: max(0rem, calc(var(--page-gutter) - var(--section-padding-inline, 0rem)));
   }
 
+  /*
+   * Image ratio Landscape (1280 × 875), the design's content section ("Cardiovascular care
+   * pathway"): above and below D2 --spacing-medium (24 / 40 / 40px) and, at the sides, the global
+   * inline padding of full-width content (--page-inline-padding, D2 --padding-lr: 16 / 24 / 80px)
+   * instead of the page gutter, so the
+   * image is 1280 × 875.1 at 1440px (720 × 492.24 at 768px); the title and text line up with it.
+   * Low specificity: the Padding fields still win; Background image and Card keep their own
+   */
+  :where(main > .section > div) > .teaser.ratio-1280-875:not(.background, .card) {
+    padding-block: var(--spacing-medium);
+    padding-inline: max(0rem, calc(var(--page-inline-padding) - var(--section-padding-inline, 0rem)));
+  }
+
   /* BG Color: only the background colour (the space around the content: the Padding fields) */
   .teaser.bg-grey {
     background-color: var(--color-bg-secondary);
@@ -43,13 +66,11 @@
   }
 
   /*
-   * Theme Dark (classes_theme, KB-D-103) only switches the text colours below: the background is
-   * BG Color's (teaser.js drops Theme Dark with BG Color Grey).
-   * the dark layouts: light text (design --color-inverse-secondary for the secondary text), the
+   * The dark layouts: light text (design --color-inverse-secondary for the secondary text), the
    * light brand (design --palette-blue-light) for eyebrow, stats, links and the focus ring (the
    * brand text colour is too dark on dark, 2.3:1), as the dark sections' theme contract
    */
-  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) {
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) {
     --teaser-divider: var(--color-border-neutral-secondary);
     --teaser-title-color: var(--color-text-on-neutral);
     --teaser-text-color: var(--color-text-inverse-secondary);
@@ -211,9 +232,14 @@
     object-fit: cover;
   }
 
-  /* above or below the text: a wide image */
-  .teaser:is(.image-top, .image-bottom) .teaser-media :is(img, .teaser-animation) {
+  /* above, below or in the middle of the text: a wide image */
+  .teaser:is(.image-top, .image-bottom, .image-middle) .teaser-media :is(img, .teaser-animation) {
     aspect-ratio: 16 / 9;
+  }
+
+  /* Landscape (1280 × 875): the design's wide image (1280 × 875.1, 720 × 492.24, 370 × 252.96) */
+  .teaser.ratio-1280-875 .teaser-media :is(img, .teaser-animation) {
+    aspect-ratio: 1280 / 875.1;
   }
 
   .teaser.ratio-8-9 .teaser-media :is(img, .teaser-animation) {
@@ -343,23 +369,21 @@
 
   /*
    * Title Type: the heading level sets the title's size, line height, tracking and weight from
-   * the site's heading styles (styles.css tokens), desktop / tablet / mobile: H1 48 / 36 / 32px,
-   * H2 40 / 36 / 28px, H3 28 / 28 / 24px (medium), H4 24 / 22 / 20px, H5 20 / 20 / 18px
-   * (semibold); H6 (no longer offered) as H5. The tablet size of H1 is the Teaser's own (the
-   * token gives 40px there). The rule below is H3's
+   * the site's heading styles (styles.css tokens: size, line height, tracking and weight of the
+   * level, at every breakpoint, KB-D-119); H6 (no longer offered) as H5. The rule below is H3's
    */
   .teaser .teaser-title {
     --teaser-title-size: var(--heading-font-size-l);
     --teaser-title-line-height: var(--heading-line-height-l);
     --teaser-title-tracking: var(--heading-letter-spacing-l);
-    --teaser-title-weight: var(--font-weight-medium);
+    --teaser-title-weight: var(--heading-3-weight);
 
     flex: 1 1 auto;
     margin: 0;
     color: var(--teaser-title-color);
     font-size: var(--teaser-title-size);
 
-    /* the level's weight (design: Headings 1, 2, 4 regular, 3 medium, 5 semibold) */
+    /* the level's weight (styles.css --heading-N-weight) */
     font-weight: var(--teaser-title-weight);
     line-height: var(--teaser-title-line-height);
     letter-spacing: calc(var(--teaser-title-tracking) * var(--teaser-title-size));
@@ -389,62 +413,92 @@
     color: var(--slate-100);
   }
 
-  /* H1: Heading 1, 48px from 1024px, 32px on mobile */
+  /* H1: Heading 1 */
   .teaser h1.teaser-title {
     --teaser-title-size: var(--heading-font-size-xxl);
     --teaser-title-line-height: var(--heading-line-height-xxl);
     --teaser-title-tracking: var(--heading-letter-spacing-xxl);
-    --teaser-title-weight: var(--font-weight-regular);
+    --teaser-title-weight: var(--heading-1-weight);
   }
 
-  /* H2 (the default Title Type): Heading 2, 40px from 1024px, 28px on mobile */
+  /* H2 (the default Title Type): Heading 2 */
   .teaser h2.teaser-title {
     --teaser-title-size: var(--heading-font-size-xl);
     --teaser-title-line-height: var(--heading-line-height-xl);
     --teaser-title-tracking: var(--heading-letter-spacing-xl);
-    --teaser-title-weight: var(--font-weight-regular);
+    --teaser-title-weight: var(--heading-2-weight);
   }
 
-  /* H4: Heading 4, 24px from 1024px, 22px tablet, 20px mobile */
+  /* H4: Heading 4 */
   .teaser h4.teaser-title {
     --teaser-title-size: var(--heading-font-size-m);
     --teaser-title-line-height: var(--heading-line-height-m);
     --teaser-title-tracking: var(--heading-letter-spacing-m);
-    --teaser-title-weight: var(--font-weight-regular);
+    --teaser-title-weight: var(--heading-4-weight);
   }
 
-  /* H5 (and H6, authored before): Heading 5, 20px, 18px on mobile */
+  /* H5 (and H6, authored before): Heading 5 */
   .teaser h5.teaser-title,
   .teaser h6.teaser-title {
     --teaser-title-size: var(--heading-font-size-s);
     --teaser-title-line-height: var(--heading-line-height-s);
     --teaser-title-tracking: var(--heading-letter-spacing-s);
-    --teaser-title-weight: var(--font-weight-semibold);
-  }
-
-  /* tablet (641 to 1023px): the Teaser's H1 36px (the token gives 40px); H2 follows the token, 36px */
-  @media (640px < width < 1024px) {
-    .teaser h1.teaser-title {
-      --teaser-title-size: 2.25rem; /* 36px */
-    }
+    --teaser-title-weight: var(--heading-5-weight);
   }
 
   .teaser .teaser-view-all {
     flex: none;
   }
 
-  .teaser :is(.teaser-description, .teaser-short-description) {
+  .teaser .teaser-description {
     color: var(--teaser-text-color);
     font-size: var(--body-font-size-m);
     line-height: var(--body-line-height);
   }
 
-  .teaser :is(.teaser-description, .teaser-short-description)>* {
+  .teaser .teaser-description>* {
     margin: 0;
   }
 
-  .teaser :is(.teaser-description, .teaser-short-description)>*+* {
+  .teaser .teaser-description>*+* {
     margin-top: var(--space-600);
+  }
+
+  /*
+   * Short Description: styled as a Text Block (blocks/text-block), so authors can write headings
+   * (H2 to H6) and paragraphs: the site's paragraph, heading, list and link styles (styles.css),
+   * without the first and last margins. Description size and colour don't apply to it; the
+   * Teaser keeps only its text colour (light on the dark layouts) and its text alignment
+   */
+  .teaser .teaser-short-description {
+    color: var(--teaser-title-color);
+  }
+
+  .teaser .teaser-short-description > :first-child {
+    margin-top: 0;
+  }
+
+  .teaser .teaser-short-description > :last-child {
+    margin-bottom: 0;
+  }
+
+  /*
+   * Image position Middle: title, Description, the image, then the links and the Short
+   * Description, stacked on every screen (Figma "Cardiovascular care pathway" with "Text Section
+   * - Single Left Column 70%"), on the D2 spacing tokens: 12px below the title (--spacing-xsmall),
+   * --spacing-medium (24 / 40 / 40px) between the body's parts, around the image, the Short
+   * Description at most 1008px wide
+   */
+  .teaser.image-middle {
+    --teaser-body-gap: var(--spacing-medium);
+  }
+
+  .teaser.image-middle .teaser-content {
+    gap: var(--spacing-xsmall);
+  }
+
+  .teaser.image-middle .teaser-short-description {
+    max-width: min(100%, 63rem);
   }
 
   /* stats: the title above a large brand value (Figma "Text Section - 2 Columns" with stats) */
@@ -590,7 +644,7 @@
     align-items: start;
   }
 
-  .teaser.no-image:is(.bg-dark, .bg-dark-green, .bg-navy, .theme-dark) {
+  .teaser.no-image:is(.bg-dark, .bg-dark-green, .bg-navy) {
     --teaser-text-color: var(--color-text-inverse-secondary);
   }
 
@@ -599,8 +653,7 @@
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card,
-    .theme-dark) a.button.tertiary:not(:hover, :focus-visible) {
+    .card) a.button.tertiary:not(:hover, :focus-visible) {
     color: var(--color-text-on-neutral);
   }
 
@@ -608,33 +661,32 @@
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card,
-    .theme-dark) a.button.tertiary:is(:hover, :focus-visible),
+    .card) a.button.tertiary:is(:hover, :focus-visible),
   .teaser:where(.bg-dark,
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card,
-    .theme-dark) .teaser-link-list-item:is(:hover, :focus-visible) {
+    .card) .teaser-link-list-item:is(:hover, :focus-visible) {
     color: var(--brand-300);
   }
 
+  /*
+   * Secondary on the dark layouts (BG Color Dark, Dark green, Navy, Background image, Card): the
+   * global dark theme of styles/styles.css (dark sections): dark grey fill #1e1e1e,
+   * #767676 outline, white text; hover and focus #303030. An authored CTA background keeps its own
+   */
   .teaser:where(.bg-dark,
     .bg-dark-green,
     .bg-navy,
     .background,
-    .card,
-    .theme-dark) a.button.secondary:not(.button-bg-white,
+    .card) a.button.secondary:not(.button-bg-white,
     .button-bg-blue,
-    .button-bg-translucent,
-    :hover,
-    :focus-visible) {
-    border-color: var(--color-border-on-brand);
-    background-color: var(--overlay-button);
+    .button-bg-translucent) {
+    border-color: var(--color-border-neutral-secondary);
+    background-color: var(--grey-900);
     color: var(--color-text-on-neutral);
   }
 
-  /* the design's outline button over dark backgrounds and media: white on hover and focus */
   .teaser:where(.bg-dark,
     .bg-dark-green,
     .bg-navy,
@@ -642,9 +694,9 @@
     .card) a.button.secondary:not(.button-bg-white,
     .button-bg-blue,
     .button-bg-translucent):is(:hover, :focus-visible) {
-    border-color: var(--white-1000);
-    background-color: var(--white-1000);
-    color: var(--black-1000);
+    border-color: var(--color-border-neutral-secondary);
+    background-color: var(--slate-900);
+    color: var(--color-text-on-neutral);
   }
 
   /* Authored white CTA background */
@@ -654,7 +706,7 @@
     color: var(--slate-900);
   }
 
-  .teaser:where(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links .button.button-bg-white:is(:hover, :focus-visible),
+  .teaser:where(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) .teaser-links .button.button-bg-white:is(:hover, :focus-visible),
   main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .teaser:not(.bg-grey) .teaser-links .button.button-bg-white:is(:hover, :focus-visible) {
     border-color: var(--color-border-on-neutral);
     background-color: transparent;
@@ -738,11 +790,7 @@
     background-color: currentcolor;
   }
 
-  .teaser.no-image .teaser-title {
-    font-weight: var(--font-weight-regular);
-  }
-
-  .teaser.no-image :is(.teaser-description, .teaser-short-description) {
+  .teaser.no-image .teaser-description {
     color: var(--teaser-text-color);
     font-size: var(--body-font-size-l);
     line-height: var(--body-line-height);
@@ -752,12 +800,10 @@
     border-radius: 0;
   }
 
-
   /* an image in the text column (e.g. a chart) shows whole, without corners */
-  .teaser.no-image:not(.ratio-8-9, .ratio-1-1) .teaser-media :is(img, .teaser-animation) {
+  .teaser.no-image:not(.ratio-8-9, .ratio-1-1, .ratio-1280-875) .teaser-media :is(img, .teaser-animation) {
     aspect-ratio: auto;
   }
-
 
   /* Background image and Card: the image behind the text, under an overlay */
   .teaser:is(.background, .card) {
@@ -947,7 +993,7 @@
     margin-inline: 0 auto;
   }
 
-  .teaser.text-justify :is(.teaser-description, .teaser-short-description) {
+  .teaser.text-justify .teaser-description {
     text-align: justify;
     text-align-last: start;
   }
@@ -1066,6 +1112,272 @@
     order: -1;
   }
 
+/*
+ * Responsive Padding and Margin (Additional tab, Teaser only, KB-D-116): the authored Space value
+ * is the desktop size; from Space 600 up it is smaller on tablet and mobile, on the D2 spacing
+ * tokens where they match (desktop / tablet / mobile): Space 600 24 / 16 / 16px (--spacing-small),
+ * 800 32 / 24 / 16px, 1000 40 / 40 / 24px (--spacing-medium), 1200 48 / 40 / 24px, 1600 64 / 48 /
+ * 32px, 2000 80 / 24 / 16px (--page-inline-padding, D2 --padding-lr), 2400 96 / 80 / 40px, 3000 120 / 80 / 40px
+ * (--page-block-padding). None and Space 100 to 500 stay fixed (styles.css). The selectors
+ * outrank the global block option classes (main .section :is(.block, ...).pl-*)
+ */
+
+main .section .teaser.block.pl-600 {
+  padding-left: var(--teaser-space-600);
+}
+
+main .section .teaser.block.pr-600 {
+  padding-right: var(--teaser-space-600);
+}
+
+main .section .teaser.block.pt-600 {
+  padding-top: var(--teaser-space-600);
+}
+
+main .section .teaser.block.pb-600 {
+  padding-bottom: var(--teaser-space-600);
+}
+
+main .section .teaser.block.ml-600 {
+  margin-left: var(--teaser-space-600);
+}
+
+main .section .teaser.block.mr-600 {
+  margin-right: var(--teaser-space-600);
+}
+
+main .section .teaser.block.mt-600 {
+  margin-top: var(--teaser-space-600);
+}
+
+main .section .teaser.block.mb-600 {
+  margin-bottom: var(--teaser-space-600);
+}
+
+main .section .teaser.block.pl-800 {
+  padding-left: var(--teaser-space-800);
+}
+
+main .section .teaser.block.pr-800 {
+  padding-right: var(--teaser-space-800);
+}
+
+main .section .teaser.block.pt-800 {
+  padding-top: var(--teaser-space-800);
+}
+
+main .section .teaser.block.pb-800 {
+  padding-bottom: var(--teaser-space-800);
+}
+
+main .section .teaser.block.ml-800 {
+  margin-left: var(--teaser-space-800);
+}
+
+main .section .teaser.block.mr-800 {
+  margin-right: var(--teaser-space-800);
+}
+
+main .section .teaser.block.mt-800 {
+  margin-top: var(--teaser-space-800);
+}
+
+main .section .teaser.block.mb-800 {
+  margin-bottom: var(--teaser-space-800);
+}
+
+main .section .teaser.block.pl-1000 {
+  padding-left: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.pr-1000 {
+  padding-right: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.pt-1000 {
+  padding-top: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.pb-1000 {
+  padding-bottom: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.ml-1000 {
+  margin-left: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.mr-1000 {
+  margin-right: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.mt-1000 {
+  margin-top: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.mb-1000 {
+  margin-bottom: var(--teaser-space-1000);
+}
+
+main .section .teaser.block.pl-1200 {
+  padding-left: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.pr-1200 {
+  padding-right: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.pt-1200 {
+  padding-top: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.pb-1200 {
+  padding-bottom: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.ml-1200 {
+  margin-left: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.mr-1200 {
+  margin-right: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.mt-1200 {
+  margin-top: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.mb-1200 {
+  margin-bottom: var(--teaser-space-1200);
+}
+
+main .section .teaser.block.pl-1600 {
+  padding-left: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.pr-1600 {
+  padding-right: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.pt-1600 {
+  padding-top: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.pb-1600 {
+  padding-bottom: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.ml-1600 {
+  margin-left: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.mr-1600 {
+  margin-right: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.mt-1600 {
+  margin-top: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.mb-1600 {
+  margin-bottom: var(--teaser-space-1600);
+}
+
+main .section .teaser.block.pl-2000 {
+  padding-left: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.pr-2000 {
+  padding-right: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.pt-2000 {
+  padding-top: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.pb-2000 {
+  padding-bottom: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.ml-2000 {
+  margin-left: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.mr-2000 {
+  margin-right: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.mt-2000 {
+  margin-top: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.mb-2000 {
+  margin-bottom: var(--teaser-space-2000);
+}
+
+main .section .teaser.block.pl-2400 {
+  padding-left: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.pr-2400 {
+  padding-right: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.pt-2400 {
+  padding-top: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.pb-2400 {
+  padding-bottom: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.ml-2400 {
+  margin-left: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.mr-2400 {
+  margin-right: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.mt-2400 {
+  margin-top: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.mb-2400 {
+  margin-bottom: var(--teaser-space-2400);
+}
+
+main .section .teaser.block.pl-3000 {
+  padding-left: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.pr-3000 {
+  padding-right: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.pt-3000 {
+  padding-top: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.pb-3000 {
+  padding-bottom: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.ml-3000 {
+  margin-left: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.mr-3000 {
+  margin-right: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.mt-3000 {
+  margin-top: var(--teaser-space-3000);
+}
+
+main .section .teaser.block.mb-3000 {
+  margin-bottom: var(--teaser-space-3000);
+}
+
 /* mobile: a fixed-width Teaser's text takes the full width */
 @media (width <= 640px) {
   .teaser.teaser-fixed-width .teaser-content {
@@ -1082,9 +1394,13 @@
   .teaser {
     --teaser-gap: var(--space-1000);
     --teaser-body-gap: var(--space-800);
+    --teaser-space-800: var(--space-600);
+    --teaser-space-1200: var(--space-1000);
+    --teaser-space-1600: var(--space-1200);
+    --teaser-space-2400: var(--space-2000);
   }
 
-  .teaser.teaser-has-media:not(.image-top, .image-bottom) {
+  .teaser.teaser-has-media:not(.image-top, .image-bottom, .image-middle) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1113,6 +1429,18 @@
   .teaser {
     --teaser-gap: var(--space-2000);
     --teaser-body-gap: var(--space-1000);
+    --teaser-space-800: var(--space-800);
+    --teaser-space-1200: var(--space-1200);
+    --teaser-space-1600: var(--space-1600);
+    --teaser-space-2400: var(--space-2400);
+  }
+
+  /*
+   * Landscape (1280 × 875) in a full-width section above 1728px: the content keeps filling a
+   * centred 1728px page (--page-max-width) with the 80px sides, as the page gutter does
+   */
+  :where(main > .section:not(.fixed-width) > div) > .teaser.ratio-1280-875:not(.background, .card) {
+    padding-inline: max(var(--page-inline-padding), calc((100vw - var(--page-max-width)) / 2 + var(--page-inline-padding)));
   }
 
   .teaser.spacing-header {
@@ -1190,11 +1518,11 @@
    * Description Color (descriptionColor): Black or White whatever the layout and BG Color; last
    * in the file, so it wins over the layouts' own description colours
    */
-  .teaser.description-black :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-black .teaser-description {
     color: var(--black-1000);
   }
 
-  .teaser.description-white :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-white .teaser-description {
     color: var(--white-1000);
   }
 
@@ -1204,55 +1532,55 @@
    * headings do; last in the file, so the chosen option wins over every layout's own; Layout
    * default keeps it. 2.25rem and 2rem (no longer offered, KB-D-103) take Heading 2, 0.875rem Body
    */
-  .teaser.description-4rem :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-4rem .teaser-description {
     font-size: var(--display-font-size-2);
     line-height: var(--display-line-height);
     letter-spacing: calc(var(--display-letter-spacing-2) * var(--display-font-size-2));
   }
 
-  .teaser.description-3rem :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-3rem .teaser-description {
     font-size: var(--heading-font-size-xxl);
     line-height: var(--heading-line-height-xxl);
     letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
   }
 
-  .teaser:is(.description-2-5rem, .description-2-25rem, .description-2rem) :is(.teaser-description, .teaser-short-description) {
+  .teaser:is(.description-2-5rem, .description-2-25rem, .description-2rem) .teaser-description {
     font-size: var(--heading-font-size-xl);
     line-height: var(--heading-line-height-xl);
     letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
   }
 
-  .teaser.description-1-75rem :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-1-75rem .teaser-description {
     font-size: var(--heading-font-size-l);
     line-height: var(--heading-line-height-l);
     letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
   }
 
-  .teaser.description-1-25rem :is(.teaser-description, .teaser-short-description) {
+  .teaser.description-1-25rem .teaser-description {
     font-size: var(--heading-font-size-s);
     line-height: var(--heading-line-height-s);
     letter-spacing: calc(var(--heading-letter-spacing-s) * var(--heading-font-size-s));
   }
 
-  .teaser.text-normal :is(.teaser-description, .teaser-short-description) {
+  .teaser.text-normal .teaser-description {
     font-size: var(--heading-font-size-xs);
     line-height: var(--heading-line-height-xs);
     letter-spacing: calc(var(--heading-letter-spacing-xs) * var(--heading-font-size-xs));
   }
 
-  .teaser.text-large :is(.teaser-description, .teaser-short-description) {
+  .teaser.text-large .teaser-description {
     font-size: var(--body-font-size-l);
     line-height: var(--body-line-height);
   }
 
-  .teaser:is(.text-regular, .description-0-875rem) :is(.teaser-description, .teaser-short-description) {
+  .teaser:is(.text-regular, .description-0-875rem) .teaser-description {
     font-size: var(--body-font-size-m);
     line-height: var(--body-line-height);
     letter-spacing: calc(var(--body-letter-spacing) * var(--body-font-size-m));
   }
 
   /* a description authored as headings (h1 to h6 in its rich text) takes the chosen size too */
-  .teaser:is(.text-normal, .text-regular, .text-large, .description-0-875rem, .description-4rem, .description-3rem, .description-2-5rem, .description-2-25rem, .description-2rem, .description-1-75rem, .description-1-25rem) :is(.teaser-description, .teaser-short-description) :is(h1, h2, h3, h4, h5, h6) {
+  .teaser:is(.text-normal, .text-regular, .text-large, .description-0-875rem, .description-4rem, .description-3rem, .description-2-5rem, .description-2-25rem, .description-2rem, .description-1-75rem, .description-1-25rem) .teaser-description :is(h1, h2, h3, h4, h5, h6) {
     font-size: inherit;
     line-height: inherit;
     letter-spacing: inherit;
@@ -1327,22 +1655,22 @@
    * its own border: #F3F3F3 on white is 1.1:1, so a Secondary button (no fill) would lose its
    * edge (WCAG 1.4.11). Hover and focus keep the button's.
    */
-  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible),
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible),
   main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .teaser:not(.bg-grey) .teaser-links a.button.teaser-cta-border-light-gray:not(:hover, :focus-visible) {
     border-color: var(--color-border-on-neutral);
   }
 
   /*
    * Outline (pill) CTAs on the Teaser's dark layouts (BG Color Dark / Dark green / Navy, Background
-   * image, Card, Theme Dark): white border and text, white with dark text on hover and focus, as
+   * image, Card): white border and text, white with dark text on hover and focus, as
    * the outline in the dark sections (styles/styles.css)
    */
-  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.outline {
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) .teaser-links a.button.outline {
     border-color: var(--white-1000);
     color: var(--white-1000);
   }
 
-  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card, .theme-dark) .teaser-links a.button.outline:is(:hover, :focus-visible) {
+  .teaser:is(.bg-dark, .bg-dark-green, .bg-navy, .background, .card) .teaser-links a.button.outline:is(:hover, :focus-visible) {
     border-color: var(--white-1000);
     background-color: var(--white-1000);
     color: var(--black-1000);

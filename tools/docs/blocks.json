@@ -13,6 +13,17 @@
         "accordion-item (Accordion Item)"
       ]
     },
+    "audio-clip": {
+      "name": "Audio Clip",
+      "type": "Container",
+      "category": "media",
+      "status": "Active",
+      "purpose": "A title, a description, a black audio player (play, skip, mute, seekable waveform, time, download) and tabs such as Transcript",
+      "variations": "Skip seconds 10 / 15 / 20 / 30; Download and Share shown or hidden; Audio Clip Tabs; Additional tab options",
+      "children": [
+        "audio-clip-tab (Audio Clip Tab)"
+      ]
+    },
     "anchor-list": {
       "name": "Anchor List",
       "type": "Container",
