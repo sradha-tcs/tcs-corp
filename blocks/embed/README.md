@@ -437,7 +437,7 @@ A = Vimeo player frame
 - **Rendering:** `div.embed-placeholder` (picture + `button.embed-placeholder-play`); Play replaces it
   with the embed (with autoplay for YouTube / Vimeo) and focuses the iframe (or the X link). The
   Play button is the design's video card play button (KB-D-087): a 3.5rem (56px) circle up to
-  640px, 4.5rem (72px) from 641px, white icon on a translucent dark overlay, the full overlay and a
+  640px, 4.5rem (72px) from 600px, white icon on a translucent dark overlay, the full overlay and a
   1.06 scale on hover and focus (no scale with reduced motion).
 - **Accessibility:** native `button`, named from the alt text; focus moves into the player.
 - **Data layer:** `cmp:click` with `interaction` `play`.
@@ -544,17 +544,17 @@ or Journey Optimizer integration in the repository; every visitor sees the autho
 
 ## Responsive Behavior
 
-`embed.css` has one media query, for the Play button size (641px). Placed directly in a full-width
+`embed.css` has one media query, for the Play button size (600px). Placed directly in a full-width
 section, the Embed keeps the page gutter at the sides (`--page-gutter`: 0.875rem (14px), 4rem (64px)
-from 641px, at least 6.25rem (100px) from 1024px); in a fixed-width section, a column or a tab the
+from 600px, at least 6.25rem (100px) from 1200px); in a fixed-width section, a column or a tab the
 section's own gutter applies (KB-D-087; before, `.embed-container` padded the whole section, its
-default content included, by 1.5rem / 2.5rem below 1024px).
+default content included, by 1.5rem / 2.5rem below 1200px).
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
 | All viewports | Up to 56.25rem wide, centred, inside the page gutter in a full-width section; 16:9 frames and placeholder with `--radius-image` corners; X posts at the widget's size, centred | Placeholder image covers the 16:9 area (`object-fit: cover`) | Play centred on the image; same behaviour everywhere |
-| Up to 640px | Gutter 0.875rem (14px) | As above | Play button 3.5rem (56px) |
-| 641px and wider | Gutter 4rem (64px), at least 6.25rem (100px) from 1024px | As above | Play button 4.5rem (72px) |
+| below 600px | Gutter 0.875rem (14px) | As above | Play button 3.5rem (56px) |
+| 600px and wider | Gutter 4rem (64px), at least 6.25rem (100px) from 1200px | As above | Play button 4.5rem (72px) |
 
 ## For Developers
 
@@ -574,7 +574,7 @@ blocks/embed/
 | [`decorators/icon-button-decorator.js`](../../decorators/icon-button-decorator.js) | `createIconButton` | `embed.js`: { createIconButton } |
 | [`decorators/media-decorator.js`](../../decorators/media-decorator.js) | `createFrame`, `createYoutubeFrame`, `createVimeoFrame`, `createVideoElement`, `createBackgroundVideo` (a muted, looping background video loaded near the viewport in idle time, paused off screen and for reduced motion, i | `embed.js`: { createFrame, createVimeoFrame, createYoutubeFrame, } |
 | [`utils/media.js`](../../utils/media.js) | `isYoutube`, `isVimeo`, `isAnimation`, `isVideoFile` (a video file URL: .mp4, .webm, .ogv, .mov, .m4v), `youtubeEmbedUrl`, `vimeoEmbedUrl`, `videoType`, `deliveryAsset` (reads a Dynamic Media with OpenAPI delivery URL of | `embed.js`: { isVimeo, isYoutube } |
-| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop), `sectionProgress` (a section's progress through the viewport: -1 entering from the bottom, 0 centred, 1 leaving th | `embed.js`: { onVisible } |
+| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile below 600px / tablet 600-1199px / desktop from 1200px, the D2 width ranges of the block stylesheets, KB-D-125), `sectionProgress` (a se | `embed.js`: { onVisible } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `embed.js`: { getPlaceholders } |
 
 <!-- END GENERATED: files -->
@@ -763,6 +763,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ---- | ------ | ---- |
+| — | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px) | User request (feature/d2design) | 22 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.18 | Additional tab content animation (Animation Type, Motion Speed, Animation Trigger) | docs/handover revision history | 18 October 2026 |
 | Handover 2.27 | Block audit: Play named after the placeholder alt text (D-D-8), bare URLs rendered (D-D-9), privacy-enhanced players (D-D-10) | docs/handover revision history; docs/audit/BLOCK-ECOSYSTEM-AUDIT.md | 19 October 2026 |

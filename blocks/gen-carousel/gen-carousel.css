@@ -53,7 +53,7 @@
 
 /*
  * Header above the slides (Title, Heading type, Description, CTA): the title and description on
- * the left, the CTA on the right, on the title's first line; stacked below 900px
+ * the left, the CTA on the right, on the title's first line; stacked below 1200px
  */
 .gen-carousel .gen-carousel-intro {
   display: flex;
@@ -91,7 +91,7 @@
   flex: 0 0 auto;
 }
 
-@media (width >= 900px) {
+@media (width >= 1200px) {
   .gen-carousel .gen-carousel-intro {
     flex-direction: row;
     align-items: baseline;
@@ -218,7 +218,7 @@
  * slide and controls are one block with no white gap
  */
 .gen-carousel.arrows-counter {
-  /* the bar's height: the 44px arrow buttons and the bar's padding (larger from 641px) */
+  /* the bar's height: the 44px arrow buttons and the bar's padding (larger from 600px) */
   --gen-carousel-counter-bar: calc(2.75rem + 2 * var(--space-300));
 
   /* the counter and arrows: white over a dark slide (Teaser Background, Card, Dark, a Hero) */
@@ -429,7 +429,7 @@
   height: var(--space-600);
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   .gen-carousel .gen-carousel-arrows {
     padding: 0 var(--space-600);
   }
@@ -465,9 +465,9 @@
  * Universal Editor or when hidden). The runway is the stage plus one step per slide; the stage
  * (slides and controls) is pinned below the header while the page scrolls through the steps.
  * The steps are invisible scroll markers: the one crossing the middle of the viewport is the
- * current slide. Below 1024px it is the standard carousel above.
+ * current slide. Below 1200px it is the standard carousel above.
  */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .gen-carousel.sticky-scroll.gen-carousel-scroll-driven {
     --gen-carousel-top: var(--nav-height, 0rem);
     --gen-carousel-stage-height: calc(100vh - var(--gen-carousel-top));

@@ -5,7 +5,7 @@
  * Variation 3 (products): description | number and large title | diagonal arrow.
  * Variation 4 (segments, prototypes Figma "List Item - Industry"): wide title | narrow grey
  * description | arrow, stacked on mobile; the linked row is highlighted on hover and focus.
- * Mobile first; tablet from 641px, desktop from 1024px (Heading position Beside from 1024px). Spacing follows the design's collection
+ * Mobile first; tablet from 600px, desktop from 1200px (Heading position Beside from 1200px). Spacing follows the design's collection
  * section: the block padding (--page-block-padding), the header-to-content gap, the item gap and,
  * in a full-width section, the page gutter (a Background colour still fills the section's width).
  */
@@ -465,7 +465,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 
 /*
  * Heading position Beside (Figma What we do "Models & Data"): the eyebrow, a statement-style
- * heading and the call to action in a column next to the list from 1024px, above it before;
+ * heading and the call to action in a column next to the list from 1200px, above it before;
  * dividers 24px below the rows, none below the last
  */
 .table-list.header-beside {
@@ -602,7 +602,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 }
 
 /* tablet: the parts side by side */
-@media (width > 640px) {
+@media (width >= 600px) {
   .table-list .table-list-item,
   .table-list.solutions .table-list-item,
   .table-list.products .table-list-item {
@@ -677,7 +677,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 
 }
 
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   /* Heading position Beside: two equal columns, 24px apart (Figma 628 + 24 + 628px) */
   .table-list.header-beside:has(> .table-list-header) {
     display: grid;
@@ -693,7 +693,7 @@ html.adobe-ue-edit .table-list .table-list-item.table-list-item-hidden {
 }
 
 /* desktop: heading sizes follow their semantic level */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .table-list .table-list-item {
     column-gap: var(--space-600);
     align-items: center;

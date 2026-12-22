@@ -221,7 +221,7 @@
           "value": "desktop",
           "options": [
             {
-              "name": "Tablet (641px)",
+              "name": "Tablet (600px)",
               "value": "tablet"
             },
             {
@@ -229,7 +229,7 @@
               "value": "desktop"
             },
             {
-              "name": "Desktop (1024px)",
+              "name": "Desktop (1200px)",
               "value": "large"
             }
           ],

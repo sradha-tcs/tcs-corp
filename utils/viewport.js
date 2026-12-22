@@ -50,10 +50,11 @@ export function watchVisibility(el, callback, options = {}) {
 }
 
 /**
- * The current breakpoint (the project's: mobile <= 640px, tablet 641-1023px, desktop >= 1024px).
+ * The current breakpoint, the D2 width ranges (KB-D-125): mobile below 600px, tablet 600-1199px,
+ * desktop from 1200px, as the block stylesheets. The header keeps its own (utils/header-space.js).
  * @returns {'desktop'|'tablet'|'mobile'}
  */
 export function currentBreakpoint() {
-  if (window.matchMedia('(min-width: 1024px)').matches) return 'desktop';
-  return window.matchMedia('(min-width: 641px)').matches ? 'tablet' : 'mobile';
+  if (window.matchMedia('(min-width: 1200px)').matches) return 'desktop';
+  return window.matchMedia('(min-width: 600px)').matches ? 'tablet' : 'mobile';
 }

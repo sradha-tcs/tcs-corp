@@ -2,8 +2,8 @@
  * Separator: one rule (.separator-rule, a native <hr>) in .separator-line, styled by the block
  * classes of separator.js (variant-*, theme-*, line-*, thickness-*, color-*, opacity-*, width-*,
  * max-*, align-*, spacing and {desktop,tablet,mobile}-* overrides, hide-*). All layout and
- * responsive behaviour is CSS: mobile <= 640px, tablet 641-1023px, desktop >= 1024px (the
- * project's breakpoints). Colours, widths, spacing and thicknesses are site tokens. In full-width
+ * responsive behaviour is CSS: mobile < 600px, tablet 600-1199px, desktop >= 1200px (the
+ * D2 breakpoints). Colours, widths, spacing and thicknesses are site tokens. In full-width
  * sections (no section gutter) the line takes the page gutter, as the design's rules between text
  * content; Full bleed runs edge to edge.
  */
@@ -230,7 +230,7 @@
 }
 
 /* mobile only (Figma 402 frames) */
-@media (width <= 640px) {
+@media (width < 600px) {
   .separator.hide-mobile {
     display: none;
   }
@@ -358,7 +358,7 @@
 }
 
 /* tablet only (Figma 1024 frames) */
-@media (640px < width < 1024px) {
+@media (600px <= width < 1200px) {
   .separator.hide-tablet {
     display: none;
   }
@@ -486,7 +486,7 @@
 }
 
 /* desktop (Figma 1440 frames) */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .separator.hide-desktop {
     display: none;
   }

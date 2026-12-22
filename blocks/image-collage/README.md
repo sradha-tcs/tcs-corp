@@ -259,7 +259,7 @@ Title weight (Regular, Semibold), Description size and Background color (Dark, N
 
 The title takes the heading style of its Title Type at every width, the same as the Teaser (`styles/styles.css` tokens `--heading-font-size-*`, `--heading-line-height-*`, `--heading-letter-spacing-*` and the h1 to h5 weights; 7 December 2026). An authored Title weight (Regular, Semibold) still wins over the heading's weight:
 
-| Title Type | Desktop (1024px+) | Tablet (641-1023px) | Mobile (up to 640px) | Weight |
+| Title Type | Desktop (1024px+) | Tablet (600–1199px) | Mobile (below 600px) | Weight |
 | --- | --- | --- | --- | --- |
 | H1 | 48px | 36px | 32px | 400 |
 | H2 (default) | 40px | 36px | 28px | 400 |
@@ -318,7 +318,7 @@ The timing of each image follows the design's image inventory (`image-collage.cs
 
 **The parallax (the prototype's).** `image-collage.js` writes the block's progress through the viewport as `--parallax-progress` on the block (`sectionProgress`, `utils/viewport.js`: -1 when it enters from the bottom, 0 when its centre and the viewport's align, 1 when it leaves through the top, 4 decimals); `image-collage.css` moves each image by `progress × --image-collage-parallax-range (4rem) × (1 − 2 × depth)`. The script listens to scroll and resize only while the block is on screen (`watchVisibility`), reads the block's box once per animation frame (never while decorating) and writes only a changed value; it doesn't run for reduced motion and stops while paused. It works in every browser. The effects use the individual transform properties so they add up: the float `transform`, the parallax `translate`, the depth look `scale`. Unknown values are ignored (still).
 
-**Positions.** From 1024px every Image animation (Disabled, Enable, Zig-zag + parallax, Parallax) places the 9 photos at the design's "Background / independent photos" frame (1440 × 1024): left / right / top / bottom in % of the block, so the photos follow the block's width (at 1440px: photo 1 438 × 527px), photo 9 at its fixed size (197.82px wide, 233.97px from the right), each image filling its box (`object-fit: cover`), with the slot's Figma opacity (1, 0.7, 0.6, 1, 0.4, 0.5, 1, 1, 1) and 24px corners; the modes differ only in their movement. Below 1024px the other modes keep the slot positions of their 64rem composition, and Zig-zag animation + parallax movement places the 9 images at its own positions, in % of the whole block (the image layer covers the block), the float, the parallax and the depth look moving and scaling them from there:
+**Positions.** From 1200px every Image animation (Disabled, Enable, Zig-zag + parallax, Parallax) places the 9 photos at the design's "Background / independent photos" frame (1440 × 1024): left / right / top / bottom in % of the block, so the photos follow the block's width (at 1440px: photo 1 438 × 527px), photo 9 at its fixed size (197.82px wide, 233.97px from the right), each image filling its box (`object-fit: cover`), with the slot's Figma opacity (1, 0.7, 0.6, 1, 0.4, 0.5, 1, 1, 1) and 24px corners; the modes differ only in their movement. Below 1200px the other modes keep the slot positions of their 64rem composition, and Zig-zag animation + parallax movement places the 9 images at its own positions, in % of the whole block (the image layer covers the block), the float, the parallax and the depth look moving and scaling them from there:
 
 | Slot | Left | Top | Width | Height |
 | --- | --- | --- | --- | --- |
@@ -332,7 +332,7 @@ The timing of each image follows the design's image inventory (`image-collage.cs
 | 8 | 52% | 76% | 22% | 24% |
 | 9 | 77% | 68% | 18% | 28% |
 
-On phones (640px and below) the images take the design's mobile positions instead, clear of the text above and below it:
+On phones (below 600px) the images take the design's mobile positions instead, clear of the text above and below it:
 
 | Slot | Left | Top | Width | Height |
 | --- | --- | --- | --- | --- |
@@ -346,9 +346,9 @@ On phones (640px and below) the images take the design's mobile positions instea
 | 8 | 62% | 80% | 34% | 18% |
 | 9 | 92% | 60% | 20% | 14% |
 
-Width and height are shares of the block, so an image's shape follows the block's. Measured against the text's element boxes (wider than the text lines): at 1440px no image reaches the text, at 641px to 1023px images 6, 7 and 9 reach behind its edges, at 390px only image 9, at 640px images 6, 7 and 9 (the text stays above them, layer 2).
+Width and height are shares of the block, so an image's shape follows the block's. Measured against the text's element boxes (wider than the text lines): at 1440px no image reaches the text, at 600px to 1199px images 6, 7 and 9 reach behind its edges, at 390px only image 9, at 640px images 6, 7 and 9 (the text stays above them, layer 2).
 
-**Depth look (Zig-zag animation + parallax movement, below 1024px only; from 1024px the photos have the design's look in every mode, 7 December 2026).** No blur (removed on 7 December 2026: the photos are sharp at every width). Each image's parallax depth d (the table above) also sets how near it looks, as the design's career photos: opacity `0.35 + 0.55·d` (0.405 for 0.10 to 0.845 for 0.90, instead of the slot's Figma opacity), size `scale: 0.9 + 0.1·d` (91% to 99%) and stacking (depth × 10, rounded: near images in front).
+**Depth look (Zig-zag animation + parallax movement, below 1200px only; from 1200px the photos have the design's look in every mode, 7 December 2026).** No blur (removed on 7 December 2026: the photos are sharp at every width). Each image's parallax depth d (the table above) also sets how near it looks, as the design's career photos: opacity `0.35 + 0.55·d` (0.405 for 0.10 to 0.845 for 0.90, instead of the slot's Figma opacity), size `scale: 0.9 + 0.1·d` (91% to 99%) and stacking (depth × 10, rounded: near images in front).
 
 ### Background image
 
@@ -405,7 +405,7 @@ Expected result: a dark block with the H2 and the description centred, the two C
 - CTAs show the same state on hover and on keyboard focus (`:is(:hover, :focus-visible)`), with the site focus outline (`--color-border-brand`). Primary and Secondary are the site's buttons on its dark backgrounds (`styles/styles.css` theme contract): Primary the brand fill (`--color-bg-brand`, white text 5.4:1), on hover navy (`--color-bg-brand-hover`, on the Navy background with its blue border kept); Secondary the dark grey fill (`--grey-900`) with a grey outline (`--color-border-neutral-secondary`) and white text (16.4:1), on hover `--slate-900` (12.6:1). The authored Backgrounds keep their colours: White light grey on hover, Blue a navy fill with its blue border, Translucent brighter (25% white). The colours fade with the site's button transition.
 - Image animation Enable and Zig-zag + parallax float the images on their own for ever, so the block has a pause / play button (WCAG 2.2.2; `createAnimationToggle` of `decorators/animation-decorator.js`, the site's secondary icon button, 2.75rem, labels `pauseAnimation` / `playAnimation`) after the CTAs in the tab order, in the bottom right corner on the block's colour; it stops the float and the parallax where they are (the parallax catches up with the scroll when they play again). Parallax alone moves only while the visitor scrolls (no button).
 - A Background image lies under a dark overlay with light description text: calculated over a white image, the worst case, the title is 8.5:1 and the description 7.0:1 or more (WCAG 1.4.3). It is decorative without alt text (`aria-hidden`, `alt=""`) and announced with it.
-- The depth look (Zig-zag + parallax, below 1024px) dims only the decorative collage images, never the text; nothing is blurred.
+- The depth look (Zig-zag + parallax, below 1200px) dims only the decorative collage images, never the text; nothing is blurred.
 - The Texture image is decorative (`aria-hidden`, `alt=""`) and at 6% opacity doesn't lower the text contrast noticeably. The eyebrow is a paragraph above the heading (not a heading itself), in the description's colour (7.4:1 on Dark, 6.9:1 on Navy).
 - The text and the buttons are above every image layer at every width (checked at 390, 800 and 1440px).
 - Nothing moves and the button isn't shown with `prefers-reduced-motion: reduce` (the motion is defined for `no-preference` only) or in Universal Editor edit mode.
@@ -421,12 +421,12 @@ None. No Target, AJO or consent integration exists.
 
 ## Responsive Behavior
 
-The block's breakpoints are the site's (KB-D-097, KB-D-088): mobile up to 640px, tablet 641px to 1023px, desktop from 1024px (`image-collage.css`: `width <= 640px`, `641px <= width < 1024px`, `width >= 1024px`). The rest of the page, the header included (1200px), keeps the site's breakpoints.
+The block's breakpoints are the site's (KB-D-097, KB-D-088): mobile below 600px, tablet 600px to 1199px, desktop from 1200px (`image-collage.css`: `width < 600px`, `600px <= width < 1200px`, `width >= 1200px`). The rest of the page, the header included (1200px), keeps the site's breakpoints.
 
 - **Text spacing (every width):** the content is centred in the block, its boxes as high as their text: 20px (`--space-500`) between the title and the description, 16px (`--space-400`) between the description and the CTAs.
-- **Mobile (640px and below):** the block is 50rem high; the images keep their positions in a fixed 64rem wide composition, centred and cropped at the sides; title 2rem; CTAs 3rem high with 0.875rem (14px) text.
-- **Tablet (641px to 1023px):** the block is 46.875rem high (50rem with Navy); the content column is 37.5rem wide; title 2.5rem; CTAs 3rem high with 0.875rem (14px) text; the photos at the tablet sizes.
-- **Desktop (1024px and above):** the block is 64rem high; the photos at the design's frame in % of the block in every Image animation (see Image animation › Positions; photos 3 and 7 end before the text column at every desktop width); the title in the heading style of its Title Type (at every width, see Style options); CTAs 3rem high with 0.875rem (14px) text.
+- **Mobile (below 600px):** the block is 50rem high; the images keep their positions in a fixed 64rem wide composition, centred and cropped at the sides; title 2rem; CTAs 3rem high with 0.875rem (14px) text.
+- **Tablet (600px to 1199px):** the block is 46.875rem high (50rem with Navy); the content column is 37.5rem wide; title 2.5rem; CTAs 3rem high with 0.875rem (14px) text; the photos at the tablet sizes.
+- **Desktop (1200px and above):** the block is 64rem high; the photos at the design's frame in % of the block in every Image animation (see Image animation › Positions; photos 3 and 7 end before the text column at every desktop width); the title in the heading style of its Title Type (at every width, see Style options); CTAs 3rem high with 0.875rem (14px) text.
 
 ## For Developers
 
@@ -457,7 +457,7 @@ blocks/image-collage/
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `image-collage.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `image-collage.js`: { isOn, isOnByDefault, normalizeKey, optionOf as option, readProperties, textOf, } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `image-collage.js`: { prefersReducedMotion } |
-| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop), `sectionProgress` (a section's progress through the viewport: -1 entering from the bottom, 0 centred, 1 leaving th | `image-collage.js`: { sectionProgress, watchVisibility } |
+| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile below 600px / tablet 600-1199px / desktop from 1200px, the D2 width ranges of the block stylesheets, KB-D-125), `sectionProgress` (a se | `image-collage.js`: { sectionProgress, watchVisibility } |
 
 <!-- END GENERATED: files -->
 
@@ -558,12 +558,12 @@ Authored content only. No external HTML is injected, no personal data is read or
 
 - In Zig-zag animation + parallax movement some images reach behind the edges of the text on tablets and narrow phones (images 6, 7 and 9; the text stays above them, but where they meet its legibility depends on the images: the Background image overlay doesn't cover the collage images).
 - The overlay applies only with a Background image (the photos of blocks without one aren't darkened, as before). Its strength is fixed (70% to 85% of the block colour): a very busy image can still make the collage images behind the text compete with it.
-- The depth look applies only to Zig-zag animation + parallax movement below 1024px; its values come from the slot depths, not from authored fields.
+- The depth look applies only to Zig-zag animation + parallax movement below 1200px; its values come from the slot depths, not from authored fields.
 - At most nine images; the slot positions are fixed by the design.
 - The images are decorative only (`aria-hidden`); their alt text isn't announced.
 - The Teaser's Layout Image collage offers the same design (KB-D-063, Proposed).
-- The block's colours, spacing, button padding / border / radius and line heights use the global tokens (`--color-*`, `--slate-*`, `--space-*`, `--border-width-100`, `--radius-full`, `--radius-xl`, `--body-line-height`); constant tokens only, none that the dark Section theme changes, so the block keeps its own dark look in any section. Still block-specific: the description grey `#9e9fa3` (no global token), the title and description font sizes (the global type tokens switch at 900px, the block at 641 / 1024px), the 3rem CTA height (the global button is 3.125rem; the 14px CTA text is the global `--button-font-size`), the title line height 1.2, the rectangle CTA corner and the breakpoints (KB-D-097).
-- The block's breakpoints (640 / 1024px, KB-D-097, Proposed) differ from the site's (600 / 900 / 1200px): from 1024px to 1199px the block is in its desktop layout while the header and other blocks are in their tablet layout. The desktop photo sizes are those of the 1440px frame: from 1024px to about 1175px slots 3 and 7 are moved further left than in Figma (more of them is cropped at the block's edge) so they don't reach behind the text.
+- The block's colours, spacing, button padding / border / radius and line heights use the global tokens (`--color-*`, `--slate-*`, `--space-*`, `--border-width-100`, `--radius-full`, `--radius-xl`, `--body-line-height`); constant tokens only, none that the dark Section theme changes, so the block keeps its own dark look in any section. Still block-specific: the description grey `#9e9fa3` (no global token), the title and description font sizes (the global type tokens switch at 900px, the block at 600 / 1200px), the 3rem CTA height (the global button is 3.125rem; the 14px CTA text is the global `--button-font-size`), the title line height 1.2, the rectangle CTA corner and the breakpoints (KB-D-097).
+- The block's breakpoints are the D2 width ranges (KB-D-125, Proposed: mobile below 600px, tablet 600-1199px, desktop from 1200px; they were 640 / 1024px, KB-D-097); the header still switches at 1024px (KB-D-077), so from 1024px to 1199px the header is in its desktop layout and the block in its tablet layout. The desktop photo sizes are those of the 1440px frame, placed in % of the block so they follow its width.
 - The pause / play button stops the parallax too (it stays where it was and catches up with the scroll when the images play again). The parallax range (4rem) isn't given by the prototype: it was chosen with the user.
 - Since the Image animation option, Image Collages without a value (all those authored before) are still: authors choose Enable animation to keep the float they had.
 
@@ -586,6 +586,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px); titles take the global heading weights (`--heading-1-weight` … `--heading-5-weight`, 600; H1, H2 and H4 were regular, H3 medium); the tablet H1 36px rule removed (H1 follows D2 Heading 1: 32 / 40 / 48px); Description size Medium (`title-16`) on the D2 Body 2 size and tracking (the line height stays 1.4) | User request (feature/d2design) | 22 December 2026 |
 | — | Description size options named Default, Medium and Body Large (before Default (14px), 16px and Body Large (18px)); the sizes stay in the field's help text | User request (feature/image-collage) | 8 December 2026 |
 | — | Title Type options labelled H1 to H5 only (the sizes are in the README's title table, not in the dialog) | User request (feature/image-collage) | 8 December 2026 |
 | — | Title Type H2 on tablet 36px (before 32px): H2 follows the global Heading 2 token at every width (40 / 36 / 28px), as the Teaser | User request (feature/image-collage) | 8 December 2026 |

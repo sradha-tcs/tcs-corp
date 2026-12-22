@@ -46,7 +46,7 @@ main > .section > div:has(> .testimonial.bg-navy) {
   margin: 0;
   color: var(--color-text-default);
   font-size: var(--heading-font-size-xl);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--heading-2-weight);
   line-height: var(--heading-line-height-xl);
   letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
@@ -77,7 +77,7 @@ main > .section > div:has(> .testimonial.bg-navy) {
   color: var(--color-text-brand);
 }
 
-/* the quote (design: Heading 4 on mobile, Heading 2 from 641px, medium, max 900px) */
+/* the quote (design: Heading 4 on mobile, Heading 2 from 600px, medium, max 900px) */
 .testimonial .testimonial-description {
   max-width: 56.25rem;
   margin: 0;
@@ -200,7 +200,7 @@ main > .section > div:has(> .testimonial.bg-navy) {
   margin: 0;
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   .testimonial .testimonial-description {
     font-size: var(--heading-font-size-xl);
     line-height: var(--heading-line-height-xl);
@@ -224,7 +224,7 @@ main > .section > div:has(> .testimonial.bg-navy) {
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .testimonial > :is(.testimonial-title, .testimonial-stats) {
     max-width: 68rem;
   }

@@ -73,7 +73,7 @@
   transform: scale(1.06);
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   .embed .embed-placeholder button.embed-placeholder-play {
     --icon-button-size: 4.5rem;
   }

@@ -633,7 +633,7 @@ Large is taller than the screen: use Size Small.
   after Play the player is built with autoplay (sound on unless Muted) and focus moves into it once
   it has loaded. Without a poster (and no pop-up) the player itself loads when the block comes into
   view, with its controls, and isn't autoplayed. The Play button is the design's video card play
-  button (KB-D-087): a 3.5rem (56px) circle up to 640px, 4.5rem (72px) from 641px, white icon on a
+  button (KB-D-087): a 3.5rem (56px) circle below 600px, 4.5rem (72px) from 600px, white icon on a
   translucent dark overlay (`--overlay-image-strong` at 72%), the full overlay and a 1.06 scale on
   hover and focus (no scale with reduced motion).
 - **Responsive:** the media area scales with the content width at every viewport; the Size caps it.
@@ -910,14 +910,14 @@ or Journey Optimizer integration in the repository; every visitor sees the autho
 
 ## Responsive Behavior
 
-`video.css` has one media query, for the Play button size (641px); otherwise the block is fluid at
+`video.css` has one media query, for the Play button size (600px); otherwise the block is fluid at
 every viewport, capped by its Size, edge to edge in a full-width section.
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| All viewports | Width up to the Size's `max-width` (Full width: none), aligned by Alignment; the media area keeps the Aspect Ratio | Poster and file cover the area (`object-fit: cover`) | Same controls everywhere; the pop-up is `min(90vw, 75rem, 80vh × ratio)` wide; caption and transcript text in `--body-font-size-s` (0.875rem (14px)) with the body small line height (1.4, 1.6 from 641px) |
-| Up to 640px | As above | As above | Play button 3.5rem (56px) |
-| 641px and wider | As above | As above | Play button 4.5rem (72px) |
+| All viewports | Width up to the Size's `max-width` (Full width: none), aligned by Alignment; the media area keeps the Aspect Ratio | Poster and file cover the area (`object-fit: cover`) | Same controls everywhere; the pop-up is `min(90vw, 75rem, 80vh × ratio)` wide; caption and transcript text in `--body-font-size-s` (0.875rem (14px)) with the body small line height (1.4, 1.6 from 600px) |
+| below 600px | As above | As above | Play button 3.5rem (56px) |
+| 600px and wider | As above | As above | Play button 4.5rem (72px) |
 
 ## For Developers
 
@@ -945,7 +945,7 @@ blocks/video/
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `video.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `video.js`: { isOn, normalizeKey, optionOf, readProperties, textOf, } |
 | [`utils/site.js`](../../utils/site.js) | `LOCALES`, `DEFAULT_LOCALE`, `getLocale`, `indexRoot`, `REVIEW_ROOTS` and `REVIEW_SHEETS` (the three review roots, KB-D-068: /language-master/en for testing, /language-masters/en the language master, /design-block-master | `video.js`: { getLocale } |
-| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop), `sectionProgress` (a section's progress through the viewport: -1 entering from the bottom, 0 centred, 1 leaving th | `video.js`: { onVisible, watchVisibility } |
+| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile below 600px / tablet 600-1199px / desktop from 1200px, the D2 width ranges of the block stylesheets, KB-D-125), `sectionProgress` (a se | `video.js`: { onVisible, watchVisibility } |
 | [`blocks/modal/modal.js`](../../blocks/modal/modal.js) | — | `video.js`: (dynamic import) |
 
 <!-- END GENERATED: files -->
@@ -1169,6 +1169,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px) | User request (feature/d2design) | 22 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 1.4 | The Video poster read from its grouped cell (findings F-43 to F-48) | docs/handover revision history | 14 October 2026 |
 | Handover 2.8 | Dialog reduced to three tabs: Video / Playback / Additional (fields and stored values unchanged) | docs/handover revision history | 17 October 2026 |

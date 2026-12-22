@@ -3,7 +3,7 @@
  * List and Cards blocks (imported by their block CSS; markup from
  * decorators/card-list-decorator.js). A header (title, description, CTA), then cards (image,
  * panel, report, statistic, feature) or rows of links, in a grid or a horizontal scroller
- * chosen per breakpoint: mobile (<= 640px), tablet (641-1023px), desktop (>= 1024px), with the
+ * chosen per breakpoint: mobile (< 600px), tablet (600-1199px), desktop (>= 1200px), with the
  * classes {breakpoint}-grid / -scroll, -controls, -indicator and the custom properties
  * --list-{columns,gap,visible,card-width}-{breakpoint} set by the decorator.
  * Type, spacing, colours and radii are the design system's tokens (KB-D-086 / KB-D-087: the
@@ -521,12 +521,12 @@
 }
 
 /*
- * panel and report cards (design theme-card and insight-card--report): the title H3 (24 / 28px)
- * medium, -0.02em; the description body 14px / 1.4; long words wrap in narrow cards
+ * panel and report cards (design theme-card and insight-card--report): the title D2 Heading 3
+ * (24 / 28 / 32px, 600, -2%); the description body 14px / 1.4; long words wrap in narrow cards
  */
 .card-list :is(.list-card-panel, .list-card-report) .list-card-title {
   font-size: var(--heading-font-size-l);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--heading-3-weight);
   line-height: var(--heading-line-height-l);
   letter-spacing: calc(var(--heading-letter-spacing-l) * var(--heading-font-size-l));
   overflow-wrap: break-word;
@@ -621,7 +621,7 @@
  * (20px / 32px) on desktop in rows of one to three cards; four or more per row keep 1rem
  * ("Collection Section")
  */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .card-list:is(.desktop-columns-1, .desktop-columns-2, .desktop-columns-3) .list-card-stat .list-card-description {
     --list-stat-text-size: 1.25rem;
 
@@ -630,11 +630,11 @@
 }
 
 /*
- * the same rows of one to three statistic cards below 1024px (Figma tablet "Content Section",
+ * the same rows of one to three statistic cards below 1200px (Figma tablet "Content Section",
  * 1024 frame; its mobile frame is unfinished, so mobile follows tablet): 1.5rem padding (and the
  * 1.5rem gaps), the description 1.125rem / 1.611 (18px / 29px); the title keeps its Title size
  */
-@media (width < 1024px) {
+@media (width < 1200px) {
   .card-list:is(.desktop-columns-1, .desktop-columns-2, .desktop-columns-3) .list-card-stat {
     --list-card-padding: var(--space-600);
   }
@@ -649,7 +649,7 @@
 /*
  * the feature card (design featured-insight, editorial): the image behind tags, title,
  * description, author and call to action, under a dark fade, the text light; 555px high on
- * mobile, 650px from 641px (design), 1.25rem / 2.5rem padding; without an image a dark card.
+ * mobile, 650px from 600px (design), 1.25rem / 2.5rem padding; without an image a dark card.
  * Only its call to action is a link (no card link, no title hover)
  */
 .card-list .list-feature {
@@ -698,9 +698,9 @@
   margin: 0;
   color: var(--color-text-on-neutral);
 
-  /* the global H2 type: 28 / 36 / 40px, line height 1.2, -0.025em, regular (KB-D-114) */
+  /* the global H2 type (D2 Heading 2): 28 / 32 / 40px, 600, -2.5% (KB-D-114) */
   font-size: var(--heading-font-size-xl);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--heading-2-weight);
   line-height: var(--heading-line-height-xl);
   letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
@@ -718,7 +718,7 @@
 /*
  * the call to action, the feature card's one link: at the bottom left (after the author, if
  * any), its own size (no overlay over the card) with its own focus ring; 5rem (80px) from the
- * left and bottom edges from 1024px (below)
+ * left and bottom edges from 1200px (below)
  */
 .card-list .list-feature .list-feature-action {
   align-self: flex-start;
@@ -881,7 +881,7 @@
 
 /*
  * panel cards without a background image: Explore (the call to action) in the global Body small
- * type (14px, line height 1.4 on mobile and 1.6 from 641px, regular, 0.14px), white (#ffffff) on
+ * type (14px, line height 1.4 on mobile and 1.6 from 600px, regular, 0.14px), white (#ffffff) on
  * the dark Card colours (default, Dark, Navy, Brand blue, Blue); the light colours keep their dark
  * text
  */
@@ -911,7 +911,7 @@
 
 /*
  * rows of links (design ListShowcase article row): eyebrow and tag, a large title, an arrow;
- * 1.25rem above and 1.5rem below on mobile, 1.5rem / 2rem from 641px
+ * 1.25rem above and 1.5rem below on mobile, 1.5rem / 2rem from 600px
  */
 .card-list .list-row {
   /* hover (design system News List): 320ms, the background tint --color-bg-secondary (#f5f5f5) */
@@ -972,7 +972,7 @@
  * the kicker (eyebrow | tag | date) and the title stacked at the top, 1rem apart, at most
  * 18.75rem (300px) wide, the arrow at the bottom right; 15rem (240px) high at least and
  * 1.25rem 0.625rem 1rem 0 inside on mobile, 18.5rem (296px) and 1.5rem 0.625rem 1.25rem 0 from
- * 641px; a 1px --color-border-default (#e6e6e6) line below at every width. The hover is the rows'
+ * 600px; a 1px --color-border-default (#e6e6e6) line below at every width. The hover is the rows'
  * (tint, slide, arrow, below), the arrow 36px / 48px as theirs.
  */
 .card-list.links-cards .list-row {
@@ -1020,7 +1020,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 /*
  * the row's action (design ListShowcase article arrow): a circle with the arrow, 36px on mobile
- * and 48px from 641px, at the right; circle and arrow are one mask, so they change colour
+ * and 48px from 600px, at the right; circle and arrow are one mask, so they change colour
  * together: #767676 (design border-strong), the text colour on hover or focus anywhere on the
  * row (light on the dark backgrounds of the theme contract), 200ms, when the arrow also turns
  * -45deg (320ms, the circle looks the same)
@@ -1215,7 +1215,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /* tablet (Figma 1024 frames) */
-@media (width > 640px) {
+@media (width >= 600px) {
   .card-list {
     --list-columns: var(--list-columns-tablet, 4);
     --list-gap: var(--list-gap-tablet, var(--collection-section-item-gap));
@@ -1240,7 +1240,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
     height: var(--space-1200);
   }
 
-  /* link cards from 641px (desktop and tablet): 18.5rem high, a 1.5rem title */
+  /* link cards from 600px (desktop and tablet): 18.5rem high, a 1.5rem title */
   .card-list.links-cards .list-row {
     --list-row-title-size: 1.5rem;
 
@@ -1345,18 +1345,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-/*
- * small desktop (1024-1151px): panel cards of a grid with four or more columns two per row, as
- * the design's theme grid (theme-grid: two columns up to 1151px), so their titles keep whole words
- */
-@media (1024px <= width < 1152px) {
-  .card-list.style-panel.desktop-grid:is(.desktop-columns-4, .desktop-columns-5, .desktop-columns-6) {
-    --list-columns: 2;
-  }
-}
-
 /* desktop (Figma 1440 frames) */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .card-list {
     --list-columns: var(--list-columns-desktop, 4);
     --list-gap: var(--list-gap-desktop, var(--collection-section-item-gap));
@@ -1471,7 +1461,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   container-type: inline-size;
 }
 
-@media (width <= 640px) {
+@media (width < 600px) {
   .card-list.mobile-carousel .list-nav {
     position: absolute;
     inset-inline: 0;
@@ -1534,7 +1524,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (640px < width < 1024px) {
+@media (600px <= width < 1200px) {
   .card-list.tablet-carousel .list-nav {
     position: absolute;
     inset-inline: 0;
@@ -1597,7 +1587,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .card-list.desktop-carousel .list-nav {
     position: absolute;
     inset-inline: 0;
@@ -1672,12 +1662,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * equal height. Image cards only: panel, report and statistic cards keep their own look.
  */
 .card-list.impact-cards {
-  /* the title in the global H4 type: size, line height, letter spacing and weight (20 / 22 /
-     24px, regular) */
+  /* the title in the global H4 type (D2 Heading 4): size, line height, letter spacing and weight
+     (20 / 24 / 28px, 600) */
   --list-card-title-size: var(--heading-font-size-m);
   --list-card-title-line: var(--heading-line-height-m);
   --list-card-title-tracking: var(--heading-letter-spacing-m);
-  --list-card-title-weight: var(--font-weight-regular);
+  --list-card-title-weight: var(--heading-4-weight);
 }
 
 .card-list.impact-cards .list-card-image {
@@ -1716,8 +1706,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 /*
  * Elevated cards (Style option elevated-cards, Figma "Cards / Perspective", e.g. ESG +): image
  * cards on a white card with a soft shadow, the image at the top, the text left-aligned with
- * 1.25rem (20px) padding on mobile and 1.5rem (24px) from 641px; the title in the global H4 type
- * (20 / 22 / 24px, regular), the description 0.5rem below it in the body type, the call to action
+ * 1.25rem (20px) padding on mobile and 1.5rem (24px) from 600px; the title in the global H4 type
+ * (D2 Heading 4: 20 / 24 / 28px, 600), the description 0.5rem below it in the body type, the call to action
  * 1rem below the text in brand blue without a hover change; cards of a row of equal height. Image
  * cards only; with Impact cards also chosen, Elevated cards wins (utils/card-list-config.js)
  */
@@ -1725,11 +1715,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   --list-card-title-size: var(--heading-font-size-m);
   --list-card-title-line: var(--heading-line-height-m);
   --list-card-title-tracking: var(--heading-letter-spacing-m);
-  --list-card-title-weight: var(--font-weight-regular);
+  --list-card-title-weight: var(--heading-4-weight);
   --list-elevated-padding: var(--space-500);
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   .card-list.elevated-cards {
     --list-elevated-padding: var(--space-600);
   }
@@ -1902,11 +1892,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * Lists with a feature card (Feature first, Figma "Insights & Opinions" 1440 frame): from 1024px
+ * Lists with a feature card (Feature first, Figma "Insights & Opinions" 1440 frame): from 1200px
  * the image cards under the feature keep the H5 title (20px, design article-card); other lists
  * take H4 (24px)
  */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .card-list.feature-first .list-card-image {
     --list-card-title-size: var(--heading-font-size-s);
     --list-card-title-line: var(--heading-line-height-s);
@@ -1920,7 +1910,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * image is 4:3 of the card's width, half of a Portrait (2:3) card, the default Panel height; the
  * space left goes between the text and the image. The card has no Card colour (as image cards)
  * and grows with long text (the Panel height is a minimum); without an image it is a text card.
- * Type and spacing from the Figma card, per the List and Cards breakpoints (641 / 1024px).
+ * Type and spacing from the Figma card, per the List and Cards breakpoints (600 / 1200px).
  */
 .card-list .list-card-half-image {
   --list-half-padding: var(--space-600);
@@ -1972,7 +1962,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   aspect-ratio: 4 / 3;
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   .card-list .list-card-half-image {
     --list-half-padding: var(--space-800);
     --list-card-title-size: 1.75rem;
@@ -1981,7 +1971,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .card-list .list-card-half-image {
     --list-card-title-size: 2rem;
   }
@@ -2186,7 +2176,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * the buttons keep their place, focus and `aria-disabled` look (the rules above, same
  * breakpoints).
  */
-@media (hover: hover) and (pointer: fine) and (width <= 640px) {
+@media (hover: hover) and (pointer: fine) and (width < 600px) {
   html:not(.adobe-ue-edit) .card-list.mobile-carousel .list-stage .list-controls {
     opacity: 0;
     transition: opacity var(--list-hover-duration) ease;
@@ -2197,7 +2187,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (640px < width < 1024px) {
+@media (hover: hover) and (pointer: fine) and (600px <= width < 1200px) {
   html:not(.adobe-ue-edit) .card-list.tablet-carousel .list-stage .list-controls {
     opacity: 0;
     transition: opacity var(--list-hover-duration) ease;
@@ -2208,7 +2198,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (width >= 1024px) {
+@media (hover: hover) and (pointer: fine) and (width >= 1200px) {
   html:not(.adobe-ue-edit) .card-list.desktop-carousel .list-stage .list-controls {
     opacity: 0;
     transition: opacity var(--list-hover-duration) ease;
@@ -2232,7 +2222,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * chevrons the shared card list code sets.
  */
 
-@media (width <= 640px) {
+@media (width < 600px) {
   .card-list.mobile-carousel .list-controls .button.icon-button {
     --icon-button-size: 4rem;
 
@@ -2265,7 +2255,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (640px < width < 1024px) {
+@media (600px <= width < 1200px) {
   .card-list.tablet-carousel .list-controls .button.icon-button {
     --icon-button-size: 4rem;
 
@@ -2298,7 +2288,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .card-list.desktop-carousel .list-controls .button.icon-button {
     --icon-button-size: 4rem;
 

@@ -93,7 +93,7 @@
 
 /*
  * the design's filter pill (Pill; the global .tag-filter in styles/styles.css): 2.75rem high on
- * mobile and 3.125rem from 641px, a #767676 outline on a translucent surface, body medium; hover
+ * mobile and 3.125rem from 600px, a #767676 outline on a translucent surface, body medium; hover
  * the grey surface; the selected tab the subtle brand tint with brand text and outline
  */
 .tabs.pills > .tabs-list > .tabs-tab {
@@ -205,7 +205,7 @@ html.adobe-ue-edit .tabs > .tabs-panel > div:has(> .tab) {
   text-align: center;
 }
 
-@media (width > 640px) {
+@media (width >= 600px) {
   .tabs.pills > .tabs-list > .tabs-tab {
     min-height: var(--button-height);
     padding: var(--space-300) var(--space-800);

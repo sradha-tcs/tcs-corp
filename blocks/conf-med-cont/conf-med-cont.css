@@ -104,17 +104,17 @@ main > .section.fixed-width.conf-med-cont-container {
   gap: var(--space-500);
 }
 
-/* the contact details (name, description, email, phone): Regular 16px / 26px, letter spacing
-   -0.5% */
+/* the contact details (name, description, email, phone): D2 Body 2, regular 16px / 160%, letter
+   spacing -0.5% */
 .conf-med-cont .contact-list-name,
 .conf-med-cont .contact-list-description,
 .conf-med-cont .contact-list-email,
 .conf-med-cont .contact-list-phone {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--body-2-size); /* D2 Body 2: 16px, 400, line 160%, tracking -0.5% */
   font-weight: var(--font-weight-regular);
-  line-height: 1.625rem;
-  letter-spacing: -0.005rem;
+  line-height: var(--body-line-height-2);
+  letter-spacing: calc(var(--body-letter-spacing-2) * var(--body-2-size));
 }
 
 .conf-med-cont .contact-list-name {

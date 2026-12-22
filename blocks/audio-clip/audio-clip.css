@@ -3,8 +3,8 @@
  * player and the tabs, 40px apart, with the design's sizes and spacing at each breakpoint (Figma
  * frames 1440, 768 and 402). Text in the site font (the design's Lato and Roboto parts too) and
  * the global text colours; the player's black (#000) and the tab underlines aren't global colours.
- * Mobile (up to 640px): the player in three rows (time and actions, waveform, Play and controls);
- * tablet (641px) and desktop (1024px): one row. Play / Pause has no hover state (the design's).
+ * Mobile (below 600px): the player in three rows (time and actions, waveform, Play and controls);
+ * tablet (600px) and desktop (1200px): one row. Play / Pause has no hover state (the design's).
  */
 .audio-clip {
   --audio-clip-black: #000;
@@ -366,7 +366,7 @@
  * width), the design's at the design's width (18.3px at 640px, 40px at 1240px) and smaller below
  * it, and the waveform shrinks, so Download and Share stay on the row (e.g. at 1280px screens)
  */
-@media (width > 640px) {
+@media (width >= 600px) {
   .audio-clip {
     --audio-clip-play-size: 3.2236rem; /* 51.6px */
     --audio-clip-play-icon: 1.0897rem; /* 17.4px */
@@ -433,7 +433,7 @@
 }
 
 /* desktop (Figma 1440: one row, 193px high, 40px apart) */
-@media (width >= 1024px) {
+@media (width >= 1200px) {
   .audio-clip {
     --audio-clip-play-size: 6.6875rem; /* 107px */
     --audio-clip-play-icon: 2.2606rem; /* 36.2px */

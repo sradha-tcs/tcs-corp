@@ -173,7 +173,7 @@ File name:
 columns-container-tablet.png
 
 Purpose:
-Side by side from Tablet (641px) at tablet width: columns side by side; with the default Large tablet (768px) they would be stacked.
+Side by side from Tablet (600px) at tablet width: columns side by side; with the default Large tablet (768px) they would be stacked.
 
 Annotations:
 A = Columns side by side at tablet width
@@ -203,7 +203,7 @@ Allowed in a column: Column Break, Text, Image, Button, Title, Hero, Teaser, Quo
 | Layout | Columns per row | Automatic (as many as there are Column Breaks, at most 4), 1, 2, 3, 4; more Column Breaks start a new row (6 at 3 per row: 2 rows of 3); the columns are of equal width | Automatic |
 | Layout | Gap | None, Small, Medium, Large | Medium |
 | Layout | Vertical alignment | Top, Middle, Bottom, Stretch (equal heights) | Top |
-| Layout | Side by side from | Tablet (641px), Large tablet (768px), Desktop (1024px); stacked below | Desktop |
+| Layout | Side by side from | Tablet (600px), Large tablet (768px), Desktop (1200px); stacked below | Desktop |
 | Additional | Anchor ID, Hide block, Animation Type, Motion Speed, Animation Trigger, Padding / Margin | As on blocks; Animation Type moves the columns in one after another | — |
 
 In Universal Editor edit mode each column is outlined and labelled with its name, so it can be selected; an empty column says what to add.
@@ -236,7 +236,7 @@ Stored on a new component (definition template): `style` = `"columns-container-s
 | Columns per row | `columnsPerRow` | select | No | `auto` | Automatic (`auto`), 1 (`1`), 2 (`2`), 3 (`3`), 4 (`4`) | How many columns sit side by side in a row, all of equal width; more Column Breaks start a new row (e.g. 6 Column Breaks at 3 per row: 2 rows of 3). Automatic: as many as there are Column Breaks, at most 4. Add a Column Break, then the components of the column after it. | 2 |
 | Gap | `columnsGap` | select | No | `medium` | None (`none`), Small (`small`), Medium (`medium`), Large (`large`), Extra Large (`xlarge`) | The space between the columns (and between them when stacked). | large |
 | Vertical alignment | `columnsAlign` | select | No | `top` | Top (`top`), Middle (`middle`), Bottom (`bottom`), Stretch (equal heights) (`stretch`) | How columns of different heights line up side by side. | middle |
-| Side by side from | `columnsFrom` | select | No | `desktop` | Tablet (641px) (`tablet`), Large tablet (768px) (`desktop`), Desktop (1024px) (`large`) | Below this width the columns are stacked, one under the other. | tablet |
+| Side by side from | `columnsFrom` | select | No | `desktop` | Tablet (600px) (`tablet`), Large tablet (768px) (`desktop`), Desktop (1200px) (`large`) | Below this width the columns are stacked, one under the other. | tablet |
 
 #### Additional tab — Columns Container
 
@@ -265,9 +265,9 @@ Notes on the fields:
 - **Width Type, Background Image, Image alt text, Anchor name**: the Section's fields with the same names, applied by `decorateSectionsWithOptions` as on any section (the Image alt text is delivered with the image, field collapse). A Background Image is behind the whole section; its alt text is read by screen readers unless empty (decorative).
 - **Columns per row** (`columnsPerRow`): class `per-row-1` to `per-row-4`; Automatic (`per-row-auto`) means as many columns as Column Breaks, at most 4. The block gets `columns-container-{1-4}`.
 - **Gap** (`columnsGap`): `gap-none` (0), `gap-small` (`--space-400`, 1rem), Medium (the default, `--space-800`, 2rem), `gap-large` (`--space-600`, 1.5rem), `gap-xlarge` (Extra Large, `--space-1600`, 4rem); the same gap separates stacked columns. Large is smaller than Medium in the code (set so in 0166da8; see Known Limitations).
-- **Page gutter** (KB-D-087): in a full-width section the block and its BG Color run edge to edge and the columns take `--page-gutter` at the sides (0.875rem / 4rem from 641px / from 1024px at least 6.25rem, more beside a page wider than 1728px), as the design's sections; the Additional tab's Padding left / right replaces it. In a fixed-width section the section's own gutter applies.
+- **Page gutter** (KB-D-087): in a full-width section the block and its BG Color run edge to edge and the columns take `--page-gutter` at the sides (D2 LR Padding: 1rem, 1.5rem from 600px, 5rem from 1200px, more beside a page wider than 1728px), as the design's sections; the Additional tab's Padding left / right replaces it. In a fixed-width section the section's own gutter applies.
 - **Vertical alignment** (`columnsAlign`): `align-middle`, `align-bottom`, `align-stretch`; Top is the default.
-- **Side by side from** (`columnsFrom`): `from-tablet` Tablet (641px), Large tablet (768px, the default), `from-large` Desktop (1024px).
+- **Side by side from** (`columnsFrom`): `from-tablet` Tablet (600px), Large tablet (768px, the default), `from-large` Desktop (1200px).
 - **Legacy mapping:** the former **Column widths** option (`columnsLayout`) was removed; values authored before are ignored and the columns are of equal width. Column Breaks authored when the item was named "Column" (rendered as class `column`) are read as Column Breaks.
 - **Additional tab:** see AGENTS.md "Additional tab". The container is a section, whose `classes_*` fields AEM doesn't deliver, so its fields are `container*` (`containerAnchor`, `containerHide`, `containerAnimation`, `containerAnimationSpeed`, `containerAnimationTrigger`, `containerPadding*`, `containerMargin*`), turned into classes of the synthetic block by `applySectionBlockOptions`. Hide block hides the whole section on the page. Animation Type animates the columns one after another (`decorators/motion-decorator.js`, target `.columns-container-column`, staggered).
 - **Data layer:** the block is a component `tcs-corp/components/columns-container`; the blocks in its columns are its children (see below).
@@ -337,7 +337,7 @@ File name:
 columns-container-authoring-step-3.png
 
 Purpose:
-The Layout tab with Columns per row 2, Gap Large, Vertical alignment Middle, Side by side from Tablet (641px).
+The Layout tab with Columns per row 2, Gap Large, Vertical alignment Middle, Side by side from Tablet (600px).
 
 Annotations:
 A = Columns per row
@@ -353,9 +353,9 @@ D = Side by side from
 | A | Columns per row | 2 | Two columns per row | `per-row-2`, `columns-container-2` |
 | B | Gap | Large | More space between the columns | `gap-large` (`--space-600`; Extra Large `gap-xlarge` is `--space-1600`) |
 | C | Vertical alignment | Middle | Centre columns of different heights | `align-middle` |
-| D | Side by side from | Tablet (641px) | Side by side on tablets too | `from-tablet` |
+| D | Side by side from | Tablet (600px) | Side by side on tablets too | `from-tablet` |
 
-Author action: choose the layout. Expected preview: the layout at the editor's canvas width. Published: stacked up to 640px, side by side from 641px. Common mistake: judging the breakpoint in a narrow editor canvas; resolution: preview at the target widths.
+Author action: choose the layout. Expected preview: the layout at the editor's canvas width. Published: stacked below 600px, side by side from 600px. Common mistake: judging the breakpoint in a narrow editor canvas; resolution: preview at the target widths.
 
 ### Authoring Step 4: Background colour and spacing
 
@@ -400,7 +400,7 @@ Top (default), Middle, Bottom, Stretch (equal heights): `align-items` of the gri
 
 ### Side by side from
 
-Tablet (641px), Large tablet (768px, default), Desktop (1024px). Below the chosen width the columns are stacked in their order.
+Tablet (600px), Large tablet (768px, default), Desktop (1200px). Below the chosen width the columns are stacked in their order.
 
 ```text
 [Screenshot Placeholder]
@@ -409,7 +409,7 @@ File name:
 columns-container-from-large-desktop.png
 
 Purpose:
-Side by side from Desktop (1024px) at 1024px: still stacked.
+Side by side from Desktop (1200px) at 1024px: still stacked.
 
 Annotations:
 A = Stacked columns at 1024px
@@ -441,13 +441,13 @@ Scenario: an "Our offices" band on a contact page: a dark green background, a he
 | Columns per row | 2 | Two columns |
 | Gap | Large | — |
 | Vertical alignment | Middle | — |
-| Side by side from | Tablet (641px) | — |
+| Side by side from | Tablet (600px) | — |
 | Padding (all sides) | 2.5rem (space-1000) | Space inside the colour |
 | Animation Type / Motion Speed | Fade up / Slow | Optional |
 | Column Break 1 / content | Contact details / Title "Our offices", Text with the address | — |
 | Column Break 2 / content | Grey Teaser / a Teaser with BG Color Grey and a Button | The Grey Teaser gets dark text back |
 
-Steps: Authoring Steps 1 to 4. Expected output: two columns on dark green, stacked up to 640px. Accessibility: headings in order; buttons and links readable on the dark background. Analytics: the container is a `columns-container` component, the Teaser its child; clicks are the Teaser's. Personalization fallback: none.
+Steps: Authoring Steps 1 to 4. Expected output: two columns on dark green, stacked below 600px. Accessibility: headings in order; buttons and links readable on the dark background. Analytics: the container is a `columns-container` component, the Teaser its child; clicks are the Teaser's. Personalization fallback: none.
 
 Pre-publish checklist: Style Columns Container kept; every column starts with a Column Break; padding set with a BG Color; images have alt text; checked at 390px, 768px and 1440px.
 
@@ -456,7 +456,7 @@ Pre-publish checklist: Style Columns Container kept; every column starts with a 
 - **Columns:** up to four per row (at most 4 in Automatic; 1–4 when chosen); more Column Breaks make more rows. No verified limit on the number of rows was identified.
 - **Column content:** start a column with a heading when it is a topic of its own; keep the columns' content of similar length if Vertical alignment Stretch isn't used.
 - **Column names:** short editor labels (not shown on the page).
-- **Background image:** an image from the DAM; alt text only if it carries meaning, else leave it empty (decorative). The section background is built as a responsive picture (2000px wide from 641px, 750px below).
+- **Background image:** an image from the DAM; alt text only if it carries meaning, else leave it empty (decorative). The section background is built as a responsive picture (2000px wide from 600px, 750px below).
 - **Images in columns:** follow their component; blocks fill their column's width.
 - **CTAs and links:** on Dark and Dark green, use the Button blocks; the theme inverts them.
 - **Tags and metadata:** not used.
@@ -497,10 +497,10 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 |---|---|---|---|
-| Up to 640px | One column: the columns stacked in order, separated by the gap | Images and blocks at the column (full) width | As the components |
-| 641px to 767px | Side by side with Side by side from Tablet; stacked otherwise | Fill their column | As the components |
-| 768px to 1023px | Side by side with Tablet or Desktop (default); stacked with Large desktop | Fill their column | As the components |
-| 1024px and wider | Side by side with every setting, `Columns per row` per row | Fill their column | As the components |
+| below 600px | One column: the columns stacked in order, separated by the gap | Images and blocks at the column (full) width | As the components |
+| 600px to 767px | Side by side with Side by side from Tablet; stacked otherwise | Fill their column | As the components |
+| 768px to 1199px | Side by side with Tablet or Desktop (default); stacked with Large desktop | Fill their column | As the components |
+| 1200px and wider | Side by side with every setting, `Columns per row` per row | Fill their column | As the components |
 
 ## For Developers
 
@@ -547,7 +547,7 @@ blocks/columns-container/
 
 ## Extending the Block
 
-1. **A Layout option:** add the field and options to `_columns-container.json`, run `npm run build:json` and `npm run lint`; read the data attribute in `buildColumnsSections` (add it to the selector that marks container sections) and add the class rule to `columns-container.css` with the `.block.columns-container` scope and the project breakpoints (641 / 768 / 1024px).
+1. **A Layout option:** add the field and options to `_columns-container.json`, run `npm run build:json` and `npm run lint`; read the data attribute in `buildColumnsSections` (add it to the selector that marks container sections) and add the class rule to `columns-container.css` with the `.block.columns-container` scope and the project breakpoints (600 / 768 / 1200px).
 2. **Additional tab fields:** sections don't get `classes_*` delivered: use `container*` names; `applySectionBlockOptions` turns their values into classes (`containerhide` → `hideblock`).
 3. **Delivery rules:** no field names ending in Text, Title, Type, Alt or MimeType for values to read; no sample values in definition templates; template values are stored on new containers (`columnsGap` medium, `columnsAlign` top, `columnsFrom` desktop, `columnsPerRow` auto).
 4. **Motion:** the columns are the motion targets (`CONTENT_TARGETS['columns-container']` in `decorators/motion-decorator.js`); keep `.columns-container-column` or update the decorator.
@@ -602,7 +602,7 @@ graph LR
 | COLUMNS-CONTAINER-QA-03 | Per row | 6 Column Breaks, 3 per row | 2 rows of 3 |
 | COLUMNS-CONTAINER-QA-04 | Gap | None, Small, Large | 0, `--space-400`, `--space-1600` |
 | COLUMNS-CONTAINER-QA-05 | Alignment | Middle, Bottom, Stretch with columns of different heights | Aligned as chosen side by side |
-| COLUMNS-CONTAINER-QA-06 | Breakpoints | Tablet / Desktop / Large at 700px, 1000px, 1300px | Side by side from 641 / 768 / 1024px |
+| COLUMNS-CONTAINER-QA-06 | Breakpoints | Tablet / Desktop / Large at 700px, 1000px, 1300px | Side by side from 600 / 768 / 1200px |
 | COLUMNS-CONTAINER-QA-07 | BG Color | Grey, Dark, Dark green | Colour only; light text and buttons on the dark ones |
 | COLUMNS-CONTAINER-QA-08 | Grey inside dark | Grey Teaser in a Dark green container | Dark text in the Teaser |
 | COLUMNS-CONTAINER-QA-09 | Content before the first Column Break | A Text first | A first column of its own |
@@ -624,7 +624,7 @@ graph LR
 | Content shown as a plain section | Not a Columns Container (Style removed and no Layout values) | Inspect the section for `columns-container-section` | Re-select Style Columns Container | Columns appear |
 | Everything in one column | No Column Breaks | Check the content tree | Add a Column Break per column | Columns appear |
 | An unexpected first column | Content before the first Column Break | Check the tree order | Move it after a Column Break | Expected columns |
-| Columns stacked on tablet | Side by side from Desktop (default) | Check the Layout tab; inspect for `from-*` | Choose Tablet (641px) | Side by side at 641px |
+| Columns stacked on tablet | Side by side from Desktop (default) | Check the Layout tab; inspect for `from-*` | Choose Tablet (600px) | Side by side at 600px |
 | No space inside the colour | BG Color adds no padding | Check the Additional tab | Set Padding | Space inside |
 | Padding / Hide / Animation without effect | Fields not delivered (content authored before the `container*` fields) | Inspect the section's `data-container*` attributes | Re-enter the values in the Additional tab | Classes on the block |
 | Column Break option change not visible in the editor | Applied when the section is rendered again (R-C-7) | Reload | Reload | Applied |
@@ -677,6 +677,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 |---|---|---|---|
+| — | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px); Side by side from options Tablet (600px), Large tablet (768px, unchanged), Desktop (1200px) | User request (feature/d2design) | 22 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.22 | Columns Container introduced: columns of default content and blocks, each started by a Column item; Layout and Additional tab | docs/handover revision history | 19 October 2026 |
 | Handover 2.23 | Columns per row (Automatic, 1–4); rows follow from the number of Column items | docs/handover revision history | 19 October 2026 |

@@ -4090,7 +4090,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on desktop (1024px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on desktop (1200px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -4217,7 +4217,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on tablet (641 to 1023px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on tablet (600 to 1199px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -4344,7 +4344,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on mobile (up to 640px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on mobile (below 600px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -6977,7 +6977,7 @@
         "value": "desktop",
         "options": [
           {
-            "name": "Tablet (641px)",
+            "name": "Tablet (600px)",
             "value": "tablet"
           },
           {
@@ -6985,7 +6985,7 @@
             "value": "desktop"
           },
           {
-            "name": "Desktop (1024px)",
+            "name": "Desktop (1200px)",
             "value": "large"
           }
         ],
@@ -21658,7 +21658,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on desktop (1024px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on desktop (1200px and wider), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -21785,7 +21785,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on tablet (641 to 1023px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on tablet (600 to 1199px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -21912,7 +21912,7 @@
             "value": "carousel"
           }
         ],
-        "description": "Grid, horizontal scroll or carousel on mobile (up to 640px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
+        "description": "Grid, horizontal scroll or carousel on mobile (below 600px), independently of the other breakpoints. Carousel: Columns whole cards per view, with previous / next on the cards (on the image of image cards), grey at the first and last card."
       },
       {
         "component": "number",
@@ -26655,7 +26655,7 @@
         "valueType": "string",
         "name": "imagePosition",
         "label": "Image Position (Desktop)",
-        "description": "Side of the image on desktop (1024px and wider); the quote overlaps it.",
+        "description": "Side of the image on desktop (1200px and wider); the quote overlaps it.",
         "value": "right",
         "options": [
           {
@@ -26673,7 +26673,7 @@
         "valueType": "string",
         "name": "imagePositionMobile",
         "label": "Image Position (Mobile)",
-        "description": "Image above or below the quote on mobile and tablet (narrower than 1024px).",
+        "description": "Image above or below the quote on mobile and tablet (narrower than 1200px).",
         "value": "top",
         "options": [
           {
@@ -27993,7 +27993,7 @@
             "value": "full-bleed"
           }
         ],
-        "description": "1024px and wider"
+        "description": "1200px and wider"
       },
       {
         "component": "select",
@@ -28081,7 +28081,7 @@
             "value": "full-bleed"
           }
         ],
-        "description": "641 to 1023px"
+        "description": "600 to 1199px"
       },
       {
         "component": "select",
@@ -28169,7 +28169,7 @@
             "value": "full-bleed"
           }
         ],
-        "description": "up to 640px"
+        "description": "below 600px"
       },
       {
         "component": "select",
@@ -29384,7 +29384,7 @@
         "valueType": "string",
         "name": "headerPosition",
         "label": "Heading position",
-        "description": "Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 1024px wide; above the list on tablet and mobile.",
+        "description": "Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 1200px wide; above the list on tablet and mobile.",
         "value": "",
         "options": [
           {
@@ -36773,7 +36773,7 @@
         "name": "classes_textwidth",
         "label": "Maximum width",
         "value": "",
-        "description": "Limits the line length (from 641px; full width on smaller screens). Fixed Width: at most 824px.",
+        "description": "Limits the line length (from 600px; full width on smaller screens). Fixed Width: at most 824px.",
         "options": [
           {
             "name": "Full width",
@@ -36803,7 +36803,7 @@
         "name": "classes_textcolumns",
         "label": "Columns",
         "value": "",
-        "description": "Flows the text into two columns from 641px.",
+        "description": "Flows the text into two columns from 600px.",
         "options": [
           {
             "name": "One column",

@@ -628,7 +628,7 @@ B = Panel with the fragment's sections
 
 ### Style: Underline, Boxed, Pills
 
-Underline (default): plain labels on a divider, the selected tab semibold with a brand bottom border. Boxed: grey boxes with rounded top corners; the selected one white with a border and brand text. Pills: the design's filter pill (the global `.tag-filter` of `styles/styles.css`, KB-D-087): 44px high up to 640px and 50px from 641px, a 1px #767676 outline on a translucent white surface, body 14px medium, 12px apart, no divider; hover the grey surface (#e6e6e6); the selected one the subtle brand tint (#edf3fa) with brand text and outline (#216ac3, 4.9:1); on Dark / Dark green sections the other pills take a 10% white surface with a #b2b2b2 outline and white text, the selected one keeps its light chip. Available on both forms. **Accessibility:** state is shown by colour and border and by `aria-selected`. Choose the style that fits the surrounding design.
+Underline (default): plain labels on a divider, the selected tab semibold with a brand bottom border. Boxed: grey boxes with rounded top corners; the selected one white with a border and brand text. Pills: the design's filter pill (the global `.tag-filter` of `styles/styles.css`, KB-D-087): 44px high below 600px and 50px from 600px, a 1px #767676 outline on a translucent white surface, body 14px medium, 12px apart, no divider; hover the grey surface (#e6e6e6); the selected one the subtle brand tint (#edf3fa) with brand text and outline (#216ac3, 4.9:1); on Dark / Dark green sections the other pills take a 10% white surface with a #b2b2b2 outline and white text, the selected one keeps its light chip. Available on both forms. **Accessibility:** state is shown by colour and border and by `aria-selected`. Choose the style that fits the surrounding design.
 
 ```text
 [Screenshot Placeholder]
@@ -793,10 +793,10 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 |---|---|---|---|
-| Below 768px | Tab list above the panels (also with Orientation Vertical); horizontal scrolling (scrollbar hidden) when the tabs don't fit; tab padding `--space-300` / `--space-600`; pills 44px high with `0.625rem` / `--space-500` padding up to 640px, 50px with `--space-300` / `--space-800` from 641px | Images limited to the panel width | Tap or keys; scroll the tab list sideways |
+| Below 768px | Tab list above the panels (also with Orientation Vertical); horizontal scrolling (scrollbar hidden) when the tabs don't fit; tab padding `--space-300` / `--space-600`; pills 44px high with `0.625rem` / `--space-500` padding below 600px, 50px with `--space-300` / `--space-800` from 600px | Images limited to the panel width | Tap or keys; scroll the tab list sideways |
 | 768px and wider | Larger tab padding (`--space-1000`; pills keep `--space-800`); Orientation Vertical: grid with the tab list on the left (`minmax(12.5rem, 1fr)`) and the panel on the right (`3fr`), labels wrap | As above | Click or keys |
 
-In a full-width section the tab list and panels keep the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page) (the Tabs Container's synthetic block too, so its components, media blocks included, sit inside the gutter; KB-D-087); in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
+In a full-width section the tab list and panels keep the page gutter (`--page-gutter`: 14 / 64px, from 1200px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page) (the Tabs Container's synthetic block too, so its components, media blocks included, sit inside the gutter; KB-D-087); in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
 
 Columns built from Column Breaks in a tab stack below 768px and sit side by side from 768px (the Columns Container default).
 
@@ -1012,6 +1012,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 |---|---|---|---|
+| — | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px) | User request (feature/d2design) | 22 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.8 | Tabs dialog tabs Content / Styles / Additional (at most three tabs) | docs/handover revision history | 17 October 2026 |
 | Handover 2.28 | Column Breaks in a tab lay out columns (Tab field Columns per row); the Tabs Container takes the components of a Columns Container column; built-in Columns no longer offered | docs/handover revision history | 20 October 2026 |
