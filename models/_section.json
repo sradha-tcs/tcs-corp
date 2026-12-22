@@ -181,6 +181,7 @@
         "separator",
         "embed",
         "video",
+        "audio-clip",
         "modal",
         "form-variations",
         "filter-list",

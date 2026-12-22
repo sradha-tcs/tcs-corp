@@ -491,6 +491,10 @@
                 {
                   "name": "Black 40%",
                   "value": "secondary-bg-black-40"
+                },
+                {
+                  "name": "Dark navy",
+                  "value": "secondary-bg-dark-navy"
                 }
               ],
               "description": "Background Color of Secondary CTA"
@@ -500,23 +504,19 @@
               "valueType": "string",
               "name": "ctaBorder",
               "label": "Secondary CTA Border color (Secondary only)",
-              "value": "secondary-border-default",
+              "value": "secondary-border-white",
               "options": [
                 {
-                  "name": "Default (as the BG Color)",
-                  "value": "secondary-border-default"
+                  "name": "White",
+                  "value": "secondary-border-white"
                 },
                 {
                   "name": "Black",
                   "value": "secondary-border-black"
                 },
                 {
-                  "name": "White",
-                  "value": "secondary-border-white"
-                },
-                {
-                  "name": "No border",
-                  "value": "secondary-border-none"
+                  "name": "Slate",
+                  "value": "secondary-border-slate-100"
                 }
               ],
               "description": "Border Color of Secondary CTA"
