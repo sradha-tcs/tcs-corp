@@ -2,7 +2,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  headerBackgroundOf, headerOverlayOf, headerTheme, luminance, parseColor, themeOfElement,
+  headerBackgroundOf, headerTheme, luminance, parseColor, themeOfElement,
 } from '../../blocks/header/header-theme.js';
 
 describe('header theme colours', () => {
@@ -98,14 +98,5 @@ describe('header background option', () => {
 
   it('gives black logos while the menu is open', () => {
     assert.equal(headerTheme({ background: 'dark', menuOpen: true }), 'light');
-  });
-});
-
-describe('header layout from the Header background', () => {
-  it('lies over the first block with Default, the page starts below a solid bar', () => {
-    assert.equal(headerOverlayOf(''), 'always');
-    assert.equal(headerOverlayOf('dark'), 'never');
-    assert.equal(headerOverlayOf('white'), 'never');
-    assert.equal(headerOverlayOf('gradient'), 'never');
   });
 });

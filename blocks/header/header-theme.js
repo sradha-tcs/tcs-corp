@@ -22,15 +22,6 @@ export function headerBackgroundOf(value) {
   return HEADER_BACKGROUNDS.includes(mode) ? mode : '';
 }
 
-/**
- * The Header over the first block mode a Header background gives (<html data-header-overlay>,
- * utils/header-space.js): 'always' for Default (the bar transparent over the first block, the
- * mode every Navigation page had), 'never' for a solid bar (the page starts below it).
- * @param {string} background headerBackgroundOf's value
- * @returns {'always'|'never'}
- */
-export const headerOverlayOf = (background) => (HEADER_BACKGROUNDS.includes(background) ? 'never' : 'always');
-
 /** at or above this the bar's own background (scroll progress or alpha) is white enough */
 export const OPAQUE = 0.6;
 

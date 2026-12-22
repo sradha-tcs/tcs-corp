@@ -13,9 +13,7 @@ import { getLocale, resolvePagePath } from '../../utils/site.js';
 import { getPages } from '../../utils/query-index.js';
 import { sortMenuChildren } from '../../utils/menu-order.js';
 import { uniqueId } from '../../utils/ids.js';
-import {
-  LIGHT_CLASSES, headerBackgroundOf, headerOverlayOf, headerTheme,
-} from './header-theme.js';
+import { LIGHT_CLASSES, headerBackgroundOf, headerTheme } from './header-theme.js';
 
 /*
  * Header (blocks/header/_header.json), the only header block, in two roles (KB-D-117):
@@ -536,11 +534,9 @@ export default async function decorate(block) {
 
   const inHeader = !block.isConnected || !!block.closest('header') || !!block.closest('.nav-wrapper');
   if (inHeader) {
-    // Header background decides the layout too (the former Header over the first block field,
-    // removed from the dialog, isn't read): Default lies transparent over the first block,
-    // a solid bar (Dark, White, Colour gradient) has the page start below it
+    setHeaderOverlay(textOf(props.headeroverlay).toLowerCase());
+    // the bar's own background (paint only, no layout: set when the nav loads)
     const background = headerBackgroundOf(textOf(props.headerbackground));
-    setHeaderOverlay(headerOverlayOf(background));
     if (background) document.documentElement.dataset.headerBackground = background;
     else delete document.documentElement.dataset.headerBackground;
 
