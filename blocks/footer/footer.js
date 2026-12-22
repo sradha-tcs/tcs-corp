@@ -3,6 +3,8 @@ import { prepareMotion } from '../../decorators/motion-decorator.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { removeButtonDecoration } from '../../decorators/button-decorator.js';
 import { fromCell } from '../../decorators/content-decorator.js';
+import { pictureOf } from '../../decorators/image-decorator.js';
+import { buildLocaleSelector } from '../../decorators/locale-selector-decorator.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
 import { announceNewTab, setLinkTarget } from '../../decorators/link-decorator.js';
 import { buildSocialLinks } from '../../decorators/social-links-decorator.js';
@@ -24,7 +26,15 @@ import { resolvePagePath } from '../../utils/site.js';
  *   Type Default / Open in new window), after the ones of the Link List multifield authored
  *   before them.
  * Figma "Footer - Desktop / Tablet / Mobile" (2496-91965, 2496-94560, 2496-94602).
+ * Variation (classes): Default Footer, or Footer flyout (`flyout`): the Canvas, then a row with
+ * the Logo at the left and the Secondary logo at the right, a line, and the bar with the country
+ * or region selector (the site's locales), the copyright and links in the middle and the social
+ * links at the right (added to the bar by the page footer; the Default Footer has none).
  */
+
+// the Footer flyout's fields after the Link List, in model order (alt texts collapse into their
+// images, so they are rows only where the delivery doesn't collapse them)
+const BRAND_FIELDS = ['logo', 'logoAlt', 'logoLink', 'secondaryLogo', 'secondaryLogoAlt', 'secondaryLogoLink'];
 
 /** replaces {year} in the copyright text with the current year */
 function fillYear(el) {
@@ -75,34 +85,94 @@ async function buildCanvas(cell) {
 }
 
 /**
- * The authored Footer block: rows Conversation Canvas Page, Copyright Text and Link List, then
- * the Footer Link items.
+ * The Footer flyout's logo rows by field: by their editor property in Universal Editor, else by
+ * their place (with or without the alt text rows).
+ * @param {Element[]} rows the rows after the Link List
+ * @returns {Object<string, Element>}
+ */
+function brandRowsOf(rows) {
+  const byProp = {};
+  rows.forEach((row) => {
+    const prop = row.querySelector('[data-aue-prop]')?.dataset.aueProp;
+    if (BRAND_FIELDS.includes(prop)) byProp[prop] = row;
+  });
+  if (Object.keys(byProp).length) return byProp;
+  const fields = rows.length >= BRAND_FIELDS.length
+    ? BRAND_FIELDS : BRAND_FIELDS.filter((field) => !field.endsWith('Alt'));
+  return Object.fromEntries(fields.map((field, i) => [field, rows[i]]));
+}
+
+/** a logo of the Footer flyout: the authored image, linked when a link is authored */
+function buildLogo(imageRow, altRow, linkRow, className) {
+  const picture = pictureOf(imageRow?.firstElementChild, altRow?.firstElementChild);
+  if (!picture) return null;
+  const href = linkRow?.querySelector('a[href]')?.getAttribute('href') || linkRow?.textContent.trim();
+  const logo = document.createElement(href ? 'a' : 'div');
+  logo.className = `footer-logo ${className}`;
+  if (href) logo.href = href;
+  logo.append(picture);
+  return logo;
+}
+
+/** the Footer flyout's row of logos: the Logo at the left, the Secondary logo at the right */
+function buildBrand(rows) {
+  const fields = brandRowsOf(rows);
+  const logos = [
+    buildLogo(fields.logo, fields.logoAlt, fields.logoLink, 'footer-logo-primary'),
+    buildLogo(fields.secondaryLogo, fields.secondaryLogoAlt, fields.secondaryLogoLink, 'footer-logo-secondary'),
+  ].filter(Boolean);
+  if (!logos.length) return null;
+  const brand = document.createElement('div');
+  brand.className = 'footer-brand';
+  brand.append(...logos);
+  return brand;
+}
+
+/**
+ * The authored Footer block: rows Conversation Canvas Page, Copyright Text and Link List (and,
+ * for the Footer flyout, the logos), then the Footer Link items.
  * @param {Element} block
  */
 async function decorateFooterBar(block) {
   const linkRows = itemRows(block, ['footer-link'], FIELD_ROW_ITEM);
-  const [canvasRow, copyrightRow, linksRow] = [...block.children]
+  const [canvasRow, copyrightRow, linksRow, ...brandRows] = [...block.children]
     .filter((row) => !linkRows.includes(row));
+  const flyout = block.classList.contains('flyout');
   const [t, canvas, hint] = await Promise.all([
     getPlaceholders(), buildCanvas(canvasRow?.firstElementChild), editorItemHint(linkRows),
   ]);
   const bar = document.createElement('div');
   bar.className = 'footer-bar';
 
+  // the Footer flyout: the copyright and links together in the middle of the bar
+  const legal = flyout ? document.createElement('div') : bar;
+  if (flyout) legal.className = 'footer-legal';
+
   const copyrightCell = copyrightRow?.firstElementChild;
   if (copyrightCell?.textContent.trim()) {
     const copyright = fromCell(copyrightCell, 'div', 'footer-copyright');
     fillYear(copyright);
-    bar.append(copyright);
+    legal.append(copyright);
   }
   const links = buildLinkList(linksRow?.firstElementChild, linkRows, t('footerLinks', 'Footer links'), hint, t('opensInNewTab', '(opens in a new tab)'));
-  if (links) bar.append(links);
+  if (links) legal.append(links);
 
-  block.replaceChildren(...[canvas, bar].filter(Boolean));
+  if (!flyout) {
+    block.replaceChildren(...[canvas, bar].filter(Boolean));
+    return;
+  }
+  const locale = buildLocaleSelector({
+    className: 'footer-locale',
+    label: t('countryOrRegion', 'Country or region'),
+    listLabel: t('chooseCountryOrRegion', 'Choose your country or region'),
+  });
+  bar.append(locale, legal);
+  block.replaceChildren(...[canvas, buildBrand(brandRows), bar].filter(Boolean));
 }
 
 /**
- * The page footer: the footer page as a fragment, plus the locale's Social Links.
+ * The page footer: the footer page as a fragment, plus the locale's Social Links in the bar of a
+ * Footer flyout.
  * @param {Element} block
  */
 async function decoratePageFooter(block) {
@@ -118,24 +188,24 @@ async function decoratePageFooter(block) {
     if (fragment || footerPath === defaultPath) return fragment;
     return withContent(await loadFragment(defaultPath));
   });
-  const [fragment, socialLinks, t] = await Promise.all([
-    footerFragment, getSocialLinks(), getPlaceholders(),
-  ]);
+  const [fragment, t] = await Promise.all([footerFragment, getPlaceholders()]);
 
   block.textContent = '';
   const footer = document.createElement('div');
   while (fragment?.firstElementChild) footer.append(fragment.firstElementChild);
 
-  // the locale's Social Links data sheet, in Sort Order
-  const social = buildSocialLinks(
-    socialLinks,
+  // the locale's Social Links data sheet, in Sort Order: only in the Footer flyout, at the right
+  // of its bar (the Default Footer has none, so the sheet isn't requested for it)
+  const flyoutBar = footer.querySelector('.footer.flyout .footer-bar');
+  const social = flyoutBar && buildSocialLinks(
+    await getSocialLinks(),
     'footer-social',
     (platform) => t('followUsOn', 'Follow us on {platform}', { platform }),
     t('opensInNewTab', '(opens in a new tab)'),
   );
   if (social) {
     social.setAttribute('aria-label', t('followUs', 'Follow us'));
-    footer.append(social);
+    flyoutBar.append(social);
   }
 
   block.append(footer);

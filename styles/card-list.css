@@ -42,7 +42,7 @@
    * article-card), panel and report title Heading 3 medium (design theme-card), statistic (design
    * stat-card), label kicker and meta regular (design article-card metadata), row title Display 3
    * at every width, medium (design list-showcase article-row; KB-D-107), feature
-   * title Heading 1 regular (design featured-insight)
+   * title Heading 2 regular (the global H2, KB-D-114; was Heading 1)
    */
   --list-card-title-size: var(--heading-font-size-s);
   --list-card-title-line: var(--heading-line-height-s);
@@ -375,9 +375,9 @@
   margin: 0;
   color: inherit;
   font-size: var(--list-card-title-size);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--list-card-title-weight, var(--font-weight-semibold));
   line-height: var(--list-card-title-line);
-  letter-spacing: calc(var(--heading-letter-spacing-s) * var(--list-card-title-size));
+  letter-spacing: calc(var(--list-card-title-tracking, var(--heading-letter-spacing-s)) * var(--list-card-title-size));
 }
 
 /*
@@ -697,10 +697,12 @@
   max-width: 37.5rem; /* design: featured-insight title 600px */
   margin: 0;
   color: var(--color-text-on-neutral);
-  font-size: var(--heading-font-size-xxl);
+
+  /* the global H2 type: 28 / 36 / 40px, line height 1.2, -0.025em, regular (KB-D-114) */
+  font-size: var(--heading-font-size-xl);
   font-weight: var(--font-weight-regular);
-  line-height: var(--heading-line-height-xxl);
-  letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
+  line-height: var(--heading-line-height-xl);
+  letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
 
 /* the description (global body type: 14px / 19.6px, 400), white, without a hover effect */
@@ -875,6 +877,23 @@
 /* buttons on dark cards */
 .card-list .list-card:is(.list-card-panel, .theme-dark, .theme-navy, .theme-brand, .theme-blue) .button.tertiary {
   color: var(--list-card-fg);
+}
+
+/*
+ * panel cards without a background image: Explore (the call to action) in the global Body small
+ * type (14px, line height 1.4 on mobile and 1.6 from 641px, regular, 0.14px), white (#ffffff) on
+ * the dark Card colours (default, Dark, Navy, Brand blue, Blue); the light colours keep their dark
+ * text
+ */
+.card-list .list-card-panel:not(.theme-image) .list-card-action .button.tertiary {
+  font-size: var(--body-small-size);
+  font-weight: var(--body-small-weight);
+  line-height: var(--body-small-line-height);
+  letter-spacing: var(--body-small-spacing);
+}
+
+.card-list .list-card-panel:not(.theme-image, .theme-brand-light, .theme-grey, .theme-mid-grey, .theme-gradient) .list-card-action .button.tertiary {
+  color: var(--white-1000);
 }
 
 .card-list .list-card:is(.theme-dark, .theme-navy, .theme-brand, .theme-blue) .button.secondary {
@@ -1653,8 +1672,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * equal height. Image cards only: panel, report and statistic cards keep their own look.
  */
 .card-list.impact-cards {
+  /* the title in the global H4 type: size, line height, letter spacing and weight (20 / 22 /
+     24px, regular) */
   --list-card-title-size: var(--heading-font-size-m);
   --list-card-title-line: var(--heading-line-height-m);
+  --list-card-title-tracking: var(--heading-letter-spacing-m);
+  --list-card-title-weight: var(--font-weight-regular);
 }
 
 .card-list.impact-cards .list-card-image {
@@ -1688,6 +1711,76 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 .card-list.impact-cards .list-card-image :is(.list-card-kicker, .list-card-meta) {
   justify-content: center;
+}
+
+/*
+ * Elevated cards (Style option elevated-cards, Figma "Cards / Perspective", e.g. ESG +): image
+ * cards on a white card with a soft shadow, the image at the top, the text left-aligned with
+ * 1.25rem (20px) padding on mobile and 1.5rem (24px) from 641px; the title in the global H4 type
+ * (20 / 22 / 24px, regular), the description 0.5rem below it in the body type, the call to action
+ * 1rem below the text in brand blue without a hover change; cards of a row of equal height. Image
+ * cards only; with Impact cards also chosen, Elevated cards wins (utils/card-list-config.js)
+ */
+.card-list.elevated-cards {
+  --list-card-title-size: var(--heading-font-size-m);
+  --list-card-title-line: var(--heading-line-height-m);
+  --list-card-title-tracking: var(--heading-letter-spacing-m);
+  --list-card-title-weight: var(--font-weight-regular);
+  --list-elevated-padding: var(--space-500);
+}
+
+@media (width > 640px) {
+  .card-list.elevated-cards {
+    --list-elevated-padding: var(--space-600);
+  }
+}
+
+.card-list.elevated-cards .list-card-image {
+  /* a white card on any section colour: its text keeps the light-background tokens */
+  --color-text-default: var(--black-1000);
+  --color-text-secondary: var(--slate-700);
+  --color-text-brand: var(--brand-400);
+  --color-border-brand: var(--brand-500);
+  --color-focus: var(--brand-400);
+  --link-color: var(--brand-400);
+  --link-hover-color: var(--brand-600);
+
+  box-sizing: border-box; /* its padding inside the row height: no extra space above the CTA */
+  gap: var(--space-200);
+  height: 100%;
+  padding-bottom: var(--list-elevated-padding);
+  border-radius: var(--radius-image);
+  background-color: var(--color-bg-default);
+  box-shadow: 0 0.25rem 0.5rem -0.0625rem rgb(12 12 13 / 5%), 0 0.0625rem 0.25rem 0 rgb(12 12 13 / 5%);
+  color: var(--color-text-neutral);
+}
+
+/* the image fills the card's top under its rounded corners; the text starts the padding below */
+.card-list.elevated-cards .list-card-image > .list-card-media {
+  margin-bottom: calc(var(--list-elevated-padding) - var(--space-200));
+  border-radius: var(--radius-image) var(--radius-image) 0 0;
+}
+
+.card-list.elevated-cards .list-card-image > :not(.list-card-media) {
+  padding-inline: var(--list-elevated-padding);
+}
+
+/*
+ * Elevated cards, grey (Style option elevated-grey, Figma "Industry Recognition"): the same card
+ * on #f5f5f5 (--color-bg-secondary), behind the title and description, the image (a logo or an
+ * award) on white
+ */
+.card-list.elevated-grey .list-card-image {
+  background-color: var(--color-bg-secondary);
+}
+
+.card-list.elevated-grey .list-card-image > .list-card-media {
+  background-color: var(--color-bg-default);
+}
+
+/* the call to action 1rem below the text (0.5rem gap + 0.5rem), brand blue, no hover change */
+.card-list.elevated-cards .list-card-image .list-card-action {
+  padding-top: calc(var(--space-400) - var(--space-200));
 }
 
 
@@ -1799,12 +1892,12 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   color: var(--color-text-secondary);
 }
 
-/* on the dark backgrounds of the theme contract: the white card keeps its dark text */
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list.impact-cards .list-card-image {
+/* on the dark backgrounds of the theme contract: the white card (Impact, Elevated) keeps its dark text */
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list:is(.impact-cards, .elevated-cards) .list-card-image {
   color: var(--color-text-neutral);
 }
 
-:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list.impact-cards .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .card-list:is(.impact-cards, .elevated-cards) .list-card-image :is(.list-card-kicker, .list-card-description, .list-card-meta) {
   color: var(--color-text-secondary);
 }
 
@@ -1938,8 +2031,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * revealsOnHover in utils/card-list-config.js; decision log KB-D-081), Panel cards only:
  * - the description in the card's text colour at 0.7 opacity (Figma React, KB-D-108; was 78%),
  *   static; Brand and Blue keep theirs at full opacity (WCAG 1.4.3 AA); a List Item's Description
- *   colour wins (at 0.7 too); the title is the card's link, the call to action only its visual
- *   (aria-hidden, without an overlay of its own: card-list-decorator.js)
+ *   colour wins (at 0.7 too); the call to action is the card's only link, the title is text and
+ *   the card itself isn't clickable (KB-D-113, card-list-decorator.js)
  * - solid Card colours: the call to action is hidden until hover or keyboard focus, then fades in
  *   and slides up 0.75rem (12px, 300ms ease); eyebrow, title and description don't change
  * - Image background (Card colour Image): the description and the call to action are hidden until
@@ -1967,8 +2060,18 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   color: var(--list-card-muted);
 }
 
-.card-list .list-card-cta-visual::before {
+/*
+ * Panels with Reveal on hover (with or without a background image): Explore is the card's only
+ * link: its own size (no overlay over the card, so the hand cursor shows over it only) with its own
+ * focus ring; it shows on hover and on keyboard focus (KB-D-113)
+ */
+.card-list .list-card-panel .list-card-cta-only::before {
   content: none;
+}
+
+.card-list .list-card-panel .list-card-cta-only:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2233,4 +2336,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   .card-list:is(.mobile-carousel, .tablet-carousel, .desktop-carousel) .list-controls .button.icon-button {
     transition: none;
   }
+}
+
+/* Elevated cards: the call to action in brand blue, without a hover change (arrow and colour stay) */
+.card-list.elevated-cards .list-card-image .list-card-action .button.tertiary,
+.card-list.elevated-cards .list-card-image .list-card-action .button.tertiary:is(:hover, :focus-visible) {
+  gap: var(--space-200);
+  color: var(--color-text-brand);
 }

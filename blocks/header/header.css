@@ -200,30 +200,19 @@ header .nav-canvas {
   justify-content: flex-end;
   box-sizing: border-box;
 
-  /* the header Canvas row rests on the bottom of the opening section, but never below the bottom
-     of the window (a hero taller than the window, on every page and template, Home too): the
-     visitor sees the bar from the start, and it floats as soon as the page scrolls */
-  height: min(var(--conversation-canvas-first-section-bottom, 100dvh), 100dvh);
+  /* the header Canvas row rests where it floats, at the bottom of the first screen, so it floats as
+     the page scrolls without moving; below the opening section's content when that reaches lower
+     (it comes into view after it): canvas-controller.js restOf, never over the hero's content */
+  height: var(--conversation-canvas-first-section-bottom, 100dvh);
   pointer-events: none;
 }
 
-/* below the opening section's content (canvas-controller.js, where it would cover the content, e.g.
-   a Page Header): the row rests there, also below the window (it comes into view with the hero) */
-header[data-canvas-after-content] .nav-canvas {
-  height: var(--conversation-canvas-first-section-bottom);
-}
-
-/* the gap the row keeps below the opening section's content (read by canvas-controller.js) */
-header .nav-canvas .conversation-canvas-search-slot {
-  scroll-margin-top: var(--section-header-content-gap);
-}
-
-/* the room the opening section makes for the header Canvas row below its content: at least as
-   tall as the row's resting place (canvas-controller.js), so the row stays inside the hero; a
-   minimum height moves none of the section's content or margins */
-main > .section[data-canvas-room] {
-  box-sizing: border-box;
-  min-height: var(--conversation-canvas-opener-room);
+/* resting at the bottom of the window (canvas-controller.js restOf): pinned to the window while it
+   is the row in use (at the top of the page or floating), as the floating row, so it doesn't move
+   with the page before it floats; back at its place at the top of the page once another row
+   takes over (the footer, a section) */
+header[data-canvas-at-window] .nav-canvas {
+  position: fixed;
 }
 
 header[data-canvas-opener-pending] .nav-canvas {

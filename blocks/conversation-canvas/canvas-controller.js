@@ -39,8 +39,6 @@ const GLIDE_OPTIONS = { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' 
 const glides = new WeakMap();
 // the row the user sees ({ entry, floating }): the floating row, else the docked one
 let shown = null;
-// px the header Canvas row keeps below the fixed header bar when it rests on the opening section
-const REST_GAP = 16;
 
 const entries = [];
 const registered = new WeakSet();
@@ -53,10 +51,9 @@ let suppressed = false;
 // the entry whose row in place holds focus (see focusin below)
 let focusedEntry = null;
 let firstSectionBottom = null;
-// the opening section holding room below its content for the header Canvas row, and its minimum
-// height for it (px)
-let roomSection = null;
-let openerRoom = 0;
+// the header Canvas row rests at the bottom of the window (restOf): pinned there while it is the
+// row in use (apply), so it can't move with the page before it floats
+let headerAtWindow = false;
 // the page loads in steps (sections, images, header, footer): measure once a step has settled
 const RESIZE_SETTLE = 100;
 let settleTimer = 0;
@@ -125,94 +122,22 @@ function openingSection() {
     .find((section) => !section.hidden && !showsNothing(section, editing)) || null;
 }
 
-// what counts as a section's content (its text, links, controls and media); background media
-// (covering at least COVERS of the section) and hidden blocks don't
-const CONTENT = 'h1, h2, h3, h4, h5, h6, p, li, a, button, input, img, video, iframe, blockquote, table';
-
 /**
- * The bottom of a section's content (document px), null without any.
- * @param {Element} section
- * @returns {number | null}
- */
-function contentBottom(section) {
-  const box = section.getBoundingClientRect();
-  const area = box.width * box.height;
-  let bottom = -Infinity;
-  section.querySelectorAll(CONTENT).forEach((element) => {
-    if (element.closest('.hideblock, .section-background, .conversation-canvas')) return;
-    const r = element.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    if (element.matches('img, video, iframe') && r.width * r.height >= area * COVERS) return;
-    bottom = Math.max(bottom, r.bottom);
-  });
-  return Number.isFinite(bottom) ? bottom + window.scrollY : null;
-}
-
-/**
- * The bottom of a section without the room made for the header Canvas row (document px): its
- * box, or, while it holds that room (a minimum height), its children and bottom padding.
- * @param {Element} section
- * @returns {number}
- */
-function naturalBottom(section) {
-  const box = section.getBoundingClientRect();
-  if (section !== roomSection) return box.bottom + window.scrollY;
-  const style = getComputedStyle(section);
-  const children = [...section.children].filter((child) => child.getClientRects().length);
-  const bottoms = children.map((child) => child.getBoundingClientRect().bottom);
-  const last = Math.max(box.top + (parseFloat(style.paddingTop) || 0), ...bottoms);
-  return last + (parseFloat(style.paddingBottom) || 0) + (parseFloat(style.borderBottomWidth) || 0)
-    + window.scrollY;
-}
-
-/**
- * Where the header Canvas row rests at the top of the page (`rest`: document px of its bottom,
- * the space below it included), never over the opening section's content:
- * - the bottom of the opening section, or '' for the bottom of the window (blocks/header/header.css
- *   falls back to it) when the section is too short for the row to sit below the fixed header bar;
- * - where that would cover the section's content (e.g. a Page Header, which ends at its CTA):
- *   below the content, the header-to-content gap apart (`after`), the section at least that tall
- *   (`room`: its minimum height, 0 when it is already), so the row stays in it.
- * @param {Element | null} opener the opening section (loaded)
+ * Where the header Canvas row rests at the top of the page (document px of its bottom, the space
+ * below it included): where it floats, at the bottom of the first screen, the floating offset above
+ * the window's end, whatever the opening section holds (a hero, more content after it, content
+ * taller than the window). So it never comes after other content, never sits on the hero and
+ * floats as the page scrolls without moving, at the same distance from the window's end. Pinned to
+ * the window while it is the row in use (apply: blocks/header/header.css fixes its host), as the
+ * floating row is, so scrolling can't move it before it floats (the browser scrolls the page
+ * ahead of the script).
  * @param {Object | undefined} row the header Canvas entry
- * @returns {{ rest: string, after: boolean, room: number }}
+ * @returns {{ rest: string, atWindow: boolean }} rest '' without the header Canvas
+ *   (blocks/header/header.css: the window's bottom)
  */
-function restOf(opener, row) {
-  const none = { rest: '', after: false, room: 0 };
-  if (!opener || !row) return none;
-  const { scrollY } = window;
-  const bottom = Math.round(naturalBottom(opener));
-  // the row and the space below it, then the fixed header bar (its bottom at the top of the page)
-  const slotStyle = getComputedStyle(row.slot);
-  const below = parseFloat(slotStyle.scrollMarginBottom) || 0;
-  const gap = parseFloat(slotStyle.scrollMarginTop) || 0;
-  const room = row.row.offsetHeight + below;
-  const bar = document.querySelector('header .nav-wrapper')?.getBoundingClientRect().bottom || 0;
-  const onSection = bottom - room >= bar + REST_GAP;
-  // the row's top where it would rest: on the section's bottom, else on the window's
-  const top = (onSection ? bottom : window.innerHeight + scrollY) - room;
-  const content = contentBottom(opener);
-  if (content !== null && top < content + gap) {
-    const rest = Math.round(content + gap + room);
-    const sectionTop = opener.getBoundingClientRect().top + scrollY;
-    return { rest: `${rest}px`, after: true, room: rest > bottom ? Math.round(rest - sectionTop) : 0 };
-  }
-  return onSection ? { ...none, rest: `${bottom}px` } : none;
-}
-
-/** the opening section's minimum height for the header Canvas row (blocks/header/header.css) */
-function makeRoom(section, room) {
-  if (roomSection && (roomSection !== section || !room)) {
-    roomSection.removeAttribute('data-canvas-room');
-    roomSection.style.removeProperty('--conversation-canvas-opener-room');
-    roomSection = null;
-    openerRoom = 0;
-  }
-  if (!section || !room || (section === roomSection && room === openerRoom)) return;
-  section.dataset.canvasRoom = '';
-  section.style.setProperty('--conversation-canvas-opener-room', `${room}px`);
-  roomSection = section;
-  openerRoom = room;
+function restOf(row) {
+  if (!row) return { rest: '', atWindow: false };
+  return { rest: `${Math.round(window.innerHeight)}px`, atWindow: true };
 }
 
 /**
@@ -289,21 +214,20 @@ function measure() {
     inFooter: !!e.block.closest('footer'),
   })));
   const { scrollY } = window;
-  // the header Canvas row rests on the bottom of the opening section (blocks/header/header.css);
+  // where the header Canvas row rests (restOf: where it floats; blocks/header/header.css),
   // written before the rows are measured, as it moves that row. Until the opening section has
   // loaded its place isn't known: the header Canvas stays hidden, so it doesn't jump into place
   const header = document.querySelector('header');
   const pending = !!opener && opener.dataset.sectionStatus !== 'loaded';
   header?.toggleAttribute('data-canvas-opener-pending', pending);
-  if (!pending) {
-    const { rest, after, room } = restOf(opener, live.find((e) => !e.primary && e.block.closest('header')));
-    header?.toggleAttribute('data-canvas-after-content', after);
-    makeRoom(after ? opener : null, room);
-    if (rest !== firstSectionBottom) {
-      firstSectionBottom = rest;
-      // used only by the header Canvas (blocks/header/header.css): set on the header
-      setRoot('--conversation-canvas-first-section-bottom', rest, header || document.documentElement);
-    }
+  const place = pending ? null
+    : restOf(live.find((e) => !e.primary && e.block.closest('header')));
+  const rest = place ? place.rest : firstSectionBottom;
+  if (place) headerAtWindow = place.atWindow;
+  if (rest !== firstSectionBottom) {
+    firstSectionBottom = rest;
+    // used only by the header Canvas (blocks/header/header.css): set on the header
+    setRoot('--conversation-canvas-first-section-bottom', rest, header || document.documentElement);
   }
   const canvases = live.map((e, i) => {
     if (e.primary) {
@@ -312,13 +236,17 @@ function measure() {
       };
     }
     const rect = e.slot.getBoundingClientRect();
+    const inHeader = !!e.block.closest('header');
+    // a header row pinned to the window (apply) has its place at the top of the page (its box
+    // doesn't move with the scroll); unpinned it is at that place in the page
+    const at = inHeader && header?.hasAttribute('data-canvas-at-window') ? 0 : scrollY;
     return {
       primary: false,
       floats: e.floats,
       role: roles[i],
-      inHeader: !!e.block.closest('header'),
-      top: rect.top + scrollY,
-      bottom: rect.bottom + scrollY,
+      inHeader,
+      top: rect.top + at,
+      bottom: rect.bottom + at,
       rowHeight: e.row.offsetHeight,
     };
   });
@@ -371,8 +299,9 @@ function handOver(row, from, sameRow = false) {
   // one layout read per hand-over (FLIP: the row's place after the class changes)
   const to = row.getBoundingClientRect();
   const still = prefersReducedMotion() || document.documentElement.classList.contains('adobe-ue-edit');
-  // the floating row is centred with transform (conversation-canvas.css); the row in place isn't
-  const at = (y) => (row.classList.contains(FLOATING) ? `translate(-50%, ${y}px)` : `translateY(${y}px)`);
+  // vertical only: the floating row is centred with its margins (conversation-canvas.css), so the
+  // glide is the same whether the row floats or not, also if that changes while it runs
+  const at = (y) => `translateY(${y}px)`;
   // the width only when it changes (e.g. the docked row on a tablet hero is narrower than the
   // floating row): a width animation lays the row out on every frame; a row of the same width
   // (every hand-over on mobile) moves with transform alone, on the compositor. Not scale: it would
@@ -403,12 +332,24 @@ function apply(result) {
   // else the docked one; Primary docks hand over nothing (they float on their own)
   const was = shown && !shown.entry.primary && shown.entry.block.isConnected ? shown : null;
   const from = was ? inWindow(was.entry.row) : null;
+  // a row on screen in its place that starts floating without having been the row shown (the
+  // header row coming up from below the hero's content): it moves on from where it is, no fade-in
+  const rising = result.owner >= 0 ? live[result.owner] : null;
+  const risingBox = rising && !rising.primary && !rising.row.classList.contains(FLOATING)
+    ? inWindow(rising.row) : null;
   // while a row floats it is the only one in use: the other Canvas rows are placeholders (inert:
   // not clicked, focused or read out, e.g. a row hidden while the floating row comes up to it);
   // with none floating (a row docked) every row is in use. Not in the editor, where authors
   // select them
   const floating = result.owner >= 0;
   const editing = document.documentElement.classList.contains('adobe-ue-edit');
+  // the header row resting at the bottom of the window is pinned there while it is the row in
+  // use (docked at the top of the page, or floating), so it floats without moving; once another
+  // row takes over (a section, the footer) it goes back to its place at the top of the page,
+  // out of view, so only one bar shows
+  const headerIndex = live.findIndex((e) => !e.primary && e.block.closest('header'));
+  document.querySelector('header')?.toggleAttribute('data-canvas-at-window', headerAtWindow
+    && headerIndex >= 0 && (result.docked === headerIndex || result.owner === headerIndex));
   live.forEach((entry, i) => {
     const floats = i === result.owner;
     const { block, row, slot } = entry;
@@ -441,7 +382,7 @@ function apply(result) {
   if (from && now && !now.entry.primary
     && (now.entry !== was.entry || now.floating !== was.floating)) {
     handOver(now.entry.row, from, now.entry === was.entry);
-  }
+  } else if (!from && risingBox) handOver(rising.row, risingBox, true);
   shown = now;
   // focused elements scroll clear of the floating row (scroll-padding-bottom in the CSS)
   const owner = canvases[result.owner];
@@ -510,6 +451,24 @@ function remeasure() {
 function remeasureSettled() {
   clearTimeout(settleTimer);
   settleTimer = setTimeout(remeasure, RESIZE_SETTLE);
+}
+
+/**
+ * The tone of the page behind an element (light or dark): a row's own tone when the journey gave
+ * it one (data-background: the floating row, the header row on the opening section), else the
+ * page part under its middle (the sections and blocks, canvas-tone.js). Layout reads only: call it
+ * on demand (the menu opening), not while decorating or scrolling.
+ * @param {Element} element
+ * @returns {'light' | 'dark'}
+ */
+export function toneBehind(element) {
+  if (element.dataset.background) return element.dataset.background;
+  const box = element.getBoundingClientRect();
+  const { backgroundColor } = getComputedStyle(document.body);
+  const base = toneOf({ backgroundColor }) || LIGHT;
+  const { scrollY } = window;
+  const x = box.left + box.width / 2;
+  return toneAt(measureBands(scrollY), x, box.top + box.height / 2 + scrollY, base);
 }
 
 /**

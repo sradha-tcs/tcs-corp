@@ -17,11 +17,12 @@ import { isSafeUrl, linkOf } from '../../utils/links.js';
 import {
   CANVAS_PAGE, CANVAS_PAGE_CLASS, FROM_PARAM, MAX_PROMPT_LENGTH, PROMPT_PARAM,
 } from '../../scripts/canvas/canvas-config.js';
+import { validatePrompt } from '../../scripts/canvas/canvas-response.js';
 import { uniqueId } from '../../utils/ids.js';
 import { isInEditor, prefersReducedMotion } from '../../utils/environment.js';
 import { pageHides } from '../../utils/page-visibility.js';
 import { fillPlaceholder, getPlaceholders } from '../../utils/placeholders.js';
-import registerCanvas from './canvas-controller.js';
+import registerCanvas, { toneBehind } from './canvas-controller.js';
 import { bone, skeletonElement, skeletonWhile } from '../../decorators/skeleton-decorator.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
 
@@ -29,7 +30,7 @@ let t = (key, fallback, values) => fillPlaceholder(fallback, values);
 
 // desktop (the site's breakpoints, KB-D-088): the glow (conversation-canvas.css) on hover from
 // this width, on click / tap below it
-const DESKTOP = '(min-width: 1024px)';
+const DESKTOP = '(min-width: 1200px)';
 const GLOW_TAPPED = 'conversation-canvas-glow-tapped';
 
 const FIELDS = [
@@ -237,6 +238,18 @@ const isWithin = (node, ancestor) => {
   return false;
 };
 
+/*
+ * The level a menu opens on for the current page: its own children for the home page and the
+ * first level (L1); for a page from L2 down that has child pages, the level it is on (its parent's
+ * children: on Industries the L2 pages, Industries marked current), not the pages below it; a
+ * page without child pages opens on itself (from L2: the suggestions)
+ */
+const menuLevelOf = (tree, current) => {
+  if (!current || current === tree) return tree;
+  if (current.level >= 2 && current.children.length) return current.parent || tree;
+  return current;
+};
+
 const HOVER_CLOSE_DELAY = 300;
 
 async function buildMenuList(root, depth, onSuggestionSelect) {
@@ -421,7 +434,8 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'conversation-canvas-nav-item conversation-canvas-nav-suggestion';
-        btn.textContent = text;
+        // shown in quotes ("Key Capabilities"): a question to ask, not a page; asked without them
+        btn.textContent = `"${text}"`;
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           onSuggestionSelect?.(text);
@@ -445,7 +459,7 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
     opener?.focus();
   });
 
-  const targetInitialNode = (current && current !== tree) ? current : tree;
+  const targetInitialNode = menuLevelOf(tree, current);
   container.reset = () => render(targetInitialNode);
   render(targetInitialNode);
   return container;
@@ -474,6 +488,30 @@ const PROMPT_CYCLE = 3000;
 // the text changes in the last 80ms of a cycle, when the prompt has faded out above the field; a
 // timer later than that (e.g. in a background tab) waits for the next cycle
 const PROMPT_CHANGE_LEAD = 80;
+
+// one question across the page's Canvas bars (the header's, which floats, a Canvas in the page and
+// the footer's): what the visitor types in one is in all of them, so it stays when another bar
+// takes over (the floating row landing on the footer Canvas, leaving it). The others get a
+// non-bubbling input event (their state, hint and rotating prompt), so listeners on the page
+// don't count it twice
+const searchFields = new Set();
+let sharingValue = false;
+
+function shareValue(source) {
+  if (sharingValue) return;
+  sharingValue = true;
+  searchFields.forEach((field) => {
+    if (field === source) return;
+    if (!field.isConnected) {
+      searchFields.delete(field);
+      return;
+    }
+    if (field.value === source.value) return;
+    field.value = source.value;
+    field.dispatchEvent(new Event('input'));
+  });
+  sharingValue = false;
+}
 
 function buildSearchForm(config, id) {
   const form = document.createElement('form');
@@ -573,10 +611,12 @@ function buildSearchForm(config, id) {
   const submitLabel = textOf(config.searchbuttonlabel) || t('submit', 'Submit');
   // Default state: the field, the mic and the submit button, an arrow pointing right unless an
   // icon image is authored (Search bar button icon; decorative: the hover text names the button)
+  // its type: Search bar button icon type (Primary filled, Secondary outlined, Tertiary icon)
+  const submitType = normalize(textOf(config.searchbuttonstyle));
   const submit = createIconButton({
     label: submitLabel,
     icon: 'arrow-right',
-    type: 'primary',
+    type: BUTTON_TYPES.includes(submitType) ? submitType : 'primary',
     buttonType: 'submit',
   });
   submit.classList.add('conversation-canvas-search-submit');
@@ -599,12 +639,27 @@ function buildSearchForm(config, id) {
     onClick: () => document.dispatchEvent(new CustomEvent('conversation-canvas:stop')),
   }) : null;
 
+  // a question that means nothing (a single letter, only digits or punctuation: validatePrompt)
+  // isn't asked: a hint just above the bar says what to type, linked to the field and announced
+  // (always on the page, empty until needed); it goes as soon as the question changes
+  const message = document.createElement('p');
+  message.className = 'conversation-canvas-search-message';
+  message.id = `${id}-message`;
+  message.setAttribute('aria-live', 'polite');
+  input.setAttribute('aria-describedby', message.id);
+  const showMessage = (text) => {
+    message.textContent = text;
+    if (text) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  };
+
   const updateSearchState = () => {
     // active (blue, enabled) once something is typed; in the field but empty it stays light grey
     const value = input.value.trim();
     form.classList.toggle('has-value', value.length > 0);
     submit.disabled = !value || value.length > MAX_PROMPT_LENGTH || form.classList.contains('is-busy');
   };
+  input.addEventListener('input', () => { if (message.textContent) showMessage(''); });
 
   // busy (the answers page only): an answer is pending; the visitor can type the next question,
   // Stop replaces Submit (also for a bar built while one is pending: <html data-canvas-busy>)
@@ -623,6 +678,11 @@ function buildSearchForm(config, id) {
   input.addEventListener('input', updateSearchState);
   input.addEventListener('focus', updateSearchState);
   input.addEventListener('blur', updateSearchState);
+  // the page's other Canvas bars get the same question (a bar built later starts with it)
+  const shared = [...searchFields].find((field) => field.isConnected && field.value);
+  if (shared) input.value = shared.value;
+  searchFields.add(input);
+  input.addEventListener('input', () => shareValue(input));
   updateSearchState();
 
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -695,13 +755,21 @@ function buildSearchForm(config, id) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const query = input.value.trim();
-    if (!query || query.length > MAX_PROMPT_LENGTH || form.classList.contains('is-busy')) return;
+    if (form.classList.contains('is-busy')) return;
+    const problem = validatePrompt(query);
+    if (problem === 'unclear') {
+      showMessage(t('canvasPromptUnclear', 'Please ask a question in a few words, e.g. "How can AI help my business?"'));
+      input.focus();
+      return;
+    }
+    if (problem) return;
     const handled = !form.dispatchEvent(new CustomEvent('conversation-canvas:search', {
       bubbles: true, cancelable: true, detail: { query },
     }));
     if (handled) {
       input.value = '';
       updateSearchState();
+      shareValue(input);
       return;
     }
     const searchPage = linkOf(config.searchpage)?.getAttribute('href') || textOf(config.searchpage);
@@ -717,7 +785,7 @@ function buildSearchForm(config, id) {
     window.location.href = url.href;
   });
 
-  form.append(label, input, audio, submit, status);
+  form.append(label, input, audio, submit, status, message);
   if (document.documentElement.hasAttribute('data-canvas-busy')) setBusy(true);
 
   form.setSearchValue = (val) => {
@@ -883,6 +951,7 @@ function buildSearch(config, id) {
     window.removeEventListener('resize', schedulePlace);
     document.removeEventListener('pointerdown', onOutsideClick);
     ['lift', 'x', 'y'].forEach((v) => row.style.removeProperty(`--conversation-canvas-menu-${v}`));
+    delete row.dataset.menuTone;
   };
 
   const form = buildSearchForm(config, id);
@@ -893,6 +962,8 @@ function buildSearch(config, id) {
       closeMenu();
       return;
     }
+    // the backdrop and the menu take the tone of the page behind the bar (frosted light or dark)
+    row.dataset.menuTone = toneBehind(row);
     menu.hidden = false;
     menuToggle.setAttribute('aria-expanded', 'true');
     floatedAtOpen = row.classList.contains('conversation-canvas-floating');
@@ -999,7 +1070,10 @@ function buildDock(config, id, block) {
   const defaultView = () => {
     const { tree, current } = state;
     if (!current || current === tree) return { type: 'root' };
-    if (current.children.length) return { type: 'section', node: current };
+    if (current.children.length) {
+      const level = menuLevelOf(tree, current);
+      return level === tree ? { type: 'root' } : { type: 'section', node: level };
+    }
     if (state.suggestions.length) return { type: 'suggestions' };
     return current.parent === tree ? { type: 'root' } : { type: 'section', node: current.parent };
   };

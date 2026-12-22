@@ -432,8 +432,56 @@
             {
               "name": "Mixed",
               "value": "mixed"
+            },
+            {
+              "name": "Combined data",
+              "value": "combined-data"
             }
           ]
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "hideReadMore",
+          "label": "Hide Read more link",
+          "description": "Featured cards without the Read more link; the card title is the link instead.",
+          "value": false,
+          "condition": {
+            "===": [
+              {
+                "var": "cardStyle"
+              },
+              "featured"
+            ]
+          }
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "disableContentMeta",
+          "label": "Disable content type",
+          "description": "Combined data and Featured cards without the content type and date line.",
+          "value": false,
+          "condition": {
+            "or": [
+              {
+                "===": [
+                  {
+                    "var": "cardStyle"
+                  },
+                  "combined-data"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "cardStyle"
+                  },
+                  "featured"
+                ]
+              }
+            ]
+          }
         },
         {
           "component": "boolean",

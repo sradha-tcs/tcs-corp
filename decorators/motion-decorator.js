@@ -47,6 +47,7 @@ const CONTENT_TARGETS = {
   'form-variations': { targets: ':scope > *' },
   // the text and CTAs; the floating images are its background layer
   'image-collage': { targets: ':scope > .image-collage-content' },
+  'time-line': { targets: ':scope > .time-line-header, .time-line-item', stagger: true },
 };
 
 /**

@@ -342,7 +342,7 @@ blocks/audio-clip/
 
 ## For Architects
 
-- A new block (decision log KB-D-110, Proposed): the native `<audio>` element with custom controls, no dependency and no audio analysis (the waveform is the design's bars). The transcript is authored text; speech-to-text, transcript sync and a speed control are not implemented; Share is static until the design team confirms it.
+- A new block (decision log KB-D-121, Proposed): the native `<audio>` element with custom controls, no dependency and no audio analysis (the waveform is the design's bars). The transcript is authored text; speech-to-text, transcript sync and a speed control are not implemented; Share is static until the design team confirms it.
 
 ## For QA and Support Teams
 
@@ -403,7 +403,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change |
 |---|---|
-| 22 December 2026 | Created from the Figma "Audio Clip" (13561:42527); KB-D-110 Proposed; branch feature/sravan |
+| 22 December 2026 | Created from the Figma "Audio Clip" (13561:42527); KB-D-121 Proposed; branch feature/sravan |
 | 22 December 2026 | Select audio (`audioPreset`: None, Audio 1): the site's own audio files in `blocks/audio-clip/media/` while the DAM has none; it wins over the Audio file, which is no longer required; branch feature/sravan |
 | 22 December 2026 | Matched to the Figma sizes and spacing at 1440 / 768 / 402 (title 40px / 56px medium, tablet and mobile controls and time at the design's sizes, tabs and tab content 16px, 1px tab underlines); Play / Pause without hover; the waveform's white fill follows the time continuously (it filled a bar per 1/62 of the clip: 26 seconds a bar for a 27-minute clip); the total time also from `durationchange`; branch feature/sravan |
 | 22 December 2026 | The player row never wraps (Download and Share went to a second line below 1440px): fluid gaps and a shrinking waveform from 641px; the total time from the Select audio file's stored length when the stream doesn't give the browser its length; branch feature/sravan |

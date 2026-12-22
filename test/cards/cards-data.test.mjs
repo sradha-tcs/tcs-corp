@@ -167,6 +167,33 @@ describe('shared card list settings', () => {
     assert.equal(config({ classes: 'dividers' }).responsive.desktop.columns, 4);
   });
 
+  it('keeps Elevated cards; with Impact cards also chosen, Elevated cards wins', () => {
+    assert.deepEqual(config({ classes: 'elevated-cards' }).styleOptions, ['elevated-cards']);
+    assert.deepEqual(config({ classes: 'impact-cards, elevated-cards' }).styleOptions, ['elevated-cards']);
+    assert.deepEqual(config({ classes: 'dividers, elevated-cards, impact-cards' }).styleOptions, ['dividers', 'elevated-cards']);
+    // Elevated cards keep the block's own columns (no three-per-row default of Impact cards)
+    const elevated = config({ classes: 'impact-cards, elevated-cards' }).responsive;
+    assert.equal(elevated.desktop.columns, 4);
+    assert.equal(elevated.tablet.columns, 4);
+  });
+
+  it('Elevated cards, grey brings Elevated cards (and wins over Impact cards)', () => {
+    assert.deepEqual(config({ classes: 'elevated-grey' }).styleOptions, ['elevated-cards', 'elevated-grey']);
+    assert.deepEqual(config({ classes: 'elevated-cards, elevated-grey' }).styleOptions, ['elevated-cards', 'elevated-grey']);
+    assert.deepEqual(config({ classes: 'impact-cards, elevated-grey' }).styleOptions, ['elevated-cards', 'elevated-grey']);
+    assert.equal(config({ classes: 'elevated-grey' }).responsive.desktop.columns, 4);
+  });
+
+  it('offers Elevated cards in the Style options of List and Cards', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const models = JSON.parse(await readFile(new URL('../../component-models.json', import.meta.url), 'utf8'));
+    ['list', 'cards'].forEach((id) => {
+      const field = models.find((m) => m.id === id).fields.find((f) => f.name === 'classes');
+      assert.ok(field.options.some((o) => o.value === 'elevated-cards'), id);
+      assert.ok(field.options.some((o) => o.value === 'elevated-grey'), id);
+    });
+  });
+
   it('prefixes ids that do not start with a letter', () => {
     assert.equal(config({ componentid: '2026 Highlights' }).componentId, 'cards-2026-highlights');
     assert.equal(toSafeId('Our services', 'cards'), 'our-services');

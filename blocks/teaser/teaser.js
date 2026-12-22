@@ -53,8 +53,9 @@ let newTabHint = '';
 
 const LAYOUTS = ['no-image', 'background', 'card'];
 const BG_COLORS = ['grey', 'dark', 'dark-green', 'navy'];
-// Image position (Image & Text): beside the text (left, right) or above / below it
-const IMAGE_POSITIONS = ['left', 'right', 'top', 'bottom'];
+// Image position (Image & Text): beside the text (left, right), above / below it, or in the middle
+// of it (between the Description and the Short Description)
+const IMAGE_POSITIONS = ['left', 'right', 'top', 'bottom', 'middle'];
 // Text link is stored as tertiary (an empty value isn't delivered: the default style would apply)
 const LINK_STYLES = [
   'list',
@@ -63,6 +64,8 @@ const LINK_STYLES = [
   'secondary',
   'secondary-no-arrow',
   'tertiary',
+  // Text link (no arrow): the text link without its trailing arrow, e.g. with a CTA Icon before it
+  'tertiary-no-arrow',
   // Outline (pill): the design's outline CTA (styles.css a.button.outline), no trailing arrow
   'outline',
 ];
@@ -136,6 +139,10 @@ const OPTIONS = {
   eyebrowfontsize: [
     'eyebrow-size-12',
   ],
+  // Eyebrow Font weight: Semibold at every width (teaser.css), else the default Regular
+  eyebrowfontweight: [
+    'eyebrow-weight-semibold',
+  ],
   // Author designation size: 14px at every width (teaser.css), else the default 12px
   authordesignationsize: [
     'designation-size-14',
@@ -147,6 +154,10 @@ const OPTIONS = {
     'ratio-8-9',
     'ratio-1-1',
     'ratio-original',
+    // Fixed height: 540px high from 1024px, the width filling its column (teaser.css)
+    'ratio-fixed-height',
+    // Landscape (1280 × 875): the design's wide image, 1280 / 875.1 at every width (teaser.css)
+    'ratio-1280-875',
   ],
   imagecorners: [
     'square',
@@ -562,15 +573,17 @@ export default async function decorate(block) {
   if (author) intro.append(author);
   if (intro.children.length) header.append(intro);
 
-  // body: description, image (Text split), stats, links, short description
+  // body: description, image (Text split; Image & Text with Image position Middle), stats, links,
+  // short description
   const body = document.createElement('div');
   body.className = 'teaser-body';
   if (isOnByDefault(props.showdescription) && textOf(props.description)) {
     body.append(fromCell(props.description, 'div', 'teaser-description'));
   }
   const media = buildMedia(block, props, layout);
+  const middle = !!media && !layout && position === 'middle';
 
-  if (media && layout === 'no-image') body.append(media);
+  if (media && (layout === 'no-image' || middle)) body.append(media);
   const stats = buildStats(props.stats, 'teaser', statRows, hint);
   if (stats) body.append(stats);
   // Link CTA Alignment: right (default) with the description, left after the text (below the
@@ -605,6 +618,8 @@ export default async function decorate(block) {
   }
 
   block.classList.add(...styles);
+  // Image position Middle is the same on every screen: no Image position (mobile)
+  if (middle) block.classList.remove(...OPTIONS.imagepositionmobile);
   block.classList.toggle('buttons-inline', isOn(props.buttonssidebyside));
   // Teaser Content Fixed Width: the content at 824px (teaser.css .teaser-fixed-width)
   const fixedWidth = textOf(props.teaserfixedwidth).toLowerCase() === 'teaser-fixed-width';
@@ -613,14 +628,14 @@ export default async function decorate(block) {
   const titleSize = toClassName(textOf(props.titletype));
   block.classList.remove(...TITLE_SIZES);
   if (TITLE_SIZES.includes(titleSize)) block.classList.add(titleSize);
-  // Theme Dark (classes_theme): light text only, no background of its own (KB-D-103); not on
-  // BG Color Grey, where light text wouldn't be readable
-  if (bgColor === 'grey') block.classList.remove('theme-dark');
-  // the image beside, above or below the text (Image & Text) or behind it (Background image, Card)
+  // Theme (classes_theme) is no longer offered (KB-D-118): a Theme Dark saved before has no effect
+  block.classList.remove('theme-dark');
+  // the image beside, above or below the text (Image & Text) or behind it (Background image, Card);
+  // Image position Middle keeps it in the text (body above)
   const beside = media && layout !== 'no-image';
   const imageText = !!beside && !layout;
   IMAGE_POSITIONS.forEach((name) => block.classList.toggle(`image-${name}`, imageText && position === name && name !== 'left'));
   block.classList.toggle('teaser-has-media', imageText);
 
-  block.replaceChildren(...[beside ? media : null, content].filter(Boolean));
+  block.replaceChildren(...[beside && !middle ? media : null, content].filter(Boolean));
 }

@@ -32,7 +32,8 @@ import { currentBreakpoint } from '../../utils/viewport.js';
  *   select (multi: pages with every selected tag); the filter button opens the Advanced filter
  *   categories (options: the tags below each taxonomy root used by the pages; AND / OR)
  * - Cards: a hero spotlight first (Hero rule), standard cards in the Layout (masonry, grid,
- *   list) and Card style (default, compact, featured, mixed: report and image-less dark cards),
+ *   list) and Card style (default, compact, featured, mixed: report and image-less dark cards,
+ *   combined data: tags, title, then content type and date),
  *   a featured spotlight card after each page of cards (Featured rule, count)
  * - Cards: the content type and the date above the title (Blog | 27 Oct 2026)
  * - Load more adds the next cards, or with Disable load more, page numbers (Previous / Next)
@@ -44,7 +45,7 @@ import { currentBreakpoint } from '../../utils/viewport.js';
  */
 
 const LAYOUTS = ['masonry', 'grid', 'list'];
-const STYLES = ['default', 'compact', 'featured', 'mixed'];
+const STYLES = ['default', 'compact', 'featured', 'mixed', 'combined-data'];
 const SORTS = ['latest', 'featured', 'priority', 'alphabetical'];
 const FEATURED_RULES = ['featured', 'priority', 'manual'];
 const HERO_RULES = ['latest', 'featured', 'manual'];
@@ -165,6 +166,10 @@ function readConfig(block) {
     logic: pick(props.filterlogic, ['and', 'or'], 'and'),
     style: pick(props.cardstyle, STYLES, 'mixed'),
     featured: flag(props.enablefeatured, true),
+    // Card style Featured: Hide Read more link (the title becomes the card's link)
+    hideReadMore: flag(props.hidereadmore, false),
+    // Card styles Combined data and Featured: Disable content type (no content type | date line)
+    hideContentMeta: flag(props.disablecontentmeta, false),
     featuredRule: pick(props.featuredrule, FEATURED_RULES, 'featured'),
     featuredPages: [
       ...pathsOf(props.featureditems), ...pathsOf(props.featuredpages), ...items.featuredPages,
@@ -425,9 +430,24 @@ export default async function decorate(block) {
           return card('compact', [tagRow(page), titleLink(page), meta(page)]);
         }
         if (style === 'featured') {
+          // Hide Read more link: the title is the card's link instead of the call to action
+          const { hideReadMore } = config;
           return card('large', [
-            media(page, CARD_IMAGE), tagRow(page), element('h3', 'filter-list-card-title', titleOf(page)),
-            description(page), meta(page), action(page, t('readMore', 'Read more'), 'tertiary'),
+            media(page, CARD_IMAGE), tagRow(page),
+            hideReadMore ? titleLink(page) : element('h3', 'filter-list-card-title', titleOf(page)),
+            description(page), config.hideContentMeta ? null : meta(page),
+            hideReadMore ? null : action(page, t('readMore', 'Read more'), 'tertiary'),
+          ]);
+        }
+        // Combined data: the tags above the title, the content type and the date below it
+        // (MANUFACTURING / title / Events | 03 Dec 2026), no description
+        if (style === 'combined-data') {
+          return card('combined', [
+            media(page, CARD_IMAGE),
+            labelRow('filter-list-card-tags', tagsOf(page)),
+            titleLink(page),
+            config.hideContentMeta ? null
+              : labelRow('filter-list-card-meta', [eyebrowOf(page), buildTime(indexDate(page.publishDate), 'dd-mmm-yyyy')]),
           ]);
         }
         // the content type and the date above the title (Blog | 27 Oct 2026)
