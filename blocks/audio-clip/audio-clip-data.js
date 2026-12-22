@@ -11,21 +11,36 @@ export const DEFAULT_SKIP = 20;
 
 /**
  * The Select audio options: the site's own audio files in blocks/audio-clip/media/, served with
- * the code (for clips not in AEM Assets). A new option: the file in media/, an entry here and an
- * option of the audioPreset field (_audio-clip.json).
+ * the code (for clips not in AEM Assets), with their length in seconds: a stream that doesn't
+ * tell the browser its length (e.g. served through the author) still shows the total time. A new
+ * option: the file in media/, an entry here and an option of the audioPreset field
+ * (_audio-clip.json).
  */
 export const PRESET_AUDIO = {
-  'audio-1': 'tcs-webcast-mar05-2015.mp3',
+  'audio-1': { file: 'tcs-webcast-mar05-2015.mp3', duration: 1639.872 },
 };
 
 /**
- * The path of a Select audio option's file below the code base, else '' (no or unknown option).
+ * A Select audio option's file below the code base and its length, else null (no or unknown
+ * option).
  * @param {string} value the authored option, e.g. "audio-1"
- * @returns {string} e.g. "/blocks/audio-clip/media/tcs-webcast-mar05-2015.mp3"
+ * @returns {{path: string, duration: number}|null}
+ *   e.g. { path: "/blocks/audio-clip/media/tcs-webcast-mar05-2015.mp3", duration: 1639.872 }
  */
-export function presetAudioPath(value) {
-  const file = PRESET_AUDIO[String(value ?? '').trim().toLowerCase()];
-  return file ? `/blocks/audio-clip/media/${file}` : '';
+export function presetAudio(value) {
+  const preset = PRESET_AUDIO[String(value ?? '').trim().toLowerCase()];
+  return preset ? { path: `/blocks/audio-clip/media/${preset.file}`, duration: preset.duration } : null;
+}
+
+/**
+ * The clip's length: the browser's, else the known one (a Select audio file), else 0.
+ * @param {number} duration the media element's duration (NaN or Infinity while unknown)
+ * @param {number} [known] the known length
+ * @returns {number}
+ */
+export function lengthOf(duration, known = 0) {
+  if (Number.isFinite(duration) && duration > 0) return duration;
+  return Number.isFinite(known) && known > 0 ? known : 0;
 }
 
 /**

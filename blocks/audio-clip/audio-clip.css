@@ -201,7 +201,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--border-width-100);
   height: var(--audio-clip-wave-height);
 }
 
@@ -357,7 +356,12 @@
   margin-top: var(--space-400);
 }
 
-/* tablet (Figma 768: one row, 93px high, 18.3px apart) */
+/*
+ * tablet (Figma 768: one row, 93px high, 18.3px apart) and desktop: one row at every width. The
+ * gaps follow the player's width (cqi: the block is the size container, the player its full
+ * width), the design's at the design's width (18.3px at 640px, 40px at 1240px) and smaller below
+ * it, and the waveform shrinks, so Download and Share stay on the row (e.g. at 1280px screens)
+ */
 @media (width > 640px) {
   .audio-clip {
     --audio-clip-play-size: 3.2236rem; /* 51.6px */
@@ -367,7 +371,9 @@
     --audio-clip-skip-text: 0.2875rem;
     --audio-clip-wave-height: 3.24rem; /* 51.8px */
     --audio-clip-time-width: 4.2178rem; /* 67.5px */
-    --audio-clip-gap: 1.1448rem; /* 18.3px */
+    --audio-clip-gap: clamp(0.5rem, 2.86cqi, 1.1448rem); /* 18.3px at 640px */
+
+    container-type: inline-size;
   }
 
   .audio-clip .audio-clip-description {
@@ -379,7 +385,7 @@
 
   .audio-clip .audio-clip-player {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
     gap: var(--audio-clip-gap);
     min-height: 5.8145rem; /* 93px */
@@ -401,12 +407,18 @@
     height: 2.5759rem; /* 41.2px */
   }
 
-  .audio-clip .audio-clip-wave {
-    flex: 0 1 11.9rem; /* 190.4px */
+  .audio-clip .audio-clip-player > :not(.audio-clip-wave) {
+    flex-shrink: 0;
   }
 
-  .audio-clip .audio-clip-time {
-    flex-shrink: 0;
+  .audio-clip .audio-clip-wave {
+    flex: 0 1 11.9rem; /* 190.4px; shrinks first */
+    min-width: 5rem;
+  }
+
+  /* the status line (Audio unavailable) takes a row of its own */
+  .audio-clip .audio-clip-player:has(.audio-clip-status:not(:empty)) {
+    flex-wrap: wrap;
   }
 
   .audio-clip .audio-clip-status {
@@ -430,7 +442,7 @@
     --audio-clip-time-line-height: 1.5rem; /* 24px */
     --audio-clip-time-spacing: 0.0375rem; /* 0.6px */
     --audio-clip-time-width: 8.75rem; /* 140px */
-    --audio-clip-gap: var(--space-1000);
+    --audio-clip-gap: clamp(1.1448rem, 4.3cqi - 0.83rem, 2.5rem); /* 40px at 1240px */
   }
 
   .audio-clip .audio-clip-player {

@@ -8,8 +8,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
-  BARS, DEFAULT_SKIP, PRESET_AUDIO, SKIP_OPTIONS, fileNameOf, formatTime, jumpTo, presetAudioPath,
-  progressOf, skipSeconds,
+  BARS, DEFAULT_SKIP, PRESET_AUDIO, SKIP_OPTIONS, fileNameOf, formatTime, jumpTo, lengthOf,
+  presetAudio, progressOf, skipSeconds,
 } from '../../blocks/audio-clip/audio-clip-data.js';
 
 const root = new URL('../../', import.meta.url);
@@ -64,9 +64,18 @@ describe('Audio Clip data', () => {
   });
 
   it('finds the file of a Select audio option, nothing for none or an unknown one', () => {
-    assert.equal(presetAudioPath('audio-1'), '/blocks/audio-clip/media/tcs-webcast-mar05-2015.mp3');
-    assert.equal(presetAudioPath(' Audio-1 '), '/blocks/audio-clip/media/tcs-webcast-mar05-2015.mp3');
-    ['', 'audio-9', undefined, null].forEach((value) => assert.equal(presetAudioPath(value), ''));
+    const audio1 = { path: '/blocks/audio-clip/media/tcs-webcast-mar05-2015.mp3', duration: 1639.872 };
+    assert.deepEqual(presetAudio('audio-1'), audio1);
+    assert.deepEqual(presetAudio(' Audio-1 '), audio1);
+    ['', 'audio-9', undefined, null].forEach((value) => assert.equal(presetAudio(value), null));
+  });
+
+  it('uses the browser\'s length, else the known one, so the total time always shows', () => {
+    assert.equal(lengthOf(95, 1639.872), 95);
+    assert.equal(lengthOf(Infinity, 1639.872), 1639.872, 'a stream without its length');
+    assert.equal(lengthOf(NaN, 1639.872), 1639.872);
+    assert.equal(lengthOf(NaN), 0);
+    assert.equal(lengthOf(Infinity, 0), 0);
   });
 
   it('downloads the audio under its own file name', () => {
@@ -94,9 +103,9 @@ describe('Audio Clip model', () => {
       ['None (use the Audio file)', ''], ['Audio 1', 'audio-1'],
     ]);
     assert.deepEqual(field.options.slice(1).map(({ value }) => value), Object.keys(PRESET_AUDIO));
-    Object.values(PRESET_AUDIO).forEach((file) => assert.ok(
-      existsSync(new URL(`blocks/audio-clip/media/${file}`, root)),
-      `blocks/audio-clip/media/${file}`,
+    Object.values(PRESET_AUDIO).forEach(({ file, duration }) => assert.ok(
+      duration > 0 && existsSync(new URL(`blocks/audio-clip/media/${file}`, root)),
+      `blocks/audio-clip/media/${file} with its length`,
     ));
   });
 

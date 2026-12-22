@@ -29,7 +29,7 @@ import {
   isOnByDefault, readProperties, textOf,
 } from '../../utils/properties.js';
 import {
-  BARS, fileNameOf, formatTime, jumpTo, presetAudioPath, progressOf, skipSeconds,
+  BARS, fileNameOf, formatTime, jumpTo, lengthOf, presetAudio, progressOf, skipSeconds,
 } from './audio-clip-data.js';
 
 const TAB_MODEL = 'audio-clip-tab';
@@ -88,6 +88,8 @@ function buildBars(className = '') {
  * The player.
  * @param {Object} options
  * @param {string} options.src the audio file
+ * @param {number} [options.duration] its known length (a Select audio file), for streams that
+ *   don't tell the browser theirs
  * @param {string} options.name the player's accessible name
  * @param {number} options.skip seconds Back / Forward jump
  * @param {boolean} options.download show Download
@@ -96,7 +98,7 @@ function buildBars(className = '') {
  * @returns {HTMLElement}
  */
 function buildPlayer({
-  src, name, skip, download, share, t,
+  src, duration = 0, name, skip, download, share, t,
 }) {
   const player = document.createElement('div');
   player.className = 'audio-clip-player';
@@ -195,11 +197,12 @@ function buildPlayer({
   player.append(status);
 
   // state
-  const known = () => Number.isFinite(audio.duration) && audio.duration > 0;
+  // the length: the browser's, else the known one (a stream may not tell the browser its length)
+  const length = () => lengthOf(audio.duration, duration);
   const setDuration = () => {
-    if (!known()) return;
-    seek.max = String(Math.floor(audio.duration));
-    total.textContent = formatTime(audio.duration);
+    if (!length()) return;
+    seek.max = String(Math.floor(length()));
+    total.textContent = formatTime(length());
     seek.disabled = false;
   };
   const update = () => {
@@ -208,9 +211,9 @@ function buildPlayer({
     current.textContent = formatTime(now);
     seek.value = String(Math.floor(now));
     seek.setAttribute('aria-valuetext', t('audioPosition', '{current} of {total}', {
-      current: formatTime(now), total: known() ? formatTime(audio.duration) : '–',
+      current: formatTime(now), total: length() ? formatTime(length()) : '–',
     }));
-    wave.style.setProperty('--audio-clip-progress', `${(progressOf(now, audio.duration) * 100).toFixed(3)}%`);
+    wave.style.setProperty('--audio-clip-progress', `${(progressOf(now, length()) * 100).toFixed(3)}%`);
   };
   const setPlaying = (playing) => {
     player.classList.toggle('is-playing', playing);
@@ -253,11 +256,11 @@ function buildPlayer({
     else audio.pause();
   });
   back.addEventListener('click', () => {
-    audio.currentTime = jumpTo(audio.currentTime, -skip, audio.duration);
+    audio.currentTime = jumpTo(audio.currentTime, -skip, length());
     update();
   });
   forward.addEventListener('click', () => {
-    audio.currentTime = jumpTo(audio.currentTime, skip, audio.duration);
+    audio.currentTime = jumpTo(audio.currentTime, skip, length());
     update();
   });
   mute.addEventListener('click', () => {
@@ -379,10 +382,11 @@ export default async function decorate(block) {
   }
 
   // a Select audio option (the site's own file) wins over the Audio file
-  const preset = presetAudioPath(textOf(props.audiopreset));
-  const src = preset ? `${window.hlx.codeBasePath}${preset}` : audioUrl(props.audio);
+  const preset = presetAudio(textOf(props.audiopreset));
+  const src = preset ? `${window.hlx.codeBasePath}${preset.path}` : audioUrl(props.audio);
   const player = src ? buildPlayer({
     src,
+    duration: preset?.duration,
     name,
     skip: skipSeconds(textOf(props.skip)),
     download: isOnByDefault(props.download),

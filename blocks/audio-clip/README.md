@@ -254,6 +254,7 @@ None.
 - Up to 640px: the player in three rows (time and Download / Share; the waveform full width; Play 48px and Back / Forward / Mute), 16 x 18px padding, radius 9.6px, dividers hidden; the description 14px / 20px bold.
 - From 641px: one row, centred, at least 93px high (Play 51.6px, controls 15.4px, waveform 190.4px, time 7.7px, Download and Share 19.3px, 18.3px apart, 1px dividers 41.2px high).
 - From 1024px: one row at least 193px high (Play 107px, controls 32px, waveform 395 x 128px, 40px apart, 2px dividers 85.5px high, time 16px, Download and Share 40px).
+- The row never wraps: from 641px the gaps follow the player's width (the design's 18.3px at a 640px player and 40px at a 1240px player, less in between and below; `cqi`, the block is the size container) and the waveform shrinks (to 80px at least), so Download and Share stay on the row on 1024px to 1440px screens too (measured at 641, 700, 768, 900, 1023, 1024, 1100, 1265, 1280 and 1440px). Only the "Audio unavailable" line takes a row of its own.
 - In a full-width section the block keeps its content in the page gutter (`--page-gutter`), as the text around it; in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace it.
 
 ## For Developers
@@ -286,7 +287,7 @@ blocks/audio-clip/
 <!-- END GENERATED: files -->
 
 - `audio-clip.js` reads the properties (`readProperties`: `audio`, `audioname`, `title`, `titletype`, `description`, `skip`, `download`, `share`) and the Audio Clip Tab items (`itemRows` with `KEY_VALUE_ITEM`: a tab cell, the label, the content), builds the header, the player around a hidden `<audio preload="metadata">` and the tabs.
-- `audio-clip-data.js` (pure, unit tested in `test/audio-clip/audio-clip.test.mjs`): `formatTime`, `skipSeconds`, `jumpTo`, `progressOf` (the played share: the waveform's white layer is cut at it, `--audio-clip-progress`), `presetAudioPath` / `PRESET_AUDIO`, `fileNameOf`, `BARS` (the design's 62 bar heights).
+- `audio-clip-data.js` (pure, unit tested in `test/audio-clip/audio-clip.test.mjs`): `formatTime`, `skipSeconds`, `jumpTo`, `progressOf` (the played share: the waveform's white layer is cut at it, `--audio-clip-progress`), `presetAudio` / `PRESET_AUDIO` (each file with its length in seconds, used when the browser can't read it), `lengthOf`, `fileNameOf`, `BARS` (the design's 62 bar heights).
 - Icons: `play.svg`, `pause.svg`, `download.svg` (shared) and `audio-back.svg`, `audio-forward.svg`, `volume.svg`, `share-arrow.svg` (drawn from the design), through the button decorators (`--icon-url`).
 - No `CONTENT_TARGETS` entry in `decorators/motion-decorator.js`: the block animates as a whole.
 
@@ -331,7 +332,7 @@ blocks/audio-clip/
 
 - Share: once the design team confirms the action, turn `.audio-clip-share` into a button (or link) through the button decorators and add its placeholder.
 - A playback speed: a button in `.audio-clip-controls` setting `audio.playbackRate`, with a placeholder label.
-- Another Select audio option: put the file in `blocks/audio-clip/media/`, add it to `PRESET_AUDIO` in `audio-clip-data.js` (`audio-2`: the file name) and an option to the `audioPreset` field (`_audio-clip.json`, "Audio 2"), then `npm run build:json`; the test checks that every option has its file.
+- Another Select audio option: put the file in `blocks/audio-clip/media/`, add it to `PRESET_AUDIO` in `audio-clip-data.js` (`audio-2`: the file name and its length in seconds) and an option to the `audioPreset` field (`_audio-clip.json`, "Audio 2"), then `npm run build:json`; the test checks that every option has its file.
 - Other skip options: `SKIP_OPTIONS` in `audio-clip-data.js` and the `skip` field's options, with the test.
 
 ## For Site Administrators
@@ -364,7 +365,7 @@ blocks/audio-clip/
 | Symptom | Cause |
 |---|---|
 | "Audio unavailable" | The audio file isn't published in AEM Assets, was moved, or the browser can't play its format |
-| The time shows "–" for the length | The file's length isn't known yet (slow network) or the server doesn't send it |
+| The time shows "–" for the length | The file's length isn't known yet (slow network) or the server streams it without its length (e.g. through the AEM author). Select audio files show their stored length (`PRESET_AUDIO`); for an Audio file from AEM Assets, check the published page |
 | No player in Universal Editor | No Audio file chosen (the block shows a hint) |
 | The heading is H2 though another level was chosen | The page wasn't republished after the change |
 
@@ -405,3 +406,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 22 December 2026 | Created from the Figma "Audio Clip" (13561:42527); KB-D-110 Proposed; branch feature/sravan |
 | 22 December 2026 | Select audio (`audioPreset`: None, Audio 1): the site's own audio files in `blocks/audio-clip/media/` while the DAM has none; it wins over the Audio file, which is no longer required; branch feature/sravan |
 | 22 December 2026 | Matched to the Figma sizes and spacing at 1440 / 768 / 402 (title 40px / 56px medium, tablet and mobile controls and time at the design's sizes, tabs and tab content 16px, 1px tab underlines); Play / Pause without hover; the waveform's white fill follows the time continuously (it filled a bar per 1/62 of the clip: 26 seconds a bar for a 27-minute clip); the total time also from `durationchange`; branch feature/sravan |
+| 22 December 2026 | The player row never wraps (Download and Share went to a second line below 1440px): fluid gaps and a shrinking waveform from 641px; the total time from the Select audio file's stored length when the stream doesn't give the browser its length; branch feature/sravan |
