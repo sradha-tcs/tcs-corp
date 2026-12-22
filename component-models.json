@@ -30183,6 +30183,15 @@
                 "value": "row-header"
               }
             ]
+          },
+          {
+            "name": "Style",
+            "children": [
+              {
+                "name": "Financial (grid, centred figures, section rows)",
+                "value": "financial"
+              }
+            ]
           }
         ]
       },
