@@ -63,7 +63,8 @@ body.modal-open {
   background-color: var(--color-bg-default);
 }
 
-.modal dialog .section {
+/* the centred dialog: its padding is the sections' (full screen: as on a page) */
+.modal:not(.full-screen) dialog .section {
   padding: 0;
 }
 
@@ -76,5 +77,81 @@ body.modal-open {
 
   .modal dialog .modal-content {
     padding: 0 var(--space-800) var(--space-800);
+  }
+}
+
+/*
+ * Full screen (links to /modal/ pages and the Modal block, modal.js openModal; Figma TCS Designs -
+ * Prototypes, L3 9585:7872 desktop, 11976:15456 tablet, 11976:15567 mobile): the dialog covers
+ * the visible area edge to edge on the page background (white); the page's sections keep their
+ * own colours and are laid out as on a page (default content in the page gutter, blocks at their
+ * own width) from the top of the dialog. The close button, the X circle (a dark ring and X on a
+ * white circle, icons/x-circle.svg), lies over the content at the top right and stays there while
+ * the content scrolls: 32px, 16px from the top and 32px from the right on mobile; 40px, 16px /
+ * 24px on tablet; 40px, 56px / 80px from 1200px.
+ */
+.modal.full-screen dialog {
+  --modal-close-size: 2rem;
+  --modal-close-top: var(--space-400);
+  --modal-close-right: var(--space-800);
+
+  top: var(--modal-top, 0);
+  width: 100%;
+  max-width: 100%;
+  height: var(--modal-height, 100%);
+  max-height: var(--modal-height, 100%);
+  border-radius: 0;
+  clip-path: none;
+  transform: none;
+}
+
+.modal.full-screen dialog .modal-content {
+  padding: 0;
+}
+
+.modal.full-screen dialog .section > .default-content-wrapper {
+  padding-inline: var(--page-gutter);
+}
+
+/* text at the very top keeps clear of the button */
+.modal.full-screen dialog .modal-content > .section:first-child > .default-content-wrapper:first-child {
+  padding-inline-end: max(var(--page-gutter), calc(var(--modal-close-size) + var(--modal-close-right) + var(--space-400)));
+}
+
+/* the button takes no room: the content starts at the top, under it */
+.modal.full-screen dialog .close-button {
+  top: var(--modal-close-top);
+  width: var(--modal-close-size);
+  height: var(--modal-close-size);
+  margin: var(--modal-close-top) var(--modal-close-right) calc(-1 * (var(--modal-close-size) + var(--modal-close-top))) 0;
+  border: 0;
+  padding: 0;
+  background-color: var(--color-bg-default);
+  color: var(--color-text-default);
+}
+
+.modal.full-screen dialog .close-button::after {
+  width: 100%;
+  height: 100%;
+  mask-image: url('../../icons/x-circle.svg');
+}
+
+.modal.full-screen dialog .close-button:is(:hover, :focus-visible) {
+  border: 0;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-default);
+}
+
+@media (width >= 600px) {
+  .modal.full-screen dialog {
+    --modal-close-size: 2.5rem;
+    --modal-close-right: var(--space-600);
+  }
+}
+
+@media (width >= 1200px) {
+  .modal.full-screen dialog {
+    --modal-close-top: 3.5rem;
+    --modal-close-right: var(--space-2000);
   }
 }
