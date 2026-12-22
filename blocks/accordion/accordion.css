@@ -34,10 +34,10 @@
   margin: 0;
   padding: var(--space-600) 0.625rem var(--space-600) 0;
   color: var(--color-text-default);
-  font-size: var(--heading-font-size-m);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--heading-4-size);
+  font-weight: var(--heading-4-weight);
   line-height: var(--heading-line-height-m);
-  letter-spacing: calc(-0.015 * var(--heading-font-size-m));
+  letter-spacing: var(--heading-4-spacing);
   list-style: none;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -49,8 +49,6 @@
 
 .accordion .accordion-item-label > * {
   margin: 0;
-  font-size: inherit;
-  line-height: inherit;
 }
 
 .accordion .accordion-item-label > :first-child {
@@ -117,7 +115,9 @@
   border-top: var(--border-width-100) solid var(--color-border);
   color: var(--color-text-secondary);
   font-size: var(--body-size);
+  font-weight: var(--font-weight-regular);
   line-height: var(--body-line-height);
+  letter-spacing: calc(var(--body-letter-spacing) * var(--body-size));
 }
 
 .accordion .accordion-item-body > :first-child {
