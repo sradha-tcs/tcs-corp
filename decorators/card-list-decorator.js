@@ -24,7 +24,7 @@ import { moveInstrumentation } from '../scripts/scripts.js';
 import { pushComponents } from '../utils/analytics.js';
 import { readButtonOptions } from '../utils/buttons.js';
 import {
-  BREAKPOINTS, HEADINGS, featureCta, kindOf, revealsOnHover, showsCta, themeOf,
+  BREAKPOINTS, HEADINGS, STYLE_OPTIONS, featureCta, kindOf, revealsOnHover, showsCta, themeOf,
   visibleTags,
 } from '../utils/card-list-config.js';
 import { uniqueId } from '../utils/ids.js';
@@ -473,8 +473,11 @@ export function applyCardListLayout(block, config) {
     `style-${config.cardStyle}`,
     `ratio-${config.imageRatio}`,
     `panel-${config.panelHeight}`,
-    ...(config.styleOptions || []),
   );
+  // the resolved Style options, also over the classes AEM delivered: Elevated cards, grey brings
+  // Elevated cards, which wins over Impact cards
+  const styleOptions = config.styleOptions || [];
+  STYLE_OPTIONS.forEach((name) => block.classList.toggle(name, styleOptions.includes(name)));
 }
 
 /**

@@ -4,7 +4,7 @@ import {
   trackCardList,
 } from '../../decorators/card-list-decorator.js';
 import {
-  HEADINGS, PRESENTATION_PROPERTIES, normalizePresentation, pickValue,
+  HEADINGS, PRESENTATION_PROPERTIES, normalizePresentation, pickValue, withStyleClasses,
 } from '../../utils/card-list-config.js';
 import { matchCells, withoutTabCells } from '../../utils/cells.js';
 import { isEditing } from '../../utils/environment.js';
@@ -148,7 +148,10 @@ function readBlock(block) {
     if (model === 'card' || (!model && !PROPERTIES.has(key))) items.push(readCard(row));
     else if (key) [, props[key]] = cells;
   });
-  const raw = Object.fromEntries(Object.entries(props).map(([key, cell]) => [key, textOf(cell)]));
+  const values = Object.fromEntries(Object.entries(props)
+    .map(([key, cell]) => [key, textOf(cell)]));
+  // Style options arrive as block classes (AEM), a classes row only in markup made by hand
+  const raw = withStyleClasses(values, block.classList);
   return { props, raw, items };
 }
 
