@@ -310,11 +310,11 @@ The page's `region` metadata selects the contacts (`utils/data.js` `inRegion`); 
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Below 768px (mobile, tablet) | One column, groups 40px apart; title the H2 size (28px, 32px from 600px), 20px above the groups (40px from 600px); group headings the H4 size (20px, 22px from 600px), light; links 16px / 1.6 | Icons 1.5rem (`--icon-size-s`) | Tap a link to write or call |
+| Below 768px (mobile, tablet) | One column, groups 40px apart; title the H2 size (28px, 32px from 641px), 20px above the groups (40px from 641px); group headings the H4 size (20px, 22px from 641px), light; links 16px / 1.6 | Icons 1.5rem (`--icon-size-s`) | Tap a link to write or call |
 | 768px and wider | Contact columns 2 or 3 (`contact-columns-*`, CSS columns 24px apart, `--collection-section-item-gap`), filled top to bottom, a group never split; title 36px | Icons 1.5rem | As above |
-| 1200px and wider (desktop) | 5rem padding above and below (and at the sides in a fixed-width section); title 40px, group headings 24px | — | As above |
+| 1024px and wider (desktop) | 5rem padding above and below (and at the sides in a fixed-width section); title 40px, group headings 24px | — | As above |
 
-Sizes, gaps and colours follow the design tokens (KB-D-087): the default title, group and link colours are the text tokens (`--color-text-default`, `--color-text-brand`), so they follow the dark backgrounds' theme contract; the colour options are the palette (Black #000, Dark #303030, Light blue #a7c8f1). In a full-width section the block keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1200px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); the Additional tab's Padding left / right replace it.
+Sizes, gaps and colours follow the design tokens (KB-D-087): the default title, group and link colours are the text tokens (`--color-text-default`, `--color-text-brand`), so they follow the dark backgrounds' theme contract; the colour options are the palette (Black #000, Dark #303030, Light blue #a7c8f1). In a full-width section the block keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); the Additional tab's Padding left / right replace it.
 
 ## For Developers
 
@@ -478,6 +478,5 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
-| — | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px); the contact text on the D2 Body 2 tokens (`--body-2-size`, `--body-line-height-2`, `--body-letter-spacing-2`; same values); the title (Heading 2) and the region headings (Heading 4) in the D2 heading weight (600; were regular and light) | User request (feature/d2design) | 22 December 2026 |
 | 1.0 | New block: the media contacts of the Media Contacts sheet as an authorable block, grouped by designation and region; the Press Release template no longer appends them | Feature branch feature/media-contacts-block | 22 October 2026 |
 | — | Design system alignment: H2 / H4 heading tokens, header-to-content and item gaps, colour tokens instead of fixed RGB values, page gutter in full-width sections, focus offset token | KB-D-087 | 1 December 2026 |

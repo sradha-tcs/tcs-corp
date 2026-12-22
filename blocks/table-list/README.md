@@ -284,7 +284,7 @@ C = Diagonal arrow
 5. **Set the item options (Items tab).** Numbers, Item link and, for buttons, the Button text (default "Explore" in the page language).
 6. **Add items.** Select the Table List and use **Add (+)** → **Table List Item**. Fill Title, Description and Link; Number (blank for automatic 01, 02, …), Trademark and Button text are optional. Drag items in the content tree to reorder them.
 7. **Raise Maximum items** when you add more than 4 items; items above it aren't shown on the page (dimmed in the editor).
-8. **Preview** in Universal Editor Preview or on aem.page, at mobile (below 600px), tablet (600–1199px) and desktop (1200px and wider).
+8. **Preview** in Universal Editor Preview or on aem.page, at mobile (up to 640px), tablet (641–1023px) and desktop (1024px and wider).
 9. **Publish** the page from AEM; make sure the linked pages are published.
 10. **Validate the published output:** every arrow or button opens its page, the call to action renders, numbers and trademark signs are right.
 
@@ -311,7 +311,7 @@ Stored on a new component (definition template): `variations` = `"industries"`, 
 | Heading | `listHeading` | text | No | "" | — | — | Industries we serve |
 | Heading Type | `listHeadingType` | select | No | `h2` | H2 (`h2`), H3 (`h3`), H4 (`h4`) | Delivered with `listHeading` (field collapse). | h2 |
 | Eyebrow | `listEyebrow` | text | No | "" | — | Optional. A short label above the heading, e.g. Models & Data. | — |
-| Heading position | `headerPosition` | select | No | "" | Above the list (""), Beside the list (`beside`) | Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 1200px wide; above the list on tablet and mobile. | — |
+| Heading position | `headerPosition` | select | No | "" | Above the list (""), Beside the list (`beside`) | Beside the list: the eyebrow, heading and call to action in a column on the left of the list from 1024px wide; above the list on tablet and mobile. | — |
 | Maximum items | `maxCards` | number | No | `4` | numberMin: 1; numberMax: 20; customErrorMsg: Maximum items must be between 1 and 20. | Display between 1 and 20 items. | 3 |
 | Text | `viewAllLabel` | text | No | "" | — | Text of the link next to the heading, e.g. Industries or All Products & Platforms. | View all |
 | Link | `viewAllLink` | aem-content | No | — | — | Destination of the link next to the heading. The link is shown only when set. | /design-block-master/en/dummy-pages/industries |
@@ -368,7 +368,7 @@ Notes the tables can't show:
 - **Heading / Heading Type:** Heading Type collapses into the Heading (field collapse): the level is read from the delivered heading element (`h2`, `h3` or `h4`, else `h2`); only the text is kept. Item titles are one level below the heading (`h3` under `h2`); without a heading they are `h2`.
 - **Maximum items:** clamped to 1–10, 4 when empty or not a number. Items above it are left out on the page; in Universal Editor they stay selectable, dimmed (`table-list-item-hidden`).
 - **Text / Link / Style (call to action):** rendered when a Link or Text is set; on the page only with a Link (the editor shows a non-focusable preview without one). Text defaults to "View all" (placeholder `viewAll`). Link values: a page, `/path`, `#anchor` or `http(s)://…`; AEM content paths become published paths (`toSitePath`); other values (e.g. `mailto:`) are ignored.
-- **Numbers:** Show renders the item's Number or the zero-padded position (01, 02, …); Show on mobile only hides the numbers from 600px (`numbers-mobile`); Hide renders none.
+- **Numbers:** Show renders the item's Number or the zero-padded position (01, 02, …); Show on mobile only hides the numbers from 641px (`numbers-mobile`); Hide renders none.
 - **Item link:** Arrow and Diagonal arrow are links covering the whole row (accessible name "Explore {title}", placeholder `exploreItem`); Button is an outline button (accessible name "{text}: {title}", placeholder `itemLinkLabel`). Without a Link an arrow is a decorative `span` and a button is shown only in the editor.
 - **Button text:** the item's Button text (the Link's text, collapsed into the Link), else the block's Button text, else "Explore" (placeholder `explore`); a text equal to the URL or looking like a path is ignored.
 - **Trademark:** `tm` appends ™, `r` appends ® to the title in a `sup`; don't type the signs into the Title.
@@ -549,7 +549,7 @@ Personalization and fallback are the same for all: no personalization; the autho
 - **Fields:** Title, Description, Link per item; Heading and call to action.
 - **Dialog:** Variation 1; defaults: Style filled button, Numbers on mobile only, Item link Arrow.
 - **Rendering:** rows `main | description | action`; no divider below the last row.
-- **Responsive:** below 600px number and title above the description; from 600px three columns; the shared typography (see Responsive Behavior). (The former 5rem desktop inset is no longer in the CSS: the block takes the page gutter in a full-width section, KB-D-087.)
+- **Responsive:** up to 640px number and title above the description; from 641px three columns; the shared typography (see Responsive Behavior). (The former 5rem desktop inset is no longer in the CSS: the block takes the page gutter in a full-width section, KB-D-087.)
 - **Accessibility:** arrow link "Explore {title}" covers the row.
 - **Data layer:** clicks `interaction: link`.
 
@@ -573,8 +573,8 @@ C = Arrow
 - **Purpose / when to use:** transformation solutions with a large name and an explicit "Explore" button.
 - **Fields:** Title (up to about 25 characters recommended), Description, Link; Button text optional.
 - **Dialog:** Variation 2; defaults: Style outline button, Numbers hidden, Item link Button.
-- **Rendering:** `description | main | action`; title right-aligned from 600px; outline button `secondary`.
-- **Responsive:** stacked below 600px; the shared typography (see Responsive Behavior).
+- **Rendering:** `description | main | action`; title right-aligned from 641px; outline button `secondary`.
+- **Responsive:** stacked up to 640px; the shared typography (see Responsive Behavior).
 - **Accessibility:** button named "{text}: {title}".
 - **Data layer:** button clicks `interaction: link`, `dc:title` the accessible name.
 
@@ -598,7 +598,7 @@ C = Explore button
 - **Purpose / when to use:** products and platforms with numbers and trademark signs.
 - **Fields:** Title (up to about 15 characters recommended), Trademark, Description, Link; Number optional.
 - **Dialog:** Variation 3; defaults: Style text link, Numbers shown, Item link Diagonal arrow.
-- **Rendering:** `description | main | action` with 2px light grey dividers; the number in `--slate-500` (#949494) at every width: 3:1, enough for its 24px large text from 1200px; below 1200px (18 / 22px) it is a known contrast exception (KB-D-106).
+- **Rendering:** `description | main | action` with 2px light grey dividers; the number in `--slate-500` (#949494) at every width: 3:1, enough for its 24px large text from 1024px; below 1024px (18 / 22px) it is a known contrast exception (KB-D-106).
 - **Responsive:** the shared typography (see Responsive Behavior); desktop columns 476 : 695 : auto.
 - **Accessibility:** diagonal arrow link "Explore {title}" (the trademark sign isn't part of the name).
 - **Data layer:** clicks `interaction: link`.
@@ -650,7 +650,7 @@ Scenario: Products & Platforms showcase (Variation 3, handover 6.18.17).
 Steps: add the Table List; choose Variation 3; fill the heading and call to action; add four items; preview at 375, 768 and 1440px; publish.
 
 - **Expected output:** the heading with the text link; rows 01 TwinX™, 02 ignio®, 03 TCS BaNCS®, 04 Quartz™ with descriptions and diagonal arrows; item titles H3; AEM paths in links become published paths.
-- **Responsive:** stacked description above number and title below 600px; side by side from 600px.
+- **Responsive:** stacked description above number and title up to 640px; side by side from 641px.
 - **Accessibility:** arrows named "Explore TwinX", …; the list is `role="list"`.
 - **Analytics / data layer:** `table-list-1` (or the Anchor ID) in the data layer; arrow clicks `cmp:click` with `interaction: link`.
 - **Personalization fallback:** none; the authored rows render.
@@ -675,9 +675,9 @@ Steps: add the Table List; choose Variation 3; fill the heading and call to acti
 - **Accessible names:** arrows "Explore {title}" (else "Explore"); item buttons "{text}: {title}"; the call to action uses its text. The name uses the title, else the description, else the link text.
 - **Unlinked states:** an arrow without a Link is `aria-hidden`; button and call to action previews without a Link (editor only) are `aria-hidden` with `tabindex="-1"`.
 - **Reduced motion:** the arrow transition is off; the Additional tab animation doesn't play.
-- **Contrast:** the products number uses `--slate-500` (#949494, 3:1) at every width: enough for large text from 1200px (24px); below 1200px (18 / 22px) it fails WCAG 1.4.3 (4.5:1 needed), a known exception (KB-D-106); text uses the design-system aliases `--color-text` and `--color-text-secondary`, which map to the site's theme tokens.
+- **Contrast:** the products number uses `--slate-500` (#949494, 3:1) at every width: enough for large text from 1024px (24px); below 1024px (18 / 22px) it fails WCAG 1.4.3 (4.5:1 needed), a known exception (KB-D-106); text uses the design-system aliases `--color-text` and `--color-text-secondary`, which map to the site's theme tokens.
 - **Empty states:** no empty headings on the page; no loading state (authored content).
-- **Reflow:** single column stacks below 600px.
+- **Reflow:** single column stacks up to 640px.
 
 **Author responsibilities:** a Link on every item; Heading Type without skipped levels; Trademark instead of typed signs; descriptions meaningful on their own; specific call to action text.
 
@@ -710,11 +710,11 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| Mobile (below 600px) | Heading H2/H3/H4: 28/24/20px; titles 18px medium; descriptions 18px; block padding 40px above and below; heading 20px above the rows; call to action wraps below the heading when it doesn't fit; Variation 1: number and title above the description, arrow on the right; Variation 2: description, title and button stacked; Variation 3: description above number and title, arrow on the right | No images; SVG arrow masks | Numbers shown with Show and Show on mobile only |
-| Tablet (600–1199px) | Heading H2/H3/H4: 36/28/22px; titles 22px; block padding 80px; heading 40px above the rows; rows side by side: `main description action` (Variation 1) or `description main action` (Variations 2 and 3, title right-aligned) | — | Show on mobile only hides the numbers |
-| Desktop (1200px and wider) | Heading H2/H3/H4: 40/28/24px; titles 24px; block padding 120px; Variation 3 in 476 : 695 : auto columns | — | Hover or focus on a row linked by its arrow (any width): every arrow (plain, diagonal and circled) turns 45 degrees (`--table-list-arrow-hover-rotation`) and takes the hover colour, the title and description move in by 8px (not for reduced motion); rows without a link don't move. Heading position Beside puts the header in a column next to the list from 1200px (above it on tablet and mobile) |
+| Mobile (up to 640px) | Heading H2/H3/H4: 28/24/20px; titles 18px medium; descriptions 18px; block padding 40px above and below; heading 20px above the rows; call to action wraps below the heading when it doesn't fit; Variation 1: number and title above the description, arrow on the right; Variation 2: description, title and button stacked; Variation 3: description above number and title, arrow on the right | No images; SVG arrow masks | Numbers shown with Show and Show on mobile only |
+| Tablet (641–1023px) | Heading H2/H3/H4: 36/28/22px; titles 22px; block padding 80px; heading 40px above the rows; rows side by side: `main description action` (Variation 1) or `description main action` (Variations 2 and 3, title right-aligned) | — | Show on mobile only hides the numbers |
+| Desktop (1024px and wider) | Heading H2/H3/H4: 40/28/24px; titles 24px; block padding 120px; Variation 3 in 476 : 695 : auto columns | — | Hover or focus on a row linked by its arrow (any width): every arrow (plain, diagonal and circled) turns 45 degrees (`--table-list-arrow-hover-rotation`) and takes the hover colour, the title and description move in by 8px (not for reduced motion); rows without a link don't move. Heading position Beside puts the header in a column next to the list from 1024px (above it on tablet and mobile) |
 
-Spacing follows the design's collection section (KB-D-087): the block padding is `--page-block-padding` (40 / 80 / 120px; Variation 4 has none), the heading `--section-header-content-gap` above the rows (Variation 4 keeps 40px, Heading position Beside 24px), the rows `--collection-section-item-gap` apart (16px below 600px, 24px from 600px). **Heading typography:** the heading follows its selected semantic level using the responsive global style variables from the design-system guide: H2 (`--heading-2-size` / `--heading-2-line-height`) is 28 / 36 / 40px with line-height 33.6 / 43.2 / 48px; H3 (`--heading-3-size` / `--heading-3-line-height`) is 24 / 28 / 28px with line-height 30 / 35 / 35px; H4 (`--heading-4-size` / `--heading-4-line-height`) is 20 / 22 / 24px with line-height 26 / 28.6 / 31.2px (mobile / tablet / desktop). All are regular weight, and the H2–H4 sizes apply in every variation, including Heading position Beside. H1 remains readable for legacy content but is not offered in the dialog; an untyped heading defaults to H2. **Other typography remains shared across all six variations:** the eyebrow `--body-font-size-xs` (12px), regular, secondary, 16px above the heading; the titles `--heading-font-size-s` (18px), `--heading-font-size-m` from 600px (22 / 24px), medium; the descriptions Body large `--body-font-size-l` (18px), regular, `--color-text-secondary` (also on the dark backgrounds, #cdcdcd), at most 38ch wide; secondary buttons in the rows in the secondary text colour, the default text colour on hover. The eyebrow stays a paragraph. The former per-variation sizes (Variation 2 4rem, Variation 3 5.625rem, Approach uppercase titles) are no longer applied. **Gray descriptions** has no visible effect any more: descriptions are always secondary grey (the option stays for the Table Lists authored with it). The call to action takes the button type (14px) at every width. Dividers are `--color-border-neutral-tertiary` (#b2b2b2; Variation 3 `--color-border-default`, `--color-border-neutral-secondary` on the dark backgrounds, whose secondary text is #cdcdcd). The block no longer has its own maximum widths (402 / 1024 / 1440px): in a full-width section it fills the section (with its Background colour) and keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1200px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
+Spacing follows the design's collection section (KB-D-087): the block padding is `--page-block-padding` (40 / 80 / 120px; Variation 4 has none), the heading `--section-header-content-gap` above the rows (Variation 4 keeps 40px, Heading position Beside 24px), the rows `--collection-section-item-gap` apart (16px up to 640px, 24px from 641px). **Heading typography:** the heading follows its selected semantic level using the responsive global style variables from the design-system guide: H2 (`--heading-2-size` / `--heading-2-line-height`) is 28 / 36 / 40px with line-height 33.6 / 43.2 / 48px; H3 (`--heading-3-size` / `--heading-3-line-height`) is 24 / 28 / 28px with line-height 30 / 35 / 35px; H4 (`--heading-4-size` / `--heading-4-line-height`) is 20 / 22 / 24px with line-height 26 / 28.6 / 31.2px (mobile / tablet / desktop). All are regular weight, and the H2–H4 sizes apply in every variation, including Heading position Beside. H1 remains readable for legacy content but is not offered in the dialog; an untyped heading defaults to H2. **Other typography remains shared across all six variations:** the eyebrow `--body-font-size-xs` (12px), regular, secondary, 16px above the heading; the titles `--heading-font-size-s` (18px), `--heading-font-size-m` from 641px (22 / 24px), medium; the descriptions Body large `--body-font-size-l` (18px), regular, `--color-text-secondary` (also on the dark backgrounds, #cdcdcd), at most 38ch wide; secondary buttons in the rows in the secondary text colour, the default text colour on hover. The eyebrow stays a paragraph. The former per-variation sizes (Variation 2 4rem, Variation 3 5.625rem, Approach uppercase titles) are no longer applied. **Gray descriptions** has no visible effect any more: descriptions are always secondary grey (the option stays for the Table Lists authored with it). The call to action takes the button type (14px) at every width. Dividers are `--color-border-neutral-tertiary` (#b2b2b2; Variation 3 `--color-border-default`, `--color-border-neutral-secondary` on the dark backgrounds, whose secondary text is #cdcdcd). The block no longer has its own maximum widths (402 / 1024 / 1440px): in a full-width section it fills the section (with its Background colour) and keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
 
 ## For Developers
 
@@ -743,7 +743,7 @@ blocks/table-list/
 <!-- END GENERATED: files -->
 
 - **JavaScript (`table-list.js`):** `decorate` loads the placeholders, reads the block (`readBlock`), adds the classes `{variation}` and `numbers-{value}`, maps a stored Motion Type (`addLegacyMotion`), builds the header (`buildHeader`) and the items (`decorateItem`), and replaces the block's children with the header and `div.table-list-items`.
-- **CSS (`table-list.css`):** grid areas per variation, mobile first with `min-width` 600px and 1200px; arrows as CSS masks; the arrow link's `::after` covers the row; description links raised above it.
+- **CSS (`table-list.css`):** grid areas per variation, mobile first with `min-width` 641px and 1024px; arrows as CSS masks; the arrow link's `::after` covers the row; description links raised above it.
 - **Input DOM:** key-value rows (`name | value`, keys compared by `normalizeKey` against `FIELDS`); when no row is keyed, single-cell rows are matched to the fields in model order by content (`matchCells` with `PROPERTY_MATCHERS`). Item rows: in the editor `data-aue-model="table-list-card"`; on the page rows with more than two cells. Item cells (number, title, trademark, description, link) are matched by content (`ITEM_MATCHERS`: a 1–3 digit number, `tm` / `r`, a link), so fields AEM leaves out don't shift the others. A two-cell row that isn't a property (or `data-aue-model="table-list-header"`) is the legacy header.
 - **Rendered DOM:** `div.table-list.{variation}.numbers-{show|mobile|hide}` > `div.table-list-header` (`h2|h3|h4.table-list-heading`, `p.table-list-cta > a.button`) and `div.table-list-items[role=list]` > `div.table-list-item[role=listitem]` (the authored row, kept for its instrumentation) > `div.table-list-main` (`span.table-list-number`, `hN.table-list-title` with `sup.table-list-trademark`), `div.table-list-description`, `div.table-list-action` (`a.table-list-arrow.{arrow|arrow-up-right}`, `span.table-list-arrow` or `a.button.secondary`). Editor only: `table-list-item-hidden`.
 - **Decoration flow:** synchronous after the placeholders are loaded; no observers or listeners besides the click guard on editor-only previews.
@@ -808,7 +808,7 @@ graph LR
 
 | Test ID | Scenario | Configuration | Expected result |
 | ------- | -------- | ------------- | --------------- |
-| TABLE-LIST-QA-01 | Default | New block, 4 items with title, description, link | Variation 1: filled call to action (with a Link), arrows, numbers only below 600px |
+| TABLE-LIST-QA-01 | Default | New block, 4 items with title, description, link | Variation 1: filled call to action (with a Link), arrows, numbers only up to 640px |
 | TABLE-LIST-QA-02 | Variation 2 | Variation 2 | Outline call to action, no numbers, outline Explore buttons |
 | TABLE-LIST-QA-03 | Variation 3 | Variation 3, trademarks | Text link, numbers 01–04, diagonal arrows, ™ / ® after titles |
 | TABLE-LIST-QA-04 | Option overrides | Style Text link, Numbers Hide, Item link Button on Variation 1 | Overrides applied |
@@ -892,7 +892,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
-| — | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px); Heading position Beside from 1200px | User request (feature/d2design) | 22 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.8 | Dialog tabs Content / Items / Additional | docs/handover revision history | 17 October 2026 |
 | Handover 2.18 | Additional tab Content animation; Table List Motion Type kept, replaced by the new fields when set | docs/handover revision history | 18 October 2026 |

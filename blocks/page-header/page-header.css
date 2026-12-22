@@ -36,7 +36,7 @@
   text-transform: uppercase;
 }
 
-/* the date line: 14px medium (12px from 1200px) */
+/* the date line: 14px medium (12px from 1024px) */
 .page-header :is(.page-header-date, .page-header-reading-time, .page-header-meta-line) {
   margin: 0;
   color: var(--color-text-default);
@@ -69,7 +69,7 @@
   margin: 0;
   color: var(--color-text-default);
   font-size: var(--heading-font-size-xxl);
-  font-weight: var(--heading-1-weight);
+  font-weight: var(--font-weight-regular);
   line-height: 1.2;
   letter-spacing: calc(var(--heading-letter-spacing-xxl) * var(--heading-font-size-xxl));
 }
@@ -369,10 +369,10 @@
 }
 
 /*
- * two columns from 600px: secondary and display side by side, the landing text next to its
+ * two columns from 641px: secondary and display side by side, the landing text next to its
  * image; the article's title and text side by side only when each has 480px (30rem)
  */
-@media (width >= 600px) {
+@media (width > 640px) {
   .page-header .page-header-meta-row {
     gap: var(--space-400);
   }
@@ -406,7 +406,7 @@
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .page-header {
     padding-top: var(--space-3000);
   }
@@ -431,7 +431,7 @@
  * widths); desktop H1 64, H2 48, H3 40, H4 28, H5 24, H6 20px; tablet and mobile H1 40, H2 32,
  * H3 28, H4 24, H5 18, H6 16px. Nothing selected keeps the layout's size; the title stays the H1.
  */
-@media (width < 600px) {
+@media (width <= 640px) {
   .page-header:is(.title-mobile-h1, .title-mobile-h2, .title-mobile-h3, .title-mobile-h4, .title-mobile-h5, .title-mobile-h6) .page-header-title {
     font-size: var(--page-header-title-size);
     letter-spacing: calc(-0.03 * var(--page-header-title-size));
@@ -445,7 +445,7 @@
   .page-header.title-mobile-h6 .page-header-title { --page-header-title-size: 1rem; }
 }
 
-@media (600px <= width < 1200px) {
+@media (640px < width < 1024px) {
   .page-header:is(.title-tablet-h1, .title-tablet-h2, .title-tablet-h3, .title-tablet-h4, .title-tablet-h5, .title-tablet-h6) .page-header-title {
     font-size: var(--page-header-title-size);
     letter-spacing: calc(-0.03 * var(--page-header-title-size));
@@ -459,7 +459,7 @@
   .page-header.title-tablet-h6 .page-header-title { --page-header-title-size: 1rem; }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .page-header:is(.title-desktop-h1, .title-desktop-h2, .title-desktop-h3, .title-desktop-h4, .title-desktop-h5, .title-desktop-h6) .page-header-title {
     font-size: var(--page-header-title-size);
     letter-spacing: calc(-0.03 * var(--page-header-title-size));

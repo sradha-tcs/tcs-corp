@@ -13,20 +13,11 @@
  * nav's own mode when it loads, so a guess only decides the first paint (no layout shift when
  * it matches).
  */
-/**
- * the header's own devices (blocks/tcs-header: its desktop logo bar from 1024px, KB-D-077; the
- * --nav-height of styles/styles.css), not the D2 ranges of utils/viewport.js, so a remembered
- * height always belongs to the header's layout at that width
- * @returns {'desktop'|'tablet'|'mobile'}
- */
-function headerBreakpoint() {
-  if (window.matchMedia('(min-width: 1024px)').matches) return 'desktop';
-  return window.matchMedia('(min-width: 641px)').matches ? 'tablet' : 'mobile';
-}
+import { currentBreakpoint } from './viewport.js';
 
 // v2: heights remembered before the header Canvas left the header's flow included the Canvas;
 // v3: tablet heights remembered before the tablet bar went from 124px to 90px
-const key = () => `header-height-v4-${headerBreakpoint()}`;
+const key = () => `header-height-v4-${currentBreakpoint()}`;
 const MIN_HEADER_HEIGHTS = { mobile: 5.625, tablet: 5.625, desktop: 7.75 };
 const OVERLAY_KEY = 'header-overlay-v1';
 const OVERLAYS = ['always', 'never'];
@@ -91,7 +82,7 @@ export function initialOverlay(authored, remembered) {
  */
 export function reserveHeaderSpace() {
   try {
-    const breakpoint = headerBreakpoint();
+    const breakpoint = currentBreakpoint();
     const rem = parseFloat(localStorage.getItem(key()));
     if (rem > 0) {
       const height = Math.max(rem, MIN_HEADER_HEIGHTS[breakpoint]);

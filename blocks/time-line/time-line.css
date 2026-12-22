@@ -1,8 +1,8 @@
 /*
  * Time Line: a horizontal timeline of milestone cards of the same height on a light grey
  * background, each image filling what its text leaves (the approved screenshots of 9 December
- * 2026). Mobile first, the site's breakpoints: @media (width >= 600px) tablet,
- * @media (width >= 1200px) desktop (KB-D-087; media queries can't use variables).
+ * 2026). Mobile first, the site's breakpoints: @media (width > 640px) tablet,
+ * @media (width >= 1024px) desktop (KB-D-087; media queries can't use variables).
  *
  * No value is written in a rule: the rules use the variables of styles/styles.css and the
  * block's own, which are all declared on .time-line below (and changed per breakpoint there).
@@ -97,13 +97,13 @@
   color: var(--time-line-text-color);
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .time-line {
     --time-line-card: 18.75rem;
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .time-line {
     --time-line-card: 19.8125rem; /* design: 317px */
     --time-line-arrow-size: var(--button-height); /* design: 50px */
@@ -301,12 +301,12 @@
   letter-spacing: var(--space-0);
 }
 
-/* the title: D2 Heading 5 (600) */
+/* the title: Heading 5 medium */
 .time-line .time-line-item-title {
   margin: var(--space-0);
   color: var(--time-line-text-color);
   font-size: var(--heading-font-size-s);
-  font-weight: var(--heading-5-weight);
+  font-weight: var(--font-weight-medium);
   line-height: var(--heading-line-height-s);
   letter-spacing: var(--space-0);
   overflow-wrap: anywhere;

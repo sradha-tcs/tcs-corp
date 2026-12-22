@@ -379,7 +379,7 @@ B = Theme Dark background
 5. **Style tab, per device.** Turn **Show on desktop / tablet / mobile** off where it isn't wanted; set **Desktop / Tablet / Mobile width, thickness and alignment** ("As Appearance" keeps the values above) and **top / bottom spacing** per device (Default 1.5rem, i.e. 24px); turn on **Use section padding** to drop the separator's own spacing.
 6. **Style tab, extras.** **Animate on view** (Fade, Draw from start, Draw from center) with its **Reduced motion fallback**; **Print**; **Analytics** with an **Analytics label**.
 7. **Additional tab.** Anchor ID, Hide block and Padding / Margin (no animation fields: the Separator has its own Animate on view).
-8. **Preview and publish.** Check the separator at desktop (from 1200px), tablet (600–1199px) and mobile (under 600px) widths in Preview; publish the page.
+8. **Preview and publish.** Check the separator at desktop (from 1024px), tablet (641–1023px) and mobile (under 641px) widths in Preview; publish the page.
 9. **Validate the published output.** The line appears only on the intended devices with the intended spacing; a Semantic separator is in the accessibility tree as a separator.
 
 **Minimum required content:** none (an empty separator is a Default, Decorative line). **Recommended:** the right Accessibility mode. **Optional:** everything else.
@@ -422,13 +422,13 @@ Stored on a new component (definition template): `accessibilityMode` = `"decorat
 | Show on desktop | `showDesktop` | boolean | No | `true` | on / off | — | false |
 | Show on tablet | `showTablet` | boolean | No | `true` | on / off | — | false |
 | Show on mobile | `showMobile` | boolean | No | `true` | on / off | — | false |
-| Desktop width | `desktopWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | 1200px and wider | 50-percent |
+| Desktop width | `desktopWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | 1024px and wider | 50-percent |
 | Desktop thickness | `desktopThickness` | select | No | `inherit` | As Appearance (`inherit`), Thin (1px) (`thin`), Medium (2px) (`medium`), Thick (3px) (`thick`) | — | medium |
 | Desktop alignment | `desktopAlignment` | select | No | `inherit` | As Appearance (`inherit`), Start (`start`), Center (`center`), End (`end`) | — | start |
-| Tablet width | `tabletWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | 600 to 1199px | 50-percent |
+| Tablet width | `tabletWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | 641 to 1023px | 50-percent |
 | Tablet thickness | `tabletThickness` | select | No | `inherit` | As Appearance (`inherit`), Thin (1px) (`thin`), Medium (2px) (`medium`), Thick (3px) (`thick`) | — | thick |
 | Tablet alignment | `tabletAlignment` | select | No | `inherit` | As Appearance (`inherit`), Start (`start`), Center (`center`), End (`end`) | — | center |
-| Mobile width | `mobileWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | below 600px | 100-percent |
+| Mobile width | `mobileWidth` | select | No | `inherit` | As Appearance (`inherit`), 25% (`25-percent`), 50% (`50-percent`), 75% (`75-percent`), 100% (`100-percent`), Content width (`content-width`), Full bleed (section edge to edge) (`full-bleed`) | up to 640px | 100-percent |
 | Mobile thickness | `mobileThickness` | select | No | `inherit` | As Appearance (`inherit`), Thin (1px) (`thin`), Medium (2px) (`medium`), Thick (3px) (`thick`) | — | thin |
 | Mobile alignment | `mobileAlignment` | select | No | `inherit` | As Appearance (`inherit`), Start (`start`), Center (`center`), End (`end`) | — | center |
 | Desktop top spacing | `desktopTopSpacing` | select | No | `default` | Default (`default`), None (`none`), 2XS (4px) (`2xs`), XS (8px) (`xs`), Small (16px) (`small`), Medium (24px) (`medium`), Large (40px) (`large`), XL (64px) (`xl`), 2XL (80px) (`2xl`) | — | xl |
@@ -577,12 +577,12 @@ D = Desktop width
 
 | Callout | Field | Value | Reason | Expected result |
 | ------- | ----- | ----- | ------ | --------------- |
-| A | Show on desktop | On | Divider between desktop columns | Visible from 1200px |
-| B | Show on tablet | Off | Columns stack | Hidden 600–1199px, no spacing |
-| C | Show on mobile | Off | Columns stack | Hidden under 600px, no spacing |
+| A | Show on desktop | On | Divider between desktop columns | Visible from 1024px |
+| B | Show on tablet | Off | Columns stack | Hidden 641–1023px, no spacing |
+| C | Show on mobile | Off | Columns stack | Hidden under 641px, no spacing |
 | D | Desktop width | As Appearance | Keep the Appearance width | Unchanged on desktop |
 
-Author action: set the toggles. Expected preview: the line only at desktop widths. Business rule: hidden on every device shows nothing on the page and a dashed note in the editor. Validation: resize the preview across 600px and 1200px. Common mistake: turning all three off; resolution: delete the separator instead.
+Author action: set the toggles. Expected preview: the line only at desktop widths. Business rule: hidden on every device shows nothing on the page and a dashed note in the editor. Validation: resize the preview across 641px and 1024px. Common mistake: turning all three off; resolution: delete the separator instead.
 
 ### Authoring Step 4: Preview, publish and verify
 
@@ -650,7 +650,7 @@ Auto follows the section: the dark palette inside `.section.dark` and inside a S
 
 ### Widths, maximum width, alignment, stretch
 
-25 / 50 / 75 / 100 %, Content width, Full bleed; Maximum width Small to Extra large or Content container; Alignment Start / Center / End (logical, right-to-left aware); Stretch to container width (legacy) fills the container; Respect content maximum width caps every width at `--content-max-width`. In a full-width section (no section gutter) the line takes the page gutter, `--page-gutter` (D2 LR Padding 16 / 24 / 80px; from 1200px at least 80px and wider on screens over 1728px, KB-D-125), as the design's rules between text content, and the widths are shares of the width inside it; Full bleed (also per device) drops the gutter and runs edge to edge. In a Fixed Width section the section's gutter applies and Full bleed uses the section's inline padding, so it never overflows the page.
+25 / 50 / 75 / 100 %, Content width, Full bleed; Maximum width Small to Extra large or Content container; Alignment Start / Center / End (logical, right-to-left aware); Stretch to container width (legacy) fills the container; Respect content maximum width caps every width at `--content-max-width`. In a full-width section (no section gutter) the line takes the page gutter, `--page-gutter` (14 / 64 / 100px; from 1024px at least 100px and wider on screens over 1728px, KB-D-087), as the design's rules between text content, and the widths are shares of the width inside it; Full bleed (also per device) drops the gutter and runs edge to edge. In a Fixed Width section the section's gutter applies and Full bleed uses the section's inline padding, so it never overflows the page.
 
 ### Decorations: dot, square, diamond
 
@@ -703,7 +703,7 @@ Steps: add the separator between the two stories (Authoring Step 1), set the Sty
 
 Expected output: a 2px grey line at half the content width, centred, with a diamond in its middle and 2.5rem above and below on desktop (1.5rem default on tablet and mobile).
 
-Responsive: the desktop spacing applies from 1200px; tablet and mobile use the default spacing.
+Responsive: the desktop spacing applies from 1024px; tablet and mobile use the default spacing.
 
 Accessibility: a named separator in the accessibility tree; the diamond is hidden from assistive technology.
 
@@ -765,12 +765,12 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| < 600px (mobile) | `hide-mobile`, `mobile-width-*`, `mobile-thickness-*`, `mobile-align-*`, `mobile-top-*` / `mobile-bottom-*` apply | No images | None |
-| 600–1199px (tablet) | The `tablet-*` classes apply | No images | None |
-| >= 1200px (desktop) | The `desktop-*` classes apply | No images | None |
+| <= 640px (mobile) | `hide-mobile`, `mobile-width-*`, `mobile-thickness-*`, `mobile-align-*`, `mobile-top-*` / `mobile-bottom-*` apply | No images | None |
+| 641–1023px (tablet) | The `tablet-*` classes apply | No images | None |
+| >= 1024px (desktop) | The `desktop-*` classes apply | No images | None |
 | All | General settings where no breakpoint value is set; in full-width sections the line inside `--page-gutter` (none for Full bleed); print and forced-colours rules | — | Animation once on view |
 
-The CSS uses range media queries (`width < 600px`, `600px <= width < 1200px`, `width >= 1200px`), so a breakpoint value applies only within its range (these per-device overrides need ranges, unlike the site's mobile-first queries); there are no resize listeners.
+The CSS uses range media queries (`width <= 640px`, `640px < width < 1024px`, `width >= 1024px`), so a breakpoint value applies only within its range (these per-device overrides need ranges, unlike the site's mobile-first queries); there are no resize listeners.
 
 ## For Developers
 
@@ -966,7 +966,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
-| — | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px); the Desktop / Tablet / Mobile settings' help texts name the new ranges | User request (feature/d2design) | 22 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.8 | Dialog reduced to General / Style / Additional (fields and stored values unchanged) | docs/handover revision history | 17 October 2026 |
 | Handover 2.27 | Width "Auto" and variant "Custom" removed from the dialog (values still read) | docs/handover revision history | 19 October 2026 |

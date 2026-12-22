@@ -636,7 +636,7 @@ E = Hero spotlight in the preview
 | When to use / not | Mixed content with varying card heights; not when rows must align (Grid) |
 | Fields / dialog | Default layout = Masonry (the default) |
 | Rendering | `div.filter-list-grid.layout-masonry` with `masonry-native` (CSS `grid-template-rows: masonry` where supported) or `masonry-spans` (`decorators/masonry-decorator.js` sets each card's row span; spotlights start below every column) |
-| Desktop / tablet / mobile | 4 columns from 1200px (3 for Featured style), 3 from 768px (2 for Featured), 2 from 600px, 1 below |
+| Desktop / tablet / mobile | 4 columns from 1024px (3 for Featured style), 3 from 768px (2 for Featured), 2 from 641px, 1 below |
 | Accessibility / data layer | DOM order is the reading order across columns; as the block |
 | Personalization / fallback | None; without masonry support and `ResizeObserver` the grid stays a plain grid |
 
@@ -686,8 +686,8 @@ A = Card
 | Purpose | One card per row with a divider, for scanning titles |
 | When to use / not | Text-led lists; not for image-led walls |
 | Fields / dialog | Default layout = List |
-| Rendering | Block class `layout-list`; cards (not spotlights) get a bottom border; from 600px a card with an image shows it in the left third and the text in the right two thirds |
-| Desktop / tablet / mobile | One column at every width; image beside the text from 600px, above it below |
+| Rendering | Block class `layout-list`; cards (not spotlights) get a bottom border; from 641px a card with an image shows it in the left third and the text in the right two thirds |
+| Desktop / tablet / mobile | One column at every width; image beside the text from 641px, above it below |
 | Accessibility / data layer | As the block |
 | Personalization / fallback | Cards without an image take the full row |
 
@@ -767,7 +767,7 @@ B = Title link
 | Purpose | Large cards with image, tag line, title, description, meta line and a Read more button |
 | Fields / dialog | Card style = Featured; Hide Read more link (`hideReadMore`, Cards tab, shown for Featured only); Disable content type (`disableContentMeta`, Cards tab, shown for Featured and Combined data) |
 | Rendering | `article.filter-list-card-large`; the Read more link (placeholder `readMore`, `aria-label` "Read more: {title}") covers the card; with Hide Read more link there is no Read more and the title is the card's link instead (`h3 > a.filter-list-card-link`, covering the card); with Disable content type the meta line (content type \| date) is left out |
-| Desktop / tablet / mobile | 3 columns from 1200px, 2 from 768px, 2 from 600px, 1 below |
+| Desktop / tablet / mobile | 3 columns from 1024px, 2 from 768px, 2 from 641px, 1 below |
 | Accessibility | The button's accessible name includes the page title |
 | Data layer | `cmp:click` with `dc:title` = the `aria-label` |
 | Personalization / fallback | No image: no media area |
@@ -820,7 +820,7 @@ C = Dark panel with Explore
 | Purpose | Event and listing cards: the tags above the title, the content type and the date below it, no description |
 | Fields / dialog | Card style = Combined data (`combined-data`); Disable content type (`disableContentMeta`, Cards tab, shown for Combined data and Featured; the name avoids the `Type` suffix, which AEM collapses) |
 | Rendering | `article.filter-list-card-combined`: 16:9 image, the tag line (`p.filter-list-card-tags`, the first two tags, uppercase, separated by bars), the title link (`h3`, covers the card), then the meta line (`p.filter-list-card-meta`: the content type label and the publish date as `dd-mmm-yyyy`, e.g. Events \| 03 Dec 2026); a line without values is left out; with Disable content type the meta line is left out on every card |
-| Desktop / tablet / mobile | 4 columns from 768px (as Default and Mixed), 2 from 600px, 1 below |
+| Desktop / tablet / mobile | 4 columns from 768px (as Default and Mixed), 2 from 641px, 1 below |
 | Accessibility | One link per card (the title); images decorative (empty alt) |
 | Data layer | Card link `cmp:click` |
 | Personalization / fallback | No image: no media area; date ranges (e.g. 3 – 4 Dec 2026) are not supported, the index has only the publish date |
@@ -848,7 +848,7 @@ C = Content type and date
 | Fields / dialog | Enable hero card on; Hero rule Latest / Featured / Manual (Hero page) |
 | Rules | Latest: the newest matching page. Featured: the featured matching page with the lowest priority, else the newest. Manual: the Hero page if it matches the source and current filters, else no hero |
 | Rendering | `article.filter-list-card-spotlight.filter-list-card-hero` before the grid: image behind (1600px from 768px, 750px below, loaded eagerly), tag line, title link, description, author lockup (Authors sheet) |
-| Desktop / tablet / mobile | Full width, at least 35rem high; title Display 3 (36 / 40 / 44 / 48px); padding 20px below 600px, 40px from 600px (the design's featured insight, KB-D-087) |
+| Desktop / tablet / mobile | Full width, at least 35rem high; title Display 3 (36 / 40 / 44 / 48px); padding 20px up to 640px, 40px from 641px (the design's featured insight, KB-D-087) |
 | Accessibility | Title link; decorative image |
 | Data layer | Card link `cmp:click` |
 | Personalization / fallback | The hero follows the filters (it is chosen from the matching pages) |
@@ -950,7 +950,7 @@ A = First authored page
 | Purpose | Quick filtering by a few tags |
 | Fields / dialog | Filter Tag items or Primary filter category; Show All filter; Allow multi select |
 | Rendering | `div.filter-list-filters[role="group"]` (name from `filters`) with `button.filter-list-filter[aria-pressed]`, `aria-controls` on the results; a "Filters" label before them |
-| Desktop / tablet / mobile | From 600px one row: the Filters label, the pills (wrapping inside their group when they don't fit), Clear filters, the filter button and the result count at its right end; below 600px the label and the count on the first line, the pills below, then Clear filters and the filter button |
+| Desktop / tablet / mobile | From 641px one row: the Filters label, the pills (wrapping inside their group when they don't fit), Clear filters, the filter button and the result count at its right end; up to 640px the label and the count on the first line, the pills below, then Clear filters and the filter button |
 | Accessibility | Toggle buttons with `aria-pressed`; result count in a live region |
 | Data layer | `cmp:click`, `interaction` `filter`, `value` tag ID or `all` |
 | Personalization / fallback | No pills when there are no tags and Show All is off |
@@ -1001,7 +1001,7 @@ C = Filter button
 | Purpose | Filtering by several taxonomy groups |
 | Fields / dialog | Enable advanced filter (default on); Filter Category items; Filter logic AND (default) / OR |
 | Rendering | Round filter button (`icons/filter.svg`, name from `advancedFilters`, `aria-expanded`, `aria-controls`, a count badge) and `div.filter-list-panel[role="region"]` with a `fieldset` and `legend` per category, checkboxes and Clear all |
-| Desktop / tablet / mobile | From 600px the fieldsets sit side by side (auto-fit, at least 12rem); below, stacked |
+| Desktop / tablet / mobile | From 641px the fieldsets sit side by side (auto-fit, at least 12rem); below, stacked |
 | Accessibility | Opening focuses the first checkbox; Escape closes and returns focus to the button; Clear all returns focus to the first checkbox |
 | Data layer | `cmp:change`, `interaction` `filter-option`, `value` tag ID, `checked` |
 | Personalization / fallback | No used tags below a root: the category is left out |
@@ -1068,7 +1068,7 @@ Scenario: the "Explore insights & opinions" hub (block library `block-library/fi
 Steps: add the block, fill the Content tab, add the Filter Pages, Filter Tags and Filter Categories, set the Cards tab, publish the page, check aem.page.
 
 - **Expected output:** title and description; Filters label with All and four pills; the filter button with Industry and Topic; the hero spotlight; a masonry wall of Mixed cards with a featured spotlight after the first six; Load more.
-- **Responsive:** 4 columns from 1200px, 3 from 768px, 2 from 600px, 1 below; the pills wrap on their own row below 768px.
+- **Responsive:** 4 columns from 1024px, 3 from 768px, 2 from 641px, 1 below; the pills wrap on their own row below 768px.
 - **Accessibility:** pills are toggle buttons; the panel is a labelled region; Escape closes it; the result count is announced on changes.
 - **Analytics / data layer:** the block is `anchor-filter-list-desktop` (its Anchor ID); a Banking pill click pushes `cmp:click` with `interaction` `filter` and `value` `tcs-corp:industry/banking`; checking an option pushes `cmp:change`.
 - **Personalization fallback:** none; every visitor sees the same list.
@@ -1094,7 +1094,7 @@ Steps: add the block, fill the Content tab, add the Filter Pages, Filter Tags an
 - **Loading / empty states:** the skeleton is `aria-hidden` and the block `aria-busy` while it shows; the empty state is text with a Reset filters button when filters are selected; in the editor or on AEM author without an index, a hint.
 - **Reduced motion:** the image zoom transition is removed; the content animation doesn't play.
 - **Contrast:** tokens throughout; report and dark panels use their own colours (check with real content).
-- **Reflow:** a single column below 600px; pills wrap.
+- **Reflow:** a single column up to 640px; pills wrap.
 
 Author responsibilities:
 
@@ -1146,12 +1146,12 @@ This block does not currently expose verified personalization behavior. There is
 
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
-| below 600px | 1 column; spotlights full width (content padding 20px); list layout image above text; pagination arrows only (labels kept as accessible names), at most five page numbers | Card images 750px wide; spotlights 750px | The label and the count on one line, the pills below, then Clear filters and the filter button; skeleton with 2 cards |
-| 600px to 767px | 2 columns (not List); list layout image in the left third; panel fieldsets side by side (at least 12rem); spotlight content padding 40px; hero spotlight at least 20rem; pagination with Previous / Next labels | Card images 750px | The filters' row on one line (count at the right end); skeleton with 4 cards |
-| 768px to 1199px | 4 columns for Default, Compact and Mixed with smaller panel padding (Figma tablet; from 768px so the cards don't get too narrow), 3 for the others (Featured style 2); featured spotlight title Display 3 (44px) | Card images 600px; spotlights 1600px | As above |
-| 1200px and wider | 4 columns for Default, Compact and Mixed; 3 for Featured; List always 1; spotlight title 48px | As from 768px | Skeleton with 6 cards |
+| Up to 640px | 1 column; spotlights full width (content padding 20px); list layout image above text; pagination arrows only (labels kept as accessible names), at most five page numbers | Card images 750px wide; spotlights 750px | The label and the count on one line, the pills below, then Clear filters and the filter button; skeleton with 2 cards |
+| 641px to 767px | 2 columns (not List); list layout image in the left third; panel fieldsets side by side (at least 12rem); spotlight content padding 40px; hero spotlight at least 20rem; pagination with Previous / Next labels | Card images 750px | The filters' row on one line (count at the right end); skeleton with 4 cards |
+| 768px to 1023px | 4 columns for Default, Compact and Mixed with smaller panel padding (Figma tablet; from 768px so the cards don't get too narrow), 3 for the others (Featured style 2); featured spotlight title Display 3 (44px) | Card images 600px; spotlights 1600px | As above |
+| 1024px and wider | 4 columns for Default, Compact and Mixed; 3 for Featured; List always 1; spotlight title 48px | As from 768px | Skeleton with 6 cards |
 
-Spacing follows the design's collection section (KB-D-087, the design's MixedGrid / FilteredGrid): the filters are `--section-header-content-gap` below the title and description (20px below 600px, 40px from 600px; title and description 12px apart); the pills, the filter button and the label 12px apart; the header, results, cards (both directions) and spotlights `--collection-section-item-gap` apart (16px below 600px, 24px from 600px). The Filters label is body 14px semibold, the result count body small 14px in the text colour; card images and cards round with `--radius-image` (8px, growing to 16px at 1440px); tag lines are the label size (12px / 1.4) at weight 400. Style guide typography: the block title is H2 (`--heading-font-size-xl`: 28px below 600px, 36px from 600px, 40px from 1200px) and the hero spotlight's title H2 at 28px below 600px and 40px from 600px, both at weight 400 with the H2 line height and letter-spacing; the content card titles (every card but the spotlights) are H3 (`h3`, `--heading-font-size-l`: 24px below 600px, 28px from 600px; line height 1.25, `--heading-line-height-l`) at weight 600, with a 3px underline and the brand text colour (`--color-text-brand`, #216ac3) on hover, faded in over 0.2s (no transition with reduced motion); the featured spotlight's title stays Display 3 semibold. The block no longer has its own maximum widths (402 / 1024 / 1440px): in a full-width section it fills the section and keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1200px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); in a fixed-width section the section's gutter applies (the wrapper's padding is no longer removed); the Additional tab's Padding left / right replace the gutter.
+Spacing follows the design's collection section (KB-D-087, the design's MixedGrid / FilteredGrid): the filters are `--section-header-content-gap` below the title and description (20px up to 640px, 40px from 641px; title and description 12px apart); the pills, the filter button and the label 12px apart; the header, results, cards (both directions) and spotlights `--collection-section-item-gap` apart (16px up to 640px, 24px from 641px). The Filters label is body 14px semibold, the result count body small 14px in the text colour; card images and cards round with `--radius-image` (8px, growing to 16px at 1440px); tag lines are the label size (12px / 1.4) at weight 400. Style guide typography: the block title is H2 (`--heading-font-size-xl`: 28px up to 640px, 36px from 641px, 40px from 1024px) and the hero spotlight's title H2 at 28px up to 640px and 40px from 641px, both at weight 400 with the H2 line height and letter-spacing; the content card titles (every card but the spotlights) are H3 (`h3`, `--heading-font-size-l`: 24px up to 640px, 28px from 641px; line height 1.25, `--heading-line-height-l`) at weight 600, with a 3px underline and the brand text colour (`--color-text-brand`, #216ac3) on hover, faded in over 0.2s (no transition with reduced motion); the featured spotlight's title stays Display 3 semibold. The block no longer has its own maximum widths (402 / 1024 / 1440px): in a full-width section it fills the section and keeps its content in the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page); in a fixed-width section the section's gutter applies (the wrapper's padding is no longer removed); the Additional tab's Padding left / right replace the gutter.
 
 ## For Developers
 
@@ -1190,12 +1190,12 @@ blocks/filter-list/
 | [`utils/card-list-config.js`](../../utils/card-list-config.js) | `normalizePresentation` (the card list settings of List and Cards, with defaults and validation), `PRESENTATION_PROPERTIES`, `kindOf` and `themeOf` (the card's Card style and Card colour: item, list, page metadata, autom | `filter-list.js`: { contentTypeLabel } |
 | [`utils/tags.js`](../../utils/tags.js) | `readTagValues`, `parseTag`, `readTags` (tag IDs; ID-derived labels as the taxonomy fallback) | `filter-list.js`: { readTagValues } |
 | [`utils/taxonomy.js`](../../utils/taxonomy.js) | `loadTaxonomy`, `resolveTags` (tag labels from the locale's taxonomy) | `filter-list.js`: { loadTaxonomy, resolveTags } |
-| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile below 600px / tablet 600-1199px / desktop from 1200px, the D2 width ranges of the block stylesheets, KB-D-125), `sectionProgress` (a se | `filter-list.js`: { currentBreakpoint } |
+| [`utils/viewport.js`](../../utils/viewport.js) | `onVisible` (once), `watchVisibility` (on / off screen), `currentBreakpoint` (mobile / tablet / desktop), `sectionProgress` (a section's progress through the viewport: -1 entering from the bottom, 0 centred, 1 leaving th | `filter-list.js`: { currentBreakpoint } |
 
 <!-- END GENERATED: files -->
 
 - **JavaScript (`filter-list.js`):** `readConfig` reads the key-value properties (with defaults and validation: `pick`, `flag`, `count`) and the items (`readItems`); `decorate` requests placeholders, the query index (`getPages`), the taxonomy (`loadTaxonomy`) and the Authors sheet (`getAuthors`, failures as empty) in parallel and renders with `renderWhenLoaded` (skeleton from `buildSkeleton` when the data takes longer than 150ms). `candidatesOf` (source, root, types, sort), `arrange` (hero, featured, standard cards), `standardCard` / `spotlightCard` and `render` (re-run on every filter change, from the data already loaded).
-- **CSS (`filter-list.css`):** header and toolbar, pills, filter button and panel, the grid (`--filter-list-columns`), masonry rows, card kinds, spotlights, list layout, empty state, editor item chips; breakpoints 600 / 768 / 1200px.
+- **CSS (`filter-list.css`):** header and toolbar, pills, filter button and panel, the grid (`--filter-list-columns`), masonry rows, card kinds, spotlights, list layout, empty state, editor item chips; breakpoints 641 / 768 / 1024px.
 - **Input DOM (what AEM delivers):** key-value rows (`title | …`, `layout | masonry`, …), then the item rows: a Filter Tag has **one cell** (its tag; the model has no tab), a Filter Category **three** (the empty Category tab cell, label, root) and a Filter Page **three** (the empty Page tab cell, a link, `listed` / `featured`). In Universal Editor the rows carry `data-aue-model`; on the page Filter Pages are told from Filter Categories by their link (`test/items/item-rows.test.mjs`).
 
 ```html
@@ -1372,7 +1372,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
-| — | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px); the cards per page follow `utils/viewport.js` `currentBreakpoint`, on the same widths; the title in the D2 Heading 2 weight (600; was regular) | User request (feature/d2design) | 22 December 2026 |
 | — | Type aligned with the design's styles (KB-D-087 type follow-up): display titles with the display tracking | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.8 | Dialog reduced to the tabs Content / Cards / Additional (fields and stored values unchanged) | docs/handover revision history | 17 October 2026 |

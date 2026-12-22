@@ -14,7 +14,7 @@ The History Timeline block tells the company's history as a horizontal strip of 
 ## Overview
 
 - **Business purpose:** presents the company's history (or any chronology: a programme, a partnership, a product) as a story the visitor moves through, with a picture for each step.
-- **User experience:** the strip scrolls sideways (swipe, mouse drag, the previous / next buttons, or the arrow keys, Home and End on the focused strip). The line above it shows how far along the timeline the visitor is. At every width the cards take the Figma sizes of that device (eight sizes, repeated for more milestones) and line up at the bottom; mobile from the Figma mobile frame, tablet (600px and wider) from the tablet frame, desktop (1200px and wider) from the desktop frame.
+- **User experience:** the strip scrolls sideways (swipe, mouse drag, the previous / next buttons, or the arrow keys, Home and End on the focused strip). The line above it shows how far along the timeline the visitor is. At every width the cards take the Figma sizes of that device (eight sizes, repeated for more milestones) and line up at the bottom; mobile from the Figma mobile frame, tablet (641px and wider) from the tablet frame, desktop (1024px and wider) from the desktop frame.
 - **Templates / page types:** any page, typically an About or History page. No template adds the block.
 - **Data source:** authored fields only. UI text (the strip's label, the button labels, the default closing panel text) comes from the placeholders.
 - **Related blocks:** Cards (`blocks/cards`) for cards without a chronology, in a grid or horizontal scroll; Gen Carousel (`blocks/gen-carousel`) for full-width slides.
@@ -269,12 +269,12 @@ None. No personalization is implemented on the site (see the knowledge base page
 
 ## Responsive Behavior
 
-Mobile first (KB-D-087): the base styles are the mobile layout, `@media (width >= 600px)` the tablet one and `@media (width >= 1200px)` the desktop one. At every width the cards have staggered sizes (eight, repeated for more milestones) and sit on the bottom of the strip; on lower screens the space above the tallest card shrinks (down to the tallest card), so the cards keep their Figma sizes.
+Mobile first (KB-D-087): the base styles are the mobile layout, `@media (width > 640px)` the tablet one and `@media (width >= 1024px)` the desktop one. At every width the cards have staggered sizes (eight, repeated for more milestones) and sit on the bottom of the strip; on lower screens the space above the tallest card shrinks (down to the tallest card), so the cards keep their Figma sizes.
 
 | Width | Layout |
 | --- | --- |
-| < 600px | The Figma mobile cards (559-52780: 240 × 560, 220 × 500, 230 × 560, 210 × 460, 220 × 430, 210 × 440, 220 × 460, 210 × 440px), each at most the strip's width minus 2rem, so the next card peeks in; strip up to 38.575rem; closing panel 16.875rem (270px); strip padding 2.5rem above |
-| 600–1199px | The Figma tablet cards (559-51717: 320 × 580, 300 × 480, 310 × 500, 290 × 510, 310 × 450, 290 × 400, 310 × 490, 300 × 430px); strip up to 43.575rem; strip padding 5rem above |
+| <= 640px | The Figma mobile cards (559-52780: 240 × 560, 220 × 500, 230 × 560, 210 × 460, 220 × 430, 210 × 440, 220 × 460, 210 × 440px), each at most the strip's width minus 2rem, so the next card peeks in; strip up to 38.575rem; closing panel 16.875rem (270px); strip padding 2.5rem above |
+| 641–1023px | The Figma tablet cards (559-51717: 320 × 580, 300 × 480, 310 × 500, 290 × 510, 310 × 450, 290 × 400, 310 × 490, 300 × 430px); strip up to 43.575rem; strip padding 5rem above |
 | ≥ 1024px | The Figma desktop cards (Article-1 … Article-8: 420 × 669, 380 × 549, 387 × 489, 400 × 579, 450 × 519, 410 × 459, 440 × 559, 420 × 499px); the strip is a screen high: 49.8125rem (797px, the Figma 1024px frame) on screens 1024px high or more |
 
 The year row, the strip's content and the buttons take the page gutter, `--page-gutter` (D2 LR Padding 16 / 24 / 80px; from 1200px, in full-width sections, at least 80px and wider on screens over 1728px so the content stays 1568px wide, KB-D-087, KB-D-125); in a Fixed Width section the section's own gutter replaces it (the block adds only what the section doesn't give). The strip and the background run edge to edge. Type follows the design's levels (KB-D-087), with the tokens' sizes per breakpoint: the year labels Heading 4 (`--heading-font-size-m`, 20 / 22 / 24px), the year Heading 2 (`--heading-font-size-xl`, semibold, 28 / 32 / 36 / 40px), the title Heading 5 (`--heading-font-size-s`, 18 / 20px), the description Label (`--label-font-size`, 12px), the closing panel Heading 5 italic.
@@ -376,7 +376,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change |
 | --- | --- |
-| 22 December 2026 | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px); the track top on `--spacing-large` (D2 Large Spacing 40 / 80 / 80px; same values, the tablet override removed); the milestone titles in the D2 Heading 5 weight (600; was medium); branch feature/d2design |
 | — | Type aligned with the design's styles (KB-D-087 type follow-up): year and title without tracking, as the design | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | 17 November 2026 | New block from the Figma "Match · History timeline" frame |
 | 17 November 2026 | Start label and End label fields (Figma year row); desktop strip follows the screen height; mobile cards narrow so the next one peeks in |

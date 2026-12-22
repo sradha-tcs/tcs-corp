@@ -251,9 +251,9 @@ Mobile first, the site's breakpoints (KB-D-087).
 
 | Width | Layout |
 | --- | --- |
-| < 600px | Cards 17.5rem wide (the next one peeks in), arrows 2.75rem |
-| 600–1199px | Cards 18.75rem wide |
-| >= 1200px | Cards 19.8125rem (317px) wide, arrows 3.125rem (50px) |
+| <= 640px | Cards 17.5rem wide (the next one peeks in), arrows 2.75rem |
+| 641–1023px | Cards 18.75rem wide |
+| >= 1024px | Cards 19.8125rem (317px) wide, arrows 3.125rem (50px) |
 
 The block takes the page gutter (`--page-gutter`; in a section that already has it, the block adds none). Type follows the design's levels: the year labels Heading 4 (`--heading-font-size-m`), the year Heading 2 semibold (`--heading-font-size-xl`), the title Heading 5 (`--heading-font-size-s`), the description Label (`--label-font-size`).
 
@@ -349,7 +349,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change |
 | --- | --- |
-| 22 December 2026 | Media queries on the D2 width ranges (KB-D-125, Proposed): mobile below 600px, tablet 600-1199px, desktop from 1200px (they were 640 / 1024px); the item titles in the D2 Heading 5 weight (600; was medium); branch feature/d2design |
 | 9 December 2026 | New block from the PeopleSection React component |
 | 9 December 2026 | Variations Default (the approved timeline screenshot) and People; the supplied People drafts made to build, render and pass lint and tests |
 | 9 December 2026 | One design: the Variation field, the People variation and the Time Line Photo and Time Line Button items removed; Time Line Milestone is the only child |

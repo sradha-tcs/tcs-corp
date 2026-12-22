@@ -44,7 +44,7 @@ main .template-author .author-bio-linkedin {
   margin-block-start: var(--space-300);
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   main .template-author .author-bio {
     grid-template-columns: auto 1fr;
     align-items: start;

@@ -20,9 +20,9 @@
    * mobile first, the dimensions of the Figma Home Hero Header (home-mobile 3675:14878, home-tablet
    * 3675:14779, home-desktop 3670:14111): 96px above and below the content, the content in the
    * page gutter (the user's choice; Figma 32px) and at most 1000px wide; 48px icon, 8px below it,
-   * 24px below the eyebrow, 24px above the CTAs (40px from 600px), CTAs 24px apart; 100px below
-   * the middle-aligned content (200px from 1200px). Not in Figma: 10px from the title to the
-   * description (20px from 600px)
+   * 24px below the eyebrow, 24px above the CTAs (40px from 641px), CTAs 24px apart; 100px below
+   * the middle-aligned content (200px from 1024px). Not in Figma: 10px from the title to the
+   * description (20px from 641px)
    */
   --hero-padding-block: var(--space-2400);
   --hero-icon-size: 3rem; /* design: 48px at every width */
@@ -30,12 +30,12 @@
   --hero-gap-icon: var(--space-200);
   --hero-gap-eyebrow: var(--space-600);
   --hero-gap-content: 0.625rem; /* title to description 10px (mobile) */
-  --hero-gap-ctas: var(--spacing-medium); /* D2 Medium-Spacing: 24 / 40 / 40px */
+  --hero-gap-ctas: var(--space-600);
   --hero-cta-gap: var(--space-600);
 
   /*
    * the space below the middle-aligned content, so it sits above the centre (Figma "Text"
-   * padding-bottom): 100px, 200px from 1200px; none for Top / Bottom and the short variations
+   * padding-bottom): 100px, 200px from 1024px; none for Top / Bottom and the short variations
    */
   --hero-space-below: 6.25rem;
   --hero-title-max-width: 62.5rem; /* 1000px in every variation but Article and case study */
@@ -412,7 +412,7 @@
 
 /*
  * the eyebrow follows the Text Alignment (centred by default); Body small of styles/styles.css at
- * every width: 14px, regular, +0.01em, line height 1.4 (1.6 from 600px)
+ * every width: 14px, regular, +0.01em, line height 1.4 (1.6 from 641px)
  */
 .hero .hero-eyebrow {
   display: flex;
@@ -722,11 +722,11 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   color: var(--white-1000);
 }
 
-/* from 600px (Figma home-tablet and home-desktop): 20px above the content (40px above the CTAs:
-   --hero-gap-ctas, D2 Medium-Spacing) */
-@media (width >= 600px) {
+/* from 641px (Figma home-tablet and home-desktop): 40px above the CTAs */
+@media (width > 640px) {
   .hero {
     --hero-gap-content: var(--space-500);
+    --hero-gap-ctas: var(--space-1000);
   }
 }
 
@@ -734,7 +734,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * Hero Variation Image strip (hero.js leaves out the icon, eyebrow, description and CTAs), and
  * Minimal text (the same, without media: only the BG Color, with the content type): the
  * same full-width hero, only shorter, 280px (17.5rem) high on mobile and 360px (22.5rem) from
- * 600px, without the block padding (the content stays in the page gutter); the title as
+ * 641px, without the block padding (the content stays in the page gutter); the title as
  * Vertical, Horizontal and Text Alignment place it, 24px / 40px above the bottom edge with
  * Vertical Alignment Bottom. --hero-fixed-height is also read by the first-section rules at the
  * end of this file
@@ -752,7 +752,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 .hero:is(.variation-image-strip, .variation-minimal-text).align-bottom .hero-content {
-  padding-bottom: var(--spacing-medium); /* D2 Medium-Spacing: 24 / 40 / 40px */
+  padding-bottom: var(--space-600);
 }
 
 /*
@@ -769,10 +769,14 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   text-align: var(--hero-text-align);
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .hero:is(.variation-image-strip, .variation-minimal-text) {
     --hero-min-height: 22.5rem;
     --hero-fixed-height: 22.5rem;
+  }
+
+  .hero:is(.variation-image-strip, .variation-minimal-text).align-bottom .hero-content {
+    padding-bottom: var(--space-1000);
   }
 }
 
@@ -855,8 +859,8 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   letter-spacing: var(--label-spacing);
 }
 
-/* from 600px (Figma tablet and desktop): the portrait beside the name and role, centred to them */
-@media (width >= 600px) {
+/* from 641px (Figma tablet and desktop): the portrait beside the name and role, centred to them */
+@media (width > 640px) {
   .hero .hero-profile-person {
     flex-direction: row;
   }
@@ -890,7 +894,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * the header block: 70px below the header bar on mobile, 76px from 600px (Figma: content 160px
+ * the header block: 70px below the header bar on mobile, 76px from 641px (Figma: content 160px
  * from the top under a 90px logo bar on mobile, 200px under the 124px bar on desktop; no space
  * tokens for these), in the page gutter; the meta row, the title and description and the CTAs
  * 40px apart. Below the header bar also when the header lies over the first block (Header over
@@ -913,7 +917,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-small); /* D2 Small-Spacing: 16 / 16 / 24px */
+  gap: var(--space-400);
 }
 
 /* the tags and the publication line 24px apart, also when wrapped (Figma Tag Container) */
@@ -1061,9 +1065,15 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
   justify-content: flex-start;
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .hero .hero-article {
     padding-top: calc(var(--header-overlay-space, 0rem) + 4.75rem);
+  }
+}
+
+@media (width >= 1024px) {
+  .hero .hero-article-meta {
+    gap: var(--space-600);
   }
 }
 
@@ -1125,7 +1135,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
  * --hero-fixed-height is read by the first-section minimum heights at the end of this file;
  * every page, the Home template included
  */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .hero {
     --hero-min-height: 56.25rem;
     --hero-fixed-height: 56.25rem;
@@ -1162,7 +1172,7 @@ html:not([data-header-overlay='never']) main > .section:first-child .hero:not(.v
  * desktop, middle-aligned: as much space below as above, so the content is centred in the whole
  * hero, as in Figma (What we do 57:16843); the Home template sets its own (templates/home)
  */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   html[data-header-overlay='always'] body:not(.home) main > .section:first-child .hero:not(.variation-article-case-study, .align-top, .align-bottom),
   html:not([data-header-overlay='never']) body:not(.home) main > .section:first-child .hero:not(.variation-article-case-study, .align-top, .align-bottom, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
     padding-bottom: calc(var(--hero-padding-block) + var(--header-height, var(--header-reserved)));
@@ -1170,7 +1180,7 @@ html:not([data-header-overlay='never']) main > .section:first-child .hero:not(.v
 }
 
 /* Image strip on tablet: the same as desktop (above) */
-@media (600px <= width < 1200px) {
+@media (641px <= width <= 1023px) {
   html[data-header-overlay='always'] body:not(.home) main > .section:first-child .hero:is(.variation-image-strip, .variation-minimal-text):not(.align-top, .align-bottom),
   html:not([data-header-overlay='never']) body:not(.home) main > .section:first-child .hero:is(.variation-image-strip, .variation-minimal-text):not(.align-top, .align-bottom, .bg-dark, .bg-dark-subtle, .bg-black, .bg-charcoal-80, .bg-navy-60, .bg-charcoal-40) {
     padding-bottom: calc(var(--hero-padding-block) + var(--header-height, var(--header-reserved)));

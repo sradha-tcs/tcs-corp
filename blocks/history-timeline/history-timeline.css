@@ -1,6 +1,6 @@
 /*
  * History Timeline (TCS Figma "Match · History timeline", 5585-8421; design HistoryTimeline).
- * Mobile first: the mobile cards, from 600px the tablet cards, from 1200px the desktop cards
+ * Mobile first: the mobile cards, from 641px the tablet cards, from 1024px the desktop cards
  */
 .history-timeline {
   /* design: the who-we-are history section, --color-surface-secondary */
@@ -14,7 +14,7 @@
   /* mobile: each card never wider than the strip (100cqi) minus the peek of the next card */
   --history-timeline-item-max: calc(100cqi - 2 * var(--page-gutter) - var(--space-800));
   --history-timeline-closing-size: 16.875rem; /* design: HistoryTimeline end 270px */
-  --history-timeline-track-top: var(--spacing-large); /* D2 Large-Spacing: 40 / 80 / 80px */
+  --history-timeline-track-top: var(--space-1000);
 
   /*
    * the cards, of staggered sizes, are aligned at the bottom of the strip (each card is its
@@ -159,12 +159,12 @@
   gap: var(--space-300);
 }
 
-/* design: the title, D2 Heading 5 (600) */
+/* design: the title, Heading 5 medium */
 .history-timeline .history-timeline-title {
   margin: 0;
   color: var(--color-text-default);
   font-size: var(--heading-font-size-s);
-  font-weight: var(--heading-5-weight);
+  font-weight: var(--font-weight-medium);
   line-height: var(--heading-line-height-s);
   letter-spacing: 0; /* design history-timeline title: normal */
   overflow-wrap: anywhere;
@@ -284,8 +284,9 @@
 }
 
 /* tablet: the Figma tablet cards (559-51717), tallest 580px, strip 697px */
-@media (width >= 600px) {
+@media (width > 640px) {
   .history-timeline {
+    --history-timeline-track-top: var(--space-2000);
     --history-timeline-tallest: 36.25rem;
     --history-timeline-list-height: clamp(var(--history-timeline-tallest), calc(100svh - 14.175rem), 43.575rem);
   }
@@ -335,7 +336,7 @@
  * desktop: the Figma cards (Article-1: 669px), the strip the screen without the year row, its
  * padding and the buttons (Figma: 1024 - 227 = 797px)
  */
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .history-timeline {
     --history-timeline-tallest: 41.8125rem;
     --history-timeline-list-height: clamp(var(--history-timeline-tallest), calc(100svh - 14.175rem), 49.8125rem);

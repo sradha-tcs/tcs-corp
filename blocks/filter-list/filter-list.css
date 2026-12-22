@@ -12,7 +12,7 @@
   --filter-list-report: linear-gradient(160deg, var(--brand-200) 0%, var(--color-bg-default) 70%);
   --filter-list-columns: 1;
 
-  /* the hero's title, H2 (style guide): 28px on mobile (--heading-font-size-xl), 32px from 600px, 40px from 1200px */
+  /* the hero's title, H2 (style guide): 28px on mobile (--heading-font-size-xl), 40px from 641px */
   --filter-list-h2-size: var(--heading-font-size-xl);
 
   display: flex;
@@ -37,13 +37,13 @@
   gap: var(--space-300);
 }
 
-/* the title, H2 (style guide, --heading-font-size-xl): 28px on mobile, 32px on tablet, 40px from
-   1200px, weight 600 (D2 Heading 2) */
+/* the title, H2 (style guide, --heading-font-size-xl): 28px on mobile, 36px on tablet, 40px from
+   1024px, weight 400 */
 .filter-list .filter-list-title {
   margin: 0;
   color: var(--color-text-default);
   font-size: var(--heading-font-size-xl);
-  font-weight: var(--heading-2-weight);
+  font-weight: var(--font-weight-regular);
   line-height: var(--heading-line-height-xl);
   letter-spacing: calc(var(--heading-letter-spacing-xl) * var(--heading-font-size-xl));
 }
@@ -253,7 +253,7 @@
 
 /*
  * in the filters' row, at its right end: on mobile on the label's line (the pills below it),
- * from 600px one row of the label, the pills (wrapping inside their group), Clear filters, the
+ * from 641px one row of the label, the pills (wrapping inside their group), Clear filters, the
  * filter button and the count
  */
 .filter-list .filter-list-toolbar .filter-list-count {
@@ -359,7 +359,7 @@
 }
 
 /* content card titles (every card but the spotlights): H3 (--heading-font-size-l: 24px on
-   mobile, 28px from 600px, 32px from 1200px), line height 1.25, weight 600 at every width */
+   mobile, 28px from 641px), line height 1.25, weight 600 at every width */
 .filter-list .filter-list-card-title {
   margin: 0;
   color: var(--color-text-default);
@@ -450,7 +450,7 @@
 
 /*
  * spotlight (hero and featured, design featured-insight): full width, the image behind a light
- * overlay, 1.25rem padding on mobile and 2.5rem from 600px; the title Display 3
+ * overlay, 1.25rem padding on mobile and 2.5rem from 641px; the title Display 3
  */
 .filter-list .filter-list-card-spotlight {
   grid-column: 1 / -1;
@@ -686,7 +686,7 @@
   color: var(--color-text-brand);
 }
 
-/* mobile: the arrows only, the labels kept for screen readers (shown from 600px) */
+/* mobile: the arrows only, the labels kept for screen readers (shown from 641px) */
 .filter-list .filter-list-pagination :is(.filter-list-page-previous, .filter-list-page-next) span {
   position: absolute;
   width: 0.0625rem;
@@ -743,7 +743,7 @@
   margin-top: var(--space-800);
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .filter-list {
     --filter-list-h2-size: 2.5rem;
   }
@@ -835,7 +835,7 @@
 
   /* tablet (Figma, from 768px; two a row below, where four would be too narrow): 4 cards a row
      for Default, Compact and Mixed, with smaller panel padding for the narrow cards
-     (the desktop sizes from 1200px) */
+     (the desktop sizes from 1024px) */
   .filter-list:is(.card-default, .card-compact, .card-mixed, .card-combined-data):not(.layout-list) {
     --filter-list-columns: 4;
   }
@@ -853,7 +853,7 @@
   }
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .filter-list:is(.card-default, .card-compact, .card-mixed, .card-combined-data):not(.layout-list) {
     --filter-list-columns: 4;
   }

@@ -2,9 +2,9 @@
  * Image Collage
  *
  * Breakpoints (this block only, KB-D-097, Proposed; the site's are 600 / 900 / 1200px):
- * - Mobile: below 600px
- * - Tablet: 600px to 1199px
- * - Desktop: 1200px and above
+ * - Mobile: 640px and below
+ * - Tablet: 641px to 1023px
+ * - Desktop: 1024px and above
  */
 
 .image-collage {
@@ -522,7 +522,7 @@
 }
 
 /*
- * Depth look (Zig-zag animation + parallax movement, below 1200px only; from 1200px every mode
+ * Depth look (Zig-zag animation + parallax movement, below 1024px only; from 1024px every mode
  * has the design's photo look): each image's parallax depth also sets
  * how near it looks: far images (depth 0.1) smaller, more transparent and behind, near ones
  * (0.9) almost full size, more opaque and in front (no blur). Scale and opacity add to the
@@ -532,7 +532,7 @@
  * Zig-zag animation + parallax movement also places the 9 images at the design's positions
  * (the per-image --image-collage-left / -top / -width / -height above), in % of the whole block
  * at every width: the image layer covers the block (not the 64rem composition of the other modes
- * below 1200px). More specific than the widths' slot rules; the images fill their box and are
+ * below 1024px). More specific than the widths' slot rules; the images fill their box and are
  * cropped (cover). The float, the parallax and the depth look move and scale them from there;
  * the text stays above them (layer 2).
  */
@@ -549,11 +549,11 @@
 }
 
 /*
- * Phones (below 600px): the design's mobile positions of the 9 images in Zig-zag animation +
+ * Phones (640px and below): the design's mobile positions of the 9 images in Zig-zag animation +
  * parallax movement (% of the whole block), clear of the text above and below it; more specific
  * than the per-image positions above
  */
-@media (width < 600px) {
+@media (width <= 640px) {
     .image-collage.images-zigzag-parallax .image-collage-item:nth-child(1) {
         --image-collage-left: 35%;
         --image-collage-top: -1%;
@@ -619,11 +619,11 @@
 }
 
 /*
- * Below 1200px only: from 1200px Zig-zag animation + parallax movement uses the design's photo
+ * Below 1024px only: from 1024px Zig-zag animation + parallax movement uses the design's photo
  * positions, sizes, opacity and corners as every other mode (the desktop rules), and differs only
  * in its movement (the float and the parallax)
  */
-@media (width < 1200px) {
+@media (width < 1024px) {
     .image-collage.images-zigzag-parallax .image-collage-item {
         inset: var(--image-collage-top) auto auto var(--image-collage-left);
         width: var(--image-collage-width);
@@ -709,7 +709,7 @@
     margin-top: var(--space-600);
 }
 
-@media (width < 600px) {
+@media (width <= 640px) {
     /*
      * Shared mobile frame
      *
@@ -837,7 +837,7 @@
     }
 }
 
-@media (600px <= width < 1200px) {
+@media (641px <= width < 1024px) {
     .image-collage {
         height: 46.875rem;
         min-height: 46.875rem;
@@ -1013,7 +1013,7 @@
 
 }
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
     .image-collage {
         height: 64rem;
         min-height: 64rem;
@@ -1121,7 +1121,7 @@
 
     /*
      * The photos (the design's "Background / independent photos", the 1440 x 1024 frame, from
-     * 1200px): every Image animation the same, positions and sizes in % of the block (they follow
+     * 1024px): every Image animation the same, positions and sizes in % of the block (they follow
      * its width), photo 9 at its fixed size; opacity and the 24px corners in the slot rules above;
      * each image fills its box (cover). The modes differ only in their movement
      */
@@ -1313,10 +1313,10 @@
 }
 
 .image-collage.title-16 .image-collage-description {
-    font-size: var(--body-2-size); /* 16px, D2 Body 2's size and tracking (line height 140%) */
+    font-size: 1rem; /* 16px: no site token of this size at every width */
     font-weight: var(--font-weight-regular);
     line-height: var(--body-line-height);
-    letter-spacing: calc(var(--body-letter-spacing-2) * var(--body-2-size));
+    letter-spacing: calc(var(--body-letter-spacing) * 1rem);
 }
 
 .image-collage:is(.title-18, .title-16, .title-14) :is(.image-collage-content, .image-collage-intro) {
@@ -1351,42 +1351,49 @@
 }
 
 /*
- * Title by its Title Type, at every width: the site's h1 to h5 styles (styles/styles.css, D2
- * Heading 1 to 5: size, line height, tracking and weight 600; H1 32 / 40 / 48px, H2 28 / 32 / 40px,
- * H3 24 / 28 / 32px, H4 20 / 24 / 28px, H5 18 / 20 / 24px on mobile / tablet / desktop; H6, no
- * longer offered, as H5). An authored Title weight (title-regular, title-semibold) still wins.
+ * Title by its Title Type, at every width: the site's h1 to h5 styles (styles/styles.css tokens:
+ * size, line height, tracking and weight; H1 48px, H2 40px, H3 28px, H4 24px, H5 20px on desktop,
+ * smaller on tablet and mobile; H6, no longer offered, as H5). An authored Title weight (title-regular,
+ * title-semibold) still wins.
  */
 .image-collage .image-collage-heading-row > h1.image-collage-title {
     --image-collage-title-size: var(--heading-font-size-xxl);
-    --image-collage-title-weight: var(--heading-1-weight);
+    --image-collage-title-weight: var(--font-weight-regular);
     --image-collage-title-line-height: var(--heading-line-height-xxl);
     --image-collage-title-tracking: var(--heading-letter-spacing-xxl);
 }
 
 .image-collage .image-collage-heading-row > h2.image-collage-title {
     --image-collage-title-size: var(--heading-font-size-xl);
-    --image-collage-title-weight: var(--heading-2-weight);
+    --image-collage-title-weight: var(--font-weight-regular);
     --image-collage-title-line-height: var(--heading-line-height-xl);
     --image-collage-title-tracking: var(--heading-letter-spacing-xl);
 }
 
 .image-collage .image-collage-heading-row > h3.image-collage-title {
     --image-collage-title-size: var(--heading-font-size-l);
-    --image-collage-title-weight: var(--heading-3-weight);
+    --image-collage-title-weight: var(--font-weight-medium);
     --image-collage-title-line-height: var(--heading-line-height-l);
     --image-collage-title-tracking: var(--heading-letter-spacing-l);
 }
 
 .image-collage .image-collage-heading-row > h4.image-collage-title {
     --image-collage-title-size: var(--heading-font-size-m);
-    --image-collage-title-weight: var(--heading-4-weight);
+    --image-collage-title-weight: var(--font-weight-regular);
     --image-collage-title-line-height: var(--heading-line-height-m);
     --image-collage-title-tracking: var(--heading-letter-spacing-m);
 }
 
 .image-collage .image-collage-heading-row > :is(h5, h6).image-collage-title {
     --image-collage-title-size: var(--heading-font-size-s);
-    --image-collage-title-weight: var(--heading-5-weight);
+    --image-collage-title-weight: var(--font-weight-semibold);
     --image-collage-title-line-height: var(--heading-line-height-s);
     --image-collage-title-tracking: var(--heading-letter-spacing-s);
+}
+
+/* tablet (641 to 1023px): H1 36px, as the Teaser (the token gives 40px); H2 follows the token, 36px */
+@media (641px <= width < 1024px) {
+    .image-collage .image-collage-heading-row > h1.image-collage-title {
+        --image-collage-title-size: 2.25rem; /* 36px */
+    }
 }

@@ -156,7 +156,7 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /* Maximum width and Columns: from 768px (full width and one column on smaller screens) */
-@media (width >= 600px) {
+@media (width >= 641px) {
   .text-block.width-75 .text-block-content {
     max-width: 75%;
   }
@@ -196,12 +196,24 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
- * Maximum width Fixed Width: side padding D2 LR Padding (16 / 24 / 80px, --padding-lr), in every
+ * Maximum width Fixed Width: side padding 16px, 24px from 641px, 80px from 1024px, in every
  * section (in a fixed-width section on top of the section's own gutter); the Additional tab
  * padding classes still win (they are more specific)
  */
 .text-block.width-fixed-824 {
-  padding-inline: var(--padding-lr);
+  padding-inline: var(--space-400);
+}
+
+@media (width >= 641px) {
+  .text-block.width-fixed-824 {
+    padding-inline: var(--space-600);
+  }
+}
+
+@media (width >= 1024px) {
+  .text-block.width-fixed-824 {
+    padding-inline: var(--space-2000);
+  }
 }
 
 /* Universal Editor: a Text Block without text yet */

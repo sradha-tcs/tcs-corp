@@ -342,7 +342,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change |
 |---|---|
-| 22 December 2026 | Contact details on the D2 Body 2 tokens (`--body-2-size`, `--body-line-height-2`, `--body-letter-spacing-2`: 16px, 160%, -0.5%; the line height was 1.625rem, now 1.6); branch feature/d2design |
 | 22 November 2026 | Created; KB-D-073 approved (product owner) |
 | 24 November 2026 | `order_contacts` column of the media-contacts-config sheet: the region order as region numbers (listed first, the others after in sheet order; blank: sheet order); never read as a region; author hint for numbers naming no region (placeholder `confMedContUnknownOrder`); branch Praneeth |
 | 24 November 2026 | Generic, independent of fixed column names: `order_contacts` takes the region column names (`reg-003, reg-001`), each bringing its action column; an action column's name counts as its region; numbers still work as positions among the region columns; separators commas, semicolons, new lines (names may hold spaces); action columns are any name ending in `action`, paired with their region by name, else the column right after it; branch Praneeth |

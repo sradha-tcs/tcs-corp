@@ -155,7 +155,7 @@
   inset: 0;
 }
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .video .video-placeholder button.video-placeholder-play {
     --icon-button-size: 4.5rem;
   }

@@ -1379,7 +1379,7 @@ main .section .teaser.block.mb-3000 {
 }
 
 /* mobile: a fixed-width Teaser's text takes the full width */
-@media (width < 600px) {
+@media (width <= 640px) {
   .teaser.teaser-fixed-width .teaser-content {
     width: 100%;
     max-width: 100%;
@@ -1387,10 +1387,10 @@ main .section .teaser.block.mb-3000 {
 }
 
 /* ==========================================================================
-   TABLET AND ABOVE (>= 600px)
+   TABLET AND ABOVE (> 640px)
    ========================================================================== */
 
-@media (width >= 600px) {
+@media (width > 640px) {
   .teaser {
     --teaser-gap: var(--space-1000);
     --teaser-body-gap: var(--space-800);
@@ -1422,10 +1422,10 @@ main .section .teaser.block.mb-3000 {
 }
 
 /* ==========================================================================
-   DESKTOP (>= 1200px)
+   LAPTOP / DESKTOP (>= 1024px)
    ========================================================================== */
 
-@media (width >= 1200px) {
+@media (width >= 1024px) {
   .teaser {
     --teaser-gap: var(--space-2000);
     --teaser-body-gap: var(--space-1000);
