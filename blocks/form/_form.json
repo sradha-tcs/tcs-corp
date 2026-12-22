@@ -56,12 +56,22 @@
           "description": "One or two sentences under the title (TCS theme)."
         },
         {
-          "component": "boolean",
-          "name": "backButton",
+          "component": "select",
+          "name": "backButtonOption",
           "label": "Back button",
-          "valueType": "boolean",
-          "value": true,
-          "description": "The blue Back pill at the top left (TCS theme); it goes to the previous page."
+          "valueType": "string",
+          "description": "Enabled: the blue Back pill at the top left (TCS theme), it goes to the previous page. Disabled: no Back button.",
+          "options": [
+            {
+              "name": "Enabled",
+              "value": "enabled"
+            },
+            {
+              "name": "Disabled",
+              "value": "disabled"
+            }
+          ],
+          "value": "enabled"
         },
         {
           "component": "text",
@@ -70,11 +80,11 @@
           "valueType": "string",
           "description": "The page Back opens when there is no previous page. Empty: the site's home page.",
           "condition": {
-            "===": [
+            "!==": [
               {
-                "var": "backButton"
+                "var": "backButtonOption"
               },
-              true
+              "disabled"
             ]
           }
         },

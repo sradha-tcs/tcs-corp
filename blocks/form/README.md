@@ -56,7 +56,7 @@ I = Theme name
 ## For Content Authors
 
 1. **Add the form.** In Universal Editor select a Section (or a Columns Container column, or a Tabs Container) and choose Add › **Adaptive Form**.
-2. **Set its properties.** Select the form: **Form Title / Heading** and **Form Description** (shown centred above the fields), **Back button** (the blue Back pill, on by default; **Back: page without history**), **Submit URL** (where the data is sent, ask the development team), **Theme** (TCS, the site design, by default).
+2. **Set its properties.** Select the form: **Form Title / Heading** and **Form Description** (shown centred above the fields), **Back button** (**Enabled**, the default: the blue Back pill; **Disabled**: no Back button; **Back: page without history**, shown while it's enabled), **Submit URL** (where the data is sent, ask the development team), **Theme** (TCS, the site design, by default).
 3. **Add the fields.** With the form selected use Add and pick the components in the order visitors fill them in (Text Input, Email Input, Telephone Input, Date Input, Drop-down, Check Box, Panel, Submit Button, ...). Set each field's **Name** (the data key, e.g. `firstName`, the same in every language), **Title** (the caption), **Required** and its validation.
 5. **Preview and publish**, then test the published page: an empty submit shows the errors; a complete form is sent and shows the thank-you message.
 
@@ -76,8 +76,8 @@ Stored on a new component (definition template): `fieldType` = `"form"`, `fd:ver
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Form Title / Heading | `formHeading` | text | No | — | — | Shown above the form (TCS theme), e.g. Partnerships; also sent as formTitle with the data. | — |
 | Form Description | `formDescription` | text | No | — | — | One or two sentences under the title (TCS theme). | — |
-| Back button | `backButton` | boolean | No | `true` | on / off | The blue Back pill at the top left (TCS theme); it goes to the previous page. | — |
-| Back: page without history | `backUrl` | text | No | — | — | The page Back opens when there is no previous page. Empty: the site's home page. Shown when `backButton` is `true`. | — |
+| Back button | `backButtonOption` | select | No | `enabled` | Enabled (`enabled`), Disabled (`disabled`) | Enabled: the blue Back pill at the top left (TCS theme), it goes to the previous page. Disabled: no Back button. | — |
+| Back: page without history | `backUrl` | text | No | — | — | The page Back opens when there is no previous page. Empty: the site's home page. Shown when `backButtonOption` is not `disabled`. | — |
 | Submit URL | `submitUrl` | text | No | — | — | Where the form data is sent: a POST of JSON { formTitle, data } (e.g. your endpoint). Empty: the form's AEM submit action. | — |
 | Form Specific Custom Functions Path | `customFunctionsPath` | text | No | — | — | — | — |
 | Theme | `theme` | select | No | `tcs` | TCS (site design) (`tcs`), Default (""), Dark (`dark`), Custom path… (`custom`) | TCS: the site's form design (blocks/form/themes/tcs). Or a theme from blocks/form/themes, or 'Custom path' to load your own stylesheet. | — |
@@ -301,3 +301,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `feature/html-to-eds-forms` | Button component: Link (a page or URL: a plain button with a Link is a link styled as the button; AEM pages at their published path), Open in a new tab (announced) and Button style (Default, Primary, Secondary, Tertiary, Outline; Disabled is Enable Component off) (`tcs-buttons.js`, unit tested); the dropdown's open list as Figma Select Region with a tick on the chosen option (customizable select) | User request | 22 December 2026 |
 | Branch `feature/html-to-eds-forms` | TCS theme in the colours of Figma Form 7754-9802: the field line and the dropdown chevron `#626262` (were `#B2B2B2` / `#D9D9D9`; 1px as in the design), the description `#525252` at 18 / 25px from 1024px (was 20 / 28px `#5A5A5A`), the Back pill `#1853A0`; Dropdown List Alignment (Left, Center, Right) for a dropdown narrower than the row (`tcs-layout.js`, unit tested) | User request, Figma Form 7754-9802 | 22 December 2026 |
 | Branch `feature/html-to-eds-forms` | TCS theme: Save Details (and any button without an arrow) has its label centred, 24px on both sides (it had the submit button's 16px arrow side) | User request | 22 December 2026 |
+| Branch `feature/html-to-eds-forms` | Form property **Back button** is a choice of Enabled (default) / Disabled (`backButtonOption`; was the on / off `backButton`, still read for forms authored before, Enabled / Disabled wins); Back: page without history shown unless Disabled; `tcs-theme.js` `backButtonEnabled` (unit tested) | User request | 22 December 2026 |

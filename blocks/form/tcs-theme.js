@@ -21,6 +21,20 @@ export function placeholderText(label, required) {
   return text && required ? `${text}*` : text;
 }
 
+/**
+ * Whether the form shows its Back button: the form property Back button (backButtonOption,
+ * Enabled / Disabled); a form without it reads the former on / off property backButton; on by
+ * default.
+ * @param {object} [props] the form definition's properties
+ * @returns {boolean}
+ */
+export function backButtonEnabled(props = {}) {
+  const option = String(props?.backButtonOption ?? '').trim().toLowerCase();
+  if (option === 'disabled') return false;
+  if (option === 'enabled') return true;
+  return props?.backButton !== false && props?.backButton !== 'false';
+}
+
 function buildHeader(block, form, formDef, t) {
   const props = formDef?.properties || {};
   const heading = String(props.formHeading || '').trim();
@@ -29,7 +43,7 @@ function buildHeader(block, form, formDef, t) {
   // a form rendered again (Universal Editor) gets its header once
   block.querySelectorAll('.form-back, .form-header').forEach((el) => el.remove());
 
-  if (props.backButton !== false && props.backButton !== 'false') {
+  if (backButtonEnabled(props)) {
     const back = document.createElement('button');
     back.type = 'button';
     back.className = 'form-back';
