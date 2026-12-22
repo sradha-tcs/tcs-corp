@@ -369,23 +369,21 @@
 
   /*
    * Title Type: the heading level sets the title's size, line height, tracking and weight from
-   * the site's heading styles (styles.css tokens), desktop / tablet / mobile: H1 48 / 36 / 32px,
-   * H2 40 / 36 / 28px, H3 28 / 28 / 24px (medium), H4 24 / 22 / 20px, H5 20 / 20 / 18px
-   * (semibold); H6 (no longer offered) as H5. The tablet size of H1 is the Teaser's own (the
-   * token gives 40px there). The rule below is H3's
+   * the site's heading styles (styles.css tokens: size, line height, tracking and weight of the
+   * level, at every breakpoint, KB-D-119); H6 (no longer offered) as H5. The rule below is H3's
    */
   .teaser .teaser-title {
     --teaser-title-size: var(--heading-font-size-l);
     --teaser-title-line-height: var(--heading-line-height-l);
     --teaser-title-tracking: var(--heading-letter-spacing-l);
-    --teaser-title-weight: var(--font-weight-medium);
+    --teaser-title-weight: var(--heading-3-weight);
 
     flex: 1 1 auto;
     margin: 0;
     color: var(--teaser-title-color);
     font-size: var(--teaser-title-size);
 
-    /* the level's weight (design: Headings 1, 2, 4 regular, 3 medium, 5 semibold) */
+    /* the level's weight (styles.css --heading-N-weight) */
     font-weight: var(--teaser-title-weight);
     line-height: var(--teaser-title-line-height);
     letter-spacing: calc(var(--teaser-title-tracking) * var(--teaser-title-size));
@@ -415,44 +413,37 @@
     color: var(--slate-100);
   }
 
-  /* H1: Heading 1, 48px from 1024px, 32px on mobile */
+  /* H1: Heading 1 */
   .teaser h1.teaser-title {
     --teaser-title-size: var(--heading-font-size-xxl);
     --teaser-title-line-height: var(--heading-line-height-xxl);
     --teaser-title-tracking: var(--heading-letter-spacing-xxl);
-    --teaser-title-weight: var(--font-weight-regular);
+    --teaser-title-weight: var(--heading-1-weight);
   }
 
-  /* H2 (the default Title Type): Heading 2, 40px from 1024px, 28px on mobile */
+  /* H2 (the default Title Type): Heading 2 */
   .teaser h2.teaser-title {
     --teaser-title-size: var(--heading-font-size-xl);
     --teaser-title-line-height: var(--heading-line-height-xl);
     --teaser-title-tracking: var(--heading-letter-spacing-xl);
-    --teaser-title-weight: var(--font-weight-regular);
+    --teaser-title-weight: var(--heading-2-weight);
   }
 
-  /* H4: Heading 4, 24px from 1024px, 22px tablet, 20px mobile */
+  /* H4: Heading 4 */
   .teaser h4.teaser-title {
     --teaser-title-size: var(--heading-font-size-m);
     --teaser-title-line-height: var(--heading-line-height-m);
     --teaser-title-tracking: var(--heading-letter-spacing-m);
-    --teaser-title-weight: var(--font-weight-regular);
+    --teaser-title-weight: var(--heading-4-weight);
   }
 
-  /* H5 (and H6, authored before): Heading 5, 20px, 18px on mobile */
+  /* H5 (and H6, authored before): Heading 5 */
   .teaser h5.teaser-title,
   .teaser h6.teaser-title {
     --teaser-title-size: var(--heading-font-size-s);
     --teaser-title-line-height: var(--heading-line-height-s);
     --teaser-title-tracking: var(--heading-letter-spacing-s);
-    --teaser-title-weight: var(--font-weight-semibold);
-  }
-
-  /* tablet (641 to 1023px): the Teaser's H1 36px (the token gives 40px); H2 follows the token, 36px */
-  @media (640px < width < 1024px) {
-    .teaser h1.teaser-title {
-      --teaser-title-size: 2.25rem; /* 36px */
-    }
+    --teaser-title-weight: var(--heading-5-weight);
   }
 
   .teaser .teaser-view-all {
@@ -797,10 +788,6 @@
 
   .teaser .teaser-links .button.button-shadow::after {
     background-color: currentcolor;
-  }
-
-  .teaser.no-image .teaser-title {
-    font-weight: var(--font-weight-regular);
   }
 
   .teaser.no-image .teaser-description {
