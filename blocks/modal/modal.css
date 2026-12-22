@@ -87,13 +87,20 @@ body.modal-open {
  * own colours and are laid out as on a page (default content in the page gutter, blocks at their
  * own width) from the top of the dialog. The close button, the X circle (a dark ring and X on a
  * white circle, icons/x-circle.svg), lies over the content at the top right and stays there while
- * the content scrolls: 32px, 16px from the top and 32px from the right on mobile; 40px, 16px /
- * 24px on tablet; 40px, 56px / 80px from 1200px.
+ * the content scrolls. Its size and distance from the top and right grow with the screen width,
+ * through the Figma frames: 32px, 16px from the top and 32px from the right at 402px (mobile);
+ * 40px, 16px / 24px at 768px (tablet); 40px, 56px / 80px at 1440px (desktop); constant below
+ * 402px and above 1440px.
  */
 .modal.full-screen dialog {
-  --modal-close-size: 2rem;
-  --modal-close-top: var(--space-400);
-  --modal-close-right: var(--space-800);
+  /* 32px at 402px to 40px at 768px */
+  --modal-close-size: clamp(2rem, 1.4506rem + 2.1858vw, 2.5rem);
+
+  /* 16px up to 768px, 56px at 1440px */
+  --modal-close-top: clamp(1rem, 5.9524vw - 1.8571rem, 3.5rem);
+
+  /* 32px at 402px, 24px at 768px, 80px at 1440px */
+  --modal-close-right: clamp(1.5rem, max(min(2.5492rem - 2.1858vw, 2rem), 8.3333vw - 2.5rem), 5rem);
 
   top: var(--modal-top, 0);
   width: 100%;
@@ -140,18 +147,4 @@ body.modal-open {
   border: 0;
   background-color: var(--color-bg-secondary);
   color: var(--color-text-default);
-}
-
-@media (width >= 600px) {
-  .modal.full-screen dialog {
-    --modal-close-size: 2.5rem;
-    --modal-close-right: var(--space-600);
-  }
-}
-
-@media (width >= 1200px) {
-  .modal.full-screen dialog {
-    --modal-close-top: 3.5rem;
-    --modal-close-right: var(--space-2000);
-  }
 }

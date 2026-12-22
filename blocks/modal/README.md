@@ -494,7 +494,7 @@ This block does not currently expose verified personalization behavior. There is
 | Below 768px | Dialog `calc(100vw - 3rem)` wide, gap 1.5rem above and below, content padding 0 1.5rem 1.5rem | As the content's blocks | Opener button; scroll inside the dialog; Escape, close button, backdrop close |
 | 768px and above | Dialog `calc(100vw - 4rem)` wide, at most 56.25rem, gap 2.5rem, content padding 0 2rem 2rem | As above | As above |
 
-Full screen (Modal block, `/modal/` links): the dialog fills the visible area at every width and the content starts at its top; the close button is 32px, 16px from the top and 32px from the right below 600px, 40px at 16px / 24px from 600px, and 40px at 56px / 80px from 1200px (Figma); text at the very top keeps clear of it. The centred dialog (Video pop-up) is centred in the visible area (`--modal-top`, `--modal-height` in a frame, else the viewport) and never taller than it.
+Full screen (Modal block, `/modal/` links): the dialog fills the visible area at every width and the content starts at its top; the close button's size and distance from the top and right grow smoothly with the screen width (`clamp()`), through the Figma values: 32px, 16px from the top and 32px from the right at 402px, 40px at 16px / 24px at 768px and 40px at 56px / 80px at 1440px, constant below 402px and above 1440px; text at the very top keeps clear of it. The centred dialog (Video pop-up) is centred in the visible area (`--modal-top`, `--modal-height` in a frame, else the viewport) and never taller than it.
 
 ## For Developers
 
@@ -680,6 +680,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
+| Not recorded | Full-screen close button: size and distance from the top / right grow smoothly with the screen width (`clamp()`) through the Figma values at 402, 768 and 1440px, instead of steps at 600 and 1200px | Branch modal | 22 December 2026 |
 | Not recorded | Full screen for the Modal block and `/modal/` links (`openModal`, `createModal({ fullScreen: true })`, block class `full-screen`) as in Figma (L3 9585:7872 / 11976:15456 / 11976:15567): the visible area edge to edge on white, the sections as on a page from the top, the X circle close button (`icons/x-circle.svg`; 32px at 16 / 32px, 40px at 16 / 24px from 600px, 40px at 56 / 80px from 1200px); the Video pop-up keeps the centred dialog | Branch modal | 22 December 2026 |
 | Handover 2.27 | Block ecosystem audit: one dialog per double click (D-C-9), stable data-layer id from the opener / path (D-C-10), opener passed explicitly for focus return (D-C-11), editor hint without Modal Content (D-C-21) | docs/handover revision history; docs/audit/BLOCK-ECOSYSTEM-AUDIT.md | 19 October 2026 |
 | Handover 2.29 | Re-audit: the Video pop-up in the dialog corrected | docs/handover revision history | 20 October 2026 |
