@@ -307,8 +307,8 @@
       "type": "Independent",
       "category": "content",
       "status": "Active",
-      "purpose": "A quotation with author, optional image and title",
-      "variations": "Image position, BG Color",
+      "purpose": "A quotation with author, optional image, title and call to action",
+      "variations": "Image position, BG Color, CTA (Secondary, Primary, Tertiary, Outline), title and eyebrow inside the card",
       "handover": "6.12 Quote Block"
     },
     "separator": {

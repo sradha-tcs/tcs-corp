@@ -8,6 +8,8 @@
  * - desktop (1024px): two columns, 578 : 204 : 498 of 80rem, the 4:5 portrait on the right (or
  *   left) and the card overlapping it
  * Image Position (Mobile) Bottom puts the image below the card below 1024px.
+ * Optional: a CTA button at the bottom of the card (.quote-cta) and Title and eyebrow inside the
+ * card (.header-in-card: the header in the card's content column, the quote as Body large).
  * The block sets the Figma side gutters itself (--quote-gutter: 0 on mobile, 1.5rem on tablet,
  * 5rem on desktop: the --text-image-overlap-* tokens of styles/styles.css, with the top / bottom
  * and card paddings) and cancels the section's (--section-padding-inline, e.g. a Fixed width section's
@@ -140,12 +142,48 @@
   grid-template-columns: 1fr;
 }
 
+/* the card's middle column: (eyebrow and title,) the quote and author, the call to action */
+.quote .quote-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-600);
+  min-width: 0;
+}
+
 .quote .quote-card-text {
   display: flex;
   flex-direction: column;
   gap: 2.3125rem; /* design: Text & Image Overlap 37px */
   min-width: 0;
   margin: 0;
+}
+
+/* CTA: the authored link as a button (Secondary by default), at the bottom of the card */
+.quote .quote-cta {
+  margin: 0;
+}
+
+/*
+ * Title and eyebrow inside the card (headerInCard): the eyebrow a small uppercase label, the
+ * title in the default text colour and the quote as the card's description (Body large)
+ */
+.quote .quote-card .quote-header {
+  gap: var(--space-400);
+  margin: 0;
+  padding: 0;
+}
+
+.quote .quote-card .quote-eyebrow {
+  color: var(--color-text-default);
+  font-size: var(--label-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--label-line-height);
+  letter-spacing: calc(var(--label-letter-spacing) * var(--label-font-size));
+  text-transform: uppercase;
+}
+
+.quote .quote-card .quote-title {
+  color: var(--color-text-default);
 }
 
 .quote .quote-text {
@@ -172,6 +210,13 @@
   font-weight: inherit;
   line-height: inherit;
   letter-spacing: inherit;
+}
+
+/* title and eyebrow inside the card: the quote reads as the card's description */
+.quote.header-in-card .quote-text {
+  font-size: var(--body-font-size-l);
+  line-height: var(--body-line-height);
+  letter-spacing: 0;
 }
 
 /* tablet (Figma 1024): the image at the left, the card across the width over its lower part */
@@ -235,6 +280,35 @@
   .quote .quote-card {
     grid-template-columns: 4.125rem minmax(0, 1fr) var(--quote-mark-width);
     padding: var(--text-image-overlap-card-block-padding) var(--text-image-overlap-card-inline-padding);
+  }
+
+  /*
+   * title and eyebrow inside the card: the design's 782 x 508px card (at least 31.75rem high),
+   * its content 4rem from the top, with larger gaps between the groups
+   */
+  .quote.header-in-card .quote-card {
+    box-sizing: border-box;
+    min-height: 31.75rem;
+    padding-block: var(--space-1600);
+  }
+
+  .quote.header-in-card .quote-card-content {
+    gap: var(--space-1000);
+  }
+
+  .quote .quote-card .quote-header {
+    gap: var(--space-600);
+  }
+
+  /* without quote marks the card's text keeps the marks' indent (the design's card) */
+  .quote.header-in-card .quote-card.no-quote-marks {
+    grid-template-columns: 4.125rem minmax(0, 1fr) var(--quote-mark-width);
+  }
+
+  .quote.header-in-card .quote-card.no-quote-marks::before,
+  .quote.header-in-card .quote-card.no-quote-marks::after {
+    content: '';
+    background-image: none;
   }
 
   .quote.quote-has-media .quote-body {

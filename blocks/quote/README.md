@@ -19,7 +19,7 @@ The Quote block shows one attributed statement, for example from a client, partn
 - **Data source:** authored fields only. The block reads no sheet, placeholder, taxonomy, metadata or query index.
 - **Related blocks:** Testimonial (`blocks/testimonial`) for a centred testimonial with a small round photo and stats. Teaser (`blocks/teaser`) for image and text with calls to action.
 - **When to use:** a single statement deserves emphasis and should be attributed to a named person, ideally with a portrait.
-- **When not to use:** to add a call to action (the block has no CTA field; use a Teaser). To show stats or several quotes in one block (use a Testimonial, or one Quote per Gen Carousel slide). For a short inline quotation in running text (use rich text).
+- **When not to use:** to add several calls to action (the block has one CTA; use a Teaser). To show stats or several quotes in one block (use a Testimonial, or one Quote per Gen Carousel slide). For a short inline quotation in running text (use rich text).
 - **Realistic use cases:** a client quote on a case study page; a leadership statement on a corporate page; a partner endorsement; a pull quote in an article.
 
 ## Visual Reference
@@ -86,10 +86,10 @@ C = Title Type
 D = Quote
 E = Display Quotes
 F = Quote Author
-G = Image
-H = Image Alt Text
-I = Image Position (Desktop)
-J = Image Position (Mobile)
+G = CTA Link
+H = CTA Label
+I = CTA Style
+J = CTA Open in a new tab
 ```
 
 ```text
@@ -182,15 +182,17 @@ B = The Quote node in the content tree
 
 1. **Add the block.** In Universal Editor, select a Section, a Columns Container column or a Tabs Container. Choose Add (+) and pick **Quote**.
 2. **Open its properties.** Select the block in the canvas or the content tree to open the properties panel. It has two tabs: Content and Additional.
+   - **Title and eyebrow inside the card** (off by default) moves the Eyebrow and Title from above the block into the white card, above the quote: the eyebrow becomes a small uppercase label, the title takes the default text colour and the Quote reads as the card's description (Body large). With Display Quotes off the card's text keeps the indent of the marks from 1024px (the design's 782 x 508px card).
 3. **Enter content.** On the Content tab, fill in Eyebrow, Title, Quote and Quote Author. Put the name on the first line of Quote Author, then the designation and organisation. Don't type quotation marks: the block adds them. **Display Quotes** (on by default) shows the large opening and closing marks; switch it off for a statement without marks, which then takes the card's full width.
 4. **Add the image.** Select a portrait in Image, then write Image Alt Text, or leave it empty if the image is decorative.
 5. **Choose the variation.** Set Image Position (Desktop) to Right or Left, Image Position (Mobile) to Top or Bottom, and BG Color to Default or Grey.
-6. **Child items:** the Quote has none. Each Quote holds one statement.
-7. **Preview.** Switch Universal Editor to Preview, then check the page at desktop width (1024px and wider) and at a mobile width.
-8. **Publish.** Publish the page together with the image (referenced assets in the Publish dialog).
-9. **Validate.** On the published page, check the quote marks, the overlap, the alt text (browser inspector) and the heading level.
+6. **Call to action (optional).** Select a page or URL in **CTA Link** and write its **CTA Label** (for example "Learn more about us"). **CTA Style** is Secondary (light grey pill with an arrow) by default, or Primary, Tertiary or Outline; **CTA Open in a new tab** Yes opens it in a new tab (screen readers are told). The button sits at the bottom of the card; without a CTA Link nothing is shown.
+7. **Child items:** the Quote has none. Each Quote holds one statement.
+8. **Preview.** Switch Universal Editor to Preview, then check the page at desktop width (1024px and wider) and at a mobile width.
+9. **Publish.** Publish the page together with the image (referenced assets in the Publish dialog).
+10. **Validate.** On the published page, check the quote marks, the CTA, the overlap, the alt text (browser inspector) and the heading level.
 
-Minimum content: a Quote or a Quote Author (otherwise there is no card). Recommended: Title, Quote, Quote Author, Image and Image Alt Text. Optional: Eyebrow, BG Color, and the image positions (Right / Top by default).
+Minimum content: a Quote, a Quote Author or a CTA (otherwise there is no card; with Title and eyebrow inside the card, also an Eyebrow or Title). Recommended: Title, Quote, Quote Author, Image and Image Alt Text. Optional: Eyebrow, the CTA, Title and eyebrow inside the card, BG Color, and the image positions (Right / Top by default).
 
 ## Authorable Fields
 
@@ -212,6 +214,11 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `imagePos
 | Quote | `quote` | richtext | No | "" | — | — | — |
 | Display Quotes | `quoteStyle` | boolean | No | `true` | on / off | — | — |
 | Quote Author | `author` | richtext | No | "" | — | Name on the first line, then designation and organisation. | — |
+| CTA Link | `cta` | aem-content | No | — | — | Optional: a call to action button at the bottom of the card. | — |
+| CTA Label | `ctaText` | text | No | — | — | The button's text, e.g. Learn more about us. Delivered with `cta` (field collapse). | — |
+| CTA Style | `ctaStyle` | select | No | `secondary` | Secondary (`secondary`), Primary (`primary`), Tertiary (`tertiary`), Outline (`outline`) | — | — |
+| CTA Open in a new tab | `ctaTarget` | select | No | "" | No (""), Yes (`new-window`) | — | — |
+| Title and eyebrow inside the card | `headerInCard` | boolean | No | `false` | on / off | On: the eyebrow and title sit in the card above the quote; off: above the card and image. | — |
 | Image | `image` | reference | No | — | — | — | /content/dam/tcs-corp/block-library/images/tall-sample.jpg |
 | Image Alt Text | `imageAlt` | text | No | — | — | Leave empty if the image is decorative. Delivered with `image` (field collapse). | Portrait of Anita Rao |
 | Image Position (Desktop) | `imagePosition` | select | No | `right` | Right (`right`), Left (`left`) | Side of the image on desktop (1024px and wider); the quote overlaps it. | left |
@@ -523,7 +530,7 @@ Pre-publish checklist: no typed quotation marks; the author name is spelled as a
 
 - **Eyebrow:** a few words of context (for example "Client voice"). **Title:** a short, descriptive heading.
 - **Quote:** the approved statement only, without quotation marks. **Quote Author:** the name on the first line, then the designation and organisation.
-- **Links / CTAs:** the block has no CTA field. A link in the rich text is rendered by the page's content decorators: a standalone link in its own paragraph becomes a button (`decorators/content-buttons-decorator.js`).
+- **Links / CTAs:** one call to action per Quote (CTA Link, CTA Label, CTA Style, CTA Open in a new tab), rendered as a button at the bottom of the card by `decorateButton`. Use a short, descriptive label. A link in the rich text is rendered by the page's content decorators: a standalone link in its own paragraph becomes a button (`decorators/content-buttons-decorator.js`).
 - **Images and alt text:** use portrait images. They are cropped with `object-fit: cover` to 402 : 390 on mobile, 702 : 440 on tablet and 4:5 from 1024px, so keep the face in the upper middle of the image. Alt text identifies the person; leave it empty only if the image adds nothing.
 - **Icons, tags and metadata:** none.
 - **Limits:** no verified technical limit was identified for text length; the block holds one quote.
@@ -534,7 +541,7 @@ Pre-publish checklist: no typed quotation marks; the author name is spelled as a
 
 - **Semantic HTML:** the title is a real heading. The quote and its author are a `<figure>` with a `<blockquote>` and a `<figcaption>` as its direct child. The quotation marks are decorative SVG backgrounds of empty `::before` / `::after` boxes (`icons/quote-open.svg`, `icons/quote-close.svg`), so screen readers don't announce them.
 - **Headings:** Title Type sets the level; pick the one that fits the page outline.
-- **Keyboard and focus:** the block adds no interactive elements. Links inside the rich text keep the site's focus styles.
+- **Keyboard and focus:** the CTA is a link styled as a button (the site's focus ring); with CTA Open in a new tab it carries the hidden text "(opens in a new tab)" (placeholder `opensInNewTab`, `announceNewTab`). Links inside the rich text keep the site's focus styles.
 - **Alt text:** Image Alt Text, else `alt=""` (decorative).
 - **Reduced motion:** the Additional tab's animations don't play for visitors who prefer reduced motion or in the editor.
 - **Contrast:** text uses the default text and brand tokens on a white or grey card. In a dark Section or Columns Container the Quote is a light island: `styles/styles.css` sets its text tokens back to dark, so the white card stays readable.
@@ -552,12 +559,12 @@ The block handles no keys itself; links in the rich text behave as normal links.
 - **Component:** `decorators/data-layer-decorator.js` (`trackBlocks`) adds the block once the sections have loaded: `@type` `tcs-corp/components/quote`, id = the block's id (Anchor ID) else `quote-{n}` (`data-cmp-id`), `parentId` (the page or the enclosing block), `dc:title` = the first heading.
 - **Variation:** not recorded in the data layer.
 - **Item positions:** none (no items).
-- **Interactions:** the block sets no `data-cmp-*` attributes and pushes no events itself. Clicks on links in the quote or author text are captured centrally.
+- **Interactions:** the block sets no `data-cmp-*` attributes and pushes no events itself. Clicks on the CTA and on links in the quote or author text are captured centrally (`cmp:click`, interaction `button` for the CTA).
 
 | Trigger | Data-layer event | Required properties | Analytics behavior |
 | ------- | ---------------- | ------------------- | ------------------ |
 | Block decorated and sections loaded | component state (`component.{id}`) | `@type`, `parentId`, `dc:title` | Component inventory of the page |
-| Click on a link in the Quote or Quote Author | `cmp:click` | `interaction` (`link`), `dc:title`, `xdm:linkURL`, `xdm:linkType`, `breakpoint` | Link click attributed to the Quote |
+| Click on the CTA or a link in the Quote or Quote Author | `cmp:click` | `interaction` (`link`), `dc:title`, `xdm:linkURL`, `xdm:linkType`, `breakpoint` | Link click attributed to the Quote |
 
 The intended path is Adobe Client Data Layer, then Adobe Data Collection (Tags), the AEP Web SDK, the Edge Network, and finally Analytics / CJA. Tags and the Web SDK aren't configured yet (blocked: measurement plan). No consent mechanism is implemented.
 
@@ -587,16 +594,21 @@ blocks/quote/
 
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
+| [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `quote.js`: { decorateButton } |
 | [`decorators/content-decorator.js`](../../decorators/content-decorator.js) | `fromCell` (property content into an element, keeping editor instrumentation) | `quote.js`: { fromCell } |
 | [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `quote.js`: { buildHeading } |
 | [`decorators/image-decorator.js`](../../decorators/image-decorator.js) | `pictureOf` (image with its alt text field) | `quote.js`: { pictureOf } |
-| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `quote.js`: { isOnByDefault, optionOf, readProperties, textOf, } |
+| [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `quote.js`: { moveInstrumentation } |
+| [`utils/buttons.js`](../../utils/buttons.js) | `BUTTON_VIEWS`, `BUTTON_TYPES` (primary, secondary, tertiary, outline), `BUTTON_LEADING_ICONS` (mail), `BUTTON_ALIGNMENTS`, `pick`, `readButtonOptions` | `quote.js`: { pick } |
+| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `quote.js`: { linkOf, NEW_WINDOW } |
+| [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `quote.js`: { getPlaceholders } |
+| [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `quote.js`: { isOn, isOnByDefault, optionOf, readProperties, textOf, } |
 
 <!-- END GENERATED: files -->
 
-- **JavaScript (`quote.js`):** a synchronous `decorate(block)`. It reads the rows with `readProperties` and resolves BG Color, Image Position (Desktop) and Image Position (Mobile) with `optionOf` (row value, else a matching block class). It then builds the header, the card and the media, and replaces the block's children.
+- **JavaScript (`quote.js`):** an async `decorate(block)` (it waits only for the placeholders, when the CTA opens in a new tab). It reads the rows with `readProperties` and resolves BG Color, Image Position (Desktop) and Image Position (Mobile) with `optionOf` (row value, else a matching block class), CTA Style with `pick` (Secondary by default) and Title and eyebrow inside the card with `isOn`. It then builds the header, the card (its content: the header when inside the card, the figure, the CTA) and the media, and replaces the block's children.
 - **CSS (`quote.css`):** the stacked layout, the 1024px overlap grid, the quote marks as `::before` / `::after` of `.quote-card`, and the Grey colours and padding.
-- **Input DOM:** key-value rows `<div><div>name</div><div>value</div></div>` for `eyebrow`, `title`, `titleType`, `quote`, `author`, `image` (with `imageAlt`; with field collapse the alt may arrive in the image cell), `imagePosition`, `imagePositionMobile` and `bgColor`. The `classes_*` fields arrive as block classes.
+- **Input DOM:** key-value rows `<div><div>name</div><div>value</div></div>` for `eyebrow`, `title`, `titleType`, `quote`, `author`, `image` (with `imageAlt`; with field collapse the alt may arrive in the image cell), `imagePosition`, `imagePositionMobile`, `bgColor`, `cta` (a link whose text is the CTA Label: `ctaText` collapses into it; a `ctatext` row is still read), `ctaStyle`, `ctaTarget` and `headerInCard`. The `classes_*` fields arrive as block classes.
 - **Rendered DOM:**
 
 ```html
@@ -607,19 +619,23 @@ blocks/quote/
   </div>
   <div class="quote-body">
     <div class="quote-card">
-      <figure class="quote-card-text">
-        <blockquote class="quote-text">…</blockquote>
-        <figcaption class="quote-author">…</figcaption>
-      </figure>
+      <div class="quote-card-content">
+        <!-- the .quote-header is here instead of above the body with headerInCard (block class header-in-card) -->
+        <figure class="quote-card-text">
+          <blockquote class="quote-text">…</blockquote>
+          <figcaption class="quote-author">…</figcaption>
+        </figure>
+        <p class="button-wrapper quote-cta"><a class="button secondary" href="…">…</a></p>
+      </div>
     </div>
     <div class="quote-media"><picture>…</picture></div>
   </div>
 </div>
 ```
 
-- **Block classes set by the code:** `bg-grey` (removed first, then re-added), `quote-has-media`, `image-left`, `image-bottom` (toggled on each decoration).
-- **Decoration flow:** read the properties, build the header (eyebrow `fromCell`, title `buildHeading`), build the card (only children with text), add the picture (`pictureOf`), set the classes, `replaceChildren`. Parts without content are left out.
-- **Events and async behavior:** none; no network requests.
+- **Block classes set by the code:** `bg-grey` (removed first, then re-added), `quote-has-media`, `image-left`, `image-bottom`, `header-in-card` (toggled on each decoration).
+- **Decoration flow:** read the properties, build the header (eyebrow `fromCell`, title `buildHeading`), build the card content (the header with `headerInCard`, the figure with only the children with text, the CTA: `linkOf`, `decorateButton`, `moveInstrumentation` keeps the link editable), add the picture (`pictureOf`), set the classes, `replaceChildren`. Parts without content are left out.
+- **Events and async behavior:** no events; the placeholders (loaded once per page) only for a CTA that opens in a new tab.
 - **Error handling:** no try / catch in the block. Missing cells give empty parts.
 - **Exports:** the default `decorate` only.
 - **Editor:** `fromCell`, `buildHeading` and `pictureOf` move the Universal Editor instrumentation to the rendered elements, so in-place editing keeps working.
@@ -658,7 +674,7 @@ Deprecation: the Quote / Testimonial Style field was removed in handover 2.27.
 - **Role:** a presentational, authored-content block with no data source.
 - **Content model:** a key-value block, with one row per property and no children.
 - **Rendering:** client-side decoration of the delivered rows. The text is in the delivered HTML.
-- **Dependencies:** `decorators/content-decorator.js`, `decorators/heading-decorator.js`, `decorators/image-decorator.js`, `utils/properties.js`; global block options, motion and data-layer decorators.
+- **Dependencies:** `decorators/button-decorator.js`, `decorators/content-decorator.js`, `decorators/heading-decorator.js`, `decorators/image-decorator.js`, `scripts/scripts.js` (`moveInstrumentation`), `utils/buttons.js`, `utils/links.js`, `utils/placeholders.js`, `utils/properties.js`; global block options, motion and data-layer decorators.
 - **Data layer / Web SDK / Target:** a component entry and central click capture only. Tags, the Web SDK and Target aren't integrated.
 - **Consent and identity:** none.
 - **Caching:** part of the page HTML on the Edge Delivery CDN.
@@ -700,6 +716,12 @@ graph LR
 | QUOTE-QA-14 | Existing content | Quotes authored before (with block classes `grey`, `left`, `bottom`) | Rendered as the matching field values |
 | QUOTE-QA-15 | Display Quotes off | Display Quotes switched off | No quote marks; the quote and author take the card's full width |
 | QUOTE-QA-16 | Display Quotes on / not set | Display Quotes on, and a Quote authored before the field | Both show the opening and closing marks |
+| QUOTE-QA-17 | CTA | CTA Link and CTA Label, CTA Style not set | A Secondary button (light grey pill, arrow) at the bottom of the card |
+| QUOTE-QA-18 | CTA styles | CTA Style Primary, Tertiary, Outline | The matching button style |
+| QUOTE-QA-19 | CTA in a new tab | CTA Open in a new tab Yes | `target="_blank"`, `rel="noopener noreferrer"` and the hidden text "(opens in a new tab)" |
+| QUOTE-QA-20 | No CTA | CTA Label without a CTA Link | No button |
+| QUOTE-QA-21 | Title and eyebrow inside the card | Toggle on, Display Quotes off, Image Right | Eyebrow (12px uppercase), title, quote (18px) and CTA in the card; nothing above the block; from 1024px a 782 x 508px card with the text 118px from its left edge |
+| QUOTE-QA-22 | Toggle off | A Quote authored before the toggle | The eyebrow and title above the card, as before |
 
 ## Troubleshooting
 
@@ -734,7 +756,7 @@ Evidence to collect: the page URL (preview or live), viewport width, browser, a 
 
 | Limitation | Impact | Workaround | Planned correction |
 | ---------- | ------ | ---------- | ------------------ |
-| No CTA field | A quote can't carry a styled call to action | Put a link in its own paragraph in the Quote or Quote Author (it becomes a button), or add a Teaser or Button below | Not planned |
+| One CTA only | A quote can carry one call to action | For a second one, put a link in its own paragraph in the Quote or Quote Author (it becomes a button), or add a Teaser or Button below | Not planned |
 | Image Position (Desktop) applies only from 1024px and Image Position (Mobile) only below 1024px | Authors checking the wrong width see no change | Validate both widths in preview | Not planned |
 | Fixed cover crops (4:5, 622:869) | Landscape or tight images lose their edges | Use portrait images with space around the face | Not planned |
 
@@ -761,6 +783,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | A call to action at the bottom of the card (CTA Link, CTA Label, CTA Style Secondary by default, CTA Open in a new tab) and the toggle Title and eyebrow inside the card (`headerInCard`, off by default: the eyebrow as a small uppercase label, the title in the default text colour, the quote as Body large, from 1024px a card at least 508px high with the marks' indent); Quotes authored before are unchanged; test page `drafts/quote-cta.html` | Requested by the user (design screenshot), branch feature/sinchana | 22 December 2026 |
 | — | Type aligned with the design's styles (KB-D-087 type follow-up): the quote text is Heading 3 (24px up to 640px, 28px from 641px; was 32px on desktop), the title and the author regular; paddings on the text and image overlap tokens | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | Not recorded | README generated from verified implementation and approved handover documentation | Repository review | Not recorded |
 | Handover 2.18 | Background animation and Content animation on the Additional tab (Quote among the background blocks) | docs/handover revision history | 18 October 2026 |

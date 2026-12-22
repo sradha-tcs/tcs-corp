@@ -26637,6 +26637,70 @@
         "value": ""
       },
       {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "cta",
+        "label": "CTA Link",
+        "description": "Optional: a call to action button at the bottom of the card."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctaText",
+        "label": "CTA Label",
+        "description": "The button's text, e.g. Learn more about us."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaStyle",
+        "label": "CTA Style",
+        "value": "secondary",
+        "options": [
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          },
+          {
+            "name": "Outline",
+            "value": "outline"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaTarget",
+        "label": "CTA Open in a new tab",
+        "value": "",
+        "options": [
+          {
+            "name": "No",
+            "value": ""
+          },
+          {
+            "name": "Yes",
+            "value": "new-window"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "headerInCard",
+        "label": "Title and eyebrow inside the card",
+        "description": "On: the eyebrow and title sit in the card above the quote; off: above the card and image.",
+        "value": false
+      },
+      {
         "component": "reference",
         "valueType": "string",
         "name": "image",
