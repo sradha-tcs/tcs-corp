@@ -202,7 +202,7 @@ Also: links in running text (`p a:not(.button)`) are underlined on the dark colo
 
 The `--spacing-xs` … `--spacing-xl` aliases and `--space-6000` were unused and removed (KB-D-088); use the `--space-*` steps or the page tokens.
 
-D2 spacing (KB-D-125, Proposed), mobile / from 600px / from 1200px: `--padding-lr` (= `--page-inline-padding`) 16 / 24 / 80px, `--padding-tb` (= `--page-block-padding`) 40 / 80 / 120px, `--spacing-xlarge` 80 / 160 / 200px, `--spacing-large` 40 / 80 / 80px, `--spacing-medium` 24 / 40 / 40px, `--spacing-small` 16 / 16 / 24px, `--spacing-xsmall` 12px; classes `.padding-lr`, `.padding-tb`, `.padding-section`, `.gap-*`, `.margin-bottom-*` (a block's own rule wins: the Columns Container's Gap classes keep its gaps).
+D2 spacing (KB-D-125, Proposed), mobile / from 600px / from 1200px: LR padding 16 / 24 / 80px (`--page-inline-padding`; no `--padding-lr` alias), `--padding-tb` (= `--page-block-padding`) 40 / 80 / 120px, `--spacing-xlarge` 80 / 160 / 200px, `--spacing-large` 40 / 80 / 80px, `--spacing-medium` 24 / 40 / 40px, `--spacing-small` 16 / 16 / 24px, `--spacing-xsmall` 12px; classes `.padding-lr`, `.padding-tb`, `.padding-section` (their side padding is `--section-padding-inline`: the page gutter in Fixed Width sections, 0 in Full Width sections), `.gap-*`, `.margin-bottom-*` (a block's own rule wins: the Columns Container's Gap classes keep its gaps).
 
 The Additional tab's Padding / Margin fields (`classes_padding*` / `classes_margin*`) offer Default and `0`, `100` … `3000` as classes `pl-*`, `pr-*`, `pt-*`, `pb-*`, `ml-*`, `mr-*`, `mt-*`, `mb-*`, each mapped to the `--space-*` token of the same number (for example `pt-400` = `var(--space-400)`). The handover recommends leaving them on Default (handover Part 5, 5.6).
 

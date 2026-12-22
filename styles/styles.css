@@ -22,7 +22,7 @@
  * breakpoints: mobile below 600px, tablet 600 to 1199px, desktop from 1200px. The layout tokens
  * the header and the block layouts switch with (page gutter, nav height, text and image
  * overlap, statistic, collection sections, footer) keep the site's 641 / 1024px steps. The D2
- * names (--font-family-primary, --padding-lr, --padding-tb, --spacing-*, --body-1-size ...)
+ * names (--font-family-primary, --padding-tb, --spacing-*, --body-1-size ...)
  * are aliases of the site tokens, so every name used before keeps its meaning.
  */
 :root {
@@ -428,9 +428,9 @@
    * padding 40 / 80 / 120px (the site's --page-inline-padding and --page-block-padding, which step
    * at D2's breakpoints), XLarge 80 / 160 / 200px, Large 40 / 80 / 80px, Medium 24 / 40 / 40px,
    * Small 16 / 16 / 24px, XSmall 12px. --section-header-content-gap (20 / 40 / 40px) and
-   * --collection-section-item-gap (16 / 24 / 24px) stay the Figma values (no D2 counterpart)
+   * --collection-section-item-gap (16 / 24 / 24px) stay the Figma values (no D2 counterpart).
+   * No --padding-lr: the side padding classes use the section's --section-padding-inline
    */
-  --padding-lr: var(--page-inline-padding);
   --padding-tb: var(--page-block-padding);
   --spacing-xlarge: var(--space-2000);
   --spacing-large: var(--space-1000);
@@ -889,10 +889,12 @@ button {
 
 /*
  * D2 spacing classes (KB-D-125). A block's own rule wins over them (e.g. the Columns Container's
- * Gap classes gap-small / gap-large / gap-xlarge, which set its --columns-container-gap)
+ * Gap classes gap-small / gap-large / gap-xlarge, which set its --columns-container-gap).
+ * The side padding is the section's: --section-padding-inline (the page gutter in Fixed Width
+ * sections, 0 in Full Width sections)
  */
 .padding-lr {
-  padding-inline: var(--padding-lr);
+  padding-inline: var(--section-padding-inline);
 }
 
 .padding-tb {
@@ -901,7 +903,7 @@ button {
 
 .padding-section {
   padding-block: var(--padding-tb);
-  padding-inline: var(--padding-lr);
+  padding-inline: var(--section-padding-inline);
 }
 
 .gap-xlarge {
