@@ -1,14 +1,15 @@
 /*
  * Audio Clip (blocks/audio-clip): the player's time, skip, jumps, waveform and download name
- * (audio-clip-data.js), and the model: Content / Display / Additional tabs, Audio Clip Tab items
+ * (audio-clip-data.js), the Select audio files, and the model: Content / Display / Additional tabs, Audio Clip Tab items
  * (a tab cell first: an item of a key-value block has 1 or 3+ cells) and the containers that
  * offer the block. npm test
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import {
-  BARS, DEFAULT_SKIP, SKIP_OPTIONS, fileNameOf, formatTime, jumpTo, playedBars, skipSeconds,
+  BARS, DEFAULT_SKIP, PRESET_AUDIO, SKIP_OPTIONS, fileNameOf, formatTime, jumpTo, playedBars,
+  presetAudioPath, skipSeconds,
 } from '../../blocks/audio-clip/audio-clip-data.js';
 
 const root = new URL('../../', import.meta.url);
@@ -61,6 +62,12 @@ describe('Audio Clip data', () => {
     assert.ok(BARS.every((height) => height > 0 && height <= 1));
   });
 
+  it('finds the file of a Select audio option, nothing for none or an unknown one', () => {
+    assert.equal(presetAudioPath('audio-1'), '/blocks/audio-clip/media/tcs-webcast-mar05-2015.mp3');
+    assert.equal(presetAudioPath(' Audio-1 '), '/blocks/audio-clip/media/tcs-webcast-mar05-2015.mp3');
+    ['', 'audio-9', undefined, null].forEach((value) => assert.equal(presetAudioPath(value), ''));
+  });
+
   it('downloads the audio under its own file name', () => {
     assert.equal(fileNameOf('/content/dam/tcs/audio/business-update.mp3'), 'business-update.mp3');
     assert.equal(fileNameOf('https://www.tcs.com/audio/q4%20update.mp3?x=1'), 'q4 update.mp3');
@@ -74,8 +81,22 @@ describe('Audio Clip model', () => {
     const tabs = modelOf('audio-clip').fields.filter(({ component }) => component === 'tab')
       .map(({ label }) => label);
     assert.deepEqual(tabs, ['Content', 'Display', 'Additional']);
-    assert.deepEqual(names('audio-clip').slice(0, 10), ['contentTab', 'audio', 'audioName', 'title',
-      'titleType', 'description', 'displayTab', 'skip', 'download', 'share']);
+    assert.deepEqual(names('audio-clip').slice(0, 11), ['contentTab', 'audioPreset', 'audio',
+      'audioName', 'title', 'titleType', 'description', 'displayTab', 'skip', 'download', 'share']);
+  });
+
+  it('offers None and every Select audio option, each with its file in media/', () => {
+    const field = modelOf('audio-clip').fields.find((f) => f.name === 'audioPreset');
+    assert.equal(field.label, 'Select audio');
+    assert.equal(field.value, '');
+    assert.deepEqual(field.options.map(({ name, value }) => [name, value]), [
+      ['None (use the Audio file)', ''], ['Audio 1', 'audio-1'],
+    ]);
+    assert.deepEqual(field.options.slice(1).map(({ value }) => value), Object.keys(PRESET_AUDIO));
+    Object.values(PRESET_AUDIO).forEach((file) => assert.ok(
+      existsSync(new URL(`blocks/audio-clip/media/${file}`, root)),
+      `blocks/audio-clip/media/${file}`,
+    ));
   });
 
   it('offers the Skip seconds options, 20 by default, and shows Download and Share', () => {
@@ -84,7 +105,7 @@ describe('Audio Clip model', () => {
     assert.equal(field('skip').value, String(DEFAULT_SKIP));
     assert.equal(field('download').value, true);
     assert.equal(field('share').value, true);
-    assert.equal(field('audio').required, true);
+    assert.equal(field('audio').required, undefined, 'not required: Select audio can replace it');
   });
 
   it('is a key-value block whose Audio Clip Tab items start with a tab cell', () => {

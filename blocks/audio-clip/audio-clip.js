@@ -2,11 +2,13 @@
  * Audio Clip (blocks/audio-clip/_audio-clip.json, TCS DS Figma "Audio Clip" 13561:42527): a
  * title, a description, an audio player and tabs (e.g. Transcript, Summary).
  *
- * Properties (key-value): Audio file (a DAM file, delivered as a link), Audio label (the player's
- * accessible name, else the Title), Title and its Heading level, Description; Skip seconds (10,
- * 15, 20 by default, 30), Show download (on: downloads the audio file), Show share (on: a static
- * icon, no action until the design team confirms one). Items: Audio Clip Tab (Tab label, Content),
- * any number, a tab each; authored text (no transcript is generated from the audio).
+ * Properties (key-value): Select audio (one of the site's own files in media/, PRESET_AUDIO; it
+ * wins over the Audio file), Audio file (a DAM file, delivered as a link), Audio label (the
+ * player's accessible name, else the Title), Title and its Heading level, Description; Skip
+ * seconds (10, 15, 20 by default, 30), Show download (on: downloads the audio file), Show share
+ * (on: a static icon, no action until the design team confirms one). Items: Audio Clip Tab (Tab
+ * label, Content), any number, a tab each; authored text (no transcript is generated from the
+ * audio).
  *
  * The player is a native <audio preload="metadata"> (only its length is fetched before Play) with
  * the block's own controls: Play / Pause, Back / Forward by the Skip seconds, Mute, a decorative
@@ -27,7 +29,7 @@ import {
   isOnByDefault, readProperties, textOf,
 } from '../../utils/properties.js';
 import {
-  BARS, fileNameOf, formatTime, jumpTo, playedBars, skipSeconds,
+  BARS, fileNameOf, formatTime, jumpTo, playedBars, presetAudioPath, skipSeconds,
 } from './audio-clip-data.js';
 
 const TAB_MODEL = 'audio-clip-tab';
@@ -371,7 +373,9 @@ export default async function decorate(block) {
     header.append(description);
   }
 
-  const src = audioUrl(props.audio);
+  // a Select audio option (the site's own file) wins over the Audio file
+  const preset = presetAudioPath(textOf(props.audiopreset));
+  const src = preset ? `${window.hlx.codeBasePath}${preset}` : audioUrl(props.audio);
   const player = src ? buildPlayer({
     src,
     name,
@@ -384,7 +388,7 @@ export default async function decorate(block) {
   const missing = !src && block.hasAttribute('data-aue-resource')
     ? Object.assign(document.createElement('p'), {
       className: 'audio-clip-missing',
-      textContent: t('audioMissing', 'Choose an audio file to show the player.'),
+      textContent: t('audioMissing', 'Choose an audio in Select audio or an Audio file to show the player.'),
     })
     : null;
 

@@ -47,12 +47,29 @@
           "label": "Content"
         },
         {
+          "component": "select",
+          "valueType": "string",
+          "name": "audioPreset",
+          "label": "Select audio",
+          "value": "",
+          "description": "Optional. One of the site's own audio files, used instead of the Audio file (e.g. while the file isn't in AEM Assets).",
+          "options": [
+            {
+              "name": "None (use the Audio file)",
+              "value": ""
+            },
+            {
+              "name": "Audio 1",
+              "value": "audio-1"
+            }
+          ]
+        },
+        {
           "component": "aem-content",
           "valueType": "string",
           "name": "audio",
           "label": "Audio file",
-          "required": true,
-          "description": "The audio file from AEM Assets (.mp3, .m4a, .ogg or .wav). It plays and downloads once the file is published."
+          "description": "The audio file from AEM Assets (.mp3, .m4a, .ogg or .wav). It plays and downloads once the file is published. Not used when an audio is chosen in Select audio."
         },
         {
           "component": "text",

@@ -10,6 +10,25 @@ export const SKIP_OPTIONS = [10, 15, 20, 30];
 export const DEFAULT_SKIP = 20;
 
 /**
+ * The Select audio options: the site's own audio files in blocks/audio-clip/media/, served with
+ * the code (for clips not in AEM Assets). A new option: the file in media/, an entry here and an
+ * option of the audioPreset field (_audio-clip.json).
+ */
+export const PRESET_AUDIO = {
+  'audio-1': 'tcs-webcast-mar05-2015.mp3',
+};
+
+/**
+ * The path of a Select audio option's file below the code base, else '' (no or unknown option).
+ * @param {string} value the authored option, e.g. "audio-1"
+ * @returns {string} e.g. "/blocks/audio-clip/media/tcs-webcast-mar05-2015.mp3"
+ */
+export function presetAudioPath(value) {
+  const file = PRESET_AUDIO[String(value ?? '').trim().toLowerCase()];
+  return file ? `/blocks/audio-clip/media/${file}` : '';
+}
+
+/**
  * The waveform's bar heights, the design's 62 bars (17 to 108px), as a share of the highest. The
  * waveform is decorative: it shows the progress, not the loudness of the audio, so nothing is
  * downloaded to draw it.

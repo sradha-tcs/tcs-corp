@@ -40,11 +40,12 @@ Purpose:
 The Content tab of the Audio Clip properties in Universal Editor, with the fields of the table "Content tab — Audio Clip" in Authorable Fields below.
 
 Annotations:
-A = Audio file
-B = Audio label
-C = Title
-D = Heading level
-E = Description
+A = Select audio
+B = Audio file
+C = Audio label
+D = Title
+E = Heading level
+F = Description
 ```
 
 ```text
@@ -105,11 +106,11 @@ Figma: [TCS Designs - Prototypes, Audio Clip](https://www.figma.com/design/ymzA1
 ## For Content Authors
 
 1. Add **Audio Clip** to a section, a Columns Container column or a tab.
-2. Content tab: choose the **Audio file** in AEM Assets, enter the **Title** (and its **Heading level**) and the **Description**; the **Audio label** names the player for screen readers (empty: the title).
+2. Content tab: choose the **Audio file** in AEM Assets, or pick one of the site's own audio files in **Select audio** (e.g. Audio 1; it is used instead of the Audio file), enter the **Title** (and its **Heading level**) and the **Description**; the **Audio label** names the player for screen readers (empty: the title).
 3. Display tab: the **Skip seconds** of Back and Forward, **Show download** and **Show share**.
 4. Add an **Audio Clip Tab** for each tab (Add on the block): its **Tab label** (e.g. Transcript) and **Tab content** (rich text).
 
-Audio files other than images are served only once published: publish the audio file in AEM Assets, or the player shows "Audio unavailable".
+Audio files other than images are served only once published: publish the audio file in AEM Assets, or the player shows "Audio unavailable". The Select audio files need no publishing: they are deployed with the code.
 
 ## Authorable Fields
 
@@ -125,7 +126,8 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `skip` = 
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Audio file | `audio` | aem-content | Yes | — | — | The audio file from AEM Assets (.mp3, .m4a, .ogg or .wav). It plays and downloads once the file is published. | — |
+| Select audio | `audioPreset` | select | No | "" | None (use the Audio file) (""), Audio 1 (`audio-1`) | Optional. One of the site's own audio files, used instead of the Audio file (e.g. while the file isn't in AEM Assets). | — |
+| Audio file | `audio` | aem-content | No | — | — | The audio file from AEM Assets (.mp3, .m4a, .ogg or .wav). It plays and downloads once the file is published. Not used when an audio is chosen in Select audio. | — |
 | Audio label | `audioName` | text | No | — | — | Optional. The name screen readers announce for the player, e.g. "TCS Q4 FY2015 Business Update audio". Empty: the Title. | — |
 | Title | `title` | text | No | — | — | — | — |
 | Heading level | `titleType` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`) | The heading level of the Title (one H1 per page). Delivered with `title` (field collapse). | — |
@@ -172,7 +174,8 @@ Model `audio-clip-tab`; template name "Audio Clip Tab" (the block class AEM rend
 
 | Field | Name | Values | Notes |
 |---|---|---|---|
-| Audio file | `audio` | AEM Assets reference (MP3, M4A, WAV, OGG) | Required. Without it the block shows no player (in Universal Editor a hint) |
+| Select audio | `audioPreset` | None (use the Audio file), Audio 1 | Optional. One of the site's own audio files, stored with the code (`blocks/audio-clip/media/`): Audio 1 is `tcs-webcast-mar05-2015.mp3`. A selected audio wins over the Audio file |
+| Audio file | `audio` | AEM Assets reference (MP3, M4A, WAV, OGG) | Used when Select audio is None. Without either the block shows no player (in Universal Editor a hint) |
 | Audio label | `audioName` | Text | The player's accessible name; empty: the title, else "Audio player" |
 | Title, Heading level | `title`, `titleType` | Text; H1 to H4 | Empty level: H2. `titleType` is collapsed into the title by AEM and read from its heading |
 | Description | `description` | Rich text | Below the title |
@@ -220,6 +223,7 @@ Audio Clip: Audio file `q4-fy2015-business-update.mp3`, Title `TCS Q4 FY2015 Bus
 
 ## Content and Asset Guidelines
 
+- Select audio is for clips that can't be in AEM Assets yet. Each option is a file in the code (Edge Delivery's Code Sync allows 10 MB per branch for all the code), so keep them few and small, and move them to AEM Assets when possible.
 - Use MP3 (or M4A) files; keep them as small as the quality allows: the browser loads only the file's length until Play is pressed (`preload="metadata"`).
 - Give the file a readable name: Download saves it under that name (`q4-fy2015-business-update.mp3`).
 - Put the full transcript in a tab (WCAG 1.2.1: a text alternative for prerecorded audio). The transcript is authored text: nothing is transcribed automatically and the text doesn't follow the audio.
@@ -261,7 +265,8 @@ blocks/audio-clip/
 ├── _audio-clip.json
 ├── audio-clip-data.js
 ├── audio-clip.css
-└── audio-clip.js
+├── audio-clip.js
+└── media
 ```
 
 | Decorator/Utility | Purpose | Execution or dependency point |
@@ -324,6 +329,7 @@ blocks/audio-clip/
 
 - Share: once the design team confirms the action, turn `.audio-clip-share` into a button (or link) through the button decorators and add its placeholder.
 - A playback speed: a button in `.audio-clip-controls` setting `audio.playbackRate`, with a placeholder label.
+- Another Select audio option: put the file in `blocks/audio-clip/media/`, add it to `PRESET_AUDIO` in `audio-clip-data.js` (`audio-2`: the file name) and an option to the `audioPreset` field (`_audio-clip.json`, "Audio 2"), then `npm run build:json`; the test checks that every option has its file.
 - Other skip options: `SKIP_OPTIONS` in `audio-clip-data.js` and the `skip` field's options, with the test.
 
 ## For Site Administrators
@@ -349,6 +355,7 @@ blocks/audio-clip/
 | 8 | An unpublished or missing audio file | "Audio unavailable", controls disabled |
 | 9 | Tabs with the arrow keys | The next / previous tab opens and takes the focus |
 | 10 | 375px, 768px and 1440px | Three rows / one row 93px / one row 193px, no horizontal scroll |
+| 11 | Select audio Audio 1 (with or without an Audio file) | The player plays and downloads `tcs-webcast-mar05-2015.mp3` |
 
 ## Troubleshooting
 
@@ -372,6 +379,7 @@ The audio URL is checked with `isSafeUrl`; the text is set with `textContent`. N
 - Share has no action yet (pending the design team).
 - The design's Back arrow above the block, a playback speed control, automatic transcripts and transcript sync are not implemented.
 - The waveform doesn't show the audio's loudness.
+- The Select audio files count towards Code Sync's 10 MB per branch (Audio 1: 3.3 MB, 27 minutes).
 - An Audio Clip in a tab of a Tabs Container keeps playing when the tab is closed (`utils/media.js` `pauseMedia` pauses only videos).
 - Screenshots of the block on AEM and of its dialog: Not recorded (no author access when it was built).
 
@@ -393,3 +401,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Date | Change |
 |---|---|
 | 22 December 2026 | Created from the Figma "Audio Clip" (13561:42527); KB-D-110 Proposed; branch feature/sravan |
+| 22 December 2026 | Select audio (`audioPreset`: None, Audio 1): the site's own audio files in `blocks/audio-clip/media/` while the DAM has none; it wins over the Audio file, which is no longer required; branch feature/sravan |
