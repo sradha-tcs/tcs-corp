@@ -809,20 +809,23 @@
           "valueType": "string",
           "name": "reportName",
           "label": "Report Title",
-          "description": "The report name shown in the list, e.g. Share Capital Audit Report for the quarter ended June 30, 2025."
+          "description": "The report name shown in the list, e.g. Share Capital Audit Report for the quarter ended June 30, 2025.",
+          "required": true
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "financialYear",
           "label": "Financial Year",
-          "description": "Example: 2025-26. Reports with the same year are listed in one tab."
+          "description": "Example: 2025-26. Reports with the same year are listed in one tab.",
+          "required": true
         },
         {
           "component": "aem-content",
           "name": "reportFile",
           "label": "Report PDF",
-          "description": "The report to download: a PDF from the DAM or a URL."
+          "description": "The report to download: a PDF from the DAM or a URL.",
+          "required": true
         }
       ]
     }

@@ -194,9 +194,9 @@ Model `report-list-item`; template name "Report Item" (the block class AEM rende
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Report Title | `reportName` | text | No | — | — | The report name shown in the list, e.g. Share Capital Audit Report for the quarter ended June 30, 2025. | — |
-| Financial Year | `financialYear` | text | No | — | — | Example: 2025-26. Reports with the same year are listed in one tab. | — |
-| Report PDF | `reportFile` | aem-content | No | — | — | The report to download: a PDF from the DAM or a URL. | — |
+| Report Title | `reportName` | text | Yes | — | — | The report name shown in the list, e.g. Share Capital Audit Report for the quarter ended June 30, 2025. | — |
+| Financial Year | `financialYear` | text | Yes | — | — | Example: 2025-26. Reports with the same year are listed in one tab. | — |
+| Report PDF | `reportFile` | aem-content | Yes | — | — | The report to download: a PDF from the DAM or a URL. | — |
 
 <!-- END GENERATED: fields -->
 
@@ -206,7 +206,8 @@ Notes the tables can't show:
 - **Years shown as tabs:** clamped to 1–10, 4 when empty or not a number. With more years than that, the rest are in the More menu (below desktop the menu lists every year); with fewer, there is no More.
 - **Financial Years:** the tab order, comma separated (semicolons and new lines work too; spaces and repeated years are ignored). A listed year without reports gets no tab; years of reports that aren't listed follow, newest first, so no report is hidden. Empty: all years newest first, sorted by their first number (2025-26, 2024-25, …; FY 2024 counts as 2024; labels without a number last).
 - **More label:** the text of More; empty: "More" from the placeholders (`reportListMore`). While an older year is shown, the button shows that year.
-- **Financial Year (Report Item):** free text; reports with the same text (white space ignored) are one tab. Reports without a year are a last tab "Other" (placeholder `reportListOtherYear`); when no report has a year there are no tabs, only the list. A single year shows its list without tabs.
+- **Report Item fields are mandatory:** Report Title, Financial Year and Report PDF are required in the dialog (Universal Editor marks an item missing one of them as invalid). An item still missing its title or PDF is shown in the editor as a placeholder and isn't published.
+- **Financial Year (Report Item):** free text; reports with the same text (white space ignored) are one tab. Reports without a year (items authored before the field was mandatory, or imported) are a last tab "Other" (placeholder `reportListOtherYear`); when no report has a year there are no tabs, only the list. A single year shows its list without tabs.
 - **File:** a DAM path, a site path or an http(s) URL; AEM content paths become published paths (`toSitePath`); other values (e.g. `mailto:`, `javascript:`) are ignored and the report isn't shown.
 - **Data layer:** no field changes the data layer; see Data Layer and Analytics.
 - **Additional tab:** Anchor ID, Hide block, Animation Type / Motion Speed / Animation Trigger, padding and margin, as described in AGENTS.md "Additional tab" and "Animation and skeletons". The block isn't in the motion decorator's `CONTENT_TARGETS`, so an animation plays on the whole block (not report by report).
@@ -578,3 +579,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | Code tied to the model: the script reads the fields by their `_report-list.json` names (`BLOCK_FIELDS`, `ITEM_FIELDS`), a test compares them with the JSON | User request | 22 December 2026 |
 | — | Behaviour of the tcs.com Compliance Reports: the download icon is the Download link ("Download {title}"), the title is text; below desktop More's menu lists every year (the selected one ticked) | tcs.com Corporate Sustainability (Investor Relations) page | 22 December 2026 |
 | — | Styling re-checked against the Figma desktop, tablet and mobile frames: icon only (no label), More styled as a tab at all widths, tabs wrap 3 + 2 on phones, title 16 / 24px with 0.6px tracking | Figma node 5578:25428 | 22 December 2026 |
+| — | Report Item fields (Report Title, Financial Year, Report PDF) mandatory | User request | 22 December 2026 |

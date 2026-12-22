@@ -101,6 +101,11 @@ describe('Report List code and _report-list.json', () => {
   it('reads every field of the Report Item model, in dialog order', () => {
     assert.deepEqual(contentFields(ITEM_MODEL), ITEM_FIELDS);
   });
+  it('makes every Report Item field mandatory', () => {
+    model(ITEM_MODEL).fields.forEach(({ name, required }) => {
+      assert.equal(required, true, `${name} is required`);
+    });
+  });
   it('uses the model ids, the item definition and the filter of the JSON', () => {
     const [block, item] = json.definitions.map(({ id, plugins }) => ({ id, ...plugins.xwalk.page.template }));
     assert.deepEqual([block.id, block.model, block.filter], [BLOCK_MODEL, BLOCK_MODEL, BLOCK_MODEL]);
