@@ -7,7 +7,7 @@ An image with the options of the AEM core Image component and more: the built-in
 | Technical name | `image-block` (template name "Image Block", block class `image-block`) |
 | Display name | Image Block |
 | Block type | Independent block, key-value (one row per property); a proxy of the built-in Image component |
-| Status | Active; offered next to the built-in Image (KB-D-084), which stays as it is |
+| Status | Active; offered instead of the built-in Image in the Section, Columns Container and Tabs Container (KB-D-116); the built-in Image authored before stays editable |
 | Parent / children | Added to a Section, a Columns Container column or a Tabs Container tab (filters `section`, `columns-container`, `tabs`); no child items |
 | Owner / version / date | Not recorded |
 
@@ -25,7 +25,7 @@ An image with the options of the AEM core Image component and more: the built-in
 
 **Data source.** The block's own properties.
 
-**Related blocks.** The built-in Image (default content, still offered); [Title Block](../title-block/README.md), [Text Block](../text-block/README.md), [Video](../video/README.md), [Embed](../embed/README.md).
+**Related blocks.** The built-in Image (default content, no longer offered since KB-D-116; the ones authored before stay editable); [Title Block](../title-block/README.md), [Text Block](../text-block/README.md), [Video](../video/README.md), [Embed](../embed/README.md).
 
 **When to use.** An image that needs a caption, a link, a crop, rounded corners, decorative treatment or early loading.
 
@@ -247,7 +247,7 @@ blocks/image-block/
 - **Input DOM (what AEM delivers):** `<div class="image-block ratio-16-9 corners-rounded"><div><div>image</div><div><picture>…<img alt="…"></picture></div></div><div><div>caption</div><div>…</div></div><div><div>link</div><div><a href="…">…</a></div></div><div><div>openInNewTab</div><div>true</div></div></div>` (Alt Text delivered as the img alt).
 - **Rendered DOM:** `<div class="image-block …"><figure class="image-block-figure"><a class="image-block-link" href="…"><picture>…</picture></a><figcaption class="image-block-caption">…</figcaption></figure></div>`.
 - **Model (`_image-block.json`):** Content: the built-in Image's `image`, `imageAlt`, then `decorative`, `caption`, `link`, `openInNewTab`; Style: `classes_imageratio`, `classes_imagefit`, `classes_imagecorners`, `loadFirst`; Additional (shared).
-- **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Image with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (`imageAlt`), and offered next to the built-in in the `section`, `columns-container` and `tabs` filters.
+- **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Image with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (`imageAlt`), and offered instead of the built-in in the `section`, `columns-container` and `tabs` filters, with the built-in still defined so the ones authored before stay editable (KB-D-116).
 
 ## Extending the Block
 
@@ -310,5 +310,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| 22 December 2026 | No longer offered next to the built-in Image: the Section, Columns Container and Tabs Container offer only the Image Block | KB-D-116 |
 | — | Design system V4 alignment on merge (KB-D-087, KB-D-088): in a Full Width section the block takes the page gutter (`--page-gutter`, 14 / 64 / 100px), as the built-in Image in the default content | feature/design-system-v4 | 1 December 2026 |
 | 30 November 2026 | Created as a proxy of the built-in Image | KB-D-084 |

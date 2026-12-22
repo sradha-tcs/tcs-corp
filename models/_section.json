@@ -155,12 +155,9 @@
     {
       "id": "section",
       "components": [
-        "text",
         "text-block",
-        "image",
         "image-block",
         "button-block",
-        "title",
         "title-block",
         "page-header",
         "hero",

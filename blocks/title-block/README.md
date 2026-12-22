@@ -7,7 +7,7 @@ A heading with the options of the AEM core Title component and more: the built-i
 | Technical name | `title-block` (template name "Title Block", block class `title-block`) |
 | Display name | Title Block |
 | Block type | Independent block, key-value (one row per property); a proxy of the built-in Title component |
-| Status | Active; offered next to the built-in Title (KB-D-084), which stays as it is |
+| Status | Active; offered instead of the built-in Title in the Section, Columns Container and Tabs Container (KB-D-116); the built-in Title authored before stays editable |
 | Parent / children | Added to a Section, a Columns Container column or a Tabs Container tab (filters `section`, `columns-container`, `tabs`); no child items |
 | Owner / version / date | Not recorded |
 
@@ -25,7 +25,7 @@ A heading with the options of the AEM core Title component and more: the built-i
 
 **Data source.** The block's own properties.
 
-**Related blocks.** The built-in Title (default content, still offered); [Text Block](../text-block/README.md), [Image Block](../image-block/README.md), [Teaser](../teaser/README.md) and [Page Header](../page-header/README.md) (titles with their own content).
+**Related blocks.** The built-in Title (default content, no longer offered since KB-D-116; the ones authored before stay editable); [Text Block](../text-block/README.md), [Image Block](../image-block/README.md), [Teaser](../teaser/README.md) and [Page Header](../page-header/README.md) (titles with their own content).
 
 **When to use.** A section title that needs a size different from its level, an eyebrow, a link, an alignment or a colour.
 
@@ -243,7 +243,7 @@ blocks/title-block/
 - **Input DOM (what AEM delivers):** `<div class="title-block size-display-2 align-center"><div><div>title</div><div><h3>…</h3></div></div><div><div>eyebrow</div><div>…</div></div><div><div>link</div><div><a href="…">…</a></div></div><div><div>openInNewTab</div><div>true</div></div></div>` (Title Type delivered as the heading level of the title).
 - **Rendered DOM:** `<div class="title-block …"><hgroup class="title-block-group"><p class="title-block-eyebrow">…</p><h3 class="title-block-title"><a class="title-block-link" href="…">…</a></h3></hgroup></div>` (no `hgroup` without an eyebrow).
 - **Model (`_title-block.json`):** Content: the built-in Title's `title`, `titleType`, then `eyebrow`, `link`, `openInNewTab`; Style: `classes_titlesize`, `classes_titlealign`, `classes_titlecolor`; Additional (shared).
-- **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Title with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (`titleType`), and offered next to the built-in in the `section`, `columns-container` and `tabs` filters.
+- **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Title with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (`titleType`), and offered instead of the built-in in the `section`, `columns-container` and `tabs` filters, with the built-in still defined so the ones authored before stay editable (KB-D-116).
 
 ## Extending the Block
 
@@ -306,6 +306,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| 22 December 2026 | No longer offered next to the built-in Title: the Section, Columns Container and Tabs Container offer only the Title Block | KB-D-116 |
 | — | Type aligned with the design's styles (KB-D-087 type follow-up): the eyebrow is regular; Display sizes with the display tracking | Design repository sradha-tcs/tcs-corp-design | 2 December 2026 |
 | — | Design system V4 alignment on merge (KB-D-087, KB-D-088): in a Full Width section the block takes the page gutter (`--page-gutter`, 14 / 64 / 100px), the heading tokens step up at 641 / 768 / 1024px | feature/design-system-v4 | 1 December 2026 |
 | 30 November 2026 | Created as a proxy of the built-in Title | KB-D-084 |

@@ -7,7 +7,7 @@ Rich text with the built-in Text component's toolbar and output, plus a text siz
 | Technical name | `text-block` (template name "Text Block", block class `text-block`) |
 | Display name | Text Block |
 | Block type | Independent block, key-value (one row per property); a proxy of the built-in Text component |
-| Status | Active; offered next to the built-in Text (KB-D-084), which stays as it is |
+| Status | Active; offered instead of the built-in Text in the Section, Columns Container and Tabs Container (KB-D-116); the built-in Text authored before stays editable |
 | Parent / children | Added to a Section, a Columns Container column or a Tabs Container tab (filters `section`, `columns-container`, `tabs`); no child items |
 | Owner / version / date | Not recorded |
 
@@ -25,7 +25,7 @@ Rich text with the built-in Text component's toolbar and output, plus a text siz
 
 **Data source.** The block's own properties.
 
-**Related blocks.** The built-in Text (default content, still offered); [Title Block](../title-block/README.md), [Image Block](../image-block/README.md), [Button](../button-block/README.md).
+**Related blocks.** The built-in Text (default content, no longer offered since KB-D-116; the ones authored before stay editable); [Title Block](../title-block/README.md), [Image Block](../image-block/README.md), [Button](../button-block/README.md).
 
 **When to use.** A lead paragraph, centred text, a shorter line length or text in two columns.
 
@@ -238,7 +238,7 @@ blocks/text-block/
 - **Input DOM (what AEM delivers):** `<div class="text-block size-large width-66 align-center"><div><div>text</div><div><p>…</p><ul>…</ul></div></div></div>`.
 - **Rendered DOM:** `<div class="text-block …"><div class="text-block-content"><p>…</p><ul>…</ul><p class="button-wrapper"><a class="button primary">…</a></p></div></div>`.
 - **Model (`_text-block.json`):** Content: the built-in Text's rich text `text` and the Second Text `textSecondary` (not `second_text`: an underscore name is a grouped field, which key-value blocks don't deliver); Style: `classes_textanimation`, `classes_secondtextcolor`, `classes_textsize`, `classes_textalign`, `classes_textwidth`, `classes_textcolumns`; Additional (shared). The definition's template names the Text component's `richtext` filter (its RTE toolbar).
-- **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Text with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (none), and offered next to the built-in in the `section`, `columns-container` and `tabs` filters.
+- **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Text with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (none), and offered instead of the built-in in the `section`, `columns-container` and `tabs` filters, with the built-in still defined so the ones authored before stay editable (KB-D-116).
 
 ## Extending the Block
 
@@ -300,6 +300,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| 22 December 2026 | No longer offered next to the built-in Text: the Section, Columns Container and Tabs Container offer only the Text Block | KB-D-116 |
 | 12 December 2026 | The 16 / 24 / 80px side padding applies only with Maximum width Fixed Width; other Text Blocks take the page gutter in Full Width sections again (14 / 64 / 100px) | — |
 | 10 December 2026 | Maximum width Fixed Width (`width-fixed-824`, 824px); Maximum width and Columns from 641px (was 768px); side padding 16 / 24 / 80px on every Text Block, in every section (was the page gutter 14 / 64 / 100px in Full Width sections); bold text in list items medium; Highlighted Text Gray as `--color-text-neutral-tertiary` (#767676) | — |
 | 8 December 2026 | Enable Text Animation: the words fade in on their line (no longer rise from below) | — |
