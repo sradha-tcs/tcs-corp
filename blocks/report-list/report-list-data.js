@@ -30,15 +30,29 @@ export const FOLDER_FIELDS = ['folderYear', 'folderPath'];
 /** the AEM path of an editor resource (urn:aemconnection:/content/... -> /content/...) */
 export const resourcePathOf = (resource) => String(resource ?? '').replace(/^urn:[^:]+:/, '');
 
+/** decodeURIComponent that never throws */
+const decoded = (value) => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+};
+
 /**
- * A Folder Tab's DAM Folder: a /content/dam/... path without a file extension (a trailing
- * slash dropped), else ''.
+ * A Folder Tab's DAM Folder, as an author may paste it: a /content/dam/... path, or an AEM
+ * Assets address holding one (e.g. https://…/assets.html/content/dam/a/b, …?path=%2Fcontent
+ * %2Fdam%2Fa%2Fb), encoded or with spaces; its query, hash, a trailing .html and trailing
+ * slashes dropped. '' when there is no folder in it, or it is a file (e.g. report.pdf).
  * @param {string} value
- * @returns {string}
+ * @returns {string} the folder path, e.g. /content/dam/a/b
  */
 export function damFolderOf(value) {
-  const folder = String(value ?? '').trim().replace(/\/+$/, '');
-  if (!/^\/content\/dam\/\S+$/.test(folder) || /\.[a-z][a-z0-9]{1,4}$/i.test(folder)) return '';
+  const text = decoded(String(value ?? '').trim());
+  const start = text.indexOf('/content/dam/');
+  if (start < 0) return '';
+  const folder = text.slice(start).split(/[?#&]/)[0].replace(/\.html$/i, '').replace(/\/+$/, '').trim();
+  if (folder.length <= '/content/dam/'.length || /\.[a-z][a-z0-9]{1,4}$/i.test(folder)) return '';
   return folder;
 }
 

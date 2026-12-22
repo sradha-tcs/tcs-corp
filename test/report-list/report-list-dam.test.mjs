@@ -18,10 +18,17 @@ describe('Report List DAM Folder', () => {
     assert.equal(damFolderOf(` ${FOLDER}/ `), FOLDER);
     assert.equal(damFolderOf('/content/dam/reports/fy2025.26'), '/content/dam/reports/fy2025.26');
   });
-  it('is empty for a file, a page, a URL or nothing', () => {
+  it('is read from what an author may paste: an AEM Assets address, encoded, with spaces', () => {
+    assert.equal(damFolderOf(`https://author.example/assets.html${FOLDER}`), FOLDER);
+    assert.equal(damFolderOf(`https://author.example/ui#/aem/assets.html${FOLDER}/?appId=x`), FOLDER);
+    assert.equal(damFolderOf(`https://experience.example/#/aem/assets/browse?path=${encodeURIComponent(FOLDER)}&view=list`), FOLDER);
+    assert.equal(damFolderOf('/content/dam/tcs-corp/Investor%20Relations/2017-18'), '/content/dam/tcs-corp/Investor Relations/2017-18');
+    assert.equal(damFolderOf(' /content/dam/tcs-corp/Investor Relations/2018-19/ '), '/content/dam/tcs-corp/Investor Relations/2018-19');
+  });
+  it('is empty for a file, a page or nothing', () => {
     assert.equal(damFolderOf(`${FOLDER}/report.pdf`), '');
     assert.equal(damFolderOf('/content/tcs-corp/us/en'), '');
-    assert.equal(damFolderOf('https://example.com/content/dam/a'), '');
+    assert.equal(damFolderOf('tcs-corp/2017-18'), '');
     assert.equal(damFolderOf('/content/dam/'), '');
     assert.equal(damFolderOf(undefined), '');
   });

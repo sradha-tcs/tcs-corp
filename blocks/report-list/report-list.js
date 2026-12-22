@@ -150,17 +150,22 @@ function readReports(rows) {
 /**
  * Reads the Folder Tab items, in authored order.
  * @param {Element[]} rows
- * @returns {{ row: Element, year: string, folder: string }[]}
+ * @returns {{ row: Element, year: string, folder: string, path: string }[]} path: as authored
  */
 function readFolders(rows) {
   return rows.map((row) => {
     const own = withoutTabCells([...row.children], FOLDER_LAYOUT);
     const cells = matchCells(own, FOLDER_KEYS, FOLDER_MATCHERS);
-    const field = (name) => cells[fieldKey(name)];
+    // in Universal Editor by the field's name (data-aue-prop), else by its place
+    const field = (name) => row.querySelector(`[data-aue-prop="${name}"]`) || cells[fieldKey(name)];
+    // a DAM Folder that isn't a folder path is still read, so the editor can show it
+    const last = own.length > 1 && own.at(-1) !== field('folderYear') ? own.at(-1) : null;
+    const path = cellValue(field('folderPath')) || cellValue(last);
     return {
       row,
       year: normalizeYear(textOf(field('folderYear'))),
-      folder: damFolderOf(cellValue(field('folderPath'))),
+      folder: damFolderOf(path),
+      path,
     };
   });
 }
@@ -541,10 +546,15 @@ export default async function decorate(block) {
   }
 
   // editor only: the Folder Tabs not shown as a tab, as placeholders saying why
-  const folderHint = ({ year, folder }) => {
+  const folderHint = ({ year, folder, path }) => {
     const label = `${t('reportListFolderTab', 'Folder Tab')} ${year || '–'}`;
     if (!folderMode) return `${label}: ${t('reportListFolderUnused', 'used only with Report Source DAM folder per tab.')}`;
-    if (!year || !folder) return `${label}: ${t('reportListFolderIncomplete', 'add a Financial Year and a DAM Folder.')}`;
+    if (!year) return `${label}: ${t('reportListFolderNoYear', 'add a Financial Year.')}`;
+    if (!path) return `${label}: ${t('reportListFolderNoPath', 'add a DAM Folder.')}`;
+    if (!folder) {
+      return `${label}: ${t('reportListFolderBadPath', 'the DAM Folder "{value}" is not a DAM folder path: copy the folder\'s path from AEM Assets, e.g. /content/dam/tcs-corp/investors/compliance/2025-26.')
+        .replace('{value}', path)}`;
+    }
     if (live?.error) return `${label}: ${t('reportListFolderReadError', 'the DAM folder could not be read: check its path and your access to it.')}`;
     const count = live?.folders.find((tab) => tab.folder === folder)?.pdfs.length || 0;
     if (!count) return `${label}: ${t('reportListFolderNoPdfs', 'no PDFs found in {folder} or its subfolders.').replace('{folder}', folder)}`;
@@ -561,7 +571,7 @@ export default async function decorate(block) {
       return;
     }
   }
-  if (!complete.length && (isEditing() || isAuthor())) {
+  if (!complete.length && (isEditing() || isAuthor()) && !(folderMode && folders.length)) {
     const hint = document.createElement('p');
     hint.className = 'report-list-empty';
     hint.textContent = folderMode
