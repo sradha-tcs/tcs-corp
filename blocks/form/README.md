@@ -102,10 +102,11 @@ Purpose: the site's form design, Figma Form 4880-113 (desktop 1440px; tablet 119
 | Back (form property Back button) | 106 x 50px blue pill (12px 24px, 16px arrow, 8px gap, 14px medium) at 80 / 37px | At 40 / 37px and 20 / 37px |
 | Title / description (Form Title / Heading, Form Description) | 846px centred; 40 / 56px semibold, -0.025em, upper case; 12px; 20 / 28px medium `#5A5A5A`; 40px to the first field | 32 / 45px and 28 / 39px; 16 / 22px and 14 / 20px; 24px |
 | Field (Form Fill) | 88px high, 12px inside: the label in the field (Body 3, 14 / 22px, 0.01em, `#0C0C0D`, `*` when required) 12px below its top, the 1px `#B2B2B2` line 12px below it, a 12px row (10 / 12px, 0.4px) for the counter or the error; half width 413px, full 846px; rows 12px apart, columns 20px | Rows 24px apart; one column below 768px |
-| Dropdown | The label as its first option, the 24px chevron (`#D9D9D9`, 1.8px) at the end | Same |
+| Dropdown | The label as its first option, the 24px chevron (`#D9D9D9`, 1.8px) at the end; the open list (Figma Select Region, in the form's colours: white, `#0C0C0D` text, `#B2B2B2` lines): each option 16.848px all round with an 18px / 26.32px label, a 0.667px divider between options, the chosen one highlighted (`--color-bg-secondary-hover`, medium) with a tick at the end; the customizable select (`appearance: base-select`, Chrome / Edge 135+; Firefox and Safari keep their own list) | Same (the list as wide as the field) |
 | Text area | One line as the other fields, the counter `0/150` below the line (its Maximum length) | Same |
 | Consent | 40px below the fields; 13px box (1px `#0C0C0D`, 3px corners), 12px before the 14 / 20px text (0.6px) | 24px below |
 | Text (privacy notice) | 40px below, at most 738px, 14 / 20px, 0.6px, links semibold underlined | 24px below |
+| Button (Button style) | Primary (brand blue, `#011627` on hover), Secondary (`#F5F5F5` with a `#767676` outline), Tertiary (text and arrow), Outline (`#949494` fill, dark text), all 50px pills with the 24px arrow; Disabled (Enable Component off) at 48%; Default: as Send | Same |
 | Send | 107 x 50px pill (12px 16px 12px 24px, 8px to the 24px arrow), `#E6E6E6` at 70% with a `#949494` label until every required field is filled in, then the brand blue; 40px below the text | 58 / 51px below |
 
 The labels stay in the page for assistive technology (visually hidden); a date field shows its label too and opens the date picker when focused.
@@ -195,6 +196,7 @@ blocks/form/
 ├── rules
 ├── rules-doc
 ├── submit.js
+├── tcs-buttons.js
 ├── tcs-calendar.js
 ├── tcs-conditions.js
 ├── tcs-dates.js
@@ -210,7 +212,11 @@ blocks/form/
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `form.js`: { createOptimizedPicture, loadCSS } |
+| [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `form.js`: { getPlaceholders } |
+| [`decorators/link-decorator.js`](../../decorators/link-decorator.js) | `setLinkTarget` (open in a new window), `announceNewTab` (tells screen reader users a link opens in a new tab: hidden text, or added to its aria-label) | `form.js`: { announceNewTab } |
 | [`scripts/aem.js`](../../scripts/aem.js) | Edge Delivery core library (block loading, CSS, metadata, optimized pictures) | `mappings.js`: { loadCSS } |
+| [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `tcs-buttons.js`: { isSafeUrl } |
+| [`utils/site.js`](../../utils/site.js) | `LOCALES`, `DEFAULT_LOCALE`, `getLocale`, `indexRoot`, `REVIEW_ROOTS` and `REVIEW_SHEETS` (the three review roots, KB-D-068: /language-master/en for testing, /language-masters/en the language master, /design-block-master | `tcs-buttons.js`: { toPublishedPath } |
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `tcs-submit.js`: { isSafeUrl } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `tcs-submit.js`: { getPlaceholders } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `tcs-theme.js`: { getPlaceholders } |
@@ -291,3 +297,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `feature/html-to-eds-forms` | Show only if: the dropdown shares its row with the field its value shows (Industry `Others` half width beside Other Industries, Column Span 6), full width again for another value; one column below 768px (`tcs-conditions.js` `spanOf` / `sharedSpan`, unit tested) | User request | 21 December 2026 |
 | Branch `feature/html-to-eds-forms` | TCS theme: date fields open the site calendar (`tcs-calendar.js`: round days, the chosen day a blue circle, today ringed, days outside the field's min / max not available, keyboard and Escape, placeholders `chooseDate`, `previousMonth`, `nextMonth`, `clearDate`, `today`, `dateUnavailable`); Save Details ready only with every required field valid (`tcs-entries.js`, unit tested; the Score input takes its unit's min / max); Saved Entries cards show the values in columns with a bin delete icon (`icons/trash.svg`) | User request | 21 December 2026 |
 | Branch `feature/html-to-eds-forms` | Contact Card: Show when dropdown value equals works (it is the form's Show only if, `tcs-conditions.js` reads `showWhen` as `dependsOn`: option text or value; before, the card looked for its form one frame after decoration, before it was in the form, and stayed hidden); in Universal Editor the card is a component "Contact Card: {Contact name}" (`scripts/form-editor-support.js` `SITE_TEXT_COMPONENTS`), no longer annotated as the rich text "Text" | User request | 22 December 2026 |
+| Branch `feature/html-to-eds-forms` | Button component: Link (a page or URL: a plain button with a Link is a link styled as the button; AEM pages at their published path), Open in a new tab (announced) and Button style (Default, Primary, Secondary, Tertiary, Outline; Disabled is Enable Component off) (`tcs-buttons.js`, unit tested); the dropdown's open list as Figma Select Region with a tick on the chosen option (customizable select) | User request | 22 December 2026 |

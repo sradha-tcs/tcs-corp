@@ -719,3 +719,177 @@ main .form.theme-tcs .tcs-calendar .tcs-calendar-action {
   color: var(--color-text-brand);
   font-weight: var(--font-weight-medium);
 }
+
+/*
+ * Button style (the Button component's Button style, tcs-buttons.js; the design's Button): a
+ * 50px pill, 12px 16px 12px 24px, 8px to the 24px arrow. Primary the brand blue (#011627 on
+ * hover), Secondary the light grey with a grey outline, Tertiary the text and arrow, Outline the
+ * grey fill (#949494) with dark text; Disabled (Enable Component off) at 48%. A button with a
+ * Link is a link styled as the button. Default keeps the form button above.
+ */
+main .form.theme-tcs form .field-wrapper :is(button, a).button:is(.primary, .secondary, .tertiary, .outline) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-200);
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  min-height: var(--button-height);
+  border: var(--border-width-100) solid transparent;
+  border-radius: var(--radius-full);
+  padding: var(--space-300) var(--space-400) var(--space-300) var(--space-600);
+  font-family: inherit;
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  letter-spacing: calc(0.01 * var(--button-font-size));
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+main .form.theme-tcs form .field-wrapper :is(button, a).button:is(.primary, .secondary, .tertiary, .outline)::after {
+  display: block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentcolor;
+  content: '';
+  mask: url('../../../../icons/arrow-right.svg') center / 1.5rem no-repeat;
+}
+
+main .form.theme-tcs form .field-wrapper :is(button, a).button.primary {
+  background-color: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+}
+
+main .form.theme-tcs form .field-wrapper :is(button, a).button.primary:is(:hover, :focus-visible) {
+  border-color: var(--color-bg-brand-hover);
+  background-color: var(--color-bg-brand-hover);
+  color: var(--color-text-on-brand);
+}
+
+main .form.theme-tcs form .field-wrapper :is(button, a).button.secondary {
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-default);
+}
+
+main .form.theme-tcs form .field-wrapper :is(button, a).button.secondary:is(:hover, :focus-visible) {
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--color-bg-secondary-hover);
+  color: var(--color-text-default);
+}
+
+main .form.theme-tcs form .field-wrapper :is(button, a).button.tertiary {
+  min-height: var(--button-height);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background-color: transparent;
+  color: var(--color-text-default);
+}
+
+main .form.theme-tcs form .field-wrapper :is(button, a).button.tertiary:is(:hover, :focus-visible) {
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text-brand);
+}
+
+main .form.theme-tcs form .field-wrapper :is(button, a).button.outline {
+  background-color: var(--slate-500); /* #949494, the design's Outline */
+  color: var(--color-text-default);
+}
+
+main .form.theme-tcs form .field-wrapper :is(button, a).button.outline:is(:hover, :focus-visible) {
+  border-color: var(--color-bg-neutral);
+  background-color: var(--color-bg-neutral);
+  color: var(--white-1000);
+}
+
+main .form.theme-tcs form .field-wrapper :is(button, a).button:is(.primary, .secondary, .tertiary, .outline):focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+main .form.theme-tcs form .field-wrapper :is(button:disabled, a[aria-disabled='true']).button:is(.primary, .secondary, .tertiary, .outline) {
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/*
+ * The dropdown's options (Figma Select Region list, in the form's colours): each option 16.848px
+ * all round (26.32px line), a 0.667px divider between them, the chosen one highlighted with a
+ * tick at the end. The customizable select (appearance: base-select: Chrome and Edge 135+);
+ * other browsers keep their own list. The field itself keeps its look (line, chevron).
+ */
+@supports (appearance: base-select) {
+  main .form.theme-tcs select:not([multiple]),
+  main .form.theme-tcs select:not([multiple])::picker(select) {
+    appearance: base-select;
+  }
+
+  main .form.theme-tcs select:not([multiple])::picker-icon {
+    display: none;
+  }
+
+  main .form.theme-tcs select:not([multiple])::picker(select) {
+    box-sizing: border-box;
+    min-inline-size: anchor-size(inline);
+    max-block-size: min(32rem, 60dvh);
+    margin: 0;
+    border: var(--border-width-100) solid var(--tcs-form-line);
+    border-radius: 0;
+    padding: 0;
+    background-color: var(--color-bg-default);
+    color: var(--tcs-form-text);
+    box-shadow: var(--shadow-400);
+  }
+
+  main .form.theme-tcs select:not([multiple]) option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-400);
+    box-sizing: border-box;
+    min-block-size: 0;
+    border-bottom: 0.0417rem solid var(--tcs-form-line);
+    padding: 1.053rem;
+    background-color: transparent;
+    color: var(--tcs-form-text);
+    font-size: var(--body-font-size-l);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.6452rem;
+    letter-spacing: calc(0.01 * var(--body-font-size-l));
+    cursor: pointer;
+  }
+
+  main .form.theme-tcs select:not([multiple]) option:last-of-type {
+    border-bottom: 0;
+  }
+
+  /* the placeholder (the label in the field) isn't an option to choose */
+  main .form.theme-tcs select:not([multiple]) option[value='']:disabled {
+    display: none;
+  }
+
+  main .form.theme-tcs select:not([multiple]) option:is(:hover, :focus-visible) {
+    outline: none;
+    background-color: var(--color-bg-secondary);
+  }
+
+  main .form.theme-tcs select:not([multiple]) option:checked {
+    background-color: var(--color-bg-secondary-hover);
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* the tick at the end of the chosen option */
+  main .form.theme-tcs select:not([multiple]) option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--tcs-form-text);
+  }
+}

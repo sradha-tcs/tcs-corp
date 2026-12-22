@@ -11363,6 +11363,50 @@
         "description": "Shows this component only while a dropdown (or radio group) of the form has this value, e.g. Other (the option's text or value; upper / lower case doesn't matter). Empty: always shown. A hidden component isn't required or sent."
       },
       {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "buttonLink",
+        "label": "Link",
+        "description": "The page or URL the button goes to (a plain button; Submit and Reset buttons keep their action). Empty: no link."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "buttonNewTab",
+        "label": "Open in a new tab",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "buttonStyle",
+        "label": "Button style",
+        "value": "",
+        "description": "Default: the form's button. Turn Enable Component off for Disabled.",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          },
+          {
+            "name": "Outline",
+            "value": "outline"
+          }
+        ]
+      },
+      {
         "component": "tab",
         "label": "Help Content",
         "name": "help"

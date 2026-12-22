@@ -62,7 +62,8 @@ module.exports = {
       // accordion and modal models, which clash with the Accordion and Modal blocks)
       form: 17,
       wizard: 12,
-      'form-button': 8,
+      // the Button's Link, Open in a new tab and Button style (blocks/form/tcs-buttons.js)
+      'form-button': 11,
       'checkbox-group': 21,
       checkbox: 20,
       'date-input': 22,

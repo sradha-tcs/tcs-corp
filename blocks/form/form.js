@@ -9,6 +9,9 @@ import { handleSubmit } from './submit.js';
 import { useSubmitUrl } from './tcs-submit.js';
 import decorateTcsForm from './tcs-theme.js';
 import applyConditions from './tcs-conditions.js';
+import { styleButton } from './tcs-buttons.js';
+import { getPlaceholders } from '../../utils/placeholders.js';
+import { announceNewTab } from '../../decorators/link-decorator.js';
 import DocBasedFormToAF from './transform.js';
 import {
   checkValidation,
@@ -133,11 +136,22 @@ function createImage(fd) {
   return field;
 }
 
+// site change: the Button's Link, Open in a new tab and Button style (tcs-buttons.js)
+function createStyledButton(fd) {
+  const wrapper = createButton(fd);
+  const button = wrapper.querySelector('button');
+  if (button) {
+    styleButton(button, fd, (link) => getPlaceholders()
+      .then((t) => announceNewTab(link, t('opensInNewTab', '(opens in a new tab)'))));
+  }
+  return wrapper;
+}
+
 const fieldRenderers = {
   'drop-down': createSelect,
   'plain-text': createPlainText,
   checkbox: createRadioOrCheckbox,
-  button: createButton,
+  button: createStyledButton,
   multiline: createTextArea,
   panel: createFieldSet,
   radio: createRadioOrCheckbox,
