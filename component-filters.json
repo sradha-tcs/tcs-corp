@@ -33,6 +33,7 @@
       "tabs-block",
       "table",
       "table-list",
+      "report-list",
       "list",
       "separator",
       "embed",
@@ -200,6 +201,13 @@
     "id": "page-header",
     "components": [
       "page-header-cta"
+    ]
+  },
+  {
+    "id": "report-list",
+    "components": [
+      "report-list-item",
+      "report-list-folder"
     ]
   },
   {

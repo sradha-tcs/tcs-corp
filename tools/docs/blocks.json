@@ -341,7 +341,7 @@
       "category": "content",
       "status": "Active",
       "purpose": "A data table of rows with 1–9 columns",
-      "variations": "Header row, column counts",
+      "variations": "Header row, column counts, Striped, Bordered, No Header, First Column Header, Financial (grid, centred figures, section rows)",
       "handover": "6.25 Table Block",
       "children": [
         "table-row",
@@ -365,6 +365,21 @@
       "handover": "6.18 Table List Block",
       "children": [
         "table-list-card (Table List Item)"
+      ]
+    },
+    "report-list": {
+      "name": "Report List",
+      "type": "Container",
+      "category": "listing",
+      "status": "Active",
+      "purpose": "Downloadable reports (compliance, governance, filings) grouped into financial year tabs, older years under More",
+      "variations": "Report Source (Individual PDFs, DAM folder per tab, listed automatically), Heading Type H2-H4, Financial Years list (tab order), Years shown as tabs (1-10), More label",
+      "children": [
+        "report-list-item (Report Item)"
+      ],
+      "related": [
+        "table-list",
+        "tabs"
       ]
     },
     "tabs": {

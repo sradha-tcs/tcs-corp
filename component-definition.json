@@ -968,6 +968,55 @@
           }
         },
         {
+          "title": "Report List",
+          "id": "report-list",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "Report List",
+                  "model": "report-list",
+                  "key-value": true,
+                  "filter": "report-list",
+                  "headingType": "h2",
+                  "visibleYears": 4
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Report Item",
+          "id": "report-list-item",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Report Item",
+                  "model": "report-list-item"
+                }
+              }
+            }
+          }
+        },
+        {
+          "title": "Folder Tab",
+          "id": "report-list-folder",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block/item",
+                "template": {
+                  "name": "Folder Tab",
+                  "model": "report-list-folder"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Separator",
           "id": "separator",
           "plugins": {
