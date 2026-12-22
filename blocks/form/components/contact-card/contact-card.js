@@ -1,13 +1,14 @@
 /*
  * Contact Card (site component of the AEM Forms block, fd:viewType contact-card): a regional
  * contact (name, e-mail and phone links) shown while a dropdown of the form has its Show when
- * value (e.g. Region India), as the Form Variations contact cards. Shown always in the editor.
+ * value (e.g. Region India: its option text or value), as the Form Variations contact cards.
+ * The condition is the form's Show only if (tcs-conditions.js, which reads showWhen as
+ * dependsOn: also hidden for the runtime, chains resolved). Shown always in the editor.
  */
 import { getPlaceholders } from '../../../../utils/placeholders.js';
 import { telHref } from '../../../../utils/links.js';
 
 const listOf = (value) => String(value || '').split(',').map((item) => item.trim()).filter(Boolean);
-const normalize = (value) => String(value || '').trim().toLowerCase();
 
 function contactLink(href, text, kind) {
   const item = document.createElement('li');
@@ -37,24 +38,5 @@ export default async function decorate(fieldDiv, fieldJson) {
 
   card.append(...(name.textContent ? [name] : []), links);
   fieldDiv.replaceChildren(card);
-
-  // shown while a dropdown (or radio group) of the form has the Show when value; the field is
-  // put into the form after its decoration, so the form is looked up a frame later
-  const showWhen = normalize(props.showWhen);
-  const editing = document.documentElement.classList.contains('adobe-ue-edit');
-  if (showWhen && !editing) {
-    fieldDiv.hidden = true;
-    requestAnimationFrame(() => {
-      const form = fieldDiv.closest('form');
-      if (!form) return;
-      const update = () => {
-        const values = [...form.querySelectorAll('select, input[type="radio"]:checked')]
-          .map((control) => normalize(control.value));
-        fieldDiv.hidden = !values.includes(showWhen);
-      };
-      form.addEventListener('change', update);
-      update();
-    });
-  }
   return fieldDiv;
 }

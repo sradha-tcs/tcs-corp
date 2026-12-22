@@ -96,6 +96,15 @@ function annotateFormFragment(fragmentFieldWrapper, fragmentDefinition) {
 // (Accordion, Modal) are named form-* (blocks/form/components/*/_*.json)
 const SITE_MODEL_IDS = { accordion: 'form-accordion', modal: 'form-modal' };
 
+// site change: the site components built on the Text field (plain-text), by fd:viewType, with
+// their label in the editor (content tree and dialog title)
+const SITE_TEXT_COMPONENTS = {
+  'contact-card': (fd) => {
+    const name = String(fd.properties?.contactName || '').trim();
+    return name ? `Contact Card: ${name}` : 'Contact Card';
+  },
+};
+
 function getPropertyModel(fd) {
   if (!fd[':type'] || fd[':type'].startsWith('core/fd/components') || OOTBViewTypeComponentsWithoutModel.includes(fd[':type'])) {
     return fd.fieldType === 'image' || fd.fieldType === 'button' ? `form-${fd.fieldType}` : fd.fieldType;
@@ -153,7 +162,14 @@ function annotateItems(items, formDefinition, formFieldMap) {
         const { id } = fieldWrapper.dataset;
         const fd = getFieldById(formDefinition, id, formFieldMap);
         if (fd && fd.properties) {
-          if (fd.fieldType === 'plain-text') {
+          // site change: a site component built on the Text field (Contact Card) is a component
+          // with its own dialog, not rich text edited in place
+          if (fd.fieldType === 'plain-text' && SITE_TEXT_COMPONENTS[fd[':type']]) {
+            fieldWrapper.setAttribute('data-aue-type', 'component');
+            fieldWrapper.setAttribute('data-aue-resource', `urn:aemconnection:${fd.properties['fd:path']}`);
+            fieldWrapper.setAttribute('data-aue-model', getPropertyModel(fd));
+            fieldWrapper.setAttribute('data-aue-label', SITE_TEXT_COMPONENTS[fd[':type']](fd));
+          } else if (fd.fieldType === 'plain-text') {
             fieldWrapper.setAttribute('data-aue-type', 'richtext');
             fieldWrapper.setAttribute('data-aue-behavior', 'component');
             fieldWrapper.setAttribute('data-aue-resource', `urn:aemconnection:${fd.properties['fd:path']}`);

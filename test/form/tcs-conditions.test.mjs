@@ -29,6 +29,24 @@ describe('show only if dropdown value equals', () => {
     ]);
   });
 
+  it('reads a Contact Card\'s Show when dropdown value equals as its condition', () => {
+    const cards = {
+      ':itemsOrder': ['apac', 'always'],
+      ':items': {
+        apac: {
+          id: 'c1', name: 'contact_card1', fieldType: 'plain-text', ':type': 'contact-card', properties: { showWhen: ' Asia Pacific ' },
+        },
+        always: {
+          id: 'c2', name: 'contact_card2', fieldType: 'plain-text', ':type': 'contact-card', properties: {},
+        },
+      },
+    };
+    const conditions = conditionsOf(cards);
+    assert.deepEqual(conditions.map(({ id, dependsOn }) => [id, dependsOn]), [['c1', 'asia pacific']]);
+    assert.deepEqual([...hiddenFields(conditions, () => ['APAC', 'Asia Pacific'])], []);
+    assert.deepEqual([...hiddenFields(conditions, () => ['India'])], ['c1']);
+  });
+
   it('shows a field while its value is chosen (upper / lower case ignored)', () => {
     const conditions = conditionsOf(form);
     assert.deepEqual([...hiddenFields(conditions, () => ['Retail'])], ['o', 'k', 'd']);

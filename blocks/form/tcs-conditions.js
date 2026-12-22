@@ -4,6 +4,7 @@
  * a value is shown only while a dropdown or radio group of the form has that value (its option
  * text or value, upper / lower case ignored); a hidden field isn't required, checked or sent
  * (the runtime's visible). Conditions can be chained: a hidden dropdown's value doesn't count.
+ * The Contact Card's Show when dropdown value equals (showWhen) is read as the same condition.
  * In the editor every field stays shown.
  */
 const normalize = (value) => String(value ?? '').trim().toLowerCase();
@@ -19,7 +20,8 @@ export function conditionsOf(formDef) {
     const order = node?.[':itemsOrder'];
     const children = order && node[':items'] ? order.map((key) => node[':items'][key]) : node?.items || [];
     children.forEach((item) => {
-      const dependsOn = normalize(item?.properties?.dependsOn);
+      // a Contact Card's Show when dropdown value equals (showWhen) is the same condition
+      const dependsOn = normalize(item?.properties?.dependsOn || item?.properties?.showWhen);
       if (item?.id && dependsOn) result.push({ id: item.id, name: item.name, dependsOn });
       visit(item);
     });
