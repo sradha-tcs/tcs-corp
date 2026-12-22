@@ -794,8 +794,8 @@ export default async function decorate(block) {
       console.log('Authored formAction:', action);
       try {
         // const response = await fetch('http://127.0.0.1:7676/api/form', {
-        // const response = await fetch('https://localhost:9080/api/v1/web/app-form/api-form', {
-        const response = await fetch('https://4293454-387dimrabbit-development.adobeioruntime.net/api/v1/web/app-form/api-form', {
+        const response = await fetch('https://localhost:9080/api/v1/web/form/submit-form', {
+        // const response = await fetch('https://4293454-387dimrabbit-development.adobeio-static.net/api/v1/web/form/submit-form', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ endpoint: action, data }),
@@ -803,7 +803,7 @@ export default async function decorate(block) {
         const apiResponse = await response.json();
         console.log('Edge Function Response:', apiResponse);
         if (response.ok && apiResponse.success) {
-          const responseValue = JSON.stringify(apiResponse.response);
+          const responseValue = JSON.stringify(apiResponse.responseData);
           alert(responseValue || 'Your details were sent successfully.');
           succeed();
         } else {
