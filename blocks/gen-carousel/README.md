@@ -232,7 +232,7 @@ B = Slide 2 shown
 
 ### Gen Carousel (`gen-carousel`)
 
-Model `gen-carousel`; template name "Gen Carousel" (the block class AEM renders); children: `hero`, `teaser`, `video`, `cards`.
+Model `gen-carousel`; template name "Gen Carousel" (the block class AEM renders); children: `hero`, `teaser`, `video`, `cards`, `testimonial`.
 
 Stored on a new component (definition template): `style` = `"gen-carousel-section"`, `carouselNavigation` = `"manual"`, `arrowNavigationStyle` = `"default"`, `carouselInterval` = `5`.
 
@@ -666,7 +666,7 @@ blocks/gen-carousel/
 
 ## For Site Administrators
 
-- **Availability.** Offered in the `main` filter (with Section, Tabs Container and Columns Container); allowed children Hero and Teaser (`gen-carousel` filter).
+- **Availability.** Offered in the `main` filter (with Section, Tabs Container and Columns Container); allowed children Hero, Teaser, Video, Cards and Testimonial (`gen-carousel` filter).
 - **Model governance.** `blocks/gen-carousel/_gen-carousel.json` (definition with the section resource type and template values, model, filter), aggregated by `npm run build:json`.
 - **Publishing dependencies.** The slides' DAM assets (non-image assets such as Lottie JSON must be published themselves); the locale's placeholders.
 - **Localization.** Slides authored per locale; control labels and role descriptions from the placeholders (keep the `{n}` and `{total}` variables).
@@ -675,7 +675,7 @@ blocks/gen-carousel/
 | ---------- | ------- | -------- | --------------------- |
 | `scripts/scripts.js` `buildCarouselSections` | Builds the synthetic block | `scripts/scripts.js` | Slides stacked, no carousel |
 | Placeholders `carouselRole`, `carousel`, `slideRole`, `slideOf`, `showSlide`, `pauseSlides`, `playSlides`, `previousSlide`, `nextSlide` | Roles and labels | `/{locale}/placeholders.json` | English fallbacks |
-| Hero / Teaser blocks | Slides | `blocks/hero`, `blocks/teaser` | Empty slides |
+| Hero / Teaser / Video / Cards / Testimonial blocks | Slides | `blocks/hero`, `blocks/teaser`, `blocks/video`, `blocks/cards`, `blocks/testimonial` | Empty slides |
 | Icons | Control icons | `icons/chevron-left.svg`, `chevron-right.svg`, `pause.svg`, `play.svg` | Icons missing |
 
 ## For Architects
@@ -811,6 +811,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.30 | The Additional tab fields are `container*` (AEM doesn't deliver a section's `classes_*`), applied to the carousel block | docs/handover revision history | 20 October 2026 |
 | Handover 2.31 | Container sections' Additional tab verified on aem.live (`data-containeranimation`, `data-containeranimationspeed`) | docs/handover revision history | 20 October 2026 |
 | — | Controls 1rem below the slides at every width and 0.5rem apart (design CarouselNavigation); inactive dots #767676 for 3:1 non-text contrast | KB-D-087 | 1 December 2026 |
+| Not recorded | Testimonial allowed as a slide (`gen-carousel` filter); its BG Color Grey / Navy fills the slide | Branch feature/carousel | 22 December 2026 |
 | Not recorded | White Circle Arrows (both options): 64px circles, 72px on hover / focus (scale 1.125); arrows 24px | Branch feature/carousel | 10 December 2026 |
 | Not recorded | White Circle Arrows (both options): 72px circles with 24px arrows, hover / focus brand blue with a white arrow and 110% scale; 01 / 05 Counter with Arrows: 44px circles with 24px arrows (bar height follows) | Branch feature/carousel | 10 December 2026 |
 | Not recorded | Every Arrow navigation style option wired (Overlay Circle Chevrons, Inline with Dots, Top-Right Header Arrows, Outside Edge Bold Chevrons, None, Minimal Outline Triangles); icons chevron-bold-* and triangle-* added | Branch feature/carousel | 10 December 2026 |

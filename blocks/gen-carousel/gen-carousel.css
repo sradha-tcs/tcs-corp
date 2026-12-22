@@ -51,6 +51,16 @@
   width: 100%;
 }
 
+/* Testimonial slides: its BG Color fills the slide edge to edge, as it fills its row on a page
+   (the Testimonial colours its row, which is not the slide's) */
+.gen-carousel .gen-carousel-slide > div:has(> .testimonial.bg-grey) {
+  background-color: var(--color-bg-secondary);
+}
+
+.gen-carousel .gen-carousel-slide > div:has(> .testimonial.bg-navy) {
+  background-color: var(--color-bg-brand-hover);
+}
+
 /*
  * Header above the slides (Title, Heading type, Description, CTA): the title and description on
  * the left, the CTA on the right, on the title's first line; stacked below 900px
