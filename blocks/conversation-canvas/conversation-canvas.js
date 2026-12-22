@@ -23,7 +23,7 @@ import { uniqueId } from '../../utils/ids.js';
 import { isInEditor, prefersReducedMotion } from '../../utils/environment.js';
 import { pageHides } from '../../utils/page-visibility.js';
 import { fillPlaceholder, getPlaceholders } from '../../utils/placeholders.js';
-import registerCanvas from './canvas-controller.js';
+import registerCanvas, { toneBehind } from './canvas-controller.js';
 import { bone, skeletonElement, skeletonWhile } from '../../decorators/skeleton-decorator.js';
 import { buildEditorItems, editorItemHint } from '../../decorators/editor-item-decorator.js';
 
@@ -31,7 +31,7 @@ let t = (key, fallback, values) => fillPlaceholder(fallback, values);
 
 // desktop (the site's breakpoints, KB-D-088): the glow (conversation-canvas.css) on hover from
 // this width, on click / tap below it
-const DESKTOP = '(min-width: 1024px)';
+const DESKTOP = '(min-width: 1200px)';
 const GLOW_TAPPED = 'conversation-canvas-glow-tapped';
 
 const FIELDS = [
@@ -195,6 +195,18 @@ function findNode(tree, path) {
 const isWithin = (node, ancestor) => {
   for (let n = node; n; n = n.parent) if (n === ancestor) return true;
   return false;
+};
+
+/*
+ * The level a menu opens on for the current page: its own children for the home page and the
+ * first level (L1); for a page from L2 down that has child pages, the level it is on (its parent's
+ * children: on Industries the L2 pages, Industries marked current), not the pages below it; a
+ * page without child pages opens on itself (from L2: the suggestions)
+ */
+const menuLevelOf = (tree, current) => {
+  if (!current || current === tree) return tree;
+  if (current.level >= 2 && current.children.length) return current.parent || tree;
+  return current;
 };
 
 const HOVER_CLOSE_DELAY = 300;
@@ -381,7 +393,8 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'conversation-canvas-nav-item conversation-canvas-nav-suggestion';
-        btn.textContent = text;
+        // shown in quotes ("Key Capabilities"): a question to ask, not a page; asked without them
+        btn.textContent = `"${text}"`;
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           onSuggestionSelect?.(text);
@@ -405,7 +418,7 @@ async function buildMenuList(root, depth, onSuggestionSelect) {
     opener?.focus();
   });
 
-  const targetInitialNode = (current && current !== tree) ? current : tree;
+  const targetInitialNode = menuLevelOf(tree, current);
   container.reset = () => render(targetInitialNode);
   render(targetInitialNode);
   return container;
@@ -557,10 +570,12 @@ function buildSearchForm(config, id) {
   const submitLabel = textOf(config.searchbuttonlabel) || t('submit', 'Submit');
   // Default state: the field, the mic and the submit button, an arrow pointing right unless an
   // icon image is authored (Search bar button icon; decorative: the hover text names the button)
+  // its type: Search bar button icon type (Primary filled, Secondary outlined, Tertiary icon)
+  const submitType = normalize(textOf(config.searchbuttonstyle));
   const submit = createIconButton({
     label: submitLabel,
     icon: 'arrow-right',
-    type: 'primary',
+    type: BUTTON_TYPES.includes(submitType) ? submitType : 'primary',
     buttonType: 'submit',
   });
   submit.classList.add('conversation-canvas-search-submit');
@@ -895,6 +910,7 @@ function buildSearch(config, id) {
     window.removeEventListener('resize', schedulePlace);
     document.removeEventListener('pointerdown', onOutsideClick);
     ['lift', 'x', 'y'].forEach((v) => row.style.removeProperty(`--conversation-canvas-menu-${v}`));
+    delete row.dataset.menuTone;
   };
 
   const form = buildSearchForm(config, id);
@@ -905,6 +921,8 @@ function buildSearch(config, id) {
       closeMenu();
       return;
     }
+    // the backdrop and the menu take the tone of the page behind the bar (frosted light or dark)
+    row.dataset.menuTone = toneBehind(row);
     menu.hidden = false;
     menuToggle.setAttribute('aria-expanded', 'true');
     floatedAtOpen = row.classList.contains('conversation-canvas-floating');
@@ -1011,7 +1029,10 @@ function buildDock(config, id, block) {
   const defaultView = () => {
     const { tree, current } = state;
     if (!current || current === tree) return { type: 'root' };
-    if (current.children.length) return { type: 'section', node: current };
+    if (current.children.length) {
+      const level = menuLevelOf(tree, current);
+      return level === tree ? { type: 'root' } : { type: 'section', node: level };
+    }
     if (state.suggestions.length) return { type: 'suggestions' };
     return current.parent === tree ? { type: 'root' } : { type: 'section', node: current.parent };
   };

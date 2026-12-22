@@ -152,10 +152,10 @@
       "name": "Form (AEM Forms)",
       "type": "Container",
       "category": "interactive",
-      "status": "Active (Proposed, KB-D-119)",
+      "status": "Active (Proposed, KB-D-120)",
       "purpose": "Forms built with AEM Forms for Edge Delivery Services (Universal Editor): a form container with field components, rules and validation, in the TCS design (theme tcs); posts { formTitle, data } to its Submit URL",
       "variations": "Theme (TCS, Default, Dark, Custom path); form properties Title, Description, Back button, Submit URL; the AEM Forms field components and the site components Date Range, Score, Saved Entries, Contact Card",
-      "replaces": "blocks/form-variations (Form Variations, removed: its forms are re-authored as AEM forms, KB-D-119)",
+      "replaces": "blocks/form-variations (Form Variations, removed: its forms are re-authored as AEM forms, KB-D-120)",
       "children": [
         "the AEM Forms field components (filter form)"
       ]
@@ -366,7 +366,7 @@
         "conversation-canvas",
         "fragment"
       ],
-      "replaces": "blocks/tcs-header (the TCS Header block, merged into Header: KB-D-117; components authored as TCS Header are read as Header)"
+      "replaces": "blocks/tcs-header (the TCS Header block, merged into Header: KB-D-118; components authored as TCS Header are read as Header)"
     },
     "teaser": {
       "name": "Teaser",

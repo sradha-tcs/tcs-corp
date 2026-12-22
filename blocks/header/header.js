@@ -16,7 +16,7 @@ import { uniqueId } from '../../utils/ids.js';
 import { LIGHT_CLASSES, headerTheme } from './header-theme.js';
 
 /*
- * Header (blocks/header/_header.json), the only header block, in two roles (KB-D-117):
+ * Header (blocks/header/_header.json), the only header block, in two roles (KB-D-118):
  * - the site header: loadHeader (scripts/aem.js) builds an empty header block in <header> in
  *   the lazy phase; it loads the page's Navigation page (inherited, else the locale's
  *   references/nav), mounts it as <header><div class="nav-wrapper"><nav id="nav"> (header
@@ -25,7 +25,7 @@ import { LIGHT_CLASSES, headerTheme } from './header-theme.js';
  * - the authored block on the Navigation page (or any page): the TCS and TATA logos, the tablet /
  *   mobile menu toggle and its drawer (decorate). In the nav fragment it also applies the Header
  *   over the first block and the header positions. Components authored as TCS Header (class
- *   tcs-header, before KB-D-117) are decorated as this block (scripts.js aliasLegacyBlocks).
+ *   tcs-header, before KB-D-118) are decorated as this block (scripts.js aliasLegacyBlocks).
  */
 
 const normalizePath = (path) => path.replace(/\.html$/, '').replace(/\/$/, '') || '/';

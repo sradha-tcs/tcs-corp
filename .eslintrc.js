@@ -32,6 +32,8 @@ module.exports = {
       'columns-container': 22,
       // Hero: content, Hero Media Path, Profile Hero's Avatar image, Hero View, CTA List
       hero: 5,
+      // Footer: Canvas page, copyright, links and the Footer flyout's two logos (image, link)
+      footer: 8,
       'table-list': 10,
       'table-list-card': 6,
       // List Item: CTA style, Title size, Title colour, Description colour and the Card hover
@@ -44,7 +46,7 @@ module.exports = {
       'table-col-7': 7,
       'table-col-8': 8,
       'table-col-9': 9,
-      // the TCS Header model, kept so components authored before KB-D-117 stay editable: a
+      // the TCS Header model, kept so components authored before KB-D-118 stay editable: a
       // key-value model without a definition of its own (new ones use the Header block's model)
       'tcs-header': 11,
       // the AEM Forms Contact Card (blocks/form/components/contact-card)

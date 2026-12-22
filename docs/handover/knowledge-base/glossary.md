@@ -122,7 +122,7 @@ Status from [blocks/README.md](../../../blocks/README.md); each name links to it
 | [Embed](../../../blocks/embed/README.md) (`embed`) | YouTube, Vimeo, X and other embeds behind a facade | Active |
 | [Filter List](../../../blocks/filter-list/README.md) (`filter-list`) | Filterable listing of the locale's pages from the query index | Active |
 | [Footer](../../../blocks/footer/README.md) (`footer`) | The footer bar on the footer reference page | Active |
-| [Form (AEM Forms)](../../../blocks/form/README.md) (`form`) | AEM Forms (Adaptive Form) with the site components Date Range, Saved Entries, Contact Card (and the Back button, Title and Description form properties) | Active (Proposed, KB-D-119) |
+| [Form (AEM Forms)](../../../blocks/form/README.md) (`form`) | AEM Forms (Adaptive Form) with the site components Date Range, Saved Entries, Contact Card (and the Back button, Title and Description form properties) | Active (Proposed, KB-D-120) |
 | [Fragment](../../../blocks/fragment/README.md) (`fragment`) | Includes another page's sections | Active |
 | [Gen Carousel](../../../blocks/gen-carousel/README.md) (`gen-carousel`) | A section whose Heroes or Teasers rotate as slides | Active |
 | [Hero](../../../blocks/hero/README.md) (`hero`) | Full-width banner with image or Lottie, title, CTAs | Active |
