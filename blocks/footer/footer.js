@@ -102,11 +102,25 @@ function brandRowsOf(rows) {
   return Object.fromEntries(fields.map((field, i) => [field, rows[i]]));
 }
 
+/**
+ * A logo link with its scheme: a link authored as a host name ("www.tcs.com", "tata.com/about")
+ * gets https://, so it opens the site and isn't read as a page of the current folder
+ * ("/…/curated-design-pages/www.tcs.com", a 404); paths, anchors, file names of the folder
+ * (page.html) and URLs with a scheme are kept.
+ */
+function logoHref(value) {
+  const href = String(value ?? '').trim();
+  const host = /^(www\.|[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/|$))/i.test(href);
+  const file = /^[^/]+\.(html?|json|pdf|xml|txt|svg|png|jpe?g|gif|webp|mp4)$/i.test(href);
+  return host && !file ? `https://${href}` : href;
+}
+
 /** a logo of the Footer flyout: the authored image, linked when a link is authored */
 function buildLogo(imageRow, altRow, linkRow, className) {
   const picture = pictureOf(imageRow?.firstElementChild, altRow?.firstElementChild);
   if (!picture) return null;
-  const href = linkRow?.querySelector('a[href]')?.getAttribute('href') || linkRow?.textContent.trim();
+  // a link authored without its scheme (www.tcs.com) opens the site, not a page of this folder
+  const href = logoHref(linkRow?.querySelector('a[href]')?.getAttribute('href') || linkRow?.textContent);
   const logo = document.createElement(href ? 'a' : 'div');
   logo.className = `footer-logo ${className}`;
   if (href) logo.href = href;

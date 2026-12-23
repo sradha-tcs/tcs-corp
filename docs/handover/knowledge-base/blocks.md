@@ -69,7 +69,7 @@ One line per block folder; the field tables, variations and guidance are in each
 | [Embed](../../../blocks/embed/README.md) (`embed`) | Independent | Active | Third-party embeds (YouTube, Vimeo, X, other URLs) behind a privacy-friendly facade |
 | [Filter List](../../../blocks/filter-list/README.md) (`filter-list`) | Container | Active | Filterable listing of the locale's pages from the query index |
 | [Footer](../../../blocks/footer/README.md) (`footer`) | Structural | Active | Site footer bar on the footer reference page |
-| [Form](../../../blocks/form/README.md) (`form`) | Container | Active (Proposed, KB-D-120) | AEM Forms for Edge Delivery Services (Adaptive Form in Universal Editor) in the TCS theme; Submit URL posts `{ formTitle, data }` |
+| [Form](../../../blocks/form/README.md) (`form`) | Container | Active (Proposed, KB-D-127) | AEM Forms for Edge Delivery Services (Adaptive Form in Universal Editor) in the TCS theme; Submit URL posts `{ formTitle, data }` |
 | [Fragment](../../../blocks/fragment/README.md) (`fragment`) | Structural | Active | Includes the sections of another page |
 | [Gen Carousel](../../../blocks/gen-carousel/README.md) (`gen-carousel`) | Container (section) | Active | A section whose Heroes or Teasers rotate as slides |
 | [Hero](../../../blocks/hero/README.md) (`hero`) | Container | Active | Full-width banner with image or Lottie, title, description and CTAs |
@@ -85,7 +85,7 @@ One line per block folder; the field tables, variations and guidance are in each
 | [Table](../../../blocks/table/README.md) (`table`) | Container | Active | A data table of rows with 1 to 5 columns |
 | [Table List](../../../blocks/table-list/README.md) (`table-list`) | Container | Active | A numbered list of linked items (industries, services) |
 | [Tabs](../../../blocks/tabs/README.md) (`tabs`) | Container (section) and block | Active | Tabs Container section (Tab items and content) and the Tabs block (tabs of fragments, `tabs-block`) |
-| [Header](../../../blocks/header/README.md) (`header`) | Structural | Active | The site header (loaded into `<header>` in the lazy phase, loads the nav page) and, on the nav page, the TCS and TATA logos with the tablet / mobile menu; the former TCS Header block merged into it (KB-D-118) |
+| [Header](../../../blocks/header/README.md) (`header`) | Structural | Active | The site header (loaded into `<header>` in the lazy phase, loads the nav page) and, on the nav page, the TCS and TATA logos with the tablet / mobile menu; the former TCS Header block merged into it (KB-D-125) |
 | [Teaser](../../../blocks/teaser/README.md) (`teaser`) | Container | Active | Title, text, image and links in one of four layouts |
 | [Testimonial](../../../blocks/testimonial/README.md) (`testimonial`) | Container | Active | A client testimonial with author, image and stats |
 | [Video](../../../blocks/video/README.md) (`video`) | Independent | Active | A DAM, YouTube or Vimeo video inline or in a pop-up, with poster and captions |
@@ -192,8 +192,8 @@ The audits assessed every pair of similar blocks and retained both only where th
 | Tabs Container / Tabs block | Retain both | The block shows fragments; the container holds authored content |
 | Embed / Video | Retain | Third-party embeds vs DAM / provider video with poster and captions |
 | Table / Table List | Not redundant | Data table vs linked list |
-| Form Variations | Removed (KB-D-120): forms are AEM Forms (`blocks/form`) |
-| Header / TCS Header | Merged (KB-D-118) | One Header block: the site header and, on the nav page, the logos and the menu |
+| Form Variations | Removed (KB-D-127): forms are AEM Forms (`blocks/form`) |
+| Header / TCS Header | Merged (KB-D-125) | One Header block: the site header and, on the nav page, the logos and the menu |
 | Columns / Columns Container | Columns hidden (compatibility-only) | Default content only, no Additional tab; the container lays out blocks |
 | Button (basic) / Button block | Button (basic) hidden (compatibility-only) | Built-in Button delivers only link, text, title and Primary / Secondary |
 

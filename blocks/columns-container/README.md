@@ -188,7 +188,7 @@ A = Columns side by side at tablet width
 5. To reorder columns, move a Column Break together with its components in the content tree.
 6. Preview at desktop and mobile widths, publish, and check the published page at the breakpoint you chose.
 
-Allowed in a column: Column Break, Text, Image, Button, Title, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs (block), Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards and Fragment; not Page Header, Footer and Header.
+Allowed in a column: Column Break, Text, Image, Button, Title, Hero, Teaser, Quote, Testimonial, Anchor List, Accordion, Tabs (block), Table, Table List, List, Separator, Embed, Video, Modal, Form Variations, Filter List, Conversation Canvas, Cards and Fragment; not Page Header, Footer and TCS Header.
 
 **Minimum required:** a Column Break and a component after it (content before the first Column Break is a column of its own). **Recommended:** keep Style Columns Container selected; one Column Break per column; Padding when using a BG Color. **Optional:** everything else.
 
@@ -214,7 +214,7 @@ In Universal Editor edit mode each column is outlined and labelled with its name
 
 ### Columns Container (`columns-container`)
 
-Model `columns-container`; template name "Columns Container" (the block class AEM renders); children: `column-break`, `text`, `text-block`, `image`, `image-block`, `button-block`, `title`, `title-block`, `hero`, `teaser`, `image-collage`, `history-timeline`, `time-line`, `quote`, `media-contacts`, `conf-med-cont`, `testimonial`, `anchor-list`, `accordion`, `tabs-block`, `table`, `table-list`, `list`, `separator`, `embed`, `video`, `modal`, `form`, `filter-list`, `conversation-canvas`, `cards`, `fragment`.
+Model `columns-container`; template name "Columns Container" (the block class AEM renders); children: `column-break`, `text`, `text-block`, `image`, `image-block`, `button-block`, `title`, `title-block`, `hero`, `teaser`, `image-collage`, `history-timeline`, `time-line`, `quote`, `media-contacts`, `conf-med-cont`, `testimonial`, `anchor-list`, `accordion`, `tabs-block`, `table`, `table-list`, `list`, `separator`, `embed`, `video`, `audio-clip`, `modal`, `form`, `filter-list`, `conversation-canvas`, `cards`, `fragment`.
 
 Stored on a new component (definition template): `style` = `"columns-container-section"`, `columnsGap` = `"medium"`, `columnsAlign` = `"top"`, `columnsFrom` = `"desktop"`, `columnsPerRow` = `"auto"`.
 

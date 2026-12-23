@@ -1,13 +1,13 @@
 # Form (AEM Forms)
 
-Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor: an **Adaptive Form** container holding field components (text, email, telephone, number, date, dropdown, checkbox, radio group, file, panels, repeatable panels and buttons) with rules and validation, in the site's form design (theme **TCS**). It replaced the custom HTML forms of the Form Variations block, removed on this branch (KB-D-120, Proposed); the form properties Title, Description and Back button and the site components Date Range, Saved Entries and Contact Card carry its features.
+Forms built with **AEM Forms for Edge Delivery Services** in Universal Editor: an **Adaptive Form** container holding field components (text, email, telephone, number, date, dropdown, checkbox, radio group, file, panels, repeatable panels and buttons) with rules and validation, in the site's form design (theme **TCS**). It replaced the custom HTML forms of the Form Variations block, removed on this branch (KB-D-127, Proposed); the form properties Title, Description and Back button and the site components Date Range, Saved Entries and Contact Card carry its features.
 
 | Attribute | Value |
 | --------- | ----- |
 | Technical name | `form` (model `form`, definition "Adaptive Form", resource type `fd/franklin/components/form/v1/form`) |
 | Display name | Adaptive Form |
 | Block type | AEM Forms container: the form is published as its own JSON (fields, rules, properties) and rendered by `form.js`; not a block table |
-| Status | Active (Proposed, KB-D-120); replaced Form Variations (removed) |
+| Status | Active (Proposed, KB-D-127); replaced Form Variations (removed) |
 | Parent / children | Parents: Section, Columns Container, Tabs Container (filters `section`, `columns-container`, `tabs`). Children: the AEM Forms field components (filter `form`) |
 | Source | Vendored from `adobe-rnd/aem-boilerplate-forms` (commit `172a99f`, 15 December 2026), with the site additions listed under For Developers |
 | Owner / version / date | Not recorded / Not recorded / 15 December 2026 |
@@ -236,7 +236,7 @@ Custom field components with the boilerplate's scaffolder in its own repository 
 
 ## For Architects
 
-KB-D-120 (Proposed): AEM Forms replaces the custom Form Variations block; a vendored runtime (the AEM Forms rules engine, about 1 MB, loaded only on pages with a form) is an exception to "no new runtime dependencies"; submissions go to the form's Submit URL from the browser (no AEM publish host in code).
+KB-D-127 (Proposed): AEM Forms replaces the custom Form Variations block; a vendored runtime (the AEM Forms rules engine, about 1 MB, loaded only on pages with a form) is an exception to "no new runtime dependencies"; submissions go to the form's Submit URL from the browser (no AEM publish host in code).
 
 ## For QA and Support Teams
 
@@ -286,7 +286,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
-| Branch `feature/html-to-eds-forms` | AEM Forms block added from `adobe-rnd/aem-boilerplate-forms` (`172a99f`) with the TCS theme (Form Variations design), the Submit URL (`{ formTitle, data }`), the form accordion / modal models renamed; offered in Sections, Columns Container and Tabs instead of Form Variations | User request; KB-D-120 (Proposed) | 15 December 2026 |
+| Branch `feature/html-to-eds-forms` | AEM Forms block added from `adobe-rnd/aem-boilerplate-forms` (`172a99f`) with the TCS theme (Form Variations design), the Submit URL (`{ formTitle, data }`), the form accordion / modal models renamed; offered in Sections, Columns Container and Tabs instead of Form Variations | User request; KB-D-127 (Proposed) | 15 December 2026 |
 | Branch `feature/html-to-eds-forms` | Form Variations removed; its features as site components: Date Range, Back Button, Saved Entries (sent as a list with the Submit URL), Contact Card; draft `drafts/form-aem-internship.html` | User request | 15 December 2026 |
 | Branch `feature/html-to-eds-forms` | Form Title / Heading, Form Description and Back button as form properties (the Back Button component removed); the TCS theme rebuilt to Figma Form 4880-113: labels in the fields, the 88px fields with the `#B2B2B2` line, the 12px counter / error row, the dropdown chevron, the 13px consent box, Send grey until the form is complete; `tcs-theme.js`; draft `drafts/form-aem-partnerships.html` | User request, Figma Form 4880-113 | 15 December 2026 |
 | Branch `feature/html-to-eds-forms` | Universal Editor: an updated form keeps its TCS header, labels in fields and counters, and the forms of a section or main rendered again are annotated again (their fields stay in the content tree without a refresh); Score (with unit) component: number and unit (CGPA 0 to 10, Percentage 0 to 100), sent as `{Name}Unit`, in Saved Entries cards as `9.2 CGPA` / `93.1%` | User request | 15 December 2026 |

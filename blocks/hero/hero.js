@@ -84,10 +84,16 @@ const CTA_OPTIONS = {
     'primary-border-none',
   ],
   secondary: [
-    'secondary-bg-light-grey', 'secondary-bg-black-40', 'secondary-border-black', 'secondary-border-white',
+    'secondary-bg-light-grey', 'secondary-bg-black-40', 'secondary-bg-dark-navy', 'secondary-border-white',
+    'secondary-border-black', 'secondary-border-slate-100',
+    // no longer offered (CTAs authored before keep it)
     'secondary-border-none',
   ],
 };
+// Secondary CTA Border color: White unless the CTA has another (also for CTAs authored with the
+// former Default (as the BG Color) or without a value)
+const SECONDARY_BORDER = 'secondary-border-';
+const SECONDARY_BORDER_DEFAULT = 'secondary-border-white';
 // CTA Text color (CTA List), a class of the button whatever its CTA view
 const CTA_TEXT_COLORS = ['cta-text-black', 'cta-text-white'];
 // the Default values of the CTA List selects: not empty, so Universal Editor keeps showing
@@ -117,9 +123,9 @@ const ARTICLE_CASE_STUDY = 'variation-article-case-study';
 const ARTICLE = 'hero-article';
 // Block metadata (classes_blockmetadata): the metadata sheet blocked, the authored values used
 const BLOCK_METADATA = 'blockmetadata';
-// Title size (classes_titlesize): a block class title-size-<style>, a type style of
-// styles/styles.css (display-1 ... display-3, heading-1 ... heading-5) with its --<style>-size and
-// --<style>-line-height
+// Title size (classes_titlesize): a block class title-size-STYLE, a type style of
+// styles/styles.css (display-1 ... display-3, heading-1 ... heading-5), styled by hero.css with
+// that style's tokens
 const TITLE_SIZE = /^title-size-(display|heading)-(\d)$/;
 // Name size (classes_namesize), Title size of Profile Hero: name-size-<style>, the same styles
 const NAME_SIZE = /^name-size-(display|heading)-(\d)$/;
@@ -301,14 +307,11 @@ function tintIcon(block, content) {
 }
 
 /**
- * Title size, in every variation: the title takes the size and line height of the chosen type
- * style of styles/styles.css (title-size-display-1 -> --display-1-size, --display-1-line-height;
- * read by hero.css as --hero-title-font-size / --hero-title-line-height; Article and case study
- * also its --STYLE-spacing), so any style there can be offered
- * with just a dialog option. Display 2 is the default, also for heroes without a Title size. The
- * heading element follows the chosen size: a Display style or Heading 1 makes the title an h1,
- * Heading 2 to 5 an h2 to h5; without one it keeps the element AEM delivers (Title heading level:
- * h1 for new heroes).
+ * Title size (Name size in Profile Hero), in every variation: its look is hero.css's, straight
+ * from the chosen style of styles/styles.css (a rule per title-size-STYLE / name-size-STYLE class:
+ * size, weight, line height, letter spacing; Display 2 by default); here only the heading
+ * element: a Display style or Heading 1 makes the title an h1, Heading 2 to 5 an h2 to h5; without
+ * one it keeps the element AEM delivers (Title heading level: h1 for new heroes).
  * One h1 per page: an h1 earlier in main makes it an h2. Call it once the title is in the page.
  *
  * @param {Element} block The Hero block
@@ -319,20 +322,11 @@ function sizeTitle(block, title) {
   if (!title) return title;
   const pattern = block.classList.contains(PROFILE_HERO) ? NAME_SIZE : TITLE_SIZE;
   const chosen = [...block.classList].map((name) => name.match(pattern)).find(Boolean);
-  // none chosen (heroes authored before Title size): Display 2
-  const [, kind, step] = chosen || [null, 'display', '2'];
-  if (kind) {
-    // Display 2 is hero.css's default (the Home template may shrink it): only another style is set
-    if (`${kind}-${step}` !== 'display-2') {
-      block.style.setProperty('--hero-title-font-size', `var(--${kind}-${step}-size)`);
-      block.style.setProperty('--hero-title-line-height', `var(--${kind}-${step}-line-height)`);
-      block.style.setProperty('--hero-title-letter-spacing', `var(--${kind}-${step}-spacing)`);
-      block.style.setProperty('--hero-title-font-weight', `var(--${kind}-${step}-weight)`);
-    }
-    title.classList.add('hero-title-sized');
-  }
   let level = title.localName;
-  if (chosen) level = kind === 'display' ? 'h1' : `h${step}`;
+  if (chosen) {
+    const [, kind, step] = chosen;
+    level = kind === 'display' ? 'h1' : `h${step}`;
+  }
   const earlierH1 = [...(block.closest('main') || document).querySelectorAll('h1')]
     // eslint-disable-next-line no-bitwise
     .some((h1) => h1.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -415,6 +409,11 @@ function buildCtas(cell, rows, hint) {
     // only the colours of the CTA's own view (e.g. a Primary CTA ignores the Secondary ones)
     a.classList.add(...values.filter((value) => CTA_OPTIONS[type]?.includes(value)
       || CTA_TEXT_COLORS.includes(value)));
+    // a CTA List Secondary CTA without a border colour of its own has a white border
+    if (!row && type === 'secondary'
+      && ![...a.classList].some((name) => name.startsWith(SECONDARY_BORDER))) {
+      a.classList.add(SECONDARY_BORDER_DEFAULT);
+    }
     const arrow = values.find((value) => ARROWS.includes(value));
     if (arrow === 'down' || (!arrow && a.getAttribute('href').startsWith('#'))) {
       a.classList.add('hero-cta-down');

@@ -48,13 +48,29 @@
           "component": "text",
           "valueType": "string",
           "name": "eyebrow",
-          "label": "Eyebrow"
+          "label": "Eyebrow",
+          "condition": {
+            "!==": [
+              {
+                "var": "variant"
+              },
+              "expert-cards"
+            ]
+          }
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "title",
-          "label": "Title"
+          "label": "Title",
+          "condition": {
+            "!==": [
+              {
+                "var": "variant"
+              },
+              "expert-cards"
+            ]
+          }
         },
         {
           "component": "select",
@@ -87,7 +103,15 @@
               "name": "H6",
               "value": "h6"
             }
-          ]
+          ],
+          "condition": {
+            "!==": [
+              {
+                "var": "variant"
+              },
+              "expert-cards"
+            ]
+          }
         },
         {
           "component": "richtext",
@@ -127,6 +151,50 @@
           "value": ""
         },
         {
+          "component": "aem-content",
+          "name": "ctaLink",
+          "label": "Button link",
+          "description": "Expert Cards: the button's AEM page, asset or URL (as the Button block's Link).",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "expert-cards"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "ctaLinkText",
+          "label": "Button text",
+          "description": "The label of the button (the accessible name of an icon button).",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "expert-cards"
+            ]
+          }
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "ctaLinkTitle",
+          "label": "Button title",
+          "description": "Optional tooltip (most buttons need none).",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "expert-cards"
+            ]
+          }
+        },
+        {
           "component": "container",
           "name": "stats",
           "label": "Stats",
@@ -148,12 +216,173 @@
               "value": ""
             }
           ],
-          "description": "Stats authored before Stat items. Add stats to the testimonial with Add (Stat) instead."
+          "description": "Stats authored before Stat items. Add stats to the testimonial with Add (Stat) instead.",
+          "condition": {
+            "!==": [
+              {
+                "var": "variant"
+              },
+              "expert-cards"
+            ]
+          }
         },
         {
           "component": "tab",
           "name": "styleTab",
           "label": "Style"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "variant",
+          "label": "Variant",
+          "value": "",
+          "description": "Expert Cards: only the Description, Author, Author Image, Image Alt Text and Designation are authored; the other fields keep their values and come back with Default.",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Expert Cards",
+              "value": "expert-cards"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "ctaView",
+          "label": "Button view",
+          "value": "button",
+          "description": "Expert Cards: Button, an icon-only button (choose its Icon) or a text link.",
+          "condition": {
+            "===": [
+              {
+                "var": "variant"
+              },
+              "expert-cards"
+            ]
+          },
+          "options": [
+            {
+              "name": "Button",
+              "value": "button"
+            },
+            {
+              "name": "Icon",
+              "value": "icon"
+            },
+            {
+              "name": "Link",
+              "value": "link"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "ctaVariant",
+          "label": "Button type",
+          "value": "primary",
+          "description": "The emphasis of the Button and Icon views.",
+          "condition": {
+            "and": [
+              {
+                "===": [
+                  {
+                    "var": "variant"
+                  },
+                  "expert-cards"
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "!": {
+                      "var": "ctaView"
+                    }
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": "ctaView"
+                      },
+                      "button"
+                    ]
+                  },
+                  {
+                    "===": [
+                      {
+                        "var": "ctaView"
+                      },
+                      "icon"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "options": [
+            {
+              "name": "Primary",
+              "value": "primary"
+            },
+            {
+              "name": "Secondary",
+              "value": "secondary"
+            },
+            {
+              "name": "Tertiary",
+              "value": "tertiary"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "ctaIcon",
+          "label": "Button icon",
+          "value": "arrow-right",
+          "description": "The icon of the Icon view; the Button text becomes its accessible name.",
+          "condition": {
+            "and": [
+              {
+                "===": [
+                  {
+                    "var": "variant"
+                  },
+                  "expert-cards"
+                ]
+              },
+              {
+                "===": [
+                  {
+                    "var": "ctaView"
+                  },
+                  "icon"
+                ]
+              }
+            ]
+          },
+          "options": [
+            {
+              "name": "Arrow right",
+              "value": "arrow-right"
+            },
+            {
+              "name": "Chevron right",
+              "value": "chevron-right"
+            },
+            {
+              "name": "Chevron down",
+              "value": "chevron-down"
+            },
+            {
+              "name": "Search",
+              "value": "search"
+            }
+          ]
         },
         {
           "component": "select",
@@ -181,7 +410,15 @@
           "valueType": "boolean",
           "name": "hideEyebrow",
           "label": "Hide Eyebrow",
-          "value": false
+          "value": false,
+          "condition": {
+            "!==": [
+              {
+                "var": "variant"
+              },
+              "expert-cards"
+            ]
+          }
         },
         {
           "component": "boolean",
@@ -189,7 +426,15 @@
           "name": "titleHidden",
           "label": "Hide Title",
           "description": "The title stays available to screen readers.",
-          "value": false
+          "value": false,
+          "condition": {
+            "!==": [
+              {
+                "var": "variant"
+              },
+              "expert-cards"
+            ]
+          }
         },
         {
           "component": "boolean",

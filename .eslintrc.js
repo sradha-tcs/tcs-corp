@@ -46,7 +46,7 @@ module.exports = {
       'table-col-7': 7,
       'table-col-8': 8,
       'table-col-9': 9,
-      // the TCS Header model, kept so components authored before KB-D-118 stay editable: a
+      // the TCS Header model, kept so components authored before KB-D-125 stay editable: a
       // key-value model without a definition of its own (new ones use the Header block's model)
       'tcs-header': 11,
       // the AEM Forms Contact Card (blocks/form/components/contact-card)
