@@ -20,6 +20,11 @@ describe('indexRoot', () => {
     assert.equal(localePagePath('references/nav', '/content/tcs-corp/design-block-master/en/x.html'), '/content/tcs-corp/design-block-master/en/references/nav');
     assert.equal(indexRoot('/design-block-masterx/en'), '/en');
   });
+  it('is the EMA block library tree for its pages, not the design and block master (KB-D-125)', () => {
+    assert.equal(indexRoot('/design-block-master-ssr/en/block-library/hero/hero-library-01'), '/design-block-master-ssr/en');
+    assert.equal(indexRoot('/content/tcs-corp/design-block-master-ssr/en/x.html'), '/design-block-master-ssr/en');
+    assert.equal(localeSheetPath('placeholders', '/design-block-master-ssr/en/block-library/hero'), '/design-block-master-ssr/en/placeholders.json');
+  });
   it('is the testing tree /language-master/en too (KB-D-068)', () => {
     assert.equal(indexRoot('/language-master/en/curated-design-pages/story'), '/language-master/en');
     assert.equal(indexRoot('/content/tcs-corp/language-master/en/x.html'), '/language-master/en');

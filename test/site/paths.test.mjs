@@ -56,6 +56,11 @@ describe('paths.json', () => {
     assert.ok(paths.includes.includes('/content/tcs-corp/design-block-master/en'));
     assert.ok(!paths.excludes.some((e) => e.startsWith('/content/tcs-corp/design-block-master')), 'block library published');
   });
+  it('maps the EMA block library root to /design-block-master-ssr/en/ (KB-D-125)', () => {
+    assert.ok(paths.mappings.includes('/content/tcs-corp/design-block-master-ssr/en:/design-block-master-ssr/en/'));
+    assert.ok(paths.mappings.includes('/content/tcs-corp/design-block-master-ssr/en/:/design-block-master-ssr/en/'));
+    assert.ok(paths.includes.includes('/content/tcs-corp/design-block-master-ssr/en'));
+  });
   it('keeps the testing root /language-master/en (KB-D-068)', () => {
     assert.ok(paths.mappings.includes('/content/tcs-corp/language-master/en:/language-master/en/'));
     assert.ok(paths.mappings.includes('/content/tcs-corp/language-master/en/:/language-master/en/'));
