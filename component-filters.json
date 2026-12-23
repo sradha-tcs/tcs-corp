@@ -11,12 +11,9 @@
   {
     "id": "section",
     "components": [
-      "text",
       "text-block",
-      "image",
       "image-block",
       "button-block",
-      "title",
       "title-block",
       "page-header",
       "hero",
@@ -77,12 +74,9 @@
     "id": "columns-container",
     "components": [
       "column-break",
-      "text",
       "text-block",
-      "image",
       "image-block",
       "button-block",
-      "title",
       "title-block",
       "hero",
       "teaser",
@@ -275,12 +269,9 @@
     "components": [
       "tab",
       "column-break",
-      "text",
       "text-block",
-      "image",
       "image-block",
       "button-block",
-      "title",
       "title-block",
       "hero",
       "teaser",

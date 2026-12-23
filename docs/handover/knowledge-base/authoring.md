@@ -111,9 +111,9 @@ Each block README holds the dialog fields per tab (generated from the models), t
 | Accordion | [accordion](../../../blocks/accordion/README.md) | Section, Columns Container, Tabs Container | Active |
 | Anchor List | [anchor-list](../../../blocks/anchor-list/README.md) | Section, Columns Container, Tabs Container | Active |
 | Button (Button Block) | [button-block](../../../blocks/button-block/README.md) | Section, Columns Container, Tabs Container | Active |
-| Title Block | [title-block](../../../blocks/title-block/README.md) | Section, Columns Container, Tabs Container | Active (next to the built-in Title) |
-| Text Block | [text-block](../../../blocks/text-block/README.md) | Section, Columns Container, Tabs Container | Active (next to the built-in Text) |
-| Image Block | [image-block](../../../blocks/image-block/README.md) | Section, Columns Container, Tabs Container | Active (next to the built-in Image) |
+| Title Block | [title-block](../../../blocks/title-block/README.md) | Section, Columns Container, Tabs Container | Active (replaces the built-in Title, KB-D-116) |
+| Text Block | [text-block](../../../blocks/text-block/README.md) | Section, Columns Container, Tabs Container | Active (replaces the built-in Text, KB-D-116) |
+| Image Block | [image-block](../../../blocks/image-block/README.md) | Section, Columns Container, Tabs Container | Active (replaces the built-in Image, KB-D-116) |
 | Cards | [cards](../../../blocks/cards/README.md) | Section, Columns Container, Tabs Container | Active |
 | Column Break | [column-break](../../../blocks/column-break/README.md) | Columns Container, Tabs Container | Active |
 | Columns (built-in) | [columns](../../../blocks/columns/README.md) | None (no longer offered) | Compatibility-only |
@@ -165,7 +165,7 @@ Container sections (Columns Container, Tabs Container, Gen Carousel) carry the s
 - **Item children**: repeating content is added to the block with **Add (+)**, not with composite multifields: List Items, Cards, Hero and Page Header CTAs, Teaser Links and Stats, Testimonial Stats, Anchor Links, Filter List tags / categories / pages, Footer Links, form fields, Table rows, Canvas buttons ([AGENTS.md](../../../AGENTS.md#blocks), "Item children"). The multifields authored before are still read but don't render from content packages (handover finding F-87).
 - An item without content yet is a dashed placeholder in the editor (placeholder key `itemEditorHint`).
 - Universal Editor collapses a dialog's tabs into a dropdown when they don't fit; models keep at most three tabs, the last one Additional.
-- **Title, Text, Image or their Blocks?** The built-in Title, Text and Image are for plain headings, text and images; the **Title Block**, **Text Block** and **Image Block** (KB-D-084) have the same fields plus options: a title's look independent of its level, an eyebrow, a link; text size, width and two columns; a caption, link, crop, rounded corners and the decorative option for images.
+- **Title, Text and Image are Blocks.** The Section, Columns Container and Tabs Container offer the **Title Block**, **Text Block** and **Image Block** (KB-D-084) instead of the built-in Title, Text and Image (KB-D-116; the built-ins authored before stay editable). They have the built-ins' fields plus options: a title's look independent of its level, an eyebrow, a link; text size, width and two columns; a caption, link, crop, rounded corners and the decorative option for images.
 - Built-in **Columns** and **Button (basic)** authored before stay editable but aren't offered; use a Columns Container and the [Button](../../../blocks/button-block/README.md) block.
 
 ## Previewing

@@ -1,6 +1,6 @@
 // Proxy blocks of the built-in Title, Text and Image components (KB-D-084): each proxy keeps the
 // built-in's fields (same names and types, so in-place editing and the delivered markup stay the
-// same), shares the Additional tab of the other blocks, and is offered next to its built-in.
+// same), shares the Additional tab of the other blocks, and is offered instead of its built-in.
 // node --test
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -58,12 +58,16 @@ describe('proxy blocks', () => {
         assert.deepEqual(collapsing.filter((name) => !['titleType', 'imageAlt'].includes(name)), []);
       });
 
-      it('is offered next to the built-in component', () => {
+      it('is offered instead of the built-in component (KB-D-116)', () => {
         ['section', 'columns-container', 'tabs'].forEach((filterId) => {
           const { components } = filters.find((f) => f.id === filterId);
-          assert.ok(components.includes(builtIn), `${filterId} still offers ${builtIn}`);
+          assert.ok(!components.includes(builtIn), `${filterId} no longer offers ${builtIn}`);
           assert.ok(components.includes(id), `${filterId} offers ${id}`);
         });
+      });
+
+      it('keeps the built-in component defined, so the ones authored before stay editable', () => {
+        assert.ok(definition(builtIn), `${builtIn} is still defined`);
       });
     });
   });

@@ -943,12 +943,9 @@
       "id": "columns-container",
       "components": [
         "column-break",
-        "text",
         "text-block",
-        "image",
         "image-block",
         "button-block",
-        "title",
         "title-block",
         "hero",
         "teaser",
