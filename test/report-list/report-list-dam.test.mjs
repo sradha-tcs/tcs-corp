@@ -7,7 +7,8 @@ import {
   damFolderOf, decodeFolderReports, encodeFolderReports, folderOfFile, pathOf, resourcePathOf,
 } from '../../blocks/report-list/report-list-data.js';
 import {
-  FolderError, applySync, assignPdfs, listFolderPdfs, pdfQueryUrl, pdfsOf, planSync, reportTitleOf,
+  FolderError, applySync, assignPdfs, createdOf, isPublished, listFolderPdfs, pdfQueryUrl, pdfsOf,
+  planSync, reportTitleOf,
 } from '../../blocks/report-list/report-list-dam.js';
 
 const FOLDER = '/content/dam/tcs-corp/investors/compliance/2025-26';
@@ -37,7 +38,7 @@ describe('Report List DAM Folder', () => {
 });
 
 describe('Report List folder PDFs', () => {
-  it('are asked for below the folder (subfolders too), by path, all of them, with their metadata', () => {
+  it('are asked for below the folder (subfolders too), published only, newest first, all of them, with their metadata', () => {
     const url = new URL(pdfQueryUrl(FOLDER), 'https://author.example');
     assert.equal(url.pathname, '/bin/querybuilder.json');
     assert.equal(url.searchParams.get('path'), FOLDER);
@@ -45,6 +46,36 @@ describe('Report List folder PDFs', () => {
     assert.equal(url.searchParams.get('p.hits'), 'full');
     assert.equal(url.searchParams.get('type'), 'dam:Asset');
     assert.equal(url.searchParams.get('p.limit'), '-1');
+    assert.equal(url.searchParams.get('property'), 'jcr:content/cq:lastReplicationAction');
+    assert.equal(url.searchParams.get('property.value'), 'Activate');
+    assert.equal(url.searchParams.get('orderby'), '@jcr:created');
+    assert.equal(url.searchParams.get('orderby.sort'), 'desc');
+  });
+  it('are only the published PDFs: never published or unpublished ones are left out', () => {
+    const pdfs = pdfsOf({
+      hits: [
+        { 'jcr:path': `${FOLDER}/live.pdf`, 'jcr:content': { 'cq:lastReplicationAction': 'Activate' } },
+        { 'jcr:path': `${FOLDER}/withdrawn.pdf`, 'jcr:content': { 'cq:lastReplicationAction': 'Deactivate' } },
+        { 'jcr:path': `${FOLDER}/deleted.pdf`, 'jcr:content/cq:lastReplicationAction': 'Delete' },
+        { 'jcr:path': `${FOLDER}/flat.pdf`, 'jcr:content/cq:lastReplicationAction': 'Activate' },
+      ],
+    });
+    assert.deepEqual(pdfs.map(({ path }) => path), [`${FOLDER}/live.pdf`, `${FOLDER}/flat.pdf`]);
+    assert.ok(isPublished({ 'jcr:content': { 'cq:lastReplicationAction': 'Activate' } }));
+    assert.ok(!isPublished({ 'jcr:content': { 'cq:lastReplicationAction': 'Deactivate' } }));
+  });
+  it('are listed newest first by the date they were added, undated ones last in the answer order', () => {
+    const pdfs = pdfsOf({
+      hits: [
+        { 'jcr:path': `${FOLDER}/undated-1.pdf` },
+        { 'jcr:path': `${FOLDER}/q1.pdf`, 'jcr:created': 'Mon Apr 14 2025 10:00:00 GMT+0530' },
+        { 'jcr:path': `${FOLDER}/q3.pdf`, 'jcr:created': '2025-10-14T10:00:00.000+05:30' },
+        { 'jcr:path': `${FOLDER}/undated-2.pdf`, 'jcr:created': 'not a date' },
+        { 'jcr:path': `${FOLDER}/q2.pdf`, 'jcr:created': '2025-07-14T10:00:00.000+05:30' },
+      ],
+    });
+    assert.deepEqual(pdfs.map(({ path }) => path.split('/').pop()), ['q3.pdf', 'q2.pdf', 'q1.pdf', 'undated-1.pdf', 'undated-2.pdf']);
+    assert.ok(Number.isNaN(createdOf({})));
   });
   it('are the PDF hits, titled by their DAM Title, else their file name', () => {
     const pdfs = pdfsOf({
