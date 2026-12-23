@@ -28377,7 +28377,7 @@
         "valueType": "string",
         "name": "folderPath",
         "label": "DAM Folder",
-        "description": "The DAM folder of the year's PDFs, e.g. /content/dam/tcs-corp/investors/compliance/2025-26 (or the folder's address in AEM Assets): every PDF in it and its subfolders is listed, titled with its DAM Title (else its file name).",
+        "description": "The DAM folder of the year's PDFs, e.g. /content/dam/tcs-corp/investors/compliance/2025-26 (or the folder's address in AEM Assets): every published PDF in it and its subfolders is listed, newest first (the date it was added to AEM Assets), titled with its DAM Title (else its file name). Unpublished PDFs aren't listed.",
         "required": true,
         "validation": {
           "regExp": "/content/dam/.+",

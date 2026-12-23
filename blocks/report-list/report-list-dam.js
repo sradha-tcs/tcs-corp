@@ -1,6 +1,7 @@
 /*
  * Report List, Report Source DAM folder per tab (AEM author only, in Universal Editor): lists the
- * PDFs below each Folder Tab's DAM folder with the author's QueryBuilder, so the editor shows the
+ * published PDFs below each Folder Tab's DAM folder, newest first, with the author's
+ * QueryBuilder, so the editor shows the
  * tabs with them at once, and saves each folder's PDF list in its Folder Tab (the hidden field
  * folderReports; Sling POST servlet, with the author's CSRF token), so the published page, which
  * can't read the DAM, lists the same PDFs once the page is published. No Report Items are added;
@@ -11,23 +12,51 @@
  */
 import { encodeFolderReports, folderOfFile, pathOf } from './report-list-data.js';
 
-/** the QueryBuilder request of the assets below the folder (subfolders too), by path */
+/*
+ * A published asset: its last replication (to the publish tier, which Edge Delivery reads) was
+ * Activate; never published or unpublished (Deactivate) assets aren't listed, so the site never
+ * lists a PDF whose download isn't served
+ */
+export const PUBLISHED_PROPERTY = 'jcr:content/cq:lastReplicationAction';
+export const PUBLISHED_VALUE = 'Activate';
+
+/**
+ * The QueryBuilder request of the published assets below the folder (subfolders too), newest
+ * first (the date they were added to AEM Assets, jcr:created)
+ */
 export function pdfQueryUrl(folder) {
   const params = new URLSearchParams({
     path: folder,
     type: 'dam:Asset',
-    orderby: 'path',
+    property: PUBLISHED_PROPERTY,
+    'property.value': PUBLISHED_VALUE,
+    orderby: '@jcr:created',
+    'orderby.sort': 'desc',
     'p.limit': '-1',
     'p.hits': 'full',
-    'p.nodedepth': '2', // the asset, its jcr:content and its metadata (dc:title, dc:format)
+    // the asset, its jcr:content (cq:lastReplicationAction) and its metadata (dc:title, dc:format)
+    'p.nodedepth': '2',
   });
   return `/bin/querybuilder.json?${params}`;
 }
 
-// a metadata property of a hit: nested (jcr:content.metadata) or by its relative path
-const metadataOf = (hit, name) => hit?.['jcr:content']?.metadata?.[name]
-  ?? hit?.[`jcr:content/metadata/${name}`];
+// a property of a hit's jcr:content (e.g. metadata/dc:title): nested or by its relative path
+const contentOf = (hit, path) => path.split('/')
+  .reduce((node, name) => node?.[name], hit?.['jcr:content']) ?? hit?.[`jcr:content/${path}`];
+const metadataOf = (hit, name) => contentOf(hit, `metadata/${name}`);
 const firstText = (value) => [value].flat().find((v) => typeof v === 'string' && v.trim())?.trim() || '';
+
+/**
+ * Whether a hit is published: its cq:lastReplicationAction is Activate. A hit without the
+ * property in the answer is kept (the query asked for published assets only).
+ */
+export function isPublished(hit) {
+  const action = firstText(contentOf(hit, 'cq:lastReplicationAction'));
+  return !action || action === PUBLISHED_VALUE;
+}
+
+/** the time a hit was added to AEM Assets (jcr:created), NaN when unknown */
+export const createdOf = (hit) => Date.parse(firstText(hit?.['jcr:created']));
 
 /**
  * The report title of a PDF: its DAM Title (dc:title), else its file name without .pdf.
@@ -42,17 +71,26 @@ export function reportTitleOf(path, title) {
 }
 
 /**
- * The PDFs of a QueryBuilder answer, in its order.
+ * The published PDFs of a QueryBuilder answer, newest first (jcr:created); PDFs with the same or
+ * an unknown date keep the answer's order, after the dated ones.
  * @param {{ hits?: Object[] }} json
  * @returns {{ path: string, title: string }[]}
  */
 export function pdfsOf(json) {
+  const newest = (a, b) => {
+    if (Number.isNaN(a.created) || Number.isNaN(b.created)) {
+      return Number.isNaN(a.created) - Number.isNaN(b.created);
+    }
+    return b.created - a.created;
+  };
   return (json?.hits || [])
-    .map((hit) => ({ hit, path: hit?.['jcr:path'] || '' }))
+    .map((hit) => ({ hit, path: hit?.['jcr:path'] || '', created: createdOf(hit) }))
     // not the page-by-page copies AEM may make of a PDF (its subassets)
     .filter(({ path }) => path && !path.includes('/subassets/'))
     .filter(({ hit, path }) => (/\.pdf$/i.test(path)
       || firstText(metadataOf(hit, 'dc:format')).toLowerCase() === 'application/pdf'))
+    .filter(({ hit }) => isPublished(hit))
+    .sort(newest)
     .map(({ hit, path }) => ({ path, title: reportTitleOf(path, metadataOf(hit, 'dc:title')) }));
 }
 

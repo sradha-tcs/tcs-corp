@@ -559,7 +559,8 @@ export default async function decorate(block) {
     }
     if (live?.error) return `${label}: ${t('reportListFolderReadError', 'the DAM folder could not be read: check its path and your access to it.')}`;
     const count = listed.find((tab) => tab.folder === folder)?.pdfs.length || 0;
-    if (!count) return `${label}: ${t('reportListFolderNoPdfs', 'no PDFs found in {folder} or its subfolders.').replace('{folder}', folder)}`;
+    // only published PDFs are listed (report-list-dam.js), so the site serves every download
+    if (!count) return `${label}: ${t('reportListFolderNoPdfs', 'no published PDFs found in {folder} or its subfolders: publish the PDFs in AEM Assets.').replace('{folder}', folder)}`;
     return `${label}: ${t('reportListFolderCount', '{count} PDFs.').replace('{count}', count)}`;
   };
   const folderItems = folders.filter(({ row }) => row.hasAttribute('data-aue-resource'))
