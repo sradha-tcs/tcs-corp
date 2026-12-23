@@ -29,6 +29,7 @@ checks) live in [`../utils`](../utils/README.md).
 | `stats-decorator.js` | `buildStats` (Stat items, and the Stats composite multifield authored before them, as a description list) | testimonial, teaser |
 | `seo-decorator.js` | `decorateHead` (bulk metadata SEO / social columns to the standard head tags, `<html lang>`; keywords: the dialog's and the sheet's by `keyword-action`, `utils/keywords.js`) | `scripts.js` |
 | `social-links-decorator.js` | `buildSocialLinks` (Social Links data sheet as an icon list) | footer |
+| `locale-selector-decorator.js` | `buildLocaleSelector` (the country or region selector: a disclosure button with a globe, the current locale's country and a chevron, opening the site's locales from `utils/site.js` `localeChoices`, each in its own language and linking to its Home page; Escape, a click outside or the focus leaving closes it) | footer (Footer flyout) |
 | `template-decorator.js` | `ensurePageHeader`, `appendLoadedSection` (structure templates add before decoration) | article and blog templates (both), press-release template (`ensurePageHeader`) |
 | `author-bio-decorator.js` | `buildAuthorBio` (About the author from the Authors sheet) | article / blog template |
 | `contact-list-decorator.js` | `buildContactList` (contacts, each with its heading and its mail / phone links one below the other, or its `people`: name and description above each person's links; the links carry `data-cmp-interaction` email / phone) | media-contacts, conf-med-cont |

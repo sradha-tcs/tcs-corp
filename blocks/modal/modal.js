@@ -63,9 +63,10 @@ function trackVisibleArea(dialog) {
 /**
  * A modal dialog with the content nodes.
  * @param {Node[]} contentNodes
- * @param {{ id?: string }} [options] id: the dialog's stable data-layer id
+ * @param {{ id?: string, fullScreen?: boolean }} [options] id: the dialog's stable data-layer
+ *   id; fullScreen: the dialog covers the screen (block class full-screen, modal.css)
  */
-export async function createModal(contentNodes, { id } = {}) {
+export async function createModal(contentNodes, { id, fullScreen = false } = {}) {
   const t = await getPlaceholders();
   await loadCSS(`${window.hlx.codeBasePath}/blocks/modal/modal.css`);
   const dialog = document.createElement('dialog');
@@ -92,6 +93,7 @@ export async function createModal(contentNodes, { id } = {}) {
   dialog.prepend(closeButton);
 
   const block = buildBlock('modal', '');
+  if (fullScreen) block.classList.add('full-screen');
   if (id) block.dataset.cmpId = id;
   document.querySelector('main').append(block);
   decorateBlock(block);
@@ -139,7 +141,8 @@ export async function createModal(contentNodes, { id } = {}) {
 const opening = new Set();
 
 /**
- * Opens a fragment page in a modal.
+ * Opens a fragment page in a modal, full screen (links to /modal/ pages and the Modal block; the
+ * Video block's pop-up uses createModal and keeps the centred dialog).
  * @param {string} fragmentUrl
  * @param {{ opener?: Element, id?: string }} [options] opener: focus returns to it on close;
  *   id: the dialog's data-layer id (else one from the path)
@@ -153,7 +156,10 @@ export async function openModal(fragmentUrl, { opener, id } = {}) {
   try {
     const fragment = await loadFragment(path);
     if (!fragment) return;
-    const { showModal } = await createModal(fragment.childNodes, { id: id || `modal-${toClassName(path)}` });
+    const { showModal } = await createModal(fragment.childNodes, {
+      id: id || `modal-${toClassName(path)}`,
+      fullScreen: true,
+    });
     showModal(opener);
   } finally {
     opening.delete(path);

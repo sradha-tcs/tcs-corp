@@ -1,0 +1,467 @@
+/*
+ * Audio Clip (TCS DS Figma "Audio Clip" 13561:42527): the title and description, the black
+ * player and the tabs, 40px apart, with the design's sizes and spacing at each breakpoint (Figma
+ * frames 1440, 768 and 402). Text in the site font (the design's Lato and Roboto parts too) and
+ * the global text colours; the player's black (#000) and the tab underlines aren't global colours.
+ * Mobile (up to 640px): the player in three rows (time and actions, waveform, Play and controls);
+ * tablet (641px) and desktop (1024px): one row. Play / Pause has no hover state (the design's).
+ */
+.audio-clip {
+  --audio-clip-black: #000;
+  --audio-clip-tab-border: #626262;
+  --audio-clip-tab-selected-border: #1853a0;
+
+  /* mobile (Figma 402) */
+  --audio-clip-play-size: 3rem; /* 48px */
+  --audio-clip-play-icon: 1.0141rem; /* 16.2px */
+  --audio-clip-skip-size: 0.8972rem; /* Back / Forward 14.4px */
+  --audio-clip-mute-size: 1rem; /* 16px */
+  --audio-clip-action-size: 1.205rem; /* Download / Share 19.3px */
+  --audio-clip-skip-text: 0.27rem; /* the "20" under the arrows */
+  --audio-clip-wave-padding: 0.3013rem; /* 4.8px */
+  --audio-clip-wave-height: 3.25rem; /* the highest bar, 52px */
+  --audio-clip-time-size: 0.482rem; /* 7.7px */
+  --audio-clip-time-line-height: 0.75rem; /* 12px */
+  --audio-clip-time-spacing: 0.0181rem; /* 0.29px */
+  --audio-clip-time-width: 5.625rem; /* 90px */
+  --audio-clip-gap: 1.125rem; /* 18px */
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1000);
+}
+
+/*
+ * in a full-width section (no section gutter, styles/styles.css): the page gutter, as the text
+ * around it; :where() keeps the Additional tab's Padding classes in front
+ */
+:where(main > .section:not(.fixed-width) > div) > .audio-clip {
+  padding-inline: var(--page-gutter);
+}
+
+/* title and description (Figma: 40px / 56px medium, -1px, at every width; 12px apart) */
+.audio-clip .audio-clip-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.audio-clip .audio-clip-title {
+  margin: 0;
+  color: var(--color-text-default);
+  font-size: 2.5rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 3.5rem;
+  letter-spacing: -0.0625rem;
+}
+
+/* mobile: 14px / 20px bold, 0.6px (the design's mobile description) */
+.audio-clip .audio-clip-description {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25rem;
+  letter-spacing: 0.0375rem;
+}
+
+.audio-clip .audio-clip-description > * {
+  margin: 0;
+}
+
+.audio-clip .audio-clip-description > * + * {
+  margin-top: var(--space-300);
+}
+
+/* the player */
+.audio-clip .audio-clip-player {
+  --color-focus: var(--brand-300); /* the focus ring on black, as in the dark backgrounds */
+
+  box-sizing: border-box;
+  display: grid;
+  grid-template: "time actions" auto "wave wave" auto "play controls" auto / 1fr auto;
+  align-items: center;
+  gap: var(--audio-clip-gap) var(--space-400);
+  padding: var(--space-400) var(--audio-clip-gap);
+  border-radius: 0.6025rem; /* 9.6px */
+  background-color: var(--audio-clip-black);
+  color: var(--white-1000);
+}
+
+.audio-clip .audio-clip-player audio {
+  display: none;
+}
+
+.audio-clip .audio-clip-divider {
+  display: none;
+  flex-shrink: 0;
+  width: var(--border-width-100);
+  align-self: center;
+  background-color: var(--white-1000);
+}
+
+/* Play / Pause: the brand circle (shared Primary icon button), no hover state */
+.audio-clip .audio-clip-player .audio-clip-play.button.icon-button {
+  grid-area: play;
+  justify-self: start;
+  width: var(--audio-clip-play-size);
+  height: var(--audio-clip-play-size);
+  padding: 0;
+  transition: none;
+}
+
+.audio-clip .audio-clip-player .audio-clip-play.button.icon-button:is(:hover, :focus-visible, :active) {
+  background-color: var(--color-bg-brand);
+  color: var(--color-icon-on-brand);
+}
+
+.audio-clip .audio-clip-player .audio-clip-play.button.icon-button::after {
+  width: var(--audio-clip-play-icon);
+  height: var(--audio-clip-play-icon);
+  mask-position: center;
+  mask-size: contain;
+}
+
+/* mobile: Back and Forward 12px apart, Mute 24px after them */
+.audio-clip .audio-clip-controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  gap: var(--space-300);
+}
+
+/* the player's icon controls: white icons without a container (shared Tertiary icon buttons) */
+.audio-clip .audio-clip-player .audio-clip-control.button.icon-button {
+  position: relative;
+  overflow: visible;
+  width: var(--audio-clip-skip-size);
+  height: var(--audio-clip-skip-size);
+  padding: 0;
+  color: var(--white-1000);
+}
+
+.audio-clip .audio-clip-player .audio-clip-control.button.icon-button:is(:hover, :focus-visible) {
+  color: var(--brand-300);
+}
+
+.audio-clip .audio-clip-player .audio-clip-control.button.icon-button::after {
+  width: 100%;
+  height: 100%;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.audio-clip .audio-clip-player .audio-clip-mute.button.icon-button {
+  width: var(--audio-clip-mute-size);
+  height: var(--audio-clip-mute-size);
+  margin-inline-start: var(--space-300);
+}
+
+.audio-clip .audio-clip-player.is-muted .audio-clip-mute.button.icon-button::after {
+  opacity: 0.4;
+}
+
+/* the Skip seconds under the arrow (decorative: the button's label says it) */
+.audio-clip .audio-clip-player .audio-clip-control.button.icon-button > .audio-clip-skip-seconds {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  font-size: var(--audio-clip-skip-text);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+.audio-clip .audio-clip-player .audio-clip-back.button.icon-button > .audio-clip-skip-seconds {
+  left: 0;
+}
+
+.audio-clip .audio-clip-player .audio-clip-forward.button.icon-button > .audio-clip-skip-seconds {
+  right: 0;
+}
+
+/*
+ * the waveform: the bars at 40% white and, over them, the same bars in white cut at the played
+ * share (--audio-clip-progress, set by audio-clip.js), so the white fill follows the time; the
+ * range input over both seeks
+ */
+.audio-clip .audio-clip-wave {
+  grid-area: wave;
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  margin-bottom: 0.0198rem; /* mobile: 18.3px to the Play row (18px above the waveform) */
+  padding: var(--audio-clip-wave-padding);
+  border-radius: var(--space-100);
+}
+
+.audio-clip .audio-clip-wave:has(.audio-clip-seek:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.audio-clip .audio-clip-bars {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--audio-clip-wave-height);
+}
+
+.audio-clip .audio-clip-bars.audio-clip-bars-played {
+  position: absolute;
+  inset: var(--audio-clip-wave-padding);
+  height: auto;
+  clip-path: inset(0 calc(100% - var(--audio-clip-progress, 0%)) 0 0);
+}
+
+.audio-clip .audio-clip-bar {
+  flex-shrink: 0;
+  width: var(--border-width-100);
+  height: calc(var(--bar-height) * 100%);
+  border-radius: var(--radius-full);
+  background-color: var(--white-400);
+}
+
+.audio-clip .audio-clip-bars-played .audio-clip-bar {
+  background-color: var(--white-1000);
+}
+
+.audio-clip .audio-clip-seek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.audio-clip .audio-clip-seek:disabled {
+  cursor: default;
+}
+
+/* the time: the design's size at each width, centred in its frame */
+.audio-clip .audio-clip-time {
+  grid-area: time;
+  justify-self: start;
+  min-width: var(--audio-clip-time-width);
+  margin: 0;
+  font-size: var(--audio-clip-time-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--audio-clip-time-line-height);
+  letter-spacing: var(--audio-clip-time-spacing);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* mobile: Download and Share 5px apart */
+.audio-clip .audio-clip-actions {
+  grid-area: actions;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
+}
+
+.audio-clip .audio-clip-player .audio-clip-download.button.icon-button {
+  width: var(--audio-clip-action-size);
+  height: var(--audio-clip-action-size);
+}
+
+/* Share: a static icon until the design team confirms its action (no pointer, no hover) */
+.audio-clip .audio-clip-share {
+  display: block;
+  flex-shrink: 0;
+  width: var(--audio-clip-action-size);
+  height: var(--audio-clip-action-size);
+  background-color: var(--white-1000);
+  mask: var(--icon-url) center / contain no-repeat;
+}
+
+.audio-clip .audio-clip-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--body-size);
+  line-height: var(--body-line-height);
+}
+
+.audio-clip .audio-clip-status:empty {
+  display: none;
+}
+
+.audio-clip .audio-clip-player.is-unavailable :is(.audio-clip-wave, .audio-clip-time) {
+  opacity: 0.48;
+}
+
+/* Universal Editor: an Audio Clip without its audio file */
+.audio-clip .audio-clip-missing {
+  margin: 0;
+  padding: var(--space-600);
+  border: var(--border-width-100) dashed var(--color-border-neutral-secondary);
+  color: var(--color-text-secondary);
+  font-size: var(--body-size);
+  line-height: var(--body-line-height);
+}
+
+/* tabs (e.g. Transcript, Summary): 16px / 19px, 24px apart, a 1px underline */
+.audio-clip .audio-clip-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-600);
+  padding-inline: var(--space-300);
+}
+
+.audio-clip .audio-clip-tab {
+  margin: 0;
+
+  /* 27px high, as the design's: the underline sits in the 4px bottom padding */
+  padding: var(--space-100) var(--space-300) calc(var(--space-100) - var(--border-width-100));
+  border: 0;
+  border-bottom: var(--border-width-100) solid var(--audio-clip-tab-border);
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font-family: var(--body-font-family);
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.1875rem;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+
+.audio-clip .audio-clip-tab:hover {
+  color: var(--color-text-default);
+}
+
+.audio-clip .audio-clip-tab[aria-selected="true"] {
+  border-bottom-color: var(--audio-clip-tab-selected-border);
+  color: var(--color-text-default);
+}
+
+/* the tab content: 16px / 24px, 0.6px, paragraphs 24px apart */
+.audio-clip .audio-clip-panel {
+  margin-top: var(--space-1000);
+  padding-inline: var(--space-300);
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5rem;
+  letter-spacing: 0.0375rem;
+}
+
+.audio-clip .audio-clip-panel > * {
+  margin: 0;
+}
+
+.audio-clip .audio-clip-panel > * + * {
+  margin-top: var(--space-600);
+}
+
+.audio-clip .audio-clip-tabs .editor-item {
+  margin-top: var(--space-400);
+}
+
+/*
+ * tablet (Figma 768: one row, 93px high, 18.3px apart) and desktop: one row at every width. The
+ * gaps follow the player's width (cqi: the block is the size container, the player its full
+ * width), the design's at the design's width (18.3px at 640px, 40px at 1240px) and smaller below
+ * it, and the waveform shrinks, so Download and Share stay on the row (e.g. at 1280px screens)
+ */
+@media (width > 640px) {
+  .audio-clip {
+    --audio-clip-play-size: 3.2236rem; /* 51.6px */
+    --audio-clip-play-icon: 1.0897rem; /* 17.4px */
+    --audio-clip-skip-size: 0.964rem; /* 15.4px */
+    --audio-clip-mute-size: 0.964rem;
+    --audio-clip-skip-text: 0.2875rem;
+    --audio-clip-wave-height: 3.24rem; /* 51.8px */
+    --audio-clip-time-width: 4.2178rem; /* 67.5px */
+    --audio-clip-gap: clamp(0.5rem, 2.86cqi, 1.1448rem); /* 18.3px at 640px */
+
+    container-type: inline-size;
+  }
+
+  .audio-clip .audio-clip-description {
+    font-size: var(--body-large-size);
+    font-weight: var(--body-large-weight);
+    line-height: var(--body-large-line-height);
+    letter-spacing: var(--body-large-spacing);
+  }
+
+  .audio-clip .audio-clip-player {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: var(--audio-clip-gap);
+    min-height: 5.8145rem; /* 93px */
+    padding: 0.6025rem;
+  }
+
+  .audio-clip .audio-clip-controls,
+  .audio-clip .audio-clip-actions {
+    gap: var(--audio-clip-gap);
+  }
+
+  .audio-clip .audio-clip-player .audio-clip-mute.button.icon-button {
+    margin-inline-start: 0;
+  }
+
+  .audio-clip .audio-clip-divider {
+    display: block;
+    width: 0.0603rem; /* 0.96px */
+    height: 2.5759rem; /* 41.2px */
+  }
+
+  .audio-clip .audio-clip-player > :not(.audio-clip-wave) {
+    flex-shrink: 0;
+  }
+
+  .audio-clip .audio-clip-wave {
+    flex: 0 1 11.9rem; /* 190.4px; shrinks first */
+    min-width: 5rem;
+    margin-bottom: 0;
+  }
+
+  /* the status line (Audio unavailable) takes a row of its own */
+  .audio-clip .audio-clip-player:has(.audio-clip-status:not(:empty)) {
+    flex-wrap: wrap;
+  }
+
+  .audio-clip .audio-clip-status {
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
+
+/* desktop (Figma 1440: one row, 193px high, 40px apart) */
+@media (width >= 1024px) {
+  .audio-clip {
+    --audio-clip-play-size: 6.6875rem; /* 107px */
+    --audio-clip-play-icon: 2.2606rem; /* 36.2px */
+    --audio-clip-skip-size: 2rem; /* 32px */
+    --audio-clip-mute-size: 2rem;
+    --audio-clip-action-size: 2.5rem; /* 40px */
+    --audio-clip-skip-text: 0.6rem;
+    --audio-clip-wave-padding: 0.625rem; /* 10px */
+    --audio-clip-wave-height: 6.75rem; /* the highest bar, 108px */
+    --audio-clip-time-size: 1rem; /* 16px */
+    --audio-clip-time-line-height: 1.5rem; /* 24px */
+    --audio-clip-time-spacing: 0.0375rem; /* 0.6px */
+    --audio-clip-time-width: 8.75rem; /* 140px */
+    --audio-clip-gap: clamp(1.1448rem, 4.3cqi - 0.83rem, 2.5rem); /* 40px at 1240px */
+  }
+
+  .audio-clip .audio-clip-player {
+    min-height: 12.0625rem; /* 193px */
+    padding: var(--space-500);
+    border-radius: var(--space-500);
+  }
+
+  .audio-clip .audio-clip-divider {
+    width: var(--border-width-200);
+    height: 5.3438rem; /* 85.5px */
+  }
+
+  .audio-clip .audio-clip-wave {
+    flex-basis: 24.6875rem; /* 395px */
+  }
+}

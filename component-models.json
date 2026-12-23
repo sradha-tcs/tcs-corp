@@ -979,7 +979,7 @@
     "id": "accordion-item",
     "fields": [
       {
-        "component": "text",
+        "component": "richtext",
         "valueType": "string",
         "name": "summary",
         "value": "",
@@ -2361,6 +2361,857 @@
         "name": "anchorName",
         "label": "Anchor Name",
         "description": "The Anchor name of the target section (Section properties), e.g. overview. Heading ids work too."
+      }
+    ]
+  },
+  {
+    "id": "audio-clip",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "audioPreset",
+        "label": "Select audio",
+        "value": "",
+        "description": "Optional. One of the site's own audio files, used instead of the Audio file (e.g. while the file isn't in AEM Assets).",
+        "options": [
+          {
+            "name": "None (use the Audio file)",
+            "value": ""
+          },
+          {
+            "name": "Audio 1",
+            "value": "audio-1"
+          }
+        ]
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "audio",
+        "label": "Audio file",
+        "description": "The audio file from AEM Assets (.mp3, .m4a, .ogg or .wav). It plays and downloads once the file is published. Not used when an audio is chosen in Select audio."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "audioName",
+        "label": "Audio label",
+        "description": "Optional. The name screen readers announce for the player, e.g. \"TCS Q4 FY2015 Business Update audio\". Empty: the Title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "titleType",
+        "label": "Heading level",
+        "value": "h2",
+        "options": [
+          {
+            "name": "H1",
+            "value": "h1"
+          },
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          }
+        ],
+        "description": "The heading level of the Title (one H1 per page)."
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "description",
+        "label": "Description"
+      },
+      {
+        "component": "tab",
+        "name": "displayTab",
+        "label": "Display"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "skip",
+        "label": "Skip seconds",
+        "value": "20",
+        "options": [
+          {
+            "name": "10 seconds",
+            "value": "10"
+          },
+          {
+            "name": "15 seconds",
+            "value": "15"
+          },
+          {
+            "name": "20 seconds",
+            "value": "20"
+          },
+          {
+            "name": "30 seconds",
+            "value": "30"
+          }
+        ],
+        "description": "How far the back and forward buttons jump."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "download",
+        "label": "Show download",
+        "value": true,
+        "description": "A button that downloads the audio file."
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "share",
+        "label": "Show share",
+        "value": true,
+        "description": "The share icon. It has no action yet (waiting for the design team)."
+      },
+      {
+        "component": "tab",
+        "name": "additionalTab",
+        "label": "Additional"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "classes_anchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
+          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+        }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_hideblock",
+        "label": "Hide block",
+        "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animation",
+        "label": "Animation Type",
+        "value": "",
+        "description": "How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Fade in",
+            "value": "motion-fade-in"
+          },
+          {
+            "name": "Fade up",
+            "value": "motion-fade-up"
+          },
+          {
+            "name": "Fade down",
+            "value": "motion-fade-down"
+          },
+          {
+            "name": "Fade left",
+            "value": "motion-fade-left"
+          },
+          {
+            "name": "Fade right",
+            "value": "motion-fade-right"
+          },
+          {
+            "name": "Slide up",
+            "value": "motion-slide-up"
+          },
+          {
+            "name": "Slide down",
+            "value": "motion-slide-down"
+          },
+          {
+            "name": "Slide left",
+            "value": "motion-slide-left"
+          },
+          {
+            "name": "Slide right",
+            "value": "motion-slide-right"
+          },
+          {
+            "name": "Scale in",
+            "value": "motion-scale-in"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationspeed",
+        "label": "Motion Speed",
+        "value": "",
+        "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+        "options": [
+          {
+            "name": "Medium",
+            "value": ""
+          },
+          {
+            "name": "Fast",
+            "value": "motion-fast"
+          },
+          {
+            "name": "Slow",
+            "value": "motion-slow"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationtrigger",
+        "label": "Animation Trigger",
+        "value": "",
+        "description": "When the block's animations run. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+        "options": [
+          {
+            "name": "On Scroll / Viewport Entry",
+            "value": ""
+          },
+          {
+            "name": "On Page Load",
+            "value": "motion-on-load"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingleft",
+        "label": "Padding left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pl-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pl-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pl-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pl-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pl-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pl-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pl-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pl-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pl-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pl-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pl-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pl-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pl-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pl-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingright",
+        "label": "Padding right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingtop",
+        "label": "Padding top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingbottom",
+        "label": "Padding bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pb-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginleft",
+        "label": "Margin left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "ml-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "ml-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "ml-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "ml-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "ml-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "ml-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "ml-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "ml-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "ml-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "ml-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "ml-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "ml-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "ml-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "ml-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginright",
+        "label": "Margin right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_margintop",
+        "label": "Margin top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginbottom",
+        "label": "Margin bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mb-3000"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "audio-clip-tab",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "tabContentTab",
+        "label": "Content"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tabLabel",
+        "label": "Tab label",
+        "description": "e.g. Transcript or Summary."
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "tabContent",
+        "label": "Content",
+        "description": "The text shown in the tab, e.g. the transcript of the audio."
       }
     ]
   },
@@ -8260,6 +9111,32 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "classes_pillhover",
+        "label": "Pill hover",
+        "description": "How the quick action pills react on hover and keyboard focus. Glow: the Glow animation turns round the pill (on tap on tablet and mobile). Grey: the pill turns grey (#B2B2B2) with black text, without the glow.",
+        "value": "",
+        "options": [
+          {
+            "name": "Glow",
+            "value": ""
+          },
+          {
+            "name": "Grey",
+            "value": "pill-hover-grey"
+          }
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "classes"
+            },
+            "primary"
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "classes_searchstate",
         "label": "Search bar state",
         "description": "Default state: the field with the mic and the search button (an arrow, or the Search bar button icon); it glows on hover on desktop and on click on tablet and mobile (Glow). Focused state with glow animation: only the field, without icons; it glows while it has the focus (on click or tap) on every screen, Enter searches. Both show \"Type your question...\" while the visitor is in the field.",
@@ -11502,6 +12379,24 @@
     "id": "footer",
     "fields": [
       {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes",
+        "label": "Variation",
+        "description": "Default Footer: the Canvas above the copyright and links (no social links). Footer flyout: the Canvas, then a row with the two logos, a line, and the bar with the country or region selector (the site's locales), the copyright and links, and the social links (the Social Links sheet).",
+        "value": "",
+        "options": [
+          {
+            "name": "Default Footer",
+            "value": ""
+          },
+          {
+            "name": "Footer flyout",
+            "value": "flyout"
+          }
+        ]
+      },
+      {
         "component": "aem-content",
         "valueType": "string",
         "name": "conversationCanvas",
@@ -11552,6 +12447,98 @@
           }
         ],
         "description": "Links authored before Footer Link items. Add links with Add (Footer Link) instead."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "logo",
+        "label": "Logo",
+        "description": "Footer flyout: the logo at the left (e.g. the TCS logo)",
+        "multi": false,
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "logoAlt",
+        "label": "Logo alt text",
+        "description": "e.g. Tata Consultancy Services",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "logoLink",
+        "label": "Logo link",
+        "description": "Optional: the page the logo opens (e.g. the locale's Home page)",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "secondaryLogo",
+        "label": "Secondary logo",
+        "description": "Footer flyout: the logo at the right (e.g. the TATA logo)",
+        "multi": false,
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "secondaryLogoAlt",
+        "label": "Secondary logo alt text",
+        "description": "e.g. Tata Group",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "secondaryLogoLink",
+        "label": "Secondary logo link",
+        "description": "Optional: the page or site the secondary logo opens",
+        "condition": {
+          "===": [
+            {
+              "var": "classes"
+            },
+            "flyout"
+          ]
+        }
       }
     ]
   },
@@ -15348,6 +16335,10 @@
               {
                 "name": "Black 40%",
                 "value": "secondary-bg-black-40"
+              },
+              {
+                "name": "Dark navy",
+                "value": "secondary-bg-dark-navy"
               }
             ],
             "description": "Background Color of Secondary CTA"
@@ -15357,23 +16348,19 @@
             "valueType": "string",
             "name": "ctaBorder",
             "label": "Secondary CTA Border color (Secondary only)",
-            "value": "secondary-border-default",
+            "value": "secondary-border-white",
             "options": [
               {
-                "name": "Default (as the BG Color)",
-                "value": "secondary-border-default"
+                "name": "White",
+                "value": "secondary-border-white"
               },
               {
                 "name": "Black",
                 "value": "secondary-border-black"
               },
               {
-                "name": "White",
-                "value": "secondary-border-white"
-              },
-              {
-                "name": "No border",
-                "value": "secondary-border-none"
+                "name": "Slate",
+                "value": "secondary-border-slate-100"
               }
             ],
             "description": "Border Color of Secondary CTA"
@@ -26110,6 +27097,70 @@
         "value": ""
       },
       {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "cta",
+        "label": "CTA Link",
+        "description": "Optional: a call to action button at the bottom of the card."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctaText",
+        "label": "CTA Label",
+        "description": "The button's text, e.g. Learn more about us."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaStyle",
+        "label": "CTA Style",
+        "value": "secondary",
+        "options": [
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          },
+          {
+            "name": "Outline",
+            "value": "outline"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaTarget",
+        "label": "CTA Open in a new tab",
+        "value": "",
+        "options": [
+          {
+            "name": "No",
+            "value": ""
+          },
+          {
+            "name": "Yes",
+            "value": "new-window"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "headerInCard",
+        "label": "Title and eyebrow inside the card",
+        "description": "On: the eyebrow and title sit in the card above the quote; off: above the card and image.",
+        "value": false
+      },
+      {
         "component": "reference",
         "valueType": "string",
         "name": "image",
@@ -26951,6 +28002,862 @@
             "value": "mb-3000"
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "report-list",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_reportsource",
+        "label": "Report Source",
+        "value": "",
+        "description": "Individual PDFs: add a Report Item per report. DAM folder per tab: add a Folder Tab per financial year with the DAM folder of its PDFs; the tab lists every PDF below the folder (subfolders too). Opening the page in the editor brings its reports up to date with the folders; publish the page to show changes on the site.",
+        "options": [
+          {
+            "name": "Individual PDFs",
+            "value": ""
+          },
+          {
+            "name": "DAM folder per tab",
+            "value": "report-source-folder"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Heading",
+        "description": "The heading above the year tabs, e.g. Compliance Reports."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "headingType",
+        "label": "Heading Type",
+        "value": "h2",
+        "options": [
+          {
+            "name": "H2",
+            "value": "h2"
+          },
+          {
+            "name": "H3",
+            "value": "h3"
+          },
+          {
+            "name": "H4",
+            "value": "h4"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "financialYears",
+        "label": "Financial Years (comma separated)",
+        "description": "The year tabs in their order, e.g. 2025-26, 2024-25, 2023-24. Years of reports not listed follow, newest first; leave empty to show all years newest first. A year without reports gets no tab."
+      },
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "visibleYears",
+        "label": "Years shown as tabs",
+        "value": 4,
+        "description": "How many years are shown as tabs; the others are under More.",
+        "validation": {
+          "numberMin": 1,
+          "numberMax": 10,
+          "customErrorMsg": "Years shown as tabs must be between 1 and 10."
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "moreLabel",
+        "label": "More label",
+        "description": "The text of the button that opens the older years. Default: More (in the page language)."
+      },
+      {
+        "component": "tab",
+        "name": "additionalTab",
+        "label": "Additional"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "classes_anchor",
+        "label": "Anchor ID",
+        "description": "A unique ID of the block on the page, starting with anchor-, e.g. anchor-our-services; link to it with #anchor-our-services.",
+        "validation": {
+          "regExp": "^anchor-[a-z0-9][a-z0-9-]*$",
+          "customErrorMsg": "Start with anchor-, then lower-case letters, digits and hyphens."
+        }
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "classes_hideblock",
+        "label": "Hide block",
+        "description": "Hides the whole block on the page until it is turned off (shown faded in the editor).",
+        "value": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animation",
+        "label": "Animation Type",
+        "value": "",
+        "description": "How the block's content appears; repeated items (cards, list items, accordion items, columns) appear one after another. None: shown as is. Not played in the editor or when the visitor prefers reduced motion.",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Fade in",
+            "value": "motion-fade-in"
+          },
+          {
+            "name": "Fade up",
+            "value": "motion-fade-up"
+          },
+          {
+            "name": "Fade down",
+            "value": "motion-fade-down"
+          },
+          {
+            "name": "Fade left",
+            "value": "motion-fade-left"
+          },
+          {
+            "name": "Fade right",
+            "value": "motion-fade-right"
+          },
+          {
+            "name": "Slide up",
+            "value": "motion-slide-up"
+          },
+          {
+            "name": "Slide down",
+            "value": "motion-slide-down"
+          },
+          {
+            "name": "Slide left",
+            "value": "motion-slide-left"
+          },
+          {
+            "name": "Slide right",
+            "value": "motion-slide-right"
+          },
+          {
+            "name": "Scale in",
+            "value": "motion-scale-in"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationspeed",
+        "label": "Motion Speed",
+        "value": "",
+        "description": "How fast the animation runs: 0.3, 0.6 or 0.9 seconds.",
+        "options": [
+          {
+            "name": "Medium",
+            "value": ""
+          },
+          {
+            "name": "Fast",
+            "value": "motion-fast"
+          },
+          {
+            "name": "Slow",
+            "value": "motion-slow"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_animationtrigger",
+        "label": "Animation Trigger",
+        "value": "",
+        "description": "When the block's animations run. On Scroll: when the block comes into view (at once if it is in view when the page opens). On Page Load: as soon as the block is ready, wherever it is on the page.",
+        "options": [
+          {
+            "name": "On Scroll / Viewport Entry",
+            "value": ""
+          },
+          {
+            "name": "On Page Load",
+            "value": "motion-on-load"
+          }
+        ],
+        "condition": {
+          "and": [
+            {
+              "var": "classes_animation"
+            },
+            {
+              "!==": [
+                {
+                  "var": "classes_animation"
+                },
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingleft",
+        "label": "Padding left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pl-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pl-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pl-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pl-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pl-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pl-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pl-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pl-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pl-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pl-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pl-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pl-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pl-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pl-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingright",
+        "label": "Padding right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingtop",
+        "label": "Padding top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_paddingbottom",
+        "label": "Padding bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "pb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "pb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "pb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "pb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "pb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "pb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "pb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "pb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "pb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "pb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "pb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "pb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "pb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "pb-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginleft",
+        "label": "Margin left",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "ml-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "ml-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "ml-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "ml-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "ml-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "ml-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "ml-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "ml-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "ml-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "ml-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "ml-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "ml-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "ml-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "ml-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginright",
+        "label": "Margin right",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mr-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mr-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mr-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mr-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mr-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mr-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mr-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mr-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mr-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mr-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mr-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mr-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mr-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mr-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_margintop",
+        "label": "Margin top",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mt-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mt-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mt-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mt-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mt-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mt-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mt-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mt-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mt-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mt-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mt-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mt-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mt-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mt-3000"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_marginbottom",
+        "label": "Margin bottom",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "0 (none)",
+            "value": "mb-0"
+          },
+          {
+            "name": "0.25rem (space-100)",
+            "value": "mb-100"
+          },
+          {
+            "name": "0.5rem (space-200)",
+            "value": "mb-200"
+          },
+          {
+            "name": "0.75rem (space-300)",
+            "value": "mb-300"
+          },
+          {
+            "name": "1rem (space-400)",
+            "value": "mb-400"
+          },
+          {
+            "name": "1.25rem (space-500)",
+            "value": "mb-500"
+          },
+          {
+            "name": "1.5rem (space-600)",
+            "value": "mb-600"
+          },
+          {
+            "name": "2rem (space-800)",
+            "value": "mb-800"
+          },
+          {
+            "name": "2.5rem (space-1000)",
+            "value": "mb-1000"
+          },
+          {
+            "name": "3rem (space-1200)",
+            "value": "mb-1200"
+          },
+          {
+            "name": "4rem (space-1600)",
+            "value": "mb-1600"
+          },
+          {
+            "name": "5rem (space-2000)",
+            "value": "mb-2000"
+          },
+          {
+            "name": "6rem (space-2400)",
+            "value": "mb-2400"
+          },
+          {
+            "name": "7.5rem (space-3000)",
+            "value": "mb-3000"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "report-list-item",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "reportName",
+        "label": "Report Title",
+        "description": "The report name shown in the list, e.g. Share Capital Audit Report for the quarter ended June 30, 2025.",
+        "required": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "financialYear",
+        "label": "Financial Year",
+        "description": "Example: 2025-26. Reports with the same year are listed in one tab.",
+        "required": true
+      },
+      {
+        "component": "aem-content",
+        "name": "reportFile",
+        "label": "Report PDF",
+        "description": "The report to download: a PDF from the DAM or a URL.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "report-list-folder",
+    "fields": [
+      {
+        "component": "tab",
+        "name": "folderTab",
+        "label": "Folder Tab"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "folderYear",
+        "label": "Financial Year",
+        "description": "The tab of the folder's reports, e.g. 2025-26. Folder Tabs give the tab order.",
+        "required": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "folderPath",
+        "label": "DAM Folder",
+        "description": "The DAM folder of the year's PDFs, e.g. /content/dam/tcs-corp/investors/compliance/2025-26 (or the folder's address in AEM Assets): every PDF in it and its subfolders is listed, titled with its DAM Title (else its file name).",
+        "required": true,
+        "validation": {
+          "regExp": "/content/dam/.+",
+          "customErrorMsg": "Enter the DAM folder's path, e.g. /content/dam/tcs-corp/investors/compliance/2025-26 (an AEM Assets address of the folder works too)."
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "folderReports",
+        "label": "PDF list (saved by the editor)",
+        "description": "Filled automatically from the DAM Folder when the page is open in the editor, so the published page lists the folder's PDFs. Not shown in the dialog.",
+        "condition": {
+          "===": [
+            {
+              "var": "folderTab"
+            },
+            "never shown"
+          ]
+        }
       }
     ]
   },
@@ -29850,6 +31757,15 @@
                 "value": "row-header"
               }
             ]
+          },
+          {
+            "name": "Style",
+            "children": [
+              {
+                "name": "Financial (grid, centred figures, section rows)",
+                "value": "financial"
+              }
+            ]
           }
         ]
       },
@@ -32717,7 +34633,7 @@
         "valueType": "string",
         "name": "shortDescription",
         "label": "Short Description",
-        "description": "Shown after the links.",
+        "description": "Shown after the links (with Image position Middle, below the image). Styled as a Text Block: headings (H2 to H6) and paragraphs in the site's styles.",
         "value": ""
       },
       {
@@ -32951,9 +34867,13 @@
           {
             "name": "Bottom",
             "value": "bottom"
+          },
+          {
+            "name": "Middle",
+            "value": "middle"
           }
         ],
-        "description": "Image & Text: the image left or right of the text (from tablet; above it on mobile), or above or below the text on every screen."
+        "description": "Image & Text: the image left or right of the text (from tablet; above it on mobile), above or below the text on every screen, or Middle: between the Description and the Short Description on every screen."
       },
       {
         "component": "select",
@@ -33028,6 +34948,10 @@
           {
             "name": "Fixed height",
             "value": "ratio-fixed-height"
+          },
+          {
+            "name": "Landscape (1280 × 875)",
+            "value": "ratio-1280-875"
           }
         ],
         "condition": {
@@ -33059,7 +34983,7 @@
             }
           ]
         },
-        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio. Fixed height: on desktop the design's fixed image height, the width filling its column (the photo is cropped to fit); the Default ratio on tablet and mobile."
+        "description": "Default: the layout's own ratio (landscape beside the text, wide above or below it, the original image in Text split). Portrait, Square or the image's Original ratio. Landscape (1280 × 875): the design's wide image, 1280 / 875.1 at every width. Fixed height: on desktop the design's fixed image height, the width filling its column (the photo is cropped to fit); the Default ratio on tablet and mobile."
       },
       {
         "component": "select",
@@ -33854,24 +35778,6 @@
           }
         ],
         "description": "Only the background colour; set the space around the content with the Padding fields of the Additional tab."
-      },
-      {
-        "component": "select",
-        "valueType": "string",
-        "name": "classes_theme",
-        "label": "Theme",
-        "value": "",
-        "options": [
-          {
-            "name": "Light",
-            "value": ""
-          },
-          {
-            "name": "Dark",
-            "value": "theme-dark"
-          }
-        ],
-        "description": "The text colours only; the background is BG Color. Light (default): the colours of the background, dark text on light ones. Dark: light text, links and buttons, for a Teaser on a dark background such as a dark section image; no effect with BG Color Grey."
       },
       {
         "component": "select",
@@ -35183,13 +37089,29 @@
         "component": "text",
         "valueType": "string",
         "name": "eyebrow",
-        "label": "Eyebrow"
+        "label": "Eyebrow",
+        "condition": {
+          "!==": [
+            {
+              "var": "variant"
+            },
+            "expert-cards"
+          ]
+        }
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "title",
-        "label": "Title"
+        "label": "Title",
+        "condition": {
+          "!==": [
+            {
+              "var": "variant"
+            },
+            "expert-cards"
+          ]
+        }
       },
       {
         "component": "select",
@@ -35222,7 +37144,15 @@
             "name": "H6",
             "value": "h6"
           }
-        ]
+        ],
+        "condition": {
+          "!==": [
+            {
+              "var": "variant"
+            },
+            "expert-cards"
+          ]
+        }
       },
       {
         "component": "richtext",
@@ -35262,6 +37192,50 @@
         "value": ""
       },
       {
+        "component": "aem-content",
+        "name": "ctaLink",
+        "label": "Button link",
+        "description": "Expert Cards: the button's AEM page, asset or URL (as the Button block's Link).",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "expert-cards"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctaLinkText",
+        "label": "Button text",
+        "description": "The label of the button (the accessible name of an icon button).",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "expert-cards"
+          ]
+        }
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctaLinkTitle",
+        "label": "Button title",
+        "description": "Optional tooltip (most buttons need none).",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "expert-cards"
+          ]
+        }
+      },
+      {
         "component": "container",
         "name": "stats",
         "label": "Stats",
@@ -35283,12 +37257,173 @@
             "value": ""
           }
         ],
-        "description": "Stats authored before Stat items. Add stats to the testimonial with Add (Stat) instead."
+        "description": "Stats authored before Stat items. Add stats to the testimonial with Add (Stat) instead.",
+        "condition": {
+          "!==": [
+            {
+              "var": "variant"
+            },
+            "expert-cards"
+          ]
+        }
       },
       {
         "component": "tab",
         "name": "styleTab",
         "label": "Style"
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "variant",
+        "label": "Variant",
+        "value": "",
+        "description": "Expert Cards: only the Description, Author, Author Image, Image Alt Text and Designation are authored; the other fields keep their values and come back with Default.",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Expert Cards",
+            "value": "expert-cards"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaView",
+        "label": "Button view",
+        "value": "button",
+        "description": "Expert Cards: Button, an icon-only button (choose its Icon) or a text link.",
+        "condition": {
+          "===": [
+            {
+              "var": "variant"
+            },
+            "expert-cards"
+          ]
+        },
+        "options": [
+          {
+            "name": "Button",
+            "value": "button"
+          },
+          {
+            "name": "Icon",
+            "value": "icon"
+          },
+          {
+            "name": "Link",
+            "value": "link"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaVariant",
+        "label": "Button type",
+        "value": "primary",
+        "description": "The emphasis of the Button and Icon views.",
+        "condition": {
+          "and": [
+            {
+              "===": [
+                {
+                  "var": "variant"
+                },
+                "expert-cards"
+              ]
+            },
+            {
+              "or": [
+                {
+                  "!": {
+                    "var": "ctaView"
+                  }
+                },
+                {
+                  "===": [
+                    {
+                      "var": "ctaView"
+                    },
+                    "button"
+                  ]
+                },
+                {
+                  "===": [
+                    {
+                      "var": "ctaView"
+                    },
+                    "icon"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "options": [
+          {
+            "name": "Primary",
+            "value": "primary"
+          },
+          {
+            "name": "Secondary",
+            "value": "secondary"
+          },
+          {
+            "name": "Tertiary",
+            "value": "tertiary"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "ctaIcon",
+        "label": "Button icon",
+        "value": "arrow-right",
+        "description": "The icon of the Icon view; the Button text becomes its accessible name.",
+        "condition": {
+          "and": [
+            {
+              "===": [
+                {
+                  "var": "variant"
+                },
+                "expert-cards"
+              ]
+            },
+            {
+              "===": [
+                {
+                  "var": "ctaView"
+                },
+                "icon"
+              ]
+            }
+          ]
+        },
+        "options": [
+          {
+            "name": "Arrow right",
+            "value": "arrow-right"
+          },
+          {
+            "name": "Chevron right",
+            "value": "chevron-right"
+          },
+          {
+            "name": "Chevron down",
+            "value": "chevron-down"
+          },
+          {
+            "name": "Search",
+            "value": "search"
+          }
+        ]
       },
       {
         "component": "select",
@@ -35316,7 +37451,15 @@
         "valueType": "boolean",
         "name": "hideEyebrow",
         "label": "Hide Eyebrow",
-        "value": false
+        "value": false,
+        "condition": {
+          "!==": [
+            {
+              "var": "variant"
+            },
+            "expert-cards"
+          ]
+        }
       },
       {
         "component": "boolean",
@@ -35324,7 +37467,15 @@
         "name": "titleHidden",
         "label": "Hide Title",
         "description": "The title stays available to screen readers.",
-        "value": false
+        "value": false,
+        "condition": {
+          "!==": [
+            {
+              "var": "variant"
+            },
+            "expert-cards"
+          ]
+        }
       },
       {
         "component": "boolean",
@@ -36203,6 +38354,10 @@
           {
             "name": "Gray",
             "value": "second-text-gray"
+          },
+          {
+            "name": "Blue",
+            "value": "second-text-blue"
           }
         ]
       },
