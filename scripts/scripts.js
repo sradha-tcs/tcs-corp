@@ -613,6 +613,10 @@ async function loadMainSections(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
+  // the server-rendered content of the edge function (tcs-corp-be, EMA SSR) is for crawlers and
+  // visitors without JavaScript: removed before anything is decorated, so the blocks render as
+  // they always do (the JSON-LD it adds stays: decorators/structured-data-decorator.js reuses it)
+  doc.querySelectorAll('[data-ssr]').forEach((el) => el.remove());
   // the page's language at once (screen readers, hyphenation); the other head tags come with the
   // SEO decorator in the lazy phase
   document.documentElement.lang = getPageLanguage();
