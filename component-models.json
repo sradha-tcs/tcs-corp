@@ -3,6 +3,11 @@
     "id": "page-metadata",
     "fields": [
       {
+        "component": "tab",
+        "name": "pageTab",
+        "label": "Page"
+      },
+      {
         "component": "text",
         "valueType": "string",
         "name": "jcr:title",
@@ -27,7 +32,7 @@
         "valueType": "string",
         "name": "page-type",
         "label": "Page Type",
-        "description": "The Site Global Template of the page (layout and template code). The metadata sheet's sheet-page-type column overrides it.",
+        "description": "The Site Global Template of the page (layout and template code). The metadata sheet's sheet-page-type column overrides it until the sheet is retired (EMA metadata migration).",
         "value": "",
         "options": [
           {
@@ -49,6 +54,10 @@
           {
             "name": "Press Release",
             "value": "press-release"
+          },
+          {
+            "name": "Listing",
+            "value": "listing"
           }
         ]
       },
@@ -96,6 +105,457 @@
         "label": "Hide Conversation Canvas",
         "description": "Hides every Conversation Canvas on this page: the header's, the footer's and the page's own (faded in the editor, as with Hide block). This page only, not its child pages (metadata sheet column hide-canvas).",
         "value": false
+      },
+      {
+        "component": "tab",
+        "name": "seoTab",
+        "label": "SEO"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "meta-title",
+        "label": "Meta title",
+        "description": "The title in search results and the browser tab; overrides Title everywhere (head, Page Header, data layer, cards). Empty: Title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "meta-description",
+        "label": "Meta description",
+        "description": "The description in search results; overrides Description everywhere. Empty: Description."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "meta-keywords",
+        "label": "Meta keywords",
+        "description": "Comma separated; combined with Keywords as Keyword action says."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "keyword-action",
+        "label": "Keyword action",
+        "description": "How Keywords and Meta keywords combine: Default (Keywords win), Override (Meta keywords win), Merge (both, Keywords first).",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Override",
+            "value": "override"
+          },
+          {
+            "name": "Merge",
+            "value": "merge"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "robots",
+        "label": "Robots",
+        "description": "The robots directives, e.g. noindex, nofollow. Empty: indexed."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "canonical-url",
+        "label": "Canonical URL",
+        "description": "Only when the page is a copy of another page: that page's URL. Empty: the page itself."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "og-title",
+        "label": "Open Graph title",
+        "description": "The title when shared on social media. Empty: Meta title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "og-description",
+        "label": "Open Graph description",
+        "description": "The description when shared. Empty: Meta description."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "og-image",
+        "label": "Open Graph image",
+        "description": "The image when shared. Empty: the default share image.",
+        "multi": false
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "og-type",
+        "label": "Open Graph type",
+        "description": "The kind of page for social media.",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Website",
+            "value": "website"
+          },
+          {
+            "name": "Article",
+            "value": "article"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "twitter-card",
+        "label": "X (Twitter) card",
+        "description": "How the page is shown on X.",
+        "value": "",
+        "options": [
+          {
+            "name": "Default",
+            "value": ""
+          },
+          {
+            "name": "Summary",
+            "value": "summary"
+          },
+          {
+            "name": "Summary with large image",
+            "value": "summary_large_image"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "twitter-title",
+        "label": "X (Twitter) title",
+        "description": "Empty: Open Graph title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "twitter-description",
+        "label": "X (Twitter) description",
+        "description": "Empty: Open Graph description."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "twitter-image",
+        "label": "X (Twitter) image",
+        "description": "Empty: Open Graph image.",
+        "multi": false
+      },
+      {
+        "component": "tab",
+        "name": "contentTab",
+        "label": "Content"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "author-id",
+        "label": "Author ID",
+        "description": "The author's ID in the Authors sheet (data/authors); the Page Header shows the author from it."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "author",
+        "label": "Author name",
+        "description": "Only for pages without an Author ID."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "publish-date",
+        "label": "Publish date",
+        "description": "As YYYY-MM-DD (e.g. 2026-11-20), as in the metadata sheet."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "modified-date",
+        "label": "Modified date",
+        "description": "As YYYY-MM-DD (e.g. 2026-11-20), as in the metadata sheet."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "reading-time",
+        "label": "Reading time",
+        "description": "In minutes, e.g. 5."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "content-type",
+        "label": "Content type",
+        "description": "The kind of content, e.g. Press Release, Article, Whitepaper (Page Header label, card label, Filter List)."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "region",
+        "label": "Region",
+        "description": "e.g. Global, Europe (Media Contacts, filters)."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "country",
+        "label": "Country",
+        "description": "e.g. us. Empty: the locale's country."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "language",
+        "label": "Language",
+        "description": "A language code, e.g. en, en-US. Empty: the locale's language."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "persona",
+        "label": "Persona",
+        "description": "The audience, e.g. Media, investors and analysts."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "campaign-id",
+        "label": "Campaign ID",
+        "description": "For analytics (no personal data)."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "category",
+        "label": "Category",
+        "description": "The card eyebrow when Eyebrow is empty."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "audio-file-path",
+        "label": "Listen link",
+        "description": "The audio version of the page (the Page Header's listen action)."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "listen-link",
+        "label": "Listen link (fallback)",
+        "description": "Used when Listen link is empty."
+      },
+      {
+        "component": "tab",
+        "name": "cardsTab",
+        "label": "Cards"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "card-title",
+        "label": "Card title",
+        "description": "The title on List, Filter List and Canvas cards. Empty: Meta title / Title."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "card-description",
+        "label": "Card description",
+        "description": "Empty: Meta description / Description."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "card-image",
+        "label": "Card image",
+        "description": "Empty: Thumbnail image, then Featured image.",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "card-image-alt",
+        "label": "Card image alternative text",
+        "description": "Empty: Image alternative text."
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "thumbnail-image",
+        "label": "Thumbnail image",
+        "description": "The page's card and listing image.",
+        "multi": false
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "featured-image",
+        "label": "Featured image",
+        "description": "The Page Header image (Landing layout) and featured cards.",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "image-alt",
+        "label": "Image alternative text",
+        "description": "Of the thumbnail and featured images."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "description": "The small label above the card title. Empty: Category."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "card-style",
+        "label": "Card style",
+        "description": "The page's card style where a List or Card uses the page's.",
+        "value": "",
+        "options": [
+          {
+            "name": "Automatic",
+            "value": ""
+          },
+          {
+            "name": "Image",
+            "value": "image"
+          },
+          {
+            "name": "Half image",
+            "value": "half-image"
+          },
+          {
+            "name": "Panel",
+            "value": "panel"
+          },
+          {
+            "name": "Report",
+            "value": "report"
+          },
+          {
+            "name": "Statistic",
+            "value": "stat"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "card-theme",
+        "label": "Card colour",
+        "description": "The page's card colour where a List or Card uses the page's.",
+        "value": "",
+        "options": [
+          {
+            "name": "Automatic",
+            "value": ""
+          },
+          {
+            "name": "Dark",
+            "value": "dark"
+          },
+          {
+            "name": "Navy",
+            "value": "navy"
+          },
+          {
+            "name": "Brand",
+            "value": "brand"
+          },
+          {
+            "name": "Blue",
+            "value": "blue"
+          },
+          {
+            "name": "Brand light",
+            "value": "brand-light"
+          },
+          {
+            "name": "Grey",
+            "value": "grey"
+          },
+          {
+            "name": "Mid grey",
+            "value": "mid-grey"
+          },
+          {
+            "name": "Gradient",
+            "value": "gradient"
+          },
+          {
+            "name": "Image",
+            "value": "image"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "featured",
+        "label": "Featured",
+        "description": "A featured page for the Filter List spotlight cards.",
+        "value": "",
+        "options": [
+          {
+            "name": "No",
+            "value": ""
+          },
+          {
+            "name": "Yes",
+            "value": "yes"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priority",
+        "label": "Priority",
+        "description": "A number; featured cards: 3 or less."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "featured-priority",
+        "label": "Featured priority (fallback)",
+        "description": "Used when Priority is empty."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "hide-in-nav",
+        "label": "Hide in navigation",
+        "description": "Leaves the page out of List and menu listings.",
+        "value": "",
+        "options": [
+          {
+            "name": "No",
+            "value": ""
+          },
+          {
+            "name": "Yes",
+            "value": "yes"
+          }
+        ]
       }
     ]
   },

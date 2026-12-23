@@ -279,6 +279,8 @@ flowchart LR
 
 ## Rendering flow
 
+**Edge-side rendering (KB-D-124, built, not deployed).** Once the CDN route is provisioned, the AEM Edge Function `tcs-ssr` (repository sradha-tcs/tcs-corp-be) sits between the CDN and Edge Delivery: it adds the dynamic blocks' content, the header menu, the footer links, the article page header, JSON-LD and the head's SEO tags to the HTML inside `data-ssr` containers, for crawlers and visitors without JavaScript. `loadEager` removes them before decorating, so the flow below is unchanged in the browser.
+
 ```mermaid
 sequenceDiagram
   participant B as Browser
