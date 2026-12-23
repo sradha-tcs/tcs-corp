@@ -42,6 +42,7 @@
       "modal",
       "form-variations",
       "filter-list",
+      "earnings-reports",
       "conversation-canvas",
       "cards",
       "fragment",
@@ -106,6 +107,7 @@
       "modal",
       "form-variations",
       "filter-list",
+      "earnings-reports",
       "conversation-canvas",
       "cards",
       "fragment"
@@ -129,6 +131,13 @@
     "id": "conversation-canvas",
     "components": [
       "conversation-canvas-button"
+    ]
+  },
+  {
+    "id": "earnings-reports",
+    "components": [
+      "earnings-report",
+      "earnings-year-document"
     ]
   },
   {
@@ -303,6 +312,7 @@
       "modal",
       "form-variations",
       "filter-list",
+      "earnings-reports",
       "cards",
       "fragment",
       "tabs-block"

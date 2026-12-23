@@ -147,6 +147,19 @@
         "filter-list-page (Filter Page)"
       ]
     },
+    "earnings-reports": {
+      "name": "Earnings Reports",
+      "type": "Container",
+      "category": "listing",
+      "status": "Active",
+      "purpose": "Investor Relations earnings documents by financial year and quarter (DAM files)",
+      "variations": "Year dropdown, Q1 - Q4 tabs, five document cards; download or webcast links",
+      "handover": "Not recorded",
+      "children": [
+        "earnings-report (Earnings Report)",
+        "earnings-year-document (Earnings Year Document)"
+      ]
+    },
     "footer": {
       "name": "Footer",
       "type": "Structural",
