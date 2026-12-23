@@ -394,6 +394,17 @@
   /* inline padding inside full-width content (design --page-inline-padding: 16 / 24 / 80px) */
   --page-inline-padding: var(--space-400);
 
+  /*
+   * D2 spacing (mobile / tablet / desktop, the site's 641 / 1024px breakpoints, KB-D-088): xlarge
+   * 80 / 160 / 200px, large 40 / 80 / 80px, medium 24 / 40 / 40px, small 16 / 16 / 24px, xsmall
+   * 12px. D2's --padding-lr is --page-inline-padding, its --padding-tb --page-block-padding
+   */
+  --spacing-xlarge: var(--space-2000);
+  --spacing-large: var(--space-1000);
+  --spacing-medium: var(--space-600);
+  --spacing-small: var(--space-400);
+  --spacing-xsmall: var(--space-300);
+
   /* image and card corners (design --radius-image: 8px on small screens, 16px from 1440px) */
   --radius-image: clamp(0.5rem, 1.11vw, 1rem);
 
@@ -491,6 +502,9 @@
     --text-image-overlap-card-inline-padding: var(--space-600);
     --text-image-overlap-card-block-padding: var(--space-600);
     --page-inline-padding: var(--space-600);
+    --spacing-xlarge: var(--space-4000);
+    --spacing-large: var(--space-2000);
+    --spacing-medium: var(--space-1000);
   }
 }
 
@@ -513,6 +527,8 @@
     --text-image-overlap-bottom-padding: var(--space-3000);
     --text-image-overlap-card-inline-padding: var(--space-1000);
     --page-inline-padding: var(--space-2000);
+    --spacing-xlarge: var(--space-5000);
+    --spacing-small: var(--space-600);
 
     /* the desktop header is the TCS logo bar (Figma: 124px) */
     --nav-height: 7.75rem;
