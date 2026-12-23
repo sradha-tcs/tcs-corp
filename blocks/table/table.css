@@ -42,17 +42,18 @@
 
 .table.block table th,
 .table.block table td {
-  padding: var(--space-300) var(--space-400);
+  padding: calc(var(--space-300) - var(--space-100) / 2) var(--space-400);
   text-align: left;
   vertical-align: top;
 }
 
+/*
+ * paragraphs a cell apart: half the gap above and below each (the cell padding is that much
+ * smaller), not p + p, as Universal Editor and quick edit wrap each paragraph on its own
+ */
 .table.block table :is(th, td) p {
   margin: 0;
-}
-
-.table.block table td p + p {
-  margin-top: var(--space-100);
+  padding-block: calc(var(--space-100) / 2);
 }
 
 /* No Header */
@@ -60,9 +61,22 @@
   border-top: var(--border-width-200) solid var(--color-border-neutral);
 }
 
-/* Striped */
+/*
+ * Striped: a 4% tint of the text colour (#f5f5f5, --color-bg-secondary, on white), so the stripes
+ * follow the background: light on the dark Section backgrounds, whose theme contract turns the
+ * text light (styles/styles.css; 10% there, as 4% of white hardly shows on them), and still
+ * visible on Grey
+ */
+.table.block.striped {
+  --table-stripe-strength: 4%;
+}
+
+:is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .table.block.striped {
+  --table-stripe-strength: 10%;
+}
+
 .table.block.striped table tbody tr:nth-child(odd) {
-  background-color: var(--color-bg-secondary);
+  background-color: color-mix(in srgb, var(--color-text-default) var(--table-stripe-strength), transparent);
 }
 
 /* Bordered */
@@ -74,4 +88,89 @@
 .table.block tbody th {
   font-weight: var(--font-weight-semibold);
   text-align: start;
+}
+
+/*
+ * Financial (Figma Table-1 / Table-2): a thin dark grid on every cell, equal columns that fit the
+ * width (words break on mobile instead of scrolling), centred figures, left row headers and section
+ * rows across the table; 14px on mobile, 16 / 18px from tablet, 18px bold on desktop. The grid
+ * follows the text colour, so it turns light on the dark backgrounds. Row labels are regular: bold
+ * with the rich text toolbar, or the whole column with First Column Header
+ */
+.table.block.financial table {
+  table-layout: fixed;
+  font-size: var(--body-font-size-m);
+  line-height: 1;
+  letter-spacing: 0.0088rem;
+}
+
+/* the cells draw the grid: no row lines (:nth-child(n) as specific as No Header's first row) */
+.table.block.financial table :is(thead, tbody) tr:nth-child(n) {
+  border: 0;
+}
+
+.table.block.financial table :is(th, td) {
+  height: 5.3125rem;
+  padding: calc(var(--space-300) - var(--space-100) / 2) var(--space-300);
+  border: calc(var(--border-width-100) / 2) solid color-mix(in srgb, var(--color-text-default) 88%, transparent);
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.table.block.financial table th {
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5714;
+  letter-spacing: 0.0109rem;
+}
+
+.table.block.financial table tbody th {
+  font-weight: var(--font-weight-regular);
+  text-align: start;
+}
+
+.table.block.financial.row-header table tbody th {
+  font-weight: var(--font-weight-semibold);
+}
+
+.table.block.financial table tbody tr.table-section th {
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+@media (width > 640px) {
+  .table.block.financial table {
+    font-size: var(--body-font-size-l);
+    letter-spacing: -0.0056rem;
+  }
+
+  .table.block.financial table th {
+    font-size: 1rem;
+    line-height: 1.625;
+    letter-spacing: 0;
+  }
+
+  .table.block.financial table tbody tr.table-section th {
+    font-size: var(--body-font-size-l);
+    line-height: 1.6111;
+  }
+}
+
+@media (width >= 1024px) {
+  .table.block.financial table th {
+    font-size: var(--body-font-size-l);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.6111;
+  }
+
+  .table.block.financial.row-header table tbody th {
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+/* editor only: the hint of a table without Rows */
+.table.block .table-empty {
+  margin: 0;
+  color: var(--color-text-secondary);
 }

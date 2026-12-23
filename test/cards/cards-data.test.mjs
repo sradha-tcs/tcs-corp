@@ -5,7 +5,7 @@ import {
   CARD_LAYOUT, CARD_LAYOUT_BEFORE_CTAS, buildManualCards, ctasOf, itemToCard,
 } from '../../blocks/cards/cards-data.js';
 import {
-  contentTypeLabel, kindOf, normalizePresentation, showsCta, toSafeId,
+  contentTypeLabel, kindOf, normalizePresentation, showsCta, toSafeId, withStyleClasses,
 } from '../../utils/card-list-config.js';
 import { formatDate } from '../../utils/dates.js';
 import modelLayout from '../model-layout.mjs';
@@ -182,6 +182,20 @@ describe('shared card list settings', () => {
     assert.deepEqual(config({ classes: 'elevated-cards, elevated-grey' }).styleOptions, ['elevated-cards', 'elevated-grey']);
     assert.deepEqual(config({ classes: 'impact-cards, elevated-grey' }).styleOptions, ['elevated-cards', 'elevated-grey']);
     assert.equal(config({ classes: 'elevated-grey' }).responsive.desktop.columns, 4);
+  });
+
+  it('reads the Style options from the block classes, as AEM delivers them', () => {
+    // AEM: the Style options are block classes, not a classes row
+    const fromAem = withStyleClasses({ cardstyle: 'image' }, ['cards', 'elevated-grey', 'pt-3000', 'block']);
+    assert.equal(fromAem.classes, 'elevated-grey');
+    assert.equal(fromAem.cardstyle, 'image');
+    assert.deepEqual(config(fromAem).styleOptions, ['elevated-cards', 'elevated-grey']);
+    assert.deepEqual(config(withStyleClasses({}, ['cards', 'impact-cards', 'elevated-cards'])).styleOptions, ['elevated-cards']);
+    // a classes row (markup made by hand) and the same block class count once
+    assert.deepEqual(config(withStyleClasses({ classes: 'dividers' }, ['dividers', 'elevated-cards'])).styleOptions, ['dividers', 'elevated-cards']);
+    // no Style options among the classes: the values are unchanged
+    const raw = { classes: 'header-center' };
+    assert.equal(withStyleClasses(raw, ['cards', 'block', 'pt-3000']), raw);
   });
 
   it('offers Elevated cards in the Style options of List and Cards', async () => {

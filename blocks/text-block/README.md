@@ -19,7 +19,7 @@ Rich text with the built-in Text component's toolbar and output, plus a text siz
 
 **Inherited from the built-in Text.** The rich text field (same name and type) with the same toolbar as the Text component (its template names the Text's `richtext` filter: formats, headings, lists, links, images, superscript / subscript), rendered as the same paragraphs, headings, lists and links with the site's styles; authored buttons (bold / italic links on their own line) become buttons as in a Text (`scripts.js` `decorateButtons` runs over the page before the blocks); in-place editing of the rich text (`fromCell` keeps the editor instrumentation).
 
-**Added (custom features).** **Text size** (Regular, Large: the lead size `--body-font-size-l`, Small: `--body-font-size-s`); **Alignment** (left, center, right); **Maximum width** (75 / 66 / 50%, or Fixed Width 824px, from 641px); **Columns** (two columns from 768px); **Second Text** (`textSecondary`, optional rich text that continues the Text's last paragraph on the same line) with its **Second Text Color** (Default `second-text-default`: #0C0C0D, the text colour; Gray `second-text-gray`: #767676, the default for new blocks); **Enable Text Animation** (`classes_textanimation`, off by default: the words reveal one after another as the visitor scrolls the text into view); the Additional tab.
+**Added (custom features).** **Text size** (Regular, Large: the lead size `--body-font-size-l`, Small: `--body-font-size-s`); **Alignment** (left, center, right); **Maximum width** (75 / 66 / 50%, or Fixed Width 824px, from 641px); **Columns** (two columns from 768px); **Second Text** (`textSecondary`, optional rich text that continues the Text's last paragraph on the same line) with its **Second Text Color** (Default `second-text-default`: #0C0C0D, the text colour; Gray `second-text-gray`: #767676, the default for new blocks; Blue `second-text-blue`: #216AC3, the brand text colour); **Enable Text Animation** (`classes_textanimation`, off by default: the words reveal one after another as the visitor scrolls the text into view); the Additional tab.
 
 **Templates / page types.** Any page type.
 
@@ -121,7 +121,7 @@ Model `text-block`; template name "Text Block" (the block class AEM renders); ke
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Enable Text Animation | `classes_textanimation` | boolean | No | `false` | on / off | Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion). Delivered as a block class. | — |
-| Highlighted Text Color | `classes_secondtextcolor` | select | No | `second-text-gray` | Default (`second-text-default`), Gray (`second-text-gray`) | Color applied only to the Second Text field. Delivered as a block class. | — |
+| Highlighted Text Color | `classes_secondtextcolor` | select | No | `second-text-gray` | Default (`second-text-default`), Gray (`second-text-gray`), Blue (`second-text-blue`) | Color applied only to the Second Text field. Delivered as a block class. | — |
 | Text size | `classes_textsize` | select | No | "" | Regular (""), Large (`size-large`), Small (`size-small`) | Large: the lead text size; Small: the small body size. Delivered as a block class. | — |
 | Alignment | `classes_textalign` | select | No | "" | Left (""), Center (`align-center`), Right (`align-right`) | Alignment of the text. Delivered as a block class. | — |
 | Maximum width | `classes_textwidth` | select | No | "" | Full width (""), 75% (`width-75`), 66% (`width-66`), 50% (`width-50`), Fixed Width (`width-fixed-824`) | Limits the line length (from 641px; full width on smaller screens). Fixed Width: at most 824px. Delivered as a block class. | — |
@@ -181,7 +181,7 @@ Open the **Style** tab of the dialog. Screenshot: Not recorded.
 - **Alignment:** Center (`align-center`), Right (`align-right`).
 - **Maximum width:** 75% / 66% / 50% (`width-75`, `width-66`, `width-50`) or Fixed Width (`width-fixed-824`, at most 824px) from 641px, centred or right-aligned with the Alignment.
 - **Columns:** Two columns (`columns-2`) from 641px; headings stay with the text after them, list items and buttons aren't split.
-- **Second Text:** the Text's last paragraph and the Second Text's first run on as one line, joined by a space; Second Text Color Default (`second-text-default`, `--color-text-default` #0C0C0D, white on Dark, Dark Green and Navy backgrounds) or Gray (`second-text-gray`, `--slate-600` #767676, 4.5:1 on white; the light secondary text colour on Dark, Dark Green and Navy backgrounds); a block saved before the option had a value has neither class and takes the text colour, as Default. Without a Second Text the block renders as before.
+- **Second Text:** the Text's last paragraph and the Second Text's first run on as one line, joined by a space; Second Text Color Default (`second-text-default`, `--color-text-default` #0C0C0D, white on Dark, Dark Green and Navy backgrounds) or Gray (`second-text-gray`, `--slate-600` #767676, 4.5:1 on white; the light secondary text colour on Dark, Dark Green and Navy backgrounds) or Blue (`second-text-blue`, `--color-text-brand` #216AC3, 5.4:1 on white; #A7C8F1 on Dark, Dark Green and Navy backgrounds, back to #216AC3 in a Grey Teaser or Columns Container); a block saved before the option had a value has neither class and takes the text colour, as Default. Without a Second Text the block renders as before.
 - **Enable Text Animation** (`textanimation`): the words of both texts fade in out of a blur in their place (on their line, without moving), one after another, following the visitor's scrolling: as the text moves up from the bottom of the viewport to its upper half the words appear one by one, about three fading in at a time whatever the length of the text (each word's fade is sized by the word count, `--text-block-word-count`, at most 20% of the scroll; hidden until their turn), and scrolling back hides them again (a scroll-driven view timeline, `--text-block-scroll-start` / `-span` / `-overlap`; no script while scrolling). Browsers without scroll-driven animations play the words in time instead (1.2s each, 0.08s apart, at most 30 steps) each time the text comes into view; the markup stays as authored (each word of the text nodes is wrapped in place); not in Universal Editor edit mode or for reduced motion.
 
 ## Complete Authoring Example
@@ -261,6 +261,7 @@ A proxy in the Edge Delivery sense (KB-D-084): a block that reuses a built-in co
 | XB-QA-03 | Columns | Two columns, a long text, 1440px / 390px | Two columns at 1440px, one at 390px |
 | XB-QA-04 | Toolbar | Edit the text in Universal Editor | The Text component's toolbar |
 | XB-QA-05 | Empty | No text, edit mode | The hint "Text Block: add a Text." |
+| XB-QA-06 | Highlighted Text Blue | Highlighted Text, Color Blue, on White and on a Dark / Navy Section | Highlighted Text #216AC3 on white, #A7C8F1 on dark |
 
 ## Troubleshooting
 
@@ -300,7 +301,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change | Decision |
 | --- | --- | --- |
-| 22 December 2026 | No longer offered next to the built-in Text: the Section, Columns Container and Tabs Container offer only the Text Block | KB-D-116 |
+| 22 December 2026 | No longer offered next to the built-in Text: the Section, Columns Container and Tabs Container offer only the Text Block | Highlighted Text Color Blue (`second-text-blue`, `--color-text-brand`: #216AC3, #A7C8F1 on the dark backgrounds) | KB-D-116 |
 | 12 December 2026 | The 16 / 24 / 80px side padding applies only with Maximum width Fixed Width; other Text Blocks take the page gutter in Full Width sections again (14 / 64 / 100px) | — |
 | 10 December 2026 | Maximum width Fixed Width (`width-fixed-824`, 824px); Maximum width and Columns from 641px (was 768px); side padding 16 / 24 / 80px on every Text Block, in every section (was the page gutter 14 / 64 / 100px in Full Width sections); bold text in list items medium; Highlighted Text Gray as `--color-text-neutral-tertiary` (#767676) | — |
 | 8 December 2026 | Enable Text Animation: the words fade in on their line (no longer rise from below) | — |
