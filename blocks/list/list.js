@@ -3,7 +3,9 @@ import {
   renderCardListEmpty, renderEditorItems, trackCardList,
 } from '../../decorators/card-list-decorator.js';
 import { renderWhenLoaded } from '../../decorators/skeleton-decorator.js';
-import { PRESENTATION_PROPERTIES, contentTypeLabel } from '../../utils/card-list-config.js';
+import {
+  PRESENTATION_PROPERTIES, contentTypeLabel, withStyleClasses,
+} from '../../utils/card-list-config.js';
 import { matchCells, withoutTabCells } from '../../utils/cells.js';
 import { getAuthors } from '../../utils/data.js';
 import { isAuthor, isEditing } from '../../utils/environment.js';
@@ -122,6 +124,8 @@ export function readBlockConfig(block) {
     else if (LIST_PROPERTIES.includes(key)) raw[key] = readTagValues(cell).join(',');
     else raw[key] = textOf(cell);
   });
+  // Style options arrive as block classes (AEM), a classes row only in markup made by hand
+  Object.assign(raw, withStyleClasses(raw, block.classList));
   const listItems = legacy ? [] : itemRows.map((row) => {
     // rows rendered before CTA style or the Display toggles were added have fewer cells
     // (a 23-cell row: the current fields start with the link, the earlier layout with a tab cell)

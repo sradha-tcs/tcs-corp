@@ -224,6 +224,20 @@ export function featureCta(card, display) {
 }
 
 /**
+ * The authored values with the block's Style options: AEM delivers the Style options field
+ * (`classes`) as block classes, not as a row (only markup made by hand has a classes row), so
+ * the classes of the block that are Style options join the row's.
+ * @param {Object<string, string>} raw the block's property values
+ * @param {Iterable<string>} classNames the block's classes
+ * @returns {Object<string, string>}
+ */
+export function withStyleClasses(raw = {}, classNames = []) {
+  const fromClasses = [...classNames].filter((name) => STYLE_OPTIONS.includes(name));
+  if (!fromClasses.length) return raw;
+  return { ...raw, classes: [text(raw.classes), ...fromClasses].filter(Boolean).join(',') };
+}
+
+/**
  * Normalizes the authored presentation properties (lower-case keys, text values): missing or
  * invalid values get their defaults, so a configuration never breaks rendering.
  * @param {Object<string, string>} raw
@@ -232,8 +246,8 @@ export function featureCta(card, display) {
  */
 export function normalizePresentation(raw = {}, { idPrefix = 'list' } = {}) {
   const get = (key) => raw[key];
-  let styleOptions = text(get('classes')).split(',').map(text)
-    .filter((name) => STYLE_OPTIONS.includes(name));
+  let styleOptions = [...new Set(text(get('classes')).split(',').map(text)
+    .filter((name) => STYLE_OPTIONS.includes(name)))];
   // Elevated cards, grey (logos, awards) is Elevated cards on a grey card: it brings Elevated cards
   if (styleOptions.includes('elevated-grey') && !styleOptions.includes('elevated-cards')) {
     styleOptions.splice(styleOptions.indexOf('elevated-grey'), 0, 'elevated-cards');

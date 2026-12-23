@@ -13,7 +13,7 @@ table.
 | Display name | Table |
 | Block type | Container block with Row items |
 | Status | Active |
-| Parent / children | Added to a Section, a Columns Container column or a Tabs Container tab (filters `section`, `columns-container`, `tabs`); children: Row (`table-row`, `table-col-2`, `table-col-3`, `table-col-4`, `table-col-5`, one per Columns setting) |
+| Parent / children | Added to a Section, a Columns Container column or a Tabs Container tab (filters `section`, `columns-container`, `tabs`); children: Row (`table-row`, `table-col-2` … `table-col-9`, one per Columns setting) |
 | Owner / version / date | Not recorded |
 
 ## Overview
@@ -381,12 +381,16 @@ B = The Table in the content tree
    Add (+) and pick **Table**.
 2. **Open its properties.** Select the Table; the panel has the **Content** and **Additional**
    tabs.
-3. **Choose Columns first.** Set **Columns** (1 to 5); it decides which Row the Add (+) of the
+3. **Choose Columns first.** Set **Columns** (1 to 9); it decides which Row the Add (+) of the
    Table offers. Changing it later affects only Rows added afterwards.
 4. **Choose Options.** In **Options** select Striped and / or Bordered (Border group), No Header
-   and / or First Column Header (Header group), or nothing.
+   and / or First Column Header (Header group), Financial (Style group), or nothing.
 5. **Add the Rows.** Select the Table, choose Add (+) and pick **Row**; fill Column 1 to Column N.
    Add the header Row first (unless No Header); reorder Rows by dragging them in the content tree.
+   With **Financial**: leave Column 1 of the header Row empty for a corner cell (Figma Table-1);
+   fill **only Column 1** of a Row for a section row across the table ("Assets", Figma Table-2);
+   row labels are regular: make a label or a total bold with the rich text toolbar, or the whole
+   first column with **First Column Header**.
 6. **Name the table.** Put a heading (Title) as the last element right before the Table in the same
    section.
 7. **Preview** at desktop, tablet and mobile widths; check that only the table scrolls on mobile.
@@ -394,7 +398,7 @@ B = The Table in the content tree
 9. **Validate the published output:** header row, row headers and options look as intended; a
    screen reader announces the table with the heading's name.
 
-**Minimum required:** at least one Row (an empty Table renders nothing visible).
+**Minimum required:** at least one Row (a Table without Rows isn't shown on the page).
 **Recommended:** a header Row, a heading right before the table, the right Columns before adding
 Rows. **Optional:** Options, the Additional tab.
 
@@ -410,7 +414,7 @@ Model `table`; template name "Table" (the block class AEM renders); children: `t
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Options | `classes` | multiselect | No | "" | Border (`undefined`), Header (`undefined`) | — | — |
+| Options | `classes` | multiselect | No | "" | Border (`undefined`), Header (`undefined`), Style (`undefined`) | — | — |
 | Columns | `filter` | select | No | `table` | 1 Column (`table`), 2 Columns (`table-2-columns`), 3 Columns (`table-3-columns`), 4 Columns (`table-4-columns`), 5 Columns (`table-5-columns`), 6 Columns (`table-6-columns`), 7 Columns (`table-7-columns`), 8 Columns (`table-8-columns`), 9 Columns (`table-9-columns`) | — | table-4-columns |
 
 #### Additional tab — Table
@@ -562,12 +566,15 @@ Model `table-col-9`; template name "Row" (the block class AEM renders).
 What the tables don't show:
 
 - **Options (`classes`)** is a grouped multiselect; its values become block classes: Striped
-  (`striped`: odd body rows on `--color-bg-secondary`), Bordered (`bordered`: a 1px border on every
+  (`striped`: odd body rows tinted with the text colour, 4%, #f5f5f5 on white, 10% on the dark
+  Section backgrounds), Bordered (`bordered`: a 1px border on every
   cell), No Header (`no-header`: no `thead`; a 2px rule above the first body row), First Column
-  Header (`row-header`: the first cell of each body row is a `th scope="row"`). They combine.
+  Header (`row-header`: the first cell of each body row is a `th scope="row"`), Financial
+  (`financial`, Figma Table-1 / Table-2: a thin grid on every cell, equal columns, centred figures,
+  row headers, section rows). They combine.
 - **Columns (`filter`)** selects the component filter of the Table (`table`, `table-2-columns` …
-  `table-5-columns`), i.e. which Row model Add offers; the code doesn't read it.
-- **Row (Column 1 … Column 5)** are rich text; each Row becomes one `tr`, each column one cell, in
+  `table-9-columns`), i.e. which Row model Add offers; the code doesn't read it.
+- **Row (Column 1 … Column 9)** are rich text; each Row becomes one `tr`, each column one cell, in
   authored order. Rows of different column counts are padded with empty cells to the widest row.
   New Rows are empty (no sample text in the templates).
 - **Accessibility impact:** the header row and row headers become `th` with `scope`; the heading
@@ -722,17 +729,36 @@ and the region is called "Table".
 
 ### Striped
 
-- **Purpose:** long tables. **Rendering:** odd body rows (1st, 3rd, …) on `--color-bg-secondary`.
+- **Purpose:** long tables. **Rendering:** odd body rows (1st, 3rd, …) tinted with the text colour
+  (`color-mix()`, `--table-stripe-strength`): 4% (#f5f5f5 on white, a visible grey on Grey) and 10%
+  on the Dark, Dark green and Navy Sections, whose light text stays readable on them.
 
 ### Bordered
 
 - **Purpose:** dense numeric tables. **Rendering:** a 1px `--color-border-default` border on every
   cell.
 
+### Financial
+
+- **Purpose:** financial statements and key figures (Figma TCS Designs, node 13561-43234: Table-1
+  with column headers, Table-2 with section rows). **Rendering:** `table-layout: fixed` (equal
+  columns that fit the width: no scrolling, long words break on mobile); every cell has a 0.5px
+  border in the text colour (88%, light on the dark Sections), 12px padding, a minimum height of
+  85px and is centred vertically; figures centred, the first cell of each body row a left-aligned
+  row header (as First Column Header), column headers centred. Type: 14px (headers semibold 14 / 22)
+  on mobile; from 641px figures 18px, headers semibold 16 / 26; from 1024px headers bold 18 / 29.
+- **Row labels (first column):** regular weight, so their weight is authored: bold per label with
+  the rich text toolbar (`strong`), or the whole column with First Column Header (`row-header`:
+  semibold, bold from 1024px, as in Figma). Column headers and section rows are always bold.
+- **Section rows:** a body Row with only Column 1 filled becomes `tr.table-section >
+  th[scope=rowgroup][colspan=N]`, bold and centred across the table, and starts a new `tbody`
+  (the group of rows it names). In other options such a Row stays an ordinary row.
+- **Combines with:** No Header (Table-2), Striped; Bordered adds nothing (the grid is drawn already).
+
 ### 1 to 9 Columns
 
 - **Purpose:** the number of fields per Row (Row models `table-row`, `table-col-2` …
-  `table-col-5`). **Dialog:** Columns, before adding Rows.
+  `table-col-9`). **Dialog:** Columns, before adding Rows.
 
 ### Scroll region (automatic)
 
@@ -807,20 +833,24 @@ links.
   of Rows was identified.
 - **Localization:** translate every cell; check that translated text doesn't widen the table much;
   number and date formats aren't localised by the block.
-- **Missing content:** a Table without Rows renders an empty `table` (nothing visible).
+- **Missing content:** a Table without Rows isn't shown on the page (its wrapper is hidden); in
+  Universal Editor it shows the hint "Choose Columns, then add Rows to the table." (placeholder
+  `tableEmpty`).
 
 ## Accessibility
 
-- **Semantics:** a real `table` with `thead` / `tbody`, `th scope="col"` and `th scope="row"`.
+- **Semantics:** a real `table` with `thead` / `tbody`, `th scope="col"` and `th scope="row"`;
+  Financial section rows are `th scope="rowgroup"`, each heading its own `tbody`.
 - **Headings and name:** the heading directly before the block (last element of the previous
   default content wrapper, or the previous sibling of the block's wrapper) gets an id
   (`table-title-N`) if needed, and the table `aria-labelledby` to it.
 - **Keyboard and focus:** a table wider than its container becomes a focusable, named region with a
   visible focus outline, so keyboard users can scroll it with the arrow keys.
 - **Reflow:** no page-level horizontal scrolling; the block scrolls.
-- **Contrast:** text `--color-text-default`; on dark section backgrounds the theme tokens apply.
+- **Contrast:** text `--color-text-default`; on dark section backgrounds the theme tokens apply,
+  and the Striped rows follow them (a light tint), so the text keeps its contrast.
 - **Reduced motion:** the Additional tab animation doesn't play.
-- **Empty state:** an empty table (no rows) is invisible.
+- **Empty state:** a Table without Rows isn't rendered (hidden wrapper); in the editor a hint.
 
 **Author responsibilities:** a heading before every table, a header Row (or row headers), no layout
 tables, no empty header cells, units in headers.
@@ -858,6 +888,9 @@ or Journey Optimizer integration in the repository; every visitor sees the autho
 | Viewport | Layout | Image behavior | Interaction behavior |
 | -------- | ------ | -------------- | -------------------- |
 | Every width | Full width; text body 14px / 1.4 (`--body-font-size-m`; the design's body size is the same at every width, KB-D-087) | No images by design | A table wider than the block scrolls inside it (focusable region, 2px focus outline 3px outside, `--focus-ring-offset`) |
+| Financial, below 641px | Equal columns fitting the width, 14px, headers semibold 14 / 22, words break | No images by design | Doesn't scroll |
+| Financial, 641 to 1023px | Figures 18px, headers semibold 16 / 26, section rows bold 18 / 29 | No images by design | Doesn't scroll |
+| Financial, 1024px and up | Figures 18px, headers bold 18 / 29 | No images by design | Doesn't scroll |
 
 In a full-width section the table keeps the page gutter (`--page-gutter`: 14 / 64px, from 1024px max(100px, (100vw - 1728px) / 2 + 100px), lined up with a centred 1728px page), as the text around it; in a fixed-width section the section's gutter applies; the Additional tab's Padding left / right replace the gutter.
 
@@ -876,6 +909,7 @@ blocks/table/
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
 | [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `table.js`: { moveInstrumentation } |
+| [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `table.js`: { isAuthor, isEditing } |
 | [`utils/ids.js`](../../utils/ids.js) | `nextInstance`, `uniqueId`, `createIdFactory` (unique ids per block instance), `availableId` (an authored id kept, suffixed -2, -3, ... only when taken) | `table.js`: { uniqueId } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `table.js`: { getPlaceholders } |
 
@@ -891,20 +925,23 @@ id. The block's children are replaced with the table; a ResizeObserver toggles `
 and `aria-label` on the block. The module exports only `decorate`.
 
 **CSS (`table.css`).** Scoped to `.table.block`; `overflow-x: auto`; header rule, body separators,
-`no-header`, `striped`, `bordered`, row header styles; the page gutter in a full-width section; no
-media query (the type is the same at every width).
+`no-header`, `striped`, `bordered`, row header styles; the page gutter in a full-width section;
+`financial` (grid, alignment, section rows) is the only option with media queries (641 / 1024px).
 
 **Input DOM.** Not key-value: empty rows for the Content and Additional tabs, then one row per Row
 item with one cell per column field. Options and the Additional tab arrive as block classes.
 
-**Rendered DOM contract.** `.table.block[.striped][.bordered][.no-header][.row-header]`
+**Rendered DOM contract.** `.table.block[.striped][.bordered][.no-header][.row-header][.financial]`
 `[tabindex="0"][role="region"][aria-label]` > `table[aria-labelledby]` > `thead > tr > th[scope=col]`,
-`tbody > tr > (th[scope=row]) td`.
+`tbody > tr > (th[scope=row]) td`; Financial: one `tbody` per section, `tbody > tr.table-section >
+th[scope=rowgroup][colspan]`. In Universal Editor a section row keeps the instrumentation of the Row
+and of Column 1; its empty columns are edited in the properties panel.
 
 **Events and async behavior.** One ResizeObserver per table (never disconnected); no network
 requests besides the placeholders.
 
-**Error handling.** No Rows: an empty `table` with an empty `tbody`. Malformed rows are padded.
+**Error handling.** No Rows: the block is emptied and its wrapper hidden (in the editor or on the
+author: the `p.table-empty` hint). Malformed rows are padded.
 
 **Parent / child contracts.** Row items are plain rows; Universal Editor instrumentation moves to
 the `tr` / cells, so in-place editing of cells keeps working.
@@ -930,18 +967,19 @@ the `tr` / cells, so in-place editing of cells keeps working.
 - **Availability:** in the `section`, `columns-container` and `tabs` filters.
 - **Governance:** `_table.json` (block, nine Row models, nine filters); aggregates generated.
 - **Allowed children:** Row of the selected Columns filter only.
-- **Localization:** cell text per locale; placeholder `table` per locale.
+- **Localization:** cell text per locale; placeholders `table` and `tableEmpty` per locale.
 
 | Dependency | Purpose | Location | Impact if unavailable |
 | ---------- | ------- | -------- | --------------------- |
 | Placeholder `table` | Region name without a heading | `/{locale}/placeholders.json` | English "Table" |
+| Placeholder `tableEmpty` | Editor hint of a Table without Rows | `/{locale}/placeholders.json` | English "Choose Columns, then add Rows to the table." |
 | Content buttons decorator | Links alone in a cell paragraph become link buttons | `decorators/content-buttons-decorator.js` | Links stay plain |
 | ResizeObserver | Scroll-region detection | Browser | No region attributes (the table still scrolls) |
 
 ## For Architects
 
 - **Role:** presentational container block; no data fetching.
-- **Content model:** block with Options and Columns (a filter switch) and Row items of 1 to 5
+- **Content model:** block with Options and Columns (a filter switch) and Row items of 1 to 9
   rich-text fields.
 - **Rendering:** client-side conversion of delivered rows into a semantic table.
 - **Dependencies:** `scripts/scripts.js` (`moveInstrumentation`), `utils/ids.js`,
@@ -970,17 +1008,21 @@ graph LR
 | TABLE-QA-02 | No Header | No Header | No `thead`; 2px rule above row 1 |
 | TABLE-QA-03 | First Column Header | First Column Header | First body cells `th scope="row"` |
 | TABLE-QA-04 | Row headers only | No Header + First Column Header | Label / value table |
-| TABLE-QA-05 | Striped / Bordered | Each and both | Odd body rows grey / cell borders |
+| TABLE-QA-05 | Striped / Bordered | Each and both, on White, Grey, Dark and Navy Sections | Odd body rows tinted (text readable on every background) / cell borders |
 | TABLE-QA-06 | Column counts | 1 to 9 Columns | Add offers the matching Row |
 | TABLE-QA-07 | Mixed Rows | Columns changed after Rows | Shorter rows padded with empty cells |
 | TABLE-QA-08 | Tab rows | Table authored in AEM | No empty first row; header is the first Row |
 | TABLE-QA-09 | Name | Heading right before / not before | `aria-labelledby` present / absent; region "Table" |
 | TABLE-QA-10 | Scroll region | 5 Columns at 390 px | Block focusable, named, scrolls; page doesn't |
 | TABLE-QA-11 | Resize | Widen the window to 1440 px | Region attributes removed when it fits |
-| TABLE-QA-12 | Empty | No Rows | Nothing visible |
+| TABLE-QA-12 | Empty | No Rows | Nothing on the page; the hint in Universal Editor |
 | TABLE-QA-13 | Links in cells | Link alone / in a sentence | Link button / inline link; `cmp:click` |
 | TABLE-QA-14 | Multiple instances | Two tables | `table-1`, `table-2`; distinct `table-title-N` ids |
 | TABLE-QA-15 | Editor | Edit a cell in Universal Editor | Edits in place; the block re-renders |
+| TABLE-QA-16 | Financial (Table-1) | Financial, 5 Columns, header Row with Column 1 empty | Grid on every cell, figures centred, row labels left, equal columns; 1440 / 768 / 390px don't scroll |
+| TABLE-QA-17 | Financial section rows (Table-2) | Financial + No Header, Rows with only Column 1 | `tr.table-section` with `th scope="rowgroup"` across the table, a `tbody` per section; without Financial the Row stays ordinary |
+| TABLE-QA-18 | Financial on dark | Financial in a Dark / Navy Section | Grid and text light |
+| TABLE-QA-19 | Financial row labels | Financial; one label bold with the toolbar; then First Column Header | Labels regular except the bold one; with First Column Header all labels bold |
 
 ## Troubleshooting
 
@@ -1014,7 +1056,7 @@ width, the block's classes and the accessibility tree of the table.
 | Limitation | Impact | Workaround | Planned correction |
 | ---------- | ------ | ---------- | ------------------ |
 | Maximum 9 columns | Wider data doesn't fit | Split the table | Not recorded |
-| No merged cells, sorting, filtering, `caption`, column alignment or sticky headers | Limited table features | Simplify the data | Not recorded |
+| No merged cells (except Financial section rows), sorting, filtering, `caption`, column alignment or sticky headers | Limited table features | Simplify the data | Not recorded |
 | No stacked mobile layout | Wide tables scroll | Fewer columns | Not recorded |
 | Changing Columns doesn't convert existing Rows | Padded empty cells | Recreate the Rows | Not planned |
 | Only the heading immediately before names the table | Unnamed table otherwise | Place the heading right before | Not recorded |
@@ -1047,3 +1089,6 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Handover 2.27 | Block audit: the Table header taken from the tab rows corrected (tab rows skipped); ragged rows padded (D-D-14) | docs/handover revision history; docs/audit/BLOCK-ECOSYSTEM-AUDIT.md | 19 October 2026 |
 | Handover 2.29 | Re-audit: Row templates no longer store "Column1" … (R-D-9); sample content removed from templates | docs/handover revision history; docs/audit/REAUDIT-2026-10-20.md | 20 October 2026 |
 | — | Body 14px / 1.4 at every width (the 768px step removed), page gutter in full-width sections, focus offset token | KB-D-087 | 1 December 2026 |
+| — | Striped rows follow the background (readable on Dark, Dark green and Navy, visible on Grey); a Table without Rows is hidden on the page, with a hint in the editor; README: Row models up to 9 columns | Block review | 22 December 2026 |
+| — | Financial option (Figma Table-1 / Table-2, node 13561-43234): grid, centred figures, row headers, section rows across the table | Figma TCS Designs | 22 December 2026 |
+| — | Financial row labels regular by default (bold with the rich text toolbar, or the whole column with First Column Header) | Author request | 22 December 2026 |

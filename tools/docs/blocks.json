@@ -13,6 +13,17 @@
         "accordion-item (Accordion Item)"
       ]
     },
+    "audio-clip": {
+      "name": "Audio Clip",
+      "type": "Container",
+      "category": "media",
+      "status": "Active",
+      "purpose": "A title, a description, a black audio player (play, skip, mute, seekable waveform, time, download) and tabs such as Transcript",
+      "variations": "Skip seconds 10 / 15 / 20 / 30; Download and Share shown or hidden; Audio Clip Tabs; Additional tab options",
+      "children": [
+        "audio-clip-tab (Audio Clip Tab)"
+      ]
+    },
     "anchor-list": {
       "name": "Anchor List",
       "type": "Container",
@@ -296,8 +307,8 @@
       "type": "Independent",
       "category": "content",
       "status": "Active",
-      "purpose": "A quotation with author, optional image and title",
-      "variations": "Image position, BG Color",
+      "purpose": "A quotation with author, optional image, title and call to action",
+      "variations": "Image position, BG Color, CTA (Secondary, Primary, Tertiary, Outline), title and eyebrow inside the card",
       "handover": "6.12 Quote Block"
     },
     "separator": {
@@ -330,7 +341,7 @@
       "category": "content",
       "status": "Active",
       "purpose": "A data table of rows with 1–9 columns",
-      "variations": "Header row, column counts",
+      "variations": "Header row, column counts, Striped, Bordered, No Header, First Column Header, Financial (grid, centred figures, section rows)",
       "handover": "6.25 Table Block",
       "children": [
         "table-row",
@@ -354,6 +365,21 @@
       "handover": "6.18 Table List Block",
       "children": [
         "table-list-card (Table List Item)"
+      ]
+    },
+    "report-list": {
+      "name": "Report List",
+      "type": "Container",
+      "category": "listing",
+      "status": "Active",
+      "purpose": "Downloadable reports (compliance, governance, filings) grouped into financial year tabs, older years under More",
+      "variations": "Report Source (Individual PDFs, DAM folder per tab, listed automatically), Heading Type H2-H4, Financial Years list (tab order), Years shown as tabs (1-10), More label",
+      "children": [
+        "report-list-item (Report Item)"
+      ],
+      "related": [
+        "table-list",
+        "tabs"
       ]
     },
     "tabs": {
