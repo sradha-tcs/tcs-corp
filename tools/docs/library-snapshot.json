@@ -498,7 +498,7 @@
    "phones": "+91 00 0000 0000"
   },
   "interactive-dashboard": {},
-  "tcs-header": {
+  "header": {
    "tcsLogo": "/content/dam/tcs-corp/block-library/header/tcs-logo.png",
    "tcsLogoAlt": "Tata Consultancy Services",
    "tcsLogoLink": "/design-block-master/en/curated-design-pages/home",
@@ -1218,7 +1218,7 @@
    "curated": [],
    "other": []
   },
-  "tcs-header": {
+  "header": {
    "instances": 2,
    "library": [
     "block-library/header/nav-careers",

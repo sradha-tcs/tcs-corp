@@ -8,9 +8,21 @@ import {
 } from './aem.js';
 import { decorateRichtext } from './editor-support-rte.js';
 import { applyBlockOptions } from '../decorators/block-options-decorator.js';
-import { decorateButtons, decorateMain, decorateSectionsWithOptions } from './scripts.js';
+import {
+  aliasLegacyBlocks, decorateButtons, decorateMain, decorateSectionsWithOptions,
+} from './scripts.js';
 
 let promiseChanges$ = Promise.resolve();
+
+/**
+ * The AEM forms of a re-rendered part of the page are annotated again for the editor (their
+ * fields in the content tree): forms editor support (form-editor-support.js), loaded on demand.
+ */
+async function instrumentForms(root) {
+  if (!root?.querySelector('.form.block form, .block.form form')) return;
+  const { instrumentFormsIn } = await import('./form-editor-support.js');
+  await instrumentFormsIn(root);
+}
 
 /** removes the ids of an element that is about to be replaced (its replacement takes them) */
 function dropIds(el) {
@@ -50,6 +62,7 @@ async function applyChanges(event) {
       await loadSections(newMain);
       element.remove();
       newMain.style.display = null;
+      await instrumentForms(newMain);
       // eslint-disable-next-line no-use-before-define
       attachEventListeners(newMain);
       return true;
@@ -59,11 +72,15 @@ async function applyChanges(event) {
     if (block) {
       const blockResource = block.getAttribute('data-aue-resource');
       const newBlock = parsedUpdate.querySelector(`[data-aue-resource="${blockResource}"]`);
+      // an AEM form (blocks/form) is updated by its own editor support (form-editor-support.js)
+      if (block.dataset.aueModel === 'form') return true;
       if (newBlock) {
         newBlock.style.display = 'none';
         // the block is replaced: its ids go first, so the new one gets them (not "-2")
         dropIds(block);
         block.insertAdjacentElement('afterend', newBlock);
+        // a block authored under a former name (TCS Header) is decorated as its successor
+        aliasLegacyBlocks(newBlock);
         decorateButtons(newBlock);
         decorateIcons(newBlock);
         decorateBlock(newBlock);
@@ -84,6 +101,7 @@ async function applyChanges(event) {
           newSection.style.display = 'none';
           dropIds(element);
           element.insertAdjacentElement('afterend', newSection);
+          aliasLegacyBlocks(newSection);
           decorateButtons(newSection);
           decorateIcons(newSection);
           decorateRichtext(newSection);
@@ -93,6 +111,7 @@ async function applyChanges(event) {
           await loadSections(parentElement);
           element.remove();
           newSection.style.display = null;
+          await instrumentForms(newSection);
         } else {
           element.replaceWith(...newElements);
           decorateButtons(parentElement);
@@ -121,6 +140,8 @@ function attachEventListeners(main) {
     const applied = await promiseChanges$;
     if (!applied) window.location.reload();
   }));
+  // AEM forms (blocks/form, AEM Forms for Edge Delivery): their fields are edited in place
+  import('./form-editor-support.js').then((module) => module.attachEventListners(main));
 }
 
 attachEventListeners(document.querySelector('main'));

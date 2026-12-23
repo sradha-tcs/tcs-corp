@@ -43,7 +43,7 @@ DOMPurify is the only user of `scripts/dompurify.min.js`; it is not loaded on th
 | --- | --- | --- |
 | `isSafeUrl(href)` | Allows `http:`, `https:`, `mailto:`, `tel:` and relative paths (`/`, `./`, `../`, `#`, `?`, a word); any other scheme (`javascript:`, `data:`, ...) is rejected and the card is not rendered | [`utils/card-list-config.js`](../../../utils/card-list-config.js), used by [`blocks/list/list-data.js`](../../../blocks/list/list-data.js) and [`blocks/cards/cards-data.js`](../../../blocks/cards/cards-data.js) |
 | New tab | `setLinkTarget` sets `target="_blank"` with `rel="noopener noreferrer"`; `announceNewTab` adds the "opens in a new tab" hint from the placeholders | [`decorators/link-decorator.js`](../../../decorators/link-decorator.js) |
-| Logo links | A TCS Header logo link typed as a bare domain (`www.example.com`) gets `https://` so it isn't a relative link | [`blocks/tcs-header/tcs-header.js`](../../../blocks/tcs-header/tcs-header.js) `buildLogo` |
+| Logo links | A Header logo link typed as a bare domain (`www.example.com`) gets `https://` so it isn't a relative link | [`blocks/header/header.js`](../../../blocks/header/header.js) `buildLogo` |
 | Fragment paths | Only same-origin absolute paths (`/…`, not `//…`) | `loadFragment` |
 | AEM paths | `toSitePath` maps same-origin AEM paths to published paths; other origins pass through unchanged | [`utils/urls.js`](../../../utils/urls.js) |
 
@@ -59,7 +59,7 @@ Links outside List and Cards are rendered as AEM delivers them; no other block r
 | X (Twitter) posts | `https://platform.twitter.com/widgets.js` is loaded only when an X embed renders; `x.com` links are rewritten to `twitter.com` | `blocks/embed/embed.js` `embedTwitter` |
 | Any other Embed URL | A generic lazy iframe (`allow="encrypted-media"`, fullscreen allowed) with no host allow-list and no `sandbox` attribute: a known limitation; only approved, framable URLs should be authored | `decorators/media-decorator.js` `createFrame`, [`blocks/embed/README.md`](../../../blocks/embed/README.md) |
 | Embed loading | With a placeholder image the player loads only after the visitor presses Play; without one, when the block scrolls into view | `blocks/embed/embed.js` |
-| Form submissions | A valid Form Variations submission goes to a page integration (`form-variations:submit`), else is POSTed as JSON to the authored Submit action URL (no allow-list), else the visitor is told the form isn't connected | [`blocks/form-variations/form-variations.js`](../../../blocks/form-variations/form-variations.js) |
+| Form submissions | A valid AEM form (`blocks/form`) is POSTed from the browser as JSON `{ formTitle, data }` to its Submit URL (a site path or http(s) URL, `blocks/form/tcs-submit.js`), else to its AEM submit action | [`blocks/form/tcs-submit.js`](../../../blocks/form/tcs-submit.js) |
 | RUM | `sampleRUM` sends sampled checkpoints with `navigator.sendBeacon` to the RUM collector (`ot.aem.live`) and loads the RUM enhancer | [`scripts/aem.js`](../../../scripts/aem.js) |
 | Fonts, Lottie player, DOMPurify | Served from the repository (no font or script CDN) | `fonts/`, `scripts/lib/lottie/`, `scripts/dompurify.min.js` |
 
@@ -96,7 +96,7 @@ A future tag manager must be loaded by project code (`scripts/delayed.js`) so `s
 | Key | Storage | Written by | Content |
 | --- | --- | --- | --- |
 | `header-height-v2-{mobile\|tablet\|desktop}` | `localStorage` | [`utils/header-space.js`](../../../utils/header-space.js) | The loaded header height in rem, so the next page reserves it (no layout shift) |
-| `header-overlay-v1` | `localStorage` | [`utils/header-space.js`](../../../utils/header-space.js) `setHeaderOverlay` (from the TCS Header) | The nav page's Header over the first block mode (`always` / `never`), so the next page lays out for it; no personal data |
+| `header-overlay-v1` | `localStorage` | [`utils/header-space.js`](../../../utils/header-space.js) `setHeaderOverlay` (from the Header) | The nav page's Header over the first block mode (`always` / `never`), so the next page lays out for it; no personal data |
 | `fonts-loaded` | `sessionStorage` | [`scripts/scripts.js`](../../../scripts/scripts.js) `loadFonts` (not on `localhost`) | `true` once `fonts.css` has loaded |
 | `tcs-inherited-metadata-v2` | `sessionStorage` | [`utils/inherited-metadata.js`](../../../utils/inherited-metadata.js) | The Navigation, Footer and 404 Page values of parent pages, by URL |
 
@@ -124,7 +124,7 @@ Other query strings pass through links unchanged (`toSitePath` keeps `search` an
 | Data | Handling | Code |
 | --- | --- | --- |
 | Search terms | Redacted before the data layer: e-mail addresses → `[email]`, phone-like numbers → `[number]`, trimmed, at most 100 characters; empty searches not pushed (unit tested) | [`utils/privacy.js`](../../../utils/privacy.js), [`test/privacy/privacy.test.mjs`](../../../test/privacy/privacy.test.mjs) |
-| Form values | Never in the data layer (`cmp:submit` carries field names only); sent only to the page integration or the authored Submit action | `decorators/data-layer-decorator.js`, `blocks/form-variations/form-variations.js` |
+| Form values | Never in the data layer (`cmp:submit` carries field names only); sent only to the form's Submit URL or its AEM submit action | `decorators/data-layer-decorator.js`, `blocks/form/tcs-submit.js` |
 | Labels | `dc:title` values truncated to 100 characters | `decorators/data-layer-decorator.js` |
 | `mailto:` / `tel:` links | Pushed in full as `xdm:linkURL` (exit links): open finding F-05 | `decorators/data-layer-decorator.js` |
 | Authored contact data | The Authors and Media Contacts sheets (names, designations, e-mail, phone, LinkedIn) are published as `/{locale}/data/*.json` by design and excluded from the query index (`/*/data/**`) | [`utils/data.js`](../../../utils/data.js), [`helix-query.yaml`](../../../helix-query.yaml) |
@@ -156,7 +156,7 @@ Third-party services loaded at runtime: the X widget script, the YouTube / Vimeo
 | --- | --- | --- |
 | Generic iframes: no host allow-list, no `sandbox` | Known limitation; approved embed domains not recorded | `decorators/media-decorator.js`, Embed README, handover O-16 |
 | Third-party players and the X widget load without consent | Blocked: consent model | Audit section 7 |
-| Form Submit action accepts any URL; no form back end defined | Requires validation (handover O-08: form back end and privacy notices) | `blocks/form-variations/form-variations.js` |
+| Form Submit action accepts any URL; no form back end defined | Requires validation (handover O-08: form back end and privacy notices) | `blocks/form/tcs-submit.js` |
 | `mailto:` / `tel:` links in the data layer | Open (F-05) | Handover Part 16 |
 | Raw query in the Search page URL (`?q=`) | Blocked until Tags / Web SDK exists (R-D-12) | [`docs/audit/REAUDIT-2026-10-20.md`](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/audit/REAUDIT-2026-10-20.md) |
 | CSP leaves `frame-src`, `connect-src`, `img-src`, `style-src` unrestricted | By design for embeds; Requires validation by a security review | `head.html` |
@@ -169,6 +169,6 @@ Third-party services loaded at runtime: the X widget script, the YouTube / Vimeo
 - [Personalization](./personalization.md)
 - [`AGENTS.md`](../../../AGENTS.md) (Security Considerations, Accessibility)
 - [`utils/README.md`](../../../utils/README.md), [`decorators/README.md`](../../../decorators/README.md)
-- [`blocks/embed/README.md`](../../../blocks/embed/README.md), [`blocks/video/README.md`](../../../blocks/video/README.md), [`blocks/form-variations/README.md`](../../../blocks/form-variations/README.md)
+- [`blocks/embed/README.md`](../../../blocks/embed/README.md), [`blocks/video/README.md`](../../../blocks/video/README.md), [`blocks/form/README.md`](../../../blocks/form/README.md)
 - [`docs/audit/BLOCK-ECOSYSTEM-AUDIT.md`](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/audit/BLOCK-ECOSYSTEM-AUDIT.md) (section 7), [`docs/audit/REAUDIT-2026-10-20.md`](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/audit/REAUDIT-2026-10-20.md)
 - Handover Part 2 — Solution Architecture (2.7), Part 11 — Analytics & Data Layer (11.7.6, 11.9), Part 13 — Global Troubleshooting Guide (13.23, 13.24), Part 16 — Handover Findings and Open Items Register ([`TCS-CORP-HANDOVER.md`](https://github.com/sradha-tcs/tcs-corp-delivery/blob/main/archive/docs-before-role-docs-2026-11-08/docs/handover/TCS-CORP-HANDOVER.md))

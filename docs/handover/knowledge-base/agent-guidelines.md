@@ -84,7 +84,7 @@ Code and the local preview must assume what AEM really delivers (verified on aem
 | Sections don't get their `classes_*` fields delivered | Section containers use `container*` fields (data attributes) |
 | New components store their definition template values | No sample content in templates or model defaults |
 | A non-image reference is delivered as a link whose text is its Alt | Read it with `animationLabel` ([utils/media.js](../../../utils/media.js)) |
-| An item's `name` is delivered in class-name form | A case-sensitive value needs its own field (Form Variations `fieldName`) |
+| An item's `name` is delivered in class-name form | A case-sensitive value needs its own field |
 | Universal Editor doesn't save `multi: true` on `aem-content` fields | Use item children for repeating content |
 | Universal Editor collapses tabs that don't fit on one line into a dropdown | At most three short tabs, the last one Additional; in item models each tab is an empty cell, so keep `ITEM_LAYOUT` / `CARD_LAYOUT` and their tests in step |
 | DAM files other than images are served only once published | Document the publication step for Lottie JSON, videos and captions |

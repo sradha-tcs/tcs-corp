@@ -45,7 +45,7 @@ export function availableId(id, self = null) {
 /**
  * Creates an id generator for the elements of one block instance: ids are prefixed, made safe
  * for ids, and de-duplicated against each other and the page.
- * @param {string} prefix e.g. "form-variations-1"
+ * @param {string} prefix e.g. "tabs-1"
  * @returns {(name: string) => string}
  */
 export function createIdFactory(prefix) {

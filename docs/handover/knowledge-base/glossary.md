@@ -54,7 +54,7 @@ This page defines the terms used across the TCS Corporate Website code, the hand
 | Language master | `/content/tcs-corp/language-masters/en`, the rollout source of `/en`; temporarily published at `/language-masters/en` for review |
 | Review root | A published root whose pages behave like a locale site during the review (`REVIEW_ROOTS`, with `REVIEW_SHEETS`, `REVIEW_PAGES`); temporary |
 | References | The locale folder `references/` with the nav page, footer page and other fragments |
-| Nav page | The page the Header loads (`references/nav` by default): brand, sections (the menu) and tools, with a TCS Header block and optionally a header Canvas |
+| Nav page | The page the Header loads (`references/nav` by default): brand, sections (the menu) and tools, with a Header block and optionally a header Canvas |
 | Inherited metadata | Navigation, Footer and 404 Page taken from the page, else the nearest parent page up to the locale Home, else the locale default ([utils/inherited-metadata.js](../../../utils/inherited-metadata.js)) |
 | Path mapping | [paths.json](../../../paths.json): AEM paths to published paths, includes and excludes; applied through the site configuration's `public.json` |
 | Sheet | An AEM spreadsheet published as JSON: placeholders, metadata, redirects and the data sheets |
@@ -93,7 +93,7 @@ This page defines the terms used across the TCS Corporate Website code, the hand
 | --- | --- |
 | Animation Type | Additional tab content animation (`classes_animation`): Fade in / up / down / left / right, Slide up / down / left / right, Scale in |
 | Motion Speed / Animation Trigger | `classes_animationspeed` (Medium 1000 ms, `motion-fast` 500 ms, `motion-slow` 2000 ms) and `classes_animationtrigger` (On Scroll by default, `motion-on-load`); shown once an animation is chosen |
-| Background animation | `classes_bganimation` on Hero, Teaser, Quote, Testimonial, Form Variations and Conversation Canvas: Fade in, Reveal, Wipe left to right / right to left / bottom to top, Scale reveal |
+| Background animation | `classes_bganimation` on Hero, Teaser, Quote, Testimonial and Conversation Canvas: Fade in, Reveal, Wipe left to right / right to left / bottom to top, Scale reveal |
 | Skeleton | A block-shaped placeholder shown when a block's data takes longer than 150 ms (`renderWhenLoaded`, `skeletonWhile` in [decorators/skeleton-decorator.js](../../../decorators/skeleton-decorator.js)) |
 | BG Color / Section Style colours | Teaser BG Color, Columns Container `containerBgColor` and Section Style share Default, Grey, Dark, Dark green (`bg-grey`, `bg-dark`, `bg-dark-green`) and set only the colour |
 | Theme contract | In `styles/styles.css`: on the dark Section and Columns Container backgrounds the text, link and focus tokens turn light, running-text links are underlined, Primary buttons keep the brand fill and Secondary ones take a dark grey fill (KB-D-086); a Grey Teaser or Columns Container inside resets them |
@@ -101,7 +101,7 @@ This page defines the terms used across the TCS Corporate Website code, the hand
 | Header Canvas | A Conversation Canvas on the nav page, hosted by the header (`.nav-canvas`) |
 | `header:menu` | Event the header dispatches with `detail.open`; the Canvas journey is hidden while the menu is open |
 | `tabs:reveal` | Bubbling event that opens the tab(s) holding its target (deep links, Anchor List) |
-| `form-variations:submit` | Event dispatched on a valid form submit; integrations call `detail.respondWith(promise)`. No back end is connected |
+| `form:result` | The outcome a form announces (`detail.ok`, `detail.reason`); the data layer records `cmp:formSuccess` / `cmp:formError`. AEM forms post to their Submit URL (`blocks/form/tcs-submit.js`) |
 | `conversation-canvas:search` | Event dispatched by a Canvas search; no listener exists in the code base |
 | New-tab announcement | `announceNewTab` ([decorators/link-decorator.js](../../../decorators/link-decorator.js)): a link opening a new tab says so |
 
@@ -122,10 +122,9 @@ Status from [blocks/README.md](../../../blocks/README.md); each name links to it
 | [Embed](../../../blocks/embed/README.md) (`embed`) | YouTube, Vimeo, X and other embeds behind a facade | Active |
 | [Filter List](../../../blocks/filter-list/README.md) (`filter-list`) | Filterable listing of the locale's pages from the query index | Active |
 | [Footer](../../../blocks/footer/README.md) (`footer`) | The footer bar on the footer reference page | Active |
-| [Form Variations](../../../blocks/form-variations/README.md) (`form-variations`) | Forms built from field items | Active |
+| [Form (AEM Forms)](../../../blocks/form/README.md) (`form`) | AEM Forms (Adaptive Form) with the site components Date Range, Saved Entries, Contact Card (and the Back button, Title and Description form properties) | Active (Proposed, KB-D-127) |
 | [Fragment](../../../blocks/fragment/README.md) (`fragment`) | Includes another page's sections | Active |
 | [Gen Carousel](../../../blocks/gen-carousel/README.md) (`gen-carousel`) | A section whose Heroes or Teasers rotate as slides | Active |
-| [Header](../../../blocks/header/README.md) (`header`) | Site header built from the nav page | Active |
 | [Hero](../../../blocks/hero/README.md) (`hero`) | Full-width banner with image or Lottie, title, CTAs | Active |
 | [Interactive Dashboard](../../../blocks/interactive-dashboard/README.md) (`interactive-dashboard`) | Reserved; renders nothing on the site | Experimental |
 | [List](../../../blocks/list/README.md) (`list`) | Child pages, a fixed list or tagged pages as cards or links | Active |
@@ -137,7 +136,7 @@ Status from [blocks/README.md](../../../blocks/README.md); each name links to it
 | [Table](../../../blocks/table/README.md) (`table`) | A data table of 1–5 columns | Active |
 | [Table List](../../../blocks/table-list/README.md) (`table-list`) | A numbered list of linked items | Active |
 | [Tabs](../../../blocks/tabs/README.md) (`tabs`) | The Tabs Container section and the Tabs block (`tabs-block`) | Active |
-| [TCS Header](../../../blocks/tcs-header/README.md) (`tcs-header`) | The TCS and TATA logos of the header, on the nav page | Active |
+| [Header](../../../blocks/header/README.md) (`header`) | The site header (loads the nav page) and the TCS and TATA logos with the menu, on the nav page | Active |
 | [Teaser](../../../blocks/teaser/README.md) (`teaser`) | Title, text, image and links in one of four layouts | Active |
 | [Testimonial](../../../blocks/testimonial/README.md) (`testimonial`) | A client testimonial with author, image and stats | Active |
 | [Video](../../../blocks/video/README.md) (`video`) | A DAM, YouTube or Vimeo video inline or in a pop-up | Active |

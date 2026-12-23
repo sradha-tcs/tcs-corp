@@ -128,13 +128,13 @@ Each of these has symptoms, root cause, diagnosis, resolution, validation and es
 | 404 in the wrong locale or the built-in English 404 | 13.7 (`loadErrorPage` fallback chain) |
 | Tags showing IDs | 13.14 (`/{locale}/taxonomy.json`) |
 | Bulk metadata not applied | 13.17 (site configuration `metadata.source`) |
-| Form submit sends nothing | 13.21 (`form-variations:submit`; see also the Form Variations README) |
+| Form submit sends nothing | 13.21 (AEM forms: the form's Submit URL; see the Form README) |
 | Embeds not loading | 13.24 |
 | Sitemap host | 13.25 (`helix-sitemap.yaml` `origin`) |
 | Template (Page Type) not applied | 13.26 (`TEMPLATES` in `scripts.js`: home, article, blog, press-release) |
 | Page Header author details missing | 13.27 (Authors sheet) |
 
-Block-specific runbooks: the "Troubleshooting" section of each block README, for example [List](../../../blocks/list/README.md#troubleshooting), [Filter List](../../../blocks/filter-list/README.md#troubleshooting), [Header](../../../blocks/header/README.md#troubleshooting), [Fragment](../../../blocks/fragment/README.md#troubleshooting), [Video](../../../blocks/video/README.md#troubleshooting), [Hero](../../../blocks/hero/README.md#troubleshooting), [Teaser](../../../blocks/teaser/README.md#troubleshooting), [Form Variations](../../../blocks/form-variations/README.md#troubleshooting), [Conversation Canvas](../../../blocks/conversation-canvas/README.md#troubleshooting).
+Block-specific runbooks: the "Troubleshooting" section of each block README, for example [List](../../../blocks/list/README.md#troubleshooting), [Filter List](../../../blocks/filter-list/README.md#troubleshooting), [Header](../../../blocks/header/README.md#troubleshooting), [Fragment](../../../blocks/fragment/README.md#troubleshooting), [Video](../../../blocks/video/README.md#troubleshooting), [Hero](../../../blocks/hero/README.md#troubleshooting), [Teaser](../../../blocks/teaser/README.md#troubleshooting), [Form (AEM Forms)](../../../blocks/form/README.md#troubleshooting), [Conversation Canvas](../../../blocks/conversation-canvas/README.md#troubleshooting).
 
 ## Evidence to Collect
 

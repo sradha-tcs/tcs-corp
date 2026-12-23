@@ -1,0 +1,89 @@
+/*
+ * Saved Entries (site component): the Form Variations Repeatable Section: the saved entries as
+ * grey cards with a delete button above the fields, Save Details below them (grey, the brand blue
+ * on hover and focus)
+ */
+.form fieldset.saved-entries .saved-entries-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  margin: 0;
+  padding: 0 var(--space-300);
+  list-style: none;
+  grid-column: 1 / -1;
+}
+
+.form fieldset.saved-entries .saved-entries-list:empty {
+  display: none;
+}
+
+/* a saved entry: the grey card with one column per value (Degree, Course, Year, Score) and the
+   delete (bin) button at the end, as the Form Variations entries */
+.form fieldset.saved-entries .saved-entries-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-100) var(--space-400);
+  min-height: 3.5rem;
+  border-radius: var(--radius-m);
+  padding: 0.375rem 0.375rem 0.375rem var(--space-400);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-default);
+  font-size: var(--body-font-size-m);
+  line-height: 1.6;
+}
+
+.form fieldset.saved-entries .saved-entries-value {
+  flex: 1 1 0;
+  min-width: 4rem;
+  overflow-wrap: anywhere;
+}
+
+.form fieldset.saved-entries button.saved-entries-delete {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: var(--radius-full);
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+
+.form fieldset.saved-entries button.saved-entries-delete::before {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentcolor;
+  content: '';
+  mask: url('../../../../icons/trash.svg') center / contain no-repeat;
+}
+
+.form fieldset.saved-entries button.saved-entries-delete:is(:hover, :focus-visible) {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-default);
+}
+
+.form fieldset.saved-entries .saved-entries-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-400);
+  padding: 0 var(--space-300);
+  grid-column: 1 / -1;
+}
+
+.form fieldset.saved-entries .saved-entries-status {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--label-font-size);
+}
+
+/* the mandatory marker of the panel's fields (required on Save Details, not on submit) */
+.form fieldset.saved-entries [data-saved-required='true'] > label::after {
+  content: '*';
+}

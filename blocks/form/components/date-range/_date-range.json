@@ -1,0 +1,113 @@
+{
+  "definitions": [
+    {
+      "title": "Date Range (Start / End)",
+      "id": "date-range",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/fd/components/form/datepicker/v1/datepicker",
+            "template": {
+              "jcr:title": "Start Date",
+              "fieldType": "date-input",
+              "fd:viewType": "date-range",
+              "dateRange": "start"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "date-range",
+      "fields": [
+        {
+          "component": "tab",
+          "label": "Basic",
+          "name": "basic"
+        },
+        {
+          "...": "../../models/form-common/_basic-input-placeholder-fields.json#/fields"
+        },
+        {
+          "component": "date-time",
+          "name": "default",
+          "label": "Default Value",
+          "valueType": "date"
+        },
+        {
+          "component": "tab",
+          "label": "Validation",
+          "name": "validation"
+        },
+        {
+          "...": "../../models/form-common/_date-validation-fields.json#/fields"
+        },
+        {
+          "component": "tab",
+          "label": "Formats",
+          "name": "formats"
+        },
+        {
+          "component": "select",
+          "label": "Display Format",
+          "name": "displayFormat",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "No Pattern",
+              "value": ""
+            },
+            {
+              "name": "01 April, 2007",
+              "value": "d MMMM, y"
+            },
+            {
+              "name": "April 01, 2007",
+              "value": "MMMM d, y"
+            },
+            {
+              "name": "Sunday, 01 April, 2007",
+              "value": "EEEE, d MMMM, y"
+            },
+            {
+              "name": "Sunday, April 01, 2007",
+              "value": "EEEE, MMMM d, y"
+            },
+            {
+              "name": "1/4/2007",
+              "value": "d/M/y"
+            }
+          ]
+        },
+        {
+          "...": "../../models/form-common/_help-container.json#/fields"
+        },
+        {
+          "component": "tab",
+          "label": "Date range",
+          "name": "daterange"
+        },
+        {
+          "component": "select",
+          "name": "dateRange",
+          "label": "Date range",
+          "valueType": "string",
+          "value": "start",
+          "description": "Start date: today or later. End date: after the nearest Start date above it (the days up to it can't be picked); without one, today or later.",
+          "options": [
+            {
+              "name": "Start date",
+              "value": "start"
+            },
+            {
+              "name": "End date",
+              "value": "end"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

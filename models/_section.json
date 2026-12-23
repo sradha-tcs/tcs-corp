@@ -184,13 +184,13 @@
         "video",
         "audio-clip",
         "modal",
-        "form-variations",
+        "form",
         "filter-list",
         "conversation-canvas",
         "cards",
         "fragment",
         "footer",
-        "tcs-header"
+        "header"
       ]
     }
   ]

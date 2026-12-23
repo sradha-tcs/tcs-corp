@@ -85,7 +85,7 @@ Visitor segments or personas are not defined: a `persona` metadata column is ind
 
 | Brand element | Where it appears | Source |
 | --- | --- | --- |
-| TCS (Tata Consultancy Services) | The site's brand: the TCS logo in the header brand area, linked to its authored TCS Logo Link (usually the locale Home); accessible name from its alt text, else the `tcsLogo` placeholder ("Tata Consultancy Services") | [blocks/tcs-header/tcs-header.js](../../../blocks/tcs-header/tcs-header.js), [blocks/tcs-header/README.md](../../../blocks/tcs-header/README.md) |
+| TCS (Tata Consultancy Services) | The site's brand: the TCS logo in the header brand area, linked to its authored TCS Logo Link (usually the locale Home); accessible name from its alt text, else the `tcsLogo` placeholder ("Tata Consultancy Services") | [blocks/header/header.js](../../../blocks/header/header.js), [blocks/header/README.md](../../../blocks/header/README.md) |
 | TATA Group | The TATA logo in the header tools area (TATA Logo Link, usually `https://www.tata.com/`); accessible name from its alt text, else the `tataLogo` placeholder ("TATA Group") | Same |
 | TCS.com Design System | The Figma design the blocks implement ("New Screens from New DS" in the handover revisions) | Handover 1.2 (BO-4), revision history 2.2–2.6; the Figma files are not in the repository |
 
@@ -189,7 +189,7 @@ No runtime npm dependencies exist; only dev dependencies ([package.json](../../.
 | Adobe Tags, AEP Web SDK, Adobe Analytics, CJA | Not configured; [scripts/delayed.js](../../../scripts/delayed.js) holds only a comment (blocked: measurement plan) |
 | Adobe Target, Adobe Journey Optimizer | No integration in the repository |
 | Consent management | Not implemented |
-| Form submission back end | Not implemented: Form Variations dispatches `form-variations:submit` (finding F-01) |
+| Form submission back end | AEM forms (`blocks/form`) post to each form's Submit URL; no back end is defined (finding F-01) |
 | Search service | Not implemented: Conversation Canvas dispatches `conversation-canvas:search` |
 | Production CDN and domain | Not configured; the sitemap origin is the `aem.live` host |
 | Per-locale redirects at the edge, `/` → `/en/` | Not implemented (the platform applies only a root `/redirects.json`) |

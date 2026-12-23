@@ -1,0 +1,66 @@
+{
+  "definitions": [
+    {
+      "title": "Button",
+      "id": "form-button",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/fd/components/form/button/v1/button",
+            "template": {
+              "jcr:title": "Button",
+              "fieldType": "button"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "form-button",
+      "fields": [
+        {
+          "component": "tab",
+          "label": "Basic",
+          "name": "basic"
+        },
+        {
+          "...": "../form-common/_basic-fields.json#/fields"
+        },
+        {
+          "component": "aem-content",
+          "valueType": "string",
+          "name": "buttonLink",
+          "label": "Link",
+          "description": "The page or URL the button goes to (a plain button; Submit and Reset buttons keep their action). Empty: no link."
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "buttonNewTab",
+          "label": "Open in a new tab",
+          "value": false
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "buttonStyle",
+          "label": "Button style",
+          "value": "",
+          "description": "Default: the form's button. Turn Enable Component off for Disabled.",
+          "options": [
+            { "name": "Default", "value": "" },
+            { "name": "Primary", "value": "primary" },
+            { "name": "Secondary", "value": "secondary" },
+            { "name": "Tertiary", "value": "tertiary" },
+            { "name": "Outline", "value": "outline" }
+          ]
+        },
+        {
+          "...": "../form-common/_help-container.json#/fields"
+        }
+      ]
+    }
+  ]
+}
