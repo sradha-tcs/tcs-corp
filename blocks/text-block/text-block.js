@@ -12,7 +12,8 @@ import { watchVisibility } from '../../utils/viewport.js';
  * buttons included: scripts.js decorateButtons runs over the page before the blocks), and adds
  * Text size, Alignment, Maximum width and Columns as block classes (Style tab). A block, because
  * the built-in Text delivers only its rich text. Colour (Style tab, `mark-blue` / `mark-gray` /
- * `mark-green`) colours the words the author underlines in the Text, in CSS only (KB-D-123);
+ * `mark-green`) colours the words the author marks with Inline code in the Text, in CSS only
+ * (KB-D-123; Underline stays an underline);
  * Enable Text Animation (Style tab, `textanimation` class) reveals the words one after another.
  * Key-value row: text (rich text); the Style and Additional tabs arrive as block classes. A
  * Highlighted Text (`textSecondary`) saved before it was removed is not shown.

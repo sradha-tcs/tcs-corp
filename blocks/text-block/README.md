@@ -19,7 +19,7 @@ Rich text with the built-in Text component's toolbar and output, plus a text siz
 
 **Inherited from the built-in Text.** The rich text field (same name and type) with the same toolbar as the Text component (its template names the Text's `richtext` filter: formats, headings, lists, links, images, superscript / subscript), rendered as the same paragraphs, headings, lists and links with the site's styles; authored buttons (bold / italic links on their own line) become buttons as in a Text (`scripts.js` `decorateButtons` runs over the page before the blocks); in-place editing of the rich text (`fromCell` keeps the editor instrumentation).
 
-**Added (custom features).** **Text size** (Regular, Large: the lead size `--body-font-size-l`, Small: `--body-font-size-s`); **Alignment** (left, center, right); **Maximum width** (75 / 66 / 50%, or Fixed Width 824px, from 641px); **Columns** (two columns from 768px); **Colour** (`classes_markcolor`: None, the default, Blue `mark-blue`, Gray `mark-gray`, Green `mark-green`: colours the words the author underlines in the Text, inline in the rich text, KB-D-123); **Enable Text Animation** (`classes_textanimation`, off by default: the words reveal one after another as the visitor scrolls the text into view); the Additional tab.
+**Added (custom features).** **Text size** (Regular, Large: the lead size `--body-font-size-l`, Small: `--body-font-size-s`); **Alignment** (left, center, right); **Maximum width** (75 / 66 / 50%, or Fixed Width 824px, from 641px); **Columns** (two columns from 768px); **Colour** (`classes_markcolor`: None, the default, Blue `mark-blue`, Gray `mark-gray`, Green `mark-green`: colours the words the author marks with the toolbar's Inline code, inline in the rich text; Underline stays a normal underline, KB-D-123); **Enable Text Animation** (`classes_textanimation`, off by default: the words reveal one after another as the visitor scrolls the text into view); the Additional tab.
 
 **Templates / page types.** Any page type.
 
@@ -112,14 +112,14 @@ Model `text-block`; template name "Text Block" (the block class AEM renders); ke
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
-| Text | `text` | richtext | No | "" | — | To colour words: select them, press Underline in the toolbar and choose the Colour in the Style tab. | — |
+| Text | `text` | richtext | No | "" | — | To colour words: select them, press Inline code (</>) in the toolbar and choose the Colour in the Style tab. Underline stays a normal underline. | — |
 
 #### Style tab — Text Block
 
 | Field label | Property | Type | Required | Default | Allowed values | Author guidance | Example |
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Enable Text Animation | `classes_textanimation` | boolean | No | `false` | on / off | Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion). Delivered as a block class. | — |
-| Colour | `classes_markcolor` | select | No | "" | None (""), Blue (`mark-blue`), Gray (`mark-gray`), Green (`mark-green`) | The colour of the words underlined in the Text (select them and press Underline in the toolbar). None: they stay underlined. Delivered as a block class. | — |
+| Colour | `classes_markcolor` | select | No | "" | None (""), Blue (`mark-blue`), Gray (`mark-gray`), Green (`mark-green`) | The colour of the words marked with Inline code (</>) in the Text. None: they show as inline code. Delivered as a block class. | — |
 | Text size | `classes_textsize` | select | No | "" | Regular (""), Large (`size-large`), Small (`size-small`) | Large: the lead text size; Small: the small body size. Delivered as a block class. | — |
 | Alignment | `classes_textalign` | select | No | "" | Left (""), Center (`align-center`), Right (`align-right`) | Alignment of the text. Delivered as a block class. | — |
 | Maximum width | `classes_textwidth` | select | No | "" | Full width (""), 75% (`width-75`), 66% (`width-66`), 50% (`width-50`), Fixed Width (`width-fixed-824`) | Limits the line length (from 641px; full width on smaller screens). Fixed Width: at most 824px. Delivered as a block class. | — |
@@ -161,7 +161,7 @@ In Universal Editor select a Section (or a Columns Container column, a Tabs Cont
 
 ### Colour a word in the text
 
-To show "text" in blue in "this is a text block": select **text** in the rich text, press **Underline** in the toolbar, then in the **Style** tab set **Colour** to Blue. Underline is the colour tool: every underlined word of the block takes that colour (and loses its underline), in the editor and on the published page; with None they stay underlined. The toolbar can't have a colour button of its own: Universal Editor offers only its built-in tools, and its colour tool writes inline colours, which Edge Delivery doesn't publish (they would show in the editor only).
+To show "text" in blue in "this is a text block": select **text** in the rich text, press **Inline code** (`</>`) in the toolbar, then in the **Style** tab set **Colour** to Blue. Inline code is the colour tool: every word of the block marked with it takes that colour in the text's own font, in the editor and on the published page; with None it shows as inline code. **Underline** stays a normal underline and can be used next to the colour. The toolbar can't have a colour button of its own: Universal Editor offers only its built-in tools, and its colour tool writes inline colours, which Edge Delivery doesn't publish (they would show in the editor only).
 
 ### Authoring Step 2: Set its options
 
@@ -183,7 +183,7 @@ Open the **Style** tab of the dialog. Screenshot: Not recorded.
 - **Alignment:** Center (`align-center`), Right (`align-right`).
 - **Maximum width:** 75% / 66% / 50% (`width-75`, `width-66`, `width-50`) or Fixed Width (`width-fixed-824`, at most 824px) from 641px, centred or right-aligned with the Alignment.
 - **Columns:** Two columns (`columns-2`) from 641px; headings stay with the text after them, list items and buttons aren't split.
-- **Colour:** the underlined words (`<u>`, the toolbar's Underline) take the colour instead of the underline: Blue (`mark-blue`, `--color-text-brand` #216AC3, 5.4:1 on white; #A7C8F1 on Dark, Dark Green and Navy backgrounds), Gray (`mark-gray`, `--color-text-neutral-tertiary` #767676, 4.5:1 on white; the light secondary text colour on the dark backgrounds), Green (`mark-green`, the brand Dark green `--color-bg-dark-green` #003B39, 12.5:1 on white; the design system has no light green, so on the dark backgrounds it is the default text colour); back to the light-background colours in a Grey Teaser or Columns Container. None (no class) keeps the underline, so Text Blocks authored before keep their underlines.
+- **Colour:** the words marked with the toolbar's Inline code (`<code>` outside a code block) take the colour, in the text's own font and size instead of the code font: Blue (`mark-blue`, `--color-text-brand` #216AC3, 5.4:1 on white; #A7C8F1 on Dark, Dark Green and Navy backgrounds), Gray (`mark-gray`, `--color-text-neutral-tertiary` #767676, 4.5:1 on white; the light secondary text colour on the dark backgrounds), Green (`mark-green`, the brand Dark green `--color-bg-dark-green` #003B39, 12.5:1 on white; the design system has no light green, so on the dark backgrounds it is the default text colour); back to the light-background colours in a Grey Teaser or Columns Container. None (no class) shows inline code as before. Underlined words (`<u>`) always keep their normal underline.
 - **Enable Text Animation** (`textanimation`): the words fade in out of a blur in their place (on their line, without moving), one after another, following the visitor's scrolling: as the text moves up from the bottom of the viewport to its upper half the words appear one by one, about three fading in at a time whatever the length of the text (each word's fade is sized by the word count, `--text-block-word-count`, at most 20% of the scroll; hidden until their turn), and scrolling back hides them again (a scroll-driven view timeline, `--text-block-scroll-start` / `-span` / `-overlap`; no script while scrolling). Browsers without scroll-driven animations play the words in time instead (1.2s each, 0.08s apart, at most 30 steps) each time the text comes into view; the markup stays as authored (each word of the text nodes is wrapped in place); not in Universal Editor edit mode or for reduced motion.
 
 ## Complete Authoring Example
@@ -237,11 +237,11 @@ blocks/text-block/
 <!-- END GENERATED: files -->
 
 - **JavaScript (`text-block.js`):** `readTextBlock` reads the rich text row `text` (`readProperties`; null without content; a `textSecondary` row saved before the Highlighted Text was removed is ignored); `fromCell` moves the Text into `div.text-block-content` with its instrumentation. Without text: an empty block, and in the editor a hint (placeholder `textBlockEmpty`). With `textanimation`, `revealWords` wraps each word of the content's text nodes in `span.text-block-word` (numbered, `--text-block-word`) and gives each word its place along the scroll (`--text-block-word-progress`, 0 to 1); with scroll-driven animations (`CSS.supports('animation-timeline: view()')`) the content gets `text-block-scroll-reveal` and the CSS view timeline does the rest; elsewhere it toggles `text-block-revealed` with the content's visibility, so the reveal plays again on every visit (`watchVisibility`, `utils/viewport.js`; skipped for `isEditing` and `prefersReducedMotion`, `utils/environment.js`).
-- **CSS (`text-block.css`):** Text size, Alignment, Maximum width and Columns (from 641px), the page gutter in Full Width sections and the Fixed Width side padding (16 / 24 / 80px), the Colour (`u` inside `.text-block-content`, no script), the word reveal (`--text-block-word-*` timing, `text-block-word-reveal` keyframes), and the editor hint; the text itself keeps styles/styles.css.
+- **CSS (`text-block.css`):** Text size, Alignment, Maximum width and Columns (from 641px), the page gutter in Full Width sections and the Fixed Width side padding (16 / 24 / 80px), the Colour (`:not(pre) > code` inside `.text-block-content`, no script; `u` isn't touched), the word reveal (`--text-block-word-*` timing, `text-block-word-reveal` keyframes), and the editor hint; the text itself keeps styles/styles.css.
 - **Input DOM (what AEM delivers):** `<div class="text-block size-large width-66 align-center"><div><div>text</div><div><p>…</p><ul>…</ul></div></div></div>`.
 - **Rendered DOM:** `<div class="text-block …"><div class="text-block-content"><p>…</p><ul>…</ul><p class="button-wrapper"><a class="button primary">…</a></p></div></div>`.
 - **Model (`_text-block.json`):** Content: the built-in Text's rich text `text`; Style: `classes_textanimation`, `classes_markcolor`, `classes_textsize`, `classes_textalign`, `classes_textwidth`, `classes_textcolumns`; Additional (shared). The definition's template names the Text component's `richtext` filter (its RTE toolbar).
-- **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Text with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (none), and offered next to the built-in in the `section`, `columns-container` and `tabs` filters. `test/text-block/mark-color.test.mjs` checks the Colour: a Style tab select labelled Colour defaulting to None, Blue / Gray / Green each styled in the CSS with semantic tokens, the Text as the only rich text (no Highlighted Text or its colour), and the toolbar's Underline (no inline colour tool).
+- **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Text with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (none), and offered next to the built-in in the `section`, `columns-container` and `tabs` filters. `test/text-block/mark-color.test.mjs` checks the Colour: a Style tab select labelled Colour defaulting to None, Blue / Gray / Green each colouring inline code (not a code block) with semantic tokens, Underline left a normal underline, the Text as the only rich text (no Highlighted Text or its colour), and the toolbar's Inline code and Underline (no inline colour tool).
 
 ## Extending the Block
 
@@ -265,7 +265,7 @@ A proxy in the Edge Delivery sense (KB-D-084): a block that reuses a built-in co
 | XB-QA-04 | Toolbar | Edit the text in Universal Editor | The Text component's toolbar |
 | XB-QA-05 | Empty | No text, edit mode | The hint "Text Block: add a Text." |
 | XB-QA-06 | No Highlighted Text | Open the Text Block dialog | Content tab: Text only; Style tab: no Highlighted Text Color |
-| XB-QA-07 | Colour | "this is a text block" with "text" underlined; Colour Blue, Gray, Green, None; on White and on a Dark Section; then publish | "text" #216AC3 / #767676 / #003B39 without underline on white (#A7C8F1 / light grey / white on dark); underlined with None; the same on aem.page / aem.live as in the editor |
+| XB-QA-07 | Colour | "this is a text block" with "text" marked with Inline code and another word underlined; Colour Blue, Gray, Green, None; on White and on a Dark Section; then publish | "text" #216AC3 / #767676 / #003B39 in the text font on white (#A7C8F1 / light grey / white on dark); inline code with None; the underlined word underlined in every case; the same on aem.page / aem.live as in the editor |
 
 ## Troubleshooting
 
@@ -283,7 +283,7 @@ Authored content only; links are authored paths or URLs (no script URLs are crea
 ## Known Limitations
 
 - Maximum width and Columns are the same for every width from 641px.
-- Colour is one colour per block, and while it is set underline can't be used as an underline in that block. A per-word colour would need a mark Edge Delivery publishes for each colour (KB-D-123). The toolbar button is labelled Underline: Universal Editor offers no custom toolbar buttons.
+- Colour is one colour per block, and while it is set Inline code can't be used to show code in that block (a code block still can). A per-word colour would need a mark Edge Delivery publishes for each colour (KB-D-123). The toolbar button is labelled Inline code: Universal Editor offers no custom toolbar buttons.
 - A Highlighted Text saved before 28 December 2026 is no longer shown; move it into the Text by hand.
 - Content authored with the built-in Text isn't converted.
 - Converting a key-value block whose rich text has two or more paragraphs with md2jcr (DA to AEM import tooling) fails or misreads the row (a tooling limitation; AEM authoring and delivery are not affected).
@@ -307,7 +307,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change | Decision |
 | --- | --- | --- |
-| 28 December 2026 | Colour (`classes_markcolor`: None / Blue / Gray / Green): colours the words underlined in the rich text; Highlighted Text (`textSecondary`) and Highlighted Text Color (`classes_secondtextcolor`) removed, saved values no longer shown | KB-D-123 |
+| 28 December 2026 | Colour (`classes_markcolor`: None / Blue / Gray / Green): colours the words marked with Inline code in the rich text (Underline stays an underline); Highlighted Text (`textSecondary`) and Highlighted Text Color (`classes_secondtextcolor`) removed, saved values no longer shown | KB-D-123 |
 | 22 December 2026 | Highlighted Text Color Blue (`second-text-blue`, `--color-text-brand`: #216AC3, #A7C8F1 on the dark backgrounds) | — |
 | 12 December 2026 | The 16 / 24 / 80px side padding applies only with Maximum width Fixed Width; other Text Blocks take the page gutter in Full Width sections again (14 / 64 / 100px) | — |
 | 10 December 2026 | Maximum width Fixed Width (`width-fixed-824`, 824px); Maximum width and Columns from 641px (was 768px); side padding 16 / 24 / 80px on every Text Block, in every section (was the page gutter 14 / 64 / 100px in Full Width sections); bold text in list items medium; Highlighted Text Gray as `--color-text-neutral-tertiary` (#767676) | — |

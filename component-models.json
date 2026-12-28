@@ -37856,7 +37856,7 @@
         "valueType": "string",
         "name": "text",
         "label": "Text",
-        "description": "To colour words: select them, press Underline in the toolbar and choose the Colour in the Style tab.",
+        "description": "To colour words: select them, press Inline code (</>) in the toolbar and choose the Colour in the Style tab. Underline stays a normal underline.",
         "value": ""
       },
       {
@@ -37878,7 +37878,7 @@
         "name": "classes_markcolor",
         "label": "Colour",
         "value": "",
-        "description": "The colour of the words underlined in the Text (select them and press Underline in the toolbar). None: they stay underlined.",
+        "description": "The colour of the words marked with Inline code (</>) in the Text. None: they show as inline code.",
         "options": [
           {
             "name": "None",
