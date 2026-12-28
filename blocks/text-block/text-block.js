@@ -13,7 +13,8 @@ import { watchVisibility } from '../../utils/viewport.js';
  * Text size, Alignment, Maximum width and Columns as block classes (Style tab). A block, because
  * the built-in Text delivers only its rich text. An optional Second Text continues the Text's
  * last paragraph on the same line, in the Second Text Color (Style tab); Enable Text Animation
- * (Style tab, `textanimation` class) reveals the words one after another.
+ * (Style tab, `textanimation` class) reveals the words one after another. Marked text color
+ * (Style tab, `mark-blue` / `mark-gray` / `mark-green`) colours the underlined words in CSS only.
  * Key-value rows: text, textSecondary (rich text); the Style and Additional tabs arrive as block
  * classes.
  */

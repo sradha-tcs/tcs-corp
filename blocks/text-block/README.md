@@ -19,7 +19,7 @@ Rich text with the built-in Text component's toolbar and output, plus a text siz
 
 **Inherited from the built-in Text.** The rich text field (same name and type) with the same toolbar as the Text component (its template names the Text's `richtext` filter: formats, headings, lists, links, images, superscript / subscript), rendered as the same paragraphs, headings, lists and links with the site's styles; authored buttons (bold / italic links on their own line) become buttons as in a Text (`scripts.js` `decorateButtons` runs over the page before the blocks); in-place editing of the rich text (`fromCell` keeps the editor instrumentation).
 
-**Added (custom features).** **Text size** (Regular, Large: the lead size `--body-font-size-l`, Small: `--body-font-size-s`); **Alignment** (left, center, right); **Maximum width** (75 / 66 / 50%, or Fixed Width 824px, from 641px); **Columns** (two columns from 768px); **Second Text** (`textSecondary`, optional rich text that continues the Text's last paragraph on the same line) with its **Second Text Color** (Default `second-text-default`: #0C0C0D, the text colour; Gray `second-text-gray`: #767676, the default for new blocks; Blue `second-text-blue`: #216AC3, the brand text colour); **Enable Text Animation** (`classes_textanimation`, off by default: the words reveal one after another as the visitor scrolls the text into view); the Additional tab.
+**Added (custom features).** **Text size** (Regular, Large: the lead size `--body-font-size-l`, Small: `--body-font-size-s`); **Alignment** (left, center, right); **Maximum width** (75 / 66 / 50%, or Fixed Width 824px, from 641px); **Columns** (two columns from 768px); **Second Text** (`textSecondary`, optional rich text that continues the Text's last paragraph on the same line) with its **Second Text Color** (Default `second-text-default`: #0C0C0D, the text colour; Gray `second-text-gray`: #767676, the default for new blocks; Blue `second-text-blue`: #216AC3, the brand text colour); **Marked text color** (`classes_markcolor`: None, the default, Blue `mark-blue`, Gray `mark-gray`, Green `mark-green`: colours the words the author underlines in the Text and Highlighted Text, KB-D-123); **Enable Text Animation** (`classes_textanimation`, off by default: the words reveal one after another as the visitor scrolls the text into view); the Additional tab.
 
 **Templates / page types.** Any page type.
 
@@ -65,10 +65,11 @@ The Style tab of the Text Block properties in Universal Editor, with the fields 
 Annotations:
 A = Enable Text Animation
 B = Highlighted Text Color
-C = Text size
-D = Alignment
-E = Maximum width
-F = Columns
+C = Marked text color
+D = Text size
+E = Alignment
+F = Maximum width
+G = Columns
 ```
 
 ```text
@@ -122,6 +123,7 @@ Model `text-block`; template name "Text Block" (the block class AEM renders); ke
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Enable Text Animation | `classes_textanimation` | boolean | No | `false` | on / off | Reveals the text word by word when it comes into view (not in the editor or for visitors who prefer reduced motion). Delivered as a block class. | — |
 | Highlighted Text Color | `classes_secondtextcolor` | select | No | `second-text-gray` | Default (`second-text-default`), Gray (`second-text-gray`), Blue (`second-text-blue`) | Color applied only to the Second Text field. Delivered as a block class. | — |
+| Marked text color | `classes_markcolor` | select | No | "" | None (""), Blue (`mark-blue`), Gray (`mark-gray`), Green (`mark-green`) | Colours the words you mark in the Text and Highlighted Text: select them and press Underline in the toolbar. None: marked words stay underlined. Delivered as a block class. | — |
 | Text size | `classes_textsize` | select | No | "" | Regular (""), Large (`size-large`), Small (`size-small`) | Large: the lead text size; Small: the small body size. Delivered as a block class. | — |
 | Alignment | `classes_textalign` | select | No | "" | Left (""), Center (`align-center`), Right (`align-right`) | Alignment of the text. Delivered as a block class. | — |
 | Maximum width | `classes_textwidth` | select | No | "" | Full width (""), 75% (`width-75`), 66% (`width-66`), 50% (`width-50`), Fixed Width (`width-fixed-824`) | Limits the line length (from 641px; full width on smaller screens). Fixed Width: at most 824px. Delivered as a block class. | — |
@@ -161,6 +163,10 @@ In Universal Editor select a Section (or a Columns Container column, a Tabs Cont
 | --- | --- |
 | Text | Two or three sentences, a list, a bold link on its own line for a button |
 
+### Colour a word in the text
+
+To show "text" in blue in "this is a text block": select **text** in the rich text, press **Underline** in the toolbar, then in the **Style** tab set **Marked text color** to Blue. Every underlined word of the block takes that colour (and loses its underline); with None they stay underlined. The toolbar has no colour picker because Edge Delivery doesn't publish inline colours (they would show in the editor only).
+
 ### Authoring Step 2: Set its options
 
 Open the **Style** tab of the dialog. Screenshot: Not recorded.
@@ -182,6 +188,7 @@ Open the **Style** tab of the dialog. Screenshot: Not recorded.
 - **Maximum width:** 75% / 66% / 50% (`width-75`, `width-66`, `width-50`) or Fixed Width (`width-fixed-824`, at most 824px) from 641px, centred or right-aligned with the Alignment.
 - **Columns:** Two columns (`columns-2`) from 641px; headings stay with the text after them, list items and buttons aren't split.
 - **Second Text:** the Text's last paragraph and the Second Text's first run on as one line, joined by a space; Second Text Color Default (`second-text-default`, `--color-text-default` #0C0C0D, white on Dark, Dark Green and Navy backgrounds) or Gray (`second-text-gray`, `--slate-600` #767676, 4.5:1 on white; the light secondary text colour on Dark, Dark Green and Navy backgrounds) or Blue (`second-text-blue`, `--color-text-brand` #216AC3, 5.4:1 on white; #A7C8F1 on Dark, Dark Green and Navy backgrounds, back to #216AC3 in a Grey Teaser or Columns Container); a block saved before the option had a value has neither class and takes the text colour, as Default. Without a Second Text the block renders as before.
+- **Marked text color:** the underlined words (`<u>`, the toolbar's Underline) of both texts take the colour instead of the underline: Blue (`mark-blue`, `--color-text-brand` #216AC3, 5.4:1 on white; #A7C8F1 on Dark, Dark Green and Navy backgrounds), Gray (`mark-gray`, `--color-text-neutral-tertiary` #767676, 4.5:1 on white; the light secondary text colour on the dark backgrounds), Green (`mark-green`, the brand Dark green `--color-bg-dark-green` #003B39, 12.5:1 on white; the design system has no light green, so on the dark backgrounds it is the default text colour); back to the light-background colours in a Grey Teaser or Columns Container. None (no class) keeps the underline, so Text Blocks authored before are unchanged.
 - **Enable Text Animation** (`textanimation`): the words of both texts fade in out of a blur in their place (on their line, without moving), one after another, following the visitor's scrolling: as the text moves up from the bottom of the viewport to its upper half the words appear one by one, about three fading in at a time whatever the length of the text (each word's fade is sized by the word count, `--text-block-word-count`, at most 20% of the scroll; hidden until their turn), and scrolling back hides them again (a scroll-driven view timeline, `--text-block-scroll-start` / `-span` / `-overlap`; no script while scrolling). Browsers without scroll-driven animations play the words in time instead (1.2s each, 0.08s apart, at most 30 steps) each time the text comes into view; the markup stays as authored (each word of the text nodes is wrapped in place); not in Universal Editor edit mode or for reduced motion.
 
 ## Complete Authoring Example
@@ -197,6 +204,7 @@ Short paragraphs; two columns only for longer text; headings in order (H2 then H
 - The text's own semantics (headings, lists, links) as authored; text alignment and width don't change the reading order.
 - Two columns read top to bottom, then the second column (CSS columns keep the DOM order).
 - Links and buttons as in a Text; the toolbar offers only published formats.
+- Marked text color is colour only (WCAG 1.4.1): don't let the colour alone carry meaning; the three colours meet 4.5:1 on white and, as described in Variations, on the dark backgrounds.
 - Enable Text Animation keeps the text's semantics (the words are spans inside the authored elements; links keep their underline) and doesn't play for visitors who prefer reduced motion.
 
 ## Data Layer and Analytics
@@ -234,11 +242,11 @@ blocks/text-block/
 <!-- END GENERATED: files -->
 
 - **JavaScript (`text-block.js`):** `readTextBlock` reads the rich text rows `text` and `textSecondary` (`readProperties`: the row name arrives as `textsecondary`; each null without content); `fromCell` moves the Text into `div.text-block-content` with its instrumentation, or, with a Second Text, both into `div.primary-text` and `div.second-text` inside it, joined by a space. Without either text: an empty block, and in the editor a hint (placeholder `textBlockEmpty`). With `textanimation`, `revealWords` wraps each word of the content's text nodes in `span.text-block-word` (numbered on across both texts, `--text-block-word`) and gives each word its place along the scroll (`--text-block-word-progress`, 0 to 1); with scroll-driven animations (`CSS.supports('animation-timeline: view()')`) the content gets `text-block-scroll-reveal` and the CSS view timeline does the rest; elsewhere it toggles `text-block-revealed` with the content's visibility, so the reveal plays again on every visit (`watchVisibility`, `utils/viewport.js`; skipped for `isEditing` and `prefersReducedMotion`, `utils/environment.js`).
-- **CSS (`text-block.css`):** Text size, Alignment, Maximum width and Columns (from 641px), the page gutter in Full Width sections and the Fixed Width side padding (16 / 24 / 80px), the Second Text (`display: contents` wrappers, the joined paragraphs inline) and its colour, the word reveal (`--text-block-word-*` timing, `text-block-word-reveal` keyframes), and the editor hint; the text itself keeps styles/styles.css.
+- **CSS (`text-block.css`):** Text size, Alignment, Maximum width and Columns (from 641px), the page gutter in Full Width sections and the Fixed Width side padding (16 / 24 / 80px), the Second Text (`display: contents` wrappers, the joined paragraphs inline) and its colour, the Marked text color (`u` inside `.text-block-content`, no script), the word reveal (`--text-block-word-*` timing, `text-block-word-reveal` keyframes), and the editor hint; the text itself keeps styles/styles.css.
 - **Input DOM (what AEM delivers):** `<div class="text-block size-large width-66 align-center"><div><div>text</div><div><p>…</p><ul>…</ul></div></div></div>`.
 - **Rendered DOM:** `<div class="text-block …"><div class="text-block-content"><p>…</p><ul>…</ul><p class="button-wrapper"><a class="button primary">…</a></p></div></div>`.
-- **Model (`_text-block.json`):** Content: the built-in Text's rich text `text` and the Second Text `textSecondary` (not `second_text`: an underscore name is a grouped field, which key-value blocks don't deliver); Style: `classes_textanimation`, `classes_secondtextcolor`, `classes_textsize`, `classes_textalign`, `classes_textwidth`, `classes_textcolumns`; Additional (shared). The definition's template names the Text component's `richtext` filter (its RTE toolbar).
-- **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Text with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (none), and offered next to the built-in in the `section`, `columns-container` and `tabs` filters.
+- **Model (`_text-block.json`):** Content: the built-in Text's rich text `text` and the Second Text `textSecondary` (not `second_text`: an underscore name is a grouped field, which key-value blocks don't deliver); Style: `classes_textanimation`, `classes_secondtextcolor`, `classes_markcolor`, `classes_textsize`, `classes_textalign`, `classes_textwidth`, `classes_textcolumns`; Additional (shared). The definition's template names the Text component's `richtext` filter (its RTE toolbar).
+- **Tests:** `test/models/proxy-blocks.test.mjs` checks the proxy contract: a key-value block named by its template, every field of the built-in Text with the same name and type, at most three tabs with the shared Additional tab last, no collapsing field names other than the built-in's own (none), and offered next to the built-in in the `section`, `columns-container` and `tabs` filters. `test/text-block/mark-color.test.mjs` checks the Marked text color: a Style tab select defaulting to None, Blue / Gray / Green each styled in the CSS with semantic tokens, and the toolbar's Underline (no inline colour tool).
 
 ## Extending the Block
 
@@ -262,6 +270,7 @@ A proxy in the Edge Delivery sense (KB-D-084): a block that reuses a built-in co
 | XB-QA-04 | Toolbar | Edit the text in Universal Editor | The Text component's toolbar |
 | XB-QA-05 | Empty | No text, edit mode | The hint "Text Block: add a Text." |
 | XB-QA-06 | Highlighted Text Blue | Highlighted Text, Color Blue, on White and on a Dark / Navy Section | Highlighted Text #216AC3 on white, #A7C8F1 on dark |
+| XB-QA-07 | Marked text color | "this is a text block" with "text" underlined; Marked text color Blue, Gray, Green, None; on White and on a Dark Section; then publish | "text" #216AC3 / #767676 / #003B39 without underline on white (#A7C8F1 / light grey / white on dark); underlined with None; the same on aem.page / aem.live as in the editor |
 
 ## Troubleshooting
 
@@ -279,6 +288,7 @@ Authored content only; links are authored paths or URLs (no script URLs are crea
 ## Known Limitations
 
 - Maximum width and Columns are the same for every width from 641px.
+- Marked text color is one colour per block, and while it is set underline can't be used as an underline in that block. A per-word colour would need a mark Edge Delivery publishes for each colour (KB-D-123).
 - Content authored with the built-in Text isn't converted.
 - Converting a key-value block whose rich text has two or more paragraphs with md2jcr (DA to AEM import tooling) fails or misreads the row (a tooling limitation; AEM authoring and delivery are not affected).
 
@@ -301,6 +311,7 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Date | Change | Decision |
 | --- | --- | --- |
+| 28 December 2026 | Marked text color (`classes_markcolor`: None / Blue / Gray / Green): colours the words underlined in the rich text | KB-D-123 |
 | 22 December 2026 | Highlighted Text Color Blue (`second-text-blue`, `--color-text-brand`: #216AC3, #A7C8F1 on the dark backgrounds) | — |
 | 12 December 2026 | The 16 / 24 / 80px side padding applies only with Maximum width Fixed Width; other Text Blocks take the page gutter in Full Width sections again (14 / 64 / 100px) | — |
 | 10 December 2026 | Maximum width Fixed Width (`width-fixed-824`, 824px); Maximum width and Columns from 641px (was 768px); side padding 16 / 24 / 80px on every Text Block, in every section (was the page gutter 14 / 64 / 100px in Full Width sections); bold text in list items medium; Highlighted Text Gray as `--color-text-neutral-tertiary` (#767676) | — |

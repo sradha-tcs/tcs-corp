@@ -37904,6 +37904,32 @@
       {
         "component": "select",
         "valueType": "string",
+        "name": "classes_markcolor",
+        "label": "Marked text color",
+        "value": "",
+        "description": "Colours the words you mark in the Text and Highlighted Text: select them and press Underline in the toolbar. None: marked words stay underlined.",
+        "options": [
+          {
+            "name": "None",
+            "value": ""
+          },
+          {
+            "name": "Blue",
+            "value": "mark-blue"
+          },
+          {
+            "name": "Gray",
+            "value": "mark-gray"
+          },
+          {
+            "name": "Green",
+            "value": "mark-green"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
         "name": "classes_textsize",
         "label": "Text size",
         "value": "",

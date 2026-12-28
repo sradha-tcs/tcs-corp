@@ -55,6 +55,38 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 }
 
 /*
+ * Marked text color: the words the author underlined (<u>, the RTE's Underline; Edge Delivery
+ * publishes no inline colour, so the mark is semantic and the colour a block class) take the
+ * chosen colour instead of the underline, in both texts. Blue the brand text colour (#216ac3,
+ * 5.4:1 on white; #a7c8f1 on the dark backgrounds, by the theme contract); Gray #767676 (4.5:1 on
+ * white), the light secondary text on dark backgrounds; Green the brand Dark green #003b39
+ * (12.5:1 on white; no light green token: the default text colour on the dark backgrounds)
+ */
+.text-block:is(.mark-blue, .mark-gray, .mark-green) .text-block-content u {
+  text-decoration: none;
+}
+
+.text-block.mark-blue .text-block-content u {
+  color: var(--color-text-brand);
+}
+
+.text-block.mark-gray .text-block-content u {
+  color: var(--color-text-neutral-tertiary);
+}
+
+.text-block.mark-green .text-block-content u {
+  color: var(--color-bg-dark-green);
+}
+
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .text-block.mark-gray:not(:is(.teaser, .block.columns-container).bg-grey *) .text-block-content u {
+  color: var(--color-text-secondary);
+}
+
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .text-block.mark-green:not(:is(.teaser, .block.columns-container).bg-grey *) .text-block-content u {
+  color: var(--color-text-default);
+}
+
+/*
  * Enable Text Animation (text-block.js revealWords): the words fade in out of a blur in their place, one
  * after another. With scroll-driven animations they follow the scroll (below); elsewhere they
  * play each time the text comes into view (each 0.08s after the one before, at most 30 steps),
