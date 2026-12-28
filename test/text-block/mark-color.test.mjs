@@ -1,4 +1,4 @@
-// Text Block Marked text color: the RTE's Underline marks the words (Edge Delivery publishes no
+// Text Block Colour (KB-D-123): the RTE's Underline marks the words (Edge Delivery publishes no
 // inline colour), a Style tab select colours them through a block class. node --test
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,9 +12,10 @@ const css = read('blocks/text-block/text-block.css');
 const field = model.fields.find((f) => f.name === 'classes_markcolor');
 const colours = field.options.map((o) => o.value).filter(Boolean);
 
-describe('Text Block Marked text color', () => {
-  it('is a block class select on the Style tab (npm run build:json was run)', () => {
+describe('Text Block Colour', () => {
+  it('is a block class select named Colour on the Style tab (npm run build:json was run)', () => {
     assert.equal(field.component, 'select');
+    assert.equal(field.label, 'Colour');
     const tabs = model.fields.filter((f) => f.component === 'tab');
     const tabOf = (f) => tabs.filter((t) => model.fields.indexOf(t) < model.fields.indexOf(f)).pop();
     assert.equal(tabOf(field).name, 'styleTab');
@@ -36,6 +37,13 @@ describe('Text Block Marked text color', () => {
       const colour = rule.match(/color:\s*([^;]+);/);
       if (colour) assert.match(colour[1], /^var\(--color-/, rule);
     });
+  });
+
+  it('has the Text as its only rich text: Highlighted Text and its colour are removed', () => {
+    const names = model.fields.map((f) => f.name);
+    assert.deepEqual(model.fields.filter((f) => f.component === 'richtext').map((f) => f.name), ['text']);
+    assert.ok(!names.includes('textSecondary') && !names.includes('classes_secondtextcolor'));
+    assert.doesNotMatch(css, /second-text/);
   });
 
   it('relies on the toolbar Underline, whose <u> Edge Delivery publishes', () => {

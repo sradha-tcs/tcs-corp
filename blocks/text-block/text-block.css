@@ -1,7 +1,7 @@
 /*
  * Text Block: the rich text keeps the site's text styles (paragraphs, headings, lists, links and
  * buttons of styles/styles.css), as the built-in Text; the Style tab's block classes set its size,
- * alignment, maximum width and columns.
+ * alignment, maximum width, columns and the colour of its underlined words.
  */
 .text-block .text-block-content > :first-child {
   margin-top: 0;
@@ -12,52 +12,9 @@
 }
 
 /*
- * Second Text: the two texts are part of one content (their wrappers don't make boxes); the
- * Text's last paragraph and the Second Text's first run on as one line
- */
-.text-block .text-block-content > :is(.primary-text, .second-text) {
-  display: contents;
-}
-
-.text-block .text-block-content > .primary-text > :first-child {
-  margin-top: 0;
-}
-
-.text-block .text-block-content > .second-text > :last-child {
-  margin-bottom: 0;
-}
-
-.text-block .primary-text > :last-child,
-.text-block .second-text > :first-child {
-  display: inline;
-  margin: 0;
-}
-
-/*
- * Second Text Color: Default #0c0c0d (the text colour, white on the dark backgrounds); Gray
- * #767676 (4.5:1 on white), the light secondary text on dark backgrounds; Blue the brand text colour
- * (#216ac3, 5.4:1 on white; #a7c8f1 on the dark backgrounds, by the theme contract)
- */
-.text-block.second-text-default .second-text {
-  color: var(--color-text-default);
-}
-
-.text-block.second-text-gray .second-text {
-  color: var(--color-text-neutral-tertiary);
-}
-
-.text-block.second-text-blue .second-text {
-  color: var(--color-text-brand);
-}
-
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .text-block.second-text-gray:not(:is(.teaser, .block.columns-container).bg-grey *) .second-text {
-  color: var(--color-text-secondary);
-}
-
-/*
- * Marked text color: the words the author underlined (<u>, the RTE's Underline; Edge Delivery
+ * Colour (KB-D-123): the words the author underlined (<u>, the RTE's Underline; Edge Delivery
  * publishes no inline colour, so the mark is semantic and the colour a block class) take the
- * chosen colour instead of the underline, in both texts. Blue the brand text colour (#216ac3,
+ * chosen colour instead of the underline. Blue the brand text colour (#216ac3,
  * 5.4:1 on white; #a7c8f1 on the dark backgrounds, by the theme contract); Gray #767676 (4.5:1 on
  * white), the light secondary text on dark backgrounds; Green the brand Dark green #003b39
  * (12.5:1 on white; no light green token: the default text colour on the dark backgrounds)
