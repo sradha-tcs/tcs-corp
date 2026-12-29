@@ -1,14 +1,14 @@
-@page { size: A4; margin: 18mm 16mm 18mm; }
+@page { size: A4; margin: 15mm 15mm 16mm; }
 * { box-sizing: border-box; }
-body { font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0c0c0d; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+body { font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0c0c0d; font-size: 9.8pt; line-height: 1.45; margin: 0; }
 .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; border-left: 8px solid #1853a0; padding-left: 14mm; }
 .cover .kicker { color: #1853a0; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 10pt; }
 .cover h1 { font-size: 30pt; line-height: 1.15; margin: 6mm 0 4mm; }
 .cover p { color: #525252; font-size: 12pt; max-width: 140mm; margin: 0 0 2mm; }
 .cover table { margin-top: 12mm; width: 140mm; }
-h2 { color: #1853a0; font-size: 16pt; margin: 9mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 1px solid #b2b2b2; page-break-after: avoid; }
+h2 { color: #1853a0; font-size: 14pt; margin: 6mm 0 2.5mm; padding-bottom: 1.5mm; border-bottom: 1px solid #b2b2b2; page-break-after: avoid; }
 h2.newpage { page-break-before: always; margin-top: 0; }
-h3 { font-size: 12pt; margin: 6mm 0 2mm; page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 4mm 0 1.5mm; page-break-after: avoid; }
 h4 { font-size: 10.5pt; margin: 4mm 0 1mm; page-break-after: avoid; }
 p, ul, ol { margin: 0 0 2.5mm; }
 li { margin-bottom: 1mm; }
@@ -37,3 +37,13 @@ tr:nth-child(even) td { background: #fafafa; }
 .lane > div:nth-last-child(-n+2) { border-bottom: 0; }
 .lane .who { background: #eef3fa; color: #1853a0; font-weight: 600; }
 .box { display: inline-block; border: 1px solid #1853a0; border-radius: 4px; padding: 0 1.5mm; font-size: 8.5pt; color: #1853a0; background: #fff; }
+.title { border-left: 6px solid #1853a0; padding: 1mm 0 1mm 6mm; margin-bottom: 2mm; }
+.title .kicker { color: #1853a0; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 8.5pt; }
+.title h1 { font-size: 20pt; line-height: 1.2; margin: 2mm 0; }
+.title p { color: #525252; font-size: 10.5pt; margin: 0 0 2mm; }
+.title .meta { margin: 0; font-size: 8.8pt; }
+.title .meta td { border: 0; padding: .6mm 2mm .6mm 0; background: none !important; }
+.title .meta td:nth-child(odd) { color: #525252; width: 22mm; }
+.diagram { margin: 2mm 0 3mm; page-break-inside: avoid; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.legend td:first-child { color: #1853a0; text-align: center; }

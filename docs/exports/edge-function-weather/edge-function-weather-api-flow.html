@@ -7,122 +7,170 @@
 </head>
 <body>
 
-<section class="cover">
+<header class="title">
   <div class="kicker">TCS Corporate Website · Edge Delivery Services · Proof of concept</div>
-  <h1>Edge Function Weather API<br>End-to-end flow and connectivity</h1>
-  <p>How the weather block, the AEM author (Universal Editor), Edge Delivery Services and the AEM Edge Function work together: who calls whom, with which URL and which data, from authoring to the visitor's browser and the AI crawlers.</p>
-  <table>
-    <tr><td>Block</td><td><code>blocks/edge-function-weather-api</code> (Edge Function Weather API)</td></tr>
-    <tr><td>Edge function</td><td><code>docs/exports/edge-function-weather/</code> (files for the AEM Edge Functions boilerplate project; not part of the site)</td></tr>
-    <tr><td>Branch</td><td><code>feature/poc-weather</code> (no pull request; not on main)</td></tr>
-    <tr><td>Decisions</td><td>KB-D-128 (block and weather integration), KB-D-129 (llms.txt); both Proposed</td></tr>
-    <tr><td>Data source</td><td>Open-Meteo forecast and geocoding APIs (free, no key; CC BY 4.0), called only by the edge function</td></tr>
-    <tr><td>Audience</td><td>Developers, architects, authors, QA and support</td></tr>
-    <tr><td>Date</td><td>29 December 2026</td></tr>
+  <h1>Edge Function Weather API: end-to-end flow and connectivity</h1>
+  <p>How the weather block, the AEM author (Universal Editor), Edge Delivery Services and the AEM Edge Function work together, and how the weather data reaches the page.</p>
+  <table class="meta">
+    <tr><td>Block</td><td><code>blocks/edge-function-weather-api</code></td><td>Branch</td><td><code>feature/poc-weather</code> (not on main)</td></tr>
+    <tr><td>Edge function</td><td><code>docs/exports/edge-function-weather/</code></td><td>Decisions</td><td>KB-D-128, KB-D-129 (Proposed)</td></tr>
+    <tr><td>Data source</td><td>Open-Meteo (free, no key, CC BY 4.0)</td><td>Date</td><td>29 December 2026</td></tr>
   </table>
-</section>
+</header>
 
-<section class="toc">
-  <h2 style="margin-top:0">Contents</h2>
-  <ol>
-    <li>Summary</li>
-    <li>The parts and what each does</li>
-    <li>The short answer: how the data reaches the page</li>
-    <li>Flow 1: authoring in Universal Editor</li>
-    <li>Flow 2: publishing</li>
-    <li>Flow 3: a visitor opens the page</li>
-    <li>Flow 4: Use my location</li>
-    <li>Flow 5: AI crawlers (weather in the HTML)</li>
-    <li>Connectivity: author, edge function and CORS</li>
-    <li>The edge function</li>
-    <li>The block</li>
-    <li>Setup: local, author and deployment</li>
-    <li>Security and privacy</li>
-    <li>AI crawlability</li>
-    <li>Troubleshooting</li>
-    <li>What was tested</li>
-    <li>Files</li>
-  </ol>
-</section>
+<h2>1. Summary</h2>
+<p>The <b>Edge Function Weather API</b> block shows the current weather and 0, 3, 5 or 7 forecast days for a City the author sets, or for the visitor's location after a click on <i>Use my location</i>. The block never calls a weather API itself: its <b>only data source is an edge function</b> (AEM Edge Functions, Fastly Compute) that answers <code>GET /weather</code>. The edge function looks up the City and the forecast at Open-Meteo, caches both and answers with JSON. With <code>SITE_ORIGIN</code> set, it also serves the site's pages with the weather written into the HTML, for AI crawlers that don't run JavaScript.</p>
+<div class="tip"><b>The key point.</b> The AEM author stores only the <i>Edge function URL</i> (a text field). Neither the AEM author nor Edge Delivery Services ever calls the edge function. The <b>browser</b> showing the page calls it (the author's browser in Universal Editor, the visitor's browser on the site), and the edge function calls Open-Meteo.</div>
 
-<h2 class="newpage">1. Summary</h2>
-<p>The <b>Edge Function Weather API</b> block shows the current weather (temperature, condition, feels like, humidity, wind) and 0, 3, 5 or 7 forecast days for a City the author sets, or for the visitor's location after a click on <i>Use my location</i>.</p>
-<p>The block never calls a weather API itself. Its <b>only data source is an edge function</b>: an AEM Edge Function (Fastly Compute, built on Adobe's AEM Edge Functions boilerplate) that answers <code>GET /weather</code>. The edge function looks up the City (Open-Meteo geocoding), reads the forecast (Open-Meteo forecast API), caches both and answers with JSON. The block renders that JSON in the browser.</p>
-<p>The same edge function can also serve the site's pages and write the weather into their HTML (a summary sentence, the page language and structured data), so AI crawlers that don't run JavaScript read the weather too.</p>
-<div class="tip"><b>The key point.</b> The AEM author stores only the <i>Edge function URL</i> (a text field). Neither AEM author nor Edge Delivery Services ever calls the edge function on the server. The <b>browser</b> that shows the page (the author's in Universal Editor, the visitor's on the site) calls the edge function, and the edge function calls Open-Meteo.</div>
-
-<h2>2. The parts and what each does</h2>
 <table>
-  <tr><th style="width:38mm">Part</th><th>Role in the flow</th><th style="width:44mm">Where it runs</th></tr>
-  <tr><td>Author (person)</td><td>Adds the block in Universal Editor, fills in Title, Description, City, Edge function URL, Units, Forecast days and the switches; publishes the page</td><td>A browser</td></tr>
-  <tr><td>AEM author</td><td>Stores the page and the block's fields (JCR); renders the page for Universal Editor with the site code of the branch the editor uses; publishes the page to Edge Delivery Services. <b>Never calls the edge function</b></td><td>AEM as a Cloud Service (author)</td></tr>
-  <tr><td>Site code (block)</td><td><code>edge-function-weather-api.js</code>: reads the fields, calls the Edge function URL with <code>fetch</code>, renders the card. Served from the GitHub branch (code sync)</td><td>The browser showing the page</td></tr>
-  <tr><td>Edge Delivery Services</td><td>Delivers the published page HTML (the block as key-value rows, the Edge function URL among them) and the site code at <code>*.aem.page</code> / <code>*.aem.live</code> and the production domain. <b>Never calls the edge function</b></td><td>Adobe's CDN</td></tr>
-  <tr><td>Edge function</td><td><code>GET /weather</code>: geocoding + forecast, cached, JSON with CORS. With <code>SITE_ORIGIN</code> set: serves the site's pages and writes the weather into the HTML</td><td>Locally <code>aio aem edge-functions serve</code> at <code>http://127.0.0.1:7676</code>; deployed on the AEM CDN</td></tr>
-  <tr><td>Open-Meteo</td><td>Geocoding (<code>geocoding-api.open-meteo.com/v1/search</code>) and forecast (<code>api.open-meteo.com/v1/forecast</code>)</td><td>Internet; called only by the edge function</td></tr>
-  <tr><td>Visitor / crawler</td><td>Opens the page. A browser runs the block (live weather); a crawler that doesn't run JavaScript reads only the HTML</td><td>Anywhere</td></tr>
+  <tr><th style="width:34mm">Part</th><th>Role</th><th style="width:42mm">Runs on</th></tr>
+  <tr><td>AEM author</td><td>Stores the block's fields and publishes the page. Never calls the edge function</td><td>AEM as a Cloud Service</td></tr>
+  <tr><td>Edge Delivery Services</td><td>Delivers the page HTML (the block's settings as rows) and the site code</td><td><code>*.aem.page</code>, <code>*.aem.live</code>, production domain</td></tr>
+  <tr><td>Block (site code)</td><td>Reads the fields, calls the Edge function URL with <code>fetch</code> and renders the card</td><td>The browser showing the page</td></tr>
+  <tr><td>Edge function</td><td><code>GET /weather</code>: geocoding and forecast, cached, JSON with CORS. Optionally the site's pages with the weather in the HTML</td><td>Local: <code>http://127.0.0.1:7676</code>. Deployed: the AEM CDN</td></tr>
+  <tr><td>Open-Meteo</td><td>Geocoding (City → coordinates) and forecast APIs</td><td>Internet, called only by the edge function</td></tr>
 </table>
 
-<h2>3. The short answer: how the data reaches the page</h2>
-<div class="flow">
-  <div class="step"><b>1 · Author</b> sets <i>City</i> = Hyderabad and <i>Edge function URL</i> = <code>/weather</code> (or <code>http://127.0.0.1:7676/weather</code> for a local test). AEM stores the text; nothing is fetched.</div>
-  <div class="arrow">▼ publish</div>
-  <div class="step"><b>2 · Edge Delivery Services</b> delivers the page HTML: the block as rows <code>city | hyderabad</code>, <code>endpoint | /weather</code>, … and the site code.</div>
-  <div class="arrow">▼ the browser runs the block</div>
-  <div class="step"><b>3 · Browser</b> → <code>GET {Edge function URL}?city=hyderabad&amp;units=metric&amp;days=3</code></div>
-  <div class="arrow">▼</div>
-  <div class="step"><b>4 · Edge function</b> → Open-Meteo geocoding (<i>hyderabad</i> → 17.38, 78.46, Hyderabad, India; cached 1 day) → Open-Meteo forecast (cached 5 minutes)</div>
-  <div class="arrow">▼ JSON (Open-Meteo format + <code>location</code>), CORS headers</div>
-  <div class="step"><b>5 · Browser</b> renders the card: Hyderabad, India · 30°C · Clear sky · Feels like · Humidity · Wind · forecast days.</div>
-</div>
-<p>In Universal Editor the same happens in the <b>author's</b> browser (step 3 onwards), which is why the edge function must accept the author's origin (CORS, section 9).</p>
+<h2>2. The flow at a glance</h2>
+<figure class="diagram">
+<svg viewBox="0 0 710 430" xmlns="http://www.w3.org/2000/svg" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="dt">
+  <title id="dt">Flow between the author, AEM, Edge Delivery Services, the browser, the edge function, Open-Meteo and AI crawlers</title>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1853a0"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b7791f"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#626262"/></marker>
+  </defs>
 
-<h2 class="newpage">4. Flow 1: authoring in Universal Editor</h2>
-<div class="lane">
-  <div class="who">Author</div><div>Opens the page in Universal Editor (the editor's site code reference points at the branch, e.g. <code>feature-poc-weather</code>), adds <b>Edge Function Weather API</b> to a section (also Columns Container columns and Tabs Container tabs), fills in the fields.</div>
-  <div class="who">AEM author</div><div>Saves each field on the block's node (JCR). Renders the page with the branch's site code, inside the editor's frame.</div>
-  <div class="who">Block (author's browser)</div><div>Decorates the block: reads the fields; with an Edge function URL, calls it with <code>fetch</code> (8 seconds at most); without one, shows the hint <i>“Add an Edge function URL (Content tab) to show the weather.”</i> (only in the editor; on the site: <i>“The weather isn't available right now.”</i>).</div>
-  <div class="who">Edge function</div><div>Answers the weather JSON with <code>Access-Control-Allow-Origin</code> for the author's origin (run locally: any origin, plus <code>Access-Control-Allow-Private-Network</code>, section 9).</div>
-  <div class="who">Author</div><div>Sees the live card in the editor. Changing a field re-renders the block (and fetches again).</div>
-</div>
-<div class="note"><b>A local edge function only works for the author on the machine that runs it.</b> <code>127.0.0.1</code> is always “this computer”: another author's browser would call its own computer and get no answer. Chrome may ask to allow access to devices on the local network the first time (allow it); a page in a frame may be refused, then open the page in a new tab.</div>
+  <!-- lane labels -->
+  <text x="10" y="12" font-size="9" fill="#626262" font-weight="600" letter-spacing=".06em">AUTHORING AND PUBLISHING</text>
+  <text x="10" y="184" font-size="9" fill="#626262" font-weight="600" letter-spacing=".06em">SHOWING THE PAGE</text>
+  <line x1="10" y1="168" x2="700" y2="168" stroke="#e6e6e6"/>
 
-<h3>Fields the author sets</h3>
-<table>
-  <tr><th style="width:24mm">Tab</th><th style="width:38mm">Field</th><th>What it does</th></tr>
-  <tr><td>Content</td><td>Title, Heading level</td><td>The card's heading (H1–H4, H2 by default)</td></tr>
-  <tr><td>Content</td><td>Description</td><td>Rich text under the title. In the page's HTML, so crawlers read it; stays when the weather can't load</td></tr>
-  <tr><td>Content</td><td>City</td><td>Shown until the visitor shares their location; the edge function finds it (Open-Meteo geocoding, first match). Empty: only the visitor's location</td></tr>
-  <tr><td>Content</td><td>Edge function URL (required)</td><td><code>https://…</code>, a site path (<code>/weather</code>), or for a local test <code>http://localhost…</code>, <code>http://127.0.0.1…</code>, <code>http://[::1]…</code>. Anything else is ignored. Empty: no weather</td></tr>
-  <tr><td>Display</td><td>Units</td><td>Metric (°C, km/h) or Imperial (°F, mph); the edge function asks Open-Meteo for them (nothing is converted in the browser)</td></tr>
-  <tr><td>Display</td><td>Forecast days</td><td>None, 3, 5 or 7</td></tr>
-  <tr><td>Display</td><td>Offer the visitor's location</td><td>On: a <i>Use my location</i> button (the browser asks only when it is clicked)</td></tr>
-  <tr><td>Display</td><td>Fill the page</td><td>On: the navy card fills the window below the header (the full window when the page hides its header)</td></tr>
-  <tr><td>Additional</td><td>Anchor ID, Hide block, Animation, Padding, Margin</td><td>The site's standard block options</td></tr>
+  <!-- row 1 -->
+  <rect x="10" y="22" width="150" height="62" rx="8" fill="#fff" stroke="#1853a0"/>
+  <text x="85" y="46" font-size="11.5" font-weight="700" fill="#1853a0" text-anchor="middle">Author</text>
+  <text x="85" y="63" font-size="9" fill="#303030" text-anchor="middle">Universal Editor</text>
+  <text x="85" y="75" font-size="9" fill="#303030" text-anchor="middle">(in a browser)</text>
+
+  <rect x="280" y="22" width="150" height="62" rx="8" fill="#eef3fa" stroke="#1853a0"/>
+  <text x="355" y="46" font-size="11.5" font-weight="700" fill="#1853a0" text-anchor="middle">AEM author</text>
+  <text x="355" y="63" font-size="9" fill="#303030" text-anchor="middle">stores the fields</text>
+  <text x="355" y="75" font-size="9" fill="#303030" text-anchor="middle">(City, Edge function URL …)</text>
+
+  <rect x="550" y="22" width="150" height="62" rx="8" fill="#eef3fa" stroke="#1853a0"/>
+  <text x="625" y="46" font-size="11.5" font-weight="700" fill="#1853a0" text-anchor="middle">Edge Delivery</text>
+  <text x="625" y="63" font-size="9" fill="#303030" text-anchor="middle">page HTML + site code</text>
+  <text x="625" y="75" font-size="9" fill="#303030" text-anchor="middle">aem.page / aem.live / domain</text>
+
+  <!-- 1, 2 -->
+  <line x1="160" y1="53" x2="278" y2="53" stroke="#1853a0" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text x="219" y="45" font-size="9" fill="#1853a0" text-anchor="middle"><tspan font-weight="700">1</tspan> fields (text)</text>
+  <line x1="430" y1="53" x2="548" y2="53" stroke="#1853a0" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text x="489" y="45" font-size="9" fill="#1853a0" text-anchor="middle"><tspan font-weight="700">2</tspan> publish</text>
+  <text x="489" y="68" font-size="8.5" fill="#626262" text-anchor="middle">settings only,</text>
+  <text x="489" y="79" font-size="8.5" fill="#626262" text-anchor="middle">no weather</text>
+
+  <!-- row 2 -->
+  <rect x="10" y="200" width="150" height="76" rx="8" fill="#fff" stroke="#1853a0"/>
+  <text x="85" y="224" font-size="11.5" font-weight="700" fill="#1853a0" text-anchor="middle">Browser</text>
+  <text x="85" y="241" font-size="9" fill="#303030" text-anchor="middle">author's or visitor's</text>
+  <text x="85" y="253" font-size="9" fill="#303030" text-anchor="middle">runs the block's code,</text>
+  <text x="85" y="265" font-size="9" fill="#303030" text-anchor="middle">renders the card</text>
+
+  <rect x="280" y="200" width="150" height="76" rx="8" fill="#1853a0" stroke="#1853a0"/>
+  <text x="355" y="224" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Edge function</text>
+  <text x="355" y="241" font-size="9" fill="#fff" text-anchor="middle">GET /weather (JSON)</text>
+  <text x="355" y="253" font-size="9" fill="#fff" text-anchor="middle">pages with the weather</text>
+  <text x="355" y="265" font-size="9" fill="#fff" text-anchor="middle">CORS · cache</text>
+
+  <rect x="550" y="200" width="150" height="76" rx="8" fill="#f5f5f5" stroke="#8e8e8e"/>
+  <text x="625" y="224" font-size="11.5" font-weight="700" fill="#303030" text-anchor="middle">Open-Meteo</text>
+  <text x="625" y="241" font-size="9" fill="#303030" text-anchor="middle">geocoding API</text>
+  <text x="625" y="253" font-size="9" fill="#303030" text-anchor="middle">forecast API</text>
+  <text x="625" y="265" font-size="9" fill="#303030" text-anchor="middle">(no key)</text>
+
+  <!-- editor: author works in a browser -->
+  <line x1="85" y1="84" x2="85" y2="198" stroke="#626262" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ag)"/>
+  <text x="93" y="118" font-size="8.5" fill="#626262">in the editor, the</text>
+  <text x="93" y="129" font-size="8.5" fill="#626262">author's browser</text>
+  <text x="93" y="140" font-size="8.5" fill="#626262">runs the block too</text>
+
+  <!-- 3 page to browser -->
+  <line x1="560" y1="84" x2="162" y2="206" stroke="#1853a0" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text x="340" y="133" font-size="9" fill="#1853a0" text-anchor="middle" transform="rotate(-17 340 133)"><tspan font-weight="700">3</tspan> page HTML + site code</text>
+
+  <!-- 4, 5 browser <-> edge fn -->
+  <line x1="160" y1="226" x2="278" y2="226" stroke="#1853a0" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text x="219" y="218" font-size="9" fill="#1853a0" text-anchor="middle"><tspan font-weight="700">4</tspan> GET /weather?city=…</text>
+  <line x1="280" y1="254" x2="162" y2="254" stroke="#1853a0" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text x="219" y="268" font-size="9" fill="#1853a0" text-anchor="middle"><tspan font-weight="700">6</tspan> JSON + CORS</text>
+
+  <!-- 5 edge fn <-> open-meteo -->
+  <line x1="430" y1="226" x2="548" y2="226" stroke="#1853a0" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text x="489" y="218" font-size="9" fill="#1853a0" text-anchor="middle"><tspan font-weight="700">5</tspan> geocode, forecast</text>
+  <line x1="550" y1="254" x2="432" y2="254" stroke="#1853a0" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text x="489" y="268" font-size="8.5" fill="#626262" text-anchor="middle">cached 1 day / 5 min</text>
+
+  <!-- crawler path (dashed orange) -->
+  <rect x="280" y="352" width="150" height="56" rx="8" fill="#fcf4e0" stroke="#b7791f"/>
+  <text x="355" y="375" font-size="11.5" font-weight="700" fill="#8a5a12" text-anchor="middle">AI crawler</text>
+  <text x="355" y="392" font-size="9" fill="#303030" text-anchor="middle">reads HTML only (no JS)</text>
+
+  <line x1="335" y1="352" x2="335" y2="278" stroke="#b7791f" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ao)"/>
+  <text x="329" y="318" font-size="9" fill="#8a5a12" text-anchor="end"><tspan font-weight="700">A</tspan> GET page</text>
+  <line x1="375" y1="278" x2="375" y2="350" stroke="#b7791f" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ao)"/>
+  <text x="381" y="312" font-size="9" fill="#8a5a12"><tspan font-weight="700">C</tspan> HTML + weather</text>
+  <text x="381" y="323" font-size="8.5" fill="#8a5a12">summary, lang, JSON-LD</text>
+
+  <line x1="420" y1="200" x2="610" y2="86" stroke="#b7791f" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ao)"/>
+  <text x="560" y="150" font-size="9" fill="#8a5a12" text-anchor="middle" transform="rotate(-31 560 150)"><tspan font-weight="700">B</tspan> fetch page (SITE_ORIGIN)</text>
+
+  <!-- notes -->
+  <rect x="10" y="300" width="232" height="108" rx="8" fill="#eef3fa" stroke="none"/>
+  <text x="22" y="320" font-size="9.5" font-weight="700" fill="#1853a0">The AEM author and Edge Delivery</text>
+  <text x="22" y="333" font-size="9.5" font-weight="700" fill="#1853a0">never call the edge function.</text>
+  <text x="22" y="350" font-size="9" fill="#303030">The browser does (steps 4 and 6).</text>
+  <text x="22" y="366" font-size="9" fill="#303030">Edge function URL:</text>
+  <text x="22" y="380" font-size="9" fill="#303030">· local test: http://127.0.0.1:7676/weather</text>
+  <text x="22" y="394" font-size="9" fill="#303030">· deployed: /weather (same origin)</text>
+
+  <rect x="492" y="300" width="208" height="108" rx="8" fill="#fcf4e0" stroke="none"/>
+  <text x="502" y="320" font-size="9.5" font-weight="700" fill="#8a5a12">Crawler path (A–C), optional</text>
+  <text x="502" y="337" font-size="9" fill="#303030">Runs only when SITE_ORIGIN is set</text>
+  <text x="502" y="351" font-size="9" fill="#303030">and the CDN sends the page to the</text>
+  <text x="502" y="365" font-size="9" fill="#303030">edge function. It gets the weather</text>
+  <text x="502" y="379" font-size="9" fill="#303030">(as in step 5) within 1.5 s, or the</text>
+  <text x="502" y="393" font-size="9" fill="#303030">page is sent unchanged.</text>
+</svg>
+</figure>
+
+<table class="legend">
+  <tr><th style="width:9mm">Step</th><th>What happens</th></tr>
+  <tr><td><b>1</b></td><td>The author adds the block in Universal Editor and sets City (e.g. Hyderabad), Edge function URL, Units, Forecast days and the switches. AEM stores them as text: nothing is fetched.</td></tr>
+  <tr><td><b>2</b></td><td>Publishing sends the page to Edge Delivery Services. The HTML holds only the settings, as key-value rows (e.g. <code>city | hyderabad</code>, <code>endpoint | /weather</code>), never the weather.</td></tr>
+  <tr><td><b>3</b></td><td>A browser opens the page and gets its HTML and the site code. In Universal Editor this is the author's browser.</td></tr>
+  <tr><td><b>4</b></td><td>The block calls <code>GET {Edge function URL}?city=hyderabad&amp;units=metric&amp;days=3</code>, or <code>?latitude=…&amp;longitude=…</code> after <i>Use my location</i>. It waits 8 seconds at most.</td></tr>
+  <tr><td><b>5</b></td><td>The edge function calls Open-Meteo geocoding (<i>hyderabad</i> → 17.38, 78.46, Hyderabad, India; cached for 1 day), then the forecast (cached for 5 minutes).</td></tr>
+  <tr><td><b>6</b></td><td>It answers with JSON in the Open-Meteo format plus <code>location</code>, with CORS headers. The block renders the card. Errors become messages, never an empty block.</td></tr>
+  <tr><td><b>A–C</b></td><td>A crawler requests the page through the edge function. The edge function fetches the page from <code>SITE_ORIGIN</code>, adds a weather <code>summary</code> row, <code>&lt;html lang&gt;</code>, the Description as a paragraph and schema.org WebPage JSON-LD, and sends it on. A visitor's browser still renders the live card.</td></tr>
 </table>
 
-<h2>5. Flow 2: publishing</h2>
-<div class="lane">
-  <div class="who">Author</div><div>Publishes the page (to preview <code>*.aem.page</code>, then live <code>*.aem.live</code> / the production domain).</div>
-  <div class="who">AEM author</div><div>Sends the page to Edge Delivery Services (the site's content source).</div>
-  <div class="who">Edge Delivery Services</div><div>Stores the page HTML. The block is a key-value block: one row per field, e.g. <code>&lt;div&gt;&lt;div&gt;city&lt;/div&gt;&lt;div&gt;hyderabad&lt;/div&gt;&lt;/div&gt;</code>, <code>&lt;div&gt;&lt;div&gt;endpoint&lt;/div&gt;&lt;div&gt;&lt;a href="/weather"&gt;/weather&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;</code>. <i>Fill the page</i> becomes the block class <code>fullpage</code>.</div>
-</div>
-<p>No weather is stored at publishing time: the HTML contains only the settings. The weather is always read when the page is shown (or, through the edge function, when the page is requested: Flow 5).</p>
+<h2>3. The flows in detail</h2>
+<h3>Authoring and publishing</h3>
+<table>
+  <tr><th style="width:24mm">Tab</th><th style="width:44mm">Field</th><th>What it does</th></tr>
+  <tr><td>Content</td><td>Title, Heading level, Description</td><td>Heading (H2 by default) and rich text; both in the HTML, so crawlers read them</td></tr>
+  <tr><td>Content</td><td>City</td><td>Found by the edge function (first match). Empty: only the visitor's location</td></tr>
+  <tr><td>Content</td><td>Edge function URL (required)</td><td><code>https://…</code>, a site path (<code>/weather</code>) or, for a local test, <code>http://localhost…</code> / <code>http://127.0.0.1…</code>. Anything else is ignored</td></tr>
+  <tr><td>Display</td><td>Units, Forecast days</td><td>Metric or Imperial (the edge function asks Open-Meteo for them); None, 3, 5 or 7 days</td></tr>
+  <tr><td>Display</td><td>Offer the visitor's location, Fill the page</td><td>A <i>Use my location</i> button; the card fills the window below the header</td></tr>
+  <tr><td>Additional</td><td>Anchor ID, Hide block, Animation, spacing</td><td>The site's standard block options</td></tr>
+</table>
+<p>In Universal Editor the block calls the edge function from the <b>author's browser</b>, so the author sees the live card while editing. Without an Edge function URL the editor shows <i>“Add an Edge function URL (Content tab) to show the weather.”</i></p>
+<div class="note"><b>A local edge function works only for the author on the computer that runs it.</b> <code>127.0.0.1</code> always means “this computer”. Chrome may ask to allow access to devices on the local network: allow it. If the editor's frame is refused, open the page in a new tab.</div>
 
-<h2 class="newpage">6. Flow 3: a visitor opens the page</h2>
-<div class="flow">
-  <div class="step"><b>Browser → site</b>: <code>GET /language-master/en/weather-api-poc</code> → the page HTML and the site code (Edge Delivery Services).</div>
-  <div class="arrow">▼ <code>decorate(block)</code></div>
-  <div class="step"><b>Block</b>: reads the rows (<code>readProperties</code>): title, headinglevel, description, city, endpoint, units, forecastdays, visitorlocation (and <code>summary</code>, Flow 5). Checks the Edge function URL (<code>endpointOf</code>). Builds the heading, the description, the place line, the status line and the button.</div>
-  <div class="arrow">▼ <code>renderWhenLoaded</code> (a skeleton only if the answer takes more than 150 ms)</div>
-  <div class="step"><b>Browser → edge function</b>: <code>GET /weather?city=hyderabad&amp;units=metric&amp;days=3</code> (8-second timeout)</div>
-  <div class="arrow">▼</div>
-  <div class="step"><b>Edge function → Open-Meteo</b>: <code>geocoding-api.open-meteo.com/v1/search?count=1&amp;language=en&amp;format=json&amp;name=hyderabad</code> (cached 1 day) → <code>api.open-meteo.com/v1/forecast?latitude=17.38&amp;longitude=78.46&amp;current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&amp;daily=weather_code,temperature_2m_max,temperature_2m_min&amp;forecast_days=3&amp;timezone=auto&amp;temperature_unit=celsius&amp;wind_speed_unit=kmh</code> (cached 5 minutes)</div>
-  <div class="arrow">▼ 200 JSON, <code>Cache-Control: public, max-age=300</code>, CORS</div>
-  <div class="step"><b>Block</b>: <code>parseForecast</code> → the card (place from <code>location</code>, condition from the WMO weather code, icons <code>icons/weather-*.svg</code>, forecast days as <code>&lt;time datetime&gt;</code>). Errors become messages (section 11), never an empty block.</div>
-</div>
-
-<h3>The answer the block expects (the contract)</h3>
+<h3>A visitor opens the page: the contract</h3>
+<p>The block reads its rows (<code>readProperties</code>), checks the URL (<code>endpointOf</code>) and calls the edge function. A skeleton appears only if the answer takes longer than 150 ms. The answer must have this shape:</p>
 <pre>{
   "location": { "name": "Hyderabad", "country": "India" },
   "current": { "time": "2026-12-29T15:00", "temperature_2m": 30.4, "apparent_temperature": 31.2,
@@ -130,181 +178,69 @@
   "daily": { "time": ["2026-12-29", "2026-12-30", "2026-12-31"], "weather_code": [1, 3, 2],
              "temperature_2m_max": [30.2, 30, 31], "temperature_2m_min": [19.4, 21, 21] }
 }</pre>
-<p>Any edge function (or another weather source behind it) that answers in this format works with the block; <code>current.temperature_2m</code> is the only required value. A <b>404</b> means the City wasn't found (<i>“We couldn't find {city}.”</i>); any other error or timeout shows <i>“The weather isn't available right now. Please try again later.”</i></p>
+<p><code>current.temperature_2m</code> is the only required value, so any source that answers in this format works with the block. A <b>404</b> shows <i>“We couldn't find {city}.”</i> Any other error or timeout shows <i>“The weather isn't available right now. Please try again later.”</i>, or the edge function's summary if the page has one.</p>
 
-<h2>7. Flow 4: Use my location</h2>
-<div class="lane">
-  <div class="who">Visitor</div><div>Clicks <i>Use my location</i> (offered when the switch is on and the browser has geolocation). Nothing is asked on page load; if the visitor allowed the site before, the location is used at once.</div>
-  <div class="who">Browser</div><div>Asks for permission and reads the position (10 seconds at most; a position up to 30 minutes old is accepted).</div>
-  <div class="who">Block</div><div>Rounds the position to 2 decimals (about 1 km) and calls <code>GET /weather?latitude=17.39&amp;longitude=78.49&amp;units=metric&amp;days=3</code>. The place reads “Your location” (no reverse geocoding). The City's weather stays if the location is refused or fails.</div>
-  <div class="who">Edge function</div><div>Skips geocoding and reads the forecast for the position. Without a position and a City it uses the visitor's IP location (the <code>ip</code> parameter a CDN rule can add, else the client address).</div>
-</div>
+<h3>Use my location</h3>
+<p>Nothing is asked when the page loads. After the click, the browser asks for permission (10 seconds at most). The block rounds the position to 2 decimals (about 1 km) and calls <code>/weather?latitude=17.39&amp;longitude=78.49&amp;…</code>, and the place reads “Your location”. If the position is refused or fails, the City's weather stays. With neither a position nor a City, the edge function uses the IP location (an <code>ip</code> parameter a CDN rule can add).</p>
 
-<h2 class="newpage">8. Flow 5: AI crawlers (the weather in the HTML)</h2>
-<p>Most AI crawlers (GPTBot, ClaudeBot, PerplexityBot) don't run JavaScript: in Flows 3 and 4 they would read only the block's settings. With <code>SITE_ORIGIN</code> set, the edge function also <b>serves the site's pages</b> and writes the weather into the HTML before it is sent:</p>
-<div class="flow">
-  <div class="step"><b>Crawler → CDN → edge function</b>: <code>GET /language-master/en/weather-api-poc</code> (deployed: a <code>config/cdn.yaml</code> origin selector sends the page's path to the edge function; locally: <code>http://127.0.0.1:7676/language-master/en/weather-api-poc</code>)</div>
-  <div class="arrow">▼</div>
-  <div class="step"><b>Edge function → site</b>: the same path from <code>SITE_ORIGIN</code> (the site's live host), gzip, decompressed (<code>fastly: { decompressGzip: true }</code>). Scripts, styles, images, JSON, errors and pages without the block pass unchanged.</div>
-  <div class="arrow">▼ for each weather block with a City (3 per page at most), 1.5 seconds at most</div>
-  <div class="step"><b>Edge function</b>: the weather (as <code>/weather</code>) → a <code>summary</code> row at the start of the block: <i>“Weather in Hyderabad, India at 15:15 (local time): 30°C, clear sky; feels like 30°C, humidity 43%, wind 7 km/h. Forecast: today, mainly clear, high 30°C, low 19°C; …”</i>. On the page also: <code>&lt;html lang="en-US"&gt;</code>, the Description as a paragraph and schema.org <code>WebPage</code> JSON-LD (name, description, URL, language, date, <code>about</code> the place with coordinates, the summary as <code>abstract</code>). Cached 5 minutes.</div>
-  <div class="arrow">▼</div>
-  <div class="step"><b>Crawler</b> reads the weather as text. <b>A visitor's browser</b> runs the block as usual: the live card replaces the rows (the summary is shown only if the live weather can't load).</div>
-</div>
-<div class="note">A slow or failing weather request leaves the page unchanged: the page is never held back more than 1.5 seconds or broken by the weather.</div>
+<h3>AI crawlers (steps A–C)</h3>
+<p>GPTBot, ClaudeBot and PerplexityBot don't run JavaScript, so on the plain page they see only the block's settings. When the edge function serves the page, the weather is in the HTML. For up to 3 blocks with a City, it waits 1.5 seconds at most and adds, for example: <i>“Weather in Hyderabad, India at 15:15 (local time): 30°C, clear sky; feels like 30°C, humidity 43%, wind 7 km/h. Forecast: today, mainly clear, high 30°C, low 19°C; …”</i>. Scripts, styles, images and pages without the block pass unchanged (the site's gzip is decompressed with <code>fastly: { decompressGzip: true }</code>). Changed pages are cached for 5 minutes.</p>
 
-<h2>9. Connectivity: author, edge function and CORS</h2>
-<p>The block calls the edge function from the browser, so the browser's cross-origin rules apply whenever the page and the edge function are on different origins (scheme + host + port).</p>
+<h2>4. Connectivity: author, edge function and CORS</h2>
+<p>The block calls the edge function from the browser, so CORS applies whenever the page and the edge function are on different origins (scheme, host and port).</p>
 <table>
-  <tr><th style="width:36mm">Where the page is shown</th><th style="width:44mm">Edge function URL</th><th>What must be in place</th></tr>
-  <tr><td>Universal Editor + local edge function</td><td><code>http://127.0.0.1:7676/weather</code></td><td>The edge function running on the author's own computer. Run locally it allows any origin and sends <code>Access-Control-Allow-Private-Network: true</code> (a public page calling a local server); allow Chrome's local network prompt. Only that author sees the weather</td></tr>
-  <tr><td>Local site preview (<code>aem up</code>, <code>http://localhost:3000</code>) + local edge function</td><td><code>http://127.0.0.1:7676/weather</code></td><td><code>http://localhost:3000</code> is always allowed</td></tr>
-  <tr><td><code>*.aem.page</code> / <code>*.aem.live</code> + local edge function</td><td><code>http://127.0.0.1:7676/weather</code></td><td>Works only on the computer running the edge function (the site's <code>*--tcs-corp--sradha-tcs.aem.page/.aem.live</code> origins are always allowed)</td></tr>
-  <tr><td>Page opened through the local edge function</td><td><code>http://127.0.0.1:7676/weather</code></td><td>Same origin as the page: no CORS. Shows Flow 5 locally</td></tr>
-  <tr><td>Production domain + deployed edge function</td><td><code>/weather</code></td><td>The CDN routes <code>/weather</code> to the edge function: same origin, no CORS. Recommended</td></tr>
-  <tr><td>Universal Editor, <code>*.aem.page</code> + deployed edge function</td><td><code>https://&lt;production domain&gt;/weather</code></td><td>The author's and the preview origins in the edge function's <code>ALLOWED_ORIGINS</code> (comma-separated)</td></tr>
+  <tr><th style="width:44mm">Page shown in</th><th style="width:44mm">Edge function URL</th><th>What must be in place</th></tr>
+  <tr><td>Universal Editor, local edge function</td><td><code>http://127.0.0.1:7676/weather</code></td><td>Runs on the author's computer. Locally it allows any origin and sends <code>Access-Control-Allow-Private-Network: true</code>. Only that author sees the weather</td></tr>
+  <tr><td><code>*.aem.page</code> / <code>*.aem.live</code> or <code>localhost:3000</code>, local edge function</td><td><code>http://127.0.0.1:7676/weather</code></td><td>Origins always allowed; works only on the computer running the edge function</td></tr>
+  <tr><td>Page opened through the edge function</td><td><code>http://127.0.0.1:7676/weather</code> or <code>/weather</code></td><td>Same origin, so no CORS. This is how steps A–C are tested locally</td></tr>
+  <tr><td>Production domain, deployed edge function</td><td><code>/weather</code></td><td>The CDN routes <code>/weather</code> to the edge function: same origin, no CORS (<b>recommended</b>)</td></tr>
+  <tr><td>Universal Editor or preview, deployed edge function</td><td><code>https://&lt;production domain&gt;/weather</code></td><td>The author's and the preview's origins listed in <code>ALLOWED_ORIGINS</code></td></tr>
 </table>
-<div class="tip"><b>Allowed origins, deployed</b>: <code>http://localhost:3000</code>, the site's preview and live origins (<code>https://&lt;branch&gt;--tcs-corp--sradha-tcs.aem.page</code> / <code>.aem.live</code>) and the origins in the config value <code>ALLOWED_ORIGINS</code>. Any other origin gets no <code>Access-Control-Allow-Origin</code>, so its browser refuses the answer. Every answer sends <code>Vary: Origin</code>.</div>
+<p class="small">Deployed, the edge function allows <code>http://localhost:3000</code>, the site's <code>*--tcs-corp--sradha-tcs.aem.page</code> / <code>.aem.live</code> origins and those in <code>ALLOWED_ORIGINS</code>. Other origins get no <code>Access-Control-Allow-Origin</code>, so their browsers refuse the answer. Every answer sends <code>Vary: Origin</code>.</p>
 
-<h2 class="newpage">10. The edge function</h2>
-<h3>Routes (<code>src/index.js</code>)</h3>
+<h2>5. The edge function</h2>
 <table>
-  <tr><th style="width:44mm">Request</th><th>Answer</th></tr>
+  <tr><th style="width:46mm">Request</th><th>Answer</th></tr>
   <tr><td><code>OPTIONS</code> (any path)</td><td>204 with the CORS headers (preflight)</td></tr>
-  <tr><td><code>GET /weather</code></td><td>The weather JSON (<code>src/weather.js</code>)</td></tr>
-  <tr><td><code>GET</code> any other path except <code>/</code>, when <code>SITE_ORIGIN</code> is set</td><td>The site's page or file, with the weather in the HTML of pages with the block (<code>src/page.js</code>)</td></tr>
-  <tr><td><code>POST /</code></td><td>The boilerplate's form handler (unchanged)</td></tr>
-  <tr><td><code>GET /</code></td><td>Health check <code>{"status":"Edge function running"}</code></td></tr>
+  <tr><td><code>GET /weather</code></td><td>Parameters: <code>latitude</code> + <code>longitude</code> (rounded to 2 decimals; used first), <code>city</code> (100 characters at most), <code>units</code> (<code>metric</code> or <code>imperial</code>), <code>days</code> (0–7, default 3), <code>ip</code> (optional). Answers: <b>200</b> the JSON (<code>max-age=300</code>); <b>404</b> city not found; <b>400</b> no location; <b>502</b> Open-Meteo failed</td></tr>
+  <tr><td><code>GET</code> any other path except <code>/</code></td><td>Only with <code>SITE_ORIGIN</code> set: the site's page or file, with the weather in the HTML of pages with the block</td></tr>
+  <tr><td><code>POST /</code>, <code>GET /</code></td><td>The boilerplate's form handler and health check (unchanged)</td></tr>
+</table>
+<table>
+  <tr><th style="width:46mm">Configuration</th><th>Purpose</th></tr>
+  <tr><td>Backends <code>open-meteo</code>, <code>open-meteo-geocoding</code></td><td><code>https://api.open-meteo.com</code>, <code>https://geocoding-api.open-meteo.com</code></td></tr>
+  <tr><td>Backend <code>site</code>, <code>SITE_ORIGIN</code></td><td>The site the pages come from (<code>https://host</code>, no path): the feature preview locally, the live host deployed. Leave it empty to turn page serving off</td></tr>
+  <tr><td><code>ALLOWED_ORIGINS</code></td><td>Extra origins allowed by CORS (comma-separated), e.g. the author's origin with a deployed edge function</td></tr>
+</table>
+<p>Modules: <code>src/index.js</code> (routes and CORS; local runs are detected with <code>env("FASTLY_HOSTNAME") === "localhost"</code>), <code>src/weather.js</code> (<code>getWeather</code>, Fastly <code>CacheOverride</code>), <code>src/page.js</code> (<code>pageHandler</code>), and two pure, unit-tested modules: <code>src/page-html.js</code> (the HTML changes) and <code>src/weather-text.js</code> (the weather sentence). No key or token is needed.</p>
+
+<h2>6. Setup</h2>
+<table class="setup">
+  <tr><th style="width:36mm">Step</th><th>How</th></tr>
+  <tr><td><b>A. Local edge function</b></td><td>In the AEM Edge Functions boilerplate project, replace or add <code>src/index.js</code>, <code>weather.js</code>, <code>page.js</code>, <code>page-html.js</code>, <code>weather-text.js</code> and <code>fastly.toml</code> from the zip, and keep <code>src/lib/*</code>. Then run <code>aio aem edge-functions serve</code>. Check <code>http://127.0.0.1:7676/weather?city=Hyderabad</code> (JSON) and <code>http://127.0.0.1:7676/language-master/en/weather-api-poc</code>: the page's source should have the summary row, <code>lang</code> and the JSON-LD.</td></tr>
+  <tr><td><b>B. Connect the author</b></td><td>Open the page in Universal Editor with the branch's code (<code>feature-poc-weather</code>). Set <i>Edge function URL</i> to <code>http://127.0.0.1:7676/weather</code> and set the <i>City</i>. Allow Chrome's local network prompt. After publishing to preview, the weather shows only on that computer.</td></tr>
+  <tr><td><b>C. Deploy</b> (not tested)</td><td>Run <code>aio aem edge-functions build</code> / <code>deploy</code>. In <code>config/cdn.yaml</code>, add an origin selector that sends <code>/weather</code> to the edge function (for steps A–C, also the paths of the pages with the block). Set <code>SITE_ORIGIN</code> to the live host and <code>ALLOWED_ORIGINS</code> if needed. Set the block's URL to <code>/weather</code> and publish.</td></tr>
 </table>
 
-<h3><code>GET /weather</code> parameters</h3>
+<h2>7. Troubleshooting</h2>
 <table>
-  <tr><th style="width:36mm">Parameter</th><th>Meaning</th></tr>
-  <tr><td><code>latitude</code>, <code>longitude</code></td><td>A position (validated, rounded to 2 decimals). First choice</td></tr>
-  <tr><td><code>city</code></td><td>A city name (100 characters at most), when there is no position</td></tr>
-  <tr><td><code>units</code></td><td><code>metric</code> (default) or <code>imperial</code></td></tr>
-  <tr><td><code>days</code></td><td>0–7 forecast days (default 3)</td></tr>
-  <tr><td><code>ip</code></td><td>Optional, added by a CDN rule: the client IP for the IP location (no position, no city)</td></tr>
-</table>
-<p>Answers: <b>200</b> the forecast with <code>location</code> (<code>Cache-Control: public, max-age=300</code>); <b>404</b> city not found; <b>400</b> no location; <b>502</b> Open-Meteo failed (errors <code>no-store</code>).</p>
-
-<h3>Configuration (<code>fastly.toml</code> locally; the deployed service's configuration)</h3>
-<table>
-  <tr><th style="width:40mm">Setting</th><th>Value and purpose</th></tr>
-  <tr><td>Backend <code>open-meteo</code></td><td><code>https://api.open-meteo.com</code> (forecast)</td></tr>
-  <tr><td>Backend <code>open-meteo-geocoding</code></td><td><code>https://geocoding-api.open-meteo.com</code> (City → coordinates)</td></tr>
-  <tr><td>Backend <code>site</code></td><td>The site's pages for Flow 5 (the same host as <code>SITE_ORIGIN</code>)</td></tr>
-  <tr><td><code>ALLOWED_ORIGINS</code></td><td>More origins allowed to call it (CORS), comma-separated, e.g. the AEM author's origin for Universal Editor with a deployed function</td></tr>
-  <tr><td><code>SITE_ORIGIN</code></td><td><code>https://host</code> (no path) of the site whose pages it serves (Flow 5). Empty: only <code>/weather</code>, the form and the health check. Locally the feature preview; deployed the site's live host</td></tr>
-  <tr><td><code>LOG_LEVEL</code></td><td>The boilerplate's log level</td></tr>
-</table>
-<p>No key or token is needed (Open-Meteo is free without a key; the boilerplate's sample secret is not used).</p>
-
-<h3>Modules</h3>
-<table>
-  <tr><th style="width:36mm">File</th><th>Purpose</th></tr>
-  <tr><td><code>src/index.js</code></td><td>Routing and CORS (<code>corsHeaders</code>; any origin when run locally, detected with <code>env("FASTLY_HOSTNAME") === "localhost"</code>)</td></tr>
-  <tr><td><code>src/weather.js</code></td><td><code>getWeather</code> (position, City or IP → forecast; Fastly <code>CacheOverride</code>: forecasts 300 s, geocoding 86,400 s) and <code>weatherHandler</code></td></tr>
-  <tr><td><code>src/page.js</code></td><td><code>pageHandler</code>: fetches the page from <code>SITE_ORIGIN</code>, applies the HTML changes, 1.5-second limit per block</td></tr>
-  <tr><td><code>src/page-html.js</code></td><td>Pure: finds the weather blocks, adds the summary row, <code>lang</code>, the Description paragraph, the JSON-LD</td></tr>
-  <tr><td><code>src/weather-text.js</code></td><td>Pure: the weather as one English sentence (the same condition names as the block)</td></tr>
-</table>
-
-<h2 class="newpage">11. The block</h2>
-<h3>Files</h3>
-<table>
-  <tr><th style="width:56mm">File</th><th>Purpose</th></tr>
-  <tr><td><code>_edge-function-weather-api.json</code></td><td>Universal Editor model: Content / Display / Additional tabs (key-value block)</td></tr>
-  <tr><td><code>edge-function-weather-api.js</code></td><td>Decoration, the requests to the edge function, the location button, rendering and messages</td></tr>
-  <tr><td><code>edge-function-weather-api-data.js</code></td><td>Pure, unit tested: URL checks (<code>endpointOf</code>), request URL (<code>edgeFunctionUrl</code>), answer parsing (<code>parseForecast</code>), WMO codes (<code>conditionOf</code>), <code>cityLabel</code>, <code>placeLabel</code></td></tr>
-  <tr><td><code>edge-function-weather-api.css</code></td><td>The navy card from the design, global tokens of <code>styles/styles.css</code> only; <code>.fullpage</code> fills the window</td></tr>
-  <tr><td><code>icons/weather-*.svg</code></td><td>11 stroke icons drawn in the text colour (CSS masks): conditions, thermometer, humidity, wind</td></tr>
-</table>
-
-<h3>Messages (placeholders, English fallbacks)</h3>
-<table>
-  <tr><th style="width:52mm">Situation</th><th>Message (placeholder key)</th></tr>
-  <tr><td>No Edge function URL (editor)</td><td>Add an Edge function URL (Content tab) to show the weather. (<code>weatherNoEndpoint</code>)</td></tr>
-  <tr><td>Error, timeout, no URL on the site</td><td>The weather isn't available right now. Please try again later. (<code>weatherUnavailable</code>); with an edge function summary in the page: the summary instead</td></tr>
-  <tr><td>City not found (404)</td><td>We couldn't find {city}. (<code>weatherPlaceNotFound</code>)</td></tr>
-  <tr><td>No City</td><td>Use your location to see the weather where you are. (<code>weatherShareLocation</code>) / Add a City to show its weather. (<code>weatherNoCity</code>)</td></tr>
-  <tr><td>Location refused</td><td>Your location wasn't shared. Showing the weather for {city}. (<code>weatherLocationDeniedCity</code>) / Your location wasn't shared. (<code>weatherLocationDenied</code>)</td></tr>
-  <tr><td>While locating</td><td>Finding your location… (<code>weatherLocating</code>)</td></tr>
-</table>
-<p>Accessibility: the status line is a live region; each forecast day is read as one sentence (e.g. “Tuesday, December 29, Mainly clear, High 30°C, low 19°C”); icons are decorative; <i>Use my location</i> is a real button, disabled while the position is read.</p>
-
-<h2>12. Setup: local, author and deployment</h2>
-<h3>A. Local edge function</h3>
-<ol>
-  <li>In the AEM Edge Functions boilerplate project, replace / add the files from <code>docs/exports/edge-function-weather/</code> (or the zip): <code>src/index.js</code>, <code>src/weather.js</code>, <code>src/page.js</code>, <code>src/page-html.js</code>, <code>src/weather-text.js</code>, <code>fastly.toml</code>. Keep <code>src/lib/*</code>.</li>
-  <li>Start it: <code>aio aem edge-functions serve</code> (<code>http://127.0.0.1:7676</code>).</li>
-  <li>Check <code>http://127.0.0.1:7676/weather?city=Hyderabad</code> (JSON) and <code>http://127.0.0.1:7676/language-master/en/weather-api-poc</code> (the page; its source has the summary row, <code>lang</code> and the JSON-LD).</li>
-</ol>
-<h3>B. Connect the author</h3>
-<ol>
-  <li>Open the page in Universal Editor with the branch's code (<code>feature-poc-weather</code>).</li>
-  <li>Set the block's <i>Edge function URL</i> to <code>http://127.0.0.1:7676/weather</code>, the <i>City</i>, the Display options; allow Chrome's local network prompt if asked.</li>
-  <li>Publish to preview. The weather shows on the preview only on the computer running the edge function.</li>
-</ol>
-<h3>C. Deploy (not tested yet)</h3>
-<ol>
-  <li>Build and deploy the edge function with the AEM Edge Functions tooling (<code>aio aem edge-functions build</code> / <code>deploy</code>) and its configuration pipeline (<code>config/edgeFunctions.yaml</code>).</li>
-  <li>In <code>config/cdn.yaml</code>, an origin selector sends <code>/weather</code> to the edge function; for Flow 5 also the paths of the pages with the block. Optionally a request transformation adds the <code>ip</code> parameter.</li>
-  <li>Set <code>SITE_ORIGIN</code> to the site's live host and <code>ALLOWED_ORIGINS</code> to the author's and preview origins (if they call it).</li>
-  <li>Set the block's <i>Edge function URL</i> to <code>/weather</code> and publish.</li>
-</ol>
-
-<h2 class="newpage">13. Security and privacy</h2>
-<ul>
-  <li>The visitor's browser calls only the site's edge function: no third-party request from the page. The edge function calls Open-Meteo with the City or the rounded position.</li>
-  <li>The location is asked for only after a click, rounded to about 1 km before it is sent, never stored, logged with more precision or put in the data layer. The crawler summary uses the City only, never a visitor's location.</li>
-  <li>The Edge function URL must be https or a site path; plain http only for the developer's own computer.</li>
-  <li>CORS limits which sites' browsers may read the answers; the edge function's page proxy fetches only <code>SITE_ORIGIN</code>.</li>
-  <li>No keys, tokens, AEM program or environment ids or author hosts in the site code or these files. A privacy review of the edge function and Open-Meteo's terms (CC BY 4.0 attribution) are needed before production use (KB-D-128).</li>
-</ul>
-
-<h2>14. AI crawlability</h2>
-<table>
-  <tr><th>Version of the page</th><th style="width:30mm">Score (own scale)</th></tr>
-  <tr><td>Public preview today (<code>*.aem.page</code>): bots blocked by <code>robots.txt</code> and <code>noindex</code>; no weather in the HTML</td><td>22 / 100</td></tr>
-  <tr><td>Through the edge function (local): weather summary, <code>lang</code>, paragraph, JSON-LD; not reachable by crawlers</td><td>45 / 100</td></tr>
-  <tr><td>Edge function deployed on the production domain with a robots.txt allowing AI bots</td><td>about 70 / 100</td></tr>
-  <tr><td>+ page title, meta description, an H1 above the block</td><td>about 82 / 100</td></tr>
-  <tr><td>+ the page under <code>/en/</code> (sitemap, internal links)</td><td>about 89–95 / 100</td></tr>
-</table>
-<p><code>llms.txt</code> (site root, KB-D-129) lists the main sections and this page for AI tools.</p>
-
-<h2>15. Troubleshooting</h2>
-<table>
-  <tr><th style="width:56mm">Symptom</th><th>Cause and fix</th></tr>
-  <tr><td>“The weather isn't available right now” in the editor or on the preview</td><td>The edge function isn't running or reachable from this browser (a <code>127.0.0.1</code> URL works only on the computer running it); CORS: the page's origin isn't allowed (browser console: CORS error); Chrome blocked local network access (allow it, or open the page in a new tab). The browser console has a warning <code>edge-function-weather-api</code></td></tr>
+  <tr><th style="width:52mm">Symptom</th><th>Cause and fix</th></tr>
+  <tr><td>“The weather isn't available right now”</td><td>The edge function isn't running or can't be reached from this browser (<code>127.0.0.1</code> works only on its own computer), the page's origin isn't allowed (CORS error in the console), or Chrome blocked local network access. The console shows an <code>edge-function-weather-api</code> warning</td></tr>
   <tr><td>“Add an Edge function URL …”</td><td>The field is empty or not accepted (it must be https, a site path or a local http URL)</td></tr>
-  <tr><td>“We couldn't find {city}.”</td><td>Open-Meteo geocoding has no match: use the English city name</td></tr>
-  <tr><td>No summary row in the page source</td><td>The page wasn't requested through the edge function (<code>*.aem.page</code> is served by Edge Delivery directly), <code>SITE_ORIGIN</code> is empty, the block has no City, or the weather took longer than 1.5 seconds</td></tr>
-  <tr><td>A field change doesn't show in Universal Editor</td><td>Reload the editor (it loads the block models when it opens) and check its code reference is the branch</td></tr>
-  <tr><td>Page through the edge function without styles</td><td>The site answered with an encoding the edge function didn't decompress; check its log and that <code>Accept-Encoding: gzip</code> reaches the site</td></tr>
+  <tr><td>“We couldn't find {city}.”</td><td>Open-Meteo has no match: use the English city name</td></tr>
+  <tr><td>No summary row in the page source</td><td>The page wasn't served by the edge function (<code>*.aem.page</code> comes straight from Edge Delivery), <code>SITE_ORIGIN</code> is empty, the block has no City, or the weather took longer than 1.5 seconds</td></tr>
+  <tr><td>Page through the edge function has no styles</td><td>The site's encoding wasn't decompressed: check the edge function's log and that <code>Accept-Encoding: gzip</code> reaches the site</td></tr>
 </table>
 
-<h2>16. What was tested</h2>
+<h2>8. Security, testing and files</h2>
 <ul>
-  <li>Unit tests (<code>npm test</code>, 830 passing): the block's data module, model and icons; the edge function's pure modules (<code>page-html.js</code>, <code>weather-text.js</code>); <code>llms.txt</code>.</li>
-  <li>The local site preview with a stand-in edge function (Node with stand-ins for the Fastly modules, the real Open-Meteo): every test page example, desktop / tablet / mobile, Fill the page.</li>
-  <li>By the user, 29 December 2026: the real local edge function (<code>aio aem edge-functions serve</code>) with Universal Editor and with the page opened through it (summary row in the source, live card in the browser).</li>
-  <li><b>Not tested</b>: the deployed edge function (CDN origin selectors, deployed configuration), the real Fastly runtime for <code>lang</code> / JSON-LD (added after the user's test), production robots.txt.</li>
+  <li><b>Privacy:</b> the visitor's browser calls only the site's edge function, never a third party. The location is asked for only after a click, is rounded to about 1 km, and is never stored or added to the data layer. The crawler summary uses only the City. Open-Meteo's terms (CC BY 4.0) and a privacy review are needed before production (KB-D-128).</li>
+  <li><b>Security:</b> the Edge function URL must be https or a site path (plain http only for the developer's own computer). CORS limits which sites can read the answers, and the page proxy fetches only <code>SITE_ORIGIN</code>. There are no keys, tokens, environment IDs or author hosts in the code.</li>
+  <li><b>Tested:</b> 830 unit tests pass (the block, the edge function's pure modules, <code>llms.txt</code>). The local preview was tested with a stand-in edge function and the real Open-Meteo. The user tested the real local edge function (<code>aio aem edge-functions serve</code>) with Universal Editor and with the page opened through it on 29 December 2026. <b>Not tested:</b> the deployed edge function, and <code>lang</code> / JSON-LD in the real Fastly runtime.</li>
+  <li><b>AI crawlability</b> (own scale): 22/100 for the public preview (blocked by robots.txt and <code>noindex</code>), 45 through the local edge function, about 70 deployed on the production domain, and about 89–95 with a title, meta description, an H1 and the page under <code>/en/</code>. <code>llms.txt</code> (KB-D-129) lists the page for AI tools.</li>
+  <li><b>Files:</b> <code>blocks/edge-function-weather-api/</code> (block and README), <code>icons/weather-*.svg</code>, <code>test/edge-function-weather-api/</code>, <code>drafts/edge-function-weather-api.html</code>, <code>docs/exports/edge-function-weather/</code> (edge function files, zip and this document), <code>llms.txt</code>, and <code>docs/handover/knowledge-base/decision-log.md</code> (KB-D-128, KB-D-129).</li>
 </ul>
-
-<h2>17. Files</h2>
-<table>
-  <tr><th style="width:80mm">Path</th><th>Contents</th></tr>
-  <tr><td><code>blocks/edge-function-weather-api/</code></td><td>The block (README with fields, contract and history)</td></tr>
-  <tr><td><code>icons/weather-*.svg</code></td><td>The block's icons</td></tr>
-  <tr><td><code>test/edge-function-weather-api/</code></td><td>Block and edge function tests</td></tr>
-  <tr><td><code>drafts/edge-function-weather-api.html</code></td><td>Test page with every case (local preview)</td></tr>
-  <tr><td><code>docs/exports/edge-function-weather/</code></td><td>Edge function files, zip, README and this document</td></tr>
-  <tr><td><code>llms.txt</code>, <code>test/site/llms-txt.test.mjs</code></td><td>The site's summary for AI tools</td></tr>
-  <tr><td><code>docs/handover/knowledge-base/decision-log.md</code></td><td>KB-D-128, KB-D-129</td></tr>
-</table>
-<p class="small">Generated from the code on the branch feature/poc-weather. Code wins over documentation: if they differ, the code is right and this document needs an update.</p>
+<p class="small">Written from the code on the branch feature/poc-weather. Where the code and this document differ, the code is right.</p>
 
 </body>
 </html>
