@@ -1,36 +1,21 @@
 /*
  * Edge Function Weather API (blocks/edge-function-weather-api): the pure part, unit tested
- * (test/edge-function-weather-api). Builds the weather requests and reads their answers:
- * - with an Edge function URL: one request to the edge function (latitude / longitude, or the
- *   city), which answers in the Open-Meteo forecast format (README: Edge function contract);
- * - without one: the free Open-Meteo APIs (no key), the city's coordinates from its geocoding
- *   API, then the forecast.
- * The visitor's coordinates are rounded to 2 decimals (about 1 km) before they are sent.
+ * (test/edge-function-weather-api). Builds the request to the edge function (the only data
+ * source: the block calls no weather API itself) and reads its answer:
+ * - the request: latitude / longitude (rounded to 2 decimals, about 1 km), or the city; units;
+ *   days (README: Edge function contract);
+ * - the answer: JSON in the Open-Meteo forecast format, with the place as `location`.
  */
 
-/** Open-Meteo forecast API (no key; https://open-meteo.com) */
-export const OPEN_METEO_FORECAST = 'https://api.open-meteo.com/v1/forecast';
-
-/** Open-Meteo geocoding API: a city's coordinates */
-export const OPEN_METEO_GEOCODING = 'https://geocoding-api.open-meteo.com/v1/search';
-
-/** Units: Metric (°C, km/h, the default) or Imperial (°F, mph) */
+/** Units: Metric (°C, km/h, the default) or Imperial (°F, mph): the symbols shown */
 export const UNITS = {
-  metric: {
-    temperature: 'celsius', wind: 'kmh', temperatureSymbol: '°C', windSymbol: 'km/h',
-  },
-  imperial: {
-    temperature: 'fahrenheit', wind: 'mph', temperatureSymbol: '°F', windSymbol: 'mph',
-  },
+  metric: { temperatureSymbol: '°C', windSymbol: 'km/h' },
+  imperial: { temperatureSymbol: '°F', windSymbol: 'mph' },
 };
 
 /** Forecast days (0: current weather only); 3 by default */
 export const FORECAST_DAYS = [0, 3, 5, 7];
 export const DEFAULT_FORECAST_DAYS = 3;
-
-/** the variables asked for (Open-Meteo names) */
-const CURRENT = ['temperature_2m', 'apparent_temperature', 'relative_humidity_2m', 'weather_code', 'wind_speed_10m', 'is_day'];
-const DAILY = ['weather_code', 'temperature_2m_max', 'temperature_2m_min'];
 
 /**
  * WMO weather codes (Open-Meteo weather_code) as conditions: a placeholder key, its English
@@ -102,9 +87,9 @@ export const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
  * The authored Edge function URL, when usable: an https URL, a path on the site (/...), or an
  * http URL on the developer's own machine (localhost, 127.0.0.1, [::1]: an edge function run
  * locally, e.g. http://127.0.0.1:7676/weather). Anything else (other http, javascript:, //host)
- * is ignored, so Open-Meteo is used.
+ * is ignored: the block then shows no weather.
  * @param {string} value
- * @returns {string} the URL, or '' (use Open-Meteo)
+ * @returns {string} the URL, or '' (none usable)
  */
 export function endpointOf(value) {
   const url = String(value || '').trim();
@@ -159,51 +144,13 @@ export function edgeFunctionUrl(endpoint, {
   });
 }
 
-/** the Open-Meteo geocoding request for a city (its first match) */
-export function geocodingUrl(city, language = 'en') {
-  return withParams(OPEN_METEO_GEOCODING, {
-    name: String(city || '').trim(),
-    count: 1,
-    language: String(language || 'en').slice(0, 2).toLowerCase(),
-    format: 'json',
-  });
-}
-
-/** the Open-Meteo forecast request for a position */
-export function forecastUrl({ position, units, days } = {}) {
-  const unit = UNITS[unitsOf(units)];
-  const forecast = forecastDaysOf(days);
-  return withParams(OPEN_METEO_FORECAST, {
-    latitude: roundCoordinate(position?.latitude),
-    longitude: roundCoordinate(position?.longitude),
-    current: CURRENT.join(','),
-    daily: forecast ? DAILY.join(',') : '',
-    forecast_days: forecast || 1,
-    timezone: 'auto',
-    temperature_unit: unit.temperature,
-    wind_speed_unit: unit.wind,
-  });
-}
-
-/** the first place of an Open-Meteo geocoding answer: name, country and position, or null */
-export function placeOf(json) {
-  const place = json?.results?.[0];
-  if (!place || !isPosition(place)) return null;
-  return {
-    name: String(place.name || '').trim(),
-    country: String(place.country || '').trim(),
-    latitude: Number(place.latitude),
-    longitude: Number(place.longitude),
-  };
-}
-
 const numberOr = (value, fallback = null) => {
   const number = Number(value);
   return value !== null && value !== '' && Number.isFinite(number) ? number : fallback;
 };
 
 /**
- * Reads a forecast answer (Open-Meteo format, also from the edge function).
+ * Reads the edge function's answer (the Open-Meteo forecast format, with `location`).
  * @param {object} json
  * @param {number} [days] the forecast days to keep
  * @returns {{ current: object, daily: object[], location: object|null }|null} null when the

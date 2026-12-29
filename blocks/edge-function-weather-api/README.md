@@ -1,6 +1,6 @@
 # Edge Function Weather API
 
-The Edge Function Weather API block (`edge-function-weather-api`) shows the current weather and a short forecast. It shows the author's city first; with **Use my location**, it shows the weather at the visitor's location instead. The data comes from an edge function set by the author or, until one is set, from the free Open-Meteo APIs (no key). It is a proof of concept (KB-D-128, Proposed).
+The Edge Function Weather API block (`edge-function-weather-api`) shows the current weather and a short forecast. It shows the author's city first; with **Use my location**, it shows the weather at the visitor's location instead. The data comes only from an edge function whose URL the author sets: the block calls no weather API itself (the edge function calls Open-Meteo). It is a proof of concept (KB-D-128, Proposed).
 
 | Attribute | Value |
 | --------- | ----- |
@@ -16,7 +16,7 @@ The Edge Function Weather API block (`edge-function-weather-api`) shows the curr
 - **Business purpose:** a proof of concept for calling an edge function (an API at the CDN) from a block, with live weather as the example.
 - **User experience:** the title, the place (e.g. "Mumbai, India", or "Your location"), the current temperature with an icon and the condition (e.g. Partly cloudy), Feels like, Humidity and Wind, then the forecast days (Today first) with their highs and lows; a **Use my location** button below.
 - **Templates / page types:** any; e.g. office, event or travel pages.
-- **Data source:** the edge function (Edge function URL), else Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`), requested by the visitor's browser when the page opens.
+- **Data source:** the edge function (Edge function URL), requested by the visitor's browser when the page opens; the edge function gets the data from Open-Meteo. Without an Edge function URL the block shows no weather.
 - **Related blocks:** none.
 - **When to use:** to try the edge function pattern, or show the weather at an office or event.
 - **When not to use:** in production before the privacy review (see Security and Privacy), or where the weather must be exact or guaranteed (no service level).
@@ -90,7 +90,7 @@ No Figma design: the block uses the site's tokens (a card with the default borde
 ## For Content Authors
 
 1. Add **Edge Function Weather API** to a section, a Columns Container column or a tab.
-2. Content tab: the **Title** (optional) and its **Heading level**, the **City** (e.g. Mumbai), and the **Edge function URL** if the development team gives you one (empty: Open-Meteo).
+2. Content tab: the **Title** (optional) and its **Heading level**, the **City** (e.g. Mumbai), and the **Edge function URL** the development team gives you (required: without it the block shows no weather, in Universal Editor a hint).
 3. Display tab: **Units** (Metric °C and km/h, or Imperial °F and mph), **Forecast days** (None, 3, 5, 7) and **Offer the visitor's location** (on by default).
 
 Without a City the block shows only the Use my location button (or, with Offer the visitor's location off, a hint to add a City).
@@ -111,8 +111,8 @@ Stored on a new component (definition template): `headingLevel` = `"h2"`, `units
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Title | `title` | text | No | — | — | Optional, e.g. Weather today. | — |
 | Heading level | `headingLevel` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`) | The heading level of the Title (one H1 per page). | — |
-| City | `city` | text | No | — | — | The city whose weather is shown until the visitor shares their location, e.g. Mumbai. Empty: only the visitor's location (Use my location). | — |
-| Edge function URL | `endpoint` | text | No | — | — | The edge function that answers with the weather: https://, a path on the site (e.g. /weather), or for a local test http://127.0.0.1:7676/weather (only on your own machine; see the block's README). Empty: the free Open-Meteo APIs (no key). | — |
+| City | `city` | text | No | — | — | The city whose weather is shown until the visitor shares their location, e.g. Mumbai (the edge function finds it). Empty: only the visitor's location (Use my location). | — |
+| Edge function URL | `endpoint` | text | Yes | — | — | Required: the edge function that answers with the weather (the block's only data source): https://, a path on the site (e.g. /weather), or for a local test http://127.0.0.1:7676/weather (only on your own machine; see the block's README). Empty: no weather. | — |
 
 #### Display tab — Edge Function Weather API
 
@@ -145,8 +145,8 @@ Stored on a new component (definition template): `headingLevel` = `"h2"`, `units
 | Field | Name | Values | Notes |
 |---|---|---|---|
 | Title, Heading level | `title`, `headingLevel` | Text; H1 to H4 | Optional; H2 by default |
-| City | `city` | Text | Found with Open-Meteo geocoding (its first match) or sent to the edge function as `city` |
-| Edge function URL | `endpoint` | `https://…`, a site path (`/weather`), or `http://localhost…` / `http://127.0.0.1…` / `http://[::1]…` | The local http URLs are for an edge function run on your own machine (`aio aem edge-functions serve`, `http://127.0.0.1:7676`); any other http URL or `//host` is ignored and Open-Meteo is used |
+| City | `city` | Text | Sent to the edge function as `city` (it finds the place) |
+| Edge function URL | `endpoint` | `https://…`, a site path (`/weather`), or `http://localhost…` / `http://127.0.0.1…` / `http://[::1]…` | The local http URLs are for an edge function run on your own machine (`aio aem edge-functions serve`, `http://127.0.0.1:7676`); any other http URL or `//host` is ignored (no weather). Required |
 | Units | `units` | `metric`, `imperial` | Metric by default |
 | Forecast days | `forecastDays` | `0`, `3`, `5`, `7` | 3 by default; today first |
 | Offer the visitor's location | `visitorLocation` | On / off | On by default |
@@ -189,7 +189,7 @@ On: the Use my location button. Off: always the City.
 
 ## Content and Asset Guidelines
 
-- Use a city name Open-Meteo knows (in English or the page's language); add the country for ambiguous names only if the edge function supports it (Open-Meteo geocoding takes the name only).
+- Use a city name the edge function can find (the reference edge function uses Open-Meteo geocoding: English names, its first match).
 - No images or icons to upload: the weather icons are SVG files in `icons/` (`weather-*.svg`), drawn in the text colour.
 
 ## Accessibility
@@ -252,7 +252,7 @@ The block sends `GET {Edge function URL}?latitude=19.08&longitude=72.88&units=me
 }
 ```
 
-It must allow the site's origins (CORS) when it isn't on the site's own domain. The edge function isn't part of this repository. A reference for a CDN worker that forwards to Open-Meteo (Cloudflare Workers syntax; not deployed, not tested):
+It must allow the site's origins (CORS) when it isn't on the site's own domain. The edge function isn't part of this repository. A short reference for a CDN worker that forwards to Open-Meteo (Cloudflare Workers syntax; not deployed, not tested); the AEM Edge Functions version for this site is in `docs/exports/edge-function-weather/` (`src/index.js`, `src/weather.js`, `fastly.toml`):
 
 ```js
 export default {
@@ -318,17 +318,17 @@ Locally the visitor's IP is `127.0.0.1`, so test with a City or with Use my loca
 ## Extending the Block
 
 - Another weather source: put it behind the edge function and keep the contract; the block doesn't change.
-- More values (e.g. precipitation): add the Open-Meteo variable in `CURRENT` / `DAILY` (`edge-function-weather-api-data.js`), read it in `parseForecast` and show it in `buildCurrent`; add a test.
+- More values (e.g. precipitation): ask for the Open-Meteo variable in the edge function (`CURRENT` / `DAILY` in its `weather.js`), read it in `parseForecast` (`edge-function-weather-api-data.js`) and show it in `buildCurrent`; add a test.
 
 ## For Site Administrators
 
-- UI text comes from the locale's placeholders, with English fallbacks: `weatherUseMyLocation`, `weatherLocating`, `weatherYourLocation`, `weatherFeelsLike`, `weatherHumidity`, `weatherWind`, `weatherForecast`, `weatherToday`, `weatherHighLow`, `weatherUnavailable`, `weatherPlaceNotFound`, `weatherLocationDenied`, `weatherLocationDeniedCity`, `weatherShareLocation`, `weatherNoCity`, and the conditions (`weatherClearSky`, `weatherMainlyClear`, `weatherPartlyCloudy`, `weatherOvercast`, `weatherFog`, `weatherDrizzle`, `weatherFreezingDrizzle`, `weatherRain`, `weatherFreezingRain`, `weatherSnow`, `weatherRainShowers`, `weatherSnowShowers`, `weatherThunderstorm`, `weatherThunderstormHail`, `weatherUnknown`).
+- UI text comes from the locale's placeholders, with English fallbacks: `weatherUseMyLocation`, `weatherLocating`, `weatherYourLocation`, `weatherFeelsLike`, `weatherHumidity`, `weatherWind`, `weatherForecast`, `weatherToday`, `weatherHighLow`, `weatherUnavailable`, `weatherPlaceNotFound`, `weatherLocationDenied`, `weatherLocationDeniedCity`, `weatherShareLocation`, `weatherNoCity`, `weatherNoEndpoint` (Universal Editor only), and the conditions (`weatherClearSky`, `weatherMainlyClear`, `weatherPartlyCloudy`, `weatherOvercast`, `weatherFog`, `weatherDrizzle`, `weatherFreezingDrizzle`, `weatherRain`, `weatherFreezingRain`, `weatherSnow`, `weatherRainShowers`, `weatherSnowShowers`, `weatherThunderstorm`, `weatherThunderstormHail`, `weatherUnknown`).
 - Deploying the edge function (CDN, domain, caching, CORS) is outside this repository.
 
 ## For Architects
 
 - The block calls a URL from the visitor's browser; the edge function is the place for a key, caching and another provider, so the block needs no change for them (KB-D-128).
-- Open-Meteo is a third-party service called directly from the browser while no Edge function URL is set; its free tier is for non-commercial use (check its terms before production use).
+- The browser calls only the edge function; Open-Meteo is called by the edge function. Its free tier is for non-commercial use (check its terms before production use).
 
 ## For QA and Support Teams
 
@@ -340,7 +340,7 @@ Locally the visitor's IP is `127.0.0.1`, so test with a City or with Use my loca
 
 ## Troubleshooting
 
-- **"The weather isn't available right now"**: the edge function or Open-Meteo didn't answer within 8 seconds, answered with an error, or without `current.temperature_2m`; the browser console has a warning `edge-function-weather-api`. Check the Edge function URL and its CORS headers.
+- **"The weather isn't available right now"**: the edge function didn't answer within 8 seconds, answered with an error, or without `current.temperature_2m`; the browser console has a warning `edge-function-weather-api`. Check the Edge function URL and its CORS headers.
 - **The Edge function URL is ignored**: it must start with `https://` or `/`, or be `http://localhost`, `http://127.0.0.1` or `http://[::1]` (a local edge function).
 - **A local edge function doesn't answer in Universal Editor**: it runs only on the machine where it was started; allow the author's origin in its `ALLOWED_ORIGINS` and Chrome's local network access prompt; other authors need an https URL (a deployed function or a tunnel).
 - **No Use my location button**: Offer the visitor's location is off, or the browser has no geolocation.
@@ -353,7 +353,7 @@ Locally the visitor's IP is `127.0.0.1`, so test with a City or with Use my loca
 ## Security and Privacy
 
 - The visitor's location is asked for only after a click, rounded to about 1 km before it is sent, and never stored, logged or put in the data layer; no reverse geocoding.
-- Without an edge function, the visitor's browser calls Open-Meteo: the visitor's IP address reaches a third party. A privacy review and the consent setup are needed before production use (KB-D-128).
+- The visitor's browser calls only the edge function (no third-party request from the page); the edge function calls Open-Meteo with the rounded position or the city. A privacy review of the edge function is needed before production use (KB-D-128).
 - The Edge function URL must be https or a site path; http only on the developer's own machine (`localhost`, `127.0.0.1`, `[::1]`), for a local edge function. No key or token is in the code.
 
 ## Known Limitations
@@ -361,7 +361,8 @@ Locally the visitor's IP is `127.0.0.1`, so test with a City or with Use my loca
 - Proof of concept: no Figma design, not reviewed for production.
 - The edge function isn't in this repository (the reference above isn't deployed or tested).
 - The place of the visitor's location is shown as "Your location" (no reverse geocoding).
-- Open-Meteo geocoding takes the first match of the City's name.
+- The reference edge function takes the first match of the City's name (Open-Meteo geocoding).
+- Without an Edge function URL there is no weather (no fallback).
 
 ## Related Documentation
 
@@ -382,3 +383,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 |---|---|
 | 29 December 2026 | Created as a proof of concept (the user's name `edgeFunciton-weather-api` as a valid block name); KB-D-128 Proposed; branch feature/poc-weather |
 | 29 December 2026 | Edge function URL also takes `http://localhost`, `http://127.0.0.1` and `http://[::1]` URLs, for an edge function run locally (AEM Edge Functions boilerplate, `http://127.0.0.1:7676/weather`); connection steps in For Developers; branch feature/poc-weather |
+| 29 December 2026 | The edge function is the only data source: the block's direct Open-Meteo requests removed (Edge function URL required; without it no weather, a hint in Universal Editor); a 404 from the edge function shows "We couldn't find {city}."; branch feature/poc-weather |

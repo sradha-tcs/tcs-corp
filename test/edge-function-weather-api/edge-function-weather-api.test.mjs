@@ -1,16 +1,15 @@
 /*
- * Edge Function Weather API (blocks/edge-function-weather-api): the requests to the edge
- * function and Open-Meteo, the answers, the conditions (edge-function-weather-api-data.js), and
- * the model: Content / Display / Additional tabs and the containers that offer the block.
+ * Edge Function Weather API (blocks/edge-function-weather-api): the request to the edge function
+ * (the block's only data source), its answers, the conditions (edge-function-weather-api-data.js),
+ * and the model: Content / Display / Additional tabs and the containers that offer the block.
  * npm test
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
-  DEFAULT_FORECAST_DAYS, OPEN_METEO_FORECAST, OPEN_METEO_GEOCODING, conditionOf,
-  edgeFunctionUrl, endpointOf, forecastDaysOf, forecastUrl, formatTemperature, geocodingUrl,
-  isPosition, parseForecast, placeLabel, placeOf, roundCoordinate, unitsOf,
+  DEFAULT_FORECAST_DAYS, conditionOf, edgeFunctionUrl, endpointOf, forecastDaysOf,
+  formatTemperature, isPosition, parseForecast, placeLabel, roundCoordinate, unitsOf,
 } from '../../blocks/edge-function-weather-api/edge-function-weather-api-data.js';
 
 const root = new URL('../../', import.meta.url);
@@ -49,7 +48,7 @@ describe('Edge Function Weather API options', () => {
     assert.equal(forecastDaysOf('4'), DEFAULT_FORECAST_DAYS);
   });
 
-  it('takes an https Edge function URL or a site path, else Open-Meteo', () => {
+  it('takes an https Edge function URL or a site path, else none', () => {
     assert.equal(endpointOf(' https://weather.example.com/api '), 'https://weather.example.com/api');
     assert.equal(endpointOf('/api/weather'), '/api/weather');
     assert.equal(endpointOf('http://weather.example.com'), '');
@@ -93,43 +92,14 @@ describe('Edge Function Weather API requests', () => {
     assert.match(edgeFunctionUrl('/api/weather', { city: 'Pune' }), /^\/api\/weather\?/);
   });
 
-  it('asks Open-Meteo for the city\'s coordinates, then the forecast in the units', () => {
-    const geocoding = geocodingUrl('São Paulo', 'pt-PT');
-    assert.ok(geocoding.startsWith(`${OPEN_METEO_GEOCODING}?`));
-    assert.deepEqual(paramsOf(geocoding), {
-      name: 'São Paulo', count: '1', language: 'pt', format: 'json',
-    });
-    const forecast = paramsOf(forecastUrl({
-      position: { latitude: 19.0761, longitude: 72.8775 }, units: 'imperial', days: 3,
-    }));
-    assert.equal(forecast.latitude, '19.08');
-    assert.equal(forecast.temperature_unit, 'fahrenheit');
-    assert.equal(forecast.wind_speed_unit, 'mph');
-    assert.equal(forecast.forecast_days, '3');
-    assert.equal(forecast.timezone, 'auto');
-    assert.match(forecast.current, /temperature_2m/);
-    assert.match(forecast.daily, /temperature_2m_max/);
-    assert.ok(forecastUrl({ position: { latitude: 1, longitude: 2 } }).startsWith(`${OPEN_METEO_FORECAST}?`));
-  });
-
-  it('asks for no daily data when Forecast days is None', () => {
-    const forecast = paramsOf(forecastUrl({ position: { latitude: 1, longitude: 2 }, days: 0 }));
-    assert.equal(forecast.daily, undefined);
-    assert.equal(forecast.forecast_days, '1');
+  it('calls no weather API itself: the edge function is the only data source', () => {
+    ['blocks/edge-function-weather-api/edge-function-weather-api.js', 'blocks/edge-function-weather-api/edge-function-weather-api-data.js']
+      .forEach((path) => assert.doesNotMatch(read(path), /open-meteo\.com|https:\/\/api\./, path));
   });
 });
 
 describe('Edge Function Weather API answers', () => {
-  it('reads the first place of a geocoding answer', () => {
-    assert.deepEqual(placeOf({
-      results: [{
-        name: 'Mumbai', country: 'India', latitude: 19.07, longitude: 72.88,
-      }],
-    }), {
-      name: 'Mumbai', country: 'India', latitude: 19.07, longitude: 72.88,
-    });
-    assert.equal(placeOf({}), null);
-    assert.equal(placeOf({ results: [{ name: 'Nowhere' }] }), null);
+  it('shows the place the edge function sends as "Name, Country"', () => {
     assert.equal(placeLabel({ name: 'Mumbai', country: 'India' }), 'Mumbai, India');
     assert.equal(placeLabel({ name: 'Singapore', country: 'Singapore' }), 'Singapore');
     assert.equal(placeLabel({}), '');

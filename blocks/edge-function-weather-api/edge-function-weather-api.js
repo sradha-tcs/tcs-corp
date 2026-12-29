@@ -4,8 +4,9 @@
  * location or the author's city.
  *
  * Properties (key-value): Title and its Heading level, City (shown until the visitor shares
- * their location), Edge function URL (empty: the free Open-Meteo APIs); Units (Metric, Imperial),
- * Forecast days (none, 3, 5, 7) and Offer visitor's location (on by default).
+ * their location), Edge function URL (the only data source: the block calls no weather API
+ * itself; empty: no weather, a hint in Universal Editor); Units (Metric, Imperial), Forecast days
+ * (none, 3, 5, 7) and Offer visitor's location (on by default).
  *
  * Location: the author's City first. "Use my location" asks the browser for the visitor's
  * position only when clicked (never on page load); when the visitor allowed it before, it is used
@@ -18,8 +19,8 @@ import { bone, renderWhenLoaded, skeletonElement } from '../../decorators/skelet
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { isOnByDefault, readProperties, textOf } from '../../utils/properties.js';
 import {
-  UNITS, conditionOf, edgeFunctionUrl, endpointOf, forecastDaysOf, forecastUrl,
-  formatTemperature, geocodingUrl, isPosition, parseForecast, placeLabel, placeOf, unitsOf,
+  UNITS, conditionOf, edgeFunctionUrl, endpointOf, forecastDaysOf, formatTemperature,
+  parseForecast, placeLabel, unitsOf,
 } from './edge-function-weather-api-data.js';
 
 const REQUEST_TIMEOUT_MS = 8000;
@@ -27,38 +28,21 @@ const LOCATION_TIMEOUT_MS = 10000;
 // a position up to 30 minutes old is good enough for the weather
 const LOCATION_MAX_AGE_MS = 30 * 60 * 1000;
 
-async function getJson(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
-  if (!response.ok) throw new Error(`weather request failed: ${response.status}`);
-  return response.json();
-}
-
 /**
- * The weather for a position or a city.
+ * The weather for a position or a city, from the edge function (the block's only data source).
+ * A 404 answer is a city the edge function couldn't find.
  * @returns {Promise<{ forecast: object, place: string }|{ error: string }>} never rejects
  */
 async function loadWeather(config, { position, city }) {
   try {
-    if (config.endpoint) {
-      const json = await getJson(edgeFunctionUrl(config.endpoint, {
-        position, city, units: config.units, days: config.days,
-      }));
-      const forecast = parseForecast(json, config.days);
-      if (!forecast) return { error: 'unavailable' };
-      return { forecast, place: placeLabel(forecast.location) || (position ? '' : city) };
-    }
-    let target = position;
-    let place = '';
-    if (!isPosition(target)) {
-      const found = placeOf(await getJson(geocodingUrl(city, document.documentElement.lang)));
-      if (!found) return { error: 'notFound' };
-      target = found;
-      place = placeLabel(found);
-    }
-    const forecast = parseForecast(await getJson(forecastUrl({
-      position: target, units: config.units, days: config.days,
-    })), config.days);
-    return forecast ? { forecast, place } : { error: 'unavailable' };
+    const response = await fetch(edgeFunctionUrl(config.endpoint, {
+      position, city, units: config.units, days: config.days,
+    }), { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+    if (response.status === 404 && !position) return { error: 'notFound' };
+    if (!response.ok) throw new Error(`edge function answered ${response.status}`);
+    const forecast = parseForecast(await response.json(), config.days);
+    if (!forecast) return { error: 'unavailable' };
+    return { forecast, place: placeLabel(forecast.location) || (position ? '' : city) };
   } catch (e) {
     // eslint-disable-next-line no-console
     console.warn('edge-function-weather-api', e);
@@ -200,6 +184,16 @@ export default async function decorate(block) {
   const body = element('div', 'edge-function-weather-api-body');
   const status = element('p', 'edge-function-weather-api-status');
   status.setAttribute('role', 'status');
+
+  // the edge function is the only data source: without its URL, no weather (a hint for authors
+  // in Universal Editor)
+  if (!config.endpoint) {
+    status.textContent = block.hasAttribute('data-aue-resource')
+      ? t('weatherNoEndpoint', 'Add an Edge function URL (Content tab) to show the weather.')
+      : t('weatherUnavailable', 'The weather isn\'t available right now. Please try again later.');
+    block.replaceChildren(header, status);
+    return;
+  }
 
   const actions = element('div', 'edge-function-weather-api-actions');
   const locate = config.offerLocation && navigator.geolocation

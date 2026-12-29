@@ -29,7 +29,7 @@
       "type": "Independent",
       "category": "media",
       "status": "Proof of concept",
-      "purpose": "The current weather and a short forecast for the visitor's location (on request) or the author's city, from an edge function or the free Open-Meteo APIs",
+      "purpose": "The current weather and a short forecast for the visitor's location (on request) or the author's city, from an edge function (the block calls no weather API itself)",
       "variations": "Units Metric / Imperial; Forecast days none / 3 / 5 / 7; Offer the visitor's location on / off; Additional tab options"
     },
     "anchor-list": {
