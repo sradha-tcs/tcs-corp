@@ -34,129 +34,6 @@
 }
 
 /*
- * The colour palette (Red ... Black): each colour has a shade for light backgrounds (at least
- * 4.5:1 on white and Grey #f5f5f5) and a lighter one for the Dark, Dark green and Navy backgrounds
- * (at least 4.5:1 on them; back to the light shade in a Grey Teaser or Columns Container)
- */
-.text-block.second-text-red {
-  --text-block-highlight: #b91c1c;
-  --text-block-highlight-dark: #fca5a5;
-}
-
-.text-block.second-text-maroon {
-  --text-block-highlight: #7f1d1d;
-  --text-block-highlight-dark: #fecaca;
-}
-
-.text-block.second-text-orange {
-  --text-block-highlight: #c2410c;
-  --text-block-highlight-dark: #fdba74;
-}
-
-.text-block.second-text-amber {
-  --text-block-highlight: #b45309;
-  --text-block-highlight-dark: #fcd34d;
-}
-
-.text-block.second-text-gold {
-  --text-block-highlight: #a16207;
-  --text-block-highlight-dark: #fde047;
-}
-
-.text-block.second-text-olive {
-  --text-block-highlight: #4d5a1f;
-  --text-block-highlight-dark: #d9f99d;
-}
-
-.text-block.second-text-lime {
-  --text-block-highlight: #4d7c0f;
-  --text-block-highlight-dark: #bef264;
-}
-
-.text-block.second-text-green {
-  --text-block-highlight: #15803d;
-  --text-block-highlight-dark: #86efac;
-}
-
-.text-block.second-text-emerald {
-  --text-block-highlight: #047857;
-  --text-block-highlight-dark: #6ee7b7;
-}
-
-.text-block.second-text-teal {
-  --text-block-highlight: #0f766e;
-  --text-block-highlight-dark: #5eead4;
-}
-
-.text-block.second-text-cyan {
-  --text-block-highlight: #0e7490;
-  --text-block-highlight-dark: #67e8f9;
-}
-
-.text-block.second-text-sky {
-  --text-block-highlight: #0369a1;
-  --text-block-highlight-dark: #7dd3fc;
-}
-
-.text-block.second-text-navy {
-  --text-block-highlight: #1e3a8a;
-  --text-block-highlight-dark: #bfdbfe;
-}
-
-.text-block.second-text-indigo {
-  --text-block-highlight: #4338ca;
-  --text-block-highlight-dark: #a5b4fc;
-}
-
-.text-block.second-text-violet {
-  --text-block-highlight: #6d28d9;
-  --text-block-highlight-dark: #c4b5fd;
-}
-
-.text-block.second-text-purple {
-  --text-block-highlight: #7e22ce;
-  --text-block-highlight-dark: #d8b4fe;
-}
-
-.text-block.second-text-magenta {
-  --text-block-highlight: #a21caf;
-  --text-block-highlight-dark: #f0abfc;
-}
-
-.text-block.second-text-pink {
-  --text-block-highlight: #be185d;
-  --text-block-highlight-dark: #f9a8d4;
-}
-
-.text-block.second-text-rose {
-  --text-block-highlight: #be123c;
-  --text-block-highlight-dark: #fda4af;
-}
-
-.text-block.second-text-brown {
-  --text-block-highlight: #78350f;
-  --text-block-highlight-dark: #fed7aa;
-}
-
-.text-block.second-text-charcoal {
-  --text-block-highlight: #374151;
-  --text-block-highlight-dark: #d1d5db;
-}
-
-.text-block.second-text-black {
-  --text-block-highlight: #000;
-  --text-block-highlight-dark: #fff;
-}
-
-.text-block .second-text {
-  color: var(--text-block-highlight, inherit);
-}
-
-main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .text-block[class*='second-text-']:not(:is(.teaser, .block.columns-container).bg-grey *) {
-  --text-block-highlight: var(--text-block-highlight-dark);
-}
-
-/*
  * Second Text Color: Default #0c0c0d (the text colour, white on the dark backgrounds); Gray
  * #767676 (4.5:1 on white), the light secondary text on dark backgrounds; Blue the brand text colour
  * (#216ac3, 5.4:1 on white; #a7c8f1 on the dark backgrounds, by the theme contract)
@@ -175,6 +52,142 @@ main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-na
 
 main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .text-block.second-text-gray:not(:is(.teaser, .block.columns-container).bg-grey *) .second-text {
   color: var(--color-text-secondary);
+}
+
+/*
+ * Underlined Text Color (classes_underlinecolor): the words the author underlines (<u>, in the
+ * Text and the Highlighted Text) take the colour and lose their underline. Each colour has a shade
+ * for light backgrounds (at least 4.5:1 on white and Grey #f5f5f5) and a lighter one for the Dark,
+ * Dark green and Navy backgrounds (at least 4.5:1 on them; back to the light shade in a Grey
+ * Teaser or Columns Container). None: underlined words keep the text colour and the underline.
+ */
+.text-block.underline-red {
+  --text-block-underline: #b91c1c;
+  --text-block-underline-dark: #fca5a5;
+}
+
+.text-block.underline-maroon {
+  --text-block-underline: #7f1d1d;
+  --text-block-underline-dark: #fecaca;
+}
+
+.text-block.underline-orange {
+  --text-block-underline: #c2410c;
+  --text-block-underline-dark: #fdba74;
+}
+
+.text-block.underline-amber {
+  --text-block-underline: #b45309;
+  --text-block-underline-dark: #fcd34d;
+}
+
+.text-block.underline-gold {
+  --text-block-underline: #a16207;
+  --text-block-underline-dark: #fde047;
+}
+
+.text-block.underline-olive {
+  --text-block-underline: #4d5a1f;
+  --text-block-underline-dark: #d9f99d;
+}
+
+.text-block.underline-lime {
+  --text-block-underline: #4d7c0f;
+  --text-block-underline-dark: #bef264;
+}
+
+.text-block.underline-green {
+  --text-block-underline: #15803d;
+  --text-block-underline-dark: #86efac;
+}
+
+.text-block.underline-emerald {
+  --text-block-underline: #047857;
+  --text-block-underline-dark: #6ee7b7;
+}
+
+.text-block.underline-teal {
+  --text-block-underline: #0f766e;
+  --text-block-underline-dark: #5eead4;
+}
+
+.text-block.underline-cyan {
+  --text-block-underline: #0e7490;
+  --text-block-underline-dark: #67e8f9;
+}
+
+.text-block.underline-sky {
+  --text-block-underline: #0369a1;
+  --text-block-underline-dark: #7dd3fc;
+}
+
+.text-block.underline-blue {
+  --text-block-underline: var(--brand-400);
+  --text-block-underline-dark: var(--brand-300);
+}
+
+.text-block.underline-navy {
+  --text-block-underline: #1e3a8a;
+  --text-block-underline-dark: #bfdbfe;
+}
+
+.text-block.underline-indigo {
+  --text-block-underline: #4338ca;
+  --text-block-underline-dark: #a5b4fc;
+}
+
+.text-block.underline-violet {
+  --text-block-underline: #6d28d9;
+  --text-block-underline-dark: #c4b5fd;
+}
+
+.text-block.underline-purple {
+  --text-block-underline: #7e22ce;
+  --text-block-underline-dark: #d8b4fe;
+}
+
+.text-block.underline-magenta {
+  --text-block-underline: #a21caf;
+  --text-block-underline-dark: #f0abfc;
+}
+
+.text-block.underline-pink {
+  --text-block-underline: #be185d;
+  --text-block-underline-dark: #f9a8d4;
+}
+
+.text-block.underline-rose {
+  --text-block-underline: #be123c;
+  --text-block-underline-dark: #fda4af;
+}
+
+.text-block.underline-brown {
+  --text-block-underline: #78350f;
+  --text-block-underline-dark: #fed7aa;
+}
+
+.text-block.underline-gray {
+  --text-block-underline: #666;
+  --text-block-underline-dark: #c4c4c4;
+}
+
+.text-block.underline-charcoal {
+  --text-block-underline: #374151;
+  --text-block-underline-dark: #d1d5db;
+}
+
+.text-block.underline-black {
+  --text-block-underline: #000;
+  --text-block-underline-dark: #fff;
+}
+
+main :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color) .text-block[class*='underline-']:not(:is(.teaser, .block.columns-container).bg-grey *) {
+  --text-block-underline: var(--text-block-underline-dark);
+}
+
+.text-block[class*='underline-'] .text-block-content u {
+  color: var(--text-block-underline);
+  text-decoration: none;
 }
 
 /*

@@ -37885,7 +37885,7 @@
         "name": "classes_secondtextcolor",
         "label": "Highlighted Text Color",
         "value": "second-text-gray",
-        "description": "Color applied only to the Highlighted Text field: 25 colors, each readable on light and on dark backgrounds (a lighter shade on Dark, Dark green and Navy).",
+        "description": "Color applied only to the Second Text field.",
         "options": [
           {
             "name": "Default",
@@ -37898,94 +37898,116 @@
           {
             "name": "Blue",
             "value": "second-text-blue"
+          }
+        ]
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "classes_underlinecolor",
+        "label": "Underlined Text Color",
+        "value": "",
+        "description": "Colors the words you underline in the Text and the Highlighted Text, and hides their underline. None: underlined words stay underlined.",
+        "options": [
+          {
+            "name": "None (keep the underline)",
+            "value": ""
           },
           {
             "name": "Red",
-            "value": "second-text-red"
+            "value": "underline-red"
           },
           {
             "name": "Maroon",
-            "value": "second-text-maroon"
+            "value": "underline-maroon"
           },
           {
             "name": "Orange",
-            "value": "second-text-orange"
+            "value": "underline-orange"
           },
           {
             "name": "Amber",
-            "value": "second-text-amber"
+            "value": "underline-amber"
           },
           {
             "name": "Gold",
-            "value": "second-text-gold"
+            "value": "underline-gold"
           },
           {
             "name": "Olive",
-            "value": "second-text-olive"
+            "value": "underline-olive"
           },
           {
             "name": "Lime",
-            "value": "second-text-lime"
+            "value": "underline-lime"
           },
           {
             "name": "Green",
-            "value": "second-text-green"
+            "value": "underline-green"
           },
           {
             "name": "Emerald",
-            "value": "second-text-emerald"
+            "value": "underline-emerald"
           },
           {
             "name": "Teal",
-            "value": "second-text-teal"
+            "value": "underline-teal"
           },
           {
             "name": "Cyan",
-            "value": "second-text-cyan"
+            "value": "underline-cyan"
           },
           {
             "name": "Sky blue",
-            "value": "second-text-sky"
+            "value": "underline-sky"
+          },
+          {
+            "name": "Blue",
+            "value": "underline-blue"
           },
           {
             "name": "Navy",
-            "value": "second-text-navy"
+            "value": "underline-navy"
           },
           {
             "name": "Indigo",
-            "value": "second-text-indigo"
+            "value": "underline-indigo"
           },
           {
             "name": "Violet",
-            "value": "second-text-violet"
+            "value": "underline-violet"
           },
           {
             "name": "Purple",
-            "value": "second-text-purple"
+            "value": "underline-purple"
           },
           {
             "name": "Magenta",
-            "value": "second-text-magenta"
+            "value": "underline-magenta"
           },
           {
             "name": "Pink",
-            "value": "second-text-pink"
+            "value": "underline-pink"
           },
           {
             "name": "Rose",
-            "value": "second-text-rose"
+            "value": "underline-rose"
           },
           {
             "name": "Brown",
-            "value": "second-text-brown"
+            "value": "underline-brown"
+          },
+          {
+            "name": "Gray",
+            "value": "underline-gray"
           },
           {
             "name": "Charcoal",
-            "value": "second-text-charcoal"
+            "value": "underline-charcoal"
           },
           {
             "name": "Black",
-            "value": "second-text-black"
+            "value": "underline-black"
           }
         ]
       },
