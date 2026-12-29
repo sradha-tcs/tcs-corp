@@ -24,6 +24,14 @@
   margin: 0;
 }
 
+.edge-function-weather-api .edge-function-weather-api-description > :first-child {
+  margin-top: 0;
+}
+
+.edge-function-weather-api .edge-function-weather-api-description > :last-child {
+  margin-bottom: 0;
+}
+
 .edge-function-weather-api .edge-function-weather-api-place {
   margin: 0;
   color: var(--color-text-secondary);

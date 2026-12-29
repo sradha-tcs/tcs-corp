@@ -207,6 +207,17 @@ export function formatTemperature(value) {
   return String(Math.round(number) || 0);
 }
 
+/**
+ * The City as shown until the edge function names the place: an all lower-case City starts its
+ * words with a capital (hyderabad -> Hyderabad, new york -> New York); any other spelling stays
+ * as authored (São Paulo, McAllen, Aix-en-Provence).
+ */
+export function cityLabel(city) {
+  const text = String(city || '').trim().replace(/\s+/g, ' ');
+  if (text !== text.toLowerCase()) return text;
+  return text.replace(/(^|\s)(\p{Ll})/gu, (match, before, letter) => `${before}${letter.toUpperCase()}`);
+}
+
 /** a place as "Name, Country" (the country left out when it is the name) */
 export function placeLabel(place) {
   const name = String(place?.name || '').trim();

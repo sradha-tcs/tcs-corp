@@ -64,6 +64,13 @@
           "description": "The heading level of the Title (one H1 per page)."
         },
         {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "label": "Description",
+          "description": "Optional, recommended: a sentence about the weather shown, e.g. Current weather and 3-day forecast for Hyderabad. It is part of the page's HTML, so search engines and AI tools read it (the live weather loads only in the browser), and it stays when the weather can't load."
+        },
+        {
           "component": "text",
           "valueType": "string",
           "name": "city",

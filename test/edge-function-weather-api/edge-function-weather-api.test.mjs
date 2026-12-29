@@ -8,7 +8,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
-  DEFAULT_FORECAST_DAYS, conditionOf, edgeFunctionUrl, endpointOf, forecastDaysOf,
+  DEFAULT_FORECAST_DAYS, cityLabel, conditionOf, edgeFunctionUrl, endpointOf, forecastDaysOf,
   formatTemperature, isPosition, parseForecast, placeLabel, roundCoordinate, unitsOf,
 } from '../../blocks/edge-function-weather-api/edge-function-weather-api-data.js';
 
@@ -105,6 +105,16 @@ describe('Edge Function Weather API answers', () => {
     assert.equal(placeLabel({}), '');
   });
 
+  it('capitalises an all lower-case City and keeps any other spelling', () => {
+    assert.equal(cityLabel('hyderabad'), 'Hyderabad');
+    assert.equal(cityLabel(' new  york '), 'New York');
+    assert.equal(cityLabel('Aix-en-Provence'), 'Aix-en-Provence');
+    assert.equal(cityLabel('São Paulo'), 'São Paulo');
+    assert.equal(cityLabel('McAllen'), 'McAllen');
+    assert.equal(cityLabel('são paulo'), 'São Paulo');
+    assert.equal(cityLabel(''), '');
+  });
+
   it('reads the current weather and the forecast days', () => {
     const forecast = parseForecast(ANSWER, 3);
     assert.deepEqual(forecast.current, {
@@ -160,12 +170,19 @@ describe('Edge Function Weather API answers', () => {
 describe('Edge Function Weather API model', () => {
   it('has Content / Display / Additional tabs with the block\'s fields', () => {
     assert.deepEqual(model.models[0].fields.filter((f) => f.component === 'tab').map((f) => f.label), ['Content', 'Display', 'Additional']);
-    ['title', 'headingLevel', 'city', 'endpoint', 'units', 'forecastDays', 'visitorLocation', 'classes_anchor', 'classes_hideblock']
+    ['title', 'headingLevel', 'description', 'city', 'endpoint', 'units', 'forecastDays', 'visitorLocation', 'classes_anchor', 'classes_hideblock']
       .forEach((name) => assert.ok(names.includes(name), name));
     assert.equal(model.definitions[0].plugins.xwalk.page.template['key-value'], true);
     // no sample content in the template (it would be stored on every new block)
     const { template } = model.definitions[0].plugins.xwalk.page;
-    ['title', 'city', 'endpoint'].forEach((name) => assert.equal(template[name], undefined, name));
+    ['title', 'description', 'city', 'endpoint'].forEach((name) => assert.equal(template[name], undefined, name));
+  });
+
+  it('has a rich text Description, delivered in the page\'s HTML for crawlers', () => {
+    const field = model.models[0].fields.find((f) => f.name === 'description');
+    assert.equal(field.component, 'richtext');
+    const js = readFileSync(new URL('blocks/edge-function-weather-api/edge-function-weather-api.js', root), 'utf8');
+    assert.match(js, /props\.description/);
   });
 
   it('is offered in Sections, Columns Container columns and Tabs Container tabs', () => {

@@ -42,8 +42,9 @@ The Content tab of the Edge Function Weather API properties in Universal Editor,
 Annotations:
 A = Title
 B = Heading level
-C = City
-D = Edge function URL
+C = Description
+D = City
+E = Edge function URL
 ```
 
 ```text
@@ -111,6 +112,7 @@ Stored on a new component (definition template): `headingLevel` = `"h2"`, `units
 | ----------- | -------- | ---- | -------- | ------- | -------------- | --------------- | ------- |
 | Title | `title` | text | No | — | — | Optional, e.g. Weather today. | — |
 | Heading level | `headingLevel` | select | No | `h2` | H1 (`h1`), H2 (`h2`), H3 (`h3`), H4 (`h4`) | The heading level of the Title (one H1 per page). | — |
+| Description | `description` | richtext | No | — | — | Optional, recommended: a sentence about the weather shown, e.g. Current weather and 3-day forecast for Hyderabad. It is part of the page's HTML, so search engines and AI tools read it (the live weather loads only in the browser), and it stays when the weather can't load. | — |
 | City | `city` | text | No | — | — | The city whose weather is shown until the visitor shares their location, e.g. Mumbai (the edge function finds it). Empty: only the visitor's location (Use my location). | — |
 | Edge function URL | `endpoint` | text | Yes | — | — | Required: the edge function that answers with the weather (the block's only data source): https://, a path on the site (e.g. /weather), or for a local test http://127.0.0.1:7676/weather (only on your own machine; see the block's README). Empty: no weather. | — |
 
@@ -159,7 +161,7 @@ Add the block, open its properties and type the City. Screenshots of the dialog:
 
 ### Values to Enter
 
-Title "Weather in Mumbai", City "Mumbai", Units Metric, Forecast days 3.
+Title "Weather in Mumbai", Description "Current weather and the 3-day forecast for Mumbai, India.", City "Mumbai", Edge function URL "/weather", Units Metric, Forecast days 3.
 
 ## Variations
 
@@ -181,8 +183,9 @@ On: the Use my location button. Off: always the City.
 |---|---|
 | Title | Weather in Mumbai |
 | Heading level | H2 |
+| Description | Current weather and the 3-day forecast for Mumbai, India: temperature, feels like, humidity and wind. |
 | City | Mumbai |
-| Edge function URL | (empty) |
+| Edge function URL | /weather |
 | Units | Metric |
 | Forecast days | 3 |
 | Offer the visitor's location | On |
@@ -190,6 +193,8 @@ On: the Use my location button. Off: always the City.
 ## Content and Asset Guidelines
 
 - Use a city name the edge function can find (the reference edge function uses Open-Meteo geocoding: English names, its first match).
+- Write a Description: the live weather loads only in the browser from the edge function, so the Description (with the Title) is the block's only text in the page's HTML that search engines and AI crawlers read; it also stays when the weather can't load. Name the place and what is shown, e.g. "Current weather and the 3-day forecast for Hyderabad".
+- Type the City as it is written (Hyderabad); an all lower-case City is shown with capitals (hyderabad -> Hyderabad) until the edge function names the place.
 - No images or icons to upload: the weather icons are SVG files in `icons/` (`weather-*.svg`), drawn in the text colour.
 
 ## Accessibility
@@ -198,6 +203,7 @@ On: the Use my location button. Off: always the City.
 - Each forecast day is read as one sentence ("Tuesday, 30 December, Rain, High 29°C, low 24°C"); its visible parts are hidden from assistive technology; the icons are decorative (`aria-hidden`).
 - Use my location is a `<button>` (button decorator, Secondary); it is disabled while the position is read.
 - The location is never asked for without a click: no permission prompt when the page opens.
+- The forecast days are `<time datetime="YYYY-MM-DD">` elements.
 
 ## Data Layer and Analytics
 
@@ -228,6 +234,7 @@ blocks/edge-function-weather-api/
 
 | Decorator/Utility | Purpose | Execution or dependency point |
 | ----------------- | ------- | ----------------------------- |
+| [`scripts/scripts.js`](../../scripts/scripts.js) | Page decoration (moveInstrumentation and shared page helpers) | `edge-function-weather-api.js`: { moveInstrumentation } |
 | [`decorators/heading-decorator.js`](../../decorators/heading-decorator.js) | `buildHeading` (Title + Title Type), `HEADINGS` | `edge-function-weather-api.js`: { buildHeading } |
 | [`decorators/button-decorator.js`](../../decorators/button-decorator.js) | `decorateButton` (option `newTabHint`: a link opening a new tab says so; option `leadingIcon`: a decorative 16px icon before the label, from `/icons/<name>-16.svg`; type `outline`: the pill outline CTA styled in `styles/ | `edge-function-weather-api.js`: { decorateButton, setButtonDisabled } |
 | [`decorators/skeleton-decorator.js`](../../decorators/skeleton-decorator.js) | `renderWhenLoaded` (a block from data that may take time: directly within 150ms, else after a skeleton so its section is shown; removed on success and failure), `skeletonWhile` (a skeleton in a part that fills in by itse | `edge-function-weather-api.js`: { bone, renderWhenLoaded, skeletonElement } |
@@ -336,6 +343,7 @@ Locally the visitor's IP is `127.0.0.1`, so test with a City or with Use my loca
 - Use my location: the browser asks; allowed: "Your location" and its weather, the button goes away; refused: "Your location wasn't shared. Showing the weather for {city}." and the City's weather stays.
 - An unknown City: "We couldn't find {city}."; no network or a failing edge function: "The weather isn't available right now. Please try again later."
 - Units Imperial: °F and mph; Forecast days None: no day cards.
+- Description: shown under the Title, also when the weather can't load; the page's HTML (`.plain.html`, or the page source) has its text.
 - Unit tests: `npm test` (`test/edge-function-weather-api`).
 
 ## Troubleshooting
@@ -347,7 +355,7 @@ Locally the visitor's IP is `127.0.0.1`, so test with a City or with Use my loca
 
 ## Performance Considerations
 
-- The weather loads after the block is decorated; a skeleton is shown only when it takes more than 150ms, so the section isn't held back. Two requests without an edge function (geocoding, forecast), one with it.
+- The weather loads after the block is decorated; a skeleton is shown only when it takes more than 150ms, so the section isn't held back. One request per location, to the edge function.
 - No dependencies; the weather icons are small SVG files (`icons/weather-*.svg`, under 1 KB each) loaded as CSS masks.
 
 ## Security and Privacy
@@ -363,6 +371,7 @@ Locally the visitor's IP is `127.0.0.1`, so test with a City or with Use my loca
 - The place of the visitor's location is shown as "Your location" (no reverse geocoding).
 - The reference edge function takes the first match of the City's name (Open-Meteo geocoding).
 - Without an Edge function URL there is no weather (no fallback).
+- Crawlers never see the live weather (it is fetched in the browser); they read the Title and the Description. The page's HTML also has the block's field names and values (key-value block rows), including the Edge function URL.
 
 ## Related Documentation
 
@@ -384,3 +393,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 29 December 2026 | Created as a proof of concept (the user's name `edgeFunciton-weather-api` as a valid block name); KB-D-128 Proposed; branch feature/poc-weather |
 | 29 December 2026 | Edge function URL also takes `http://localhost`, `http://127.0.0.1` and `http://[::1]` URLs, for an edge function run locally (AEM Edge Functions boilerplate, `http://127.0.0.1:7676/weather`); connection steps in For Developers; branch feature/poc-weather |
 | 29 December 2026 | The edge function is the only data source: the block's direct Open-Meteo requests removed (Edge function URL required; without it no weather, a hint in Universal Editor); a 404 from the edge function shows "We couldn't find {city}."; branch feature/poc-weather |
+| 29 December 2026 | Readable to crawlers: an optional rich text Description (Content tab), delivered in the page's HTML and shown under the Title; an all lower-case City shown with capitals; forecast days as `<time>` elements; branch feature/poc-weather |

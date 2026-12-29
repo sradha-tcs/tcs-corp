@@ -13,13 +13,14 @@
  * at once. The position is rounded to about 1 km before it is sent and is never stored or put in
  * the data layer. Data: edge-function-weather-api-data.js (requests and answers, unit tested).
  */
+import { moveInstrumentation } from '../../scripts/scripts.js';
 import { buildHeading } from '../../decorators/heading-decorator.js';
 import { decorateButton, setButtonDisabled } from '../../decorators/button-decorator.js';
 import { bone, renderWhenLoaded, skeletonElement } from '../../decorators/skeleton-decorator.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { isOnByDefault, readProperties, textOf } from '../../utils/properties.js';
 import {
-  UNITS, conditionOf, edgeFunctionUrl, endpointOf, forecastDaysOf, formatTemperature,
+  UNITS, cityLabel, conditionOf, edgeFunctionUrl, endpointOf, forecastDaysOf, formatTemperature,
   parseForecast, placeLabel, unitsOf,
 } from './edge-function-weather-api-data.js';
 
@@ -134,7 +135,9 @@ function buildForecast(forecast, unit, t) {
     const date = new Date(`${day.date}T12:00:00`);
     const condition = conditionOf(day.code);
     const item = element('li', 'edge-function-weather-api-day');
-    const name = element('span', 'edge-function-weather-api-weekday', i === 0 ? t('weatherToday', 'Today') : weekday.format(date));
+    // a machine-readable date for crawlers and assistive technology
+    const name = element('time', 'edge-function-weather-api-weekday', i === 0 ? t('weatherToday', 'Today') : weekday.format(date));
+    name.dateTime = day.date;
     const range = element('span', 'edge-function-weather-api-range');
     range.append(
       element('span', 'edge-function-weather-api-max', degrees(day.max, unit)),
@@ -169,7 +172,7 @@ export default async function decorate(block) {
   const t = await getPlaceholders();
   const config = {
     endpoint: endpointOf(textOf(props.endpoint)),
-    city: textOf(props.city),
+    city: cityLabel(textOf(props.city)),
     units: unitsOf(textOf(props.units)),
     days: forecastDaysOf(textOf(props.forecastdays)),
     offerLocation: isOnByDefault(props.visitorlocation),
@@ -179,7 +182,15 @@ export default async function decorate(block) {
   const title = buildHeading(props.title, props.headinglevel, 'edge-function-weather-api-title', 'h2');
   const header = element('div', 'edge-function-weather-api-header');
   const place = element('p', 'edge-function-weather-api-place');
-  header.append(...[title, place].filter(Boolean));
+  // the authored Description is in the page's HTML, so it is read without the script (search
+  // engines, AI crawlers) and stays when the weather can't load
+  let description = null;
+  if (props.description?.textContent.trim()) {
+    description = element('div', 'edge-function-weather-api-description');
+    description.append(...props.description.childNodes);
+    moveInstrumentation(props.description, description);
+  }
+  header.append(...[title, description, place].filter(Boolean));
 
   const body = element('div', 'edge-function-weather-api-body');
   const status = element('p', 'edge-function-weather-api-status');
