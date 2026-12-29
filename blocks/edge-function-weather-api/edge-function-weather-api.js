@@ -1,0 +1,276 @@
+/*
+ * Edge Function Weather API (blocks/edge-function-weather-api/_edge-function-weather-api.json,
+ * proof of concept, KB-D-128): the current weather and a short forecast for the visitor's
+ * location or the author's city.
+ *
+ * Properties (key-value): Title and its Heading level, City (shown until the visitor shares
+ * their location), Edge function URL (empty: the free Open-Meteo APIs); Units (Metric, Imperial),
+ * Forecast days (none, 3, 5, 7) and Offer visitor's location (on by default).
+ *
+ * Location: the author's City first. "Use my location" asks the browser for the visitor's
+ * position only when clicked (never on page load); when the visitor allowed it before, it is used
+ * at once. The position is rounded to about 1 km before it is sent and is never stored or put in
+ * the data layer. Data: edge-function-weather-api-data.js (requests and answers, unit tested).
+ */
+import { buildHeading } from '../../decorators/heading-decorator.js';
+import { decorateButton, setButtonDisabled } from '../../decorators/button-decorator.js';
+import { bone, renderWhenLoaded, skeletonElement } from '../../decorators/skeleton-decorator.js';
+import { getPlaceholders } from '../../utils/placeholders.js';
+import { isOnByDefault, readProperties, textOf } from '../../utils/properties.js';
+import {
+  UNITS, conditionOf, edgeFunctionUrl, endpointOf, forecastDaysOf, forecastUrl,
+  formatTemperature, geocodingUrl, isPosition, parseForecast, placeLabel, placeOf, unitsOf,
+} from './edge-function-weather-api-data.js';
+
+const REQUEST_TIMEOUT_MS = 8000;
+const LOCATION_TIMEOUT_MS = 10000;
+// a position up to 30 minutes old is good enough for the weather
+const LOCATION_MAX_AGE_MS = 30 * 60 * 1000;
+
+async function getJson(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+  if (!response.ok) throw new Error(`weather request failed: ${response.status}`);
+  return response.json();
+}
+
+/**
+ * The weather for a position or a city.
+ * @returns {Promise<{ forecast: object, place: string }|{ error: string }>} never rejects
+ */
+async function loadWeather(config, { position, city }) {
+  try {
+    if (config.endpoint) {
+      const json = await getJson(edgeFunctionUrl(config.endpoint, {
+        position, city, units: config.units, days: config.days,
+      }));
+      const forecast = parseForecast(json, config.days);
+      if (!forecast) return { error: 'unavailable' };
+      return { forecast, place: placeLabel(forecast.location) || (position ? '' : city) };
+    }
+    let target = position;
+    let place = '';
+    if (!isPosition(target)) {
+      const found = placeOf(await getJson(geocodingUrl(city, document.documentElement.lang)));
+      if (!found) return { error: 'notFound' };
+      target = found;
+      place = placeLabel(found);
+    }
+    const forecast = parseForecast(await getJson(forecastUrl({
+      position: target, units: config.units, days: config.days,
+    })), config.days);
+    return forecast ? { forecast, place } : { error: 'unavailable' };
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.warn('edge-function-weather-api', e);
+    return { error: 'unavailable' };
+  }
+}
+
+/** the visitor's position (the browser asks for permission), rejects when not shared */
+function visitorPosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error('no geolocation'));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => resolve({ latitude: coords.latitude, longitude: coords.longitude }),
+      reject,
+      { enableHighAccuracy: false, timeout: LOCATION_TIMEOUT_MS, maximumAge: LOCATION_MAX_AGE_MS },
+    );
+  });
+}
+
+/** whether the visitor allowed this site their location before (no prompt) */
+async function locationGranted() {
+  try {
+    const status = await navigator.permissions?.query({ name: 'geolocation' });
+    return status?.state === 'granted';
+  } catch {
+    return false;
+  }
+}
+
+function element(tagName, className, text) {
+  const el = document.createElement(tagName);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+/** the condition's icon (icons/weather-*.svg as a mask, so it takes the text colour) */
+function icon(condition) {
+  const span = element('span', 'edge-function-weather-api-icon');
+  span.setAttribute('aria-hidden', 'true');
+  span.style.setProperty('--weather-icon-url', `url('${window.hlx.codeBasePath}/icons/${condition.icon}.svg')`);
+  return span;
+}
+
+/** a temperature with its unit, e.g. 31°C */
+const degrees = (value, unit) => {
+  const text = formatTemperature(value);
+  return text ? `${text}${unit.temperatureSymbol}` : '';
+};
+
+function buildCurrent(forecast, unit, t) {
+  const { current } = forecast;
+  const condition = conditionOf(current.code, current.isDay);
+  const now = element('div', 'edge-function-weather-api-now');
+  const main = element('p', 'edge-function-weather-api-main');
+  main.append(
+    icon(condition),
+    element('span', 'edge-function-weather-api-temperature', degrees(current.temperature, unit)),
+    element('span', 'edge-function-weather-api-condition', t(condition.key, condition.text)),
+  );
+  now.append(main);
+
+  const details = element('dl', 'edge-function-weather-api-details');
+  [
+    [t('weatherFeelsLike', 'Feels like'), degrees(current.feelsLike, unit)],
+    [t('weatherHumidity', 'Humidity'), current.humidity === null ? '' : `${Math.round(current.humidity)}%`],
+    [t('weatherWind', 'Wind'), current.wind === null ? '' : `${Math.round(current.wind)} ${unit.windSymbol}`],
+  ].filter(([, value]) => value).forEach(([label, value]) => {
+    const item = element('div', 'edge-function-weather-api-detail');
+    item.append(element('dt', '', label), element('dd', '', value));
+    details.append(item);
+  });
+  if (details.children.length) now.append(details);
+  return now;
+}
+
+function buildForecast(forecast, unit, t) {
+  if (!forecast.daily.length) return null;
+  const language = document.documentElement.lang || 'en';
+  const weekday = new Intl.DateTimeFormat(language, { weekday: 'short' });
+  const full = new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long' });
+  const list = element('ul', 'edge-function-weather-api-forecast');
+  list.setAttribute('aria-label', t('weatherForecast', 'Forecast'));
+  forecast.daily.forEach((day, i) => {
+    // noon, so the day doesn't shift with the visitor's time zone
+    const date = new Date(`${day.date}T12:00:00`);
+    const condition = conditionOf(day.code);
+    const item = element('li', 'edge-function-weather-api-day');
+    const name = element('span', 'edge-function-weather-api-weekday', i === 0 ? t('weatherToday', 'Today') : weekday.format(date));
+    const range = element('span', 'edge-function-weather-api-range');
+    range.append(
+      element('span', 'edge-function-weather-api-max', degrees(day.max, unit)),
+      element('span', 'edge-function-weather-api-min', degrees(day.min, unit)),
+    );
+    const label = [
+      full.format(date), t(condition.key, condition.text),
+      t('weatherHighLow', 'High {max}, low {min}', { max: degrees(day.max, unit), min: degrees(day.min, unit) }),
+    ].join(', ');
+    // read as one sentence; the visible parts are hidden from assistive technology
+    const hidden = element('span', 'edge-function-weather-api-sr', label);
+    const symbol = icon(condition);
+    [name, range].forEach((part) => part.setAttribute('aria-hidden', 'true'));
+    item.append(hidden, name, symbol, range);
+    list.append(item);
+  });
+  return list;
+}
+
+function buildSkeleton() {
+  const skeleton = skeletonElement('edge-function-weather-api-skeleton skeleton-stack');
+  skeleton.append(bone('title'), bone('line'), bone('line', 'short'));
+  return skeleton;
+}
+
+/**
+ * Loads and decorates the block.
+ * @param {Element} block
+ */
+export default async function decorate(block) {
+  const props = readProperties(block);
+  const t = await getPlaceholders();
+  const config = {
+    endpoint: endpointOf(textOf(props.endpoint)),
+    city: textOf(props.city),
+    units: unitsOf(textOf(props.units)),
+    days: forecastDaysOf(textOf(props.forecastdays)),
+    offerLocation: isOnByDefault(props.visitorlocation),
+  };
+  const unit = UNITS[config.units];
+
+  const title = buildHeading(props.title, props.headinglevel, 'edge-function-weather-api-title', 'h2');
+  const header = element('div', 'edge-function-weather-api-header');
+  const place = element('p', 'edge-function-weather-api-place');
+  header.append(...[title, place].filter(Boolean));
+
+  const body = element('div', 'edge-function-weather-api-body');
+  const status = element('p', 'edge-function-weather-api-status');
+  status.setAttribute('role', 'status');
+
+  const actions = element('div', 'edge-function-weather-api-actions');
+  const locate = config.offerLocation && navigator.geolocation
+    ? decorateButton(element('button', '', t('weatherUseMyLocation', 'Use my location')), { type: 'secondary' })
+    : null;
+  if (locate) {
+    locate.type = 'button';
+    actions.append(locate);
+  }
+
+  block.replaceChildren(...[header, body, status, locate ? actions : null].filter(Boolean));
+
+  // once the visitor's weather is shown, the city's (answering later) doesn't replace it
+  let showsVisitor = false;
+  const render = (result, { located } = {}) => {
+    if (!located && showsVisitor) return;
+    if (located && !result.error) showsVisitor = true;
+    if (result.error) {
+      body.replaceChildren();
+      place.textContent = config.city && !located ? config.city : '';
+      status.textContent = result.error === 'notFound'
+        ? t('weatherPlaceNotFound', 'We couldn\'t find {city}.', { city: config.city })
+        : t('weatherUnavailable', 'The weather isn\'t available right now. Please try again later.');
+      return;
+    }
+    place.textContent = result.place || (located ? t('weatherYourLocation', 'Your location') : '');
+    body.replaceChildren(...[
+      buildCurrent(result.forecast, unit, t),
+      config.days ? buildForecast(result.forecast, unit, t) : null,
+    ].filter(Boolean));
+    status.textContent = '';
+  };
+
+  const showVisitorWeather = async () => {
+    if (locate) setButtonDisabled(locate, true);
+    status.textContent = t('weatherLocating', 'Finding your location…');
+    try {
+      const position = await visitorPosition();
+      const result = await loadWeather(config, { position });
+      if (result.error) {
+        // the City's weather (if shown) stays
+        status.textContent = t('weatherUnavailable', 'The weather isn\'t available right now. Please try again later.');
+      } else {
+        render(result, { located: true });
+        locate?.remove();
+      }
+    } catch {
+      status.textContent = config.city
+        ? t('weatherLocationDeniedCity', 'Your location wasn\'t shared. Showing the weather for {city}.', { city: config.city })
+        : t('weatherLocationDenied', 'Your location wasn\'t shared.');
+    } finally {
+      if (locate?.isConnected) setButtonDisabled(locate, false);
+    }
+  };
+  locate?.addEventListener('click', showVisitorWeather);
+
+  // allowed before: the visitor's weather, without holding the section back; the City's shows
+  // meanwhile and stays when the position can't be read
+  const granted = locate ? await locationGranted() : false;
+  if (granted) showVisitorWeather();
+  if (!config.city) {
+    if (granted) return;
+    status.textContent = locate
+      ? t('weatherShareLocation', 'Use your location to see the weather where you are.')
+      : t('weatherNoCity', 'Add a City to show its weather.');
+    return;
+  }
+  place.textContent = config.city;
+  await renderWhenLoaded(body, {
+    data: loadWeather(config, { city: config.city }),
+    render: (result) => render(result),
+    skeleton: buildSkeleton,
+  });
+}

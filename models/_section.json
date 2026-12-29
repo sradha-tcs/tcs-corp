@@ -183,6 +183,7 @@
         "embed",
         "video",
         "audio-clip",
+        "edge-function-weather-api",
         "modal",
         "form-variations",
         "filter-list",

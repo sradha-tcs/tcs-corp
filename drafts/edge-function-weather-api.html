@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Edge Function Weather API (proof of concept)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="nav" content="/drafts/nav-tcs-block">
+  <meta name="footer" content="/drafts/footer-no-canvas">
+  <script src="/scripts/aem.js" type="module"></script>
+  <script src="/scripts/scripts.js" type="module"></script>
+  <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body>
+  <header></header>
+  <main>
+    <div>
+      <h1>Edge Function Weather API</h1>
+      <p>Test content for the Edge Function Weather API block (blocks/edge-function-weather-api): the key-value rows AEM delivers. Without an Edge function URL the weather comes from Open-Meteo.</p>
+    </div>
+    <div>
+      <h2>City Mumbai, Metric, 3 forecast days, visitor's location offered</h2>
+      <div class="edge-function-weather-api">
+        <div><div>title</div><div>Weather in Mumbai</div></div>
+        <div><div>headingLevel</div><div>h3</div></div>
+        <div><div>city</div><div>Mumbai</div></div>
+        <div><div>units</div><div>metric</div></div>
+        <div><div>forecastDays</div><div>3</div></div>
+        <div><div>visitorLocation</div><div>true</div></div>
+      </div>
+    </div>
+    <div>
+      <h2>City New York, Imperial, 5 forecast days, City only</h2>
+      <div class="edge-function-weather-api">
+        <div><div>title</div><div>Weather in New York</div></div>
+        <div><div>headingLevel</div><div>h3</div></div>
+        <div><div>city</div><div>New York</div></div>
+        <div><div>units</div><div>imperial</div></div>
+        <div><div>forecastDays</div><div>5</div></div>
+        <div><div>visitorLocation</div><div>false</div></div>
+      </div>
+    </div>
+    <div>
+      <h2>No City: the visitor's location only</h2>
+      <div class="edge-function-weather-api">
+        <div><div>title</div><div>Weather where you are</div></div>
+        <div><div>headingLevel</div><div>h3</div></div>
+        <div><div>forecastDays</div><div>0</div></div>
+      </div>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>
