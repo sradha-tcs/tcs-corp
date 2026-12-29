@@ -1,6 +1,7 @@
 /// <reference types="@fastly/js-compute" />
 
 import { ConfigStore } from "fastly:config-store";
+import { env } from "fastly:env";
 import { weatherHandler } from "./weather.js";
 
 // Origins allowed to call this edge function from the browser (CORS):
@@ -8,8 +9,18 @@ import { weatherHandler } from "./weather.js";
 // - the site's preview and live pages (https://<branch>--tcs-corp--sradha-tcs.aem.page / .aem.live),
 // - the origins in the config store value ALLOWED_ORIGINS (comma-separated), e.g. the AEM author
 //   for Universal Editor or the production domain (fastly.toml locally, edgeFunctions.yaml deployed).
+// Run locally (`aio aem edge-functions serve`), any origin may call it: the site preview you
+// test with isn't always http://localhost:3000 (e.g. a preview opened from another host).
 const DEFAULT_ORIGINS = ["http://localhost:3000"];
 const SITE_ORIGIN = /^https:\/\/[a-z0-9-]+--tcs-corp--sradha-tcs\.aem\.(page|live)$/;
+
+function isLocal() {
+  try {
+    return env("FASTLY_HOSTNAME") === "localhost";
+  } catch (e) {
+    return false;
+  }
+}
 
 function configuredOrigins() {
   try {
@@ -23,10 +34,13 @@ function configuredOrigins() {
 /** the CORS headers for the request's origin (none when the origin isn't allowed) */
 function corsHeaders(request) {
   const origin = request.headers.get("Origin") || "";
-  const allowed = origin
-    && (DEFAULT_ORIGINS.includes(origin) || SITE_ORIGIN.test(origin) || configuredOrigins().includes(origin));
+  const allowed = origin && (isLocal() || DEFAULT_ORIGINS.includes(origin)
+    || SITE_ORIGIN.test(origin) || configuredOrigins().includes(origin));
   return {
     ...(allowed ? { "Access-Control-Allow-Origin": origin } : {}),
+    // a page on a public address calling this server on your machine (Chrome's private network
+    // preflight)
+    ...(allowed && isLocal() ? { "Access-Control-Allow-Private-Network": "true" } : {}),
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     // the answer depends on the Origin header (CDN cache)

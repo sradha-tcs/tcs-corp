@@ -6,7 +6,7 @@ copy them into the edge function project.
 
 | File here | Put it at (edge function project) | Action |
 |---|---|---|
-| `src/index.js` | `src/index.js` | Replace: routes `GET /weather`, CORS for allowed origins; form POST and health check unchanged |
+| `src/index.js` | `src/index.js` | Replace: routes `GET /weather`; CORS: any origin when run locally (`aio aem edge-functions serve`), deployed only the allowed origins; form POST and health check unchanged |
 | `src/weather.js` | `src/weather.js` | Replace: `latitude` / `longitude`, `city` or IP location; `units`, `days`; JSON in the Open-Meteo format with `location` |
 | `fastly.toml` | `fastly.toml` | Replace (or add the two marked additions): the `open-meteo-geocoding` backend and `ALLOWED_ORIGINS` |
 
