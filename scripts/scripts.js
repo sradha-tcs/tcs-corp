@@ -353,6 +353,9 @@ export function decorateSectionsWithOptions(container) {
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  // HTML an edge function added for crawlers without JavaScript (the child pages of Child pages
+  // Lists, KB-D-123): removed before the page is shown, the blocks render their own
+  main.querySelectorAll('[data-edge-prerender]').forEach((element) => element.remove());
   // images of a separate AEM Assets environment delivered as links become pictures before the
   // blocks read them (KB-D-064)
   decorateDeliveryImages(main);
