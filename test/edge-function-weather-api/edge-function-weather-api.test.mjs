@@ -58,6 +58,15 @@ describe('Edge Function Weather API options', () => {
     assert.equal(endpointOf('weather'), '');
     assert.equal(endpointOf(''), '');
   });
+
+  it('takes an http URL only on the developer\'s own machine (a local edge function)', () => {
+    assert.equal(endpointOf('http://127.0.0.1:7676/weather'), 'http://127.0.0.1:7676/weather');
+    assert.equal(endpointOf('http://localhost:7676/weather'), 'http://localhost:7676/weather');
+    assert.equal(endpointOf('http://[::1]:7676/weather'), 'http://[::1]:7676/weather');
+    assert.equal(endpointOf('http://127.0.0.2:7676/weather'), '');
+    assert.equal(endpointOf('http://localhost.example.com/weather'), '');
+    assert.equal(endpointOf('http://192.168.1.10:7676/weather'), '');
+  });
 });
 
 describe('Edge Function Weather API requests', () => {

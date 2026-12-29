@@ -75,7 +75,7 @@
           "valueType": "string",
           "name": "endpoint",
           "label": "Edge function URL",
-          "description": "The edge function that answers with the weather (https:// or a path on the site, e.g. /api/weather; see the block's README). Empty: the free Open-Meteo APIs (no key)."
+          "description": "The edge function that answers with the weather: https://, a path on the site (e.g. /weather), or for a local test http://127.0.0.1:7676/weather (only on your own machine; see the block's README). Empty: the free Open-Meteo APIs (no key)."
         },
         {
           "component": "tab",

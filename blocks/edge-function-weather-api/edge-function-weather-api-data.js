@@ -95,9 +95,14 @@ export function forecastDaysOf(value) {
   return text !== '' && FORECAST_DAYS.includes(days) ? days : DEFAULT_FORECAST_DAYS;
 }
 
+/** the hosts of an edge function running on the developer's own machine */
+export const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
+
 /**
- * The authored Edge function URL, when usable: an https URL or a path on the site (/...).
- * Anything else (http, javascript:, //host) is ignored, so Open-Meteo is used.
+ * The authored Edge function URL, when usable: an https URL, a path on the site (/...), or an
+ * http URL on the developer's own machine (localhost, 127.0.0.1, [::1]: an edge function run
+ * locally, e.g. http://127.0.0.1:7676/weather). Anything else (other http, javascript:, //host)
+ * is ignored, so Open-Meteo is used.
  * @param {string} value
  * @returns {string} the URL, or '' (use Open-Meteo)
  */
@@ -106,7 +111,9 @@ export function endpointOf(value) {
   if (!url) return '';
   if (url.startsWith('/') && !url.startsWith('//')) return url;
   try {
-    return new URL(url).protocol === 'https:' ? url : '';
+    const { protocol, hostname } = new URL(url);
+    if (protocol === 'https:') return url;
+    return protocol === 'http:' && LOCAL_HOSTS.includes(hostname) ? url : '';
   } catch {
     return '';
   }
