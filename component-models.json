@@ -37885,7 +37885,7 @@
         "name": "classes_secondtextcolor",
         "label": "Highlighted Text Color",
         "value": "second-text-gray",
-        "description": "Color applied only to the Second Text field.",
+        "description": "Color applied only to the Highlighted Text field: 25 colors, each readable on light and on dark backgrounds (a lighter shade on Dark, Dark green and Navy).",
         "options": [
           {
             "name": "Default",
@@ -37898,6 +37898,94 @@
           {
             "name": "Blue",
             "value": "second-text-blue"
+          },
+          {
+            "name": "Red",
+            "value": "second-text-red"
+          },
+          {
+            "name": "Maroon",
+            "value": "second-text-maroon"
+          },
+          {
+            "name": "Orange",
+            "value": "second-text-orange"
+          },
+          {
+            "name": "Amber",
+            "value": "second-text-amber"
+          },
+          {
+            "name": "Gold",
+            "value": "second-text-gold"
+          },
+          {
+            "name": "Olive",
+            "value": "second-text-olive"
+          },
+          {
+            "name": "Lime",
+            "value": "second-text-lime"
+          },
+          {
+            "name": "Green",
+            "value": "second-text-green"
+          },
+          {
+            "name": "Emerald",
+            "value": "second-text-emerald"
+          },
+          {
+            "name": "Teal",
+            "value": "second-text-teal"
+          },
+          {
+            "name": "Cyan",
+            "value": "second-text-cyan"
+          },
+          {
+            "name": "Sky blue",
+            "value": "second-text-sky"
+          },
+          {
+            "name": "Navy",
+            "value": "second-text-navy"
+          },
+          {
+            "name": "Indigo",
+            "value": "second-text-indigo"
+          },
+          {
+            "name": "Violet",
+            "value": "second-text-violet"
+          },
+          {
+            "name": "Purple",
+            "value": "second-text-purple"
+          },
+          {
+            "name": "Magenta",
+            "value": "second-text-magenta"
+          },
+          {
+            "name": "Pink",
+            "value": "second-text-pink"
+          },
+          {
+            "name": "Rose",
+            "value": "second-text-rose"
+          },
+          {
+            "name": "Brown",
+            "value": "second-text-brown"
+          },
+          {
+            "name": "Charcoal",
+            "value": "second-text-charcoal"
+          },
+          {
+            "name": "Black",
+            "value": "second-text-black"
           }
         ]
       },
