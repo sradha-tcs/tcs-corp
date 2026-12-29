@@ -1,0 +1,18 @@
+# TCS corporate website
+
+> The corporate website of Tata Consultancy Services (TCS), built with Adobe Experience Manager Edge Delivery Services. This file lists the main sections for AI tools; the pages themselves are the source of truth.
+
+The site is published in 13 locales (/en/, /de-de/, /fr-fr/, /fr-ca/, /es-es/, /pt-pt/, /nl-nl/, /sv-se/, /da-dk/, /no-no/, /zh-cn/, /ja-jp/, /ko-kr/). Until the rollout to the locales, the English content is reviewed at /language-masters/en/; the paths below are there.
+
+## Main sections
+
+- [What we do](/language-masters/en/what-we-do): the services and industries TCS works in
+- [Services](/language-masters/en/what-we-do/services)
+- [Industries](/language-masters/en/what-we-do/industries)
+- [Insights](/language-masters/en/insights): articles, blogs and reports
+- [Careers](/language-masters/en/careers): jobs and careers by country
+- [Contact us](/language-masters/en/contact-us)
+
+## Optional
+
+- [Weather (proof of concept)](/language-master/en/weather-api-poc): current weather and a 3-day forecast for Hyderabad from an edge function

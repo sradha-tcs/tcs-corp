@@ -243,8 +243,8 @@ blocks/edge-function-weather-api/
 
 <!-- END GENERATED: files -->
 
-- `edge-function-weather-api.js` reads the properties (`readProperties`: `title`, `headinglevel`, `city`, `endpoint`, `units`, `forecastdays`, `visitorlocation`), builds the header, the body, the status line and the button, and loads the City's weather with `renderWhenLoaded` (a skeleton when it takes more than 150ms). When the visitor allowed the location before (`navigator.permissions`), the visitor's weather replaces the City's when it arrives.
-- `edge-function-weather-api-data.js` (pure, unit tested in `test/edge-function-weather-api/edge-function-weather-api.test.mjs`): `endpointOf`, `unitsOf`, `forecastDaysOf`, `roundCoordinate`, `isPosition`, `edgeFunctionUrl`, `geocodingUrl`, `forecastUrl`, `placeOf`, `parseForecast`, `conditionOf` (WMO weather codes), `formatTemperature`, `placeLabel`.
+- `edge-function-weather-api.js` reads the properties (`readProperties`: `title`, `headinglevel`, `description`, `city`, `endpoint`, `units`, `forecastdays`, `visitorlocation`, and `summary`, the row the edge function writes into the page's HTML), builds the header, the body, the status line and the button, and loads the City's weather with `renderWhenLoaded` (a skeleton when it takes more than 150ms). When the visitor allowed the location before (`navigator.permissions`), the visitor's weather replaces the City's when it arrives.
+- `edge-function-weather-api-data.js` (pure, unit tested in `test/edge-function-weather-api/edge-function-weather-api.test.mjs`): `endpointOf`, `unitsOf`, `forecastDaysOf`, `roundCoordinate`, `isPosition`, `edgeFunctionUrl`, `parseForecast`, `conditionOf` (WMO weather codes), `formatTemperature`, `cityLabel`, `placeLabel`.
 - Requests time out after 8 seconds; every failure ends in a message, never an empty block.
 
 ### Edge function contract
@@ -304,6 +304,17 @@ The block works with an edge function built on Adobe's AEM Edge Functions boiler
 
 Locally the visitor's IP is `127.0.0.1`, so test with a City or with Use my location.
 
+### The weather in the page's HTML (crawlers)
+
+The block loads the weather in the browser, so crawlers that don't run JavaScript (most AI crawlers) never see it. The edge function can also serve the site's pages and write the weather into their HTML (`docs/exports/edge-function-weather/`: `src/page.js`, `src/page-html.js`, `src/weather-text.js`; KB-D-128):
+
+1. The CDN sends the page requests to the edge function (a `cdn.yaml` origin selector for the pages with the block); the edge function fetches the page from the site (config value `SITE_ORIGIN`, e.g. `https://main--tcs-corp--sradha-tcs.aem.live`).
+2. For each block with a City (at most 3 per page) it gets the weather (as `/weather` does) and adds a row at the start of the block: `<div><div>summary</div><div><p>Weather in Hyderabad, India at 15:00 (local time): 30°C, clear sky; feels like 31°C, humidity 43%, wind 7 km/h. Forecast: today, mainly clear, high 30°C, low 19°C; …</p></div></div>`. Scripts, styles, images, JSON, errors and pages without the block pass unchanged.
+3. A page with the weather is cached 5 minutes (as `/weather`); a weather request that fails or takes longer than 1.5 seconds leaves the block as it is (the page is never held back).
+4. In the browser the block reads the row as `summary` and replaces its rows with the live weather card; when the live weather can't load, it shows the summary instead of "The weather isn't available right now".
+
+Locally (`aio aem edge-functions serve` with `SITE_ORIGIN` set in `fastly.toml`), open `http://127.0.0.1:7676/language-master/en/weather-api-poc`: the page comes from the feature preview with the summary in its HTML (view the page source), and the block's Edge function URL (`http://127.0.0.1:7676/weather`) is on the same origin. The summary is English only, from the City's place (the visitor's location is never used for it).
+
 ```html
 <div class="edge-function-weather-api block">
   <div class="edge-function-weather-api-header">
@@ -344,6 +355,7 @@ Locally the visitor's IP is `127.0.0.1`, so test with a City or with Use my loca
 - An unknown City: "We couldn't find {city}."; no network or a failing edge function: "The weather isn't available right now. Please try again later."
 - Units Imperial: °F and mph; Forecast days None: no day cards.
 - Description: shown under the Title, also when the weather can't load; the page's HTML (`.plain.html`, or the page source) has its text.
+- A page sent through the edge function (`SITE_ORIGIN` set): its source has a `summary` row with the City's weather in each block with a City; with JavaScript the block shows the live card; with the live weather unavailable, the summary (test page: the last example).
 - Unit tests: `npm test` (`test/edge-function-weather-api`).
 
 ## Troubleshooting
@@ -371,7 +383,7 @@ Locally the visitor's IP is `127.0.0.1`, so test with a City or with Use my loca
 - The place of the visitor's location is shown as "Your location" (no reverse geocoding).
 - The reference edge function takes the first match of the City's name (Open-Meteo geocoding).
 - Without an Edge function URL there is no weather (no fallback).
-- Crawlers never see the live weather (it is fetched in the browser); they read the Title and the Description. The page's HTML also has the block's field names and values (key-value block rows), including the Edge function URL.
+- Crawlers that don't run JavaScript see the live weather only on pages sent through the edge function (its summary row); otherwise they read the Title and the Description. The page's HTML also has the block's field names and values (key-value block rows), including the Edge function URL.
 
 ## Related Documentation
 
@@ -394,3 +406,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 29 December 2026 | Edge function URL also takes `http://localhost`, `http://127.0.0.1` and `http://[::1]` URLs, for an edge function run locally (AEM Edge Functions boilerplate, `http://127.0.0.1:7676/weather`); connection steps in For Developers; branch feature/poc-weather |
 | 29 December 2026 | The edge function is the only data source: the block's direct Open-Meteo requests removed (Edge function URL required; without it no weather, a hint in Universal Editor); a 404 from the edge function shows "We couldn't find {city}."; branch feature/poc-weather |
 | 29 December 2026 | Readable to crawlers: an optional rich text Description (Content tab), delivered in the page's HTML and shown under the Title; an all lower-case City shown with capitals; forecast days as `<time>` elements; branch feature/poc-weather |
+| 29 December 2026 | The weather in the page's HTML for crawlers: the edge function can serve the site's pages and write a `summary` row with the City's weather into each block (`docs/exports/edge-function-weather/src/page.js`, `page-html.js`, `weather-text.js`, `SITE_ORIGIN`); the block shows the summary when the live weather can't load; branch feature/poc-weather |

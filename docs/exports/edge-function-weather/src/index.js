@@ -3,6 +3,7 @@
 import { ConfigStore } from "fastly:config-store";
 import { env } from "fastly:env";
 import { weatherHandler } from "./weather.js";
+import { pageHandler, siteOrigin } from "./page.js";
 
 // Origins allowed to call this edge function from the browser (CORS):
 // - the local site preview (aem up),
@@ -66,7 +67,14 @@ async function handleRequest(event) {
     return weatherHandler(request, event.client, cors);
   }
 
-  // 3. Handle form submission POST
+  // 3. Pages of the site, with the weather written into the HTML for crawlers (src/page.js):
+  //    only when SITE_ORIGIN is set; GET / stays the health check
+  const site = siteOrigin();
+  if (site && request.method === "GET" && url.pathname !== "/") {
+    return pageHandler(request, site);
+  }
+
+  // 4. Handle form submission POST
   if (request.method === "POST" && url.pathname === "/") {
     try {
       const payload = await request.json();
@@ -141,7 +149,7 @@ async function handleRequest(event) {
     }
   }
 
-  // 4. Health check for GET /
+  // 5. Health check for GET /
   return new Response(
     JSON.stringify({ status: "Edge function running" }),
     {

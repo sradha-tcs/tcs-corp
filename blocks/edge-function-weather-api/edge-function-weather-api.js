@@ -12,6 +12,10 @@
  * position only when clicked (never on page load); when the visitor allowed it before, it is used
  * at once. The position is rounded to about 1 km before it is sent and is never stored or put in
  * the data layer. Data: edge-function-weather-api-data.js (requests and answers, unit tested).
+ *
+ * Crawlers: the Description is in the page's HTML; on pages the edge function serves, it also
+ * writes a `summary` row with the City's weather (shown here only when the live weather can't
+ * load; see the README, The weather in the page's HTML).
  */
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import { buildHeading } from '../../decorators/heading-decorator.js';
@@ -176,6 +180,9 @@ export default async function decorate(block) {
     units: unitsOf(textOf(props.units)),
     days: forecastDaysOf(textOf(props.forecastdays)),
     offerLocation: isOnByDefault(props.visitorlocation),
+    // the City's weather as text, written into the page's HTML by the edge function for
+    // crawlers (a summary row, not authored); shown when the live weather can't load
+    summary: textOf(props.summary),
   };
   const unit = UNITS[config.units];
 
@@ -223,8 +230,14 @@ export default async function decorate(block) {
     if (!located && showsVisitor) return;
     if (located && !result.error) showsVisitor = true;
     if (result.error) {
-      body.replaceChildren();
       place.textContent = config.city && !located ? config.city : '';
+      if (config.summary && !located && result.error !== 'notFound') {
+        // the edge function's summary from the page's HTML instead of no weather
+        body.replaceChildren(element('p', 'edge-function-weather-api-summary', config.summary));
+        status.textContent = '';
+        return;
+      }
+      body.replaceChildren();
       status.textContent = result.error === 'notFound'
         ? t('weatherPlaceNotFound', 'We couldn\'t find {city}.', { city: config.city })
         : t('weatherUnavailable', 'The weather isn\'t available right now. Please try again later.');

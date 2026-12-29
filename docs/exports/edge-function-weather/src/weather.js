@@ -95,27 +95,30 @@ function ipLocation(req, client) {
 }
 
 /**
- * @param {Request} req
- * @param {object} client event.client
- * @param {object} [headers] headers added to every answer (CORS from index.js)
+ * The weather for a position, a city or (neither given) the visitor's IP location.
+ * Also used by src/page.js to write the weather into the page's HTML.
+ * @param {{ latitude?: *, longitude?: *, city?: string, imperial?: boolean, days?: * }} options
+ * @param {Request} [req] for the IP location
+ * @param {object} [client] event.client, for the IP location
+ * @returns {Promise<{ weather: object }|{ error: string, status: number }>} never rejects;
+ *   `weather` is the Open-Meteo forecast with { location: { name, country } }
  */
-async function weatherHandler(req, client, headers = {}) {
-  const query = new URL(req.url).searchParams;
-  const imperial = query.get("units") === "imperial";
-  const days = daysOf(query.get("days"));
-  const city = (query.get("city") || "").trim().slice(0, 100);
+async function getWeather(options, req, client) {
+  const imperial = Boolean(options.imperial);
+  const days = daysOf(options.days ?? null);
+  const city = String(options.city || "").trim().slice(0, 100);
 
-  let latitude = coordinate(query.get("latitude"), 90);
-  let longitude = coordinate(query.get("longitude"), 180);
+  let latitude = coordinate(options.latitude ?? null, 90);
+  let longitude = coordinate(options.longitude ?? null, 180);
   let location = null;
 
   try {
     if (latitude === null || longitude === null) {
-      const place = city ? await findCity(city) : ipLocation(req, client);
+      const place = city ? await findCity(city) : (req && ipLocation(req, client));
       if (!place) {
         return city
-          ? json({ error: `City not found: ${city}` }, 404, headers)
-          : json({ error: "Could not determine a location: send latitude / longitude or city" }, 400, headers);
+          ? { error: `City not found: ${city}`, status: 404 }
+          : { error: "Could not determine a location: send latitude / longitude or city", status: 400 };
       }
       latitude = coordinate(place.latitude, 90);
       longitude = coordinate(place.longitude, 180);
@@ -135,11 +138,31 @@ async function weatherHandler(req, client, headers = {}) {
 
     const forecast = await getJson(`${FORECAST_API}?${params}`, FORECAST_TTL);
     console.log(`weather: ${latitude},${longitude} (${location?.name || "position"}), ${days} days, ${imperial ? "imperial" : "metric"}`);
-    return json({ ...forecast, location }, 200, headers);
+    return { weather: { ...forecast, location } };
   } catch (e) {
     console.error("weather: Open-Meteo request failed", e);
-    return json({ error: "Error fetching weather data" }, 502, headers);
+    return { error: "Error fetching weather data", status: 502 };
   }
 }
 
-export { weatherHandler };
+/**
+ * GET /weather
+ * @param {Request} req
+ * @param {object} client event.client
+ * @param {object} [headers] headers added to every answer (CORS from index.js)
+ */
+async function weatherHandler(req, client, headers = {}) {
+  const query = new URL(req.url).searchParams;
+  const result = await getWeather({
+    latitude: query.get("latitude"),
+    longitude: query.get("longitude"),
+    city: query.get("city"),
+    imperial: query.get("units") === "imperial",
+    days: query.get("days"),
+  }, req, client);
+  return result.weather
+    ? json(result.weather, 200, headers)
+    : json({ error: result.error }, result.status, headers);
+}
+
+export { getWeather, weatherHandler };

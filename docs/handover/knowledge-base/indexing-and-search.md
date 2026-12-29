@@ -143,6 +143,13 @@ flowchart LR
 - Handover Part 2.10.7 states that pages with `robots` `noindex` are left out of the sitemap while they stay in the index and in List / Filter List (no code checks `robots`); the sitemap behaviour is platform behaviour (Requires validation).
 - The sitemap is regenerated when the index changes; the Admin API `sitemap` operation regenerates it on demand (handover Part 12.1.9).
 
+## llms.txt and AI crawlers
+
+`llms.txt` (repository root, served as `/llms.txt`, [llmstxt.org](https://llmstxt.org/) format; KB-D-129, Proposed) summarises the site for AI tools: the site name, a one-line summary, the locales and links to the main sections. The links are site paths (no hosts) below a locale or a review root; until the rollout they point to `/language-masters/en/`, so update them when the content moves to `/en/` (`test/site/llms-txt.test.mjs` checks the format and the paths).
+
+- On `*.aem.page` and `*.aem.live` every crawler is blocked by the platform (`robots.txt` `Disallow: /`, `x-robots-tag: noindex, nofollow`); AI crawlers read the site only on the production domain, with a robots.txt (site configuration) that allows them.
+- Most AI crawlers don't run JavaScript: they read only the delivered HTML. Content a block loads in the browser (the Edge Function Weather API's weather, the List and Filter List cards) isn't seen by them; see the Edge Function Weather API README (Description field, the edge function's weather summary) for the pattern.
+
 ## Reindex dependencies
 
 | Event | Index effect | Source |

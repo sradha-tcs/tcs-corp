@@ -6,14 +6,28 @@ copy them into the edge function project.
 
 | File here | Put it at (edge function project) | Action |
 |---|---|---|
-| `src/index.js` | `src/index.js` | Replace: routes `GET /weather`; CORS: any origin when run locally (`aio aem edge-functions serve`), deployed only the allowed origins; form POST and health check unchanged |
-| `src/weather.js` | `src/weather.js` | Replace: `latitude` / `longitude`, `city` or IP location; `units`, `days`; JSON in the Open-Meteo format with `location` |
-| `fastly.toml` | `fastly.toml` | Replace (or add the two marked additions): the `open-meteo-geocoding` backend and `ALLOWED_ORIGINS` |
+| `src/index.js` | `src/index.js` | Replace: routes `GET /weather`; with `SITE_ORIGIN` set, every other `GET` (not `/`) to the site's pages (`src/page.js`); CORS: any origin when run locally (`aio aem edge-functions serve`), deployed only the allowed origins; form POST and health check unchanged |
+| `src/weather.js` | `src/weather.js` | Replace: `latitude` / `longitude`, `city` or IP location; `units`, `days`; JSON in the Open-Meteo format with `location`; `getWeather` for `src/page.js` |
+| `src/page.js` | `src/page.js` | New: fetches the site's page and writes the weather of its weather blocks into the HTML (for crawlers that don't run JavaScript); anything else passes unchanged |
+| `src/page-html.js` | `src/page-html.js` | New: finds the weather blocks in the page's HTML and adds their `summary` row |
+| `src/weather-text.js` | `src/weather-text.js` | New: the weather as one English sentence |
+| `fastly.toml` | `fastly.toml` | Replace (or add the marked additions): the `open-meteo-geocoding` and `site` backends, `ALLOWED_ORIGINS` and `SITE_ORIGIN` |
 
 Keep `src/lib/config.js`, `src/lib/response.js` and `src/lib/log.js` as they are.
 
-Then restart `aio aem edge-functions serve`, open `http://127.0.0.1:7676/weather?city=Mumbai`, and
-set the block's Edge function URL to `http://127.0.0.1:7676/weather`. Contract and connection
-steps: `blocks/edge-function-weather-api/README.md` (For Developers).
+Then restart `aio aem edge-functions serve` and:
 
-Tested with Node and stand-ins for the Fastly modules, not in Viceroy (`serve`) itself.
+- open `http://127.0.0.1:7676/weather?city=Mumbai` (the JSON the block reads), and set the
+  block's Edge function URL to `http://127.0.0.1:7676/weather`;
+- open `http://127.0.0.1:7676/language-master/en/weather-api-poc` (the page from `SITE_ORIGIN`,
+  the feature preview): view the page source, the weather block starts with a `summary` row
+  with the weather. Leave `SITE_ORIGIN` empty to turn this off.
+
+Deployed, the CDN sends the pages with the block to the edge function (a `config/cdn.yaml`
+origin selector for their paths) and `SITE_ORIGIN` is the site's live host. Contract and
+connection steps: `blocks/edge-function-weather-api/README.md` (For Developers).
+
+Tested with Node and stand-ins for the Fastly modules (the page from the feature preview, the
+weather from Open-Meteo), not in Viceroy (`serve`) itself. `fastly: { decompressGzip: true }`
+(the site sends gzip even when asked for plain text) and dynamic backends are Fastly features
+Node doesn't check: test them with `serve`.
