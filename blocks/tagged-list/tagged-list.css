@@ -1,0 +1,24 @@
+/*
+ * Tagged List: the card list presentation shared with the List and Cards blocks (TCS.com DS
+ * Figma "List" variations), in styles/card-list.css: the same cards, rows, link cards, header,
+ * grid / scroll / carousel layouts and type tokens as the List's Tagged pages.
+ */
+@import url('../../styles/card-list.css');
+
+/*
+ * Image card lists: the header's Secondary call to action (e.g. View All) has no hover; under
+ * the pointer it keeps its resting look (as the List, blocks/list/list.css). Keyboard focus
+ * (:focus-visible) keeps the global brand colours and ring.
+ */
+.tagged-list.style-image .list-cta-slot a.button.secondary:hover:not(:focus-visible) {
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--color-bg-secondary);
+  color: var(--black-1000);
+}
+
+/* on the dark backgrounds of the theme contract: their resting colours (styles/styles.css) */
+:is(.section.dark, :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color)) .tagged-list.style-image .list-cta-slot a.button.secondary:hover:not(:focus-visible, :is(.teaser, .block.columns-container).bg-grey *) {
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--grey-900);
+  color: var(--color-text-on-neutral);
+}

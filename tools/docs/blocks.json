@@ -257,6 +257,19 @@
         "cards"
       ]
     },
+    "tagged-list": {
+      "name": "Tagged List",
+      "type": "Independent",
+      "category": "listing",
+      "status": "Active",
+      "purpose": "Pages with any or all of the chosen tags below a search root, from the query index, as the List's cards or links (the List's Tagged pages as a block of its own)",
+      "variations": "Tag match (any, all), search depth, order, card styles (image, half image, panel, report, statistic, mixed), feature card, rows or link cards, layout per breakpoint",
+      "related": [
+        "list",
+        "filter-list",
+        "cards"
+      ]
+    },
     "modal": {
       "name": "Modal",
       "type": "Independent",
