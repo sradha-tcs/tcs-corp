@@ -7,15 +7,20 @@
 // it fetches the page from the site (the config store value SITE_ORIGIN, e.g. the site's
 // https://main--<repo>--<owner>.aem.live), and for each Edge Function Weather API block with a
 // City (at most 3 per page) adds a summary row with the current weather and the forecast
-// (src/page-html.js, src/weather-text.js). Any other answer (scripts, styles, images, JSON,
-// errors, pages without the block) is passed on unchanged.
+// (src/page-html.js, src/weather-text.js). On such a page it also sets <html lang>, makes a
+// block's plain-text Description a paragraph and adds schema.org WebPage JSON-LD (the page's
+// name, description, address, language, date and place, the weather summary as its abstract).
+// Any other answer (scripts, styles, images, JSON, errors, pages without the block) is passed
+// on unchanged.
 //
 // A weather request that fails or takes longer than 1.5 seconds leaves the block as it is:
 // the page is never held back or broken by the weather.
 
 import { ConfigStore } from "fastly:config-store";
 import { getWeather } from "./weather.js";
-import { weatherBlocks, withSummaries } from "./page-html.js";
+import {
+  pageLanguage, weatherBlocks, weatherJsonLd, withDescriptionParagraphs, withJsonLd, withLang, withSummaries,
+} from "./page-html.js";
 import { weatherSummary } from "./weather-text.js";
 
 const WEATHER_TIMEOUT_MS = 1500;
@@ -32,13 +37,26 @@ export function siteOrigin() {
   }
 }
 
+const round = (value) => (Number.isFinite(value) ? Math.round(value * 100) / 100 : undefined);
+
 const timeout = (ms) => new Promise((resolve) => { setTimeout(() => resolve(null), ms); });
 
-/** the summary of one block, or "" (no weather, an error or too slow) */
-async function summaryOf(block) {
+/**
+ * The weather of one block: its summary and place, or { text: "" } (no weather, an error or
+ * too slow).
+ */
+async function weatherOf(block) {
   const options = { city: block.city, imperial: block.units === "imperial", days: block.days };
   const result = await Promise.race([getWeather(options), timeout(WEATHER_TIMEOUT_MS)]);
-  return result?.weather ? weatherSummary(result.weather, options) : "";
+  const weather = result?.weather;
+  if (!weather) return { text: "" };
+  return {
+    text: weatherSummary(weather, options),
+    // the forecast's grid point, rounded to 2 decimals (about 1 km)
+    place: weather.location?.name ? {
+      ...weather.location, latitude: round(weather.latitude), longitude: round(weather.longitude),
+    } : null,
+  };
 }
 
 /**
@@ -79,15 +97,27 @@ async function pageHandler(request, site) {
     });
   }
 
-  const html = await upstream.text();
-  const blocks = weatherBlocks(html);
-  if (!blocks.length) {
-    return new Response(html, { status: 200, headers: plainHeaders(upstream) });
+  const original = await upstream.text();
+  if (!weatherBlocks(original).length) {
+    return new Response(original, { status: 200, headers: plainHeaders(upstream) });
   }
 
-  const texts = await Promise.all(blocks.map(summaryOf));
-  const page = withSummaries(html, blocks.map(({ at }, i) => ({ at, text: texts[i] })));
-  console.log(`page: ${url.pathname}, ${texts.filter(Boolean).length} of ${blocks.length} weather block(s) written`);
+  // the Description as a paragraph first (it moves the blocks' rows), then the summaries
+  const html = withDescriptionParagraphs(original);
+  const blocks = weatherBlocks(html);
+  const results = await Promise.all(blocks.map(weatherOf));
+  const lang = pageLanguage(html, url.pathname);
+  const first = results.findIndex(({ text }) => text);
+  const page = withJsonLd(
+    withLang(withSummaries(html, blocks.map(({ at }, i) => ({ at, text: results[i].text }))), lang),
+    weatherJsonLd(html, {
+      lang,
+      place: results[first]?.place,
+      summary: results[first]?.text,
+      description: blocks[Math.max(first, 0)].description,
+    }),
+  );
+  console.log(`page: ${url.pathname}, ${results.filter(({ text }) => text).length} of ${blocks.length} weather block(s) written`);
   return new Response(page, { status: 200, headers: plainHeaders(upstream, { changed: true }) });
 }
 

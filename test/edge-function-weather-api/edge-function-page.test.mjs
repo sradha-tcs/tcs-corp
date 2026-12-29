@@ -4,7 +4,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  divChildren, escapeHtml, summaryRow, textOf, weatherBlocks, withSummaries,
+  divChildren, escapeHtml, pageLanguage, summaryRow, textOf, weatherBlocks, weatherJsonLd,
+  withDescriptionParagraphs, withJsonLd, withLang, withSummaries,
 } from '../../docs/exports/edge-function-weather/src/page-html.js';
 import { conditionText, weatherSummary } from '../../docs/exports/edge-function-weather/src/weather-text.js';
 
@@ -30,8 +31,12 @@ describe('Edge function: the weather blocks of a page', () => {
       block([['city', 'New York'], ['units', 'imperial']], ' motion-fade-in'),
     );
     assert.deepEqual(weatherBlocks(html).map(({ at, ...rest }) => rest), [
-      { city: 'hyderabad', units: 'metric', days: 5 },
-      { city: 'New York', units: 'imperial', days: 3 },
+      {
+        city: 'hyderabad', units: 'metric', days: 5, description: '',
+      },
+      {
+        city: 'New York', units: 'imperial', days: 3, description: '',
+      },
     ]);
   });
 
@@ -56,6 +61,63 @@ describe('Edge function: the weather blocks of a page', () => {
     assert.equal(textOf('<p>S&atilde;o &amp; <b>Paulo</b>&#x26;&#38;</p>'), 'S&atilde;o & Paulo &&');
     assert.equal(escapeHtml('<a href="x">&'), '&lt;a href=&quot;x&quot;&gt;&amp;');
     assert.deepEqual(divChildren('<div>a<div>b</div></div><div>c</div>'), ['a<div>b</div>', 'c']);
+  });
+});
+
+describe('Edge function: language, Description paragraph and structured data', () => {
+  const head = (extra = '') => `<html><head><title>Hyderabad weather</title><link rel="canonical" href="https://www.example.com/en/weather"><meta name="description" content="Weather &amp; forecast"><meta name="modified-time" content="2026-12-29T09:51:07.892Z">${extra}</head><body><main><div>`;
+
+  it('sets <html lang> from the page\'s language or its locale, keeping an authored one', () => {
+    assert.equal(pageLanguage('<html><head><meta name="language" content="fr-CA"></head>', '/en/x'), 'fr-CA');
+    assert.equal(pageLanguage('<html>', '/de-de/wetter'), 'de-DE');
+    assert.equal(pageLanguage('<html>', '/language-master/en/weather-api-poc'), 'en-US');
+    assert.equal(withLang('<html>\n<head>', 'en-US'), '<html lang="en-US">\n<head>');
+    assert.equal(withLang('<html lang="ja"><head>', 'en-US'), '<html lang="ja"><head>');
+  });
+
+  it('makes a weather block\'s plain-text Description a paragraph, and only that', () => {
+    const html = `${page(
+      block([['description', 'poc of fetching the data'], ['city', 'Pune']]),
+      block([['description', '<p>Already a paragraph</p>'], ['city', 'Goa']]),
+    )}<div class="audio-clip"><div><div>description</div><div>not this block</div></div></div>`;
+    const out = withDescriptionParagraphs(html);
+    assert.ok(out.includes('<div>description</div><div><p>poc of fetching the data</p></div>'));
+    assert.ok(out.includes('<div><p>Already a paragraph</p></div>'));
+    assert.ok(out.includes('<div>not this block</div>'));
+    assert.equal(weatherBlocks(out)[0].description, 'poc of fetching the data');
+  });
+
+  it('describes the page as a schema.org WebPage about the place, with the weather as abstract', () => {
+    const html = `${head()}</div></main></body></html>`;
+    const data = weatherJsonLd(html, {
+      lang: 'en-US',
+      place: {
+        name: 'Hyderabad', country: 'India', latitude: 17.38, longitude: 78.47,
+      },
+      summary: 'Weather in Hyderabad, India: 30°C.',
+      description: 'from the block',
+    });
+    assert.deepEqual(data, {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Hyderabad weather',
+      description: 'Weather & forecast',
+      url: 'https://www.example.com/en/weather',
+      inLanguage: 'en-US',
+      dateModified: '2026-12-29T09:51:07.892Z',
+      about: {
+        '@type': 'Place', name: 'Hyderabad, India', geo: { '@type': 'GeoCoordinates', latitude: 17.38, longitude: 78.47 },
+      },
+      abstract: 'Weather in Hyderabad, India: 30°C.',
+    });
+    assert.equal(weatherJsonLd('<html><head></head>', { lang: 'en-US', description: 'from the block' }).description, 'from the block');
+  });
+
+  it('writes the JSON-LD into the head, escaped, unless the page has one', () => {
+    const out = withJsonLd(`${head()}</div>`, { name: '</script><b>' });
+    assert.ok(out.includes('<script type="application/ld+json">{"name":"\\u003c/script>\\u003cb>"}</script>\n</head>'));
+    const existing = `${head('<script type="application/ld+json">{}</script>')}</div>`;
+    assert.equal(withJsonLd(existing, { name: 'x' }), existing);
   });
 });
 

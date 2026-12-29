@@ -85,8 +85,8 @@ function daysOf(value) {
 /**
  * The page's Edge Function Weather API blocks that name a City (at most 3).
  * @param {string} html the page
- * @returns {{ at: number, city: string, units: string, days: number }[]} `at`: the index just
- *   after the block's start tag, where its summary row goes
+ * @returns {{ at: number, city: string, units: string, days: number, description: string }[]}
+ *   `at`: the index just after the block's start tag, where its summary row goes
  */
 export function weatherBlocks(html) {
   const blocks = [];
@@ -109,12 +109,109 @@ export function weatherBlocks(html) {
           city: props.city.slice(0, 100),
           units: props.units === "imperial" ? "imperial" : "metric",
           days: daysOf(props.forecastdays ?? ""),
+          description: props.description || "",
         });
       }
     }
     match = starts.exec(html);
   }
   return blocks;
+}
+
+/*
+ * The page's language, for <html lang> (the site's JavaScript sets it only in the browser):
+ * the page's `language` metadata, else the locale of its path (as utils/site.js LOCALES in the
+ * site's repository), else en-US (the review roots /language-master/en, /language-masters/en,
+ * /design-block-master/en and pages outside a locale).
+ */
+const LOCALE_LANGS = {
+  en: "en-US", "de-de": "de-DE", "fr-fr": "fr-FR", "fr-ca": "fr-CA", "es-es": "es-ES", "pt-pt": "pt-PT",
+  "nl-nl": "nl-NL", "sv-se": "sv-SE", "da-dk": "da-DK", "no-no": "no-NO", "zh-cn": "zh-CN", "ja-jp": "ja-JP", "ko-kr": "ko-KR",
+};
+const DEFAULT_LANG = "en-US";
+const LANG = /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i;
+
+/** the content of a <meta name|property="…"> of the page, or "" */
+export function metaOf(html, name) {
+  const tags = html.match(/<meta\s[^>]*>/gi) || [];
+  const tag = tags.find((t) => new RegExp(`\\s(name|property)="${name}"`, "i").test(t));
+  return textOf(tag?.match(/\scontent="([^"]*)"/i)?.[1] || "");
+}
+
+export function pageLanguage(html, pathname) {
+  const authored = metaOf(html, "language");
+  if (LANG.test(authored)) return authored;
+  return LOCALE_LANGS[String(pathname).split("/")[1]] || DEFAULT_LANG;
+}
+
+/** the page with lang on <html> (an authored lang is kept) */
+export function withLang(html, lang) {
+  return html.replace(/<html(\s[^>]*)?>/i, (tag, attributes = "") => (
+    /\slang=/i.test(attributes) ? tag : `<html lang="${escapeHtml(lang)}"${attributes}>`));
+}
+
+/**
+ * The weather blocks' Description as a paragraph: a rich text with one paragraph is delivered
+ * as bare text (<div>text</div>), which crawlers read as part of the block's rows.
+ */
+export function withDescriptionParagraphs(html) {
+  const starts = new RegExp(BLOCK_START.source, "g");
+  const edits = [];
+  let match = starts.exec(html);
+  while (match) {
+    const at = starts.lastIndex;
+    const inner = innerFrom(html, at);
+    if (inner !== null) {
+      // the d flag: the value's position (row.indices[1])
+      const row = /<div>\s*<div>\s*description\s*<\/div>\s*<div>([\s\S]*?)<\/div>\s*<\/div>/di.exec(inner);
+      const value = row?.[1] ?? "";
+      if (row && textOf(value) && !/<(p|h[1-6]|ul|ol|div|table|blockquote|pre)\b/i.test(value)) {
+        const [start, end] = row.indices[1];
+        edits.push({ start: at + start, end: at + end, value: `<p>${value.trim()}</p>` });
+      }
+    }
+    match = starts.exec(html);
+  }
+  return edits.reverse().reduce((page, { start, end, value }) => `${page.slice(0, start)}${value}${page.slice(end)}`, html);
+}
+
+/**
+ * schema.org WebPage of a weather page: its name, description, address, language and date,
+ * the place of its first weather block (with its coordinates) and that block's weather summary.
+ * @param {string} html the page
+ * @param {{ lang: string, place?: object, summary?: string, description?: string }} info
+ */
+export function weatherJsonLd(html, { lang, place, summary, description }) {
+  const title = textOf(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || "");
+  const url = html.match(/<link\s[^>]*rel="canonical"[^>]*>/i)?.[0].match(/\shref="([^"]*)"/i)?.[1] || "";
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    ...(title ? { name: title } : {}),
+    ...((metaOf(html, "description") || description) ? { description: metaOf(html, "description") || description } : {}),
+    ...(url ? { url: textOf(url) } : {}),
+    inLanguage: lang,
+    ...(metaOf(html, "modified-time") ? { dateModified: metaOf(html, "modified-time") } : {}),
+    ...(place?.name ? {
+      about: {
+        "@type": "Place",
+        name: place.country && place.country !== place.name ? `${place.name}, ${place.country}` : place.name,
+        ...(Number.isFinite(place.latitude) && Number.isFinite(place.longitude) ? {
+          geo: { "@type": "GeoCoordinates", latitude: place.latitude, longitude: place.longitude },
+        } : {}),
+      },
+    } : {}),
+    ...(summary ? { abstract: summary } : {}),
+  };
+  return data;
+}
+
+/** the page with a JSON-LD script before </head>, unless it has one already */
+export function withJsonLd(html, data) {
+  if (/<script[^>]*type="application\/ld\+json"/i.test(html) || !/<\/head>/i.test(html)) return html;
+  // "<" escaped, so no text can close the script
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  return html.replace(/<\/head>/i, `<script type="application/ld+json">${json}</script>\n</head>`);
 }
 
 /** the summary row of a block */
