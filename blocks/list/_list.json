@@ -203,7 +203,7 @@
           "valueType": "string",
           "name": "childPagesApi",
           "label": "Child pages API URL",
-          "description": "Optional: the URL of the API (edge function) that returns the child pages, an https:// URL or a path of this site (/api/...). The List adds the parent page and the child depth (?parent=...&depth=...). Empty: the pages come from the site's query index.",
+          "description": "Optional: the URL of the API (edge function) that returns the child pages, an https:// URL or a path of this site (/api/...); http://localhost or http://127.0.0.1 only for testing a locally running edge function. The List adds the parent page and the child depth (?parent=...&depth=...). Empty: the pages come from the site's query index.",
           "condition": {
             "===": [
               {
@@ -213,8 +213,8 @@
             ]
           },
           "validation": {
-            "regExp": "^(https://[^\\s/]+\\S*|/[^/\\s]\\S*)$",
-            "customErrorMsg": "Enter an https:// URL or a path of this site starting with /."
+            "regExp": "^(https://[^\\s/]+\\S*|http://(localhost|127\\.0\\.0\\.1)(:\\d+)?(/\\S*)?|/[^/\\s]\\S*)$",
+            "customErrorMsg": "Enter an https:// URL, a path of this site starting with /, or http://localhost / http://127.0.0.1 for local testing."
           }
         },
         {

@@ -135,10 +135,11 @@ export function ctaToggleApplies(config) {
 }
 
 /**
- * A Child pages API URL an author may set: an https URL, or a path of this site (/api/...);
- * other values (http, javascript:, protocol-relative //host) are rejected
+ * A Child pages API URL an author may set: an https URL, a path of this site (/api/...) or, for
+ * testing an edge function running locally, http://localhost or http://127.0.0.1 (any port);
+ * other values (other http hosts, javascript:, protocol-relative //host) are rejected
  */
-const API_URL = /^(https:\/\/[^\s/]+\S*|\/[^/\s]\S*)$/i;
+const API_URL = /^(https:\/\/[^\s/]+\S*|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/\S*)?|\/[^/\s]\S*)$/i;
 
 /**
  * Normalizes the authored properties (lower-case keys, text values) into the configuration:

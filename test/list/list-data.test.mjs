@@ -192,11 +192,14 @@ describe('parent / child pages', () => {
 });
 
 describe('Child pages API URL (KB-D-123)', () => {
-  it('accepts https URLs and site paths, nothing else', () => {
+  it('accepts https URLs, site paths and local http URLs, nothing else', () => {
     assert.equal(config({ childpagesapi: 'https://edge.example.com/api/child-pages' }).childPagesApi, 'https://edge.example.com/api/child-pages');
     assert.equal(config({ childpagesapi: ' /api/child-pages?site=tcs ' }).childPagesApi, '/api/child-pages?site=tcs');
+    ['http://127.0.0.1:7676/api/child-pages', 'http://localhost:7676/api/child-pages', 'http://localhost'].forEach((value) => {
+      assert.equal(config({ childpagesapi: value }).childPagesApi, value);
+    });
     // eslint-disable-next-line no-script-url
-    ['http://edge.example.com/api', '//edge.example.com/api', 'javascript:alert(1)', '/', 'https://'].forEach((value) => {
+    ['http://edge.example.com/api', 'http://127.0.0.1.example.com/api', 'http://localhost.example.com', '//edge.example.com/api', 'javascript:alert(1)', '/', 'https://'].forEach((value) => {
       const c = config({ source: 'parent', childpagesapi: value });
       assert.equal(c.childPagesApi, '', value);
       assert.ok(validateConfig(c).includes('api-invalid'), value);
