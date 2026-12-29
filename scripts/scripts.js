@@ -543,18 +543,18 @@ export function preloadBlockModules(source, { styles = true } = {}) {
 /**
  * Starts loading the data the page's blocks share (each loads once and is cached) when the lazy
  * phase begins, so the blocks below the first section don't each wait for it in turn: the query
- * index, taxonomy and redirects for Lists, Filter Lists and Conversation Canvas menus. Only for
- * these blocks: the header's tablet / mobile menu (blocks/tcs-header) loads the index itself
- * when it's first used, so pages without them don't load and parse it. (Not in the eager phase:
- * it would compete with the LCP image.)
+ * index, taxonomy and redirects for Lists, Fixed Lists, Filter Lists and Conversation Canvas
+ * menus. Only for these blocks: the header's tablet / mobile menu (blocks/tcs-header) loads the
+ * index itself when it's first used, so pages without them don't load and parse it. (Not in the
+ * eager phase: it would compete with the LCP image.)
  * @param {Element} main
  */
 function prefetchData(main) {
-  const listsPages = !!main?.querySelector('.list, .filter-list, .conversation-canvas');
+  const listsPages = !!main?.querySelector('.list, .fixed-list, .filter-list, .conversation-canvas');
   if (!listsPages) return;
   import('../utils/query-index.js').then(({ getPages }) => getPages());
   import('../utils/taxonomy.js').then(({ loadTaxonomy }) => loadTaxonomy());
-  if (main.querySelector('.list')) {
+  if (main.querySelector('.list, .fixed-list')) {
     import('../utils/redirects.js').then(({ loadRedirects }) => loadRedirects());
   }
 }

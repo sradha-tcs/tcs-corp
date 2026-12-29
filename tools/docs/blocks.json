@@ -257,6 +257,21 @@
         "cards"
       ]
     },
+    "fixed-list": {
+      "name": "Fixed List",
+      "type": "Container",
+      "category": "listing",
+      "status": "Active",
+      "purpose": "The List with only its Fixed list source: List Items (pages, paths or external URLs) in the authored order, as cards or links",
+      "variations": "Card styles (image, half image, panel, report, statistic, mixed), layout per breakpoint, rows or link cards",
+      "children": [
+        "list-item (List Item)"
+      ],
+      "related": [
+        "list",
+        "cards"
+      ]
+    },
     "modal": {
       "name": "Modal",
       "type": "Independent",

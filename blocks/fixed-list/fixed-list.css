@@ -1,0 +1,23 @@
+/*
+ * Fixed List: the List's presentation (blocks/list), the card list styles shared with List and
+ * Cards in styles/card-list.css, and the List's own rules (blocks/list/list.css) for this block.
+ */
+@import url('../../styles/card-list.css');
+
+/*
+ * Image card lists: the header's Secondary call to action (e.g. View All) has no hover; under
+ * the pointer it keeps its resting look (the global a.button.secondary:hover in
+ * styles/styles.css). Keyboard focus (:focus-visible) keeps the global brand colours and ring.
+ */
+.fixed-list.style-image .list-cta-slot a.button.secondary:hover:not(:focus-visible) {
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--color-bg-secondary);
+  color: var(--black-1000);
+}
+
+/* on the dark backgrounds of the theme contract: their resting colours (styles/styles.css) */
+:is(.section.dark, :is(.section, .block.columns-container):is(.bg-dark, .bg-dark-green, .bg-navy-color)) .fixed-list.style-image .list-cta-slot a.button.secondary:hover:not(:focus-visible, :is(.teaser, .block.columns-container).bg-grey *) {
+  border-color: var(--color-border-neutral-secondary);
+  background-color: var(--grey-900);
+  color: var(--color-text-on-neutral);
+}

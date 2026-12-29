@@ -35,6 +35,7 @@
       "table-list",
       "report-list",
       "list",
+      "fixed-list",
       "separator",
       "embed",
       "video",
@@ -137,6 +138,12 @@
       "filter-list-tag",
       "filter-list-category",
       "filter-list-page"
+    ]
+  },
+  {
+    "id": "fixed-list",
+    "components": [
+      "list-item"
     ]
   },
   {
