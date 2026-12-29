@@ -60,6 +60,7 @@ Annotations:
 A = Units
 B = Forecast days
 C = Offer the visitor's location
+D = Fill the page
 ```
 
 ```text
@@ -123,6 +124,7 @@ Stored on a new component (definition template): `headingLevel` = `"h2"`, `units
 | Units | `units` | select | No | `metric` | Metric (°C, km/h) (`metric`), Imperial (°F, mph) (`imperial`) | — | — |
 | Forecast days | `forecastDays` | select | No | `3` | None (current weather only) (`0`), 3 days (`3`), 5 days (`5`), 7 days (`7`) | The days shown under the current weather, today first. | — |
 | Offer the visitor's location | `visitorLocation` | boolean | No | `true` | on / off | On: a Use my location button; the browser asks the visitor only when it is clicked. Off: always the City. | — |
+| Fill the page | `classes_fullpage` | boolean | No | `false` | on / off | On: the navy card fills the whole window (below the header, edge to edge), e.g. on a page that shows only the weather. Off: as high as its content. Delivered as a block class. | — |
 
 #### Additional tab — Edge Function Weather API
 
@@ -176,6 +178,10 @@ None shows only the current weather; 3, 5 or 7 days add a row of day cards (they
 ### Visitor's location
 
 On: the Use my location button. Off: always the City.
+
+### Fill the page
+
+On (class `fullpage`): the navy card fills the whole window below the header (the full window when the page hides its header), edge to edge without rounded corners, as the full-screen heroes (`min-height: calc(100dvh - var(--nav-height))`); a card with more content (e.g. 7 forecast days on mobile) grows. Off: as high as its content.
 
 ## Complete Authoring Example
 
@@ -414,3 +420,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 29 December 2026 | The weather in the page's HTML tested with the local edge function server (`aio aem edge-functions serve`): summary row in the source, live card in the browser; branch feature/poc-weather |
 | 29 December 2026 | Edge function: on pages with the block also `<html lang>`, the Description as a paragraph and schema.org WebPage JSON-LD (the place, the weather summary as abstract); branch feature/poc-weather |
 | 29 December 2026 | Restyled to the user's mockup with the global tokens only (styles/styles.css): a full-width dark navy card with a blue glow, display-size title and temperature, the sun in the warning yellow, details with thermometer / humidity / wind icons (`icons/weather-humidity.svg`, `icons/weather-wind.svg`), glass forecast cards (rows on mobile), a glass Use my location button; branch feature/poc-weather |
+| 29 December 2026 | Fill the page (Display tab, `classes_fullpage`): the card fills the window below the header, edge to edge; branch feature/poc-weather |

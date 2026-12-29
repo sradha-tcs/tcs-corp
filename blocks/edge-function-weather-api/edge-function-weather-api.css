@@ -28,6 +28,16 @@
   color: var(--color-text-on-neutral);
 }
 
+/*
+ * Fill the page (Display tab, class fullpage): the card fills the window below the header (the
+ * header bar's height is 0 when the page hides it), edge to edge, as the full-screen heroes
+ */
+.edge-function-weather-api.fullpage {
+  min-height: calc(100dvh - var(--nav-height));
+  border: 0;
+  border-radius: 0;
+}
+
 .edge-function-weather-api .edge-function-weather-api-header {
   display: flex;
   flex-direction: column;

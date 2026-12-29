@@ -178,6 +178,18 @@ describe('Edge Function Weather API model', () => {
     ['title', 'description', 'city', 'endpoint'].forEach((name) => assert.equal(template[name], undefined, name));
   });
 
+  it('has a Fill the page switch on the Display tab (block class fullpage)', () => {
+    const { fields } = model.models[0];
+    const field = fields.find((f) => f.name === 'classes_fullpage');
+    assert.equal(field.component, 'boolean');
+    assert.equal(field.value, false);
+    const display = fields.findIndex((f) => f.name === 'displayTab');
+    const additional = fields.findIndex((f) => f.name === 'additionalTab');
+    assert.ok(fields.indexOf(field) > display && fields.indexOf(field) < additional);
+    const css = readFileSync(new URL('blocks/edge-function-weather-api/edge-function-weather-api.css', root), 'utf8');
+    assert.match(css, /\.edge-function-weather-api\.fullpage \{[^}]*min-height: calc\(100dvh - var\(--nav-height\)\)/);
+  });
+
   it('has a rich text Description, delivered in the page\'s HTML for crawlers', () => {
     const field = model.models[0].fields.find((f) => f.name === 'description');
     assert.equal(field.component, 'richtext');
