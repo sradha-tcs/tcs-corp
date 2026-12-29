@@ -550,9 +550,14 @@ export function preloadBlockModules(source, { styles = true } = {}) {
  * @param {Element} main
  */
 function prefetchData(main) {
-  const listsPages = !!main?.querySelector('.list, .tagged-list, .filter-list, .conversation-canvas');
-  if (!listsPages) return;
-  import('../utils/query-index.js').then(({ getPages }) => getPages());
+  const listsPages = !!main?.querySelector('.list, .filter-list, .conversation-canvas');
+  const taggedLists = !!main?.querySelector('.tagged-list');
+  if (!listsPages && !taggedLists) return;
+  // Tagged Lists read the edge function where it is configured (KB-D-124): the whole index only
+  // when another block needs it or there is no function
+  import('../utils/query-index.js').then(({ getPages, currentTaggedPagesEndpoint }) => {
+    if (listsPages || !currentTaggedPagesEndpoint()) getPages();
+  });
   import('../utils/taxonomy.js').then(({ loadTaxonomy }) => loadTaxonomy());
   if (main.querySelector('.list, .tagged-list')) {
     import('../utils/redirects.js').then(({ loadRedirects }) => loadRedirects());

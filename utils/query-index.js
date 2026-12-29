@@ -213,6 +213,97 @@ export async function getPages() {
     .filter(({ path }) => !root || path === root || path.startsWith(`${root}/`));
 }
 
+/*
+ * The Tagged List edge function (AEM Edge Functions, KB-D-124): GET /api/tagged-list?root=&tags=
+ * &match= returns the index rows of a root tagged with the tags, in the index's own shape, so a
+ * page with only Tagged Lists doesn't load the whole index. Off until configured: a page turns it
+ * on with the metadata tagged-list-api = on (a bulk metadata column, on the production domain,
+ * where the CDN routes /api/tagged-list to the function); on localhost, ?tagged-list-api=local
+ * (port 7676) or ?tagged-list-api=<port> calls the function served on this computer. Never on
+ * *.aem.page / *.aem.live (no function there) or AEM author; any failure falls back to the index.
+ */
+export const TAGGED_PAGES_API = '/api/tagged-list';
+const LOCAL_EDGE_PORT = '7676';
+const EDGE_TIMEOUT = 3000;
+const NO_EDGE_HOSTS = ['.aem.page', '.aem.live', '.hlx.page', '.hlx.live', '.adobeaemcloud.com'];
+
+/**
+ * The edge function's address for a page (pure), or '' to read the query index.
+ * @param {Object} context
+ * @param {string} context.hostname
+ * @param {string} [context.pathname]
+ * @param {string} [context.search] the page's query string (local testing only)
+ * @param {string} [context.setting] the page's tagged-list-api metadata
+ * @returns {string}
+ */
+export function taggedPagesEndpoint({
+  hostname, pathname = '/', search = '', setting = '',
+}) {
+  const host = String(hostname || '').toLowerCase();
+  if (host === 'localhost' || host === '127.0.0.1') {
+    const value = new URLSearchParams(search).get('tagged-list-api') || '';
+    const port = value === 'local' ? LOCAL_EDGE_PORT : value;
+    const valid = /^\d{2,5}$/.test(port) && Number(port) > 0 && Number(port) <= 65535;
+    return valid ? `http://127.0.0.1:${port}${TAGGED_PAGES_API}` : '';
+  }
+  if (!host || !isYes(setting) || String(pathname).startsWith('/content/')) return '';
+  if (NO_EDGE_HOSTS.some((suffix) => host.endsWith(suffix))) return '';
+  return TAGGED_PAGES_API;
+}
+
+/** the edge function's address for the current page, or '' */
+export const currentTaggedPagesEndpoint = () => taggedPagesEndpoint({
+  hostname: window.location.hostname,
+  pathname: window.location.pathname,
+  search: window.location.search,
+  setting: document.head.querySelector('meta[name="tagged-list-api"]')?.content,
+});
+
+/**
+ * The pages of an edge function answer (pure), or null when it isn't a complete answer for the
+ * root (then the index is read instead): rows below the root, as getPages builds them.
+ * @param {Object} json the answer: { total, data }
+ * @param {string} root
+ * @returns {IndexedPage[]|null}
+ */
+export function pagesOfTaggedAnswer(json, root) {
+  if (!json || !Array.isArray(json.data)) return null;
+  // a cut answer (more matches than rows) would lose pages after sorting: read the index
+  if (Number(json.total) > json.data.length) return null;
+  return json.data
+    .filter((row) => typeof row?.path === 'string' && row.path.startsWith(`${root}/`))
+    .map(toPage);
+}
+
+const taggedAnswers = new Map();
+
+/**
+ * The pages a Tagged List chooses from: the edge function's tagged rows where it is configured,
+ * else (or when it fails, answers late or incompletely) every page of the index (getPages). The
+ * caller filters both the same way (blocks/list/list-data.js buildCards).
+ * @param {string[]} tags tag IDs
+ * @param {'any'|'all'} [match]
+ * @returns {Promise<IndexedPage[]>}
+ */
+export async function getTaggedPages(tags, match = 'any') {
+  const endpoint = currentTaggedPagesEndpoint();
+  const root = indexRoot();
+  if (!endpoint || !root || !tags?.length) return getPages();
+  const query = new URLSearchParams({
+    root, tags: tags.join(','), match: match === 'all' ? 'all' : 'any',
+  });
+  const url = `${endpoint}?${query}`;
+  if (!taggedAnswers.has(url)) {
+    taggedAnswers.set(url, fetch(url, { signal: AbortSignal.timeout?.(EDGE_TIMEOUT) })
+      .then((resp) => (resp.ok ? resp.json() : null))
+      .then((json) => pagesOfTaggedAnswer(json, root))
+      .catch(() => null));
+  }
+  // a new array on every call (callers sort and filter it)
+  const pages = await taggedAnswers.get(url);
+  return pages ? [...pages] : getPages();
+}
+
 /**
  * The site tree of pages below a root path, up to a depth (e.g. the TCS Header's tablet / mobile
  * menu): each node is { path, title, parent, children }, children in path order; a page whose

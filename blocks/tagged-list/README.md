@@ -16,7 +16,7 @@ The Tagged List is the [List](../list/README.md) block's **Tagged pages** source
 - **Business purpose:** related-content rails that maintain themselves. When a page is published with a tag, every Tagged List that selects the tag shows it, with the title, text and image the page defines in its metadata.
 - **User experience:** an optional header (title, description, a CTA on the right), then the cards or rows, exactly as a List with the source Tagged pages. While the query index loads (more than 150ms), a skeleton in the list's layout keeps the section visible.
 - **Templates / page types:** any page; typical on article, blog, case study and insight pages ("Related to Agentic AI") and on topic or industry hubs.
-- **Data source:** the published query index of the page's site root (`/query-index.json`, or the review root's own), the redirects sheet (`/{locale}/redirects.json`), the taxonomy (tag labels), the Authors sheet (feature card only) and the placeholders (UI text).
+- **Data source:** the published query index of the page's site root (`/query-index.json`, or the review root's own), or, where it is switched on, the Tagged List edge function (`/api/tagged-list`, the index's tagged rows only, KB-D-124, Proposed), the redirects sheet (`/{locale}/redirects.json`), the taxonomy (tag labels), the Authors sheet (feature card only) and the placeholders (UI text).
 - **Related blocks:** [List](../list/README.md) (the same, plus Child pages and Fixed list sources and List Items), [Filter List](../filter-list/README.md) (tagged listings visitors filter themselves), [Cards](../cards/README.md) (manually authored cards).
 - **When to use:** the cards are published, indexed pages of the same site that share a tag; the list should update itself.
 - **When not to use:** a curated selection or links outside the site (List, Fixed list); child pages (List, Child pages); filters or search for visitors (Filter List); content that isn't a page (Cards).
@@ -286,11 +286,12 @@ As the List ([Responsive Behavior](../list/README.md#responsive-behavior)): per 
 
 ## For Developers
 
-- **JavaScript (`tagged-list.js`):** `readTaggedListConfig` reads the key-value rows into the List's raw configuration (Search root as a published path, Tags and Style options as lists, Style options also from the block classes, `withStyleClasses`) with the source fixed to `tags`; a saved `fallback` empty behaviour reads as the default (Show a message). `decorate` then runs the List's pipeline: `normalizeConfig`, `validateConfig`, `buildCards` (`blocks/list/list-data.js`: discovery below the root, tag matching, cards, deduplication, sorting, limit) on the query index (`getPages`), redirects (`loadRedirects`) and the Authors sheet (feature card), tag labels (`resolveTags`), and renders with the card list decorator (`buildCardListHeader`, `applyCardListLayout`, `buildCardListSkeleton` in `renderWhenLoaded`, `renderCardList`, `renderCardListEmpty`, `trackCardList`).
+- **JavaScript (`tagged-list.js`):** `readTaggedListConfig` reads the key-value rows into the List's raw configuration (Search root as a published path, Tags and Style options as lists, Style options also from the block classes, `withStyleClasses`) with the source fixed to `tags`; a saved `fallback` empty behaviour reads as the default (Show a message). `decorate` then runs the List's pipeline: `normalizeConfig`, `validateConfig`, `buildCards` (`blocks/list/list-data.js`: discovery below the root, tag matching, cards, deduplication, sorting, limit) on the pages of `getTaggedPages(config.tags, config.tagMatch)` (`utils/query-index.js`: the edge function's tagged rows where it is configured, else the whole query index, `getPages`; `buildCards` filters both the same way), redirects (`loadRedirects`) and the Authors sheet (feature card), tag labels (`resolveTags`), and renders with the card list decorator (`buildCardListHeader`, `applyCardListLayout`, `buildCardListSkeleton` in `renderWhenLoaded`, `renderCardList`, `renderCardListEmpty`, `trackCardList`).
 - **CSS (`tagged-list.css`):** imports `styles/card-list.css` (all card, row, header and layout styles, keyed on `.card-list`) and the List's header CTA rule for image card lists, scoped to `.tagged-list`.
 - **Input DOM:** key-value rows for `title` (with its level: `titleType` collapses into it), `description`, `link` (with `linkText`), `linkType`, `listLabel`, `rootPath`, `tagsUseCurrentPage`, `tags`, `tagMatch`, `includeDescendants`, `maxDepth`, `orderBy`, `sortOrder`, `maxItems` and the shared Display fields (`models/_card-list.json`); the Additional tab arrives as block classes.
 - **Rendered DOM:** the List's (`.list-header`, `ul.list-items` of `li.list-item` with `article.list-card`, or `.list-feature`, `.list-row`, `.list-empty`); block classes `card-list`, the layout classes and `source-tags`.
-- **Shared code:** `scripts/scripts.js` `prefetchData` starts the query index, taxonomy and redirects for `.tagged-list` as for `.list`; `decorators/motion-decorator.js` animates its header and cards (`CONTENT_TARGETS['tagged-list']`).
+- **Edge function (KB-D-124, Proposed):** `GET /api/tagged-list?root=&tags=&match=` (an AEM Edge Function the CDN routes to, in its own project, not in this repository) answers with the root's index rows that have any / all of the tags (child tags match; `tags` and `cqTags` merged; Hide in navigation left out) in the index's shape `{ total, offset, limit, data }`. `taggedPagesEndpoint` (pure) uses it only with the page metadata `tagged-list-api` = `on` on the production domain (never on `*.aem.page`, `*.aem.live` or AEM author); on localhost `?tagged-list-api=local` (port 7676) or `?tagged-list-api=<port>` calls a function served on the same computer. A failed, late (3s), cut (`total` above the rows) or malformed answer falls back to the query index (`pagesOfTaggedAnswer`, `test/tagged-list/edge-function.test.mjs`).
+- **Shared code:** `scripts/scripts.js` `prefetchData` starts the query index, taxonomy and redirects for `.tagged-list` as for `.list` (the query index only when the edge function isn't used or another listing block is on the page); `decorators/motion-decorator.js` animates its header and cards (`CONTENT_TARGETS['tagged-list']`).
 
 <!-- BEGIN GENERATED: files (npm run build:docs) -->
 
@@ -311,7 +312,7 @@ blocks/tagged-list/
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `tagged-list.js`: { isAuthor, isEditing } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `tagged-list.js`: { getPlaceholders } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `tagged-list.js`: { normalizeKey, textOf } |
-| [`utils/query-index.js`](../../utils/query-index.js) | `getPages` (the current locale's pages from `/query-index.json`, or a review root's own pages from its own index, `{root}/query-index.json`, `indexUrlOf`; requests of 1,000 rows, in parallel after the first, `remainingOf | `tagged-list.js`: { getPages } |
+| [`utils/query-index.js`](../../utils/query-index.js) | `getPages` (the current locale's pages from `/query-index.json`, or a review root's own pages from its own index, `{root}/query-index.json`, `indexUrlOf`; requests of 1,000 rows, in parallel after the first, `remainingOf | `tagged-list.js`: { getTaggedPages } |
 | [`utils/redirects.js`](../../utils/redirects.js) | `loadRedirects`, `resolveRedirect`, `normalizeRedirectPath` (redirect targets from the locale's redirects sheet, loaded once) | `tagged-list.js`: { loadRedirects, resolveRedirect } |
 | [`utils/site.js`](../../utils/site.js) | `LOCALES`, `DEFAULT_LOCALE`, `getLocale`, `indexRoot`, `REVIEW_ROOTS` and `REVIEW_SHEETS` (the three review roots, KB-D-068: /language-master/en for testing, /language-masters/en the language master, /design-block-master | `tagged-list.js`: { pageLink, toPublishedPath } |
 | [`utils/tags.js`](../../utils/tags.js) | `readTagValues`, `parseTag`, `readTags` (tag IDs; ID-derived labels as the taxonomy fallback) | `tagged-list.js`: { readTagValues } |
@@ -331,13 +332,15 @@ blocks/tagged-list/
 - Pages are listed only once published and indexed: the query index (`helix-query.yaml`) must index `tags`, `cqTags` and the card columns; reindex after changing it.
 - Tag labels come from the locale's taxonomy (`/{locale}/taxonomy.json`); missing labels show the tag ID.
 - Redirects sheets change the cards' links (the List's behaviour).
+- **Edge function (optional, KB-D-124):** off until configured. Deploy the function (AEM Edge Functions), route `/api/tagged-list` to it on the production domain (CDN configuration; query strings kept), then set the bulk metadata column `tagged-list-api` = `on` for the pages. No IDs or tokens in this repository. Its answers are cached for 5 minutes, so a newly published or tagged page can take up to 5 minutes to appear there.
 
 ## For Architects
 
 - **Role:** a presentational listing of indexed pages, client-side, no repository queries.
 - **Reuse:** no copy of the List's logic: it imports `blocks/list/list-data.js` and the shared card list modules; a change there changes List and Tagged List together. The overlap with the List's Tagged pages source is recorded in [decision-log.md](../../docs/handover/knowledge-base/decision-log.md) (KB-D-123, Proposed).
 - **Dependencies:** `blocks/list/list-data.js`, `decorators/card-list-decorator.js`, `decorators/skeleton-decorator.js`, `utils/card-list-config.js`, `utils/query-index.js`, `utils/redirects.js`, `utils/taxonomy.js`, `utils/data.js`, `utils/site.js`, `utils/tags.js`, `utils/placeholders.js`, `utils/properties.js`, `utils/environment.js`.
-- **Caching:** the query index, taxonomy and redirects load once per page and are shared with the other listing blocks.
+- **Caching:** the query index, taxonomy and redirects load once per page and are shared with the other listing blocks; an edge function answer is requested once per page and tag set, and cached by the CDN for 5 minutes.
+- **Integration:** the edge function (KB-D-124, Proposed) is optional; the block works the same without it.
 
 ## For QA and Support Teams
 
@@ -353,6 +356,8 @@ blocks/tagged-list/
 | TAGGED-LIST-QA-08 | Editor | Universal Editor | The hint that the pages show on the published page; with no tags, the set-up hint |
 | TAGGED-LIST-QA-09 | Data layer | Load the page | `component.{id}` with `@type` `tcs-corp/components/tagged-list`, `xdm:listSource` `tags` |
 | TAGGED-LIST-QA-10 | List unchanged | A List on the same page | It renders as before |
+| TAGGED-LIST-QA-11 | Edge function | Locally with the function served on port 7676, the page opened with `?tagged-list-api=local` | One `/api/tagged-list` request per list; the same cards as without the parameter |
+| TAGGED-LIST-QA-12 | Edge function down | As QA-11 with the function stopped | The same cards, from the query index |
 
 ## Troubleshooting
 
@@ -362,15 +367,17 @@ blocks/tagged-list/
 | Only pages below the current page | Search root empty, Use the current page when empty on | Check the Search root | Set the Search root | Pages from the whole root |
 | Tag IDs instead of labels | No taxonomy label | Open `/{locale}/taxonomy.json` | Add the tag to the taxonomy and publish it | Labels shown |
 | Cards in the editor missing | AEM author has no query index | — | Check the published page | Cards on the published page |
+| The edge function isn't called | Not switched on, or a host it is never used on | Check the page's `tagged-list-api` metadata and the host (not `*.aem.page` / `*.aem.live`); locally add `?tagged-list-api=local` | Set the metadata on the production pages | A `/api/tagged-list` request in the browser's network panel |
+| The edge function is called but the index loads too | Its answer failed, took more than 3s, or was cut (`total` above its rows); or another listing block is on the page | Open the `/api/tagged-list` request: status, `total`, `data` | Fix the function or its route (CORS for local testing) | Only the `/api/tagged-list` request |
 
 ## Performance Considerations
 
-- The query index is loaded once per page (shared with List, Filter List and Canvas), started at the beginning of the lazy phase (`prefetchData`); data later than 150ms shows a skeleton (no section held back).
+- The query index is loaded once per page (shared with List, Filter List and Canvas), started at the beginning of the lazy phase (`prefetchData`); with the edge function, a page whose only listing blocks are Tagged Lists loads just their tagged rows (a few KB instead of the whole index); data later than 150ms shows a skeleton (no section held back).
 - Images lazy by default (Image loading Eager only for a list in the first section).
 
 ## Security and Privacy
 
-Links come from the query index and the redirects sheets (`isSafeUrl` in the card code); no personal data is collected; the data layer records the list and its cards' titles and URLs.
+Links come from the query index (or the edge function's copy of its rows) and the redirects sheets (`isSafeUrl` in the card code); the edge function address is a fixed path on the site's own domain (locally only `127.0.0.1` with a port), never a URL from the page; no personal data is collected; the data layer records the list and its cards' titles and URLs.
 
 ## Known Limitations
 
@@ -386,7 +393,7 @@ Links come from the query index and the redirects sheets (`isSafeUrl` in the car
 - [Blocks documentation](../README.md), [List](../list/README.md), [Filter List](../filter-list/README.md), [Cards](../cards/README.md)
 - Model: [_tagged-list.json](./_tagged-list.json), shared [_card-list.json](../../models/_card-list.json)
 - Code: [list-data.js](../list/list-data.js), [card-list-decorator.js](../../decorators/card-list-decorator.js), [card-list-config.js](../../utils/card-list-config.js), [card-list.css](../../styles/card-list.css), [query-index.js](../../utils/query-index.js)
-- Tests: [list-data.test.mjs](../../test/list/list-data.test.mjs), [query-index-tags.test.mjs](../../test/list/query-index-tags.test.mjs), [tagged-list.test.mjs](../../test/tagged-list/tagged-list.test.mjs)
+- Tests: [list-data.test.mjs](../../test/list/list-data.test.mjs), [query-index-tags.test.mjs](../../test/list/query-index-tags.test.mjs), [tagged-list.test.mjs](../../test/tagged-list/tagged-list.test.mjs), [edge-function.test.mjs](../../test/tagged-list/edge-function.test.mjs)
 
 <!-- BEGIN GENERATED: usage (npm run build:docs) -->
 
@@ -400,4 +407,5 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
+| — | Optional Tagged List edge function (`/api/tagged-list`, AEM Edge Functions): the tagged rows instead of the whole index where it is switched on (metadata `tagged-list-api` = `on`; locally `?tagged-list-api=local`), the query index as the fallback | Requested by the user, branch list-tags; KB-D-124 (Proposed) | 29 December 2026 |
 | — | The Tagged List block: the List's Tagged pages source as a block of its own (Content: header, Search root, Tags, Match, depth, order, maximum; Display: the List's; Additional), reusing the List's data code and the shared card list code and styles; the List unchanged | Requested by the user, branch list-tags; KB-D-123 (Proposed) | 29 December 2026 |

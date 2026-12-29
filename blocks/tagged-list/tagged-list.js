@@ -8,7 +8,7 @@ import { getAuthors } from '../../utils/data.js';
 import { isAuthor, isEditing } from '../../utils/environment.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { normalizeKey, textOf } from '../../utils/properties.js';
-import { getPages } from '../../utils/query-index.js';
+import { getTaggedPages } from '../../utils/query-index.js';
 import { loadRedirects, resolveRedirect } from '../../utils/redirects.js';
 import { pageLink, toPublishedPath } from '../../utils/site.js';
 import { readTagValues } from '../../utils/tags.js';
@@ -92,7 +92,8 @@ export default async function decorate(block) {
 
   const warnings = validateConfig(config);
   const loaded = Promise.all([
-    getPages(),
+    // the edge function's tagged pages where it is configured, else the query index (KB-D-124)
+    getTaggedPages(config.tags, config.tagMatch),
     loadRedirects(),
     showsFeatureAuthor(config) ? getAuthors().catch(() => []) : [],
   ]);

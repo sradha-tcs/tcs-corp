@@ -52,7 +52,7 @@ Rules:
 
 ## Query index use in code
 
-[`utils/query-index.js`](../../../utils/query-index.js) is the only reader of `/query-index.json`.
+[`utils/query-index.js`](../../../utils/query-index.js) is the only reader of `/query-index.json` in the site's code (the optional Tagged List edge function, KB-D-124, reads it on the server side).
 
 | Export | Behaviour |
 | --- | --- |
@@ -61,6 +61,7 @@ Rules:
 | `columnOf(page, name)` | A column by its metadata name (`featured-image` → `featuredImage`) |
 | `listOf(value)` | A multi-value column: JSON array or comma-separated |
 | `getPagesAt(paths)` | Pages the index doesn't have (AEM author, or not indexed yet), read from their own HTML in parallel, once per path per page view (`rowOfDocument`); failures are left out |
+| `getTaggedPages(tags, match)` | The Tagged List's pages: where the Tagged List edge function is configured (`taggedPagesEndpoint`: page metadata `tagged-list-api` = `on` on the production domain, never `*.aem.page` / `*.aem.live` / AEM author; on localhost `?tagged-list-api=local`), `GET /api/tagged-list?root=&tags=&match=` (the root's rows with the tags, in the index's shape, from an AEM Edge Function outside this repository; KB-D-124, Proposed), once per tag set per page view; else, or on a failure, a 3s timeout or a cut answer (`total` above its rows, `pagesOfTaggedAnswer`), `getPages()` (`test/tagged-list/edge-function.test.mjs`) |
 
 Typed values: `featured` is true for `yes`, `true`, `1`, `on`, `y` in `featured` or `featureCard`; `priority` is the number in `priority`, else `featuredPriority`, else `null`.
 
