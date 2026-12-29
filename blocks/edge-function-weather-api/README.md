@@ -315,6 +315,8 @@ The block loads the weather in the browser, so crawlers that don't run JavaScrip
 
 Locally (`aio aem edge-functions serve` with `SITE_ORIGIN` set in `fastly.toml`), open `http://127.0.0.1:7676/language-master/en/weather-api-poc`: the page comes from the feature preview with the summary in its HTML (view the page source), and the block's Edge function URL (`http://127.0.0.1:7676/weather`) is on the same origin. The summary is English only, from the City's place (the visitor's location is never used for it).
 
+Tested locally with `aio aem edge-functions serve` on 29 December 2026 (by the user: the summary row in the page source, the live card in the browser); not yet tested deployed.
+
 ```html
 <div class="edge-function-weather-api block">
   <div class="edge-function-weather-api-header">
@@ -407,3 +409,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 29 December 2026 | The edge function is the only data source: the block's direct Open-Meteo requests removed (Edge function URL required; without it no weather, a hint in Universal Editor); a 404 from the edge function shows "We couldn't find {city}."; branch feature/poc-weather |
 | 29 December 2026 | Readable to crawlers: an optional rich text Description (Content tab), delivered in the page's HTML and shown under the Title; an all lower-case City shown with capitals; forecast days as `<time>` elements; branch feature/poc-weather |
 | 29 December 2026 | The weather in the page's HTML for crawlers: the edge function can serve the site's pages and write a `summary` row with the City's weather into each block (`docs/exports/edge-function-weather/src/page.js`, `page-html.js`, `weather-text.js`, `SITE_ORIGIN`); the block shows the summary when the live weather can't load; branch feature/poc-weather |
+| 29 December 2026 | The weather in the page's HTML tested with the local edge function server (`aio aem edge-functions serve`): summary row in the source, live card in the browser; branch feature/poc-weather |

@@ -28,6 +28,8 @@ origin selector for their paths) and `SITE_ORIGIN` is the site's live host. Cont
 connection steps: `blocks/edge-function-weather-api/README.md` (For Developers).
 
 Tested with Node and stand-ins for the Fastly modules (the page from the feature preview, the
-weather from Open-Meteo), not in Viceroy (`serve`) itself. `fastly: { decompressGzip: true }`
-(the site sends gzip even when asked for plain text) and dynamic backends are Fastly features
-Node doesn't check: test them with `serve`.
+weather from Open-Meteo), and by the user with `aio aem edge-functions serve` on 29 December 2026:
+`http://127.0.0.1:7676/language-master/en/weather-api-poc` had the `summary` row in its source and
+showed the live weather card (`fastly: { decompressGzip: true }`, the site sends gzip even when
+asked for plain text, and the page's scripts and styles through the edge function work). Not
+yet tested deployed (CDN origin selector, `SITE_ORIGIN` the live host).
