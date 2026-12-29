@@ -397,6 +397,7 @@ Tested locally with `aio aem edge-functions serve` on 29 December 2026 (by the u
 
 ## Related Documentation
 
+- [End-to-end flow and connectivity](../../docs/exports/edge-function-weather/edge-function-weather-api-flow.html) ([PDF](../../docs/exports/edge-function-weather/edge-function-weather-api-flow.pdf)): authoring, publishing, a visitor, Use my location, AI crawlers, how the author, the edge function and Open-Meteo connect, setup, security, troubleshooting
 - [Open-Meteo API](https://open-meteo.com/en/docs), [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api)
 - [decorators/README.md](../../decorators/README.md) (button, heading and skeleton decorators), [utils/README.md](../../utils/README.md) (`readProperties`, `getPlaceholders`)
 
@@ -421,3 +422,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 29 December 2026 | Edge function: on pages with the block also `<html lang>`, the Description as a paragraph and schema.org WebPage JSON-LD (the place, the weather summary as abstract); branch feature/poc-weather |
 | 29 December 2026 | Restyled to the user's mockup with the global tokens only (styles/styles.css): a full-width dark navy card with a blue glow, display-size title and temperature, the sun in the warning yellow, details with thermometer / humidity / wind icons (`icons/weather-humidity.svg`, `icons/weather-wind.svg`), glass forecast cards (rows on mobile), a glass Use my location button; branch feature/poc-weather |
 | 29 December 2026 | Fill the page (Display tab, `classes_fullpage`): the card fills the window below the header, edge to edge; branch feature/poc-weather |
+| 29 December 2026 | End-to-end flow and connectivity document (HTML and PDF, `docs/exports/edge-function-weather/`); branch feature/poc-weather |

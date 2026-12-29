@@ -13,6 +13,10 @@ copy them into the edge function project.
 | `src/weather-text.js` | `src/weather-text.js` | New: the weather as one English sentence |
 | `fastly.toml` | `fastly.toml` | Replace (or add the marked additions): the `open-meteo-geocoding` and `site` backends, `ALLOWED_ORIGINS` and `SITE_ORIGIN` |
 
+The whole flow (authoring, publishing, a visitor, Use my location, AI crawlers), the connectivity
+between the author, the edge function and Open-Meteo, setup, security and troubleshooting:
+`edge-function-weather-api-flow.html` (with `doc.css`) and `edge-function-weather-api-flow.pdf`.
+
 Keep `src/lib/config.js`, `src/lib/response.js` and `src/lib/log.js` as they are.
 
 Then restart `aio aem edge-functions serve` and:
