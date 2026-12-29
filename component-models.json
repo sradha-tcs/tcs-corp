@@ -21015,6 +21015,25 @@
         }
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "childPagesApi",
+        "label": "Child pages API URL",
+        "description": "Optional: the URL of the API (edge function) that returns the child pages, an https:// URL or a path of this site (/api/...). The List adds the parent page and the child depth (?parent=...&depth=...). Empty: the pages come from the site's query index.",
+        "condition": {
+          "===": [
+            {
+              "var": "source"
+            },
+            "parent"
+          ]
+        },
+        "validation": {
+          "regExp": "^(https://[^\\s/]+\\S*|/[^/\\s]\\S*)$",
+          "customErrorMsg": "Enter an https:// URL or a path of this site starting with /."
+        }
+      },
+      {
         "component": "aem-content",
         "valueType": "string",
         "name": "rootPath",

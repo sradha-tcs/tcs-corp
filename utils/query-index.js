@@ -214,6 +214,55 @@ export async function getPages() {
 }
 
 /**
+ * The request URL of a pages API: the API URL with the parameters added to its query (empty
+ * values are left out, the API URL's own parameters are kept). Pure.
+ * @param {string} apiUrl an https URL or a site path (/api/child-pages)
+ * @param {Object<string, string|number>} params e.g. { parent: '/en/industries', depth: 1 }
+ * @param {string} base the URL a site path is relative to (the page's URL)
+ * @returns {string}
+ */
+export function apiRequestUrl(apiUrl, params, base) {
+  const url = new URL(apiUrl, base);
+  Object.entries(params || {}).forEach(([name, value]) => {
+    if (value !== undefined && value !== null && String(value) !== '') {
+      url.searchParams.set(name, String(value));
+    }
+  });
+  return url.href;
+}
+
+const pagesByApi = new Map();
+
+/**
+ * Pages from an API that answers with query index rows (the List's Child pages API URL, e.g. an
+ * edge function, KB-D-123): GET {apiUrl}?{params}, JSON { data: [rows] } or [rows], each row with
+ * the index's columns (path, title, description, image, cardTitle, ...). Loaded once per request
+ * URL and page view.
+ * @param {string} apiUrl
+ * @param {Object<string, string|number>} [params]
+ * @returns {Promise<IndexedPage[]|null>} null when the API fails or answers without rows
+ *   (callers fall back to getPages)
+ */
+export function getPagesFromApi(apiUrl, params = {}) {
+  let url;
+  try {
+    url = apiRequestUrl(apiUrl, params, window.location.href);
+  } catch {
+    return Promise.resolve(null);
+  }
+  if (!pagesByApi.has(url)) {
+    pagesByApi.set(url, fetch(url, { headers: { accept: 'application/json' } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((json) => {
+        const rows = Array.isArray(json) ? json : json?.data;
+        return Array.isArray(rows) ? rows.filter((row) => row?.path).map(toPage) : null;
+      })
+      .catch(() => null));
+  }
+  return pagesByApi.get(url);
+}
+
+/**
  * The site tree of pages below a root path, up to a depth (e.g. the TCS Header's tablet / mobile
  * menu): each node is { path, title, parent, children }, children in path order; a page whose
  * parent page isn't indexed is left out (as in the Conversation Canvas menus). Pure: rows are

@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import {
   ITEM_DISPLAY, ITEM_FIELDS, ITEM_LAYOUT, ITEM_LAYOUT_BEFORE_CTA, ITEM_LAYOUT_BEFORE_HOVER,
   ITEM_LAYOUT_BEFORE_STYLE, applyOverrides, itemDisplay, itemLayoutFor, mergeFixedItems, applyTagMatching, buildCards, ctaToggleApplies, deduplicateCards, isSafeUrl, kindOf, limitCards,
-  normalizeConfig, normalizePageToCard, resolveFixedItems, resolveParentPages, showsFeatureAuthor,
+  normalizeConfig, normalizePageToCard, parentPathOf, resolveFixedItems, resolveParentPages, showsFeatureAuthor,
   sortCards, toSafeId, validateConfig, withIds,
 } from '../../blocks/list/list-data.js';
 import { isContentTypeTag, showsCta, visibleTags } from '../../utils/card-list-config.js';
@@ -188,6 +188,32 @@ describe('parent / child pages', () => {
   });
   it('lists nothing for a missing parent', () => {
     assert.deepEqual(buildCards(config({ source: 'parent', parentpath: '/en/missing' }), { pages: PAGES }), []);
+  });
+});
+
+describe('Child pages API URL (KB-D-123)', () => {
+  it('accepts https URLs and site paths, nothing else', () => {
+    assert.equal(config({ childpagesapi: 'https://edge.example.com/api/child-pages' }).childPagesApi, 'https://edge.example.com/api/child-pages');
+    assert.equal(config({ childpagesapi: ' /api/child-pages?site=tcs ' }).childPagesApi, '/api/child-pages?site=tcs');
+    // eslint-disable-next-line no-script-url
+    ['http://edge.example.com/api', '//edge.example.com/api', 'javascript:alert(1)', '/', 'https://'].forEach((value) => {
+      const c = config({ source: 'parent', childpagesapi: value });
+      assert.equal(c.childPagesApi, '', value);
+      assert.ok(validateConfig(c).includes('api-invalid'), value);
+    });
+    assert.equal(config({}).childPagesApi, '');
+    assert.deepEqual(validateConfig(config({ source: 'parent' })), []);
+  });
+  it('asks for the parent page or the current page', () => {
+    assert.equal(parentPathOf(config({ source: 'parent', parentpath: '/en/insights/' }), '/en/x'), '/en/insights');
+    assert.equal(parentPathOf(config({ source: 'parent' }), '/en/insights/2026.html'), '/en/insights/2026');
+    assert.equal(parentPathOf(config({ source: 'parent', parentusecurrentpage: 'false' }), '/en/x'), '');
+  });
+  it('lists the API pages as it lists the index pages', () => {
+    // an API may answer with the children only, or with more: the List keeps the children
+    const cards = buildCards(config({ source: 'parent', parentpath: '/en/insights' }), { pages: PAGES });
+    const children = PAGES.filter((page) => /^\/en\/insights\/[^/]+$/.test(page.path));
+    assert.deepEqual(paths(buildCards(config({ source: 'parent', parentpath: '/en/insights' }), { pages: children })), paths(cards));
   });
 });
 

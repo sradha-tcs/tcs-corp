@@ -12,14 +12,14 @@ import { isAuthor, isEditing } from '../../utils/environment.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
 import { linkPathsOf } from '../../utils/links.js';
 import { normalizeKey, textOf } from '../../utils/properties.js';
-import { getPages, getPagesAt } from '../../utils/query-index.js';
+import { getPages, getPagesAt, getPagesFromApi } from '../../utils/query-index.js';
 import { loadRedirects, resolveRedirect } from '../../utils/redirects.js';
 import { getLocale, pageLink, toPublishedPath } from '../../utils/site.js';
 import { readTagValues } from '../../utils/tags.js';
 import { resolveTags } from '../../utils/taxonomy.js';
 import {
   HEADINGS, ITEM_DISPLAY, buildCards, itemLayoutFor, mergeFixedItems, normalizeConfig,
-  normalizePath, showsFeatureAuthor, validateConfig,
+  normalizePath, parentPathOf, showsFeatureAuthor, validateConfig,
 } from './list-data.js';
 
 /*
@@ -56,7 +56,7 @@ ITEM_MATCHERS.hoverEffect = (cell) => /^(none|reveal)$/i.test(textOf(cell));
 /** the block's property names (normalized), to tell property rows from item rows */
 // (Card hover effect, hovereffect, is a presentation property: PRESENTATION_PROPERTIES)
 const PROPERTIES = new Set([...PRESENTATION_PROPERTIES, 'source', 'pageitems', 'pages', 'parentpath',
-  'parentusecurrentpage', 'directchildrenonly', 'childdepth', 'rootpath', 'tagsusecurrentpage',
+  'parentusecurrentpage', 'directchildrenonly', 'childdepth', 'childpagesapi', 'rootpath', 'tagsusecurrentpage',
   'tags', 'tagmatch', 'includedescendants', 'maxdepth', 'orderby', 'sortorder', 'maxitems',
   'featureshowauthor', 'showcontentlabel', 'linkslayout']);
 const PATH_PROPERTIES = ['parentpath', 'rootpath'];
@@ -186,6 +186,26 @@ export function readBlockConfig(block) {
 }
 
 /**
+ * The pages of a List: for Child pages with a Child pages API URL, the API's pages (the parent
+ * page and the child depth as parameters, KB-D-123) only: no query index fallback, a failed API
+ * shows the List's empty behaviour; for the other sources the query index, when the list needs it.
+ * @param {Object} config from normalizeConfig()
+ * @param {{ currentPath: string, needsIndex: boolean }} context
+ * @returns {Promise<Object[]>}
+ */
+async function loadPages(config, { currentPath, needsIndex }) {
+  if (config.source === 'parent' && config.childPagesApi) {
+    const pages = await getPagesFromApi(config.childPagesApi, {
+      parent: parentPathOf(config, currentPath),
+      depth: config.childDepth,
+    });
+    if (!pages) debug(`Child pages API ${config.childPagesApi} failed: no pages to list`);
+    return pages || [];
+  }
+  return needsIndex ? getPages() : [];
+}
+
+/**
  * loads and decorates the block
  * @param {Element} block The block element
  */
@@ -212,8 +232,9 @@ export default async function decorate(block) {
   const warnings = validateConfig(config, { fixedCount: read.items.length });
   debug('config', config, warnings);
   const needsIndex = config.source !== 'fixed' || read.items.some((item) => item.href.startsWith('/'));
+  const currentPath = normalizePath(toPublishedPath(window.location.pathname));
   const loaded = Promise.all([
-    needsIndex ? getPages() : [],
+    loadPages(config, { currentPath, needsIndex }),
     loadRedirects(),
     showsFeatureAuthor(config) ? getAuthors().catch(() => []) : [],
   ]);
@@ -239,7 +260,7 @@ export default async function decorate(block) {
       const data = {
         pages,
         items: read.items,
-        currentPath: normalizePath(toPublishedPath(window.location.pathname)),
+        currentPath,
         // on AEM author, links to the AEM pages
         resolveUrl: (path) => withPageExtension(pageLink(resolveRedirect(redirects, path))),
         origin: window.location.origin,

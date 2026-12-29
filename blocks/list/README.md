@@ -21,7 +21,7 @@ The List is the AEM Core Components **List** for Edge Delivery Services (xwalk /
 
 | Source | What it lists |
 |---|---|
-| Child pages (`parent`) | The pages below the **Parent page** (or the current page): its children, or down to the **Child depth** |
+| Child pages (`parent`) | The pages below the **Parent page** (or the current page): its children, or down to the **Child depth**; from the query index, or from the **Child pages API URL** when set (an edge function API, KB-D-123) |
 | Fixed list (`fixed`) | The List Items in their order: pages (their metadata, with the item's overrides), paths or external URLs. Pages authored before List Items (`pageItems`, `pages`) come first, a List Item for one of them takes its place |
 | Tagged pages (`tags`) | The pages below the **Search root** (or the current page) with **any** or **all** of the **Tags**; never the current page |
 
@@ -544,7 +544,7 @@ B = Message naming the problem (tags-missing, items-missing, parent-missing, roo
 2. **Open its properties:** select the List on the page or in the content tree; the properties panel shows the tabs **Content**, **Display** and **Additional**.
 3. **Write the header (Content):** Title and Heading type (card titles are one level below), Description, CTA link with CTA text and CTA style. Without a Title, fill **Accessible list label** so screen readers can name the list.
 4. **Choose the List source (Content):**
-   - **Child pages:** pick the **Parent page** (or leave it empty with **Use the current page when empty** on); turn **Direct children only** off to set a **Child depth**.
+   - **Child pages:** pick the **Parent page** (or leave it empty with **Use the current page when empty** on); turn **Direct children only** off to set a **Child depth**; optionally enter the **Child pages API URL** your administrator gives you (an https:// URL or a /api/... path) to load the child pages from that API instead of the query index.
    - **Fixed list:** add **List Items** with **Add** on the selected List (or in the content tree) and drag them to reorder. In each List Item's **Link** tab pick a page, a path or an external `https://` URL.
    - **Tagged pages:** pick the **Search root** (or use the current page), the **Tags** and **Match** (Any / All); optionally limit **Include descendant pages** and **Maximum search depth**.
    Fields that don't apply to the chosen source or option are hidden.
@@ -588,6 +588,7 @@ Stored on a new component (definition template): `titleType` = `"h2"`, `source` 
 | Use the current page when empty | `parentUseCurrentPage` | boolean | No | `true` | on / off | Shown when `source` is `parent`. | true |
 | Direct children only | `directChildrenOnly` | boolean | No | `true` | on / off | Off: pages down to the Child depth. Shown when `source` is `parent`. | false |
 | Child depth | `childDepth` | number | No | `2` | — | Levels below the parent page (1: its children). Shown when `source` is `parent` and `directChildrenOnly` is `false`. | 2 |
+| Child pages API URL | `childPagesApi` | text | No | — | regExp: ^(https://[^\s/]+\S*\|/[^/\s]\S*)$; customErrorMsg: Enter an https:// URL or a path of this site starting with /. | Optional: the URL of the API (edge function) that returns the child pages, an https:// URL or a path of this site (/api/...). The List adds the parent page and the child depth (?parent=...&depth=...). Empty: the pages come from the site's query index. Shown when `source` is `parent`. | — |
 | Search root | `rootPath` | aem-content | No | — | — | Shown when `source` is `tags`. | /design-block-master/en/dummy-pages/insights |
 | Use the current page when empty | `tagsUseCurrentPage` | boolean | No | `true` | on / off | Shown when `source` is `tags`. | false |
 | Tags | `tags` | aem-tag (multiple) | No | — | — | Shown when `source` is `tags`. | — |
@@ -1181,7 +1182,7 @@ blocks/list/
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `list.js`: { getPlaceholders } |
 | [`utils/links.js`](../../utils/links.js) | `NEW_WINDOW`, `linkOf`, `linkPathsOf` (the paths of a page property, one or many), `readLinkItems` (CTA lists with Link Type and the items' other select values), `readLinkRows` (the same from link item rows, e.g. Hero CT | `list.js`: { linkPathsOf } |
 | [`utils/properties.js`](../../utils/properties.js) | `readProperties`, `textOf`, `isOn`, `isOnByDefault` (a toggle that defaults to on), `optionOf`, `normalizeKey`, `textSource` (key-value block properties) | `list.js`: { normalizeKey, textOf } |
-| [`utils/query-index.js`](../../utils/query-index.js) | `getPages` (the current locale's pages from `/query-index.json`, or a review root's own pages from its own index, `{root}/query-index.json`, `indexUrlOf`; requests of 1,000 rows, in parallel after the first, `remainingOf | `list.js`: { getPages, getPagesAt } |
+| [`utils/query-index.js`](../../utils/query-index.js) | `getPages` (the current locale's pages from `/query-index.json`, or a review root's own pages from its own index, `{root}/query-index.json`, `indexUrlOf`; requests of 1,000 rows, in parallel after the first, `remainingOf | `list.js`: { getPages, getPagesAt, getPagesFromApi } |
 | [`utils/redirects.js`](../../utils/redirects.js) | `loadRedirects`, `resolveRedirect`, `normalizeRedirectPath` (redirect targets from the locale's redirects sheet, loaded once) | `list.js`: { loadRedirects, resolveRedirect } |
 | [`utils/site.js`](../../utils/site.js) | `LOCALES`, `DEFAULT_LOCALE`, `getLocale`, `indexRoot`, `REVIEW_ROOTS` and `REVIEW_SHEETS` (the three review roots, KB-D-068: /language-master/en for testing, /language-masters/en the language master, /design-block-master | `list.js`: { getLocale, pageLink, toPublishedPath } |
 | [`utils/tags.js`](../../utils/tags.js) | `readTagValues`, `parseTag`, `readTags` (tag IDs; ID-derived labels as the taxonomy fallback) | `list.js`: { readTagValues } |
@@ -1265,6 +1266,7 @@ decorate(block)
 | Dependency | Purpose | Location | Impact if unavailable |
 |---|---|---|---|
 | Query index | Pages and card metadata | `/query-index.json` (`helix-query.yaml`) | Child / tagged lists empty (empty behaviour); Fixed list pages titled from their path |
+| Child pages API (optional, KB-D-123) | The child pages of a Child pages List with a **Child pages API URL** | `GET {Child pages API URL}?parent={published parent path}&depth={child depth}`, JSON `{ "data": [rows] }` (or `[rows]`) with the query index's columns (`path`, `title`, `description`, `image`, `cardTitle`, `cardDescription`, `cardImage`, `eyebrow`, `tags`, `modifiedDate`, `publishDate`, `hideInNav`, ...); another origin must allow CORS (`Access-Control-Allow-Origin`) | None: no query index fallback; when the API answers with an error status, can't be reached or answers without rows, the List shows its empty behaviour (`?debug=list` logs it), as for an empty `data` |
 | Redirects sheet | Card links to moved pages | `/{locale}/redirects.json` | Links go to the old paths |
 | Authors sheet | Feature card author lockup | `/{locale}/data/authors.json` | No author lockup |
 | Taxonomy | Tag and content type labels | `/{locale}/taxonomy.json` | Labels derived from tag IDs |
@@ -1275,6 +1277,8 @@ decorate(block)
 Deprecation / migration: "Pages (authored before List Items)" is kept for lists made before; new fixed lists use List Items.
 
 ## For Architects
+
+**Child pages API (KB-D-123, Proposed).** A Child pages List with a **Child pages API URL** (`childPagesApi`) loads its pages only from that API, with no query index fallback (`loadPages` in `list.js`, `getPagesFromApi` / `apiRequestUrl` in `utils/query-index.js`): the request carries the parent page (`parentPathOf`) and the child depth, the answer is query index rows, and the List chooses, sorts, limits and renders them as index pages (`buildCards`), so an API may answer with the children only or with more. The API (e.g. an edge function in front of the query index) is outside this repository; values that aren't an https URL or a site path are ignored (`api-invalid` in the editor). The page still renders the cards in the browser.
 
 The List is a client-side rendered listing: the page delivers only the block's settings and items; cards are assembled in the browser from the CDN-cached query index and sheets (no repository queries, no server API). Content model: a key-value block with List Item children; presentation shared with Cards. Data layer: Adobe Client Data Layer state and central click capture; Web SDK and Target aren't configured; no consent or identity handling. Caching: the index, redirects and authors are cached in memory per page load. Performance: data starts loading at the lazy phase, skeleton after 150ms. Security: text only (`textContent`), unsafe link schemes skipped. Scalability: the whole locale index is loaded (500 rows per request) and filtered in the browser, so cost grows with the number of indexed pages.
 

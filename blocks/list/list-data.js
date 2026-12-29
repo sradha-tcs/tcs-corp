@@ -135,6 +135,12 @@ export function ctaToggleApplies(config) {
 }
 
 /**
+ * A Child pages API URL an author may set: an https URL, or a path of this site (/api/...);
+ * other values (http, javascript:, protocol-relative //host) are rejected
+ */
+const API_URL = /^(https:\/\/[^\s/]+\S*|\/[^/\s]\S*)$/i;
+
+/**
  * Normalizes the authored properties (lower-case keys, text values) into the configuration:
  * the List's sources and order, and the shared presentation (utils/card-list-config.js);
  * missing or invalid values get their defaults, so a configuration never breaks rendering.
@@ -145,12 +151,17 @@ export function normalizeConfig(raw = {}) {
   const get = (key) => raw[key];
   const directOnly = flag(get('directchildrenonly'), true);
   const maxItems = integer(get('maxitems'), 0, { min: 0 });
+  const api = text(get('childpagesapi'));
   const config = {
     source: pick(get('source'), SOURCES, 'fixed'),
     // parent
     parentPath: normalizePath(get('parentpath')),
     parentUseCurrentPage: flag(get('parentusecurrentpage'), true),
     childDepth: directOnly ? 1 : integer(get('childdepth'), 2, { min: 1, max: 10 }),
+    // Child pages API URL (KB-D-123): the child pages from an API (e.g. an edge function)
+    // instead of the query index; empty or not an https URL / site path: the query index
+    childPagesApi: API_URL.test(api) ? api : '',
+    childPagesApiRejected: !!api && !API_URL.test(api),
     // tags
     rootPath: normalizePath(get('rootpath')),
     tagsUseCurrentPage: flag(get('tagsusecurrentpage'), true),
@@ -203,6 +214,7 @@ export function validateConfig(config, { fixedCount = 0 } = {}) {
   if (config.source === 'parent' && !config.parentPath && !config.parentUseCurrentPage) {
     warnings.push('parent-missing');
   }
+  if (config.source === 'parent' && config.childPagesApiRejected) warnings.push('api-invalid');
   if (config.source === 'tags' && !config.rootPath && !config.tagsUseCurrentPage) {
     warnings.push('root-missing');
   }
@@ -221,6 +233,17 @@ const isBelow = (path, root) => (root === '/' ? path !== '/' : path.startsWith(`
 /** pages that may be listed (not hidden from navigation, with a path) */
 export const isListable = (page) => !!page?.path
   && !PAGE_MAPPING.hidden.some((column) => isYes(columnOf(page, column)));
+
+/**
+ * The parent page of a Child pages List: its Parent page, else the current page when Use the
+ * current page when empty is on, else none.
+ * @param {Object} config from normalizeConfig()
+ * @param {string} currentPath the current page's published path
+ * @returns {string} a published path, or ''
+ */
+export function parentPathOf(config, currentPath = '') {
+  return config.parentPath || (config.parentUseCurrentPage ? normalizePath(currentPath) : '');
+}
 
 /**
  * Parent / child pages: the pages below the parent, at most childDepth levels down.
@@ -523,8 +546,7 @@ export function buildCards(config, data) {
   } = data;
   let cards = [];
   if (config.source === 'parent') {
-    const parent = config.parentPath || (config.parentUseCurrentPage ? normalizePath(currentPath) : '');
-    cards = resolveParentPages(pages, parent, config.childDepth)
+    cards = resolveParentPages(pages, parentPathOf(config, currentPath), config.childDepth)
       .map((page) => normalizePageToCard(page, config, { sourceType: 'parent', resolveUrl }));
   } else if (config.source === 'tags') {
     const root = config.rootPath || (config.tagsUseCurrentPage ? normalizePath(currentPath) : '');
