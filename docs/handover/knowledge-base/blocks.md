@@ -76,7 +76,7 @@ One line per block folder; the field tables, variations and guidance are in each
 | [Hero](../../../blocks/hero/README.md) (`hero`) | Container | Active | Full-width banner with image or Lottie, title, description and CTAs |
 | [Interactive Dashboard](../../../blocks/interactive-dashboard/README.md) (`interactive-dashboard`) | Independent | Experimental | Placeholder reserved for a future dashboard; renders nothing; in no filter |
 | [List](../../../blocks/list/README.md) (`list`) | Container | Active | Child pages, a fixed list or tagged pages from the query index, as cards or links |
-| [Tagged List](../../../blocks/tagged-list/README.md) (`tagged-list`) | Independent | Active (Proposed, KB-D-123) | The List's Tagged pages source as a block of its own: pages with the chosen tags below a search root, as the List's cards or links |
+| [Tagged List](../../../blocks/tagged-list/README.md) (`tagged-list`) | Independent | Active (Approved, KB-D-123) | The List's Tagged pages source as a block of its own: pages with the chosen tags below a search root, as the List's cards or links |
 | [Media Contacts](../../../blocks/media-contacts/README.md) (`media-contacts`) | Independent | Active | The Media Contacts sheet's contacts, grouped by designation and region; replaces the press-release template's Media contacts (KB-D-054) |
 | [Configurable Media Contacts](../../../blocks/conf-med-cont/README.md) (`conf-med-cont`) | Independent | Active | The regions of a `data/conf-med-cont/media-contacts-config` row with their contacts, as each region's action shows them (KB-D-073) |
 | [Modal](../../../blocks/modal/README.md) (`modal`) | Independent | Active | Opens a page's content in a dialog (button or auto-linked `/modals/` links) |

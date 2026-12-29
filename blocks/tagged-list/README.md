@@ -7,7 +7,7 @@ The Tagged List is the [List](../list/README.md) block's **Tagged pages** source
 | Technical name | `tagged-list` (model `tagged-list`, template name "Tagged List") |
 | Display name | Tagged List |
 | Block type | Key-value block (one row per property), no children |
-| Status | Active (Proposed, KB-D-123) |
+| Status | Active (Approved, KB-D-123) |
 | Parent / children | Parent: Section (filter `section`). Children: none |
 | Owner / version / date | Not recorded / Not recorded / 29 December 2026 |
 
@@ -337,7 +337,7 @@ blocks/tagged-list/
 ## For Architects
 
 - **Role:** a presentational listing of indexed pages, client-side, no repository queries.
-- **Reuse:** no copy of the List's logic: it imports `blocks/list/list-data.js` and the shared card list modules; a change there changes List and Tagged List together. The overlap with the List's Tagged pages source is recorded in [decision-log.md](../../docs/handover/knowledge-base/decision-log.md) (KB-D-123, Proposed).
+- **Reuse:** no copy of the List's logic: it imports `blocks/list/list-data.js` and the shared card list modules; a change there changes List and Tagged List together. The overlap with the List's Tagged pages source is recorded in [decision-log.md](../../docs/handover/knowledge-base/decision-log.md) (KB-D-123, Approved).
 - **Dependencies:** `blocks/list/list-data.js`, `decorators/card-list-decorator.js`, `decorators/skeleton-decorator.js`, `utils/card-list-config.js`, `utils/query-index.js`, `utils/redirects.js`, `utils/taxonomy.js`, `utils/data.js`, `utils/site.js`, `utils/tags.js`, `utils/placeholders.js`, `utils/properties.js`, `utils/environment.js`.
 - **Caching:** the query index, taxonomy and redirects load once per page and are shared with the other listing blocks; an edge function answer is requested once per page and tag set, and cached by the CDN for 5 minutes.
 - **Integration:** the edge function (KB-D-124, Approved) is optional; the block works the same without it.
@@ -408,4 +408,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Version | Change | Source | Date |
 | ------- | ------ | ------ | ---- |
 | — | Optional Tagged List edge function (`/api/tagged-list`, AEM Edge Functions): the tagged rows instead of the whole index where it is switched on (metadata `tagged-list-api` = `on`; locally `?tagged-list-api=local`), the query index as the fallback | Requested by the user, branch list-tags; KB-D-124 (Approved) | 29 December 2026 |
-| — | The Tagged List block: the List's Tagged pages source as a block of its own (Content: header, Search root, Tags, Match, depth, order, maximum; Display: the List's; Additional), reusing the List's data code and the shared card list code and styles; the List unchanged | Requested by the user, branch list-tags; KB-D-123 (Proposed) | 29 December 2026 |
+| — | The Tagged List block: the List's Tagged pages source as a block of its own (Content: header, Search root, Tags, Match, depth, order, maximum; Display: the List's; Additional), reusing the List's data code and the shared card list code and styles; the List unchanged | Requested by the user, branch list-tags; KB-D-123 (Approved) | 29 December 2026 |
