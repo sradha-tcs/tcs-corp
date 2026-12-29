@@ -87,11 +87,16 @@ function element(tagName, className, text) {
   return el;
 }
 
-/** the condition's icon (icons/weather-*.svg as a mask, so it takes the text colour) */
-function icon(condition) {
+/**
+ * An icon (icons/weather-*.svg as a mask, so it takes the text colour; `data-icon` names it, e.g.
+ * the sun of the current weather is drawn in the warning yellow)
+ * @param {string} name e.g. weather-sun
+ */
+function icon(name) {
   const span = element('span', 'edge-function-weather-api-icon');
   span.setAttribute('aria-hidden', 'true');
-  span.style.setProperty('--weather-icon-url', `url('${window.hlx.codeBasePath}/icons/${condition.icon}.svg')`);
+  span.dataset.icon = name;
+  span.style.setProperty('--weather-icon-url', `url('${window.hlx.codeBasePath}/icons/${name}.svg')`);
   return span;
 }
 
@@ -107,7 +112,7 @@ function buildCurrent(forecast, unit, t) {
   const now = element('div', 'edge-function-weather-api-now');
   const main = element('p', 'edge-function-weather-api-main');
   main.append(
-    icon(condition),
+    icon(condition.icon),
     element('span', 'edge-function-weather-api-temperature', degrees(current.temperature, unit)),
     element('span', 'edge-function-weather-api-condition', t(condition.key, condition.text)),
   );
@@ -115,12 +120,14 @@ function buildCurrent(forecast, unit, t) {
 
   const details = element('dl', 'edge-function-weather-api-details');
   [
-    [t('weatherFeelsLike', 'Feels like'), degrees(current.feelsLike, unit)],
-    [t('weatherHumidity', 'Humidity'), current.humidity === null ? '' : `${Math.round(current.humidity)}%`],
-    [t('weatherWind', 'Wind'), current.wind === null ? '' : `${Math.round(current.wind)} ${unit.windSymbol}`],
-  ].filter(([, value]) => value).forEach(([label, value]) => {
+    ['weather-thermometer', t('weatherFeelsLike', 'Feels like'), degrees(current.feelsLike, unit)],
+    ['weather-humidity', t('weatherHumidity', 'Humidity'), current.humidity === null ? '' : `${Math.round(current.humidity)}%`],
+    ['weather-wind', t('weatherWind', 'Wind'), current.wind === null ? '' : `${Math.round(current.wind)} ${unit.windSymbol}`],
+  ].filter(([, , value]) => value).forEach(([name, label, value]) => {
     const item = element('div', 'edge-function-weather-api-detail');
-    item.append(element('dt', '', label), element('dd', '', value));
+    const term = element('dt');
+    term.append(icon(name), label);
+    item.append(term, element('dd', '', value));
     details.append(item);
   });
   if (details.children.length) now.append(details);
@@ -153,7 +160,7 @@ function buildForecast(forecast, unit, t) {
     ].join(', ');
     // read as one sentence; the visible parts are hidden from assistive technology
     const hidden = element('span', 'edge-function-weather-api-sr', label);
-    const symbol = icon(condition);
+    const symbol = icon(condition.icon);
     [name, range].forEach((part) => part.setAttribute('aria-hidden', 'true'));
     item.append(hidden, name, symbol, range);
     list.append(item);

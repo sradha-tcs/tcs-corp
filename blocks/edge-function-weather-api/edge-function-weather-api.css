@@ -1,27 +1,53 @@
 /*
- * Edge Function Weather API (proof of concept): a card with the place, the current weather and
- * the forecast days. Semantic tokens only, so it follows the dark Section backgrounds.
+ * Edge Function Weather API (proof of concept): a dark navy card across the page with the
+ * place, the current weather (the sun in the warning yellow, details with their icons) and the
+ * forecast days as glass cards. Only the global tokens of styles/styles.css: the navy
+ * (--brand-600) with a glow of the deep blue (--palette-blue-deep, --brand-400), white alpha
+ * steps for the glass, the display and heading sizes. The block sets the dark theme tokens for
+ * its content, as the dark Section backgrounds do.
  */
 .edge-function-weather-api {
+  --color-text-default: var(--color-text-on-neutral);
+  --color-text-secondary: var(--color-text-inverse-secondary);
+  --color-focus: var(--brand-300);
+  --link-color: var(--brand-300);
+  --link-hover-color: var(--color-text-on-neutral);
+
   display: flex;
   flex-direction: column;
-  gap: var(--space-400);
+  gap: var(--space-600);
   box-sizing: border-box;
-  max-width: 40rem;
-  padding: var(--space-600);
-  border: var(--border-width-100) solid var(--color-border-default);
-  border-radius: var(--radius-l);
-  color: var(--color-text-default);
+  width: 100%;
+  padding: var(--space-800) var(--space-600);
+  border: var(--border-width-100) solid var(--white-200);
+  border-radius: calc(2 * var(--radius-l));
+  background-color: var(--brand-600);
+  background-image:
+    radial-gradient(ellipse 60% 70% at 72% 55%, color-mix(in srgb, var(--brand-400) 30%, transparent), transparent 70%),
+    radial-gradient(ellipse 80% 90% at 85% 80%, var(--palette-blue-deep), transparent 75%);
+  color: var(--color-text-on-neutral);
 }
 
 .edge-function-weather-api .edge-function-weather-api-header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--space-200);
 }
 
 .edge-function-weather-api .edge-function-weather-api-title {
   margin: 0;
+  color: var(--color-text-on-neutral);
+  font-size: var(--display-2-size);
+  font-weight: var(--display-2-weight);
+  line-height: var(--display-2-line-height);
+  letter-spacing: var(--display-2-spacing);
+}
+
+.edge-function-weather-api .edge-function-weather-api-description,
+.edge-function-weather-api .edge-function-weather-api-place {
+  margin: 0;
+  color: var(--color-text-inverse-secondary);
+  font-size: var(--heading-font-size-s);
 }
 
 .edge-function-weather-api .edge-function-weather-api-description > :first-child {
@@ -32,12 +58,6 @@
   margin-bottom: 0;
 }
 
-.edge-function-weather-api .edge-function-weather-api-place {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--body-font-size-m);
-}
-
 .edge-function-weather-api .edge-function-weather-api-place:empty {
   display: none;
 }
@@ -45,105 +65,141 @@
 .edge-function-weather-api .edge-function-weather-api-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-600);
+  gap: var(--space-800);
 }
 
 .edge-function-weather-api .edge-function-weather-api-body:empty {
   display: none;
 }
 
+/* the current weather: icon and temperature, the condition under them; the details */
 .edge-function-weather-api .edge-function-weather-api-now {
   display: flex;
   flex-direction: column;
-  gap: var(--space-400);
+  gap: var(--space-800);
 }
 
 .edge-function-weather-api .edge-function-weather-api-main {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: var(--space-200) var(--space-400);
+  gap: var(--space-200) var(--space-600);
   margin: 0;
 }
 
 .edge-function-weather-api .edge-function-weather-api-icon {
   display: inline-block;
   flex: none;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--space-600);
+  height: var(--space-600);
   background-color: currentcolor;
   mask: var(--weather-icon-url) center / contain no-repeat;
 }
 
 .edge-function-weather-api .edge-function-weather-api-main .edge-function-weather-api-icon {
-  width: 3rem;
-  height: 3rem;
+  width: var(--space-1600);
+  height: var(--space-1600);
+}
+
+/* the sun of the current weather: warning yellow with a glow */
+.edge-function-weather-api .edge-function-weather-api-main .edge-function-weather-api-icon[data-icon='weather-sun'] {
+  color: var(--warning-500);
+  filter: drop-shadow(0 0 var(--space-400) color-mix(in srgb, var(--warning-500) 45%, transparent));
 }
 
 .edge-function-weather-api .edge-function-weather-api-temperature {
-  font-size: var(--heading-font-size-xxl);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--display-1-size);
+  font-weight: var(--font-weight-bold);
   line-height: 1;
-  letter-spacing: calc(-0.02 * var(--heading-font-size-xxl));
+  letter-spacing: var(--display-1-spacing);
 }
 
 .edge-function-weather-api .edge-function-weather-api-condition {
-  font-size: var(--body-font-size-l);
+  grid-column: 1 / -1;
+  color: var(--white-900);
+  font-size: var(--heading-font-size-l);
+  letter-spacing: calc(-0.01 * var(--heading-font-size-l));
 }
 
 .edge-function-weather-api .edge-function-weather-api-details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-200) var(--space-600);
+  display: grid;
+  grid-template-columns: max-content;
+  gap: var(--space-400) var(--space-1000);
   margin: 0;
 }
 
 .edge-function-weather-api .edge-function-weather-api-detail {
   display: flex;
-  gap: var(--space-200);
-  font-size: var(--body-font-size-m);
+  align-items: center;
+  gap: var(--space-300);
+  font-size: var(--heading-font-size-m);
 }
 
 .edge-function-weather-api .edge-function-weather-api-detail dt {
-  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-300);
+  color: var(--color-text-inverse-secondary);
+}
+
+.edge-function-weather-api .edge-function-weather-api-detail .edge-function-weather-api-icon {
+  width: var(--space-800);
+  height: var(--space-800);
+  color: var(--brand-300);
 }
 
 .edge-function-weather-api .edge-function-weather-api-detail dd {
   margin: 0;
-  font-weight: var(--font-weight-medium);
+  color: var(--color-text-on-neutral);
+  font-weight: var(--font-weight-semibold);
 }
 
+/* the forecast days: glass cards, a row each on mobile, of equal width from 600px */
 .edge-function-weather-api .edge-function-weather-api-forecast {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
-  gap: var(--space-200);
+  grid-template-columns: 1fr;
+  gap: var(--space-300);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .edge-function-weather-api .edge-function-weather-api-day {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: var(--space-100);
-  padding: var(--space-300) var(--space-200);
-  border-radius: var(--radius-m);
-  background-color: color-mix(in srgb, currentcolor 5%, transparent);
-  font-size: var(--body-font-size-m);
+  gap: var(--space-400);
+  padding: var(--space-400) var(--space-600);
+  border: var(--border-width-100) solid var(--white-200);
+  border-radius: var(--radius-l);
+  background-color: var(--white-100);
+  font-size: var(--heading-font-size-m);
+}
+
+.edge-function-weather-api .edge-function-weather-api-weekday {
+  color: var(--color-text-on-neutral);
+  font-weight: var(--font-weight-medium);
+}
+
+.edge-function-weather-api .edge-function-weather-api-day .edge-function-weather-api-icon {
+  width: var(--space-1000);
+  height: var(--space-1000);
+  color: var(--white-800);
 }
 
 .edge-function-weather-api .edge-function-weather-api-range {
   display: flex;
-  gap: var(--space-200);
+  justify-content: flex-end;
+  gap: var(--space-300);
 }
 
 .edge-function-weather-api .edge-function-weather-api-max {
-  font-weight: var(--font-weight-medium);
+  color: var(--color-text-on-neutral);
+  font-weight: var(--font-weight-semibold);
 }
 
 .edge-function-weather-api .edge-function-weather-api-min {
-  color: var(--color-text-secondary);
+  color: var(--color-text-inverse-secondary);
 }
 
 .edge-function-weather-api .edge-function-weather-api-sr {
@@ -157,13 +213,14 @@
 
 .edge-function-weather-api .edge-function-weather-api-summary {
   margin: 0;
-  font-size: var(--body-font-size-m);
+  color: var(--white-900);
+  font-size: var(--body-font-size-l);
 }
 
 .edge-function-weather-api .edge-function-weather-api-status {
   margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--body-font-size-m);
+  color: var(--color-text-inverse-secondary);
+  font-size: var(--body-font-size-l);
 }
 
 .edge-function-weather-api .edge-function-weather-api-status:empty {
@@ -178,14 +235,59 @@
   display: none;
 }
 
+/* Use my location: a glass secondary button, as the forecast cards */
+.edge-function-weather-api .edge-function-weather-api-actions button.button.secondary {
+  border-color: var(--white-300);
+  background-color: var(--white-100);
+  color: var(--color-text-on-neutral);
+}
+
+.edge-function-weather-api .edge-function-weather-api-actions button.button.secondary:is(:hover, :focus-visible) {
+  border-color: var(--white-400);
+  background-color: var(--white-200);
+  color: var(--color-text-on-neutral);
+}
+
+@media (width >= 600px) {
+  .edge-function-weather-api {
+    padding: var(--space-1000) var(--space-800);
+  }
+
+  .edge-function-weather-api .edge-function-weather-api-details {
+    grid-template-columns: repeat(2, max-content);
+  }
+
+  .edge-function-weather-api .edge-function-weather-api-forecast {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: var(--space-400);
+  }
+
+  .edge-function-weather-api .edge-function-weather-api-day {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-600) var(--space-400);
+  }
+}
+
 @media (width >= 900px) {
   .edge-function-weather-api {
-    padding: var(--space-800);
+    gap: var(--space-800);
+    padding: var(--space-1200);
+  }
+
+  .edge-function-weather-api .edge-function-weather-api-body {
+    gap: var(--space-1000);
   }
 
   .edge-function-weather-api .edge-function-weather-api-now {
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    gap: var(--space-1200);
+  }
+}
+
+@media (width >= 1200px) {
+  .edge-function-weather-api .edge-function-weather-api-now {
+    gap: var(--space-2400);
   }
 }

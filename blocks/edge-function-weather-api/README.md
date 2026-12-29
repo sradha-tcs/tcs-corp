@@ -195,7 +195,8 @@ On: the Use my location button. Off: always the City.
 - Use a city name the edge function can find (the reference edge function uses Open-Meteo geocoding: English names, its first match).
 - Write a Description: the live weather loads only in the browser from the edge function, so the Description (with the Title) is the block's only text in the page's HTML that search engines and AI crawlers read; it also stays when the weather can't load. Name the place and what is shown, e.g. "Current weather and the 3-day forecast for Hyderabad".
 - Type the City as it is written (Hyderabad); an all lower-case City is shown with capitals (hyderabad -> Hyderabad) until the edge function names the place.
-- No images or icons to upload: the weather icons are SVG files in `icons/` (`weather-*.svg`), drawn in the text colour.
+- No images or icons to upload: the weather icons are SVG files in `icons/` (`weather-*.svg`, also `weather-humidity.svg` and `weather-wind.svg` for the details), drawn in the text colour (the sun of the current weather in the warning yellow, the detail icons in light blue).
+- The card has its own dark theme (white text on navy) wherever it is placed; on a dark Section it stays the same.
 
 ## Accessibility
 
@@ -215,9 +216,9 @@ None. The visitor's location is used only to request the weather, in the browser
 
 ## Responsive Behavior
 
-- Below 900px the current weather and its details stack; from 900px they share a row.
-- The forecast is a grid of day cards at least 88px wide that wraps.
-- The card is at most 640px wide.
+- The card spans the full width of its section (a dark navy card with a blue glow, rounded corners); padding 1.5rem / 2rem on mobile, 2.5rem / 2rem from 600px, 3rem from 900px.
+- Below 600px the details are one per line and the forecast days are full-width rows (day, icon, high and low); from 600px the details are two per row and the days are glass cards of equal width (at least 128px) that wrap.
+- Below 900px the current weather and its details stack; from 900px they share a row (2rem apart, 6rem from 1200px).
 
 ## For Developers
 
@@ -412,3 +413,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | 29 December 2026 | The weather in the page's HTML for crawlers: the edge function can serve the site's pages and write a `summary` row with the City's weather into each block (`docs/exports/edge-function-weather/src/page.js`, `page-html.js`, `weather-text.js`, `SITE_ORIGIN`); the block shows the summary when the live weather can't load; branch feature/poc-weather |
 | 29 December 2026 | The weather in the page's HTML tested with the local edge function server (`aio aem edge-functions serve`): summary row in the source, live card in the browser; branch feature/poc-weather |
 | 29 December 2026 | Edge function: on pages with the block also `<html lang>`, the Description as a paragraph and schema.org WebPage JSON-LD (the place, the weather summary as abstract); branch feature/poc-weather |
+| 29 December 2026 | Restyled to the user's mockup with the global tokens only (styles/styles.css): a full-width dark navy card with a blue glow, display-size title and temperature, the sun in the warning yellow, details with thermometer / humidity / wind icons (`icons/weather-humidity.svg`, `icons/weather-wind.svg`), glass forecast cards (rows on mobile), a glass Use my location button; branch feature/poc-weather |
