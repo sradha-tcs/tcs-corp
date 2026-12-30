@@ -4,6 +4,7 @@ import {
 } from '../../decorators/card-list-decorator.js';
 import { renderWhenLoaded } from '../../decorators/skeleton-decorator.js';
 import { contentTypeLabel, withStyleClasses } from '../../utils/card-list-config.js';
+import { restoreServerRows } from '../../utils/cells.js';
 import { getAuthors } from '../../utils/data.js';
 import { isAuthor, isEditing } from '../../utils/environment.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
@@ -81,6 +82,8 @@ export function readTaggedListConfig(block) {
 export default async function decorate(block) {
   if (block.dataset.taggedListDecorated) return;
   block.dataset.taggedListDecorated = 'true';
+  // rendered at the edge for crawlers (KB-D-125): the block's own rows back in place of the cards
+  restoreServerRows(block);
 
   const read = readTaggedListConfig(block);
   const config = normalizeConfig(read.raw);
