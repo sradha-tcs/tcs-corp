@@ -1621,6 +1621,7 @@
         "table",
         "table-list",
         "list",
+        "child-pages-list",
         "separator",
         "embed",
         "video",

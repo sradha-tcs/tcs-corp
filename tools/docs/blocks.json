@@ -64,6 +64,19 @@
         "list"
       ]
     },
+    "child-pages-list": {
+      "name": "Child Pages List",
+      "type": "Independent",
+      "category": "listing",
+      "status": "Active",
+      "purpose": "The child pages of a page as cards, kept as delivered when an Edge Function rendered them (data-edge-rendered), else rendered in the browser from the query index",
+      "variations": "The List's Child pages options: card styles, layout per breakpoint (grid, horizontal scroll, carousel), sorting, maximum items, empty state",
+      "handover": "Not recorded",
+      "related": [
+        "list",
+        "cards"
+      ]
+    },
     "column-break": {
       "name": "Column Break",
       "type": "Child item",

@@ -348,6 +348,25 @@ export function decorateSectionsWithOptions(container) {
 }
 
 /**
+ * Blocks an Edge Function rendered (data-edge-rendered="<block name>", e.g. the Child Pages List):
+ * their markup is final, so decorateBlock (aem.js) must not wrap the text of their "cells" (it
+ * would wrap, e.g., the carousel buttons in a paragraph). They get decorateBlock's attributes and
+ * classes here, so loadBlock still loads their code, which only starts their interactions.
+ * @param {Element} main
+ */
+function markEdgeRenderedBlocks(main) {
+  main.querySelectorAll('div.section > div > div[data-edge-rendered]').forEach((block) => {
+    const name = block.classList[0];
+    if (!name || block.dataset.edgeRendered !== name || block.dataset.blockStatus) return;
+    block.classList.add('block');
+    block.dataset.blockName = name;
+    block.dataset.blockStatus = 'initialized';
+    block.parentElement.classList.add(`${name}-wrapper`);
+    block.closest('.section')?.classList.add(`${name}-container`);
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -359,6 +378,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSectionsWithOptions(main);
+  markEdgeRenderedBlocks(main);
   decorateBlocks(main);
   applyBlockOptions(main);
   decorateButtons(main);
@@ -550,11 +570,13 @@ export function preloadBlockModules(source, { styles = true } = {}) {
  * @param {Element} main
  */
 function prefetchData(main) {
-  const listsPages = !!main?.querySelector('.list, .filter-list, .conversation-canvas');
+  // a Child Pages List an Edge Function rendered needs no data
+  const childPages = '.child-pages-list:not([data-edge-rendered])';
+  const listsPages = !!main?.querySelector(`.list, .filter-list, .conversation-canvas, ${childPages}`);
   if (!listsPages) return;
   import('../utils/query-index.js').then(({ getPages }) => getPages());
   import('../utils/taxonomy.js').then(({ loadTaxonomy }) => loadTaxonomy());
-  if (main.querySelector('.list')) {
+  if (main.querySelector(`.list, ${childPages}`)) {
     import('../utils/redirects.js').then(({ loadRedirects }) => loadRedirects());
   }
 }

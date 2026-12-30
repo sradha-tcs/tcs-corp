@@ -16,6 +16,8 @@ import { decorateButton, setButtonAlignment } from './button-decorator.js';
 // eslint-disable-next-line import/prefer-default-export
 export function decorateButtons(container) {
   container.querySelectorAll('p a[href]').forEach((a) => {
+    // markup an Edge Function rendered (data-edge-rendered) is final: its buttons are decorated
+    if (a.closest('[data-edge-rendered]')) return;
     const p = a.closest('p');
     const text = a.textContent.trim();
     const options = readButtonOptions(a);
