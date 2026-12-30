@@ -1242,7 +1242,7 @@ decorate(block)
 
 **Error handling.** Invalid items are skipped, one item never breaks the others; a missing or failing index lists no pages and the empty behaviour applies; analytics pushes are wrapped. `?debug=list` logs the configuration, warnings and cards (`console.debug`).
 
-**Edge rendering for crawlers (KB-D-126, Proposed).** An edge function serving the site's pages (the Tagged List's, KB-D-125) may render each List's heading, description and cards (card titles as links, descriptions) into the page HTML from the page's own site index with the List's rules (Child pages, Fixed list with Pages and List Items, Tagged pages; Order by, Sort order, Maximum items up to 50; When empty Hide, Message, Fallback), and keep the block's rows in `data-block-rows` (an attribute, JSON, each row an array of its cells' HTML). `decorate` calls `restoreServerRows` (`utils/cells.js`) first, so the block reads its own rows and decorates as before; without the attribute nothing changes. Legacy Lists without settings rows are left as delivered.
+**Edge rendering for crawlers (KB-D-126, Approved).** An edge function serving the site's pages (the Tagged List's, KB-D-125) may render each List's heading, description and cards (card titles as links, descriptions) into the page HTML from the page's own site index with the List's rules (Child pages, Fixed list with Pages and List Items, Tagged pages; Order by, Sort order, Maximum items up to 50; When empty Hide, Message, Fallback), and keep the block's rows in `data-block-rows` (an attribute, JSON, each row an array of its cells' HTML). `decorate` calls `restoreServerRows` (`utils/cells.js`) first, so the block reads its own rows and decorates as before; without the attribute nothing changes. Legacy Lists without settings rows are left as delivered.
 
 **Exports.** `list.js`: `default decorate`, `readBlockConfig`. `list-data.js`: the functions above and the re-exported config constants.
 
@@ -1367,7 +1367,7 @@ Evidence to collect: the page URL, the block's settings (screenshots of the dial
 | Statistic "bn" smaller units in one title (Figma) aren't styled | One size for the number | None | Not recorded |
 | Figma two-tone title (variation 6) isn't an option | One colour title | None | Not recorded |
 | Only the current locale's pages | No cross-locale lists | Fixed list with URLs | Not recorded |
-| Cards built in the browser | Crawlers that don't run JavaScript see the settings, not the cards | Serve the pages through the edge rendering (KB-D-126); it doesn't apply redirects or taxonomy labels | KB-D-126 (Proposed) |
+| Cards built in the browser | Crawlers that don't run JavaScript see the settings, not the cards | Serve the pages through the edge rendering (KB-D-126); it doesn't apply redirects or taxonomy labels | KB-D-126 (Approved) |
 
 ## Related Documentation
 
@@ -1436,4 +1436,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | Style option Elevated cards, grey (`elevated-grey`, Figma "Industry Recognition"): Elevated cards on a #F5F5F5 card with the image on white, for logos and awards; the title in the global H4 type, the description in the body type (KB-D-110, Proposed) | feature/tarun | 9 December 2026 |
 | — | Panel cards: with Card hover effect Reveal on hover (solid Card colour or Image background), Explore is the card's only link (the title is text, the card isn't clickable, the hand cursor only over Explore; focusable, revealed on focus); on panels without a background image Explore takes the global Body small type (14px, 1.4 / 1.6, regular, 0.14px), white on the dark Card colours (KB-D-113, Proposed) | feature/tarun | 10 December 2026 |
 | — | Feature card (First card as feature): the title takes the global H2 type (28 / 36 / 40px, line height 1.2, -0.025em, regular; was the H1 size, 32 / 40 / 48px); its tag stays one level below the block title (KB-D-114, Proposed) | feature/tarun | 10 December 2026 |
-| — | Edge rendering for crawlers: the block restores its rows from `data-block-rows` (`restoreServerRows`, `utils/cells.js`) when an edge function rendered its cards into the HTML | Request of 30 December 2026, KB-D-126 (Proposed), branch list-tags | 30 December 2026 |
+| — | Edge rendering for crawlers: the block restores its rows from `data-block-rows` (`restoreServerRows`, `utils/cells.js`) when an edge function rendered its cards into the HTML | Request of 30 December 2026, KB-D-126 (Approved), branch list-tags | 30 December 2026 |
