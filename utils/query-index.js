@@ -225,6 +225,12 @@ export async function getPages() {
 export const TAGGED_PAGES_API = '/api/tagged-list';
 const LOCAL_EDGE_PORT = '7676';
 const EDGE_TIMEOUT = 3000;
+// a function served on the same computer has no fetch cache: it reads the whole index each time
+const LOCAL_EDGE_TIMEOUT = 15000;
+
+/** how long to wait for the edge function before reading the index (pure) */
+export const taggedPagesTimeout = (endpoint) => (/^http:\/\/127\.0\.0\.1:\d+\//.test(endpoint)
+  ? LOCAL_EDGE_TIMEOUT : EDGE_TIMEOUT);
 const NO_EDGE_HOSTS = ['.aem.page', '.aem.live', '.hlx.page', '.hlx.live', '.adobeaemcloud.com'];
 
 /**
@@ -279,8 +285,9 @@ const taggedAnswers = new Map();
 
 /**
  * The pages a Tagged List chooses from: the edge function's tagged rows where it is configured,
- * else (or when it fails, answers late or incompletely) every page of the index (getPages). The
- * caller filters both the same way (blocks/list/list-data.js buildCards).
+ * else (or when it fails, answers late: after 3s, 15s for a function on this computer, or
+ * incompletely) every page of the index (getPages). The caller filters both the same way
+ * (blocks/list/list-data.js buildCards).
  * @param {string[]} tags tag IDs
  * @param {'any'|'all'} [match]
  * @returns {Promise<IndexedPage[]>}
@@ -294,7 +301,8 @@ export async function getTaggedPages(tags, match = 'any') {
   });
   const url = `${endpoint}?${query}`;
   if (!taggedAnswers.has(url)) {
-    taggedAnswers.set(url, fetch(url, { signal: AbortSignal.timeout?.(EDGE_TIMEOUT) })
+    const signal = AbortSignal.timeout?.(taggedPagesTimeout(endpoint));
+    taggedAnswers.set(url, fetch(url, { signal })
       .then((resp) => (resp.ok ? resp.json() : null))
       .then((json) => pagesOfTaggedAnswer(json, root))
       .catch(() => null));

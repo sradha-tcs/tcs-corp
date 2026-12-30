@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  TAGGED_PAGES_API, pagesOfTaggedAnswer, taggedPagesEndpoint,
+  TAGGED_PAGES_API, pagesOfTaggedAnswer, taggedPagesEndpoint, taggedPagesTimeout,
 } from '../../utils/query-index.js';
 
 test('the production domain uses the function only when the page switches it on', () => {
@@ -70,4 +70,10 @@ test('cut, empty or malformed answers fall back to the index', () => {
   assert.equal(pagesOfTaggedAnswer({ error: 'Unknown root' }, '/en'), null);
   assert.equal(pagesOfTaggedAnswer(null, '/en'), null);
   assert.deepEqual(pagesOfTaggedAnswer({ total: 0, data: [] }, '/en'), []);
+});
+
+test('a function on this computer gets longer to answer than the production one', () => {
+  assert.equal(taggedPagesTimeout('http://127.0.0.1:7676/api/tagged-list'), 15000);
+  assert.equal(taggedPagesTimeout('/api/tagged-list'), 3000);
+  assert.equal(taggedPagesTimeout('http://127.0.0.1.evil.example/api/tagged-list'), 3000);
 });
