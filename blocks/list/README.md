@@ -1175,7 +1175,7 @@ blocks/list/
 | [`decorators/card-list-decorator.js`](../../decorators/card-list-decorator.js) | `buildCardListHeader`, `renderCardList`, `renderCard`, `renderRow`, `renderFeature`, `applyCardListLayout`, `buildCardListSkeleton` (the List's skeleton in its own layout), `renderCardListEmpty`, `cardListId`, `cardHeadi | `list.js`: { applyCardListLayout, buildCardListHeader, buildCardListSkeleton, cardListId, renderCardList, renderCardListEmpty, renderEditorItems, trackCardList, } |
 | [`decorators/skeleton-decorator.js`](../../decorators/skeleton-decorator.js) | `renderWhenLoaded` (a block from data that may take time: directly within 150ms, else after a skeleton so its section is shown; removed on success and failure), `skeletonWhile` (a skeleton in a part that fills in by itse | `list.js`: { renderWhenLoaded } |
 | [`utils/card-list-config.js`](../../utils/card-list-config.js) | `normalizePresentation` (the card list settings of List and Cards, with defaults and validation), `PRESENTATION_PROPERTIES`, `kindOf` and `themeOf` (the card's Card style and Card colour: item, list, page metadata, autom | `list.js`: { PRESENTATION_PROPERTIES, contentTypeLabel, withStyleClasses, } |
-| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `p | `list.js`: { matchCells, withoutTabCells } |
+| [`utils/cells.js`](../../utils/cells.js) | `itemRows`, `KEY_VALUE_ITEM`, `FIELD_ROW_ITEM` (the item rows of a block: by model in the editor, by their cells on the page), `withoutTabCells` (drops the empty cell AEM renders for each dialog tab of an item model), `p | `list.js`: { matchCells, restoreServerRows, withoutTabCells } |
 | [`utils/data.js`](../../utils/data.js) | `loadDataSheet`, `getAuthor`, `getAuthors`, `getLocations`, `getPartners`, `getSocialLinks`, `getMediaContacts`, `getConfMedCont` (the three `data/conf-med-cont/` sheets: contacts, regions, media-contacts-config), `inReg | `list.js`: { getAuthors } |
 | [`utils/environment.js`](../../utils/environment.js) | `prefersReducedMotion`, `scrollBehavior`, `isEditing`, `isInEditor`, `isAuthor` (the page is rendered by AEM author, which has no query index) | `list.js`: { isAuthor, isEditing } |
 | [`utils/placeholders.js`](../../utils/placeholders.js) | `getPlaceholders`, `loadPlaceholders`, `fillPlaceholder` (UI text from the locale's placeholders, with English fallbacks) | `list.js`: { getPlaceholders } |
@@ -1241,6 +1241,8 @@ decorate(block)
 **Events and async.** Data loads in parallel and is cached (`getPages` once per page, 500 rows per request; `prefetchData` in `scripts.js` starts the index, taxonomy and redirects at the lazy phase on pages with a List). The block is decorated once (`data-list-decorated`). It listens to no custom events; the scroller listens to scroll, pointer, keyboard and resize.
 
 **Error handling.** Invalid items are skipped, one item never breaks the others; a missing or failing index lists no pages and the empty behaviour applies; analytics pushes are wrapped. `?debug=list` logs the configuration, warnings and cards (`console.debug`).
+
+**Edge rendering for crawlers (KB-D-126, Proposed).** An edge function serving the site's pages (the Tagged List's, KB-D-125) may render each List's heading, description and cards (card titles as links, descriptions) into the page HTML from the page's own site index with the List's rules (Child pages, Fixed list with Pages and List Items, Tagged pages; Order by, Sort order, Maximum items up to 50; When empty Hide, Message, Fallback), and keep the block's rows in `data-block-rows` (an attribute, JSON, each row an array of its cells' HTML). `decorate` calls `restoreServerRows` (`utils/cells.js`) first, so the block reads its own rows and decorates as before; without the attribute nothing changes. Legacy Lists without settings rows are left as delivered.
 
 **Exports.** `list.js`: `default decorate`, `readBlockConfig`. `list-data.js`: the functions above and the re-exported config constants.
 
@@ -1319,6 +1321,7 @@ graph LR
 | LIST-QA-14 | Multiple instances | Two Lists, same Anchor ID or Component ID | Unique ids (suffix), separate data layer entries |
 | LIST-QA-15 | Data layer | Analytics on / off | State and `cmp:click` on / nothing |
 | LIST-QA-16 | Regression | Legacy list, pageItems list, items without Display toggles | Render as before |
+| LIST-QA-17 | Edge rendering (KB-D-126) | A page with Lists of each source, served through the edge function, read without JavaScript | Each List's titles are links to the same pages, in the same order, as the browser's cards; no settings text; in the browser the List renders as without the function |
 
 ## Troubleshooting
 
@@ -1364,6 +1367,7 @@ Evidence to collect: the page URL, the block's settings (screenshots of the dial
 | Statistic "bn" smaller units in one title (Figma) aren't styled | One size for the number | None | Not recorded |
 | Figma two-tone title (variation 6) isn't an option | One colour title | None | Not recorded |
 | Only the current locale's pages | No cross-locale lists | Fixed list with URLs | Not recorded |
+| Cards built in the browser | Crawlers that don't run JavaScript see the settings, not the cards | Serve the pages through the edge rendering (KB-D-126); it doesn't apply redirects or taxonomy labels | KB-D-126 (Proposed) |
 
 ## Related Documentation
 
@@ -1432,3 +1436,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | — | Style option Elevated cards, grey (`elevated-grey`, Figma "Industry Recognition"): Elevated cards on a #F5F5F5 card with the image on white, for logos and awards; the title in the global H4 type, the description in the body type (KB-D-110, Proposed) | feature/tarun | 9 December 2026 |
 | — | Panel cards: with Card hover effect Reveal on hover (solid Card colour or Image background), Explore is the card's only link (the title is text, the card isn't clickable, the hand cursor only over Explore; focusable, revealed on focus); on panels without a background image Explore takes the global Body small type (14px, 1.4 / 1.6, regular, 0.14px), white on the dark Card colours (KB-D-113, Proposed) | feature/tarun | 10 December 2026 |
 | — | Feature card (First card as feature): the title takes the global H2 type (28 / 36 / 40px, line height 1.2, -0.025em, regular; was the H1 size, 32 / 40 / 48px); its tag stays one level below the block title (KB-D-114, Proposed) | feature/tarun | 10 December 2026 |
+| — | Edge rendering for crawlers: the block restores its rows from `data-block-rows` (`restoreServerRows`, `utils/cells.js`) when an edge function rendered its cards into the HTML | Request of 30 December 2026, KB-D-126 (Proposed), branch list-tags | 30 December 2026 |

@@ -79,18 +79,20 @@ export function matchCells(cells, fields, matchers) {
 
 /*
  * Server-rendered blocks (KB-D-125): an edge function may render a block's content into the page
- * HTML for crawlers that don't run JavaScript (the Tagged List's cards) and keep the block's own
- * key-value rows in this attribute ([[name, value HTML], ...], an attribute, so not page text).
- * The block restores them before it reads its rows, so it decorates as it always does.
+ * HTML for crawlers that don't run JavaScript (the Tagged List's and List's cards) and keep the
+ * block's own rows in this attribute ([[cell HTML, ...], ...]: settings rows and item rows, every
+ * cell), an attribute, so not page text. The block restores them before it reads its rows, so it
+ * decorates as it always does.
  */
 export const SERVER_ROWS_ATTRIBUTE = 'data-block-rows';
 const MAX_SERVER_ROWS = 200;
+const MAX_SERVER_CELLS = 60;
 
 /**
  * The rows kept in a server-rendered block's attribute (pure), or null when there are none or
- * they aren't a list of [name, value HTML] pairs.
+ * they aren't a list of rows of cell HTML strings.
  * @param {string|null} value the attribute's value
- * @returns {Array<[string, string]>|null}
+ * @returns {string[][]|null}
  */
 export function parseServerRows(value) {
   if (!value) return null;
@@ -101,7 +103,7 @@ export function parseServerRows(value) {
     return null;
   }
   const valid = Array.isArray(rows) && rows.length > 0 && rows.length <= MAX_SERVER_ROWS
-    && rows.every((row) => Array.isArray(row) && row.length === 2
+    && rows.every((row) => Array.isArray(row) && row.length > 0 && row.length <= MAX_SERVER_CELLS
       && row.every((cell) => typeof cell === 'string'));
   return valid ? rows : null;
 }
@@ -117,14 +119,14 @@ export function restoreServerRows(block) {
   const rows = parseServerRows(block.getAttribute(SERVER_ROWS_ATTRIBUTE));
   block.removeAttribute(SERVER_ROWS_ATTRIBUTE);
   if (!rows) return false;
-  block.replaceChildren(...rows.map(([name, html]) => {
+  block.replaceChildren(...rows.map((cells) => {
     const row = document.createElement('div');
-    const key = document.createElement('div');
-    const value = document.createElement('div');
-    key.textContent = name;
-    // the page's own HTML, moved into the attribute by the edge: the same trust as the page
-    value.innerHTML = html;
-    row.append(key, value);
+    cells.forEach((html) => {
+      const cell = document.createElement('div');
+      // the page's own HTML, moved into the attribute by the edge: the same trust as the page
+      cell.innerHTML = html;
+      row.append(cell);
+    });
     return row;
   }));
   return true;

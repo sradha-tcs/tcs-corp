@@ -6,7 +6,7 @@ import { renderWhenLoaded } from '../../decorators/skeleton-decorator.js';
 import {
   PRESENTATION_PROPERTIES, contentTypeLabel, withStyleClasses,
 } from '../../utils/card-list-config.js';
-import { matchCells, withoutTabCells } from '../../utils/cells.js';
+import { matchCells, restoreServerRows, withoutTabCells } from '../../utils/cells.js';
 import { getAuthors } from '../../utils/data.js';
 import { isAuthor, isEditing } from '../../utils/environment.js';
 import { getPlaceholders } from '../../utils/placeholders.js';
@@ -192,6 +192,8 @@ export function readBlockConfig(block) {
 export default async function decorate(block) {
   if (block.dataset.listDecorated) return;
   block.dataset.listDecorated = 'true';
+  // rendered at the edge for crawlers (KB-D-125): the block's own rows back in place of the cards
+  restoreServerRows(block);
 
   const read = readBlockConfig(block);
   const config = normalizeConfig(read.raw);
