@@ -76,8 +76,8 @@ Universal Editor ── scripts/form-editor-support.js renders and annotates the
   renamed **`form-accordion`** and **`form-modal`** (`SITE_MODEL_IDS` in `scripts/form-editor-support.js`).
 - **No Additional tab** on the Adaptive Form and its components (AEM Forms models; the Section around
   the form gives spacing and anchors).
-- **Mobile first** (the TCS theme's breakpoints: 641, 768 and 1024px, as the design's tablet and
-  desktop frames need; `width >= …` media queries), `rem` units (px only in comments), block-scoped
+- **Mobile first** with the device widths of section 5.1 (`width >= …` media queries only at 600px
+  and 1200px), `rem` units (px only in comments), block-scoped
   selectors (`.form.theme-tcs …`), semantic tokens where they exist, UI text from placeholders with
   an English fallback.
 - **WCAG 2.2 AA** (KB-D-075): labels for every field (visually hidden when shown inside the field),
@@ -86,6 +86,19 @@ Universal Editor ── scripts/form-editor-support.js renders and annotates the
   field lines and icons, no transitions for reduced motion.
 - **Privacy:** field values never in the data layer or the console.
 - **Decision log:** add or update the forms entry (Proposed until I approve).
+
+### 5.1 Devices and breakpoints
+
+| Device | Widths | Media query | Figma frame |
+|---|---|---|---|
+| Mobile | 0px to 599px | none (the base styles, mobile first) | the mobile frame |
+| Tablet | 600px to 1199px | `@media (width >= 600px)` | the tablet frame |
+| Desktop | 1200px and above | `@media (width >= 1200px)` | the desktop frame (1440px) |
+
+Use only these two breakpoints in every site file (`themes/tcs/tcs.css`, the site components' CSS,
+any width check in JavaScript such as the row sharing of Show only if or the one-column layout).
+The finished theme of December 2026 used 641, 768 and 1024px: don't copy those; map its values to
+these devices (its "tablet" values apply from 600px, its "desktop" values from 1200px).
 
 ## 6. Files to create (complete inventory)
 
@@ -194,14 +207,15 @@ to match it exactly.
 ## 8. TCS theme (the design)
 
 Take every value from the Figma frame of section 2; where it is silent, these are the values of
-the finished theme (desktop / tablet / mobile):
+the finished theme. Desktop is 1200px and above, tablet 600px to 1199px, mobile 0px to 599px
+(section 5.1); where a cell has two values, the first is tablet and the second mobile:
 
 | Part | Desktop | Tablet / mobile |
 |---|---|---|
 | Block | White; blue `#1853A0` and yellow `#E8B931` glows at 30%, blurred, at the bottom; title 193px below the top, 171px below Send | Title 190 / 162px; 185 / 87px below Send; sides 40 / 20px |
 | Back pill | 106 x 50px `#1853A0` (Action Primary; `#011627` hover), 12px 24px padding, 16px arrow, 8px gap, 14px medium, at 80 / 37px | At 40 / 37px and 20 / 37px |
 | Title / description | 846px centred; 40 / 56px semibold, -0.025em, upper case; 12px gap; 18 / 25px medium `#525252`; 40px to the first field | 32 / 45px and 28 / 39px; 16 / 22px and 14 / 20px; 24px |
-| Field | 88px high, 12px inside; label inside (14 / 22px, 0.01em, `#0C0C0D`, `*` when required) 12px below the top; 1px `#626262` line 12px below it; a 12px row (10 / 12px, 0.4px) for the counter, the error (`#a32121`) or the help text; half width 413px, full 846px; rows 12px apart, columns 20px | Rows 24px apart; one column below 768px |
+| Field | 88px high, 12px inside; label inside (14 / 22px, 0.01em, `#0C0C0D`, `*` when required) 12px below the top; 1px `#626262` line 12px below it; a 12px row (10 / 12px, 0.4px) for the counter, the error (`#a32121`) or the help text; half width 413px, full 846px; rows 12px apart, columns 20px | Rows 24px apart; two columns on tablet, one column on mobile |
 | Dropdown | Label as the first option; 24px chevron `#626262` 1.8px; open list as Figma Select Region (white, `#0C0C0D`, `#B2B2B2` border / dividers, options 16.848px padding, 18 / 26.32px, the chosen one highlighted with a tick; `appearance: base-select`, Chrome / Edge 135+) | Same |
 | Text area | One line like the others; counter `0/150` under the line | Same |
 | Consent | 40px below the fields; 13px box (1px `#0C0C0D`, 3px corners), 12px before the 14 / 20px text | 24px below |
@@ -222,8 +236,8 @@ Convert px to rem in the CSS (1rem = 16px, at most 4 decimals); keep the Inter f
   failure: the error message, the values kept, `form:result` `{ ok: false, reason }`. A Submit URL
   that isn't https or a site path is ignored.
 - **Show only if dropdown value equals:** option text or value, case-insensitive; hidden: not
-  required, not validated, not sent; chains; a field right after its dropdown shares the row from
-  768px.
+  required, not validated, not sent; chains; a field right after its dropdown shares the row on tablet
+  and desktop (600px and above); on mobile they stay one below the other.
 - **Back button:** previous page in history, else `backUrl`, else the site's home page.
 - **Help Content:** Help text under the field (linked with `aria-describedby`, replaced by the error
   while invalid); Short description as the `title` tooltip.
@@ -264,7 +278,8 @@ or change pages on the AEM author or in Document Authoring.
 2. Run `npm run build:json`, `npm run build:modules`, `npm run build:docs`, `npm run lint`,
    `npm test`, `node docs/handover/knowledge-base/validate-knowledge-base.mjs`; report the real
    results (no invented numbers; write "Not recorded" where something wasn't measured).
-3. Preview each draft at 402, 768, 1024 and 1440px and compare with Figma: field heights, lines,
+3. Preview each draft on mobile (375 and 599px), tablet (600, 768 and 1199px) and desktop (1200 and
+   1440px), each boundary included, and compare with the Figma frame of each device: field heights, lines,
    spacing, colours, the open dropdown, the calendar, Send grey / blue, errors, the thank-you message.
 4. QA cases: FORM-QA-01 required fields (errors, focus, nothing sent); 02 Submit URL (one POST,
    thank-you, `cmp:formSuccess`); 03 failure (`cmp:formError`, values kept); 04 TCS theme at the
@@ -285,7 +300,8 @@ or change pages on the AEM author or in Document Authoring.
 > same in every language), Title, Column Span (12 full / 6 half), Required, validation and error
 > messages, Help text, and Show only if values; the form properties (Form Title / Heading, Form
 > Description, Back button, Submit URL, Theme TCS). Build it as a draft in `drafts/` for the local
-> preview, check it at 402 / 768 / 1440px against the Figma frame
+> preview, check it on mobile (0–599px, e.g. 375px), tablet (600–1199px, e.g. 768px) and desktop
+> (1200px and above, e.g. 1440px) against the Figma frame
 > https://www.figma.com/design/SEMTwPjjpp6tDJihN9Majl/TCS-Design-System-V2?node-id=9068-14622, and
 > give me the authoring steps. Don't change the AEM author.
 
