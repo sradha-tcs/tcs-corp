@@ -58,7 +58,27 @@ I = Theme name
 1. **Add the form.** In Universal Editor select a Section (or a Columns Container column, or a Tabs Container) and choose Add › **Adaptive Form**.
 2. **Set its properties.** Select the form: **Form Title / Heading** and **Form Description** (shown centred above the fields), **Back button** (**Enabled**, the default: the blue Back pill; **Disabled**: no Back button; **Back: page without history**, shown while it's enabled), **Submit URL** (where the data is sent, ask the development team), **Theme** (TCS, the site design, by default).
 3. **Add the fields.** With the form selected use Add and pick the components in the order visitors fill them in (Text Input, Email Input, Telephone Input, Date Input, Drop-down, Check Box, Panel, Submit Button, ...). Set each field's **Name** (the data key, e.g. `firstName`, the same in every language), **Title** (the caption), **Required** and its validation.
-5. **Preview and publish**, then test the published page: an empty submit shows the errors; a complete form is sent and shows the thank-you message.
+4. **Preview and publish**, then test the published page: an empty submit shows the errors; a complete form is sent and shows the thank-you message.
+
+### Common field settings
+
+Every field component has these settings (Basic tab unless noted):
+
+| Setting | Property | What it does | Use on this site |
+| ------- | -------- | ------------ | ---------------- |
+| Name | `name` | The key of the value in the submitted data (`data.firstName`) | Required: camelCase, unique in the form, the same in every language |
+| Bind reference | `dataRef` | Where the value goes in the data (e.g. `$.applicant.firstName` nests it) and where prefill data is read from; a data model picker | Leave empty: the forms have no data model and send a flat `data` object under the Names |
+| Mark as Unbound Form Element | `unboundFormElement` | The field works (rules, validation) but its value isn't sent (no data binding) | Only for helper fields (e.g. Confirm email) |
+| Show Component | `visible` | Off: the field is hidden, not validated (even if Required); a value it has (a default) is still sent | Fields a rule shows later, hidden values |
+| Enable Component | `enabled` | Off: shown greyed out, can't be changed; its value is still sent | Values to show but not edit |
+| Read-only | `readOnly` | Shown normally, can't be changed | Prefilled values |
+| Show only if dropdown value equals | `dependsOn` | Site: shown only for a dropdown / radio value; hidden: not required, not validated and **not sent** (`tcs-submit.js` `withoutHidden`) | Conditional fields (Other → Please specify) |
+| Help text (Help Content tab) | `description` | Text under the field, read with it by screen readers (`aria-describedby`); replaced by the error while the field is invalid | Formats, examples, limits |
+| Short description (Help Content tab) | `tooltip` | The browser's hover tooltip (`title`, plain text); not shown on touch screens or reliably read by screen readers | Leave empty, or only nice-to-have details |
+
+The form's **Form Specific Custom Functions Path** names a JavaScript file in the site's code (e.g. `/blocks/form/functions-internship.js`) whose exported functions the form's rules can call; it replaces the shared `blocks/form/functions.js` for that form (the built-in AEM Forms functions stay), so a form that also needs the shared functions re-exports them (`export * from './functions.js';`). Empty: `blocks/form/functions.js`.
+
+Every field of every component (labels, types, options, defaults, conditions, property names): [adaptive-form-fields.xlsx](../../docs/exports/adaptive-forms/adaptive-form-fields.xlsx), with a sheet mapping the Form Variations fields to them.
 
 ## Authorable Fields
 
@@ -94,7 +114,7 @@ No screenshots were captured yet: Blocked: screenshots of the Adaptive Form in U
 
 ### Theme TCS (default)
 
-Purpose: the site's form design, Figma Form 4880-113 (desktop 1440px; tablet 11976-12374, mobile 11976-14632), as the Form Variations block had it. `themes/tcs/tcs.css` (`.form.theme-tcs`) with `tcs-theme.js`:
+Purpose: the site's form design, Figma TCS Design System V2 (Form, node 9068-14622; [link](https://www.figma.com/design/SEMTwPjjpp6tDJihN9Majl/TCS-Design-System-V2?node-id=9068-14622): not read when this README was updated, 31 December 2026, the file wasn't shared with the agent's Figma account) and the earlier Figma Form 4880-113 (desktop 1440px; tablet 11976-12374, mobile 11976-14632), as the Form Variations block had it. `themes/tcs/tcs.css` (`.form.theme-tcs`) with `tcs-theme.js`:
 
 | Part | Desktop (Figma) | Tablet / mobile |
 | ---- | --------------- | --------------- |
@@ -229,10 +249,12 @@ blocks/form/
 
 Custom field components with the boilerplate's scaffolder in its own repository (`npm run create:custom-component`), then copied here; custom rule functions in `functions.js` or a form's Custom Functions Path.
 
+**Rebuilding the block from scratch:** [adaptive-forms-from-scratch-prompt.md](../../docs/exports/adaptive-forms/adaptive-forms-from-scratch-prompt.md) is a complete prompt for the agent: inputs (Figma, the boilerplate commit), the rules and exceptions, every file (vendored, site files, files changed elsewhere), the models, the TCS design values, the behaviour, Universal Editor support, drafts, tests, checks and documentation; its last part is a short prompt for authoring a new form.
+
 ## For Site Administrators
 
 - The AEM Forms add-on must stay enabled on the author.
-- Placeholders: none of the site's; the forms block's messages are its own (English): Not recorded for translation.
+- Placeholders: the site additions read the locale's placeholders sheet (English fallbacks in code): `back`, `charactersLeft`, `chooseDate`, `clearDate`, `contactDetails`, `dateAfterStart`, `dateNotPast`, `dateUnavailable`, `deleteEntry`, `entryDeleted`, `entrySaved`, `fieldCgpa`, `fieldPercentage`, `formUnit`, `nextMonth`, `opensInNewTab`, `previousMonth`, `repeaterMinimum`, `saveDetails`, `savedEntries`, `startDate`, `today`, `yes`. The forms runtime's own messages (required field, invalid value) are English: Not recorded for translation.
 
 ## For Architects
 
@@ -272,6 +294,8 @@ The Submit URL must be a site path or an https endpoint (others are ignored); th
 
 ## Related Documentation
 
+- [Prompt: build the Adaptive Forms block from scratch](../../docs/exports/adaptive-forms/adaptive-forms-from-scratch-prompt.md) and [the field sheet](../../docs/exports/adaptive-forms/adaptive-form-fields.xlsx) (every component's fields, Form Variations mapping).
+- Design: [Figma TCS Design System V2, Form (9068-14622)](https://www.figma.com/design/SEMTwPjjpp6tDJihN9Majl/TCS-Design-System-V2?node-id=9068-14622).
 - [AEM Forms for Edge Delivery Services in Universal Editor](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/edge-delivery/wysiwyg-authoring/authoring) and `adobe-rnd/aem-boilerplate-forms`.
 
 <!-- BEGIN GENERATED: usage (npm run build:docs) -->
@@ -302,3 +326,4 @@ Project-wide standards: [knowledge base](../../docs/handover/knowledge-base/READ
 | Branch `feature/html-to-eds-forms` | TCS theme in the colours of Figma Form 7754-9802: the field line and the dropdown chevron `#626262` (were `#B2B2B2` / `#D9D9D9`; 1px as in the design), the description `#525252` at 18 / 25px from 1024px (was 20 / 28px `#5A5A5A`), the Back pill `#1853A0`; Dropdown List Alignment (Left, Center, Right) for a dropdown narrower than the row (`tcs-layout.js`, unit tested) | User request, Figma Form 7754-9802 | 22 December 2026 |
 | Branch `feature/html-to-eds-forms` | TCS theme: Save Details (and any button without an arrow) has its label centred, 24px on both sides (it had the submit button's 16px arrow side) | User request | 22 December 2026 |
 | Branch `feature/html-to-eds-forms` | Form property **Back button** is a choice of Enabled (default) / Disabled (`backButtonOption`; was the on / off `backButton`, still read for forms authored before, Enabled / Disabled wins); Back: page without history shown unless Disabled; `tcs-theme.js` `backButtonEnabled` (unit tested) | User request | 22 December 2026 |
+| Branch `feature/html-to-eds-forms` | Documentation: Common field settings (Name, Bind reference, Unbound, Show / Enable Component, Read-only, Show only if, Help text, Short description) and the Custom Functions Path; the placeholders the site additions use (was "none"); the from-scratch prompt and the field sheet linked; Figma TCS Design System V2 (9068-14622) referenced | User request | 31 December 2026 |
